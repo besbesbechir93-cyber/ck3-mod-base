@@ -1,0 +1,487 @@
+﻿# Le Destin de l'Oumma : valeurs de calcul et d'équilibrage (fiches SIT-02, SIT-07, EQU-01).
+# Toutes les valeurs à ajuster après les essais sont regroupées ici.
+
+############################
+# Réglages généraux
+############################
+
+oumma_speed_mult = {
+	value = 1
+	if = {
+		limit = { has_game_rule = oumma_speed_slow }
+		value = 0.5
+	}
+	else_if = {
+		limit = { has_game_rule = oumma_speed_fast }
+		value = 1.5
+	}
+}
+
+oumma_unity_enter_threshold = 80
+oumma_unity_exit_threshold = 60
+oumma_unity_years_needed = 25
+oumma_stability_smoothing = 0.25
+
+############################
+# Fronts (scope : sous-région de la situation)
+############################
+
+oumma_front_county_count = {
+	value = 0
+	every_situation_sub_region_county = { add = 1 }
+}
+
+oumma_front_muslim_county_count = {
+	value = 0
+	every_situation_sub_region_county = {
+		limit = { faith.religion = religion:islam_religion }
+		add = 1
+	}
+}
+
+oumma_front_muslim_share = {
+	value = oumma_front_muslim_county_count
+	divide = { value = oumma_front_county_count min = 1 }
+}
+
+# Comtés tenus (par leur suzerain suprême) par un souverain musulman.
+oumma_front_muslim_held_count = {
+	value = 0
+	every_situation_sub_region_county = {
+		limit = { holder.top_liege = { oumma_is_muslim_trigger = yes } }
+		add = 1
+	}
+}
+
+oumma_front_muslim_held_share = {
+	value = oumma_front_muslim_held_count
+	divide = { value = oumma_front_county_count min = 1 }
+}
+
+# Souverains musulmans indépendants dont la capitale est dans le front.
+oumma_front_independent_muslim_rulers = {
+	value = 0
+	every_situation_sub_region_participant = {
+		limit = {
+			is_independent_ruler = yes
+			oumma_is_muslim_trigger = yes
+			highest_held_title_tier >= tier_county
+			exists = capital_county
+			save_temporary_scope_as = oumma_front_part
+			prev = { situation_sub_region_has_county = scope:oumma_front_part.capital_county }
+		}
+		add = 1
+	}
+}
+
+# Souverains musulmans du front en guerre contre un autre musulman.
+oumma_front_muslim_civil_wars = {
+	value = 0
+	every_situation_sub_region_participant = {
+		limit = {
+			is_independent_ruler = yes
+			oumma_is_muslim_trigger = yes
+			is_at_war = yes
+			any_war_enemy = { oumma_is_muslim_trigger = yes }
+		}
+		add = 1
+	}
+}
+
+oumma_front_has_great_muslim_power = {
+	value = 0
+	if = {
+		limit = {
+			any_situation_sub_region_participant = {
+				is_independent_ruler = yes
+				oumma_is_muslim_trigger = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		value = 1
+	}
+}
+
+# Stabilité visée par le bilan annuel (0 à 100).
+oumma_front_stability_target = {
+	value = 50
+	add = {
+		value = oumma_front_muslim_held_share
+		subtract = 0.5
+		multiply = 60
+	}
+	add = {
+		value = oumma_front_independent_muslim_rulers
+		subtract = 1
+		min = 0
+		multiply = -6
+		min = -30
+	}
+	add = {
+		value = oumma_front_muslim_civil_wars
+		multiply = -8
+		min = -24
+	}
+	add = {
+		value = oumma_front_has_great_muslim_power
+		multiply = 10
+	}
+	if = {
+		limit = { exists = var:oumma_aid_bonus }
+		add = var:oumma_aid_bonus
+	}
+	if = {
+		limit = { exists = var:oumma_invasion_malus }
+		subtract = var:oumma_invasion_malus
+	}
+	if = {
+		limit = {
+			exists = title:h_dar_al_islam.holder
+			save_temporary_scope_as = oumma_front_scope_h
+			title:h_dar_al_islam.holder = {
+				any_realm_county = {
+					scope:oumma_front_scope_h = { situation_sub_region_has_county = prev }
+				}
+			}
+		}
+		add = 10
+	}
+	min = 0
+	max = 100
+}
+
+oumma_front_stability = {
+	value = 50
+	if = {
+		limit = { exists = var:oumma_stability }
+		value = var:oumma_stability
+	}
+}
+
+oumma_front_stability_next = {
+	value = oumma_front_stability
+	add = {
+		value = oumma_front_stability_target
+		subtract = oumma_front_stability
+		multiply = oumma_stability_smoothing
+		multiply = oumma_speed_mult
+	}
+	min = 0
+	max = 100
+}
+
+oumma_front_phase_number = {
+	value = 0
+	if = { limit = { sub_region_current_phase = oumma_phase_caliphate } value = 1 }
+	else_if = { limit = { sub_region_current_phase = oumma_phase_coexistence } value = 2 }
+	else_if = { limit = { sub_region_current_phase = oumma_phase_fragmentation } value = 3 }
+	else_if = { limit = { sub_region_current_phase = oumma_phase_sultans } value = 4 }
+	else_if = { limit = { sub_region_current_phase = oumma_phase_crisis } value = 5 }
+	else_if = { limit = { sub_region_current_phase = oumma_phase_renewal } value = 6 }
+}
+
+############################
+# Unité (scope : situation)
+############################
+
+oumma_unity_target = {
+	value = 0
+	every_situation_sub_region = {
+		add = oumma_front_stability
+	}
+	divide = 6
+	# Le calife pèse sur l'unité
+	if = {
+		limit = { has_global_variable = oumma_caliph_legitimacy }
+		add = {
+			value = global_var:oumma_caliph_legitimacy
+			subtract = 50
+			divide = 5
+		}
+	}
+	if = {
+		limit = { exists = title:h_dar_al_islam.holder }
+		add = 15
+	}
+	min = 0
+	max = 100
+}
+
+oumma_unity = {
+	value = 50
+	if = {
+		limit = { has_global_variable = oumma_unity }
+		value = global_var:oumma_unity
+	}
+}
+
+oumma_unity_next = {
+	value = oumma_unity
+	add = {
+		value = oumma_unity_target
+		subtract = oumma_unity
+		multiply = 0.25
+		multiply = oumma_speed_mult
+	}
+	min = 0
+	max = 100
+}
+
+############################
+# Rayonnement (SIT-07, scope : personnage)
+############################
+
+oumma_rayonnement = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_rayonnement }
+		value = var:oumma_rayonnement
+	}
+}
+
+oumma_rayonnement_max = 100
+oumma_aid_cost = 25
+oumma_patron_cost = 40
+oumma_arbitration_cost = 20
+oumma_dar_al_islam_rayonnement_needed = 80
+
+oumma_rayonnement_yearly_gain = {
+	value = 0
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		value = 8
+	}
+	else_if = {
+		limit = { highest_held_title_tier >= tier_kingdom }
+		value = 6
+	}
+	else_if = {
+		limit = { highest_held_title_tier >= tier_duchy }
+		value = 4
+	}
+	else = { value = 2 }
+	if = {
+		limit = { is_independent_ruler = no }
+		multiply = 0.5
+	}
+	multiply = oumma_speed_mult
+}
+
+############################
+# Mécaniques : valeurs de base
+############################
+
+oumma_waqf_gold_cost = {
+	value = 150
+	if = {
+		limit = { highest_held_title_tier >= tier_kingdom }
+		value = 250
+	}
+}
+
+oumma_waqf_yearly_piety = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_waqf_count }
+		value = var:oumma_waqf_count
+		multiply = 15
+		multiply = oumma_link_waqf_income_mult
+	}
+}
+
+oumma_mamluk_regiment_cost = {
+	value = 300
+	multiply = oumma_link_mamluk_cost_mult
+}
+
+oumma_mamluk_buy_cost = {
+	value = 180
+	multiply = oumma_link_mamluk_cost_mult
+}
+
+oumma_mamluk_loyalty = {
+	value = 50
+	if = {
+		limit = { has_variable = oumma_mamluk_loyalty }
+		value = var:oumma_mamluk_loyalty
+	}
+}
+
+oumma_hajj_caravan_cost = {
+	value = 100
+	if = {
+		limit = { highest_held_title_tier >= tier_kingdom }
+		value = 200
+	}
+}
+
+oumma_hajj_prestige_gain = {
+	value = 150
+	multiply = oumma_link_hajj_prestige_mult
+}
+
+oumma_fatwa_piety_cost = 150
+
+oumma_caliph_legitimacy = {
+	value = 50
+	if = {
+		limit = { has_variable = oumma_caliph_legitimacy }
+		value = var:oumma_caliph_legitimacy
+	}
+}
+
+# Variation annuelle de la légitimité du calife (scope : calife).
+oumma_caliph_legitimacy_yearly_change = {
+	value = 0
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		add = 3
+	}
+	else_if = {
+		limit = { highest_held_title_tier <= tier_duchy }
+		add = -3
+	}
+	if = {
+		limit = {
+			OR = {
+				has_title = title:c_mecca
+				has_title = title:c_baghdad
+				has_title = title:c_damascus
+				has_title = title:c_cairo
+			}
+		}
+		add = 2
+	}
+	if = {
+		limit = { is_at_war = yes any_war_enemy = { oumma_is_muslim_trigger = no } }
+		add = 2
+	}
+	if = {
+		limit = { is_independent_ruler = no }
+		add = -2
+	}
+	if = {
+		limit = { has_variable = oumma_recognitions }
+		add = var:oumma_recognitions
+	}
+	add = -1
+	multiply = oumma_link_caliph_legitimacy_mult
+	multiply = oumma_speed_mult
+}
+
+oumma_invasion_yearly_chance = {
+	value = 2
+	multiply = oumma_speed_mult
+}
+
+oumma_trade_yearly_gold = {
+	value = 0
+	if = {
+		limit = { has_character_modifier = oumma_caravan_protection_modifier }
+		value = 20
+		if = {
+			limit = { highest_held_title_tier >= tier_kingdom }
+			value = 40
+		}
+		multiply = oumma_link_trade_income_mult
+	}
+}
+
+oumma_dhimmi_tension_chance = {
+	value = 5
+	if = {
+		limit = { var:oumma_dhimma_policy ?= flag:strict }
+		value = 10
+	}
+	else_if = {
+		limit = { var:oumma_dhimma_policy ?= flag:charter }
+		value = 2
+	}
+	multiply = oumma_link_dhimmi_tension_mult
+}
+
+oumma_cadi_yearly_authority = {
+	value = 0
+	if = {
+		limit = { employs_court_position = oumma_cadi_court_position }
+		value = 10
+		multiply = oumma_link_cadi_authority_mult
+	}
+}
+
+oumma_ulema_yearly_piety = {
+	value = 0
+	if = {
+		limit = { employs_court_position = oumma_mufti_court_position }
+		value = 20
+		multiply = oumma_link_ulema_piety_mult
+	}
+}
+
+############################
+# Affichage dans les textes (EmptyScope.ScriptValue)
+############################
+
+oumma_display_stab_iberia = {
+	value = 0
+	if = {
+		limit = { has_global_variable = oumma_stab_iberia }
+		value = global_var:oumma_stab_iberia
+	}
+}
+
+oumma_display_stab_maghreb = {
+	value = 0
+	if = {
+		limit = { has_global_variable = oumma_stab_maghreb }
+		value = global_var:oumma_stab_maghreb
+	}
+}
+
+oumma_display_stab_levant = {
+	value = 0
+	if = {
+		limit = { has_global_variable = oumma_stab_levant }
+		value = global_var:oumma_stab_levant
+	}
+}
+
+oumma_display_stab_anatolia = {
+	value = 0
+	if = {
+		limit = { has_global_variable = oumma_stab_anatolia }
+		value = global_var:oumma_stab_anatolia
+	}
+}
+
+oumma_display_stab_iraq = {
+	value = 0
+	if = {
+		limit = { has_global_variable = oumma_stab_iraq }
+		value = global_var:oumma_stab_iraq
+	}
+}
+
+oumma_display_stab_iran = {
+	value = 0
+	if = {
+		limit = { has_global_variable = oumma_stab_iran }
+		value = global_var:oumma_stab_iran
+	}
+}
+
+oumma_display_united_years = {
+	value = 0
+	if = {
+		limit = { has_global_variable = oumma_united_years }
+		value = global_var:oumma_united_years
+	}
+}
+
+oumma_display_caliph_legitimacy = {
+	value = 50
+	if = {
+		limit = { has_global_variable = oumma_caliph_legitimacy }
+		value = global_var:oumma_caliph_legitimacy
+	}
+}

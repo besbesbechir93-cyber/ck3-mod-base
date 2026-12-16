@@ -1,0 +1,76 @@
+﻿# Le Destin de l'Oumma : conditions partagées.
+
+oumma_is_muslim_trigger = {
+	exists = faith
+	has_religion = religion:islam_religion
+}
+
+oumma_is_caliph_trigger = {
+	oumma_is_muslim_trigger = yes
+	OR = {
+		has_title = title:d_sunni
+		has_title = title:d_shiite
+		has_title = title:h_dar_al_islam
+	}
+}
+
+oumma_situation_active_trigger = {
+	exists = situation:oumma_situation
+}
+
+# Le personnage est Protecteur du front donné (scope de sous-région).
+oumma_is_patron_of_sub_region_trigger = {
+	has_variable = oumma_patron_front
+	$SUB_REGION$ = {
+		exists = var:oumma_front
+		var:oumma_front = prev.var:oumma_patron_front
+	}
+}
+
+# La capitale du personnage (scope courant) est dans un front dans la phase donnée.
+oumma_character_front_in_phase_trigger = {
+	exists = capital_county
+	save_temporary_scope_as = oumma_phase_char
+	situation:oumma_situation ?= {
+		any_situation_sub_region = {
+			situation_sub_region_has_county = scope:oumma_phase_char.capital_county
+			sub_region_current_phase = $PHASE$
+		}
+	}
+}
+
+oumma_character_in_any_front_trigger = {
+	exists = capital_county
+	save_temporary_scope_as = oumma_front_char
+	situation:oumma_situation ?= {
+		any_situation_sub_region = {
+			situation_sub_region_has_county = scope:oumma_front_char.capital_county
+		}
+	}
+}
+
+# Phase d'un comté (scope : comté).
+oumma_county_front_in_phase_trigger = {
+	save_temporary_scope_as = oumma_phase_county
+	situation:oumma_situation ?= {
+		any_situation_sub_region = {
+			situation_sub_region_has_county = scope:oumma_phase_county
+			sub_region_current_phase = $PHASE$
+		}
+	}
+}
+
+# Souverain musulman qui peut utiliser les mécaniques du mod.
+oumma_muslim_ruler_trigger = {
+	is_landed = yes
+	oumma_is_muslim_trigger = yes
+	highest_held_title_tier >= tier_county
+}
+
+oumma_united_trigger = {
+	has_global_variable = oumma_united
+}
+
+oumma_test_log_on_trigger = {
+	has_game_rule = oumma_test_log_on
+}

@@ -1,0 +1,178 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/gen_tests.py : ne pas modifier à la main.
+# Campagne de tests 1 : décisions visibles seulement avec le lanceur en -debug_mode.
+# À retirer avant une publication sur le Workshop.
+
+oumma_debug_force_phase_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 100
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		trigger_event = oumma_test.0100
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_debug_set_unity_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 99
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		trigger_event = oumma_test.0110
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_debug_dashboard_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 98
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		trigger_event = oumma_test.0120
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_debug_rayonnement_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 97
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		oumma_change_rayonnement_effect = { VALUE = 50 }
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_debug_yearly_tick_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 96
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		situation:oumma_situation ?= { oumma_situation_yearly_effect = yes }
+		oumma_caliph_yearly_effect = yes
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_debug_invasion_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 95
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		save_scope_as = oumma_tester
+		situation:oumma_situation ?= {
+			every_situation_sub_region = {
+				limit = { situation_sub_region_has_county = scope:oumma_tester.capital_county }
+				oumma_steppe_invasion_effect = yes
+			}
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_debug_caliph_low_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 94
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		global_var:oumma_main_caliph ?= {
+			set_variable = { name = oumma_caliph_legitimacy value = 10 }
+			trigger_event = oumma_mech.0301
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_debug_mamluk_mutiny_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 93
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		set_variable = { name = oumma_mamluk_market value = yes }
+		set_variable = { name = oumma_mamluk_loyalty value = 10 }
+		trigger_event = oumma_mech.0202
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_debug_dhimmi_unrest_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 92
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		trigger_event = oumma_mech.0401
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_debug_gold_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 91
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		add_gold = 2000
+		add_piety = 2000
+		add_prestige = 2000
+	}
+	ai_will_do = { base = 0 }
+}
+

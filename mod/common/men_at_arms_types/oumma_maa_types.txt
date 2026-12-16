@@ -1,0 +1,55 @@
+﻿# Le Destin de l'Oumma : régiment de mamelouks (fiche MAM-01).
+# Recrutable seulement après avoir ouvert le marché des mamelouks (décision).
+
+oumma_mamluks = {
+	type = heavy_cavalry
+
+	damage = 110
+	toughness = 40
+	pursuit = 30
+	screen = 10
+
+	control_value = 8
+
+	terrain_bonus = {
+		plains = { damage = 30 }
+		drylands = { damage = 40 }
+		desert = { damage = 20 }
+		hills = { damage = -10 }
+		mountains = { damage = -50 }
+		desert_mountains = { damage = -30 }
+		wetlands = { damage = -60 toughness = -10 pursuit = -10 }
+	}
+
+	counters = {
+		archers = 1
+		skirmishers = 1
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -10 toughness = -5 }
+		harsh_winter = { damage = -25 toughness = -10 }
+	}
+
+	can_recruit = {
+		has_variable = oumma_mamluk_market
+		oumma_is_muslim_trigger = yes
+	}
+
+	should_show_when_unavailable = {
+		oumma_is_muslim_trigger = yes
+	}
+
+	buy_cost = { gold = oumma_mamluk_buy_cost }
+	low_maintenance_cost = { gold = 1.2 }
+	high_maintenance_cost = { gold = 6 }
+	provision_cost = 21
+
+	stack = 50
+	ai_quality = { value = 100 }
+
+	icon = heavy_cavalry
+	illustration = {
+		reference = heavy_cavalry
+	}
+}

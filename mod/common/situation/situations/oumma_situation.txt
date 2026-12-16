@@ -1,0 +1,1209 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/gen_situation.py : ne pas modifier à la main.
+# Le Destin de l'Oumma : situation cyclique à six fronts (fiches SIT-01 à SIT-06).
+
+oumma_situation = {
+	window = situation
+	gui_window_name = window_situation
+	illustration = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds"
+	situation_group_type = major
+	sort_order = 50
+	religion = islam_religion
+	map_mode = sub_regions
+	is_unique = yes
+	keep_full_history = no
+	start_phase = oumma_phase_fragmentation
+
+	sub_regions = {
+		oumma_front_iberia = {
+			map_color = { 0.80 0.55 0.20 }
+			geographical_regions = { oumma_region_iberia }
+		}
+		oumma_front_maghreb = {
+			map_color = { 0.85 0.75 0.35 }
+			geographical_regions = { oumma_region_maghreb }
+		}
+		oumma_front_levant = {
+			map_color = { 0.30 0.65 0.35 }
+			geographical_regions = { oumma_region_levant }
+		}
+		oumma_front_anatolia = {
+			map_color = { 0.55 0.25 0.55 }
+			geographical_regions = { oumma_region_anatolia }
+		}
+		oumma_front_iraq = {
+			map_color = { 0.15 0.45 0.30 }
+			geographical_regions = { oumma_region_iraq }
+		}
+		oumma_front_iran = {
+			map_color = { 0.20 0.50 0.65 }
+			geographical_regions = { oumma_region_iran }
+		}
+	}
+
+	participant_groups = {
+		oumma_group_hegemon = {
+			map_color = { 0.95 0.80 0.25 }
+			is_character_valid = { has_title = title:h_dar_al_islam }
+		}
+		oumma_group_caliph = {
+			map_color = { 0.10 0.55 0.30 }
+			is_character_valid = { oumma_is_caliph_trigger = yes }
+		}
+		oumma_group_sultans = {
+			map_color = { 0.20 0.70 0.40 }
+			is_character_valid = {
+				oumma_is_muslim_trigger = yes
+				is_independent_ruler = yes
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		oumma_group_emirs = {
+			map_color = { 0.45 0.80 0.50 }
+			is_character_valid = {
+				oumma_is_muslim_trigger = yes
+				highest_held_title_tier >= tier_county
+			}
+		}
+		oumma_group_patrons = {
+			map_color = { 0.55 0.90 0.75 }
+			auto_add_rulers = no
+			auto_add_landless_rulers = no
+			require_realm_in_sub_region = no
+			is_character_valid = {
+				oumma_is_muslim_trigger = yes
+				oumma_is_patron_of_sub_region_trigger = { SUB_REGION = scope:situation_sub_region }
+			}
+		}
+		oumma_group_protected = {
+			map_color = { 0.70 0.60 0.85 }
+			is_character_valid = {
+				oumma_is_muslim_trigger = no
+				highest_held_title_tier >= tier_county
+				top_liege = { oumma_is_muslim_trigger = yes }
+			}
+		}
+		oumma_group_byzantium = {
+			map_color = { 0.55 0.15 0.55 }
+			is_character_valid = {
+				highest_held_title_tier >= tier_county
+				top_liege = { has_title = title:e_byzantium }
+			}
+		}
+		oumma_group_christians = {
+			map_color = { 0.20 0.35 0.80 }
+			is_character_valid = {
+				highest_held_title_tier >= tier_county
+				has_religion = religion:christianity_religion
+			}
+		}
+		oumma_group_interlopers = {
+			map_color = { 0.55 0.55 0.55 }
+			is_character_valid = { highest_held_title_tier >= tier_county }
+		}
+	}
+
+	on_start = { oumma_on_situation_start_effect = yes }
+	on_yearly = { oumma_situation_yearly_effect = yes }
+
+	phases = {
+		oumma_phase_caliphate = {
+			icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+			parameters = { oumma_param_caliphate = yes }
+			max_duration = { days = 14600 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
+			max_duration_next_phase = highest_points
+			on_start = { oumma_on_phase_start_effect = { PHASE = flag:caliphate } }
+			future_phases = {
+				oumma_phase_coexistence = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_coexistence
+						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_coexistence
+						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_coexistence
+						oumma_catalyst_waqf_founded = oumma_cat_waqf_founded_to_coexistence
+						oumma_catalyst_scholar_patronage = oumma_cat_scholar_patronage_to_coexistence
+						oumma_catalyst_dhimmi_charter = oumma_cat_dhimmi_charter_to_coexistence
+						oumma_catalyst_trade_flourish = oumma_cat_trade_flourish_to_coexistence
+						oumma_catalyst_arbitration = oumma_cat_arbitration_to_coexistence
+						oumma_catalyst_phase_fatigue = oumma_cat_phase_fatigue_natural
+					}
+				}
+				oumma_phase_fragmentation = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_divided = oumma_cat_front_divided_to_fragmentation
+						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_fragmentation
+						oumma_catalyst_unity_low = oumma_cat_unity_low_to_fragmentation
+						oumma_catalyst_muslim_civil_war = oumma_cat_muslim_civil_war_to_fragmentation
+						oumma_catalyst_caliph_weak = oumma_cat_caliph_weak_to_fragmentation
+						oumma_catalyst_caliph_died = oumma_cat_caliph_died_to_fragmentation
+						oumma_catalyst_mamluk_revolt = oumma_cat_mamluk_revolt_to_fragmentation
+					}
+				}
+				oumma_phase_sultans = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_sultans
+						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_sultans
+						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_sultans
+						oumma_catalyst_holy_war_lost = oumma_cat_holy_war_lost_to_sultans
+						oumma_catalyst_conquest_by_outsider = oumma_cat_conquest_by_outsider_to_sultans
+						oumma_catalyst_caliph_weak = oumma_cat_caliph_weak_to_sultans
+						oumma_catalyst_dhimmi_unrest = oumma_cat_dhimmi_unrest_to_sultans
+						oumma_catalyst_steppe_invasion = oumma_cat_steppe_invasion_to_sultans
+						oumma_catalyst_mamluk_revolt = oumma_cat_mamluk_revolt_to_sultans
+					}
+				}
+				oumma_phase_crisis = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_divided = oumma_cat_front_divided_to_crisis
+						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_crisis
+						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_crisis
+						oumma_catalyst_unity_low = oumma_cat_unity_low_to_crisis
+						oumma_catalyst_muslim_civil_war = oumma_cat_muslim_civil_war_to_crisis
+						oumma_catalyst_holy_war_lost = oumma_cat_holy_war_lost_to_crisis
+						oumma_catalyst_conquest_by_outsider = oumma_cat_conquest_by_outsider_to_crisis
+						oumma_catalyst_hegemon_lost = oumma_cat_hegemon_lost_to_crisis
+						oumma_catalyst_dhimmi_unrest = oumma_cat_dhimmi_unrest_to_crisis
+						oumma_catalyst_steppe_invasion = oumma_cat_steppe_invasion_to_crisis
+					}
+				}
+				oumma_phase_renewal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_renewal
+						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_renewal
+						oumma_catalyst_unity_high = oumma_cat_unity_high_to_renewal
+						oumma_catalyst_waqf_founded = oumma_cat_waqf_founded_to_renewal
+						oumma_catalyst_scholar_patronage = oumma_cat_scholar_patronage_to_renewal
+						oumma_catalyst_hajj_caravan = oumma_cat_hajj_caravan_to_renewal
+						oumma_catalyst_front_aided = oumma_cat_front_aided_to_renewal
+						oumma_catalyst_arbitration = oumma_cat_arbitration_to_renewal
+					}
+				}
+			}
+			modifier_sets = {
+				oumma_set_politics = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					oumma_group_hegemon = {
+						character_modifier = {
+							vassal_opinion = 5
+							monthly_prestige_gain_mult = 0.05
+							monthly_prestige = 1
+							religious_vassal_opinion = 10
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							vassal_opinion = 5
+							monthly_prestige_gain_mult = 0.05
+							monthly_prestige = 1
+							religious_vassal_opinion = 10
+						}
+					}
+					oumma_group_sultans = {
+						character_modifier = {
+							vassal_opinion = 5
+							monthly_prestige_gain_mult = 0.05
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							vassal_opinion = 5
+							monthly_prestige_gain_mult = 0.05
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							vassal_opinion = 5
+							monthly_prestige_gain_mult = 0.05
+						}
+					}
+				}
+				oumma_set_faith = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					oumma_group_hegemon = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.1
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.1
+						}
+					}
+					oumma_group_sultans = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.1
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.1
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.1
+						}
+					}
+					oumma_group_protected = {
+						character_modifier = {
+							general_opinion = -5
+						}
+					}
+				}
+				oumma_set_land = {
+					icon = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
+					oumma_group_hegemon = {
+						county_modifier = {
+							all_tax_mult = 0.05
+							monthly_control_change = 0.1
+						}
+					}
+					oumma_group_caliph = {
+						county_modifier = {
+							all_tax_mult = 0.05
+							monthly_control_change = 0.1
+						}
+					}
+					oumma_group_sultans = {
+						county_modifier = {
+							all_tax_mult = 0.05
+							monthly_control_change = 0.1
+						}
+					}
+					oumma_group_emirs = {
+						county_modifier = {
+							all_tax_mult = 0.05
+							monthly_control_change = 0.1
+						}
+					}
+					oumma_group_patrons = {
+						county_modifier = {
+							all_tax_mult = 0.05
+							monthly_control_change = 0.1
+						}
+					}
+				}
+			}
+		}
+		oumma_phase_coexistence = {
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			parameters = { oumma_param_coexistence = yes }
+			max_duration = { days = 12775 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
+			max_duration_next_phase = highest_points
+			on_start = { oumma_on_phase_start_effect = { PHASE = flag:coexistence } }
+			future_phases = {
+				oumma_phase_caliphate = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_caliphate
+						oumma_catalyst_unity_high = oumma_cat_unity_high_to_caliphate
+						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_caliphate
+						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_caliphate
+						oumma_catalyst_dar_al_islam_founded = oumma_cat_dar_al_islam_founded_to_caliphate
+						oumma_catalyst_hajj_caravan = oumma_cat_hajj_caravan_to_caliphate
+						oumma_catalyst_trade_flourish = oumma_cat_trade_flourish_to_caliphate
+						oumma_catalyst_front_aided = oumma_cat_front_aided_to_caliphate
+					}
+				}
+				oumma_phase_fragmentation = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_divided = oumma_cat_front_divided_to_fragmentation
+						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_fragmentation
+						oumma_catalyst_unity_low = oumma_cat_unity_low_to_fragmentation
+						oumma_catalyst_muslim_civil_war = oumma_cat_muslim_civil_war_to_fragmentation
+						oumma_catalyst_caliph_weak = oumma_cat_caliph_weak_to_fragmentation
+						oumma_catalyst_caliph_died = oumma_cat_caliph_died_to_fragmentation
+						oumma_catalyst_mamluk_revolt = oumma_cat_mamluk_revolt_to_fragmentation
+						oumma_catalyst_phase_fatigue = oumma_cat_phase_fatigue_natural
+					}
+				}
+				oumma_phase_sultans = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_sultans
+						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_sultans
+						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_sultans
+						oumma_catalyst_holy_war_lost = oumma_cat_holy_war_lost_to_sultans
+						oumma_catalyst_conquest_by_outsider = oumma_cat_conquest_by_outsider_to_sultans
+						oumma_catalyst_caliph_weak = oumma_cat_caliph_weak_to_sultans
+						oumma_catalyst_dhimmi_unrest = oumma_cat_dhimmi_unrest_to_sultans
+						oumma_catalyst_steppe_invasion = oumma_cat_steppe_invasion_to_sultans
+						oumma_catalyst_mamluk_revolt = oumma_cat_mamluk_revolt_to_sultans
+					}
+				}
+				oumma_phase_crisis = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_divided = oumma_cat_front_divided_to_crisis
+						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_crisis
+						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_crisis
+						oumma_catalyst_unity_low = oumma_cat_unity_low_to_crisis
+						oumma_catalyst_muslim_civil_war = oumma_cat_muslim_civil_war_to_crisis
+						oumma_catalyst_holy_war_lost = oumma_cat_holy_war_lost_to_crisis
+						oumma_catalyst_conquest_by_outsider = oumma_cat_conquest_by_outsider_to_crisis
+						oumma_catalyst_hegemon_lost = oumma_cat_hegemon_lost_to_crisis
+						oumma_catalyst_dhimmi_unrest = oumma_cat_dhimmi_unrest_to_crisis
+						oumma_catalyst_steppe_invasion = oumma_cat_steppe_invasion_to_crisis
+					}
+				}
+				oumma_phase_renewal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_renewal
+						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_renewal
+						oumma_catalyst_unity_high = oumma_cat_unity_high_to_renewal
+						oumma_catalyst_waqf_founded = oumma_cat_waqf_founded_to_renewal
+						oumma_catalyst_scholar_patronage = oumma_cat_scholar_patronage_to_renewal
+						oumma_catalyst_hajj_caravan = oumma_cat_hajj_caravan_to_renewal
+						oumma_catalyst_front_aided = oumma_cat_front_aided_to_renewal
+						oumma_catalyst_arbitration = oumma_cat_arbitration_to_renewal
+					}
+				}
+			}
+			modifier_sets = {
+				oumma_set_politics = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					oumma_group_hegemon = {
+						character_modifier = {
+							different_faith_opinion = 10
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							different_faith_opinion = 10
+						}
+					}
+					oumma_group_sultans = {
+						character_modifier = {
+							different_faith_opinion = 10
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							different_faith_opinion = 10
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							different_faith_opinion = 10
+						}
+					}
+					oumma_group_protected = {
+						character_modifier = {
+							different_faith_opinion = 10
+						}
+					}
+				}
+				oumma_set_faith = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					oumma_group_hegemon = {
+						character_modifier = {
+							faith_conversion_piety_cost_mult = 0.15
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							faith_conversion_piety_cost_mult = 0.15
+						}
+					}
+					oumma_group_sultans = {
+						character_modifier = {
+							faith_conversion_piety_cost_mult = 0.15
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							faith_conversion_piety_cost_mult = 0.15
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							faith_conversion_piety_cost_mult = 0.15
+						}
+					}
+				}
+				oumma_set_land = {
+					icon = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
+					oumma_group_hegemon = {
+						county_modifier = {
+							commerce_tax_mult = 0.1
+							prosperity_growth_factor = 0.1
+						}
+					}
+					oumma_group_caliph = {
+						county_modifier = {
+							commerce_tax_mult = 0.1
+							prosperity_growth_factor = 0.1
+						}
+					}
+					oumma_group_sultans = {
+						county_modifier = {
+							commerce_tax_mult = 0.1
+							prosperity_growth_factor = 0.1
+						}
+					}
+					oumma_group_emirs = {
+						county_modifier = {
+							commerce_tax_mult = 0.1
+							prosperity_growth_factor = 0.1
+						}
+					}
+					oumma_group_patrons = {
+						county_modifier = {
+							commerce_tax_mult = 0.1
+							prosperity_growth_factor = 0.1
+						}
+					}
+					oumma_group_protected = {
+						county_modifier = {
+							commerce_tax_mult = 0.1
+							prosperity_growth_factor = 0.1
+						}
+					}
+					oumma_group_byzantium = {
+						county_modifier = {
+							commerce_tax_mult = 0.05
+						}
+					}
+					oumma_group_christians = {
+						county_modifier = {
+							commerce_tax_mult = 0.05
+						}
+					}
+				}
+			}
+		}
+		oumma_phase_fragmentation = {
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			parameters = { oumma_param_fragmentation = yes }
+			max_duration = { days = 10950 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
+			max_duration_next_phase = highest_points
+			on_start = { oumma_on_phase_start_effect = { PHASE = flag:fragmentation } }
+			future_phases = {
+				oumma_phase_caliphate = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_caliphate
+						oumma_catalyst_unity_high = oumma_cat_unity_high_to_caliphate
+						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_caliphate
+						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_caliphate
+						oumma_catalyst_dar_al_islam_founded = oumma_cat_dar_al_islam_founded_to_caliphate
+						oumma_catalyst_hajj_caravan = oumma_cat_hajj_caravan_to_caliphate
+						oumma_catalyst_trade_flourish = oumma_cat_trade_flourish_to_caliphate
+						oumma_catalyst_front_aided = oumma_cat_front_aided_to_caliphate
+					}
+				}
+				oumma_phase_coexistence = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_coexistence
+						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_coexistence
+						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_coexistence
+						oumma_catalyst_waqf_founded = oumma_cat_waqf_founded_to_coexistence
+						oumma_catalyst_scholar_patronage = oumma_cat_scholar_patronage_to_coexistence
+						oumma_catalyst_dhimmi_charter = oumma_cat_dhimmi_charter_to_coexistence
+						oumma_catalyst_trade_flourish = oumma_cat_trade_flourish_to_coexistence
+						oumma_catalyst_arbitration = oumma_cat_arbitration_to_coexistence
+					}
+				}
+				oumma_phase_sultans = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_sultans
+						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_sultans
+						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_sultans
+						oumma_catalyst_holy_war_lost = oumma_cat_holy_war_lost_to_sultans
+						oumma_catalyst_conquest_by_outsider = oumma_cat_conquest_by_outsider_to_sultans
+						oumma_catalyst_caliph_weak = oumma_cat_caliph_weak_to_sultans
+						oumma_catalyst_dhimmi_unrest = oumma_cat_dhimmi_unrest_to_sultans
+						oumma_catalyst_steppe_invasion = oumma_cat_steppe_invasion_to_sultans
+						oumma_catalyst_mamluk_revolt = oumma_cat_mamluk_revolt_to_sultans
+						oumma_catalyst_phase_fatigue = oumma_cat_phase_fatigue_natural
+					}
+				}
+				oumma_phase_crisis = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_divided = oumma_cat_front_divided_to_crisis
+						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_crisis
+						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_crisis
+						oumma_catalyst_unity_low = oumma_cat_unity_low_to_crisis
+						oumma_catalyst_muslim_civil_war = oumma_cat_muslim_civil_war_to_crisis
+						oumma_catalyst_holy_war_lost = oumma_cat_holy_war_lost_to_crisis
+						oumma_catalyst_conquest_by_outsider = oumma_cat_conquest_by_outsider_to_crisis
+						oumma_catalyst_hegemon_lost = oumma_cat_hegemon_lost_to_crisis
+						oumma_catalyst_dhimmi_unrest = oumma_cat_dhimmi_unrest_to_crisis
+						oumma_catalyst_steppe_invasion = oumma_cat_steppe_invasion_to_crisis
+					}
+				}
+				oumma_phase_renewal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_renewal
+						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_renewal
+						oumma_catalyst_unity_high = oumma_cat_unity_high_to_renewal
+						oumma_catalyst_waqf_founded = oumma_cat_waqf_founded_to_renewal
+						oumma_catalyst_scholar_patronage = oumma_cat_scholar_patronage_to_renewal
+						oumma_catalyst_hajj_caravan = oumma_cat_hajj_caravan_to_renewal
+						oumma_catalyst_front_aided = oumma_cat_front_aided_to_renewal
+						oumma_catalyst_arbitration = oumma_cat_arbitration_to_renewal
+					}
+				}
+			}
+			modifier_sets = {
+				oumma_set_politics = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					oumma_group_hegemon = {
+						character_modifier = {
+							vassal_opinion = -10
+							short_reign_duration_mult = 0.25
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							vassal_opinion = -10
+							short_reign_duration_mult = 0.25
+							monthly_prestige_gain_mult = -0.15
+						}
+					}
+					oumma_group_sultans = {
+						character_modifier = {
+							vassal_opinion = -10
+							short_reign_duration_mult = 0.25
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							vassal_opinion = -10
+							short_reign_duration_mult = 0.25
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							vassal_opinion = -10
+							short_reign_duration_mult = 0.25
+						}
+					}
+				}
+				oumma_set_war = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					oumma_group_hegemon = {
+						character_modifier = {
+							men_at_arms_recruitment_cost = -0.1
+							mercenary_hire_cost_mult = -0.15
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							men_at_arms_recruitment_cost = -0.1
+							mercenary_hire_cost_mult = -0.15
+						}
+					}
+					oumma_group_sultans = {
+						character_modifier = {
+							men_at_arms_recruitment_cost = -0.1
+							mercenary_hire_cost_mult = -0.15
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							men_at_arms_recruitment_cost = -0.1
+							mercenary_hire_cost_mult = -0.15
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							men_at_arms_recruitment_cost = -0.1
+							mercenary_hire_cost_mult = -0.15
+						}
+					}
+				}
+				oumma_set_land = {
+					icon = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
+					oumma_group_hegemon = {
+						county_modifier = {
+							monthly_control_change = -0.1
+						}
+					}
+					oumma_group_caliph = {
+						county_modifier = {
+							monthly_control_change = -0.1
+						}
+					}
+					oumma_group_sultans = {
+						county_modifier = {
+							monthly_control_change = -0.1
+						}
+					}
+					oumma_group_emirs = {
+						county_modifier = {
+							monthly_control_change = -0.1
+						}
+					}
+					oumma_group_patrons = {
+						county_modifier = {
+							monthly_control_change = -0.1
+						}
+					}
+				}
+			}
+		}
+		oumma_phase_sultans = {
+			icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+			parameters = { oumma_param_sultans = yes }
+			max_duration = { days = 10950 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
+			max_duration_next_phase = highest_points
+			on_start = { oumma_on_phase_start_effect = { PHASE = flag:sultans } }
+			future_phases = {
+				oumma_phase_caliphate = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_caliphate
+						oumma_catalyst_unity_high = oumma_cat_unity_high_to_caliphate
+						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_caliphate
+						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_caliphate
+						oumma_catalyst_dar_al_islam_founded = oumma_cat_dar_al_islam_founded_to_caliphate
+						oumma_catalyst_hajj_caravan = oumma_cat_hajj_caravan_to_caliphate
+						oumma_catalyst_trade_flourish = oumma_cat_trade_flourish_to_caliphate
+						oumma_catalyst_front_aided = oumma_cat_front_aided_to_caliphate
+					}
+				}
+				oumma_phase_coexistence = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_coexistence
+						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_coexistence
+						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_coexistence
+						oumma_catalyst_waqf_founded = oumma_cat_waqf_founded_to_coexistence
+						oumma_catalyst_scholar_patronage = oumma_cat_scholar_patronage_to_coexistence
+						oumma_catalyst_dhimmi_charter = oumma_cat_dhimmi_charter_to_coexistence
+						oumma_catalyst_trade_flourish = oumma_cat_trade_flourish_to_coexistence
+						oumma_catalyst_arbitration = oumma_cat_arbitration_to_coexistence
+					}
+				}
+				oumma_phase_fragmentation = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_divided = oumma_cat_front_divided_to_fragmentation
+						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_fragmentation
+						oumma_catalyst_unity_low = oumma_cat_unity_low_to_fragmentation
+						oumma_catalyst_muslim_civil_war = oumma_cat_muslim_civil_war_to_fragmentation
+						oumma_catalyst_caliph_weak = oumma_cat_caliph_weak_to_fragmentation
+						oumma_catalyst_caliph_died = oumma_cat_caliph_died_to_fragmentation
+						oumma_catalyst_mamluk_revolt = oumma_cat_mamluk_revolt_to_fragmentation
+					}
+				}
+				oumma_phase_crisis = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_divided = oumma_cat_front_divided_to_crisis
+						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_crisis
+						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_crisis
+						oumma_catalyst_unity_low = oumma_cat_unity_low_to_crisis
+						oumma_catalyst_muslim_civil_war = oumma_cat_muslim_civil_war_to_crisis
+						oumma_catalyst_holy_war_lost = oumma_cat_holy_war_lost_to_crisis
+						oumma_catalyst_conquest_by_outsider = oumma_cat_conquest_by_outsider_to_crisis
+						oumma_catalyst_hegemon_lost = oumma_cat_hegemon_lost_to_crisis
+						oumma_catalyst_dhimmi_unrest = oumma_cat_dhimmi_unrest_to_crisis
+						oumma_catalyst_steppe_invasion = oumma_cat_steppe_invasion_to_crisis
+						oumma_catalyst_phase_fatigue = oumma_cat_phase_fatigue_natural
+					}
+				}
+				oumma_phase_renewal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_renewal
+						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_renewal
+						oumma_catalyst_unity_high = oumma_cat_unity_high_to_renewal
+						oumma_catalyst_waqf_founded = oumma_cat_waqf_founded_to_renewal
+						oumma_catalyst_scholar_patronage = oumma_cat_scholar_patronage_to_renewal
+						oumma_catalyst_hajj_caravan = oumma_cat_hajj_caravan_to_renewal
+						oumma_catalyst_front_aided = oumma_cat_front_aided_to_renewal
+						oumma_catalyst_arbitration = oumma_cat_arbitration_to_renewal
+					}
+				}
+			}
+			modifier_sets = {
+				oumma_set_war = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					oumma_group_sultans = {
+						character_modifier = {
+							men_at_arms_maintenance = -0.1
+							knight_effectiveness_mult = 0.1
+							levy_size = 0.05
+						}
+					}
+					oumma_group_hegemon = {
+						character_modifier = {
+							men_at_arms_maintenance = -0.1
+							knight_effectiveness_mult = 0.1
+							levy_size = 0.05
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							levy_size = 0.05
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							levy_size = 0.05
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							levy_size = 0.05
+						}
+					}
+					oumma_group_byzantium = {
+						character_modifier = {
+							levy_size = 0.05
+						}
+					}
+					oumma_group_christians = {
+						character_modifier = {
+							levy_size = 0.05
+						}
+					}
+				}
+				oumma_set_politics = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					oumma_group_emirs = {
+						character_modifier = {
+							vassal_opinion = -5
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							monthly_prestige_gain_mult = -0.1
+						}
+					}
+				}
+				oumma_set_faith = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					oumma_group_hegemon = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.05
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.05
+						}
+					}
+					oumma_group_sultans = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.05
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.05
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.05
+						}
+					}
+				}
+			}
+		}
+		oumma_phase_crisis = {
+			icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+			parameters = { oumma_param_crisis = yes }
+			max_duration = { days = 5475 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
+			max_duration_next_phase = highest_points
+			on_start = { oumma_on_phase_start_effect = { PHASE = flag:crisis } }
+			future_phases = {
+				oumma_phase_caliphate = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_caliphate
+						oumma_catalyst_unity_high = oumma_cat_unity_high_to_caliphate
+						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_caliphate
+						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_caliphate
+						oumma_catalyst_dar_al_islam_founded = oumma_cat_dar_al_islam_founded_to_caliphate
+						oumma_catalyst_hajj_caravan = oumma_cat_hajj_caravan_to_caliphate
+						oumma_catalyst_trade_flourish = oumma_cat_trade_flourish_to_caliphate
+						oumma_catalyst_front_aided = oumma_cat_front_aided_to_caliphate
+					}
+				}
+				oumma_phase_coexistence = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_coexistence
+						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_coexistence
+						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_coexistence
+						oumma_catalyst_waqf_founded = oumma_cat_waqf_founded_to_coexistence
+						oumma_catalyst_scholar_patronage = oumma_cat_scholar_patronage_to_coexistence
+						oumma_catalyst_dhimmi_charter = oumma_cat_dhimmi_charter_to_coexistence
+						oumma_catalyst_trade_flourish = oumma_cat_trade_flourish_to_coexistence
+						oumma_catalyst_arbitration = oumma_cat_arbitration_to_coexistence
+					}
+				}
+				oumma_phase_fragmentation = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_divided = oumma_cat_front_divided_to_fragmentation
+						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_fragmentation
+						oumma_catalyst_unity_low = oumma_cat_unity_low_to_fragmentation
+						oumma_catalyst_muslim_civil_war = oumma_cat_muslim_civil_war_to_fragmentation
+						oumma_catalyst_caliph_weak = oumma_cat_caliph_weak_to_fragmentation
+						oumma_catalyst_caliph_died = oumma_cat_caliph_died_to_fragmentation
+						oumma_catalyst_mamluk_revolt = oumma_cat_mamluk_revolt_to_fragmentation
+					}
+				}
+				oumma_phase_sultans = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_sultans
+						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_sultans
+						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_sultans
+						oumma_catalyst_holy_war_lost = oumma_cat_holy_war_lost_to_sultans
+						oumma_catalyst_conquest_by_outsider = oumma_cat_conquest_by_outsider_to_sultans
+						oumma_catalyst_caliph_weak = oumma_cat_caliph_weak_to_sultans
+						oumma_catalyst_dhimmi_unrest = oumma_cat_dhimmi_unrest_to_sultans
+						oumma_catalyst_steppe_invasion = oumma_cat_steppe_invasion_to_sultans
+						oumma_catalyst_mamluk_revolt = oumma_cat_mamluk_revolt_to_sultans
+					}
+				}
+				oumma_phase_renewal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_renewal
+						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_renewal
+						oumma_catalyst_unity_high = oumma_cat_unity_high_to_renewal
+						oumma_catalyst_waqf_founded = oumma_cat_waqf_founded_to_renewal
+						oumma_catalyst_scholar_patronage = oumma_cat_scholar_patronage_to_renewal
+						oumma_catalyst_hajj_caravan = oumma_cat_hajj_caravan_to_renewal
+						oumma_catalyst_front_aided = oumma_cat_front_aided_to_renewal
+						oumma_catalyst_arbitration = oumma_cat_arbitration_to_renewal
+						oumma_catalyst_phase_fatigue = oumma_cat_phase_fatigue_natural
+					}
+				}
+			}
+			modifier_sets = {
+				oumma_set_war = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					oumma_group_hegemon = {
+						character_modifier = {
+							levy_reinforcement_rate = -0.15
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							levy_reinforcement_rate = -0.15
+						}
+					}
+					oumma_group_sultans = {
+						character_modifier = {
+							levy_reinforcement_rate = -0.15
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							levy_reinforcement_rate = -0.15
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							levy_reinforcement_rate = -0.15
+						}
+					}
+					oumma_group_interlopers = {
+						character_modifier = {
+							levy_size = 0.1
+						}
+					}
+				}
+				oumma_set_politics = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					oumma_group_hegemon = {
+						character_modifier = {
+							vassal_opinion = -10
+							stress_gain_mult = 0.1
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							vassal_opinion = -10
+							stress_gain_mult = 0.1
+						}
+					}
+					oumma_group_sultans = {
+						character_modifier = {
+							vassal_opinion = -10
+							stress_gain_mult = 0.1
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							vassal_opinion = -10
+							stress_gain_mult = 0.1
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							vassal_opinion = -10
+							stress_gain_mult = 0.1
+						}
+					}
+				}
+				oumma_set_land = {
+					icon = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
+					oumma_group_hegemon = {
+						county_modifier = {
+							all_tax_mult = -0.1
+							prosperity_growth_factor = -0.1
+						}
+					}
+					oumma_group_caliph = {
+						county_modifier = {
+							all_tax_mult = -0.1
+							prosperity_growth_factor = -0.1
+						}
+					}
+					oumma_group_sultans = {
+						county_modifier = {
+							all_tax_mult = -0.1
+							prosperity_growth_factor = -0.1
+						}
+					}
+					oumma_group_emirs = {
+						county_modifier = {
+							all_tax_mult = -0.1
+							prosperity_growth_factor = -0.1
+						}
+					}
+					oumma_group_patrons = {
+						county_modifier = {
+							all_tax_mult = -0.1
+							prosperity_growth_factor = -0.1
+						}
+					}
+					oumma_group_protected = {
+						county_modifier = {
+							all_tax_mult = -0.1
+							prosperity_growth_factor = -0.1
+						}
+					}
+				}
+			}
+		}
+		oumma_phase_renewal = {
+			icon = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
+			parameters = { oumma_param_renewal = yes }
+			max_duration = { days = 9125 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
+			max_duration_next_phase = highest_points
+			on_start = { oumma_on_phase_start_effect = { PHASE = flag:renewal } }
+			future_phases = {
+				oumma_phase_caliphate = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_caliphate
+						oumma_catalyst_unity_high = oumma_cat_unity_high_to_caliphate
+						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_caliphate
+						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_caliphate
+						oumma_catalyst_dar_al_islam_founded = oumma_cat_dar_al_islam_founded_to_caliphate
+						oumma_catalyst_hajj_caravan = oumma_cat_hajj_caravan_to_caliphate
+						oumma_catalyst_trade_flourish = oumma_cat_trade_flourish_to_caliphate
+						oumma_catalyst_front_aided = oumma_cat_front_aided_to_caliphate
+						oumma_catalyst_phase_fatigue = oumma_cat_phase_fatigue_natural
+					}
+				}
+				oumma_phase_coexistence = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_coexistence
+						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_coexistence
+						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_coexistence
+						oumma_catalyst_waqf_founded = oumma_cat_waqf_founded_to_coexistence
+						oumma_catalyst_scholar_patronage = oumma_cat_scholar_patronage_to_coexistence
+						oumma_catalyst_dhimmi_charter = oumma_cat_dhimmi_charter_to_coexistence
+						oumma_catalyst_trade_flourish = oumma_cat_trade_flourish_to_coexistence
+						oumma_catalyst_arbitration = oumma_cat_arbitration_to_coexistence
+					}
+				}
+				oumma_phase_fragmentation = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_divided = oumma_cat_front_divided_to_fragmentation
+						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_fragmentation
+						oumma_catalyst_unity_low = oumma_cat_unity_low_to_fragmentation
+						oumma_catalyst_muslim_civil_war = oumma_cat_muslim_civil_war_to_fragmentation
+						oumma_catalyst_caliph_weak = oumma_cat_caliph_weak_to_fragmentation
+						oumma_catalyst_caliph_died = oumma_cat_caliph_died_to_fragmentation
+						oumma_catalyst_mamluk_revolt = oumma_cat_mamluk_revolt_to_fragmentation
+					}
+				}
+				oumma_phase_sultans = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_sultans
+						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_sultans
+						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_sultans
+						oumma_catalyst_holy_war_lost = oumma_cat_holy_war_lost_to_sultans
+						oumma_catalyst_conquest_by_outsider = oumma_cat_conquest_by_outsider_to_sultans
+						oumma_catalyst_caliph_weak = oumma_cat_caliph_weak_to_sultans
+						oumma_catalyst_dhimmi_unrest = oumma_cat_dhimmi_unrest_to_sultans
+						oumma_catalyst_steppe_invasion = oumma_cat_steppe_invasion_to_sultans
+						oumma_catalyst_mamluk_revolt = oumma_cat_mamluk_revolt_to_sultans
+					}
+				}
+				oumma_phase_crisis = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = {
+						oumma_catalyst_front_divided = oumma_cat_front_divided_to_crisis
+						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_crisis
+						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_crisis
+						oumma_catalyst_unity_low = oumma_cat_unity_low_to_crisis
+						oumma_catalyst_muslim_civil_war = oumma_cat_muslim_civil_war_to_crisis
+						oumma_catalyst_holy_war_lost = oumma_cat_holy_war_lost_to_crisis
+						oumma_catalyst_conquest_by_outsider = oumma_cat_conquest_by_outsider_to_crisis
+						oumma_catalyst_hegemon_lost = oumma_cat_hegemon_lost_to_crisis
+						oumma_catalyst_dhimmi_unrest = oumma_cat_dhimmi_unrest_to_crisis
+						oumma_catalyst_steppe_invasion = oumma_cat_steppe_invasion_to_crisis
+					}
+				}
+			}
+			modifier_sets = {
+				oumma_set_faith = {
+					icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+					oumma_group_hegemon = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.1
+							monthly_lifestyle_xp_gain_mult = 0.05
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.1
+							monthly_lifestyle_xp_gain_mult = 0.05
+						}
+					}
+					oumma_group_sultans = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.1
+							monthly_lifestyle_xp_gain_mult = 0.05
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.1
+							monthly_lifestyle_xp_gain_mult = 0.05
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							monthly_piety_gain_mult = 0.1
+							monthly_lifestyle_xp_gain_mult = 0.05
+						}
+					}
+				}
+				oumma_set_politics = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					oumma_group_hegemon = {
+						character_modifier = {
+							vassal_opinion = 5
+						}
+					}
+					oumma_group_caliph = {
+						character_modifier = {
+							vassal_opinion = 5
+						}
+					}
+					oumma_group_sultans = {
+						character_modifier = {
+							vassal_opinion = 5
+						}
+					}
+					oumma_group_emirs = {
+						character_modifier = {
+							vassal_opinion = 5
+						}
+					}
+					oumma_group_patrons = {
+						character_modifier = {
+							vassal_opinion = 5
+						}
+					}
+				}
+				oumma_set_land = {
+					icon = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
+					oumma_group_hegemon = {
+						county_modifier = {
+							prosperity_growth_factor = 0.15
+							build_speed = -0.1
+						}
+					}
+					oumma_group_caliph = {
+						county_modifier = {
+							prosperity_growth_factor = 0.15
+							build_speed = -0.1
+						}
+					}
+					oumma_group_sultans = {
+						county_modifier = {
+							prosperity_growth_factor = 0.15
+							build_speed = -0.1
+						}
+					}
+					oumma_group_emirs = {
+						county_modifier = {
+							prosperity_growth_factor = 0.15
+							build_speed = -0.1
+						}
+					}
+					oumma_group_patrons = {
+						county_modifier = {
+							prosperity_growth_factor = 0.15
+							build_speed = -0.1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	situation_decisions = {
+		oumma_aid_front_decision
+		oumma_become_patron_decision
+		oumma_arbitrate_front_decision
+		oumma_found_dar_al_islam_unity_decision
+	}
+}

@@ -1,0 +1,45 @@
+﻿# Le Destin de l'Oumma : règles de partie (fiche EQU-01)
+
+oumma_rule_situation = {
+	categories = { flavor }
+	default = oumma_situation_on
+	oumma_situation_on = { }
+	oumma_situation_off = { }
+}
+
+oumma_rule_struggles = {
+	categories = { flavor }
+	default = oumma_struggles_merged
+	oumma_struggles_merged = { }
+	oumma_struggles_kept = { }
+}
+
+oumma_rule_speed = {
+	categories = { flavor }
+	default = oumma_speed_normal
+	oumma_speed_slow = { }
+	oumma_speed_normal = { }
+	oumma_speed_fast = { }
+}
+
+oumma_rule_invasions = {
+	categories = { flavor }
+	default = oumma_invasions_on
+	oumma_invasions_on = { }
+	oumma_invasions_off = { }
+}
+
+oumma_rule_unity_path = {
+	categories = { flavor }
+	default = oumma_unity_path_on
+	oumma_unity_path_on = { }
+	oumma_unity_path_off = { }
+}
+
+# Campagne de tests 2 : journal annuel dans game.log, pour les parties en observateur.
+oumma_rule_test_log = {
+	categories = { flavor }
+	default = oumma_test_log_off
+	oumma_test_log_off = { }
+	oumma_test_log_on = { }
+}

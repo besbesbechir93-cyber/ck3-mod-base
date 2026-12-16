@@ -1,0 +1,62 @@
+﻿# Le Destin de l'Oumma : les six fronts de la situation.
+# Les listes ne se chevauchent pas (exigence du moteur pour les sous-régions).
+
+oumma_region_iberia = {
+	duchies = {
+		d_castilla d_aragon d_barcelona d_valencia d_mallorca d_navarra d_asturias d_leon d_galicia d_porto d_beja d_algarve d_cordoba d_murcia d_granada d_sevilla d_badajoz d_toledo d_coimbra d_cantabria d_viscaya
+	}
+}
+
+oumma_region_maghreb = {
+	duchies = {
+		d_marrakesh d_fes d_tlemcen d_alger d_tunis d_gabes d_tahert d_rif d_sous d_tafilalt d_bejaia d_mzab d_kroumerie d_kairouan d_jerid d_zab d_canarias
+		d_tripolitania d_syrte d_cyrenaica
+		d_sicily d_calabria
+	}
+}
+
+oumma_region_levant = {
+	duchies = {
+		d_alexandria d_delta d_cairo d_al-said d_sinai d_eastern_desert d_al-wahat
+		d_damascus d_aleppo d_antioch d_edessa d_homs d_lebanon d_palmyra
+		d_oultrejourdain d_palestine d_urdunn
+	}
+}
+
+oumma_region_anatolia = {
+	duchies = {
+		d_opsikion d_ephese d_thracesia d_optimatoi d_bucellaria
+		d_cilicia d_cibyrrhaeot d_anatolia d_cappadocia
+		d_paphlagonia d_armeniac d_sebasteia d_charsianon d_chaldia
+		d_tao-klarjeti d_abkhazia d_georgia
+		d_mesopotamia d_vaspurakan d_greater_armenia
+		d_shirvan
+	}
+}
+
+oumma_region_iraq = {
+	duchies = {
+		d_samarra d_kurdistan d_wasit d_kufa d_basra d_baghdad
+		d_diyarrabia d_diyarmudar d_diyarbakr d_euphrates
+		d_jawf d_amman d_shammar d_medina d_mecca d_asir d_najd d_yamama d_al-hasa d_bahrain d_oman
+		d_sanaa d_jawf-al-yamani d_taizz d_hadramawt d_mahra d_socotra
+	}
+}
+
+oumma_region_iran = {
+	duchies = {
+		d_isfahan d_kirman d_yazd d_rayy d_hamadan d_fars d_hormuz d_khuzestan d_kermanshah
+		d_nishapur d_merv d_ghur d_herat d_balkh d_nasa d_kohestan
+		d_daylam d_tabaristan d_gurgan d_azerbaijan
+		d_soghd d_badakhshan d_khuttal d_osrushana d_ferghana d_khorezm d_uzboy
+		d_jabal_kufs d_makran d_sistan
+		d_kabul d_zabulistan
+	}
+}
+
+# Toute la zone couverte par la situation.
+oumma_region_all = {
+	regions = {
+		oumma_region_iberia oumma_region_maghreb oumma_region_levant oumma_region_anatolia oumma_region_iraq oumma_region_iran
+	}
+}
