@@ -294,10 +294,8 @@ oumma_mamluk_regiment_cost = {
 	multiply = oumma_link_mamluk_cost_mult
 }
 
-oumma_mamluk_buy_cost = {
-	value = 180
-	multiply = oumma_link_mamluk_cost_mult
-}
+# Constante : le moteur refuse une valeur calculée dans buy_cost des hommes d'armes.
+oumma_mamluk_buy_cost = 180
 
 oumma_mamluk_loyalty = {
 	value = 50
@@ -485,3 +483,8 @@ oumma_display_caliph_legitimacy = {
 		value = global_var:oumma_caliph_legitimacy
 	}
 }
+
+# Coûts négatifs (un argument de macro ne peut pas contenir d'accolades)
+oumma_aid_cost_neg = { value = oumma_aid_cost multiply = -1 }
+oumma_patron_cost_neg = { value = oumma_patron_cost multiply = -1 }
+oumma_arbitration_cost_neg = { value = oumma_arbitration_cost multiply = -1 }

@@ -33,7 +33,7 @@ oumma_aid_front_decision = {
 	cost = { gold = 100 }
 	effect = {
 		custom_tooltip = oumma_aid_front_decision_effect_tt
-		oumma_change_rayonnement_effect = { VALUE = { value = oumma_aid_cost multiply = -1 } }
+		oumma_change_rayonnement_effect = { VALUE = oumma_aid_cost_neg }
 		trigger_event = oumma_sit.0100
 	}
 	ai_potential = { highest_held_title_tier >= tier_kingdom }
@@ -68,7 +68,7 @@ oumma_become_patron_decision = {
 	}
 	effect = {
 		custom_tooltip = oumma_become_patron_decision_effect_tt
-		oumma_change_rayonnement_effect = { VALUE = { value = oumma_patron_cost multiply = -1 } }
+		oumma_change_rayonnement_effect = { VALUE = oumma_patron_cost_neg }
 		trigger_event = oumma_sit.0110
 	}
 	ai_potential = { highest_held_title_tier >= tier_kingdom }
@@ -125,7 +125,7 @@ oumma_arbitrate_front_decision = {
 	}
 	cost = { piety = 100 }
 	effect = {
-		oumma_change_rayonnement_effect = { VALUE = { value = oumma_arbitration_cost multiply = -1 } }
+		oumma_change_rayonnement_effect = { VALUE = oumma_arbitration_cost_neg }
 		add_character_modifier = { modifier = oumma_arbiter_modifier years = 10 }
 		save_scope_as = oumma_arbiter
 		situation:oumma_situation = {

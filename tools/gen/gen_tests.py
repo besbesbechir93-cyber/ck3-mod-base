@@ -8,7 +8,7 @@ debug_log écrit des chaînes fixes dans logs/debug.log : les valeurs sont donc 
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-V = "0.2.0"
+V = "0.2.1"
 FRONTS = ["iberia", "maghreb", "levant", "anatolia", "iraq", "iran"]
 PHASES = ["caliphate", "coexistence", "fragmentation", "sultans", "crisis", "renewal"]
 
@@ -52,7 +52,7 @@ def main():
 		else_if = {{ limit = {{ has_game_rule = oumma_situation_off }} debug_log = "OUMMA|v={V}|check=situation_started|status=SKIP_RULE_OFF" }}
 		else = {{ debug_log = "OUMMA|v={V}|check=situation_started|status=FAIL" }}
 		if = {{
-			limit = {{ has_game_rule = oumma_struggles_merged }}
+			limit = {{ has_global_variable = oumma_struggles_merged }}
 			if = {{
 				limit = {{ OR = {{ exists = struggle:iberian_struggle exists = struggle:persian_struggle }} }}
 				debug_log = "OUMMA|v={V}|check=struggles_stopped|status=FAIL"

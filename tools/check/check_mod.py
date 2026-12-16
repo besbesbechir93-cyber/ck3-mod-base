@@ -101,6 +101,15 @@ def main():
                     break
         if d > 0:
             errors.append(f"accolade non fermée : {os.path.relpath(p, ROOT)} ({d})")
+        # Erreurs vues en jeu (error.log du 2026-12-16)
+        for ln, line in enumerate(t.split("\n"), 1):
+            mm = re.search(r"= \{\s*([A-Z][A-Z_0-9]*) = \{", line)
+            if mm and mm.group(1) not in ("AND", "OR", "NOT", "NOR", "NAND"):
+                errors.append(f"argument de macro avec accolades (illisible par le moteur) : {os.path.relpath(p, ROOT)} ligne {ln}")
+            m = re.search(r"buy_cost = \{ gold = ([A-Za-z_]\w*)", line)
+            consts = set(re.findall(r"^(\w+) = -?[\d.]+\s*$", read(os.path.join(MOD, "common", "script_values", "oumma_values.txt")), re.M))
+            if m and "men_at_arms_types" in p and m.group(1) not in consts:
+                errors.append(f"buy_cost doit être une constante, vérifier {m.group(1)} : {os.path.relpath(p, ROOT)} ligne {ln}")
 
     # 2. définitions
     def files(folder, root=MOD):

@@ -313,7 +313,7 @@ oumma_mech.0601 = {
 	}
 	option = {
 		name = oumma_mech.0601.hanafi
-		trigger = { faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
+		trigger = { NOT = { var:oumma_madhhab ?= flag:hanafi } faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
 		set_variable = { name = oumma_madhhab value = flag:hanafi }
 		add_character_modifier = { modifier = oumma_madhhab_hanafi_modifier }
 		ai_chance = {
@@ -324,7 +324,7 @@ oumma_mech.0601 = {
 	}
 	option = {
 		name = oumma_mech.0601.maliki
-		trigger = { faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
+		trigger = { NOT = { var:oumma_madhhab ?= flag:maliki } faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
 		set_variable = { name = oumma_madhhab value = flag:maliki }
 		add_character_modifier = { modifier = oumma_madhhab_maliki_modifier }
 		ai_chance = {
@@ -335,7 +335,7 @@ oumma_mech.0601 = {
 	}
 	option = {
 		name = oumma_mech.0601.shafii
-		trigger = { faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
+		trigger = { NOT = { var:oumma_madhhab ?= flag:shafii } faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
 		set_variable = { name = oumma_madhhab value = flag:shafii }
 		add_character_modifier = { modifier = oumma_madhhab_shafii_modifier }
 		ai_chance = {
@@ -345,7 +345,7 @@ oumma_mech.0601 = {
 	}
 	option = {
 		name = oumma_mech.0601.hanbali
-		trigger = { faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
+		trigger = { NOT = { var:oumma_madhhab ?= flag:hanbali } faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
 		set_variable = { name = oumma_madhhab value = flag:hanbali }
 		add_character_modifier = { modifier = oumma_madhhab_hanbali_modifier }
 		ai_chance = {
@@ -355,7 +355,7 @@ oumma_mech.0601 = {
 	}
 	option = {
 		name = oumma_mech.0601.jafari
-		trigger = { faith = { has_doctrine = muhammad_succession_shia_doctrine } }
+		trigger = { NOT = { var:oumma_madhhab ?= flag:jafari } faith = { has_doctrine = muhammad_succession_shia_doctrine } }
 		set_variable = { name = oumma_madhhab value = flag:jafari }
 		add_character_modifier = { modifier = oumma_madhhab_jafari_modifier }
 		ai_chance = { base = 10 }
