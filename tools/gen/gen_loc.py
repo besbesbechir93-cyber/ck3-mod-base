@@ -173,6 +173,10 @@ t("decision_group_type_oumma_debug", "Oumma : tests", "Ummah: tests")
 
 # Décisions
 D = {
+    "view_state": ("Consulter l'état de l'Oumma", "Review the State of the Ummah",
+                   "Affiche l'Unité de l'Oumma, la légitimité du calife, votre Rayonnement et la stabilité des six fronts.",
+                   "Shows the Unity of the Ummah, the caliph's legitimacy, your Radiance and the stability of the six fronts.",
+                   "Voir", "View"),
     "aid_front": ("Aider un autre front", "Aid another front",
                   "Votre Rayonnement vous permet d'envoyer or et hommes sur un front en difficulté.",
                   "Your Radiance lets you send gold and men to a front in trouble.",
@@ -201,8 +205,8 @@ D = {
                    "Dedicate land to a pious endowment: a mosque, madrasa or hospital. It yields piety every year, more or less depending on the front's phase.",
                    "Bâtir pour Dieu et pour les siens", "Build for God and for your people"),
     "open_mamluk_market": ("Ouvrir le marché des mamelouks", "Open the Mamluk Market",
-                           "Achetez de jeunes esclaves-soldats et formez-les au combat. Ils vous seront loyaux… tant que vous les traitez bien. Le prix dépend de la phase du front.",
-                           "Buy young slave-soldiers and train them for war. They will be loyal… as long as you treat them well. The price depends on the front's phase.",
+                           "Achetez de jeunes esclaves-soldats et formez-les au combat. Ils vous seront loyaux… tant que vous les traitez bien. Le prix d'ouverture dépend de la phase du front.",
+                           "Buy young slave-soldiers and train them for war. They will be loyal… as long as you treat them well. The opening price depends on the front's phase.",
                            "Former une garde d'élite", "Train an elite guard"),
     "reward_mamluks": ("Récompenser les mamelouks", "Reward the Mamluks",
                        "Une distribution d'or rappelle à vos mamelouks à qui ils doivent tout.",
@@ -416,6 +420,13 @@ for f, (fr, en, _, _) in FRONTS.items():
 t("oumma_test.0120.t", "Test : tableau de bord", "Test: Dashboard")
 t("oumma_test.0120.desc", TB_FR, TB_EN)
 t("oumma_test.0120.a", "Fermer", "Close")
+t("oumma_sit.0200.t", "L'état de l'Oumma", "The State of the Ummah")
+t("oumma_sit.0200.desc", TB_FR, TB_EN)
+t("oumma_sit.0200.a", "Fermer", "Close")
+RAY_FR = "Votre Rayonnement : #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#! / #V [GetPlayer.MakeScope.ScriptValue('{}')|0]#! requis"
+RAY_EN = "Your Radiance: #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#! / #V [GetPlayer.MakeScope.ScriptValue('{}')|0]#! required"
+for k, v in [("aid", "oumma_aid_cost"), ("patron", "oumma_patron_cost"), ("arbitration", "oumma_arbitration_cost")]:
+    t(f"oumma_rayonnement_needed_{k}_tt", RAY_FR.format(v), RAY_EN.format(v))
 
 
 def esc(s):

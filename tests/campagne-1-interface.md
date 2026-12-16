@@ -11,7 +11,7 @@ Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou
 
 | # | Action | Résultat attendu |
 |---|---|---|
-| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.2.1. |
+| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.2.2. |
 | 0.2 | Ajouter `-debug_mode` aux options de lancement Steam (clic droit sur CK3 > Propriétés > Options de lancement). | Le jeu affiche « Debug mode » en haut à gauche. |
 | 0.3 | Avant de lancer, supprimer `Documents/Paradox Interactive/Crusader Kings III/logs/error.log`. | Le fichier sera recréé propre. |
 | 0.4 | Lancer le jeu jusqu'au menu principal. Ouvrir `logs/error.log` et chercher `oumma`. | **Aucune ligne** contenant `oumma`. Sinon : KO, m'envoyer le fichier. |
@@ -26,7 +26,7 @@ Nouvelle partie > départ **867** > Règles de partie > onglet **Saveur**.
 | 1.2 | Survoler chaque règle et chaque option. | Une description lisible, en français, sans clé brute (ex. `setting_oumma_…`). |
 | 1.3 | Valeurs par défaut. | Activée, Fusionnées, Normale, Activées, Activée, journal **Désactivé**. |
 
-Laisser les valeurs par défaut. Jouer **un émir abbasside ou un duc de la région** (ex. le calife abbasside à Bagdad), pour voir les décisions de rang élevé.
+Laisser les valeurs par défaut. Jouer **le calife abbasside à Bagdad** (rang royaume ou plus) : « Devenir Protecteur » exige le rang royaume, et un émir ne peut pas tester 3.6 et 3.7.
 
 ## 2. Fenêtre de situation (15 min)
 
@@ -34,12 +34,12 @@ Laisser les valeurs par défaut. Jouer **un émir abbasside ou un duc de la rég
 |---|---|---|
 | 2.1 | Ouvrir la liste des situations (bouton en haut à droite / menu Situations). | « Le destin de l'Oumma » est listé. Les luttes ibérique et perse **n'y sont pas** (fusionnées). |
 | 2.2 | Ouvrir la situation. | Titre, icône de phase et description en français. Pas de texte rouge ni de clé brute. |
-| 2.3 | Lire la description. | Des **chiffres** s'affichent pour Unité, Années d'Oumma unie, Légitimité du calife, votre Rayonnement, et la stabilité des 6 fronts (pas `0` partout, pas de `[...]`). |
+| 2.3 | Décisions > **Consulter l'état de l'Oumma**. | Une fenêtre affiche des **chiffres** pour Unité, années unies, légitimité du calife, votre Rayonnement et la stabilité des 6 fronts (pas de `[...]`). |
 | 2.4 | Onglet des sous-régions. | 6 fronts : Ibérie, Maghreb, Égypte et Levant, Anatolie et Caucase, Irak et Arabie, Iran, chacun avec sa phase. En 867 attendu : Irak et Levant plutôt en Califat ou Fragmentation selon la stabilité. |
 | 2.5 | Survoler chaque phase et ses paramètres. | Nom et description de la phase, et une ligne par paramètre (`situation_parameter_…` traduit). |
 | 2.6 | Onglet des participants. | Groupes : Hégémon, Calife, Sultans, Émirs, Protecteurs, Communautés protégées, Byzance, Chrétiens, Envahisseurs. Votre personnage est dans le bon groupe. |
 | 2.7 | Survoler un groupe. | Les modificateurs de la phase en cours s'affichent (politique, foi, guerre, terres). |
-| 2.8 | Mode carte « sous-régions » depuis la situation. | Les 6 fronts colorés. **Vérifier les frontières** : Sicile et Calabre dans le Maghreb, Géorgie/Arménie/Shirvan en Anatolie, Yémen en Irak et Arabie. Capture d'écran de la carte entière. |
+| 2.8 | Fenêtre de la situation ouverte : la carte doit colorer les 6 fronts (orange, jaune, vert, violet, rouge, bleu). Si rien ne change, essayer le bouton de mode carte de la situation. | Les 6 fronts colorés. **Vérifier les frontières** : Sicile et Calabre dans le Maghreb, Géorgie/Arménie/Shirvan en Anatolie, Yémen en Irak et Arabie. Capture d'écran de la carte entière. |
 
 ## 3. Décisions (20 min)
 
@@ -50,10 +50,10 @@ Ouvrir le menu Décisions.
 | 3.1 | Groupe « Décisions de l'Oumma ». | Le groupe apparaît en gros boutons. |
 | 3.2 | Pour chaque décision visible : survoler, lire coût, conditions, effets. | Textes FR complets, image présente, coûts chiffrés. Liste : Aider un autre front, Devenir Protecteur d'un front, Renoncer à la protection, Arbitrer entre musulmans, Fonder Dar al-Islam par l'unité, Reconnaître le calife, Fonder un waqf, Ouvrir le marché des mamelouks, Récompenser les mamelouks, Financer la caravane du hajj, Inviter un savant, Accorder la charte de la dhimma, Appliquer strictement la dhimma, Choisir une école juridique, Protéger les caravanes, Demander une fatwa. |
 | 3.3 | Groupe « Oumma : tests » (visible car `-debug_mode`). Prendre **Test : ressources**. | Or, prestige et piété ajoutés. |
-| 3.4 | **Test : +50 Rayonnement** deux fois, puis rouvrir la situation. | Votre Rayonnement affiché passe à 100 (plafond). |
+| 3.4 | **Test : +50 Rayonnement** deux fois, puis **Consulter l'état de l'Oumma**. | Votre Rayonnement affiché passe à 100 (plafond). Il apparaît aussi dans les conditions de « Aider un autre front » (« Votre Rayonnement : 100 / 25 requis »). |
 | 3.5 | Prendre **Aider un autre front**. | Un événement s'ouvre avec 6 choix de front + « aucun ». Choisir l'Ibérie. Rayonnement baisse de 25. |
 | 3.6 | Prendre **Devenir Protecteur d'un front**, choisir le Maghreb. | Événement de choix, puis vous apparaissez dans le groupe **Protecteurs** de la situation (onglet participants). *Point de faisabilité F6 : si vous n'y êtes pas, KO à me signaler.* |
-| 3.7 | **Renoncer à la protection**. | Vous quittez le groupe Protecteurs. |
+| 3.7 | Après 3.6 seulement (la décision n'apparaît que si vous êtes Protecteur) : prendre **Renoncer à la protection**. | Vous quittez le groupe Protecteurs, et « Devenir Protecteur » réapparaît. |
 | 3.8 | **Fonder un waqf**, **Inviter un savant**, **Choisir une école juridique**, **Demander une fatwa**, **Financer la caravane du hajj**, **Protéger les caravanes**. | Chaque fois : coût payé, modificateur visible sur le personnage ou le comté (survol = texte FR), savant arrivé à la cour avec ses traits. |
 | 3.9 | **Ouvrir le marché des mamelouks**. | Puis voir 4.3. |
 

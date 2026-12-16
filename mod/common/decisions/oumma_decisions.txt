@@ -4,6 +4,20 @@
 # Rayonnement entre fronts (SIT-07)
 #################################################
 
+oumma_view_state_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 95
+	ai_check_interval = 0
+	is_shown = {
+		is_ai = no
+		oumma_situation_active_trigger = yes
+	}
+	is_valid = { always = yes }
+	effect = { trigger_event = oumma_sit.0200 }
+	ai_will_do = { base = 0 }
+}
+
 oumma_aid_front_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
 	decision_group_type = oumma
@@ -17,7 +31,10 @@ oumma_aid_front_decision = {
 		highest_held_title_tier >= tier_duchy
 	}
 	is_valid = {
-		oumma_rayonnement >= oumma_aid_cost
+		custom_tooltip = {
+			text = oumma_rayonnement_needed_aid_tt
+			oumma_rayonnement >= oumma_aid_cost
+		}
 		gold >= 100
 		custom_tooltip = {
 			text = oumma_aid_front_needs_target_tt
@@ -58,7 +75,10 @@ oumma_become_patron_decision = {
 		NOT = { has_variable = oumma_patron_front }
 	}
 	is_valid = {
-		oumma_rayonnement >= oumma_patron_cost
+		custom_tooltip = {
+			text = oumma_rayonnement_needed_patron_tt
+			oumma_rayonnement >= oumma_patron_cost
+		}
 		is_independent_ruler = yes
 	}
 	is_valid_showing_failures_only = {
@@ -103,7 +123,10 @@ oumma_arbitrate_front_decision = {
 		highest_held_title_tier >= tier_duchy
 	}
 	is_valid = {
-		oumma_rayonnement >= oumma_arbitration_cost
+		custom_tooltip = {
+			text = oumma_rayonnement_needed_arbitration_tt
+			oumma_rayonnement >= oumma_arbitration_cost
+		}
 		piety >= 100
 		custom_tooltip = {
 			text = oumma_arbitrate_needs_civil_war_tt

@@ -8,7 +8,7 @@ debug_log écrit des chaînes fixes dans logs/debug.log : les valeurs sont donc 
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-V = "0.2.1"
+V = "0.2.2"
 FRONTS = ["iberia", "maghreb", "levant", "anatolia", "iraq", "iran"]
 PHASES = ["caliphate", "coexistence", "fragmentation", "sultans", "crisis", "renewal"]
 

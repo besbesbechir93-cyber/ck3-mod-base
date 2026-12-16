@@ -305,3 +305,16 @@ oumma_sit.0110 = {
 		}
 	}
 }
+
+# Tableau de l'état de l'Oumma (décision « Consulter l'état de l'Oumma »)
+oumma_sit.0200 = {
+	type = character_event
+	title = oumma_sit.0200.t
+	desc = oumma_sit.0200.desc
+	theme = realm
+	left_portrait = { character = root animation = personality_rational }
+	immediate = {
+		situation:oumma_situation ?= { oumma_mirror_globals_effect = yes }
+	}
+	option = { name = oumma_sit.0200.a }
+}

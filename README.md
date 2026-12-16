@@ -31,7 +31,7 @@ Aucun. Tout le contenu est dans `mod/` ; les luttes vanilla sont arrêtées au d
 
 ## État
 
-Version 0.2.1 : tout le contenu est codé ; le premier chargement en jeu a révélé des erreurs de lecture corrigées en 0.2.1. Les campagnes de test restent à faire. Deux campagnes de test :
+Version 0.2.2 : tout le contenu est codé ; le premier chargement en jeu a révélé des erreurs de lecture corrigées en 0.2.1. Les campagnes de test restent à faire. Deux campagnes de test :
 
 - [Campagne 1 : interface et affichage](tests/campagne-1-interface.md)
 - [Campagne 2 : mécaniques en mode observateur](tests/campagne-2-observateur.md), analysée par `tools/test/analyze_observer_log.py`

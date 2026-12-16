@@ -103,15 +103,15 @@ EFFECTS = {
 GROUPS = """
 	participant_groups = {
 		oumma_group_hegemon = {
-			map_color = { 0.95 0.80 0.25 }
+			map_color = { 242 204 64 }
 			is_character_valid = { has_title = title:h_dar_al_islam }
 		}
 		oumma_group_caliph = {
-			map_color = { 0.10 0.55 0.30 }
+			map_color = { 26 140 76 }
 			is_character_valid = { oumma_is_caliph_trigger = yes }
 		}
 		oumma_group_sultans = {
-			map_color = { 0.20 0.70 0.40 }
+			map_color = { 51 178 102 }
 			is_character_valid = {
 				oumma_is_muslim_trigger = yes
 				is_independent_ruler = yes
@@ -119,14 +119,14 @@ GROUPS = """
 			}
 		}
 		oumma_group_emirs = {
-			map_color = { 0.45 0.80 0.50 }
+			map_color = { 115 204 128 }
 			is_character_valid = {
 				oumma_is_muslim_trigger = yes
 				highest_held_title_tier >= tier_county
 			}
 		}
 		oumma_group_patrons = {
-			map_color = { 0.55 0.90 0.75 }
+			map_color = { 140 230 191 }
 			auto_add_rulers = no
 			auto_add_landless_rulers = no
 			require_realm_in_sub_region = no
@@ -136,7 +136,7 @@ GROUPS = """
 			}
 		}
 		oumma_group_protected = {
-			map_color = { 0.70 0.60 0.85 }
+			map_color = { 178 153 217 }
 			is_character_valid = {
 				oumma_is_muslim_trigger = no
 				highest_held_title_tier >= tier_county
@@ -144,33 +144,33 @@ GROUPS = """
 			}
 		}
 		oumma_group_byzantium = {
-			map_color = { 0.55 0.15 0.55 }
+			map_color = { 140 38 140 }
 			is_character_valid = {
 				highest_held_title_tier >= tier_county
 				top_liege = { has_title = title:e_byzantium }
 			}
 		}
 		oumma_group_christians = {
-			map_color = { 0.20 0.35 0.80 }
+			map_color = { 51 89 204 }
 			is_character_valid = {
 				highest_held_title_tier >= tier_county
 				has_religion = religion:christianity_religion
 			}
 		}
 		oumma_group_interlopers = {
-			map_color = { 0.55 0.55 0.55 }
+			map_color = { 140 140 140 }
 			is_character_valid = { highest_held_title_tier >= tier_county }
 		}
 	}
 """
 
 FRONTS = [
-    ("oumma_front_iberia", "oumma_region_iberia", "{ 0.80 0.55 0.20 }"),
-    ("oumma_front_maghreb", "oumma_region_maghreb", "{ 0.85 0.75 0.35 }"),
-    ("oumma_front_levant", "oumma_region_levant", "{ 0.30 0.65 0.35 }"),
-    ("oumma_front_anatolia", "oumma_region_anatolia", "{ 0.55 0.25 0.55 }"),
-    ("oumma_front_iraq", "oumma_region_iraq", "{ 0.15 0.45 0.30 }"),
-    ("oumma_front_iran", "oumma_region_iran", "{ 0.20 0.50 0.65 }"),
+    ("oumma_front_iberia", "oumma_region_iberia", "{ 230 120 30 }"),
+    ("oumma_front_maghreb", "oumma_region_maghreb", "{ 240 210 60 }"),
+    ("oumma_front_levant", "oumma_region_levant", "{ 60 170 80 }"),
+    ("oumma_front_anatolia", "oumma_region_anatolia", "{ 150 60 170 }"),
+    ("oumma_front_iraq", "oumma_region_iraq", "{ 200 40 40 }"),
+    ("oumma_front_iran", "oumma_region_iran", "{ 40 110 210 }"),
 ]
 
 
