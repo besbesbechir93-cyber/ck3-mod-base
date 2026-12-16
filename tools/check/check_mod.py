@@ -106,6 +106,8 @@ def main():
             mm = re.search(r"= \{\s*([A-Z][A-Z_0-9]*) = \{", line)
             if mm and mm.group(1) not in ("AND", "OR", "NOT", "NOR", "NAND"):
                 errors.append(f"argument de macro avec accolades (illisible par le moteur) : {os.path.relpath(p, ROOT)} ligne {ln}")
+            if re.match(r"\s*location = ", line) and re.match(r"\s*employer = ", t.split("\n")[ln] if ln < len(t.split("\n")) else ""):
+                errors.append(f"create_character : location et employer ensemble sont refusés : {os.path.relpath(p, ROOT)} ligne {ln}")
             m = re.search(r"buy_cost = \{ gold = ([A-Za-z_]\w*)", line)
             consts = set(re.findall(r"^(\w+) = -?[\d.]+\s*$", read(os.path.join(MOD, "common", "script_values", "oumma_values.txt")), re.M))
             if m and "men_at_arms_types" in p and m.group(1) not in consts:
