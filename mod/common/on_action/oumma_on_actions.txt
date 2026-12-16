@@ -38,9 +38,10 @@ oumma_on_game_start = {
 
 oumma_yearly_global = {
 	effect = {
+		# Le calife vivant est indépendant de la situation (ses catalyseurs sont ignorés si elle est absente).
+		oumma_caliph_yearly_effect = yes
 		if = {
 			limit = { oumma_situation_active_trigger = yes }
-			oumma_caliph_yearly_effect = yes
 			oumma_invasion_yearly_effect = yes
 		}
 	}

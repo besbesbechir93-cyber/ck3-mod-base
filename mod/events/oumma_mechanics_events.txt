@@ -92,8 +92,22 @@ oumma_mech.0101 = {
 #################################################
 oumma_mech.0201 = {
 	hidden = yes
-	trigger = { has_variable = oumma_mamluk_market }
+	trigger = {
+		OR = {
+			has_variable = oumma_mamluk_market
+			# Régiments hérités ou reçus sans avoir ouvert le marché
+			number_maa_regiments_of_type = { target = oumma_mamluks value > 0 }
+		}
+	}
 	immediate = {
+		if = {
+			limit = { NOT = { has_variable = oumma_mamluk_market } }
+			set_variable = { name = oumma_mamluk_market value = yes }
+		}
+		if = {
+			limit = { NOT = { has_variable = oumma_mamluk_loyalty } }
+			set_variable = { name = oumma_mamluk_loyalty value = 50 }
+		}
 		change_variable = { name = oumma_mamluk_loyalty add = -5 }
 		if = {
 			limit = { gold >= 500 }

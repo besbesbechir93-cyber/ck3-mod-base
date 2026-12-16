@@ -20,6 +20,14 @@ oumma_game_start_effect = {
 			set_global_variable = { name = oumma_struggles_merged value = yes }
 		}
 	}
+	else = {
+		# Situation désactivée : les mécaniques indépendantes (calife vivant, waqfs, mamelouks, dhimmis) tournent quand même.
+		set_global_variable = { name = oumma_caliph_legitimacy value = 50 }
+		set_global_variable = { name = oumma_waqfs_total value = 0 }
+		set_global_variable = { name = oumma_mamluk_revolts value = 0 }
+		set_global_variable = { name = oumma_dhimmi_unrests value = 0 }
+		set_global_variable = { name = oumma_invasions_count value = 0 }
+	}
 }
 
 # root = situation
@@ -130,6 +138,8 @@ oumma_front_yearly_effect = {
 		}
 	}
 	# Catalyseurs du bilan
+	# Usure de phase : chaque année, des points vers la phase suivante naturelle (seule cible de ce catalyseur).
+	trigger_sub_region_catalyst = oumma_catalyst_phase_fatigue
 	if = {
 		limit = { oumma_front_stability <= 15 }
 		trigger_sub_region_catalyst = oumma_catalyst_front_collapse
