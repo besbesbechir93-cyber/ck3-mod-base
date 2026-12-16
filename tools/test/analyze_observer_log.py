@@ -16,6 +16,7 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "gen"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # copie autonome : fronts.py à côté
 from fronts import FRONTS as _TABLE  # noqa: E402
 
 # Fronts de base : toujours éveillés, donc toujours journalisés. Les fronts réveillés sont listés à part.
