@@ -1,6 +1,6 @@
 # Campagne de test 1 : interface et affichage
 
-**Mod :** Le Destin de l'Oumma v0.2.1 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
+**Mod :** Le Destin de l'Oumma v0.2.2 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
 **But :** vérifier que tout ce que le joueur voit s'affiche correctement (fenêtres, textes FR et EN, carte, décisions, postes, régiment, événements), sans encore juger l'équilibre.
 
 Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou **Bloqué**. Renvoyez-moi le tableau de la fin et le fichier `error.log`.
