@@ -1,0 +1,363 @@
+﻿namespace = oumma_mech
+
+# Le Destin de l'Oumma : événements des mécaniques (module B).
+
+#################################################
+# Revenus annuels : waqfs, oulémas, cadis, commerce (WAQ, ULE, CAD, COM)
+#################################################
+oumma_mech.0001 = {
+	hidden = yes
+	trigger = { oumma_muslim_ruler_trigger = yes }
+	immediate = {
+		if = {
+			limit = { oumma_waqf_yearly_piety > 0 }
+			add_piety = oumma_waqf_yearly_piety
+		}
+		if = {
+			limit = { oumma_ulema_yearly_piety > 0 }
+			add_piety = oumma_ulema_yearly_piety
+		}
+		if = {
+			limit = { oumma_cadi_yearly_authority > 0 }
+			add_prestige = oumma_cadi_yearly_authority
+			if = {
+				limit = { exists = capital_county }
+				capital_county = { change_county_control = oumma_cadi_yearly_authority }
+			}
+		}
+		if = {
+			limit = { oumma_trade_yearly_gold > 0 }
+			add_gold = oumma_trade_yearly_gold
+			if = {
+				limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+				random = {
+					chance = 25
+					oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_trade_flourish }
+					capital_county = {
+						if = {
+							limit = { NOT = { has_county_modifier = oumma_trade_boom_modifier } }
+							add_county_modifier = { modifier = oumma_trade_boom_modifier years = 5 }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+#################################################
+# Fatwa (ULE-01)
+#################################################
+oumma_mech.0101 = {
+	type = character_event
+	title = oumma_mech.0101.t
+	desc = oumma_mech.0101.desc
+	theme = faith
+	left_portrait = { character = root animation = personality_zealous }
+	right_portrait = {
+		character = scope:oumma_mufti
+		animation = prayer
+	}
+	immediate = {
+		random_court_position_holder = {
+			type = oumma_mufti_court_position
+			save_scope_as = oumma_mufti
+		}
+	}
+	option = {
+		name = oumma_mech.0101.a
+		add_character_modifier = { modifier = oumma_fatwa_jihad_modifier years = 5 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 40 is_at_war = yes }
+		}
+	}
+	option = {
+		name = oumma_mech.0101.b
+		add_character_modifier = { modifier = oumma_fatwa_legitimacy_modifier years = 5 }
+		ai_chance = { base = 20 }
+	}
+	option = {
+		name = oumma_mech.0101.c
+		add_character_modifier = { modifier = oumma_fatwa_orthodoxy_modifier years = 5 }
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 ai_zeal >= 25 }
+		}
+	}
+}
+
+#################################################
+# Mamelouks : loyauté (MAM-01)
+#################################################
+oumma_mech.0201 = {
+	hidden = yes
+	trigger = {
+		OR = {
+			has_variable = oumma_mamluk_market
+			# Régiments hérités ou reçus sans avoir ouvert le marché
+			number_maa_regiments_of_type = { target = oumma_mamluks value > 0 }
+		}
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { has_variable = oumma_mamluk_market } }
+			set_variable = { name = oumma_mamluk_market value = yes }
+		}
+		if = {
+			limit = { NOT = { has_variable = oumma_mamluk_loyalty } }
+			set_variable = { name = oumma_mamluk_loyalty value = 50 }
+		}
+		change_variable = { name = oumma_mamluk_loyalty add = -5 }
+		if = {
+			limit = { gold >= 500 }
+			change_variable = { name = oumma_mamluk_loyalty add = 3 }
+		}
+		if = {
+			limit = { is_at_war = yes }
+			change_variable = { name = oumma_mamluk_loyalty add = 2 }
+		}
+		clamp_variable = { name = oumma_mamluk_loyalty min = 0 max = 100 }
+		if = {
+			limit = { var:oumma_mamluk_loyalty >= 80 }
+			add_character_modifier = { modifier = oumma_mamluk_loyal_modifier years = 1 }
+		}
+		else_if = {
+			limit = { var:oumma_mamluk_loyalty < 25 }
+			random = {
+				chance = 30
+				trigger_event = oumma_mech.0202
+			}
+		}
+	}
+}
+
+oumma_mech.0202 = {
+	type = character_event
+	title = oumma_mech.0202.t
+	desc = oumma_mech.0202.desc
+	theme = martial
+	left_portrait = { character = root animation = worry }
+	option = {
+		name = oumma_mech.0202.a
+		trigger = { gold >= 150 }
+		remove_short_term_gold = 150
+		change_variable = { name = oumma_mamluk_loyalty add = 30 }
+		clamp_variable = { name = oumma_mamluk_loyalty min = 0 max = 100 }
+		ai_chance = { base = 70 }
+	}
+	option = {
+		name = oumma_mech.0202.b
+		add_character_modifier = { modifier = oumma_mamluk_mutiny_modifier years = 5 }
+		add_prestige = -150
+		oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_mamluk_revolt }
+		change_global_variable = { name = oumma_mamluk_revolts add = 1 }
+		ai_chance = { base = 30 }
+	}
+}
+
+#################################################
+# Califat contesté (CAL-01)
+#################################################
+oumma_mech.0301 = {
+	type = character_event
+	title = oumma_mech.0301.t
+	desc = oumma_mech.0301.desc
+	theme = faith
+	left_portrait = { character = root animation = worry }
+	option = {
+		name = oumma_mech.0301.a
+		add_prestige = -200
+		change_variable = { name = oumma_caliph_legitimacy add = 10 }
+		clamp_variable = { name = oumma_caliph_legitimacy min = 0 max = 100 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_mech.0301.b
+		trigger = { piety >= 200 }
+		add_piety = -200
+		random_list = {
+			60 = {
+				change_variable = { name = oumma_caliph_legitimacy add = 25 }
+				clamp_variable = { name = oumma_caliph_legitimacy min = 0 max = 100 }
+			}
+			40 = {
+				add_character_modifier = { modifier = oumma_caliph_contested_modifier years = 5 }
+			}
+		}
+		ai_chance = {
+			base = 30
+			modifier = { add = 30 ai_boldness >= 25 }
+		}
+	}
+}
+
+#################################################
+# Dhimmis : tensions (DHI-01)
+#################################################
+oumma_mech.0401 = {
+	hidden = yes
+	trigger = {
+		any_held_title = {
+			tier = tier_county
+			NOT = { faith.religion = religion:islam_religion }
+			NOT = { has_county_modifier = oumma_dhimmi_unrest_modifier }
+		}
+	}
+	immediate = {
+		random = {
+			chance = oumma_dhimmi_tension_chance
+			random_held_title = {
+				limit = {
+					tier = tier_county
+					NOT = { faith.religion = religion:islam_religion }
+					NOT = { has_county_modifier = oumma_dhimmi_unrest_modifier }
+				}
+				save_scope_as = oumma_unrest_county
+			}
+			scope:oumma_unrest_county = {
+				add_county_modifier = { modifier = oumma_dhimmi_unrest_modifier years = 5 }
+			}
+			oumma_county_catalyst_effect = { COUNTY = scope:oumma_unrest_county CATALYST = oumma_catalyst_dhimmi_unrest }
+			change_global_variable = { name = oumma_dhimmi_unrests add = 1 }
+			trigger_event = oumma_mech.0402
+		}
+	}
+}
+
+oumma_mech.0402 = {
+	type = character_event
+	title = oumma_mech.0402.t
+	desc = oumma_mech.0402.desc
+	theme = faith
+	left_portrait = { character = root animation = thinking }
+	option = {
+		name = oumma_mech.0402.a
+		trigger = { gold >= 50 }
+		remove_short_term_gold = 50
+		scope:oumma_unrest_county = { remove_county_modifier = oumma_dhimmi_unrest_modifier }
+		ai_chance = {
+			base = 50
+			modifier = { add = 30 ai_compassion >= 25 }
+		}
+	}
+	option = {
+		name = oumma_mech.0402.b
+		add_dread = 5
+		add_piety = 20
+		ai_chance = {
+			base = 30
+			modifier = { add = 30 ai_zeal >= 25 }
+		}
+	}
+}
+
+#################################################
+# Invasion des steppes (INV-01)
+#################################################
+oumma_mech.0501 = {
+	type = character_event
+	title = oumma_mech.0501.t
+	desc = oumma_mech.0501.desc
+	theme = war
+	left_portrait = { character = root animation = fear }
+	option = {
+		name = oumma_mech.0501.a
+		trigger = { gold >= 100 }
+		remove_short_term_gold = 100
+		add_character_modifier = { modifier = oumma_steppe_tribute_modifier years = 5 }
+		ai_chance = {
+			base = 50
+			modifier = { add = 30 ai_boldness <= -25 }
+		}
+	}
+	option = {
+		name = oumma_mech.0501.b
+		random_list = {
+			50 = {
+				add_character_modifier = { modifier = oumma_steppe_victory_modifier years = 10 }
+				add_prestige = 200
+			}
+			50 = {
+				add_prestige = -100
+				capital_county = {
+					if = {
+						limit = { NOT = { has_county_modifier = oumma_steppe_devastation_modifier } }
+						add_county_modifier = { modifier = oumma_steppe_devastation_modifier years = 10 }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { add = 30 ai_boldness >= 25 }
+		}
+	}
+}
+
+#################################################
+# Choix de l'école juridique (ECO-01)
+#################################################
+oumma_mech.0601 = {
+	type = character_event
+	title = oumma_mech.0601.t
+	desc = oumma_mech.0601.desc
+	theme = learning
+	left_portrait = { character = root animation = thinking }
+	immediate = {
+		remove_character_modifier = oumma_madhhab_hanafi_modifier
+		remove_character_modifier = oumma_madhhab_maliki_modifier
+		remove_character_modifier = oumma_madhhab_shafii_modifier
+		remove_character_modifier = oumma_madhhab_hanbali_modifier
+		remove_character_modifier = oumma_madhhab_jafari_modifier
+	}
+	option = {
+		name = oumma_mech.0601.hanafi
+		trigger = { faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
+		set_variable = { name = oumma_madhhab value = flag:hanafi }
+		add_character_modifier = { modifier = oumma_madhhab_hanafi_modifier }
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_iran } }
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_anatolia } }
+		}
+	}
+	option = {
+		name = oumma_mech.0601.maliki
+		trigger = { faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
+		set_variable = { name = oumma_madhhab value = flag:maliki }
+		add_character_modifier = { modifier = oumma_madhhab_maliki_modifier }
+		ai_chance = {
+			base = 10
+			modifier = { add = 30 capital_province = { geographical_region = oumma_region_maghreb } }
+			modifier = { add = 30 capital_province = { geographical_region = oumma_region_iberia } }
+		}
+	}
+	option = {
+		name = oumma_mech.0601.shafii
+		trigger = { faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
+		set_variable = { name = oumma_madhhab value = flag:shafii }
+		add_character_modifier = { modifier = oumma_madhhab_shafii_modifier }
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_levant } }
+		}
+	}
+	option = {
+		name = oumma_mech.0601.hanbali
+		trigger = { faith = { NOT = { has_doctrine = muhammad_succession_shia_doctrine } } }
+		set_variable = { name = oumma_madhhab value = flag:hanbali }
+		add_character_modifier = { modifier = oumma_madhhab_hanbali_modifier }
+		ai_chance = {
+			base = 5
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_iraq } }
+		}
+	}
+	option = {
+		name = oumma_mech.0601.jafari
+		trigger = { faith = { has_doctrine = muhammad_succession_shia_doctrine } }
+		set_variable = { name = oumma_madhhab value = flag:jafari }
+		add_character_modifier = { modifier = oumma_madhhab_jafari_modifier }
+		ai_chance = { base = 10 }
+	}
+}

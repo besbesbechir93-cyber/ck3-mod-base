@@ -1,0 +1,174 @@
+﻿# Le Destin de l'Oumma : modificateurs.
+
+############ Situation et Rayonnement
+oumma_protector_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.5
+	diplomacy = 1
+}
+
+oumma_united_oumma_modifier = {
+	icon = piety_positive
+	monthly_piety_gain_mult = 0.1
+	vassal_opinion = 5
+}
+
+oumma_arbiter_modifier = {
+	icon = diplomacy_positive
+	general_opinion = 5
+	monthly_prestige = 0.3
+}
+
+############ Califat vivant (CAL-01)
+oumma_caliph_revered_modifier = {
+	icon = piety_positive
+	monthly_piety = 1
+	religious_vassal_opinion = 10
+	general_opinion = 5
+}
+
+oumma_caliph_contested_modifier = {
+	icon = piety_negative
+	religious_vassal_opinion = -10
+	vassal_opinion = -5
+}
+
+oumma_recognized_caliph_modifier = {
+	icon = piety_positive
+	monthly_piety_gain_mult = 0.05
+	clergy_opinion = 5
+}
+
+############ Waqfs (WAQ-01)
+oumma_waqf_modifier = {
+	icon = county_modifier_prosperity_positive
+	prosperity_growth_factor = 0.2
+	popular_opinion_add = 5
+	religious_tax_mult = 0.1
+}
+
+############ Mamelouks (MAM-01)
+oumma_mamluk_mutiny_modifier = {
+	icon = martial_negative
+	men_at_arms_maintenance = 0.2
+	vassal_opinion = -5
+}
+
+oumma_mamluk_loyal_modifier = {
+	icon = martial_positive
+	knight_effectiveness_mult = 0.1
+}
+
+############ Hajj et savants (HAJ-01)
+oumma_hajj_patron_modifier = {
+	icon = piety_positive
+	monthly_piety_gain_mult = 0.1
+	monthly_prestige_gain_mult = 0.05
+}
+
+oumma_scholar_patron_modifier = {
+	icon = learning_positive
+	learning = 2
+	monthly_lifestyle_xp_gain_mult = 0.1
+}
+
+############ Dhimmis (DHI-01)
+oumma_dhimma_charter_modifier = {
+	icon = social_positive
+	different_faith_opinion = 10
+	domain_tax_different_faith_mult = 0.1
+}
+
+oumma_dhimma_strict_modifier = {
+	icon = piety_positive
+	faith_conversion_piety_cost_mult = -0.2
+	different_faith_opinion = -15
+}
+
+oumma_dhimmi_unrest_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -15
+	all_tax_mult = -0.1
+}
+
+############ Écoles juridiques (ECO-01)
+oumma_madhhab_hanafi_modifier = {
+	icon = stewardship_positive
+	stewardship = 1
+	domain_tax_mult = 0.05
+}
+
+oumma_madhhab_maliki_modifier = {
+	icon = social_positive
+	vassal_opinion = 5
+	popular_opinion_add = 3
+}
+
+oumma_madhhab_shafii_modifier = {
+	icon = learning_positive
+	learning = 1
+	monthly_piety_gain_mult = 0.05
+}
+
+oumma_madhhab_hanbali_modifier = {
+	icon = piety_positive
+	monthly_piety_gain_mult = 0.1
+	different_faith_opinion = -5
+}
+
+oumma_madhhab_jafari_modifier = {
+	icon = learning_positive
+	learning = 1
+	clergy_opinion = 5
+}
+
+############ Invasions (INV-01)
+oumma_steppe_devastation_modifier = {
+	icon = county_modifier_prosperity_negative
+	prosperity_growth_factor = -0.3
+	levy_size = -0.2
+	all_tax_mult = -0.2
+}
+
+oumma_steppe_tribute_modifier = {
+	icon = prestige_negative
+	monthly_prestige_gain_mult = -0.1
+}
+
+oumma_steppe_victory_modifier = {
+	icon = martial_positive
+	monthly_prestige = 1
+	levy_size = 0.05
+}
+
+############ Commerce (COM-01)
+oumma_caravan_protection_modifier = {
+	icon = trade_goods_positive
+	character_travel_safety = 10
+	monthly_income_mult = 0.03
+}
+
+oumma_trade_boom_modifier = {
+	icon = county_modifier_prosperity_positive
+	commerce_tax_mult = 0.15
+	trade_capacity_mult = 0.1
+}
+
+############ Fatwas (ULE-01)
+oumma_fatwa_jihad_modifier = {
+	icon = martial_positive
+	levy_size = 0.1
+	knight_effectiveness_mult = 0.1
+}
+
+oumma_fatwa_legitimacy_modifier = {
+	icon = social_positive
+	vassal_opinion = 10
+	legitimacy_gain_mult = 0.1
+}
+
+oumma_fatwa_orthodoxy_modifier = {
+	icon = piety_positive
+	faith_conversion_piety_cost_mult = -0.15
+	monthly_piety_gain_mult = 0.1
+}

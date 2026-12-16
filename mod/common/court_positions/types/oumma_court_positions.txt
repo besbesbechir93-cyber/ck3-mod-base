@@ -1,0 +1,264 @@
+﻿# Le Destin de l'Oumma : cadi de province (CAD-01) et grand mufti des oulémas (ULE-01).
+# Postes de cour natifs : portrait, nomination et révocation passent par la fenêtre de la cour du jeu.
+
+oumma_cadi_court_position = {
+	sort_order = 232
+	max_available_positions = 1
+	minimum_rank = duchy
+	skill = learning
+
+	court_position_asset = {
+		animation = holding_scrolls
+		background = "gfx/interface/illustrations/event_scenes/bp2_university_mena.dds"
+	}
+
+	opinion = {
+		value = ceremonial_court_position_opinion
+	}
+
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	aptitude = {
+		value = 1
+		add = {
+			value = learning
+			multiply = 2.5
+			max = 50
+			desc = court_position_skill_learning
+		}
+		if = {
+			limit = { has_trait = just }
+			add = { value = 15 desc = court_position_just_trait }
+		}
+		if = {
+			limit = { has_trait = honest }
+			add = { value = 15 desc = court_position_honest_trait }
+		}
+		if = {
+			limit = { has_trait = arbitrary }
+			add = { value = -10 desc = court_position_arbitrary_trait }
+		}
+		add = court_position_aptitude_low_penalty_value
+		add = general_aptitude_bonus
+	}
+
+	is_shown = {
+		oumma_is_muslim_trigger = yes
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		NOT = { government_has_flag = government_is_nomadic }
+	}
+
+	valid_position = {
+		oumma_is_muslim_trigger = yes
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			court_position_employee_shown_trigger = yes
+		}
+	}
+
+	valid_character = {
+		scope:employee = {
+			oumma_is_muslim_trigger = yes
+			is_adult = yes
+			learning >= 10
+		}
+	}
+
+	revoke_cost = {
+		prestige = {
+			value = minor_court_position_prestige_revoke_cost
+		}
+	}
+
+	salary = {
+		gold = {
+			value = minor_court_position_salary
+		}
+		round = no
+	}
+
+	received_salary = {
+		gold = {
+			value = minor_court_position_salary
+		}
+		round = no
+	}
+
+	base_employer_modifier = {
+	}
+
+	scaling_employer_modifiers = {
+		terrible = { vassal_opinion = 1 }
+		poor = { vassal_opinion = 2 }
+		average = { vassal_opinion = 3 monthly_prestige = 0.1 }
+		good = { vassal_opinion = 4 monthly_prestige = 0.2 }
+		excellent = { vassal_opinion = 5 monthly_prestige = 0.3 stewardship = 1 }
+	}
+
+	modifier = {
+		monthly_learning_lifestyle_xp_gain_mult = 0.1
+		monthly_piety_gain_mult = 0.05
+	}
+
+	on_court_position_received = {
+		basic_gained_court_position_effect = yes
+	}
+	on_court_position_revoked = {
+		basic_revoked_court_position_effect = yes
+	}
+	on_court_position_invalidated = {
+		basic_invalidated_court_position_effect = yes
+	}
+	on_court_position_vacated = {
+		court_position_vacated_event_effect = {
+			COURT_POSITION_TYPE = oumma_cadi_court_position
+		}
+	}
+
+	ai_position_score = {
+		value = 100
+		add = court_position_debt_considerations_value
+	}
+	ai_candidate_score = {
+		value = 50
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+	}
+}
+
+oumma_mufti_court_position = {
+	sort_order = 231
+	max_available_positions = 1
+	minimum_rank = duchy
+	skill = learning
+
+	court_position_asset = {
+		animation = personality_zealous
+		background = "gfx/interface/illustrations/event_scenes/fp4_study_physician_mena.dds"
+	}
+
+	opinion = {
+		value = ceremonial_court_position_opinion
+	}
+
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	aptitude = {
+		value = 1
+		add = {
+			value = learning
+			multiply = 2.5
+			max = 50
+			desc = court_position_skill_learning
+		}
+		if = {
+			limit = { has_trait = zealous }
+			add = { value = 15 desc = court_position_zealous_trait }
+		}
+		if = {
+			limit = { has_trait = erudite }
+			add = { value = 15 desc = court_position_erudite_trait }
+		}
+		if = {
+			limit = { has_trait = arbitrary }
+			add = { value = -10 desc = court_position_arbitrary_trait }
+		}
+		add = court_position_aptitude_low_penalty_value
+		add = general_aptitude_bonus
+	}
+
+	is_shown = {
+		oumma_is_muslim_trigger = yes
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		NOT = { government_has_flag = government_is_nomadic }
+	}
+
+	valid_position = {
+		oumma_is_muslim_trigger = yes
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			court_position_employee_shown_trigger = yes
+		}
+	}
+
+	valid_character = {
+		scope:employee = {
+			oumma_is_muslim_trigger = yes
+			is_adult = yes
+			learning >= 12
+		}
+	}
+
+	revoke_cost = {
+		prestige = {
+			value = minor_court_position_prestige_revoke_cost
+		}
+	}
+
+	salary = {
+		gold = {
+			value = minor_court_position_salary
+		}
+		round = no
+	}
+
+	received_salary = {
+		gold = {
+			value = minor_court_position_salary
+		}
+		round = no
+	}
+
+	base_employer_modifier = {
+	}
+
+	scaling_employer_modifiers = {
+		terrible = { monthly_piety_gain_mult = 0.02 }
+		poor = { monthly_piety_gain_mult = 0.04 }
+		average = { monthly_piety_gain_mult = 0.06 clergy_opinion = 5 }
+		good = { monthly_piety_gain_mult = 0.08 clergy_opinion = 10 }
+		excellent = { monthly_piety_gain_mult = 0.1 clergy_opinion = 15 learning = 1 }
+	}
+
+	modifier = {
+		monthly_learning_lifestyle_xp_gain_mult = 0.1
+		monthly_piety_gain_mult = 0.05
+	}
+
+	on_court_position_received = {
+		basic_gained_court_position_effect = yes
+	}
+	on_court_position_revoked = {
+		basic_revoked_court_position_effect = yes
+	}
+	on_court_position_invalidated = {
+		basic_invalidated_court_position_effect = yes
+	}
+	on_court_position_vacated = {
+		court_position_vacated_event_effect = {
+			COURT_POSITION_TYPE = oumma_mufti_court_position
+		}
+	}
+
+	ai_position_score = {
+		value = 100
+		add = court_position_debt_considerations_value
+	}
+	ai_candidate_score = {
+		value = 50
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+	}
+}

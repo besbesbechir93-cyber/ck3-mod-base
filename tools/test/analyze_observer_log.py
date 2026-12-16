@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Analyse du journal de la campagne 2 (observateur) du mod « Le Destin de l'Oumma ».
+
+Usage :
+    python3 tools/test/analyze_observer_log.py chemin/vers/debug.log [--start 867] [--md rapport.md]
+
+Le mod écrit des lignes « OUMMA|v=0.2.0|clé=valeur » dans logs/debug.log quand la règle
+« Journal de test » est active. Ce script lit ces lignes, reconstruit une photo par an
+(événement YEAR) et vérifie les cibles d'équilibre du plan (EQU-01).
+Code de sortie : 0 si tout passe, 1 si au moins un critère échoue, 2 si le journal est vide.
+"""
+import argparse
+import re
+import sys
+from collections import Counter, defaultdict
+
+FRONTS = ["iberia", "maghreb", "levant", "anatolia", "iraq", "iran"]
+PHASES = ["caliphate", "coexistence", "fragmentation", "sultans", "crisis", "renewal"]
+LINE = re.compile(r"OUMMA\|v=([\d.]+)\|(.*)$")
+DATE = re.compile(r"\b(\d{3,4})\.(\d{1,2})\.(\d{1,2})\b")
+
+# Cibles (plan, EQU-01)
+MIN_PHASES_PER_FRONT = 3
+MAX_PHASE_YEARS = 80
+UNITED_MIN, UNITED_MAX = 0, 2
+
+
+def parse(path):
+    runs, cur, year, last_event = [], None, None, None
+    version = None
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for raw in f:
+            m = LINE.search(raw.rstrip("\n"))
+            if not m:
+                # Ligne de date écrite par debug_log_date juste après un événement.
+                d = DATE.search(raw)
+                if d and last_event in ("YEAR", "RUN_START") and cur is not None:
+                    y = int(d.group(1))
+                    if last_event == "YEAR" and cur["years"]:
+                        cur["years"][-1]["date"] = y
+                    elif last_event == "RUN_START":
+                        cur["start_date"] = y
+                    last_event = None
+                continue
+            version = m.group(1)
+            kv = dict(p.split("=", 1) for p in m.group(2).split("|") if "=" in p)
+            ev = kv.get("event")
+            if ev == "RUN_START":
+                cur = {"checks": [], "years": [], "events": Counter(), "start_date": None, "fails": []}
+                runs.append(cur)
+                last_event = ev
+                continue
+            if cur is None:
+                cur = {"checks": [], "years": [], "events": Counter(), "start_date": None, "fails": []}
+                runs.append(cur)
+            if ev == "YEAR":
+                cur["years"].append({"phase": {}, "stability": {}, "vals": {}, "date": None})
+                last_event = ev
+                continue
+            if ev:
+                cur["events"][ev] += 1
+                last_event = ev
+                continue
+            if "check" in kv:
+                cur["checks"].append((kv["check"], kv.get("status", "?")))
+                continue
+            if any("FAIL" in v for v in kv.values()):
+                cur["fails"].append(m.group(2))
+            if not cur["years"]:
+                continue
+            snap = cur["years"][-1]
+            if "front" in kv and "phase" in kv:
+                snap["phase"][kv["front"]] = kv["phase"]
+            elif "front" in kv and "stability" in kv:
+                snap["stability"][kv["front"]] = kv["stability"]
+            else:
+                snap["vals"].update(kv)
+    return runs, version
+
+
+def analyse(run, start):
+    res = {"ok": True, "lines": []}
+
+    def out(status, text):
+        if status == "FAIL":
+            res["ok"] = False
+        res["lines"].append(f"[{status}] {text}")
+
+    for name, status in run["checks"]:
+        out("PASS" if status == "PASS" else ("INFO" if status.startswith("SKIP") else "FAIL"),
+            f"contrôle de départ {name} : {status}")
+    for f in run["fails"]:
+        out("FAIL", f"valeur hors plage dans le journal : {f}")
+
+    years = run["years"]
+    first = run["start_date"] or start
+    for i, y in enumerate(years):
+        if y["date"] is None:
+            y["date"] = first + i
+    if not years:
+        out("FAIL", "aucune photo annuelle (YEAR) : la situation a-t-elle démarré ? la règle « Journal de test » est-elle active ?")
+        return res
+    res["lines"].append(f"[INFO] {len(years)} photos annuelles, de {years[0]['date']} à {years[-1]['date']}")
+
+    # Phases par front
+    for fr in FRONTS:
+        seq = [(y["date"], y["phase"].get(fr)) for y in years if y["phase"].get(fr)]
+        if not seq:
+            out("FAIL", f"front {fr} : aucune phase journalisée")
+            continue
+        visited, spans = [], []
+        start_y, prev = seq[0]
+        for d, p in seq[1:]:
+            if p != prev:
+                spans.append((prev, start_y, d))
+                start_y, prev = d, p
+        spans.append((prev, start_y, seq[-1][0]))
+        for p, a, b in spans:
+            if p not in visited:
+                visited.append(p)
+        longest = max(spans, key=lambda s: s[2] - s[1])
+        txt = " → ".join(f"{p} ({b - a} a)" for p, a, b in spans)
+        out("PASS" if len(set(visited)) >= MIN_PHASES_PER_FRONT else "FAIL",
+            f"front {fr} : {len(set(visited))} phases distinctes (cible ≥ {MIN_PHASES_PER_FRONT}) : {txt}")
+        dur = longest[2] - longest[1]
+        # La dernière période peut être tronquée par la fin du test : on ne la compte que si elle dépasse déjà la limite.
+        out("PASS" if dur <= MAX_PHASE_YEARS else "FAIL",
+            f"front {fr} : phase la plus longue {longest[0]} = {dur} ans (cible ≤ {MAX_PHASE_YEARS})")
+        bad = [p for _, p in seq if p not in PHASES]
+        if bad:
+            out("FAIL", f"front {fr} : phases inconnues {sorted(set(bad))}")
+
+    # Unité
+    united = [y["vals"].get("united") for y in years]
+    transitions = sum(1 for a, b in zip(united, united[1:]) if a == "no" and b == "yes")
+    if united and united[0] == "yes":
+        transitions += 1
+    out("PASS" if UNITED_MIN <= transitions <= UNITED_MAX else "FAIL",
+        f"Oumma unie : {transitions} fois (cible {UNITED_MIN} à {UNITED_MAX})")
+    unity = Counter(y["vals"].get("unity") for y in years if y["vals"].get("unity"))
+    res["lines"].append(f"[INFO] répartition de l'unité (années par tranche) : {dict(sorted(unity.items()))}")
+    leg = Counter(y["vals"].get("caliph_legitimacy") for y in years if y["vals"].get("caliph_legitimacy"))
+    res["lines"].append(f"[INFO] légitimité du calife (années par tranche) : {dict(sorted(leg.items()))}")
+
+    # Dar al-Islam
+    dai = [(y["date"], y["vals"].get("dar_al_islam")) for y in years]
+    founded = next((d for d, v in dai if v == "held"), None)
+    res["lines"].append(f"[INFO] Dar al-Islam : {'fondé vers ' + str(founded) if founded else 'jamais fondé dans cette partie'}"
+                        " (cible : fondé dans 30 à 60 % des parties, à agréger sur plusieurs essais)")
+
+    # Usage des mécaniques par l'IA (dernière photo)
+    last = years[-1]["vals"]
+    for k in sorted(k for k in last if k.startswith("rulers_with_") or k.endswith("_total") or k in
+                    ("invasions_count", "mamluk_revolts", "dhimmi_unrests", "phase_changes")):
+        res["lines"].append(f"[INFO] fin de partie {k} = {last[k]}")
+    usage = {k: v for k, v in last.items() if k.startswith("rulers_with_")}
+    for k, v in usage.items():
+        if v.startswith("0"):
+            out("WARN", f"l'IA n'utilise pas {k.replace('rulers_with_', '')} (dernière photo : {v})")
+    for ev, n in sorted(run["events"].items()):
+        res["lines"].append(f"[INFO] événements {ev} : {n}")
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("log")
+    ap.add_argument("--start", type=int, default=867, help="année de départ si le journal n'a pas de date")
+    ap.add_argument("--md", help="écrire aussi le rapport en Markdown")
+    a = ap.parse_args()
+    runs, version = parse(a.log)
+    if not runs:
+        print("Aucune ligne OUMMA| dans ce journal. Vérifier la règle « Journal de test » et le chemin du fichier.")
+        return 2
+    report, ok = [f"# Rapport campagne 2 (mod v{version})", ""], True
+    for i, run in enumerate(runs, 1):
+        r = analyse(run, a.start)
+        ok &= r["ok"]
+        report += [f"## Partie {i} : {'RÉUSSIE' if r['ok'] else 'ÉCHEC'}", ""] + [f"- {l}" for l in r["lines"]] + [""]
+    report.append(f"**Bilan : {'tous les critères passent' if ok else 'au moins un critère échoue'}.**")
+    text = "\n".join(report)
+    print(text)
+    if a.md:
+        with open(a.md, "w", encoding="utf-8") as f:
+            f.write(text + "\n")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

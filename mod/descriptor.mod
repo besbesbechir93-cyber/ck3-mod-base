@@ -1,7 +1,8 @@
-version="0.0.1"
-supported_version="1.18.0.*"
-name="My CK3 Mod"
+version="0.2.0"
+name="Le Destin de l'Oumma"
+supported_version="1.21.*"
 tags={
 	"Gameplay"
-	"Fixes"
+	"Religion"
+	"Historical"
 }

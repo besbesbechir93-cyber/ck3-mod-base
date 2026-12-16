@@ -1,0 +1,254 @@
+"""Contrôles statiques du mod (sans le jeu).
+
+    python3 tools/check/check_mod.py [--engine-docs DOSSIER]
+
+1. Accolades équilibrées, BOM UTF-8 sur les .txt et .yml.
+2. Chaque clé de script inconnue (ni moteur, ni jeu de base, ni définie par le mod) est signalée.
+3. Événements, effets, conditions, valeurs et modificateurs appelés : tous définis.
+4. Textes : chaque clé attendue existe en français et en anglais.
+Sortie non nulle si une erreur est trouvée.
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MOD = os.path.join(ROOT, "mod")
+BASE = os.path.join(ROOT, "base", "game")
+
+errors, warnings = [], []
+
+
+def read(p):
+    with open(p, encoding="utf-8-sig", errors="replace") as f:
+        return f.read()
+
+
+def strip_comments(t):
+    out = []
+    for line in t.split("\n"):
+        q = False
+        res = ""
+        for ch in line:
+            if ch == '"':
+                q = not q
+            if ch == "#" and not q:
+                break
+            res += ch
+        out.append(res)
+    return "\n".join(out)
+
+
+def engine_names(doc_dir):
+    names = set()
+    if not doc_dir:
+        return names
+    for f in ["effects", "triggers", "event_targets", "modifiers", "on_actions"]:
+        p = os.path.join(doc_dir, f + ".json")
+        if os.path.exists(p):
+            for e in json.load(open(p)):
+                names.add(e["name"])
+    return names
+
+
+def toplevel_names(files):
+    names = set()
+    for p in files:
+        t = strip_comments(read(p))
+        depth = 0
+        for m in re.finditer(r"[{}]|^\s*([@\w\.:-]+)\s*=", t, re.M):
+            s = m.group(0)
+            if s == "{":
+                depth += 1
+            elif s == "}":
+                depth -= 1
+            elif depth == 0 and m.group(1):
+                names.add(m.group(1))
+    return names
+
+
+def main():
+    doc = None
+    if "--engine-docs" in sys.argv:
+        doc = sys.argv[sys.argv.index("--engine-docs") + 1]
+    else:
+        c = glob.glob(os.path.expanduser("~/.claude/plugins/synced/*/ck3-vanilla-dev-skills/references/engine-docs-1.21.0"))
+        doc = c[0] if c else None
+    eng = engine_names(doc)
+    if not eng:
+        warnings.append("documentation du moteur absente : contrôle des clés limité")
+
+    txt = sorted(glob.glob(os.path.join(MOD, "**", "*.txt"), recursive=True))
+    yml = sorted(glob.glob(os.path.join(MOD, "localization", "**", "*.yml"), recursive=True))
+
+    # 1. accolades et BOM
+    for p in txt + yml:
+        raw = open(p, "rb").read()
+        if not raw.startswith(b"\xef\xbb\xbf"):
+            errors.append(f"BOM manquant : {os.path.relpath(p, ROOT)}")
+    for p in txt:
+        t = strip_comments(read(p))
+        d = 0
+        for i, ch in enumerate(t):
+            if ch == "{":
+                d += 1
+            elif ch == "}":
+                d -= 1
+                if d < 0:
+                    errors.append(f"accolade fermante en trop : {os.path.relpath(p, ROOT)} ligne {t[:i].count(chr(10)) + 1}")
+                    break
+        if d > 0:
+            errors.append(f"accolade non fermée : {os.path.relpath(p, ROOT)} ({d})")
+
+    # 2. définitions
+    def files(folder, root=MOD):
+        return glob.glob(os.path.join(root, folder, "**", "*.txt"), recursive=True)
+
+    vanilla_defs = set()
+    for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
+                   "common/opinion_modifiers", "common/traits", "common/court_positions/types"]:
+        vanilla_defs |= toplevel_names(files(folder, BASE))
+    mod_defs = set()
+    for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
+                   "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
+                   "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data"]:
+        mod_defs |= toplevel_names(files(folder))
+
+    # événements définis
+    ev_defs = set()
+    for p in glob.glob(os.path.join(MOD, "events", "*.txt")) + glob.glob(os.path.join(BASE, "events", "**", "*.txt"), recursive=True):
+        ev_defs |= set(re.findall(r"^([\w]+\.\d+)\s*=", strip_comments(read(p)), re.M))
+
+    structural = set("""
+        if else else_if limit trigger effect immediate after option name desc title value add subtract multiply divide min max
+        round floor ceiling modifier factor base ai_chance ai_will_do ai_potential is_shown is_valid is_valid_showing_failures_only
+        cost cooldown picture reference decision_group_type sort_order ai_check_interval ai_check_interval_by_tier barony county duchy
+        kingdom empire hegemony type theme left_portrait right_portrait character animation hidden scope namespace AND OR NOT NOR NAND
+        trigger_if trigger_else trigger_else_if custom_tooltip custom_description text show_as_tooltip hidden_effect first_valid
+        triggered_desc random_valid years days months weeks count percent list id on_action events on_actions random_events delay
+        chance chance_to_happen chance_of_no_event weight_multiplier icon categories default gui_tags window gui_window_name illustration
+        situation_group_type religion map_mode is_unique keep_full_history start_phase sub_regions map_color geographical_regions
+        participant_groups is_character_valid auto_add_rulers auto_add_landless_rulers require_realm_in_sub_region on_start on_end
+        on_yearly on_monthly phases parameters max_duration max_duration_next_phase future_phases takeover_type takeover_points
+        catalysts modifier_sets character_modifier county_modifier all situation_decisions duchies regions location employer age
+        gender_female_chance faith culture learning random_traits_list save_scope_as target opinion modifier operation key phase
+        sort_order max_available_positions minimum_rank skill court_position_asset background aptitude_level_breakpoints aptitude
+        valid_position is_shown_character valid_character revoke_cost prestige gold piety salary received_salary base_employer_modifier
+        scaling_employer_modifiers terrible poor average good excellent on_court_position_received on_court_position_revoked
+        on_court_position_invalidated on_court_position_vacated ai_position_score ai_candidate_score damage toughness pursuit screen
+        control_value terrain_bonus counters winter_bonus can_recruit should_show_when_unavailable buy_cost low_maintenance_cost
+        high_maintenance_cost provision_cost stack ai_quality normal_winter harsh_winter archers skirmishers selection_tooltip
+        order_by position check_range_bounds save_temporary_scope_as limit_to
+    """.split())
+    known = eng | vanilla_defs | mod_defs | structural
+    # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement
+    ignore_re = re.compile(r"^(oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|struggle:|\$|\d)")
+    unknown = {}
+    for p in txt:
+        if "/localization/" in p:
+            continue
+        t = re.sub(r'"[^"\n]*"', '""', strip_comments(read(p)))
+        for m in re.finditer(r"([\w\.:\$@-]+)\s*(\?=|<=|>=|=|<|>)", t):
+            k = m.group(1)
+            if ignore_re.match(k) or k in known:
+                continue
+            head = k.split(".")[0]
+            if head in known or ignore_re.match(head):
+                continue
+            unknown.setdefault(k, set()).add(os.path.relpath(p, ROOT))
+    terrain = set("plains desert drylands hills mountains desert_mountains wetlands steppe CATALYST COUNTY COURT_POSITION_TYPE FRONT LOSER WINNER PHASE SUB_REGION VALUE".split())
+    for k, ps in sorted(unknown.items()):
+        if k in terrain:
+            continue
+        warnings.append(f"clé inconnue à vérifier : {k} ({', '.join(sorted(ps))})")
+
+    # 3. références
+    all_mod = "\n".join(strip_comments(read(p)) for p in txt)
+    mod_defs |= set(re.findall(r"save_(?:temporary_)?scope_as\s*=\s*(\w+)", all_mod))
+    mod_defs |= set(re.findall(r"^\t(oumma_\w+) = \{", read(os.path.join(MOD, "common/game_rules/oumma_rules.txt")), re.M))
+    for ev in set(re.findall(r"trigger_event\s*=\s*(?:\{\s*id\s*=\s*)?([\w]+\.\d+)", all_mod)) | set(re.findall(r"^\s+(oumma_\w+\.\d+)\s*(?:#.*)?$", all_mod, re.M)):
+        if ev not in ev_defs:
+            errors.append(f"événement appelé mais non défini : {ev}")
+    for ref in set(re.findall(r"\b(oumma_[a-z0-9_]+)\b", all_mod)):
+        if ref in mod_defs or ref.startswith(("oumma_phase_", "oumma_front_", "oumma_group_", "oumma_set_", "oumma_param_",
+                                              "oumma_region_", "oumma_catalyst_", "oumma_rule_", "oumma_chronicle_")):
+            continue
+        # variables et listes
+        if re.search(r"(name\s*=\s*|var:|global_var:|has_variable\s*=\s*|has_global_variable\s*=\s*|remove_variable\s*=\s*|remove_global_variable\s*=\s*)" + ref + r"\b", all_mod):
+            continue
+        if ref in ("oumma_situation", "oumma_debug"):
+            continue
+        if re.search(r"(text|tooltip|custom_tooltip|key|desc|name)\s*=\s*" + ref, all_mod):
+            continue
+        errors.append(f"identifiant oumma_ utilisé mais non défini : {ref}")
+
+    # 4. textes
+    loc = {}
+    for lang in ["english", "french"]:
+        keys = set()
+        for p in glob.glob(os.path.join(MOD, "localization", lang, "**", "*.yml"), recursive=True):
+            t = read(p)
+            if not t.lstrip().startswith(f"l_{lang}:"):
+                errors.append(f"en-tête de langue incorrect : {os.path.relpath(p, ROOT)}")
+            keys |= set(re.findall(r"^\s+([\w\.\-]+):\d*\s", t, re.M))
+        loc[lang] = keys
+    needed = set()
+    defs_by_folder = lambda folder: toplevel_names(files(folder))
+    for d in defs_by_folder("common/decisions"):
+        needed |= {d, d + "_desc", d + "_tooltip", d + "_confirm"}
+    for m in defs_by_folder("common/modifiers"):
+        needed |= {m}
+    for c in defs_by_folder("common/situation/catalysts"):
+        needed |= {c, c + "_desc"}
+    for r in defs_by_folder("common/game_rules"):
+        needed.add("rule_" + r)
+    rules_txt = read(os.path.join(MOD, "common/game_rules/oumma_rules.txt"))
+    for s in re.findall(r"^\t(oumma_\w+) = \{", rules_txt, re.M):
+        needed |= {"setting_" + s, "setting_" + s + "_desc"}
+    for cp in defs_by_folder("common/court_positions/types"):
+        needed |= {cp, cp + "_desc"}
+    for maa in defs_by_folder("common/men_at_arms_types"):
+        needed |= {maa, maa + "_flavor"}
+    for g in defs_by_folder("common/decision_group_types"):
+        needed.add("decision_group_type_" + g)
+    sit = read(os.path.join(MOD, "common/situation/situations/oumma_situation.txt"))
+    needed |= {"situation_type_oumma_situation", "situation_type_oumma_situation_desc", "situation_oumma_situation", "situation_oumma_situation_desc"}
+    for s in re.findall(r"^\t\t(oumma_front_\w+) = \{", sit, re.M):
+        needed |= {"oumma_situation_sub_region_" + s, "oumma_situation_sub_region_" + s + "_desc"}
+    groups = re.findall(r"^\t\t(oumma_group_\w+) = \{", sit, re.M)
+    for g in groups:
+        needed |= {"oumma_situation_participant_group_" + g, "oumma_situation_participant_group_" + g + "_desc", "oumma_situation_" + g}
+    for ph in re.findall(r"^\t\t(oumma_phase_\w+) = \{", sit, re.M):
+        needed |= {ph, ph + "_desc", "oumma_situation_" + ph + "_situation_phase", "situation_parameter_oumma_param_" + ph.replace("oumma_phase_", "")}
+    for st in set(re.findall(r"^\t\t\t\t(oumma_set_\w+) = \{", sit, re.M)):
+        needed |= {st}
+    for k in set(re.findall(r"key = (oumma_chronicle_\w+)", all_mod)):
+        needed |= {k}
+    for k in set(re.findall(r"(?:text|custom_tooltip) = (oumma_[\w\.]+)", all_mod)):
+        needed.add(k)
+    for p in glob.glob(os.path.join(MOD, "events", "*.txt")):
+        t = strip_comments(read(p))
+        needed |= set(re.findall(r"(?:title|desc|name) = (oumma_\w+\.[\w\.]+)", t))
+    needed = {n for n in needed if not n.startswith("oumma_mamluk_market") or n in needed}
+    for lang in ["english", "french"]:
+        miss = sorted(n for n in needed if n not in loc[lang])
+        for n in miss:
+            errors.append(f"texte manquant ({lang}) : {n}")
+    extra = loc["english"] ^ loc["french"]
+    for n in sorted(extra):
+        warnings.append(f"clé présente dans une seule langue : {n}")
+
+    for w in warnings:
+        print("AVERTISSEMENT", w)
+    for e in errors:
+        print("ERREUR", e)
+    print(f"\n{len(errors)} erreur(s), {len(warnings)} avertissement(s)")
+    with open(os.path.join(ROOT, "tools", "check", "needed_loc_keys.txt"), "w") as f:
+        f.write("\n".join(sorted(needed)))
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

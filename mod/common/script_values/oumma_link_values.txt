@@ -1,0 +1,311 @@
+﻿# FICHIER GÉNÉRÉ (tableau de la fiche LIEN-01) : multiplicateurs des mécaniques selon la phase du front.
+# root = personnage. Sans situation ou hors front : 1.
+
+oumma_link_cadi_authority_mult = {
+	value = 1
+	if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		value = 1.2
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		value = 0.8
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		value = 0.6
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		value = 1.1
+	}
+}
+
+oumma_link_ulema_piety_mult = {
+	value = 1
+	if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		value = 1.2
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		value = 0.9
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		value = 1.1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		value = 0.8
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		value = 1.3
+	}
+}
+
+oumma_link_waqf_income_mult = {
+	value = 1
+	if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		value = 1.2
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		value = 1.1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		value = 0.9
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		value = 0.7
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		value = 1.1
+	}
+}
+
+oumma_link_caliph_legitimacy_mult = {
+	value = 1
+	if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		value = 1.5
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		value = 0.5
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		value = 0.7
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		value = 0.3
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		value = 1.2
+	}
+}
+
+oumma_link_mamluk_cost_mult = {
+	value = 1
+	if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		value = 1.2
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		value = 0.7
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		value = 0.9
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		value = 0.8
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		value = 1.1
+	}
+}
+
+oumma_link_hajj_prestige_mult = {
+	value = 1
+	if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		value = 1.1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		value = 1.1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		value = 0.8
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		value = 1.2
+	}
+}
+
+oumma_link_dhimmi_tension_mult = {
+	value = 1
+	if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		value = 0.8
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		value = 0.6
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		value = 1.2
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		value = 1.3
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		value = 1.5
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		value = 0.9
+	}
+}
+
+oumma_link_school_speed_mult = {
+	value = 1
+	if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		value = 1.2
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		value = 0.9
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		value = 0.8
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		value = 1.3
+	}
+}
+
+oumma_link_invasion_chance_mult = {
+	value = 1
+	if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		value = 0.5
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		value = 0.7
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		value = 1.2
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		value = 2
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		value = 0.8
+	}
+}
+
+oumma_link_trade_income_mult = {
+	value = 1
+	if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		value = 1.2
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		value = 1.3
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		value = 0.9
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		value = 0.6
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		value = 1.1
+	}
+}
+
+oumma_link_chronicle_rate_mult = {
+	value = 1
+	if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		value = 1
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		value = 1.3
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		value = 1.2
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		value = 1.5
+	}
+	else_if = {
+		limit = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		value = 1.3
+	}
+}
+

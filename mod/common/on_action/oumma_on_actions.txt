@@ -1,0 +1,88 @@
+﻿# Le Destin de l'Oumma : branchements sur les on_actions du jeu.
+# Les listes on_actions sont ajoutées à celles du jeu de base, sans les remplacer.
+
+on_game_start_after_lobby = {
+	on_actions = { oumma_on_game_start }
+}
+
+yearly_global_pulse = {
+	on_actions = { oumma_yearly_global }
+}
+
+yearly_playable_pulse = {
+	on_actions = { oumma_yearly_playable }
+}
+
+on_war_won_attacker = {
+	on_actions = { oumma_on_war_won_attacker }
+}
+
+on_war_won_defender = {
+	on_actions = { oumma_on_war_won_defender }
+}
+
+on_death = {
+	on_actions = { oumma_on_death }
+}
+
+############################
+
+oumma_on_game_start = {
+	effect = {
+		oumma_game_start_effect = yes
+	}
+	events = {
+		oumma_test.0001 # campagne de tests 2 : en-tête du journal
+	}
+}
+
+oumma_yearly_global = {
+	effect = {
+		# Le calife vivant est indépendant de la situation (ses catalyseurs sont ignorés si elle est absente).
+		oumma_caliph_yearly_effect = yes
+		if = {
+			limit = { oumma_situation_active_trigger = yes }
+			oumma_invasion_yearly_effect = yes
+		}
+	}
+	events = {
+		oumma_test.0002 # campagne de tests 2 : journal annuel
+	}
+}
+
+oumma_yearly_playable = {
+	trigger = {
+		oumma_muslim_ruler_trigger = yes
+	}
+	events = {
+		oumma_mech.0001 # waqfs, oulémas, cadis, commerce : revenus annuels
+		oumma_mech.0201 # mamelouks : loyauté
+		oumma_mech.0401 # dhimmis : tensions
+	}
+}
+
+oumma_on_war_won_attacker = {
+	effect = {
+		oumma_war_end_catalyst_effect = { WINNER = scope:attacker LOSER = scope:defender }
+	}
+}
+
+oumma_on_war_won_defender = {
+	effect = {
+		oumma_war_end_catalyst_effect = { WINNER = scope:defender LOSER = scope:attacker }
+	}
+}
+
+oumma_on_death = {
+	trigger = {
+		oumma_situation_active_trigger = yes
+		oumma_is_caliph_trigger = yes
+	}
+	effect = {
+		oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_caliph_died }
+		if = {
+			limit = { has_variable = oumma_caliph_legitimacy }
+			set_global_variable = { name = oumma_caliph_legitimacy value = { value = var:oumma_caliph_legitimacy multiply = 0.8 } }
+		}
+	}
+}
