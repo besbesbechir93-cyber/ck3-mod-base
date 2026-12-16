@@ -1,0 +1,1608 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/gen_fronts.py depuis tools/gen/fronts.py : ne pas modifier à la main.
+namespace = oumma_sit
+
+# Changement de phase dans le front du joueur
+oumma_sit.0001 = {
+	type = character_event
+	title = {
+		first_valid = {
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:iberia } desc = oumma_sit.0001.t.iberia }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:maghreb } desc = oumma_sit.0001.t.maghreb }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:levant } desc = oumma_sit.0001.t.levant }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:anatolia } desc = oumma_sit.0001.t.anatolia }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:iraq } desc = oumma_sit.0001.t.iraq }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:iran } desc = oumma_sit.0001.t.iran }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:transoxiana } desc = oumma_sit.0001.t.transoxiana }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:balkans } desc = oumma_sit.0001.t.balkans }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:britannia } desc = oumma_sit.0001.t.britannia }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:germany } desc = oumma_sit.0001.t.germany }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:italy } desc = oumma_sit.0001.t.italy }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:scandinavia } desc = oumma_sit.0001.t.scandinavia }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:wendish_empire } desc = oumma_sit.0001.t.wendish_empire }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:west_slavia } desc = oumma_sit.0001.t.west_slavia }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:russia } desc = oumma_sit.0001.t.russia }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:caspian_pontic_steppe } desc = oumma_sit.0001.t.caspian_pontic_steppe }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:volga_ural } desc = oumma_sit.0001.t.volga_ural }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:siberia } desc = oumma_sit.0001.t.siberia }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:mongolia } desc = oumma_sit.0001.t.mongolia }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:tartaria } desc = oumma_sit.0001.t.tartaria }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:carpathia } desc = oumma_sit.0001.t.carpathia }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:france } desc = oumma_sit.0001.t.france }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:abyssinia } desc = oumma_sit.0001.t.abyssinia }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:azania } desc = oumma_sit.0001.t.azania }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:kanem_bornu } desc = oumma_sit.0001.t.kanem_bornu }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:mali } desc = oumma_sit.0001.t.mali }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:guinea } desc = oumma_sit.0001.t.guinea }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:rajastan } desc = oumma_sit.0001.t.rajastan }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:bengal } desc = oumma_sit.0001.t.bengal }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:deccan } desc = oumma_sit.0001.t.deccan }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:tibet } desc = oumma_sit.0001.t.tibet }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:andong } desc = oumma_sit.0001.t.andong }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:amur } desc = oumma_sit.0001.t.amur }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:srivijaya } desc = oumma_sit.0001.t.srivijaya }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:japan } desc = oumma_sit.0001.t.japan }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:zhongyuan } desc = oumma_sit.0001.t.zhongyuan }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:yongliang } desc = oumma_sit.0001.t.yongliang }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:jingyang } desc = oumma_sit.0001.t.jingyang }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:liangyi } desc = oumma_sit.0001.t.liangyi }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:lingnan } desc = oumma_sit.0001.t.lingnan }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:suvarnabhumi } desc = oumma_sit.0001.t.suvarnabhumi }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:brunei } desc = oumma_sit.0001.t.brunei }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:kambuja } desc = oumma_sit.0001.t.kambuja }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:goryeo } desc = oumma_sit.0001.t.goryeo }
+			triggered_desc = { trigger = { var:oumma_notify_front ?= flag:nusantara } desc = oumma_sit.0001.t.nusantara }
+			desc = oumma_sit.0001.t
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { var:oumma_notify_phase ?= flag:caliphate } desc = oumma_sit.0001.desc.caliphate }
+			triggered_desc = { trigger = { var:oumma_notify_phase ?= flag:coexistence } desc = oumma_sit.0001.desc.coexistence }
+			triggered_desc = { trigger = { var:oumma_notify_phase ?= flag:fragmentation } desc = oumma_sit.0001.desc.fragmentation }
+			triggered_desc = { trigger = { var:oumma_notify_phase ?= flag:sultans } desc = oumma_sit.0001.desc.sultans }
+			triggered_desc = { trigger = { var:oumma_notify_phase ?= flag:crisis } desc = oumma_sit.0001.desc.crisis }
+			triggered_desc = { trigger = { var:oumma_notify_phase ?= flag:renewal } desc = oumma_sit.0001.desc.renewal }
+			desc = oumma_sit.0001.desc
+		}
+	}
+	theme = realm
+	left_portrait = { character = root animation = thinking }
+	trigger = { has_variable = oumma_notify_phase }
+	option = {
+		name = oumma_sit.0001.a
+		custom_tooltip = oumma_sit.0001.a.tt
+	}
+}
+
+# Aider un autre front : un choix par front éveillé et instable
+oumma_sit.0100 = {
+	type = character_event
+	title = oumma_sit.0100.t
+	desc = oumma_sit.0100.desc
+	theme = diplomacy
+	left_portrait = { character = root animation = personality_honorable }
+	option = {
+		name = oumma_sit.0100.iberia
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_iberia ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:iberia }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_iberia } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.maghreb
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_maghreb ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:maghreb }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_maghreb } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.levant
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_levant ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:levant }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_levant } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.anatolia
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_anatolia ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:anatolia }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_anatolia } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.iraq
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_iraq ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:iraq }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_iraq } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.iran
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_iran ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:iran }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_iran } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.transoxiana
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_transoxiana ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:transoxiana }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_transoxiana } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.balkans
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_balkans ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:balkans }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_balkans } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.britannia
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_britannia ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:britannia }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_britannia } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.germany
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_germany ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:germany }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_germany } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.italy
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_italy ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:italy }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_italy } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.scandinavia
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_scandinavia ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:scandinavia }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_scandinavia } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.wendish_empire
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_wendish_empire ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:wendish_empire }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_wendish_empire } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.west_slavia
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_west_slavia ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:west_slavia }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_west_slavia } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.russia
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_russia ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:russia }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_russia } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.caspian_pontic_steppe
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_caspian_pontic_steppe ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:caspian_pontic_steppe }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_caspian_pontic_steppe } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.volga_ural
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_volga_ural ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:volga_ural }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_volga_ural } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.siberia
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_siberia ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:siberia }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_siberia } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.mongolia
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_mongolia ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:mongolia }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_mongolia } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.tartaria
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_tartaria ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:tartaria }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_tartaria } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.carpathia
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_carpathia ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:carpathia }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_carpathia } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.france
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_france ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:france }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_france } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.abyssinia
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_abyssinia ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:abyssinia }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_abyssinia } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.azania
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_azania ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:azania }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_azania } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.kanem_bornu
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_kanem_bornu ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:kanem_bornu }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_kanem_bornu } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.mali
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_mali ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:mali }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_mali } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.guinea
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_guinea ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:guinea }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_guinea } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.rajastan
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_rajastan ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:rajastan }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_rajastan } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.bengal
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_bengal ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:bengal }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_bengal } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.deccan
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_deccan ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:deccan }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_deccan } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.tibet
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_tibet ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:tibet }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_tibet } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.andong
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_andong ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:andong }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_andong } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.amur
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_amur ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:amur }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_amur } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.srivijaya
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_srivijaya ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:srivijaya }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_srivijaya } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.japan
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_japan ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:japan }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_japan } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.zhongyuan
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_zhongyuan ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:zhongyuan }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_zhongyuan } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.yongliang
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_yongliang ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:yongliang }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_yongliang } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.jingyang
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_jingyang ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:jingyang }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_jingyang } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.liangyi
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_liangyi ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:liangyi }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_liangyi } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.lingnan
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_lingnan ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:lingnan }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_lingnan } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.suvarnabhumi
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_suvarnabhumi ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:suvarnabhumi }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_suvarnabhumi } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.brunei
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_brunei ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:brunei }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_brunei } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.kambuja
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_kambuja ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:kambuja }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_kambuja } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.goryeo
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_goryeo ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:goryeo }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_goryeo } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.nusantara
+		trigger = {
+			situation:oumma_situation ?= {
+				situation_sub_region:oumma_front_nusantara ?= {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
+			}
+		}
+		oumma_aid_front_effect = { FRONT = flag:nusantara }
+		add_prestige = 100
+		ai_chance = {
+			base = 10
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_nusantara } }
+		}
+	}
+	option = {
+		name = oumma_sit.0100.none
+		trigger = {
+			situation:oumma_situation ?= {
+				NOT = {
+					any_situation_sub_region = {
+						has_variable = oumma_awake
+						oumma_front_stability < 50
+					}
+				}
+			}
+		}
+		oumma_change_rayonnement_effect = { VALUE = oumma_aid_cost }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Devenir Protecteur d'un front : un choix par front éveillé hors du sien
+oumma_sit.0110 = {
+	type = character_event
+	title = oumma_sit.0110.t
+	desc = oumma_sit.0110.desc
+	theme = diplomacy
+	left_portrait = { character = root animation = personality_bold }
+	option = {
+		name = oumma_sit.0110.iberia
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_iberia } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_iberia ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:iberia }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_iberia ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.maghreb
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_maghreb } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_maghreb ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:maghreb }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_maghreb ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.levant
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_levant } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_levant ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:levant }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_levant ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.anatolia
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_anatolia } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_anatolia ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:anatolia }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_anatolia ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.iraq
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_iraq } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_iraq ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:iraq }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_iraq ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.iran
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_iran } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_iran ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:iran }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_iran ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.transoxiana
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_transoxiana } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_transoxiana ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:transoxiana }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_transoxiana ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.balkans
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_balkans } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_balkans ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:balkans }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_balkans ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.britannia
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_britannia } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_britannia ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:britannia }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_britannia ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.germany
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_germany } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_germany ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:germany }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_germany ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.italy
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_italy } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_italy ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:italy }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_italy ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.scandinavia
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_scandinavia } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_scandinavia ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:scandinavia }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_scandinavia ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.wendish_empire
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_wendish_empire } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_wendish_empire ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:wendish_empire }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_wendish_empire ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.west_slavia
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_west_slavia } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_west_slavia ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:west_slavia }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_west_slavia ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.russia
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_russia } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_russia ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:russia }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_russia ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.caspian_pontic_steppe
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_caspian_pontic_steppe } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_caspian_pontic_steppe ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:caspian_pontic_steppe }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_caspian_pontic_steppe ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.volga_ural
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_volga_ural } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_volga_ural ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:volga_ural }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_volga_ural ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.siberia
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_siberia } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_siberia ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:siberia }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_siberia ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.mongolia
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_mongolia } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_mongolia ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:mongolia }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_mongolia ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.tartaria
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_tartaria } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_tartaria ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:tartaria }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_tartaria ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.carpathia
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_carpathia } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_carpathia ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:carpathia }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_carpathia ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.france
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_france } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_france ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:france }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_france ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.abyssinia
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_abyssinia } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_abyssinia ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:abyssinia }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_abyssinia ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.azania
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_azania } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_azania ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:azania }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_azania ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.kanem_bornu
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_kanem_bornu } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_kanem_bornu ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:kanem_bornu }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_kanem_bornu ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.mali
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_mali } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_mali ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:mali }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_mali ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.guinea
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_guinea } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_guinea ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:guinea }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_guinea ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.rajastan
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_rajastan } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_rajastan ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:rajastan }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_rajastan ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.bengal
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_bengal } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_bengal ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:bengal }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_bengal ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.deccan
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_deccan } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_deccan ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:deccan }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_deccan ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.tibet
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_tibet } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_tibet ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:tibet }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_tibet ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.andong
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_andong } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_andong ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:andong }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_andong ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.amur
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_amur } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_amur ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:amur }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_amur ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.srivijaya
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_srivijaya } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_srivijaya ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:srivijaya }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_srivijaya ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.japan
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_japan } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_japan ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:japan }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_japan ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.zhongyuan
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_zhongyuan } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_zhongyuan ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:zhongyuan }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_zhongyuan ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.yongliang
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_yongliang } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_yongliang ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:yongliang }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_yongliang ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.jingyang
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_jingyang } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_jingyang ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:jingyang }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_jingyang ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.liangyi
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_liangyi } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_liangyi ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:liangyi }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_liangyi ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.lingnan
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_lingnan } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_lingnan ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:lingnan }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_lingnan ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.suvarnabhumi
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_suvarnabhumi } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_suvarnabhumi ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:suvarnabhumi }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_suvarnabhumi ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.brunei
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_brunei } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_brunei ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:brunei }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_brunei ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.kambuja
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_kambuja } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_kambuja ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:kambuja }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_kambuja ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.goryeo
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_goryeo } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_goryeo ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:goryeo }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_goryeo ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+	option = {
+		name = oumma_sit.0110.nusantara
+		trigger = {
+			NOT = { capital_province = { geographical_region = oumma_region_nusantara } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_nusantara ?= { has_variable = oumma_awake } }
+		}
+		oumma_become_patron_effect = { FRONT = flag:nusantara }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 30
+				situation:oumma_situation ?= { situation_sub_region:oumma_front_nusantara ?= { oumma_front_stability < 40 } }
+			}
+		}
+	}
+}
+
+# Tableau de l'état de l'Oumma (une ligne par front éveillé)
+oumma_sit.0200 = {
+	type = character_event
+	title = oumma_sit.0200.t
+	desc = {
+		desc = oumma_sit.0200.desc
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_iberia } desc = oumma_front_line_iberia }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_maghreb } desc = oumma_front_line_maghreb }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_levant } desc = oumma_front_line_levant }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_anatolia } desc = oumma_front_line_anatolia }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_iraq } desc = oumma_front_line_iraq }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_iran } desc = oumma_front_line_iran }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_transoxiana } desc = oumma_front_line_transoxiana }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_balkans } desc = oumma_front_line_balkans }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_britannia } desc = oumma_front_line_britannia }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_germany } desc = oumma_front_line_germany }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_italy } desc = oumma_front_line_italy }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_scandinavia } desc = oumma_front_line_scandinavia }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_wendish_empire } desc = oumma_front_line_wendish_empire }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_west_slavia } desc = oumma_front_line_west_slavia }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_russia } desc = oumma_front_line_russia }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_caspian_pontic_steppe } desc = oumma_front_line_caspian_pontic_steppe }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_volga_ural } desc = oumma_front_line_volga_ural }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_siberia } desc = oumma_front_line_siberia }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_mongolia } desc = oumma_front_line_mongolia }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_tartaria } desc = oumma_front_line_tartaria }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_carpathia } desc = oumma_front_line_carpathia }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_france } desc = oumma_front_line_france }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_abyssinia } desc = oumma_front_line_abyssinia }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_azania } desc = oumma_front_line_azania }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_kanem_bornu } desc = oumma_front_line_kanem_bornu }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_mali } desc = oumma_front_line_mali }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_guinea } desc = oumma_front_line_guinea }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_rajastan } desc = oumma_front_line_rajastan }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_bengal } desc = oumma_front_line_bengal }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_deccan } desc = oumma_front_line_deccan }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_tibet } desc = oumma_front_line_tibet }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_andong } desc = oumma_front_line_andong }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_amur } desc = oumma_front_line_amur }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_srivijaya } desc = oumma_front_line_srivijaya }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_japan } desc = oumma_front_line_japan }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_zhongyuan } desc = oumma_front_line_zhongyuan }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_yongliang } desc = oumma_front_line_yongliang }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_jingyang } desc = oumma_front_line_jingyang }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_liangyi } desc = oumma_front_line_liangyi }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_lingnan } desc = oumma_front_line_lingnan }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_suvarnabhumi } desc = oumma_front_line_suvarnabhumi }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_brunei } desc = oumma_front_line_brunei }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_kambuja } desc = oumma_front_line_kambuja }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_goryeo } desc = oumma_front_line_goryeo }
+		triggered_desc = { trigger = { has_global_variable = oumma_awake_nusantara } desc = oumma_front_line_nusantara }
+	}
+	theme = realm
+	left_portrait = { character = root animation = personality_rational }
+	immediate = {
+		situation:oumma_situation ?= { oumma_mirror_globals_effect = yes }
+	}
+	option = { name = oumma_sit.0200.a }
+}

@@ -39,7 +39,10 @@ oumma_aid_front_decision = {
 		custom_tooltip = {
 			text = oumma_aid_front_needs_target_tt
 			situation:oumma_situation = {
-				any_situation_sub_region = { oumma_front_stability < 50 }
+				any_situation_sub_region = {
+					has_variable = oumma_awake
+					oumma_front_stability < 50
+				}
 			}
 		}
 	}
@@ -221,6 +224,7 @@ oumma_found_dar_al_islam_unity_decision = {
 				any_situation_sub_region = {
 					count = all
 					OR = {
+						NOT = { has_variable = oumma_awake }
 						oumma_front_muslim_share < 0.5
 						any_situation_sub_region_county = {
 							percent >= 0.33
@@ -271,7 +275,10 @@ oumma_found_dar_al_islam_unity_decision = {
 		}
 		remove_global_variable = oumma_hegemon_lost_done
 		situation:oumma_situation = {
-			every_situation_sub_region = { trigger_sub_region_catalyst = oumma_catalyst_dar_al_islam_founded }
+			every_situation_sub_region = {
+				limit = { has_variable = oumma_awake }
+				trigger_sub_region_catalyst = oumma_catalyst_dar_al_islam_founded
+			}
 			record_situation_special_event = {
 				key = oumma_chronicle_dar_al_islam
 				phase = oumma_phase_caliphate

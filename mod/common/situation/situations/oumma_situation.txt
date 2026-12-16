@@ -1,9 +1,9 @@
 ﻿# FICHIER GÉNÉRÉ par tools/gen/gen_situation.py : ne pas modifier à la main.
-# Le Destin de l'Oumma : situation cyclique à six fronts (fiches SIT-01 à SIT-06).
+# Le Destin de l'Oumma : situation cyclique ; fronts de base et fronts en sommeil (table tools/gen/fronts.py).
 
 oumma_situation = {
 	window = situation
-	gui_window_name = window_situation
+	gui_window_name = window_oumma
 	illustration = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds"
 	situation_group_type = major
 	sort_order = 50
@@ -38,20 +38,182 @@ oumma_situation = {
 			map_color = { 40 110 210 }
 			geographical_regions = { oumma_region_iran }
 		}
+		oumma_front_transoxiana = {
+			map_color = { 30 190 190 }
+			geographical_regions = { oumma_region_transoxiana }
+		}
+		oumma_front_balkans = {
+			map_color = { 158 110 110 }
+			geographical_regions = { oumma_region_balkans }
+		}
+		oumma_front_britannia = {
+			map_color = { 110 124 158 }
+			geographical_regions = { oumma_region_britannia }
+		}
+		oumma_front_germany = {
+			map_color = { 138 158 110 }
+			geographical_regions = { oumma_region_germany }
+		}
+		oumma_front_italy = {
+			map_color = { 158 110 152 }
+			geographical_regions = { oumma_region_italy }
+		}
+		oumma_front_scandinavia = {
+			map_color = { 110 158 150 }
+			geographical_regions = { oumma_region_scandinavia }
+		}
+		oumma_front_wendish_empire = {
+			map_color = { 158 136 110 }
+			geographical_regions = { oumma_region_wendish_empire }
+		}
+		oumma_front_west_slavia = {
+			map_color = { 122 110 158 }
+			geographical_regions = { oumma_region_west_slavia }
+		}
+		oumma_front_russia = {
+			map_color = { 112 158 110 }
+			geographical_regions = { oumma_region_russia }
+		}
+		oumma_front_caspian_pontic_steppe = {
+			map_color = { 158 110 126 }
+			geographical_regions = { oumma_region_caspian_pontic_steppe }
+		}
+		oumma_front_volga_ural = {
+			map_color = { 110 140 158 }
+			geographical_regions = { oumma_region_volga_ural }
+		}
+		oumma_front_siberia = {
+			map_color = { 154 158 110 }
+			geographical_regions = { oumma_region_siberia }
+		}
+		oumma_front_mongolia = {
+			map_color = { 148 110 158 }
+			geographical_regions = { oumma_region_mongolia }
+		}
+		oumma_front_tartaria = {
+			map_color = { 110 158 134 }
+			geographical_regions = { oumma_region_tartaria }
+		}
+		oumma_front_carpathia = {
+			map_color = { 158 120 110 }
+			geographical_regions = { oumma_region_carpathia }
+		}
+		oumma_front_france = {
+			map_color = { 110 114 158 }
+			geographical_regions = { oumma_region_france }
+		}
+		oumma_front_abyssinia = {
+			map_color = { 128 158 110 }
+			geographical_regions = { oumma_region_abyssinia }
+		}
+		oumma_front_azania = {
+			map_color = { 158 110 142 }
+			geographical_regions = { oumma_region_azania }
+		}
+		oumma_front_kanem_bornu = {
+			map_color = { 110 156 158 }
+			geographical_regions = { oumma_region_kanem_bornu }
+		}
+		oumma_front_mali = {
+			map_color = { 158 146 110 }
+			geographical_regions = { oumma_region_mali }
+		}
+		oumma_front_guinea = {
+			map_color = { 132 110 158 }
+			geographical_regions = { oumma_region_guinea }
+		}
+		oumma_front_rajastan = {
+			map_color = { 110 158 118 }
+			geographical_regions = { oumma_region_rajastan }
+		}
+		oumma_front_bengal = {
+			map_color = { 158 110 116 }
+			geographical_regions = { oumma_region_bengal }
+		}
+		oumma_front_deccan = {
+			map_color = { 110 130 158 }
+			geographical_regions = { oumma_region_deccan }
+		}
+		oumma_front_tibet = {
+			map_color = { 144 158 110 }
+			geographical_regions = { oumma_region_tibet }
+		}
+		oumma_front_andong = {
+			map_color = { 157 110 158 }
+			geographical_regions = { oumma_region_andong }
+		}
+		oumma_front_amur = {
+			map_color = { 110 158 144 }
+			geographical_regions = { oumma_region_amur }
+		}
+		oumma_front_srivijaya = {
+			map_color = { 158 130 110 }
+			geographical_regions = { oumma_region_srivijaya }
+		}
+		oumma_front_japan = {
+			map_color = { 116 110 158 }
+			geographical_regions = { oumma_region_japan }
+		}
+		oumma_front_zhongyuan = {
+			map_color = { 118 158 110 }
+			geographical_regions = { oumma_region_zhongyuan }
+		}
+		oumma_front_yongliang = {
+			map_color = { 158 110 132 }
+			geographical_regions = { oumma_region_yongliang }
+		}
+		oumma_front_jingyang = {
+			map_color = { 110 146 158 }
+			geographical_regions = { oumma_region_jingyang }
+		}
+		oumma_front_liangyi = {
+			map_color = { 158 155 110 }
+			geographical_regions = { oumma_region_liangyi }
+		}
+		oumma_front_lingnan = {
+			map_color = { 142 110 158 }
+			geographical_regions = { oumma_region_lingnan }
+		}
+		oumma_front_suvarnabhumi = {
+			map_color = { 110 158 128 }
+			geographical_regions = { oumma_region_suvarnabhumi }
+		}
+		oumma_front_brunei = {
+			map_color = { 158 114 110 }
+			geographical_regions = { oumma_region_brunei }
+		}
+		oumma_front_kambuja = {
+			map_color = { 110 120 158 }
+			geographical_regions = { oumma_region_kambuja }
+		}
+		oumma_front_goryeo = {
+			map_color = { 134 158 110 }
+			geographical_regions = { oumma_region_goryeo }
+		}
+		oumma_front_nusantara = {
+			map_color = { 158 110 148 }
+			geographical_regions = { oumma_region_nusantara }
+		}
 	}
 
 	participant_groups = {
 		oumma_group_hegemon = {
 			map_color = { 242 204 64 }
-			is_character_valid = { has_title = title:h_dar_al_islam }
+			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				 has_title = title:h_dar_al_islam }
 		}
 		oumma_group_caliph = {
 			map_color = { 26 140 76 }
-			is_character_valid = { oumma_is_caliph_trigger = yes }
+			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				 oumma_is_caliph_trigger = yes }
 		}
 		oumma_group_sultans = {
 			map_color = { 51 178 102 }
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				oumma_is_muslim_trigger = yes
 				is_independent_ruler = yes
 				highest_held_title_tier >= tier_kingdom
@@ -60,6 +222,8 @@ oumma_situation = {
 		oumma_group_emirs = {
 			map_color = { 115 204 128 }
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				oumma_is_muslim_trigger = yes
 				highest_held_title_tier >= tier_county
 			}
@@ -70,6 +234,8 @@ oumma_situation = {
 			auto_add_landless_rulers = no
 			require_realm_in_sub_region = no
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				oumma_is_muslim_trigger = yes
 				oumma_is_patron_of_sub_region_trigger = { SUB_REGION = scope:situation_sub_region }
 			}
@@ -77,6 +243,8 @@ oumma_situation = {
 		oumma_group_protected = {
 			map_color = { 178 153 217 }
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				oumma_is_muslim_trigger = no
 				highest_held_title_tier >= tier_county
 				top_liege = { oumma_is_muslim_trigger = yes }
@@ -85,6 +253,8 @@ oumma_situation = {
 		oumma_group_byzantium = {
 			map_color = { 140 38 140 }
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				highest_held_title_tier >= tier_county
 				top_liege = { has_title = title:e_byzantium }
 			}
@@ -92,13 +262,17 @@ oumma_situation = {
 		oumma_group_christians = {
 			map_color = { 51 89 204 }
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				highest_held_title_tier >= tier_county
 				has_religion = religion:christianity_religion
 			}
 		}
 		oumma_group_interlopers = {
 			map_color = { 140 140 140 }
-			is_character_valid = { highest_held_title_tier >= tier_county }
+			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				 highest_held_title_tier >= tier_county }
 		}
 	}
 

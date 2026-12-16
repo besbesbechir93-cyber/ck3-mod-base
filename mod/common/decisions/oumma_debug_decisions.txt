@@ -45,7 +45,23 @@ oumma_debug_dashboard_decision = {
 	}
 	is_valid = { always = yes }
 	effect = {
-		trigger_event = oumma_test.0120
+		trigger_event = oumma_sit.0200
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_debug_wake_front_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 97
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		trigger_event = oumma_test.0130
 	}
 	ai_will_do = { base = 0 }
 }
@@ -53,7 +69,7 @@ oumma_debug_dashboard_decision = {
 oumma_debug_rayonnement_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
 	decision_group_type = oumma_debug
-	sort_order = 97
+	sort_order = 96
 	ai_check_interval = 0
 	is_shown = {
 		debug_only = yes
@@ -69,7 +85,7 @@ oumma_debug_rayonnement_decision = {
 oumma_debug_yearly_tick_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
 	decision_group_type = oumma_debug
-	sort_order = 96
+	sort_order = 95
 	ai_check_interval = 0
 	is_shown = {
 		debug_only = yes
@@ -86,7 +102,7 @@ oumma_debug_yearly_tick_decision = {
 oumma_debug_invasion_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
 	decision_group_type = oumma_debug
-	sort_order = 95
+	sort_order = 94
 	ai_check_interval = 0
 	is_shown = {
 		debug_only = yes
@@ -108,7 +124,7 @@ oumma_debug_invasion_decision = {
 oumma_debug_caliph_low_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
 	decision_group_type = oumma_debug
-	sort_order = 94
+	sort_order = 93
 	ai_check_interval = 0
 	is_shown = {
 		debug_only = yes
@@ -127,7 +143,7 @@ oumma_debug_caliph_low_decision = {
 oumma_debug_mamluk_mutiny_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
 	decision_group_type = oumma_debug
-	sort_order = 93
+	sort_order = 92
 	ai_check_interval = 0
 	is_shown = {
 		debug_only = yes
@@ -145,7 +161,7 @@ oumma_debug_mamluk_mutiny_decision = {
 oumma_debug_dhimmi_unrest_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
 	decision_group_type = oumma_debug
-	sort_order = 92
+	sort_order = 91
 	ai_check_interval = 0
 	is_shown = {
 		debug_only = yes
@@ -161,7 +177,7 @@ oumma_debug_dhimmi_unrest_decision = {
 oumma_debug_gold_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
 	decision_group_type = oumma_debug
-	sort_order = 91
+	sort_order = 90
 	ai_check_interval = 0
 	is_shown = {
 		debug_only = yes

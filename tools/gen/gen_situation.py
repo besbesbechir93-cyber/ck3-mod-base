@@ -4,6 +4,10 @@ Relancer après toute modification des tableaux ci-dessous :
     python3 tools/gen/gen_situation.py
 """
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from fronts import FRONTS  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PHASES = ["oumma_phase_caliphate", "oumma_phase_coexistence", "oumma_phase_fragmentation",
@@ -164,14 +168,7 @@ GROUPS = """
 	}
 """
 
-FRONTS = [
-    ("oumma_front_iberia", "oumma_region_iberia", "{ 230 120 30 }"),
-    ("oumma_front_maghreb", "oumma_region_maghreb", "{ 240 210 60 }"),
-    ("oumma_front_levant", "oumma_region_levant", "{ 60 170 80 }"),
-    ("oumma_front_anatolia", "oumma_region_anatolia", "{ 150 60 170 }"),
-    ("oumma_front_iraq", "oumma_region_iraq", "{ 200 40 40 }"),
-    ("oumma_front_iran", "oumma_region_iran", "{ 40 110 210 }"),
-]
+# Fronts : table unique tools/gen/fronts.py
 
 
 def fmt_mods(d, ind):
@@ -224,17 +221,20 @@ def phase_block(p):
 
 def main():
     subs = "".join(
-        f"\t\t{k} = {{\n\t\t\tmap_color = {col}\n\t\t\tgeographical_regions = {{ {reg} }}\n\t\t}}\n" for k, reg, col in FRONTS)
+        f"\t\toumma_front_{f['key']} = {{\n\t\t\tmap_color = {{ {' '.join(map(str, f['color']))} }}\n"
+        f"\t\t\tgeographical_regions = {{ oumma_region_{f['key']} }}\n\t\t}}\n" for f in FRONTS)
     txt = "﻿# FICHIER GÉNÉRÉ par tools/gen/gen_situation.py : ne pas modifier à la main.\n"
-    txt += "# Le Destin de l'Oumma : situation cyclique à six fronts (fiches SIT-01 à SIT-06).\n\n"
+    txt += "# Le Destin de l'Oumma : situation cyclique ; fronts de base et fronts en sommeil (table tools/gen/fronts.py).\n\n"
     txt += "oumma_situation = {\n"
-    txt += "\twindow = situation\n\tgui_window_name = window_situation\n"
+    txt += "\twindow = situation\n\tgui_window_name = window_oumma\n"
     txt += "\tillustration = \"gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds\"\n"
     txt += "\tsituation_group_type = major\n\tsort_order = 50\n\treligion = islam_religion\n"
     txt += "\tmap_mode = sub_regions\n\tis_unique = yes\n\tkeep_full_history = no\n"
     txt += "\tstart_phase = oumma_phase_fragmentation\n\n"
     txt += "\tsub_regions = {\n" + subs + "\t}\n"
-    txt += GROUPS
+    # Fronts en sommeil : aucun participant tant que le front n'est pas réveillé
+    txt += GROUPS.replace("is_character_valid = {",
+                          "is_character_valid = {\n\t\t\t\tscope:situation_sub_region ?= { has_variable = oumma_awake }\n\t\t\t\t")
     txt += "\n\ton_start = { oumma_on_situation_start_effect = yes }\n"
     txt += "\ton_yearly = { oumma_situation_yearly_effect = yes }\n"
     txt += "\n\tphases = {\n" + "".join(phase_block(p) for p in PHASES) + "\t}\n"

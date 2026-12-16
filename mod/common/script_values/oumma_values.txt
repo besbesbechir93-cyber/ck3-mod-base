@@ -102,6 +102,37 @@ oumma_front_has_great_muslim_power = {
 	}
 }
 
+# Part des comtés sous la bannière de l'islam : suzerain suprême musulman ou détenteur de Dar al-Islam
+# (même un vassal non musulman de Dar al-Islam compte), tributaires de Dar al-Islam comptés pour moitié.
+oumma_front_banner_share = {
+	value = 0
+	every_situation_sub_region_county = {
+		limit = { exists = holder }
+		if = {
+			limit = {
+				holder.top_liege = {
+					OR = {
+						oumma_is_muslim_trigger = yes
+						has_title = title:h_dar_al_islam
+					}
+				}
+			}
+			add = 1
+		}
+		else_if = {
+			limit = {
+				exists = title:h_dar_al_islam.holder
+				holder.top_liege = { is_tributary_of = title:h_dar_al_islam.holder }
+			}
+			add = 0.5
+		}
+	}
+	divide = { value = oumma_front_county_count min = 1 }
+}
+
+oumma_front_wake_threshold = 0.25
+oumma_front_sleep_threshold = 0.10
+
 # Stabilité visée par le bilan annuel (0 à 100).
 oumma_front_stability_target = {
 	value = 50
@@ -184,12 +215,22 @@ oumma_front_phase_number = {
 # Unité (scope : situation)
 ############################
 
-oumma_unity_target = {
+oumma_awake_front_count = {
 	value = 0
 	every_situation_sub_region = {
+		limit = { has_variable = oumma_awake }
+		add = 1
+	}
+}
+
+oumma_unity_target = {
+	value = 0
+	# Moyenne des fronts éveillés : un front réveillé compte autant qu'un front de base
+	every_situation_sub_region = {
+		limit = { has_variable = oumma_awake }
 		add = oumma_front_stability
 	}
-	divide = 6
+	divide = { value = oumma_awake_front_count min = 1 }
 	# Le calife pèse sur l'unité
 	if = {
 		limit = { has_global_variable = oumma_caliph_legitimacy }
@@ -420,53 +461,7 @@ oumma_ulema_yearly_piety = {
 # Affichage dans les textes (EmptyScope.ScriptValue)
 ############################
 
-oumma_display_stab_iberia = {
-	value = 0
-	if = {
-		limit = { has_global_variable = oumma_stab_iberia }
-		value = global_var:oumma_stab_iberia
-	}
-}
-
-oumma_display_stab_maghreb = {
-	value = 0
-	if = {
-		limit = { has_global_variable = oumma_stab_maghreb }
-		value = global_var:oumma_stab_maghreb
-	}
-}
-
-oumma_display_stab_levant = {
-	value = 0
-	if = {
-		limit = { has_global_variable = oumma_stab_levant }
-		value = global_var:oumma_stab_levant
-	}
-}
-
-oumma_display_stab_anatolia = {
-	value = 0
-	if = {
-		limit = { has_global_variable = oumma_stab_anatolia }
-		value = global_var:oumma_stab_anatolia
-	}
-}
-
-oumma_display_stab_iraq = {
-	value = 0
-	if = {
-		limit = { has_global_variable = oumma_stab_iraq }
-		value = global_var:oumma_stab_iraq
-	}
-}
-
-oumma_display_stab_iran = {
-	value = 0
-	if = {
-		limit = { has_global_variable = oumma_stab_iran }
-		value = global_var:oumma_stab_iran
-	}
-}
+# oumma_display_stab_<front> : générées dans oumma_front_values.txt.
 
 oumma_display_united_years = {
 	value = 0

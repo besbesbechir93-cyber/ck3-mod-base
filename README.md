@@ -31,7 +31,7 @@ Aucun. Tout le contenu est dans `mod/` ; les luttes vanilla sont arrêtées au d
 
 ## État
 
-Version 0.2.2 : tout le contenu est codé ; le premier chargement en jeu a révélé des erreurs de lecture corrigées en 0.2.1. Les campagnes de test restent à faire. Deux campagnes de test :
+Version 0.3.0 : fronts générés depuis une table unique (`tools/gen/fronts.py`, lancer `tools/gen/gen_fronts.py`) : 7 fronts de base et un front en sommeil par autre empire, réveillé quand un quart de ses comtés passe sous la bannière de l'islam. Fenêtre propre `gui/window_oumma.gui` qui active la carte des fronts. Deux campagnes de test :
 
 - [Campagne 1 : interface et affichage](tests/campagne-1-interface.md)
 - [Campagne 2 : mécaniques en mode observateur](tests/campagne-2-observateur.md), analysée par `tools/test/analyze_observer_log.py`

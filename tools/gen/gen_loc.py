@@ -4,6 +4,10 @@
 Les deux langues sont écrites côte à côte ici pour qu'aucune clé ne manque dans l'une ou l'autre.
 """
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from fronts import FRONTS  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 L = {}
@@ -13,14 +17,7 @@ def t(key, fr, en):
     L[key] = (fr, en)
 
 
-FRONTS = {
-    "iberia": ("l'Ibérie", "Iberia", "Al-Andalus et les royaumes chrétiens du Nord", "Al-Andalus and the Christian kingdoms of the north"),
-    "maghreb": ("le Maghreb", "the Maghreb", "Du Maroc à la Cyrénaïque, avec la Sicile", "From Morocco to Cyrenaica, with Sicily"),
-    "levant": ("l'Égypte et le Levant", "Egypt and the Levant", "Le Nil, la Syrie et la Palestine", "The Nile, Syria and Palestine"),
-    "anatolia": ("l'Anatolie et le Caucase", "Anatolia and the Caucasus", "La frontière byzantine, l'Arménie et la Géorgie", "The Byzantine frontier, Armenia and Georgia"),
-    "iraq": ("l'Irak et l'Arabie", "Iraq and Arabia", "Bagdad, la Djézireh, les villes saintes et le Yémen", "Baghdad, the Jazira, the holy cities and Yemen"),
-    "iran": ("l'Iran", "Iran", "La Perse, le Khorassan, le Daylam et la Transoxiane", "Persia, Khorasan, Daylam and Transoxiana"),
-}
+# Fronts : table unique tools/gen/fronts.py
 PH = {
     "caliphate": ("Califat universel", "Universal Caliphate",
                   "Un pouvoir central reconnu tient le front. Le calife rayonne, l'impôt rentre et les émirs obéissent.",
@@ -45,32 +42,30 @@ PH = {
 # Situation
 t("situation_type_oumma_situation", "Le Destin de l'Oumma", "The Destiny of the Ummah")
 t("situation_type_oumma_situation_desc",
-  "La communauté des croyants traverse un cycle de grandeur et de déclin. Chacun des six fronts vit sa propre phase, mais tous pèsent sur l'#V Unité#! de l'Oumma.",
-  "The community of believers goes through a cycle of greatness and decline. Each of the six fronts lives its own phase, yet all weigh on the #V Unity#! of the Ummah.")
+  "La communauté des croyants traverse un cycle de grandeur et de déclin. Chaque front vit sa propre phase, mais tous pèsent sur l'#V Unité#! de l'Oumma. D'autres fronts dorment au-delà des terres d'islam : ils se réveillent quand la bannière de l'islam y avance.",
+  "The community of believers goes through a cycle of greatness and decline. Each front lives its own phase, yet all weigh on the #V Unity#! of the Ummah. Other fronts sleep beyond the lands of Islam: they wake when the banner of Islam advances there.")
 t("situation_oumma_situation", "Le Destin de l'Oumma", "The Destiny of the Ummah")
 DESC_FR = ("$situation_type_oumma_situation_desc$\n\n"
            "#T Unité de l'Oumma :#! #V [EmptyScope.ScriptValue('oumma_unity')|0]#! / 100 (unie à partir de 80, divisée sous 60)\n"
            "#T Années d'Oumma unie :#! #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! (25 ouvrent la fondation de Dar al-Islam par l'unité)\n"
            "#T Légitimité du calife :#! #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#! / 100\n"
            "#T Votre Rayonnement :#! #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#! / 100\n\n"
-           "#T Stabilité des fronts#!\n")
+           "Sélectionnez un front pour voir sa stabilité, sa phase et ses participants.")
 DESC_EN = ("$situation_type_oumma_situation_desc$\n\n"
            "#T Unity of the Ummah:#! #V [EmptyScope.ScriptValue('oumma_unity')|0]#! / 100 (united from 80, divided below 60)\n"
            "#T Years of united Ummah:#! #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! (25 open the founding of Dar al-Islam through unity)\n"
            "#T Caliph's legitimacy:#! #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#! / 100\n"
            "#T Your Radiance:#! #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#! / 100\n\n"
-           "#T Stability of the fronts#!\n")
-for f, (fr, en, _, _) in FRONTS.items():
-    DESC_FR += f"$BULLET_WITH_TAB${fr[0].upper() + fr[1:]} : #V [EmptyScope.ScriptValue('oumma_display_stab_{f}')|0]#!\n"
-    DESC_EN += f"$BULLET_WITH_TAB${en[0].upper() + en[1:]}: #V [EmptyScope.ScriptValue('oumma_display_stab_{f}')|0]#!\n"
+           "Select a front to see its stability, phase and participants.")
 t("situation_oumma_situation_desc", DESC_FR, DESC_EN)
 
-for f, (fr, en, dfr, den) in FRONTS.items():
-    name_fr = {"iberia": "Ibérie", "maghreb": "Maghreb", "levant": "Égypte et Levant", "anatolia": "Anatolie et Caucase",
-               "iraq": "Irak et Arabie", "iran": "Iran"}[f]
-    name_en = en[0].upper() + en[1:]
-    t(f"oumma_situation_sub_region_oumma_front_{f}", f"Front : {name_fr}", f"Front: {name_en}")
-    t(f"oumma_situation_sub_region_oumma_front_{f}_desc", dfr, den)
+for f in FRONTS:
+    etat_fr = "" if f["core"] else " Front en sommeil : il se réveille quand un quart de ses comtés passe sous la bannière de l'islam."
+    etat_en = "" if f["core"] else " Sleeping front: it wakes when a quarter of its counties come under the banner of Islam."
+    t(f"oumma_situation_sub_region_oumma_front_{f['key']}", f"Front : {f['fr']}", f"Front: {f['en']}")
+    t(f"oumma_situation_sub_region_oumma_front_{f['key']}_desc", f["dfr"] + "." + etat_fr, f["den"] + "." + etat_en)
+    t(f"oumma_front_line_{f['key']}", f"$BULLET_WITH_TAB${f['fr']} : [EmptyScope.ScriptValue('oumma_display_stab_{f['key']}')|0]\n",
+      f"$BULLET_WITH_TAB${f['en']}: [EmptyScope.ScriptValue('oumma_display_stab_{f['key']}')|0]\n")
 
 for p, (fr, en, dfr, den) in PH.items():
     t(f"oumma_phase_{p}", fr, en)
@@ -139,11 +134,13 @@ t("oumma_chronicle_united", "L'Oumma est unie", "The Ummah is united")
 t("oumma_chronicle_divided", "L'Oumma se divise", "The Ummah divides")
 t("oumma_chronicle_hegemon_lost", "Dar al-Islam tombe", "Dar al-Islam falls")
 t("oumma_chronicle_dar_al_islam", "Dar al-Islam est fondé par l'unité", "Dar al-Islam is founded through unity")
+t("oumma_chronicle_front_awake", "Un front se réveille sous la bannière de l'islam", "A front wakes under the banner of Islam")
+t("oumma_chronicle_front_asleep", "Un front retombe en sommeil", "A front falls back asleep")
 
 # Règles de partie
 R = {
     "situation": ("Le Destin de l'Oumma : situation", "Destiny of the Ummah: situation",
-                  [("situation_on", "Activée", "Enabled", "La situation à six fronts démarre en début de partie.", "The six-front situation starts at the beginning of the game."),
+                  [("situation_on", "Activée", "Enabled", "La situation des fronts de l'Oumma démarre en début de partie.", "The situation of the Ummah's fronts starts at the beginning of the game."),
                    ("situation_off", "Désactivée", "Disabled", "Pas de situation ; les mécaniques (cadis, waqfs, mamelouks…) restent disponibles.", "No situation; the mechanics (qadis, waqfs, mamluks…) remain available.")]),
     "struggles": ("Le Destin de l'Oumma : luttes ibérique et perse", "Destiny of the Ummah: Iberian and Persian struggles",
                   [("struggles_merged", "Fusionnées", "Merged", "Les deux luttes du jeu sont arrêtées : la situation de l'Oumma les remplace.", "The two game struggles are stopped: the Ummah situation replaces them."),
@@ -174,8 +171,8 @@ t("decision_group_type_oumma_debug", "Oumma : tests", "Ummah: tests")
 # Décisions
 D = {
     "view_state": ("Consulter l'état de l'Oumma", "Review the State of the Ummah",
-                   "Affiche l'Unité de l'Oumma, la légitimité du calife, votre Rayonnement et la stabilité des six fronts.",
-                   "Shows the Unity of the Ummah, the caliph's legitimacy, your Radiance and the stability of the six fronts.",
+                   "Affiche l'Unité de l'Oumma, la légitimité du calife, votre Rayonnement et la stabilité des fronts éveillés.",
+                   "Shows the Unity of the Ummah, the caliph's legitimacy, your Radiance and the stability of the awake fronts.",
                    "Voir", "View"),
     "aid_front": ("Aider un autre front", "Aid another front",
                   "Votre Rayonnement vous permet d'envoyer or et hommes sur un front en difficulté.",
@@ -246,6 +243,7 @@ D = {
     "debug_dashboard": ("Test : tableau de bord", "Test: dashboard", "Affiche l'état complet de la situation.", "Shows the full state of the situation.", "Voir", "View"),
     "debug_rayonnement": ("Test : +50 Rayonnement", "Test: +50 Radiance", "Ajoute 50 de Rayonnement.", "Adds 50 Radiance.", "Tester", "Test"),
     "debug_yearly_tick": ("Test : bilan annuel", "Test: yearly review", "Lance tout de suite le bilan annuel de la situation et du califat.", "Runs the yearly review of the situation and caliphate right away.", "Tester", "Test"),
+    "debug_wake_front": ("Test : réveiller ou endormir un front", "Test: wake or put a front to sleep", "Réveille ou endort le front de votre capitale, ou lance le contrôle de la bannière sur tous les fronts.", "Wakes or puts to sleep the front of your capital, or runs the banner check on every front.", "Tester", "Test"),
     "debug_invasion": ("Test : invasion des steppes", "Test: steppe invasion", "Déclenche une invasion sur votre front.", "Triggers an invasion on your front.", "Tester", "Test"),
     "debug_caliph_low": ("Test : calife contesté", "Test: contested caliph", "Met la légitimité du calife à 10 et lui envoie l'événement de contestation.", "Sets the caliph's legitimacy to 10 and sends him the contest event.", "Tester", "Test"),
     "debug_mamluk_mutiny": ("Test : mutinerie mamelouke", "Test: mamluk mutiny", "Ouvre le marché, met la loyauté à 10 et déclenche la mutinerie.", "Opens the market, sets loyalty to 10 and triggers the mutiny.", "Tester", "Test"),
@@ -327,8 +325,8 @@ t("oumma_mamluks_flavor", "Esclaves-soldats achetés jeunes et formés à la cav
 
 # Événements de la situation
 t("oumma_sit.0001.t", "Un front change de phase", "A front changes phase")
-for f, (fr, en, _, _) in FRONTS.items():
-    t(f"oumma_sit.0001.t.{f}", f"Une nouvelle ère pour {fr}", f"A new era for {en}")
+for f in FRONTS:
+    t(f"oumma_sit.0001.t.{f['key']}", f"Une nouvelle ère : {f['fr']}", f"A new era: {f['en']}")
 t("oumma_sit.0001.desc", "Les temps changent sur notre front.", "Times are changing on our front.")
 for p, (fr, en, dfr, den) in PH.items():
     t(f"oumma_sit.0001.desc.{p}", f"Les nouvelles arrivent des quatre coins du pays : notre front entre dans la phase #V {fr}#!.\n\n{dfr}",
@@ -347,9 +345,9 @@ t("oumma_sit.0011.a", "Les temps sont durs.", "Hard times.")
 t("oumma_sit.0100.t", "Quel front aider ?", "Which Front to Aid?")
 t("oumma_sit.0100.desc", "Nos coffres et notre renom peuvent relever un front en difficulté. Où enverrons-nous notre aide ?",
   "Our coffers and our renown can lift a front in trouble. Where shall we send our aid?")
-for f, (fr, en, _, _) in FRONTS.items():
-    t(f"oumma_sit.0100.{f}", f"Aider {fr}", f"Aid {en}")
-    t(f"oumma_sit.0110.{f}", f"Protéger {fr}", f"Protect {en}")
+for f in FRONTS:
+    t(f"oumma_sit.0100.{f['key']}", f"Aider le front : {f['fr']}", f"Aid the front: {f['en']}")
+    t(f"oumma_sit.0110.{f['key']}", f"Protéger le front : {f['fr']}", f"Protect the front: {f['en']}")
 t("oumma_sit.0100.none", "Aucun front n'a besoin d'aide (Rayonnement rendu).", "No front needs aid (Radiance returned).")
 t("oumma_sit.0110.t", "Quel front protéger ?", "Which Front to Protect?")
 t("oumma_sit.0110.desc", "Notre renom dépasse nos frontières. Sur quel front étendrons-nous notre protection ?",
@@ -409,17 +407,29 @@ t("oumma_test.0110.d", "Simuler 30 ans d'Oumma unie", "Simulate 30 years of unit
 TB_FR = ("#T Unité :#! [EmptyScope.ScriptValue('oumma_unity')|0] · #T années unies :#! [EmptyScope.ScriptValue('oumma_display_united_years')|0] · "
          "#T calife :#! [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]\n#T Votre Rayonnement :#! [ROOT.Char.MakeScope.ScriptValue('oumma_rayonnement')|0]"
          " · #T loyauté mamelouke :#! [ROOT.Char.MakeScope.ScriptValue('oumma_mamluk_loyalty')|0] · #T piété des waqfs par an :#! [ROOT.Char.MakeScope.ScriptValue('oumma_waqf_yearly_piety')|0]\n"
-         "#T Prix d'un régiment de mamelouks :#! [ROOT.Char.MakeScope.ScriptValue('oumma_mamluk_buy_cost')|0] · #T multiplicateur des invasions :#! [ROOT.Char.MakeScope.ScriptValue('oumma_link_invasion_chance_mult')|2]\n\n#T Stabilité#!\n")
+         "#T Prix d'un régiment de mamelouks :#! [ROOT.Char.MakeScope.ScriptValue('oumma_mamluk_buy_cost')|0] · #T multiplicateur des invasions :#! [ROOT.Char.MakeScope.ScriptValue('oumma_link_invasion_chance_mult')|2]\n\n#T Stabilité des fronts éveillés#!\n")
 TB_EN = ("#T Unity:#! [EmptyScope.ScriptValue('oumma_unity')|0] · #T united years:#! [EmptyScope.ScriptValue('oumma_display_united_years')|0] · "
          "#T caliph:#! [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]\n#T Your Radiance:#! [ROOT.Char.MakeScope.ScriptValue('oumma_rayonnement')|0]"
          " · #T mamluk loyalty:#! [ROOT.Char.MakeScope.ScriptValue('oumma_mamluk_loyalty')|0] · #T waqf piety per year:#! [ROOT.Char.MakeScope.ScriptValue('oumma_waqf_yearly_piety')|0]\n"
-         "#T Mamluk regiment price:#! [ROOT.Char.MakeScope.ScriptValue('oumma_mamluk_buy_cost')|0] · #T invasion multiplier:#! [ROOT.Char.MakeScope.ScriptValue('oumma_link_invasion_chance_mult')|2]\n\n#T Stability#!\n")
-for f, (fr, en, _, _) in FRONTS.items():
-    TB_FR += f"$BULLET_WITH_TAB${fr[0].upper() + fr[1:]} : [EmptyScope.ScriptValue('oumma_display_stab_{f}')|0]\n"
-    TB_EN += f"$BULLET_WITH_TAB${en[0].upper() + en[1:]}: [EmptyScope.ScriptValue('oumma_display_stab_{f}')|0]\n"
-t("oumma_test.0120.t", "Test : tableau de bord", "Test: Dashboard")
-t("oumma_test.0120.desc", TB_FR, TB_EN)
-t("oumma_test.0120.a", "Fermer", "Close")
+         "#T Mamluk regiment price:#! [ROOT.Char.MakeScope.ScriptValue('oumma_mamluk_buy_cost')|0] · #T invasion multiplier:#! [ROOT.Char.MakeScope.ScriptValue('oumma_link_invasion_chance_mult')|2]\n\n#T Stability of the awake fronts#!\n")
+# Fenêtre de la situation (gui/window_oumma.gui)
+t("OUMMA_WINDOW_SUMMARY",
+  "#T Unité de l'Oumma :#! #V [EmptyScope.ScriptValue('oumma_unity')|0]#! / 100 (unie à partir de 80) · #T années unies :#! #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! / 25\n"
+  "#T Légitimité du calife :#! #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#! / 100 · #T votre Rayonnement :#! #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#! / 100",
+  "#T Unity of the Ummah:#! #V [EmptyScope.ScriptValue('oumma_unity')|0]#! / 100 (united from 80) · #T united years:#! #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! / 25\n"
+  "#T Caliph's legitimacy:#! #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#! / 100 · #T your Radiance:#! #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#! / 100")
+t("OUMMA_WINDOW_FRONT_STATE",
+  "#T Stabilité du front :#! #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100 · #T sous la bannière de l'islam :#! #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#! des comtés\n#weak [SituationSubRegion.GetTooltipDesc]#!",
+  "#T Front stability:#! #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100 · #T under the banner of Islam:#! #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#! of counties\n#weak [SituationSubRegion.GetTooltipDesc]#!")
+t("OUMMA_WINDOW_FRONT_TT",
+  "#T [SituationSubRegion.GetNameNoTooltip]#!\nStabilité : #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100",
+  "#T [SituationSubRegion.GetNameNoTooltip]#!\nStability: #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100")
+t("oumma_test.0130.t", "Test : fronts en sommeil", "Test: Sleeping Fronts")
+t("oumma_test.0130.desc", "Le front de votre capitale peut être réveillé ou endormi à la main. Le contrôle de la bannière applique la vraie règle (réveil à 25 % des comtés, sommeil sous 10 %). Ouvrez ensuite la fenêtre de la situation.",
+  "The front of your capital can be woken or put to sleep by hand. The banner check applies the real rule (wake at 25% of counties, sleep below 10%). Then open the situation window.")
+t("oumma_test.0130.a", "Réveiller mon front", "Wake my front")
+t("oumma_test.0130.b", "Endormir mon front (pas un front de base)", "Put my front to sleep (not a core front)")
+t("oumma_test.0130.c", "Contrôle de la bannière sur tous les fronts", "Banner check on every front")
 t("oumma_sit.0200.t", "L'état de l'Oumma", "The State of the Ummah")
 t("oumma_sit.0200.desc", TB_FR, TB_EN)
 t("oumma_sit.0200.a", "Fermer", "Close")

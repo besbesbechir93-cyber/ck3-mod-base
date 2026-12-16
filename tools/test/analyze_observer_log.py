@@ -4,17 +4,23 @@
 Usage :
     python3 tools/test/analyze_observer_log.py chemin/vers/debug.log [--start 867] [--md rapport.md]
 
-Le mod écrit des lignes « OUMMA|v=0.2.2|clé=valeur » dans logs/debug.log quand la règle
+Le mod écrit des lignes « OUMMA|v=0.3.0|clé=valeur » dans logs/debug.log quand la règle
 « Journal de test » est active. Ce script lit ces lignes, reconstruit une photo par an
 (événement YEAR) et vérifie les cibles d'équilibre du plan (EQU-01).
 Code de sortie : 0 si tout passe, 1 si au moins un critère échoue, 2 si le journal est vide.
 """
 import argparse
+import pathlib
 import re
 import sys
 from collections import Counter, defaultdict
 
-FRONTS = ["iberia", "maghreb", "levant", "anatolia", "iraq", "iran"]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "gen"))
+from fronts import FRONTS as _TABLE  # noqa: E402
+
+# Fronts de base : toujours éveillés, donc toujours journalisés. Les fronts réveillés sont listés à part.
+FRONTS = [f["key"] for f in _TABLE if f["core"]]
+ALL_FRONTS = [f["key"] for f in _TABLE]
 PHASES = ["caliphate", "coexistence", "fragmentation", "sultans", "crisis", "renewal"]
 LINE = re.compile(r"OUMMA\|v=([\d.]+)\|(.*)$")
 DATE = re.compile(r"\b(\d{3,4})\.(\d{1,2})\.(\d{1,2})\b")
@@ -101,6 +107,10 @@ def analyse(run, start):
         out("FAIL", "aucune photo annuelle (YEAR) : la situation a-t-elle démarré ? la règle « Journal de test » est-elle active ?")
         return res
     res["lines"].append(f"[INFO] {len(years)} photos annuelles, de {years[0]['date']} à {years[-1]['date']}")
+
+    # Fronts réveillés en cours de partie (fronts en sommeil)
+    woken = sorted({k for y in years for k in y["phase"] if k not in FRONTS})
+    res["lines"].append(f"[INFO] fronts réveillés pendant la partie : {', '.join(woken) if woken else 'aucun'}")
 
     # Phases par front
     for fr in FRONTS:

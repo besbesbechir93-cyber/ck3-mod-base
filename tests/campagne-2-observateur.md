@@ -1,6 +1,6 @@
 # Campagne de test 2 : mécaniques en mode observateur
 
-**Mod :** Le Destin de l'Oumma v0.2.2 · **Jeu :** CK3 1.21.x
+**Mod :** Le Destin de l'Oumma v0.3.0 · **Jeu :** CK3 1.21.x
 **But :** laisser l'IA jouer 200 ans sans intervention et vérifier, à partir du journal, que le cycle tourne : chaque front change de phase, l'Oumma s'unit et se divise de temps en temps, le Dar al-Islam peut être fondé, et l'IA utilise les mécaniques.
 **Votre temps :** environ 20 min de mise en place, puis la partie tourne seule (1 à 3 h selon la machine), puis 5 min d'analyse.
 

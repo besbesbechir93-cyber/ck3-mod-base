@@ -1,6 +1,6 @@
 # Campagne de test 1 : interface et affichage
 
-**Mod :** Le Destin de l'Oumma v0.2.2 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
+**Mod :** Le Destin de l'Oumma v0.3.0 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
 **But :** vérifier que tout ce que le joueur voit s'affiche correctement (fenêtres, textes FR et EN, carte, décisions, postes, régiment, événements), sans encore juger l'équilibre.
 
 Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou **Bloqué**. Renvoyez-moi le tableau de la fin et le fichier `error.log`.
@@ -11,7 +11,7 @@ Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou
 
 | # | Action | Résultat attendu |
 |---|---|---|
-| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.2.2. |
+| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.3.0. |
 | 0.2 | Ajouter `-debug_mode` aux options de lancement Steam (clic droit sur CK3 > Propriétés > Options de lancement). | Le jeu affiche « Debug mode » en haut à gauche. |
 | 0.3 | Avant de lancer, supprimer `Documents/Paradox Interactive/Crusader Kings III/logs/error.log`. | Le fichier sera recréé propre. |
 | 0.4 | Lancer le jeu jusqu'au menu principal. Ouvrir `logs/error.log` et chercher `oumma`. | **Aucune ligne** contenant `oumma`. Sinon : KO, m'envoyer le fichier. |
@@ -33,13 +33,14 @@ Laisser les valeurs par défaut. Jouer **le calife abbasside à Bagdad** (rang r
 | # | Action | Attendu |
 |---|---|---|
 | 2.1 | Ouvrir la liste des situations (bouton en haut à droite / menu Situations). | « Le destin de l'Oumma » est listé. Les luttes ibérique et perse **n'y sont pas** (fusionnées). |
-| 2.2 | Ouvrir la situation. | Titre, icône de phase et description en français. Pas de texte rouge ni de clé brute. |
-| 2.3 | Décisions > **Consulter l'état de l'Oumma**. | Une fenêtre affiche des **chiffres** pour Unité, années unies, légitimité du calife, votre Rayonnement et la stabilité des 6 fronts (pas de `[...]`). |
-| 2.4 | Onglet des sous-régions. | 6 fronts : Ibérie, Maghreb, Égypte et Levant, Anatolie et Caucase, Irak et Arabie, Iran, chacun avec sa phase. En 867 attendu : Irak et Levant plutôt en Califat ou Fragmentation selon la stabilité. |
+| 2.2 | Ouvrir la situation. | **La carte passe d'elle-même en couleurs des fronts** (nouveau en 0.3.0). Titre, icône de phase en français. Sous le titre : un encadré avec des **chiffres** pour Unité, années unies, légitimité du calife et votre Rayonnement (pas de `[...]`). |
+| 2.3 | Fermer la fenêtre de la situation. | La carte revient au mode royaumes. |
+| 2.4 | Liste des fronts en haut de la fenêtre. | **7 fronts** seulement : Al-Andalus, Maghreb et Sicile, Égypte et Levant, Anatolie Arménie et Caucase, Irak et Arabie, Iran, Transoxiane (les fronts en sommeil sont cachés). Cliquer un front : encadré « Stabilité du front … / 100 · sous la bannière de l'islam … % des comtés ». |
 | 2.5 | Survoler chaque phase et ses paramètres. | Nom et description de la phase, et une ligne par paramètre (`situation_parameter_…` traduit). |
 | 2.6 | Onglet des participants. | Groupes : Hégémon, Calife, Sultans, Émirs, Protecteurs, Communautés protégées, Byzance, Chrétiens, Envahisseurs. Votre personnage est dans le bon groupe. |
 | 2.7 | Survoler un groupe. | Les modificateurs de la phase en cours s'affichent (politique, foi, guerre, terres). |
-| 2.8 | Fenêtre de la situation ouverte : la carte doit colorer les 6 fronts (orange, jaune, vert, violet, rouge, bleu). Si rien ne change, essayer le bouton de mode carte de la situation. | Les 6 fronts colorés. **Vérifier les frontières** : Sicile et Calabre dans le Maghreb, Géorgie/Arménie/Shirvan en Anatolie, Yémen en Irak et Arabie. Capture d'écran de la carte entière. |
+| 2.8 | Carte entière, fenêtre ouverte. | Les 7 fronts en couleurs vives (orange, jaune, vert, violet, rouge, bleu, turquoise) ; le reste du monde en couleurs **pâles** (fronts en sommeil, un par empire). **Vérifier les frontières** : Sicile dans le Maghreb, Crète et Chypre en Anatolie, Irak avec l'Arabie, Transoxiane séparée de l'Iran. Capture d'écran de la carte entière. |
+| 2.9 | Décision de test **Test : réveiller ou endormir un front** avec un personnage dont la capitale est hors des 7 fronts (par exemple en Inde ou dans les Balkans), option « Réveiller mon front ». Rouvrir la situation. | Le front de votre capitale apparaît dans la liste, en phase Sultans et guerre sainte, et vous y êtes participant. Option « Endormir mon front » : il disparaît de la liste. |
 
 ## 3. Décisions (20 min)
 
@@ -102,4 +103,4 @@ Utiliser les décisions de test pour déclencher chaque événement :
 |---|---|---|
 | 0.1 … 7.2 | | |
 
-**Ce qui n'a pas encore été vérifié par moi :** rien n'a tourné en jeu. Les points les plus incertains sont 2.3 (affichage des valeurs dans la description), 2.8 (frontières), 3.6 (groupe Protecteurs) et 4.1 (postes de cour).
+**Ce qui n'a pas encore été vérifié par moi :** rien n'a tourné en jeu. Points incertains de la 0.3.0 : 2.2 et 2.8 (la carte s'active-t-elle avec notre fenêtre ?), 2.4 (les fronts en sommeil sont-ils bien cachés ?), 2.9 (le jeu ajoute-t-il les participants d'un front réveillé, et en combien de temps ?), et la vitesse du jeu avec 45 fronts (signalez tout ralentissement à la fin de chaque année).

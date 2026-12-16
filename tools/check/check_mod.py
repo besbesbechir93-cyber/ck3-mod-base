@@ -151,11 +151,11 @@ def main():
         on_court_position_invalidated on_court_position_vacated ai_position_score ai_candidate_score damage toughness pursuit screen
         control_value terrain_bonus counters winter_bonus can_recruit should_show_when_unavailable buy_cost low_maintenance_cost
         high_maintenance_cost provision_cost stack ai_quality normal_winter harsh_winter archers skirmishers selection_tooltip
-        order_by position check_range_bounds save_temporary_scope_as limit_to
+        order_by position check_range_bounds save_temporary_scope_as limit_to kingdoms
     """.split())
     known = eng | vanilla_defs | mod_defs | structural
     # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement
-    ignore_re = re.compile(r"^(oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|struggle:|\$|\d)")
+    ignore_re = re.compile(r"^(oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|situation_sub_region:|struggle:|\$|\d)")
     unknown = {}
     for p in txt:
         if "/localization/" in p:

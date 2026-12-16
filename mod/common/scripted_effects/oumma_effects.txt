@@ -40,13 +40,16 @@ oumma_on_situation_start_effect = {
 	set_global_variable = { name = oumma_waqfs_total value = 0 }
 	set_global_variable = { name = oumma_mamluk_revolts value = 0 }
 	set_global_variable = { name = oumma_dhimmi_unrests value = 0 }
-	situation_sub_region:oumma_front_iberia ?= { set_variable = { name = oumma_front value = flag:iberia } }
-	situation_sub_region:oumma_front_maghreb ?= { set_variable = { name = oumma_front value = flag:maghreb } }
-	situation_sub_region:oumma_front_levant ?= { set_variable = { name = oumma_front value = flag:levant } }
-	situation_sub_region:oumma_front_anatolia ?= { set_variable = { name = oumma_front value = flag:anatolia } }
-	situation_sub_region:oumma_front_iraq ?= { set_variable = { name = oumma_front value = flag:iraq } }
-	situation_sub_region:oumma_front_iran ?= { set_variable = { name = oumma_front value = flag:iran } }
+	set_global_variable = { name = oumma_fronts_woken value = 0 }
+	set_global_variable = { name = oumma_fronts_slept value = 0 }
+	oumma_init_fronts_effect = yes
+	# Fronts en sommeil déjà sous la bannière de l'islam au départ : réveillés tout de suite
 	every_situation_sub_region = {
+		limit = { NOT = { has_variable = oumma_awake } }
+		oumma_front_banner_check_effect = yes
+	}
+	every_situation_sub_region = {
+		limit = { has_variable = oumma_awake }
 		set_variable = { name = oumma_stability value = oumma_front_stability_target }
 	}
 	oumma_set_historical_phases_effect = yes
@@ -59,47 +62,92 @@ oumma_on_situation_start_effect = {
 	}
 }
 
-# Phases de départ selon la date (régions où l'histoire est connue), sinon selon la stabilité.
-oumma_set_historical_phases_effect = {
+# scope = front. Phase de départ selon la stabilité (fronts sans histoire écrite, ou après 1250).
+# Les phases historiques par front sont générées dans oumma_front_effects.txt.
+oumma_front_phase_by_stability_effect = {
 	if = {
-		limit = { current_date < 900.1.1 }
-		situation_sub_region:oumma_front_iberia ?= { change_phase = oumma_phase_coexistence }
-		situation_sub_region:oumma_front_maghreb ?= { change_phase = oumma_phase_fragmentation }
-		situation_sub_region:oumma_front_levant ?= { change_phase = oumma_phase_fragmentation }
-		situation_sub_region:oumma_front_anatolia ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_iraq ?= { change_phase = oumma_phase_fragmentation }
-		situation_sub_region:oumma_front_iran ?= { change_phase = oumma_phase_fragmentation }
+		limit = { oumma_front_stability >= 65 }
+		change_phase = oumma_phase_caliphate
 	}
 	else_if = {
-		limit = { current_date < 1100.1.1 }
-		situation_sub_region:oumma_front_iberia ?= { change_phase = oumma_phase_fragmentation }
-		situation_sub_region:oumma_front_maghreb ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_levant ?= { change_phase = oumma_phase_crisis }
-		situation_sub_region:oumma_front_anatolia ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_iraq ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_iran ?= { change_phase = oumma_phase_sultans }
+		limit = { oumma_front_stability <= 35 }
+		change_phase = oumma_phase_fragmentation
 	}
-	else_if = {
-		limit = { current_date < 1250.1.1 }
-		situation_sub_region:oumma_front_iberia ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_maghreb ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_levant ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_anatolia ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_iraq ?= { change_phase = oumma_phase_renewal }
-		situation_sub_region:oumma_front_iran ?= { change_phase = oumma_phase_fragmentation }
-	}
-	else = {
-		every_situation_sub_region = {
-			if = {
-				limit = { oumma_front_stability >= 65 }
-				change_phase = oumma_phase_caliphate
-			}
-			else_if = {
-				limit = { oumma_front_stability <= 35 }
-				change_phase = oumma_phase_fragmentation
-			}
-			else = { change_phase = oumma_phase_coexistence }
+	else = { change_phase = oumma_phase_coexistence }
+}
+
+############################
+# Fronts en sommeil : réveil et mise en sommeil
+############################
+
+# scope = front. Réveil si assez de comtés sont sous la bannière de l'islam, sommeil s'il en reste trop peu.
+# Les fronts de base ne s'endorment jamais.
+oumma_front_banner_check_effect = {
+	set_variable = { name = oumma_banner_share value = oumma_front_banner_share }
+	if = {
+		limit = {
+			NOT = { has_variable = oumma_awake }
+			var:oumma_banner_share >= oumma_front_wake_threshold
 		}
+		oumma_front_wake_effect = yes
+	}
+	else_if = {
+		limit = {
+			has_variable = oumma_awake
+			NOT = { has_variable = oumma_core }
+			var:oumma_banner_share < oumma_front_sleep_threshold
+		}
+		oumma_front_sleep_effect = yes
+	}
+}
+
+# scope = front
+oumma_front_wake_effect = {
+	set_variable = { name = oumma_awake value = yes }
+	set_variable = { name = oumma_stability value = oumma_front_stability_target }
+	if = {
+		limit = { NOT = { sub_region_current_phase = oumma_phase_sultans } }
+		change_phase = oumma_phase_sultans
+	}
+	if = {
+		limit = { has_global_variable = oumma_setup_done }
+		change_global_variable = { name = oumma_fronts_woken add = 1 }
+		situation:oumma_situation ?= {
+			record_situation_special_event = {
+				key = oumma_chronicle_front_awake
+				phase = oumma_phase_sultans
+			}
+		}
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.3.0|event=front_awake"
+		debug_log_scopes = yes
+	}
+}
+
+# scope = front
+oumma_front_sleep_effect = {
+	remove_variable = oumma_awake
+	if = {
+		limit = { exists = var:oumma_aid_bonus }
+		remove_variable = oumma_aid_bonus
+	}
+	if = {
+		limit = { exists = var:oumma_invasion_malus }
+		remove_variable = oumma_invasion_malus
+	}
+	change_global_variable = { name = oumma_fronts_slept add = 1 }
+	situation:oumma_situation ?= {
+		record_situation_special_event = {
+			key = oumma_chronicle_front_asleep
+			phase = oumma_phase_crisis
+		}
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.3.0|event=front_asleep"
+		debug_log_scopes = yes
 	}
 }
 
@@ -109,7 +157,22 @@ oumma_set_historical_phases_effect = {
 
 # root = situation
 oumma_situation_yearly_effect = {
+	# Fronts éveillés hors fronts de base : vérifiés chaque année. Fronts en sommeil : une chance sur cinq par an.
 	every_situation_sub_region = {
+		limit = { NOT = { has_variable = oumma_core } }
+		if = {
+			limit = { has_variable = oumma_awake }
+			oumma_front_banner_check_effect = yes
+		}
+		else = {
+			random = {
+				chance = 20
+				oumma_front_banner_check_effect = yes
+			}
+		}
+	}
+	every_situation_sub_region = {
+		limit = { has_variable = oumma_awake }
 		oumma_front_yearly_effect = yes
 	}
 	oumma_unity_yearly_effect = yes
@@ -120,6 +183,10 @@ oumma_situation_yearly_effect = {
 # scope = sous-région (front)
 oumma_front_yearly_effect = {
 	set_variable = { name = oumma_stability value = oumma_front_stability_next }
+	if = {
+		limit = { has_variable = oumma_core }
+		set_variable = { name = oumma_banner_share value = oumma_front_banner_share }
+	}
 	# Les aides et dégâts s'estompent
 	if = {
 		limit = { exists = var:oumma_aid_bonus }
@@ -250,6 +317,7 @@ oumma_hegemon_check_effect = {
 		}
 		set_global_variable = { name = oumma_hegemon_lost_done value = yes }
 		every_situation_sub_region = {
+			limit = { has_variable = oumma_awake }
 			trigger_sub_region_catalyst = oumma_catalyst_hegemon_lost
 		}
 		record_situation_special_event = {
@@ -267,35 +335,7 @@ oumma_hegemon_check_effect = {
 	}
 }
 
-# Copie de l'état dans des variables globales : textes de la fenêtre et journal de test.
-oumma_mirror_globals_effect = {
-	situation:oumma_situation ?= {
-		situation_sub_region:oumma_front_iberia ?= {
-			set_global_variable = { name = oumma_stab_iberia value = oumma_front_stability }
-			set_global_variable = { name = oumma_phase_iberia value = oumma_front_phase_number }
-		}
-		situation_sub_region:oumma_front_maghreb ?= {
-			set_global_variable = { name = oumma_stab_maghreb value = oumma_front_stability }
-			set_global_variable = { name = oumma_phase_maghreb value = oumma_front_phase_number }
-		}
-		situation_sub_region:oumma_front_levant ?= {
-			set_global_variable = { name = oumma_stab_levant value = oumma_front_stability }
-			set_global_variable = { name = oumma_phase_levant value = oumma_front_phase_number }
-		}
-		situation_sub_region:oumma_front_anatolia ?= {
-			set_global_variable = { name = oumma_stab_anatolia value = oumma_front_stability }
-			set_global_variable = { name = oumma_phase_anatolia value = oumma_front_phase_number }
-		}
-		situation_sub_region:oumma_front_iraq ?= {
-			set_global_variable = { name = oumma_stab_iraq value = oumma_front_stability }
-			set_global_variable = { name = oumma_phase_iraq value = oumma_front_phase_number }
-		}
-		situation_sub_region:oumma_front_iran ?= {
-			set_global_variable = { name = oumma_stab_iran value = oumma_front_stability }
-			set_global_variable = { name = oumma_phase_iran value = oumma_front_phase_number }
-		}
-	}
-}
+# oumma_mirror_globals_effect est généré dans oumma_front_effects.txt.
 
 ############################
 # Changement de phase (SIT-02, CHR-01)
@@ -303,12 +343,16 @@ oumma_mirror_globals_effect = {
 
 # root = situation, scope:situation_sub_region = front
 oumma_on_phase_start_effect = {
-	change_global_variable = { name = oumma_phase_changes add = 1 }
+	if = {
+		limit = { scope:situation_sub_region = { has_variable = oumma_awake } }
+		change_global_variable = { name = oumma_phase_changes add = 1 }
+	}
 	scope:situation_sub_region = {
 		save_scope_as = oumma_changed_front
 		every_situation_sub_region_participant = {
 			limit = {
 				has_global_variable = oumma_setup_done
+				scope:oumma_changed_front = { has_variable = oumma_awake }
 				is_ai = no
 				exists = capital_county
 				scope:oumma_changed_front = { situation_sub_region_has_county = prev.capital_county }
@@ -321,7 +365,7 @@ oumma_on_phase_start_effect = {
 	oumma_mirror_globals_effect = yes
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.2.2|event=phase_change"
+		debug_log = "OUMMA|v=0.3.0|event=phase_change"
 		debug_log_scopes = yes
 	}
 }
@@ -334,7 +378,10 @@ oumma_on_phase_start_effect = {
 oumma_county_catalyst_effect = {
 	situation:oumma_situation ?= {
 		every_situation_sub_region = {
-			limit = { situation_sub_region_has_county = $COUNTY$ }
+			limit = {
+				has_variable = oumma_awake
+				situation_sub_region_has_county = $COUNTY$
+			}
 			trigger_sub_region_catalyst = $CATALYST$
 		}
 	}
@@ -494,12 +541,8 @@ oumma_invasion_yearly_effect = {
 		situation:oumma_situation ?= {
 			every_situation_sub_region = {
 				limit = {
-					OR = {
-						var:oumma_front ?= flag:iran
-						var:oumma_front ?= flag:anatolia
-						var:oumma_front ?= flag:iraq
-						var:oumma_front ?= flag:maghreb
-					}
+					has_variable = oumma_awake
+					has_variable = oumma_steppe
 				}
 				save_temporary_scope_as = oumma_invaded_front
 				random = {
@@ -525,34 +568,8 @@ oumma_invasion_yearly_effect = {
 							limit = { sub_region_current_phase = oumma_phase_renewal }
 							multiply = 0.8
 						}
-						# Les invasions historiques sont plus probables à leur époque
-						if = {
-							limit = {
-								var:oumma_front ?= flag:iran
-								current_date >= 1030.1.1
-								current_date <= 1060.1.1
-							}
-							multiply = 3
-						}
-						if = {
-							limit = {
-								OR = {
-									var:oumma_front ?= flag:iran
-									var:oumma_front ?= flag:iraq
-								}
-								current_date >= 1215.1.1
-								current_date <= 1260.1.1
-							}
-							multiply = 4
-						}
-						if = {
-							limit = {
-								var:oumma_front ?= flag:maghreb
-								current_date >= 1045.1.1
-								current_date <= 1070.1.1
-							}
-							multiply = 3
-						}
+						# Les invasions historiques sont plus probables à leur époque (table des fronts)
+						multiply = oumma_front_raid_mult
 					}
 					oumma_steppe_invasion_effect = yes
 				}
@@ -595,7 +612,7 @@ oumma_steppe_invasion_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.2.2|event=invasion"
+		debug_log = "OUMMA|v=0.3.0|event=invasion"
 		debug_log_scopes = yes
 	}
 }
