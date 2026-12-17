@@ -215,6 +215,7 @@ def vanilla_details():
     return "\n".join("\t\t\t\t" + line if line.strip() else line for line in body.split("\n"))
 
 
+from gen_situation import ICON as PHASE_ICON  # le mouvement porte l'icône de la phase qu'il vise
 IND_ICON = {"cohesion": "situation_modifier_subject", "authority": "situation_modifier_character",
             "prosperity": "situation_modifier_fertility", "pressure": "situation_modifier_military"}
 IND_BAR = {"cohesion": "progress_blue", "authority": "progress_blue", "prosperity": "progress_blue", "pressure": "progress_red"}
@@ -300,7 +301,7 @@ def window():
 										visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_leader_{m['key']}').IsSet )]"
 										size = {{ 48 48 }}
 										parentanchor = center
-										texture = "{SIT_ICON}/{MV_ICON.get(m['key'], 'situation_modifier_subject')}.dds"
+										texture = "{PHASE_ICON[m['phase']]}"
 									}}
 								}}
 								vbox = {{
@@ -486,7 +487,7 @@ window = {{
 						background = {{
 							texture = "[SituationPhase.GetType.GetIllustration]"
 							fittype = centercrop
-							alpha = 0.3
+							alpha = 0.55
 							using = Mask_Rough_Edges
 							modify_texture = {{
 								texture = "gfx/interface/colors/blue.dds"

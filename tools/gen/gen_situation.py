@@ -57,13 +57,13 @@ MAX_DAYS = {"caliphate": 14600, "coexistence": 12775, "fragmentation": 10950,
 # Suite naturelle du cycle quand une phase arrive au bout de sa durée sans bascule.
 NATURAL = {"caliphate": "coexistence", "coexistence": "fragmentation", "fragmentation": "sultans",
            "sultans": "crisis", "crisis": "renewal", "renewal": "caliphate"}
-ICON = {
-    "caliphate": "gfx/interface/icons/situations/situation_modifier_character.dds",
-    "coexistence": "gfx/interface/icons/situations/situation_modifier_subject.dds",
-    "fragmentation": "gfx/interface/icons/situations/situation_modifier_subject.dds",
-    "sultans": "gfx/interface/icons/situations/situation_modifier_military.dds",
-    "crisis": "gfx/interface/icons/situations/situation_modifier_military.dds",
-    "renewal": "gfx/interface/icons/situations/situation_modifier_fertility.dds",
+ICON = {  # icônes peintes des luttes ibérique et perse (jeu de base), une par phase
+    "caliphate": "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds",
+    "coexistence": "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds",
+    "fragmentation": "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds",
+    "sultans": "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds",
+    "crisis": "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds",
+    "renewal": "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds",
 }
 # Illustration de chaque phase (scènes du jeu de base, sans DLC) : fond de la fenêtre.
 ILLU = {

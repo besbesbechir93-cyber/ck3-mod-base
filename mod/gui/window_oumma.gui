@@ -167,7 +167,7 @@ window = {
 						background = {
 							texture = "[SituationPhase.GetType.GetIllustration]"
 							fittype = centercrop
-							alpha = 0.3
+							alpha = 0.55
 							using = Mask_Rough_Edges
 							modify_texture = {
 								texture = "gfx/interface/colors/blue.dds"
@@ -585,7 +585,7 @@ window = {
 										visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_leader_legitimists').IsSet )]"
 										size = { 48 48 }
 										parentanchor = center
-										texture = "gfx/interface/icons/situations/situation_modifier_character.dds"
+										texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds"
 									}
 								}
 								vbox = {
@@ -627,7 +627,7 @@ window = {
 										visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_leader_emirs').IsSet )]"
 										size = { 48 48 }
 										parentanchor = center
-										texture = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+										texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds"
 									}
 								}
 								vbox = {
@@ -669,7 +669,7 @@ window = {
 										visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_leader_ghazis').IsSet )]"
 										size = { 48 48 }
 										parentanchor = center
-										texture = "gfx/interface/icons/situations/situation_modifier_military.dds"
+										texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds"
 									}
 								}
 								vbox = {
@@ -711,7 +711,7 @@ window = {
 										visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_leader_ulema').IsSet )]"
 										size = { 48 48 }
 										parentanchor = center
-										texture = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+										texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds"
 									}
 								}
 								vbox = {
@@ -753,7 +753,7 @@ window = {
 										visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_leader_protected').IsSet )]"
 										size = { 48 48 }
 										parentanchor = center
-										texture = "gfx/interface/icons/situations/situation_modifier_diplomacy.dds"
+										texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds"
 									}
 								}
 								vbox = {

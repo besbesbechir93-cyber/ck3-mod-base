@@ -12,7 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fronts import FRONTS as FRONT_TABLE  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-V = "0.4.5"
+V = "0.4.6"
 FRONTS = [f["key"] for f in FRONT_TABLE]
 CORE = [f["key"] for f in FRONT_TABLE if f["core"]]
 PHASES = ["caliphate", "coexistence", "fragmentation", "sultans", "crisis", "renewal"]
