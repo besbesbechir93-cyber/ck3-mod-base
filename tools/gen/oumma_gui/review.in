@@ -3,7 +3,7 @@ vbox = {
 	layoutpolicy_horizontal = expanding
 	ignoreinvisible = yes
 	spacing = 5
-	divider_light = { layoutpolicy_horizontal = expanding }
+	
 	text_single = {
 		visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet )]"
 		text = "OUMMA_PENDING"
@@ -49,6 +49,7 @@ vbox = {
 			@@seals@@
 		}
 		hbox = {
+			background = { using = Background_Area }
 			spacing = 6
 			@@skills@@
 		}

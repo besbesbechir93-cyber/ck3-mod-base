@@ -1,38 +1,32 @@
 widget = {
 	name = "oumma_meter_@@key@@"
-	size = { 118 192 }
+	size = { 118 246 }
 	tooltip = "OUMMA_IND_TT_@@key@@"
 	using = tooltip_ne
-	background = { using = Background_Area }
+	background = { texture = "gfx/interface/oumma/arcade.dds" }
 	text_single = {
 		parentanchor = top|hcenter
-		position = { 0 4 }
+		position = { 0 0 }
 		max_width = 110
 		text = "OUMMA_IND_NAME_@@key@@"
 		default_format = "#high"
 		alwaystransparent = yes
 	}
-	icon = {
-		texture = "gfx/interface/icons/@@icon@@.dds"
-		parentanchor = top|left
-		position = { 17 25 }
-		size = { 34 34 }
-		alwaystransparent = yes
-	}
 	text_single = {
-		parentanchor = top|right
-		position = { -22 28 }
+		parentanchor = top|hcenter
+		position = { 0 33 }
 		max_width = 50
 		text = "[SituationSubRegion.MakeScope.Var('oumma_@@key@@').GetValue|0]"
 		using = Font_Type_Flavor
-		fontsize = 21
+		fontsize = 20
+		default_format = "#high"
 		alwaystransparent = yes
 	}
 	widget = {
 		name = "oumma_column_@@key@@"
 		size = { 44 102 }
 		parentanchor = top|hcenter
-		position = { 0 60 }
+		position = { 0 62 }
 		alwaystransparent = yes
 		background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.86 }
 		vbox = {
@@ -60,9 +54,25 @@ widget = {
 		icon = { texture = "gfx/interface/colors/gold.dds" parentanchor = right|vcenter size = { 1 100 } alpha = 0.7 alwaystransparent = yes }
 		@@ticks@@
 	}
+	icon = {
+		name = "oumma_foot_@@key@@"
+		texture = "gfx/interface/oumma/seal.dds"
+		parentanchor = top|hcenter
+		position = { 0 164 }
+		size = { 56 56 }
+		alwaystransparent = yes
+	}
+	icon = {
+		name = "oumma_glyph_@@key@@"
+		texture = "gfx/interface/icons/@@icon@@.dds"
+		parentanchor = top|hcenter
+		position = { 0 174 }
+		size = { 36 36 }
+		alwaystransparent = yes
+	}
 	text_single = {
 		parentanchor = bottom|hcenter
-		position = { 0 -4 }
+		position = { 0 -2 }
 		text = "OUMMA_CHANGE_@@key@@"
 		visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]"
 		max_width = 111

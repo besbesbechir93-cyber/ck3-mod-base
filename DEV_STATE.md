@@ -1,6 +1,12 @@
-# Le Destin de l’Oumma 0.5.3
+# Le Destin de l’Oumma 0.5.4
 
-Version de test pour Florin 1.21.2, issue du commit 09884354c83712fe74e0f41ead16a9b6d6e187b3. Essais CK3 et Tiger en attente.
+Version de test pour Florin 1.21.2, issue du commit 8a864699a3f27f9f78b2ab85d9dace270b720bbf. Essais CK3 et Tiger en attente.
+
+## Le dīwān de l’Oumma
+
+La version 0.5.4 conserve les calculs, la sélection de phase et le fonctionnement des mouvements. Les quatre arcades du front et le sceau de phase utilisent des motifs originaux. Les symboles d’indicateur sont centrés au pied des jauges. Le bandeau de phase reste visible en mode réduit. Voir [les références et les choix graphiques](tests/identite-visuelle-0.5.4.md).
+
+CK3 Elements dénombre 1 573 entrées et 3 743 liens. Les 31 références non résolues par l’index du mod sont identiques à celles de la 0.5.3. CWTools sert de référence de syntaxe. Le serveur CWTools et Tiger n’ont pas été exécutés.
 
 ## Interface 0.5.3
 
@@ -26,7 +32,7 @@ Version de test pour Florin 1.21.2, issue du commit 09884354c83712fe74e0f41ead16
 
 ## Régénération
 
-Depuis la racine, avec Python 3, remplacer le chemin du dossier game dans ces commandes.
+Depuis la racine, avec Python 3, remplacer le chemin du dossier game dans ces commandes. Les trois DDS originaux sont fournis. Pour les redessiner uniquement, exécuter `python tools/gen/gen_diwan.py` avec Pillow 13.0.0.
 
 ```sh
 python tools/gen/gen_movements.py
@@ -36,6 +42,7 @@ python tools/gen/gen_tests.py
 python tools/check/check_oumma_gui.py "/chemin/vers/Crusader Kings III/game"
 python tools/check/check_oumma_society.py
 python tools/check/check_panels.py "/chemin/vers/Crusader Kings III/game"
+python tools/check/check_diwan.py
 python tools/check/check_review.py
 python tools/check/check_visuals.py "/chemin/vers/Crusader Kings III/game"
 ```
@@ -44,9 +51,9 @@ Sans `--game-art`, le générateur emploie les scènes communes. Avec ce paramè
 
 ## Résultats
 
-- Régénération identique des 37 fichiers internes et contrôle de l’archive, avec son descripteur externe.
-- Contrôle du dépôt avec les sources locales 1.21.2 et les exports 1.21.0. Zéro erreur, deux avertissements sur saved_scopes et `monthly_learning_lifestyle_xp_gain_mult`, confirmés dans le script Vanilla. Les contrôles structurels des cinq profils ne signalent aucune erreur. Le validateur interne conserve des diagnostics sur les arguments, les portées dynamiques et les références hors du mod. Les deux événements externes `middle_east_decisions.1100` et `.1101` sont présents dans les fichiers du jeu.
-- Moteur de mise en page du Paradox Modding Toolkit, 308 cas dont les cinq sélections de mouvement et les six phases sur les cinq vues, les deux états de sélection et les modes normal et compact. Hauteurs logiques de 720, 768, 900, 1080 et 1440, plus 576 uniquement en compact. Les éléments de liste et conditions sont simulés. Le lecteur DDS de Paradox Modding Tool vérifie les en-têtes des 54 références explicites examinées. La simulation des listes emploie cinq éléments fictifs. Les ensembles d’effets réels sont au nombre de trois.
+- Régénération identique des 40 fichiers internes et contrôle de l’archive, avec son descripteur externe.
+- Contrôle du dépôt avec les sources locales 1.21.2 et les exports 1.21.0. Zéro erreur, deux avertissements sur saved_scopes et `monthly_learning_lifestyle_xp_gain_mult`, confirmés dans le script Vanilla. Les contrôles structurels des six profils ne signalent aucune erreur. Le validateur interne conserve des diagnostics sur les arguments, les portées dynamiques et les références hors du mod. Les deux événements externes `middle_east_decisions.1100` et `.1101` sont présents dans les fichiers du jeu.
+- Moteur de mise en page du Paradox Modding Toolkit, 308 cas dont les cinq sélections de mouvement et les six phases sur les cinq vues, les deux états de sélection et les modes normal et compact. Hauteurs logiques de 720, 768, 900, 1080 et 1440, plus 576 uniquement en compact. Les éléments de liste et conditions sont simulés. Le lecteur DDS de Paradox Modding Tool vérifie les en-têtes des 57 références explicites examinées. La simulation des listes emploie cinq éléments fictifs. Les ensembles d’effets réels sont au nombre de trois.
 - Modèle synthétique, 45 régions × 50 bilans × 3 vitesses. Les 6 750 bilans contrôlent les bornes et les cas limites. Il ne mesure ni les performances ni les durées de règne des phases dans le jeu.
 
 Voir [le protocole des essais en jeu](tests/validation-0.5.md).

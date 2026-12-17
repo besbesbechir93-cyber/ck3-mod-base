@@ -183,6 +183,7 @@ window = {
 									layoutpolicy_horizontal = fixed
 									size = { 108 86 }
 									down = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.Self, SituationSubRegion.Self )]"
+									icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.Self, SituationSubRegion.Self )]" }
 									onclick = "[SituationWindow.SetSelectedSubRegion( SituationSubRegion.Self )]"
 									onclick = "[GetVariableSystem.Set( 'oumma_bloc', 'legitimists' )]"
 									onclick = "[GetVariableSystem.Set( 'oumma_tab', 'front' )]"
@@ -270,21 +271,14 @@ window = {
 							}
 						}
 						widget = {
-							size = { 78 78 }
+							size = { 100 100 }
 							parentanchor = top|left
-							position = { 14 14 }
+							position = { 4 3 }
 							tooltip = "[SituationPhase.GetType.GetNameNoTooltip]"
 							using = tooltip_ne
-							icon = { parentanchor = center size = { 76 76 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
+							icon = { parentanchor = center size = { 100 100 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
 							icon = {
-								texture = "gfx/interface/progressbars/action_progress_frame.dds"
-								parentanchor = center
-								position = { 0 0 }
-								size = { 78 78 }
-								alwaystransparent = yes
-							}
-							icon = {
-								size = { 57 57 }
+								size = { 59 59 }
 								parentanchor = center
 								alwaystransparent = yes
 								texture = "[SituationPhase.GetType.GetIcon]"
@@ -292,8 +286,8 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 12 }
-							max_width = 322
+							position = { 111 10 }
+							max_width = 315
 							text = "[SituationPhase.GetType.GetNameNoTooltip]"
 							align = left|nobaseline
 							using = Font_Type_Flavor
@@ -301,7 +295,7 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 43 }
+							position = { 111 43 }
 							max_width = 424
 							text = "OUMMA_SELECTED_FRONT_TITLE"
 							align = left|nobaseline
@@ -309,7 +303,7 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 68 }
+							position = { 111 68 }
 							max_width = 422
 							text = "SITUATION_CURRENT_PHASE_ENDS"
 							align = left|nobaseline
@@ -382,21 +376,14 @@ window = {
 							}
 						}
 						widget = {
-							size = { 78 78 }
+							size = { 100 100 }
 							parentanchor = top|left
-							position = { 14 14 }
+							position = { 4 3 }
 							tooltip = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetNameNoTooltip]"
 							using = tooltip_ne
-							icon = { parentanchor = center size = { 76 76 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
+							icon = { parentanchor = center size = { 100 100 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
 							icon = {
-								texture = "gfx/interface/progressbars/action_progress_frame.dds"
-								parentanchor = center
-								position = { 0 0 }
-								size = { 78 78 }
-								alwaystransparent = yes
-							}
-							icon = {
-								size = { 57 57 }
+								size = { 59 59 }
 								parentanchor = center
 								alwaystransparent = yes
 								texture = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetIcon]"
@@ -404,8 +391,8 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 12 }
-							max_width = 322
+							position = { 111 10 }
+							max_width = 315
 							text = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetNameNoTooltip]"
 							align = left|nobaseline
 							using = Font_Type_Flavor
@@ -413,7 +400,7 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 43 }
+							position = { 111 43 }
 							max_width = 424
 							text = "OUMMA_SELECTED_FRONT_TITLE"
 							align = left|nobaseline
@@ -421,7 +408,7 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 68 }
+							position = { 111 68 }
 							max_width = 422
 							text = "OUMMA_VISION"
 							align = left|nobaseline
@@ -451,30 +438,35 @@ window = {
 						button_tab = {
 							name = "oumma_tab_front"
 							down = "[GetVariableSystem.HasValue( 'oumma_tab', 'front' )]"
+							icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'front' )]" }
 							onclick = "[GetVariableSystem.Set( 'oumma_tab', 'front' )]"
 							blockoverride "tab_label" { text = "OUMMA_TAB_FRONT" max_width = 103 fontsize = 14 }
 						}
 						button_tab = {
 							name = "oumma_tab_details"
 							down = "[GetVariableSystem.HasValue( 'oumma_tab', 'details' )]"
+							icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'details' )]" }
 							onclick = "[GetVariableSystem.Set( 'oumma_tab', 'details' )]"
 							blockoverride "tab_label" { text = "OUMMA_TAB_DETAILS" max_width = 103 fontsize = 14 }
 						}
 						button_tab = {
 							name = "oumma_tab_movements"
 							down = "[GetVariableSystem.HasValue( 'oumma_tab', 'movements' )]"
+							icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'movements' )]" }
 							onclick = "[GetVariableSystem.Set( 'oumma_tab', 'movements' )]"
 							blockoverride "tab_label" { text = "OUMMA_TAB_MOVEMENTS" max_width = 103 fontsize = 14 }
 						}
 						button_tab = {
 							name = "oumma_tab_catalysts"
 							down = "[GetVariableSystem.HasValue( 'oumma_tab', 'catalysts' )]"
+							icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'catalysts' )]" }
 							onclick = "[GetVariableSystem.Set( 'oumma_tab', 'catalysts' )]"
 							blockoverride "tab_label" { text = "OUMMA_TAB_CATALYSTS" max_width = 103 fontsize = 14 }
 						}
 						button_tab = {
 							name = "oumma_tab_history"
 							down = "[GetVariableSystem.HasValue( 'oumma_tab', 'history' )]"
+							icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'history' )]" }
 							onclick = "[GetVariableSystem.Set( 'oumma_tab', 'history' )]"
 							blockoverride "tab_label" { text = "OUMMA_TAB_HISTORY" max_width = 103 fontsize = 14 }
 						}
@@ -819,7 +811,7 @@ window = {
 											}
 											progressbar_standard = {
 												layoutpolicy_horizontal = fixed
-												size = { 100 12 }
+												size = { 486 12 }
 												min = 0
 												max = 100
 												value = "[FutureSituationPhase.GetRelativeProgressPercent]"
@@ -832,7 +824,8 @@ window = {
 									}
 								}
 								widget = {
-									size = { 498 24 }
+									size = { 498 30 }
+									background = { using = Background_Area_Dark }
 									layoutpolicy_horizontal = expanding
 									tooltip = "OUMMA_CATALYST_HINT"
 									text_single = { text = "OUMMA_FACT" parentanchor = left|vcenter position = { 12 0 } max_width = 292 default_format = "#high" }
@@ -868,7 +861,10 @@ window = {
 											ignoreinvisible = yes
 											spacing = 4
 											visible = "[ObjectsEqual( SituationWindow.GetSelectedOrLeadingFuturePhaseType.Self, FutureSituationPhase.GetType.Self )]"
-											text_single = { text = "OUMMA_RECENT" default_format = "#high" }
+											widget = { size = { 496 32 } alwaystransparent = yes
+												background = { texture = "gfx/interface/oumma/frieze.dds" }
+												text_single = { parentanchor = center max_width = 252 using = Font_Type_Flavor fontsize = 19 default_format = "#high" alwaystransparent = yes text = "OUMMA_RECENT" }
+											}
 											text_single = { text = "OUMMA_NO_RECORDS" visible = "[IsDataModelEmpty( SituationPhase.GetLatestCatalystHistoryFor(FutureSituationPhase.Self) )]" default_format = "#weak" }
 											vbox = {
 												layoutpolicy_horizontal = expanding
@@ -917,10 +913,13 @@ window = {
 									icon = { parentanchor = top|hcenter position = { 0 3 } size = { 62 25 } texture = "gfx/interface/window_legend_chronicle/marginalia_illustration_mena.dds" alwaystransparent = yes }
 									text_single = { parentanchor = center position = { 0 -3 } text = "OUMMA_LEDGER" using = Font_Type_Flavor fontsize = 20 max_width = 345 }
 									text_single = { parentanchor = bottom|hcenter position = { 0 -12 } text = "OUMMA_PERIOD" max_width = 345 using = Font_Size_Small }
-									icon = { parentanchor = right|vcenter position = { -18 0 } size = { 55 55 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
-									icon = { parentanchor = right|vcenter position = { -25 0 } size = { 41 41 } texture = "[SituationPhase.GetType.GetIcon]" tooltip = "[SituationPhase.GetType.GetNameNoTooltip]" }
+									icon = { parentanchor = right|vcenter position = { -13 0 } size = { 66 66 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+									icon = { parentanchor = right|vcenter position = { -26 0 } size = { 40 40 } texture = "[SituationPhase.GetType.GetIcon]" tooltip = "[SituationPhase.GetType.GetNameNoTooltip]" }
 								}
-								text_single = { text = "OUMMA_RECENT_REGION" using = Font_Type_Flavor fontsize = 19 max_width = 480 }
+								widget = { size = { 496 32 } alwaystransparent = yes
+									background = { texture = "gfx/interface/oumma/frieze.dds" }
+									text_single = { parentanchor = center max_width = 252 using = Font_Type_Flavor fontsize = 19 default_format = "#high" alwaystransparent = yes text = "OUMMA_RECENT_REGION" }
+								}
 								text_multi = { text = "OUMMA_NO_FACTS" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[IsDataModelEmpty( SituationPhase.GetLatestCatalystHistory )]" }
 								vbox = {
 									name = "oumma_regional_records"
@@ -1115,44 +1114,41 @@ window = {
 								layoutpolicy_horizontal = expanding
 								margin = { 10 8 }
 								spacing = 8
-								text_single = { text = "OUMMA_BALANCE" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
+								widget = { size = { 496 32 } alwaystransparent = yes
+									background = { texture = "gfx/interface/oumma/frieze.dds" }
+									text_single = { parentanchor = center max_width = 252 using = Font_Type_Flavor fontsize = 19 default_format = "#high" alwaystransparent = yes text = "OUMMA_BALANCE" }
+								}
 								hbox = {
 									spacing = 8
 									widget = {
 										name = "oumma_meter_cohesion"
-										size = { 118 192 }
+										size = { 118 246 }
 										tooltip = "OUMMA_IND_TT_cohesion"
 										using = tooltip_ne
-										background = { using = Background_Area }
+										background = { texture = "gfx/interface/oumma/arcade.dds" }
 										text_single = {
 											parentanchor = top|hcenter
-											position = { 0 4 }
+											position = { 0 0 }
 											max_width = 110
 											text = "OUMMA_IND_NAME_cohesion"
 											default_format = "#high"
 											alwaystransparent = yes
 										}
-										icon = {
-											texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds"
-											parentanchor = top|left
-											position = { 17 25 }
-											size = { 34 34 }
-											alwaystransparent = yes
-										}
 										text_single = {
-											parentanchor = top|right
-											position = { -22 28 }
+											parentanchor = top|hcenter
+											position = { 0 33 }
 											max_width = 50
 											text = "[SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue|0]"
 											using = Font_Type_Flavor
-											fontsize = 21
+											fontsize = 20
+											default_format = "#high"
 											alwaystransparent = yes
 										}
 										widget = {
 											name = "oumma_column_cohesion"
 											size = { 44 102 }
 											parentanchor = top|hcenter
-											position = { 0 60 }
+											position = { 0 62 }
 											alwaystransparent = yes
 											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.86 }
 											vbox = {
@@ -1182,9 +1178,25 @@ window = {
 											icon = { parentanchor = top|left position = { 0 51 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 											icon = { parentanchor = top|left position = { 0 76 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 										}
+										icon = {
+											name = "oumma_foot_cohesion"
+											texture = "gfx/interface/oumma/seal.dds"
+											parentanchor = top|hcenter
+											position = { 0 164 }
+											size = { 56 56 }
+											alwaystransparent = yes
+										}
+										icon = {
+											name = "oumma_glyph_cohesion"
+											texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds"
+											parentanchor = top|hcenter
+											position = { 0 174 }
+											size = { 36 36 }
+											alwaystransparent = yes
+										}
 										text_single = {
 											parentanchor = bottom|hcenter
-											position = { 0 -4 }
+											position = { 0 -2 }
 											text = "OUMMA_CHANGE_cohesion"
 											visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]"
 											max_width = 111
@@ -1194,39 +1206,33 @@ window = {
 									}
 									widget = {
 										name = "oumma_meter_authority"
-										size = { 118 192 }
+										size = { 118 246 }
 										tooltip = "OUMMA_IND_TT_authority"
 										using = tooltip_ne
-										background = { using = Background_Area }
+										background = { texture = "gfx/interface/oumma/arcade.dds" }
 										text_single = {
 											parentanchor = top|hcenter
-											position = { 0 4 }
+											position = { 0 0 }
 											max_width = 110
 											text = "OUMMA_IND_NAME_authority"
 											default_format = "#high"
 											alwaystransparent = yes
 										}
-										icon = {
-											texture = "gfx/interface/icons/kingdom_crown.dds"
-											parentanchor = top|left
-											position = { 17 25 }
-											size = { 34 34 }
-											alwaystransparent = yes
-										}
 										text_single = {
-											parentanchor = top|right
-											position = { -22 28 }
+											parentanchor = top|hcenter
+											position = { 0 33 }
 											max_width = 50
 											text = "[SituationSubRegion.MakeScope.Var('oumma_authority').GetValue|0]"
 											using = Font_Type_Flavor
-											fontsize = 21
+											fontsize = 20
+											default_format = "#high"
 											alwaystransparent = yes
 										}
 										widget = {
 											name = "oumma_column_authority"
 											size = { 44 102 }
 											parentanchor = top|hcenter
-											position = { 0 60 }
+											position = { 0 62 }
 											alwaystransparent = yes
 											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.86 }
 											vbox = {
@@ -1256,9 +1262,25 @@ window = {
 											icon = { parentanchor = top|left position = { 0 51 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 											icon = { parentanchor = top|left position = { 0 76 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 										}
+										icon = {
+											name = "oumma_foot_authority"
+											texture = "gfx/interface/oumma/seal.dds"
+											parentanchor = top|hcenter
+											position = { 0 164 }
+											size = { 56 56 }
+											alwaystransparent = yes
+										}
+										icon = {
+											name = "oumma_glyph_authority"
+											texture = "gfx/interface/icons/kingdom_crown.dds"
+											parentanchor = top|hcenter
+											position = { 0 174 }
+											size = { 36 36 }
+											alwaystransparent = yes
+										}
 										text_single = {
 											parentanchor = bottom|hcenter
-											position = { 0 -4 }
+											position = { 0 -2 }
 											text = "OUMMA_CHANGE_authority"
 											visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]"
 											max_width = 111
@@ -1268,39 +1290,33 @@ window = {
 									}
 									widget = {
 										name = "oumma_meter_prosperity"
-										size = { 118 192 }
+										size = { 118 246 }
 										tooltip = "OUMMA_IND_TT_prosperity"
 										using = tooltip_ne
-										background = { using = Background_Area }
+										background = { texture = "gfx/interface/oumma/arcade.dds" }
 										text_single = {
 											parentanchor = top|hcenter
-											position = { 0 4 }
+											position = { 0 0 }
 											max_width = 110
 											text = "OUMMA_IND_NAME_prosperity"
 											default_format = "#high"
 											alwaystransparent = yes
 										}
-										icon = {
-											texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds"
-											parentanchor = top|left
-											position = { 17 25 }
-											size = { 34 34 }
-											alwaystransparent = yes
-										}
 										text_single = {
-											parentanchor = top|right
-											position = { -22 28 }
+											parentanchor = top|hcenter
+											position = { 0 33 }
 											max_width = 50
 											text = "[SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue|0]"
 											using = Font_Type_Flavor
-											fontsize = 21
+											fontsize = 20
+											default_format = "#high"
 											alwaystransparent = yes
 										}
 										widget = {
 											name = "oumma_column_prosperity"
 											size = { 44 102 }
 											parentanchor = top|hcenter
-											position = { 0 60 }
+											position = { 0 62 }
 											alwaystransparent = yes
 											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.86 }
 											vbox = {
@@ -1330,9 +1346,25 @@ window = {
 											icon = { parentanchor = top|left position = { 0 51 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 											icon = { parentanchor = top|left position = { 0 76 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 										}
+										icon = {
+											name = "oumma_foot_prosperity"
+											texture = "gfx/interface/oumma/seal.dds"
+											parentanchor = top|hcenter
+											position = { 0 164 }
+											size = { 56 56 }
+											alwaystransparent = yes
+										}
+										icon = {
+											name = "oumma_glyph_prosperity"
+											texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds"
+											parentanchor = top|hcenter
+											position = { 0 174 }
+											size = { 36 36 }
+											alwaystransparent = yes
+										}
 										text_single = {
 											parentanchor = bottom|hcenter
-											position = { 0 -4 }
+											position = { 0 -2 }
 											text = "OUMMA_CHANGE_prosperity"
 											visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]"
 											max_width = 111
@@ -1342,39 +1374,33 @@ window = {
 									}
 									widget = {
 										name = "oumma_meter_pressure"
-										size = { 118 192 }
+										size = { 118 246 }
 										tooltip = "OUMMA_IND_TT_pressure"
 										using = tooltip_ne
-										background = { using = Background_Area }
+										background = { texture = "gfx/interface/oumma/arcade.dds" }
 										text_single = {
 											parentanchor = top|hcenter
-											position = { 0 4 }
+											position = { 0 0 }
 											max_width = 110
 											text = "OUMMA_IND_NAME_pressure"
 											default_format = "#high"
 											alwaystransparent = yes
 										}
-										icon = {
-											texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds"
-											parentanchor = top|left
-											position = { 17 25 }
-											size = { 34 34 }
-											alwaystransparent = yes
-										}
 										text_single = {
-											parentanchor = top|right
-											position = { -22 28 }
+											parentanchor = top|hcenter
+											position = { 0 33 }
 											max_width = 50
 											text = "[SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue|0]"
 											using = Font_Type_Flavor
-											fontsize = 21
+											fontsize = 20
+											default_format = "#high"
 											alwaystransparent = yes
 										}
 										widget = {
 											name = "oumma_column_pressure"
 											size = { 44 102 }
 											parentanchor = top|hcenter
-											position = { 0 60 }
+											position = { 0 62 }
 											alwaystransparent = yes
 											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.86 }
 											vbox = {
@@ -1404,9 +1430,25 @@ window = {
 											icon = { parentanchor = top|left position = { 0 51 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 											icon = { parentanchor = top|left position = { 0 76 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 										}
+										icon = {
+											name = "oumma_foot_pressure"
+											texture = "gfx/interface/oumma/seal.dds"
+											parentanchor = top|hcenter
+											position = { 0 164 }
+											size = { 56 56 }
+											alwaystransparent = yes
+										}
+										icon = {
+											name = "oumma_glyph_pressure"
+											texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds"
+											parentanchor = top|hcenter
+											position = { 0 174 }
+											size = { 36 36 }
+											alwaystransparent = yes
+										}
 										text_single = {
 											parentanchor = bottom|hcenter
-											position = { 0 -4 }
+											position = { 0 -2 }
 											text = "OUMMA_CHANGE_pressure"
 											visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]"
 											max_width = 111
@@ -1420,7 +1462,7 @@ window = {
 									layoutpolicy_horizontal = expanding
 									ignoreinvisible = yes
 									spacing = 5
-									divider_light = { layoutpolicy_horizontal = expanding }
+									
 									text_single = {
 										visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet )]"
 										text = "OUMMA_PENDING"
@@ -1479,19 +1521,20 @@ window = {
 											icon = { parentanchor = top|left position = { 456 18 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)0' ), EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, SituationSubRegion.MakeScope.Var('oumma_soc_state').GetValue ) )]" alpha = 1 alwaystransparent = yes }
 										}
 										hbox = {
+											background = { using = Background_Area }
 											spacing = 6
 											widget = {
 												name = "oumma_skill_d"
 												size = { 94 96 }
 												tooltip = "OUMMA_SKILL_TT_d"
 												using = tooltip_ne
-												background = { using = Background_Area }
+												icon = { parentanchor = top|left position = { 0 0 } size = { 44 44 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
 												icon = {
 													texture = "gfx/interface/icons/icon_skills.dds"
 													framesize = { 60 60 }
 													frame = 1
 													parentanchor = top|left
-													position = { 7 5 }
+													position = { 5 5 }
 													size = { 34 34 }
 													alwaystransparent = yes
 												}
@@ -1508,7 +1551,7 @@ window = {
 												text_single = {
 													text = "OUMMA_SKILL_d"
 													parentanchor = top|hcenter
-													position = { 0 40 }
+													position = { 0 42 }
 													max_width = 91
 													fontsize = 14
 													alwaystransparent = yes
@@ -1538,13 +1581,13 @@ window = {
 												size = { 94 96 }
 												tooltip = "OUMMA_SKILL_TT_m"
 												using = tooltip_ne
-												background = { using = Background_Area }
+												icon = { parentanchor = top|left position = { 0 0 } size = { 44 44 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
 												icon = {
 													texture = "gfx/interface/icons/icon_skills.dds"
 													framesize = { 60 60 }
 													frame = 2
 													parentanchor = top|left
-													position = { 7 5 }
+													position = { 5 5 }
 													size = { 34 34 }
 													alwaystransparent = yes
 												}
@@ -1561,7 +1604,7 @@ window = {
 												text_single = {
 													text = "OUMMA_SKILL_m"
 													parentanchor = top|hcenter
-													position = { 0 40 }
+													position = { 0 42 }
 													max_width = 91
 													fontsize = 14
 													alwaystransparent = yes
@@ -1591,13 +1634,13 @@ window = {
 												size = { 94 96 }
 												tooltip = "OUMMA_SKILL_TT_i"
 												using = tooltip_ne
-												background = { using = Background_Area }
+												icon = { parentanchor = top|left position = { 0 0 } size = { 44 44 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
 												icon = {
 													texture = "gfx/interface/icons/icon_skills.dds"
 													framesize = { 60 60 }
 													frame = 3
 													parentanchor = top|left
-													position = { 7 5 }
+													position = { 5 5 }
 													size = { 34 34 }
 													alwaystransparent = yes
 												}
@@ -1614,7 +1657,7 @@ window = {
 												text_single = {
 													text = "OUMMA_SKILL_i"
 													parentanchor = top|hcenter
-													position = { 0 40 }
+													position = { 0 42 }
 													max_width = 91
 													fontsize = 14
 													alwaystransparent = yes
@@ -1644,13 +1687,13 @@ window = {
 												size = { 94 96 }
 												tooltip = "OUMMA_SKILL_TT_r"
 												using = tooltip_ne
-												background = { using = Background_Area }
+												icon = { parentanchor = top|left position = { 0 0 } size = { 44 44 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
 												icon = {
 													texture = "gfx/interface/icons/icon_skills.dds"
 													framesize = { 60 60 }
 													frame = 4
 													parentanchor = top|left
-													position = { 7 5 }
+													position = { 5 5 }
 													size = { 34 34 }
 													alwaystransparent = yes
 												}
@@ -1667,7 +1710,7 @@ window = {
 												text_single = {
 													text = "OUMMA_SKILL_r"
 													parentanchor = top|hcenter
-													position = { 0 40 }
+													position = { 0 42 }
 													max_width = 91
 													fontsize = 14
 													alwaystransparent = yes
@@ -1697,13 +1740,13 @@ window = {
 												size = { 94 96 }
 												tooltip = "OUMMA_SKILL_TT_e"
 												using = tooltip_ne
-												background = { using = Background_Area }
+												icon = { parentanchor = top|left position = { 0 0 } size = { 44 44 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
 												icon = {
 													texture = "gfx/interface/icons/icon_skills.dds"
 													framesize = { 60 60 }
 													frame = 5
 													parentanchor = top|left
-													position = { 7 5 }
+													position = { 5 5 }
 													size = { 34 34 }
 													alwaystransparent = yes
 												}
@@ -1720,7 +1763,7 @@ window = {
 												text_single = {
 													text = "OUMMA_SKILL_e"
 													parentanchor = top|hcenter
-													position = { 0 40 }
+													position = { 0 42 }
 													max_width = 91
 													fontsize = 14
 													alwaystransparent = yes
@@ -1861,15 +1904,17 @@ window = {
 										}
 									}
 									text_multi = { text = "OUMMA_STORY_legitimists" tooltip = "OUMMA_MV_TT_legitimists" autoresize = yes layoutpolicy_horizontal = expanding max_width = 474 align = center|nobaseline }
-									divider_light = { layoutpolicy_horizontal = expanding }
-									text_single = { text = "OUMMA_CONTRIBUTION" using = Font_Type_Flavor fontsize = 18 max_width = 480 tooltip = "OUMMA_INFLUENCE_legitimists" }
+									widget = { size = { 496 32 } tooltip = "OUMMA_INFLUENCE_legitimists"
+										background = { texture = "gfx/interface/oumma/frieze.dds" }
+										text_single = { parentanchor = center max_width = 252 using = Font_Type_Flavor fontsize = 19 default_format = "#high" alwaystransparent = yes text = "OUMMA_CONTRIBUTION" }
+									}
 									hbox = {
 										spacing = 10
 										widget = {
 											size = { 212 54 }
 											tooltip = "OUMMA_INFLUENCE_legitimists"
 											background = { using = Background_Area }
-											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 3 0 } size = { 52 52 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
 											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
 											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_authority" using = Font_Size_Small alwaystransparent = yes }
 											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_legitimists_authority" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
@@ -1878,7 +1923,7 @@ window = {
 											size = { 212 54 }
 											tooltip = "OUMMA_INFLUENCE_legitimists"
 											background = { using = Background_Area }
-											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 3 0 } size = { 52 52 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
 											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
 											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_cohesion" using = Font_Size_Small alwaystransparent = yes }
 											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_legitimists_cohesion" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
@@ -1982,15 +2027,17 @@ window = {
 										}
 									}
 									text_multi = { text = "OUMMA_STORY_emirs" tooltip = "OUMMA_MV_TT_emirs" autoresize = yes layoutpolicy_horizontal = expanding max_width = 474 align = center|nobaseline }
-									divider_light = { layoutpolicy_horizontal = expanding }
-									text_single = { text = "OUMMA_CONTRIBUTION" using = Font_Type_Flavor fontsize = 18 max_width = 480 tooltip = "OUMMA_INFLUENCE_emirs" }
+									widget = { size = { 496 32 } tooltip = "OUMMA_INFLUENCE_emirs"
+										background = { texture = "gfx/interface/oumma/frieze.dds" }
+										text_single = { parentanchor = center max_width = 252 using = Font_Type_Flavor fontsize = 19 default_format = "#high" alwaystransparent = yes text = "OUMMA_CONTRIBUTION" }
+									}
 									hbox = {
 										spacing = 10
 										widget = {
 											size = { 212 54 }
 											tooltip = "OUMMA_INFLUENCE_emirs"
 											background = { using = Background_Area }
-											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 3 0 } size = { 52 52 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
 											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
 											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_cohesion" using = Font_Size_Small alwaystransparent = yes }
 											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_emirs_cohesion" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
@@ -2094,15 +2141,17 @@ window = {
 										}
 									}
 									text_multi = { text = "OUMMA_STORY_ghazis" tooltip = "OUMMA_MV_TT_ghazis" autoresize = yes layoutpolicy_horizontal = expanding max_width = 474 align = center|nobaseline }
-									divider_light = { layoutpolicy_horizontal = expanding }
-									text_single = { text = "OUMMA_CONTRIBUTION" using = Font_Type_Flavor fontsize = 18 max_width = 480 tooltip = "OUMMA_INFLUENCE_ghazis" }
+									widget = { size = { 496 32 } tooltip = "OUMMA_INFLUENCE_ghazis"
+										background = { texture = "gfx/interface/oumma/frieze.dds" }
+										text_single = { parentanchor = center max_width = 252 using = Font_Type_Flavor fontsize = 19 default_format = "#high" alwaystransparent = yes text = "OUMMA_CONTRIBUTION" }
+									}
 									hbox = {
 										spacing = 10
 										widget = {
 											size = { 212 54 }
 											tooltip = "OUMMA_INFLUENCE_ghazis"
 											background = { using = Background_Area }
-											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 3 0 } size = { 52 52 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
 											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
 											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_pressure" using = Font_Size_Small alwaystransparent = yes }
 											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_ghazis_pressure" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
@@ -2206,15 +2255,17 @@ window = {
 										}
 									}
 									text_multi = { text = "OUMMA_STORY_ulema" tooltip = "OUMMA_MV_TT_ulema" autoresize = yes layoutpolicy_horizontal = expanding max_width = 474 align = center|nobaseline }
-									divider_light = { layoutpolicy_horizontal = expanding }
-									text_single = { text = "OUMMA_CONTRIBUTION" using = Font_Type_Flavor fontsize = 18 max_width = 480 tooltip = "OUMMA_INFLUENCE_ulema" }
+									widget = { size = { 496 32 } tooltip = "OUMMA_INFLUENCE_ulema"
+										background = { texture = "gfx/interface/oumma/frieze.dds" }
+										text_single = { parentanchor = center max_width = 252 using = Font_Type_Flavor fontsize = 19 default_format = "#high" alwaystransparent = yes text = "OUMMA_CONTRIBUTION" }
+									}
 									hbox = {
 										spacing = 10
 										widget = {
 											size = { 212 54 }
 											tooltip = "OUMMA_INFLUENCE_ulema"
 											background = { using = Background_Area }
-											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 3 0 } size = { 52 52 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
 											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
 											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_prosperity" using = Font_Size_Small alwaystransparent = yes }
 											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_ulema_prosperity" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
@@ -2223,7 +2274,7 @@ window = {
 											size = { 212 54 }
 											tooltip = "OUMMA_INFLUENCE_ulema"
 											background = { using = Background_Area }
-											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 3 0 } size = { 52 52 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
 											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
 											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_authority" using = Font_Size_Small alwaystransparent = yes }
 											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_ulema_authority" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
@@ -2327,15 +2378,17 @@ window = {
 										}
 									}
 									text_multi = { text = "OUMMA_STORY_protected" tooltip = "OUMMA_MV_TT_protected" autoresize = yes layoutpolicy_horizontal = expanding max_width = 474 align = center|nobaseline }
-									divider_light = { layoutpolicy_horizontal = expanding }
-									text_single = { text = "OUMMA_CONTRIBUTION" using = Font_Type_Flavor fontsize = 18 max_width = 480 tooltip = "OUMMA_INFLUENCE_protected" }
+									widget = { size = { 496 32 } tooltip = "OUMMA_INFLUENCE_protected"
+										background = { texture = "gfx/interface/oumma/frieze.dds" }
+										text_single = { parentanchor = center max_width = 252 using = Font_Type_Flavor fontsize = 19 default_format = "#high" alwaystransparent = yes text = "OUMMA_CONTRIBUTION" }
+									}
 									hbox = {
 										spacing = 10
 										widget = {
 											size = { 212 54 }
 											tooltip = "OUMMA_INFLUENCE_protected"
 											background = { using = Background_Area }
-											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 3 0 } size = { 52 52 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
 											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
 											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_prosperity" using = Font_Size_Small alwaystransparent = yes }
 											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_protected_prosperity" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
@@ -2398,7 +2451,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_authority"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_authority" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_caliphate" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_caliphate0" default_format = "#high" alwaystransparent = yes }
@@ -2410,7 +2464,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_cohesion"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_cohesion" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_caliphate" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_caliphate1" default_format = "#high" alwaystransparent = yes }
@@ -2427,7 +2482,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_prosperity"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_coexistence" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_coexistence0" default_format = "#high" alwaystransparent = yes }
@@ -2439,7 +2495,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_pressure"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_coexistence" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_coexistence1" default_format = "#high" alwaystransparent = yes }
@@ -2456,7 +2513,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_cohesion"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_cohesion" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_fragmentation" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_fragmentation0" default_format = "#high" alwaystransparent = yes }
@@ -2473,7 +2531,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_pressure"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_sultans" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_sultans0" default_format = "#high" alwaystransparent = yes }
@@ -2491,7 +2550,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_pressure"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_crisis" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_crisis0" default_format = "#high" alwaystransparent = yes }
@@ -2503,7 +2563,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_prosperity"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_crisis" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_crisis1" default_format = "#high" alwaystransparent = yes }
@@ -2521,7 +2582,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_authority"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_authority" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_renewal" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_renewal0" default_format = "#high" alwaystransparent = yes }
@@ -2533,7 +2595,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_prosperity"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_renewal" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_renewal1" default_format = "#high" alwaystransparent = yes }
@@ -2544,7 +2607,10 @@ window = {
 										}
 										text_single = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" max_width = 460 using = Font_Size_Small }
 									}
-									text_single = { text = "OUMMA_OUTCOME" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
+									widget = { size = { 496 32 } alwaystransparent = yes
+										background = { texture = "gfx/interface/oumma/frieze.dds" }
+										text_single = { parentanchor = center max_width = 252 using = Font_Type_Flavor fontsize = 19 default_format = "#high" alwaystransparent = yes text = "OUMMA_OUTCOME" }
+									}
 									widget = {
 										layoutpolicy_horizontal = expanding
 										size = { 0 39 }
@@ -2613,7 +2679,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_authority"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_authority" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_caliphate" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_caliphate0" default_format = "#high" alwaystransparent = yes }
@@ -2625,7 +2692,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_cohesion"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_cohesion" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_caliphate" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_caliphate1" default_format = "#high" alwaystransparent = yes }
@@ -2642,7 +2710,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_prosperity"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_coexistence" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_coexistence0" default_format = "#high" alwaystransparent = yes }
@@ -2654,7 +2723,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_pressure"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_coexistence" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_coexistence1" default_format = "#high" alwaystransparent = yes }
@@ -2671,7 +2741,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_cohesion"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_cohesion" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_fragmentation" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_fragmentation0" default_format = "#high" alwaystransparent = yes }
@@ -2688,7 +2759,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_pressure"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_sultans" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_sultans0" default_format = "#high" alwaystransparent = yes }
@@ -2706,7 +2778,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_pressure"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_crisis" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_crisis0" default_format = "#high" alwaystransparent = yes }
@@ -2718,7 +2791,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_prosperity"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_crisis" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_crisis1" default_format = "#high" alwaystransparent = yes }
@@ -2736,7 +2810,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_authority"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_authority" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_renewal" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_renewal0" default_format = "#high" alwaystransparent = yes }
@@ -2748,7 +2823,8 @@ window = {
 												size = { 0 38 }
 												tooltip = "OUMMA_IND_TT_prosperity"
 												background = { using = Background_Area }
-												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+												icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
 												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_renewal" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_renewal1" default_format = "#high" alwaystransparent = yes }
@@ -2759,7 +2835,10 @@ window = {
 										}
 										text_single = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" max_width = 460 using = Font_Size_Small }
 									}
-									text_single = { text = "OUMMA_IN_FORCE" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
+									widget = { size = { 496 32 } alwaystransparent = yes
+										background = { texture = "gfx/interface/oumma/frieze.dds" }
+										text_single = { parentanchor = center max_width = 252 using = Font_Type_Flavor fontsize = 19 default_format = "#high" alwaystransparent = yes text = "OUMMA_IN_FORCE" }
+									}
 									widget = {
 										layoutpolicy_horizontal = expanding
 										size = { 0 39 }

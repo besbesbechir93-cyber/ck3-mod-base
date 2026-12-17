@@ -43,6 +43,13 @@ def emblems():
         parts.append(icon(tex,14,13,32,32,test,max(0,i-3)))
     return '\n'.join(parts)
 
+def heading(key,tip=''):
+    tooltip='tooltip = "'+tip+'"' if tip else 'alwaystransparent = yes'
+    return ('widget = { size = { 496 32 } '+tooltip+'\n'
+            'background = { texture = "gfx/interface/oumma/frieze.dds" }\n'
+            'text_single = { parentanchor = center max_width = 252 using = Font_Type_Flavor fontsize = 19 '
+            'default_format = "#high" alwaystransparent = yes text = "OUMMA_'+key+'" }\n}')
+
 def render_display(render,meters,movements,icons,colors):
     gauges=[]
     for k,(art,color) in meters.items():
@@ -61,12 +68,13 @@ def render_display(render,meters,movements,icons,colors):
             ref=f"SituationSubRegion.MakeScope.Var('oumma_soc_delegate_{k}_{i}')"
             delegates.append('widget = { size = { 64 64 } visible = "['+ref+'.IsSet]" '
                              'portrait_head_tiny = { parentanchor = center datacontext = "['+ref+'.Char]" } }')
-        cards.append(render('movement',key=k,icon=art,scene=SCENES[k],color=colors[k],impacts=contributions(render,m),delegates='\n'.join(delegates)))
+        cards.append(render('movement',key=k,icon=art,scene=SCENES[k],color=colors[k],heading_influence=heading("CONTRIBUTION","OUMMA_INFLUENCE_"+k),impacts=contributions(render,m),delegates='\n'.join(delegates)))
     # Localize(Concatenate(...)) loses the subregion. Bind each numeric rule on the native widget.
     timeline='\n'.join(transition(render,i) for i in range(1,9))
     effects='\n'.join(render('benefit',n=str(i)) for i in range(2))
     src = render("window",meters='\n'.join(gauges),review=review,banners='\n'.join(banners),
-                 movements='\n'.join(cards),rules=rules(render),annals=render('annals',timeline=timeline),benefits=effects)
+                 movements='\n'.join(cards),rules=rules(render),annals=render('annals',timeline=timeline,chapter_deeds=heading('RECENT_REGION')),benefits=effects,
+        **{'heading_'+k.lower():heading(k) for k in ('BALANCE','IN_FORCE','OUTCOME','RECENT')})
     out=[]
     depth=0
     for row in src.splitlines():

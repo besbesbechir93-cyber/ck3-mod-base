@@ -1,5 +1,9 @@
 # Régressions de la fenêtre régionale
 
+## Interface 0.5.4
+
+Le calcul de mise en page prévoyait un chevauchement de deux unités entre la boîte du chiffre et la jauge dans le premier essai. Le chiffre commence à 33 et la jauge à 62. La jauge se termine à 164, le sceau commence à 164 et la variation dispose de 26 unités sous le sceau. Ces coordonnées sont internes au widget. Les graduations sont des repères de lecture. Les seuils réels restent dans les phases. Contrôler avec check_diwan.py après régénération.
+
 ## État de référence 0.5.0
 
 - Le moteur a rejeté six positions dans des conteneurs automatiques. Quatre icônes de jauge et deux ornements avaient leur propre position sous hbox ou vbox. Le gabarit 0.5.1 affecte l’espace à un widget et ancre le dessin à l’intérieur. Le test check_panels.py vérifie cette contrainte. Hors grille, une icône native nécessite des dimensions explicites.

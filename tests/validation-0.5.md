@@ -1,4 +1,11 @@
-# Recette CK3 0.5.3
+# Recette CK3 0.5.4
+
+## Contrôles visuels du dīwān
+
+- Examiner une valeur basse et une valeur haute. Chaque sceau doit toucher le pied du cadre, sans dissimuler le premier point ni la variation. La valeur reste au-dessus du remplissage. Les quatre infobulles doivent fonctionner au survol du sceau et de la barre.
+- Replier les fronts, changer de phase, revenir au présent puis changer de région. Un seul grand sceau identifie la phase affichée. Aucun décor ne doit intercepter les clics. Vérifier le trait doré sous le front et l’onglet sélectionnés.
+- En français et en anglais, contrôler les titres, les compétences et leurs niveaux, les cinq mouvements, la jauge des catalyseurs et la chronique. À faible hauteur, vérifier l’accès par défilement à la dernière action.
+- Ces points restent à constater dans le moteur du jeu.
 
 ## Interface
 

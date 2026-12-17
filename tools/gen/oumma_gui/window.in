@@ -183,6 +183,7 @@ window = {
 									layoutpolicy_horizontal = fixed
 									size = { 108 86 }
 									down = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.Self, SituationSubRegion.Self )]"
+icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.Self, SituationSubRegion.Self )]" }
 									onclick = "[SituationWindow.SetSelectedSubRegion( SituationSubRegion.Self )]"
 									onclick = "[GetVariableSystem.Set( 'oumma_bloc', 'legitimists' )]"
 									onclick = "[GetVariableSystem.Set( 'oumma_tab', 'front' )]"
@@ -270,21 +271,14 @@ window = {
 							}
 						}
 						widget = {
-							size = { 78 78 }
+							size = { 100 100 }
 							parentanchor = top|left
-							position = { 14 14 }
+							position = { 4 3 }
 							tooltip = "[SituationPhase.GetType.GetNameNoTooltip]"
 							using = tooltip_ne
-							icon = { parentanchor = center size = { 76 76 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
+							icon = { parentanchor = center size = { 100 100 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
 							icon = {
-								texture = "gfx/interface/progressbars/action_progress_frame.dds"
-								parentanchor = center
-								position = { 0 0 }
-								size = { 78 78 }
-								alwaystransparent = yes
-							}
-							icon = {
-								size = { 57 57 }
+								size = { 59 59 }
 								parentanchor = center
 								alwaystransparent = yes
 								texture = "[SituationPhase.GetType.GetIcon]"
@@ -292,8 +286,8 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 12 }
-							max_width = 322
+							position = { 111 10 }
+							max_width = 315
 							text = "[SituationPhase.GetType.GetNameNoTooltip]"
 							align = left|nobaseline
 							using = Font_Type_Flavor
@@ -301,7 +295,7 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 43 }
+							position = { 111 43 }
 							max_width = 424
 							text = "OUMMA_SELECTED_FRONT_TITLE"
 							align = left|nobaseline
@@ -309,7 +303,7 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 68 }
+							position = { 111 68 }
 							max_width = 422
 							text = "SITUATION_CURRENT_PHASE_ENDS"
 							align = left|nobaseline
@@ -382,21 +376,14 @@ window = {
 							}
 						}
 						widget = {
-							size = { 78 78 }
+							size = { 100 100 }
 							parentanchor = top|left
-							position = { 14 14 }
+							position = { 4 3 }
 							tooltip = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetNameNoTooltip]"
 							using = tooltip_ne
-							icon = { parentanchor = center size = { 76 76 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
+							icon = { parentanchor = center size = { 100 100 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
 							icon = {
-								texture = "gfx/interface/progressbars/action_progress_frame.dds"
-								parentanchor = center
-								position = { 0 0 }
-								size = { 78 78 }
-								alwaystransparent = yes
-							}
-							icon = {
-								size = { 57 57 }
+								size = { 59 59 }
 								parentanchor = center
 								alwaystransparent = yes
 								texture = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetIcon]"
@@ -404,8 +391,8 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 12 }
-							max_width = 322
+							position = { 111 10 }
+							max_width = 315
 							text = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetNameNoTooltip]"
 							align = left|nobaseline
 							using = Font_Type_Flavor
@@ -413,7 +400,7 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 43 }
+							position = { 111 43 }
 							max_width = 424
 							text = "OUMMA_SELECTED_FRONT_TITLE"
 							align = left|nobaseline
@@ -421,7 +408,7 @@ window = {
 						}
 						text_single = {
 							parentanchor = top|left
-							position = { 105 68 }
+							position = { 111 68 }
 							max_width = 422
 							text = "OUMMA_VISION"
 							align = left|nobaseline
@@ -451,30 +438,35 @@ window = {
 						button_tab = {
 							name = "oumma_tab_front"
 							down = "[GetVariableSystem.HasValue( 'oumma_tab', 'front' )]"
+icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'front' )]" }
 							onclick = "[GetVariableSystem.Set( 'oumma_tab', 'front' )]"
 							blockoverride "tab_label" { text = "OUMMA_TAB_FRONT" max_width = 103 fontsize = 14 }
 						}
 						button_tab = {
 							name = "oumma_tab_details"
 							down = "[GetVariableSystem.HasValue( 'oumma_tab', 'details' )]"
+icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'details' )]" }
 							onclick = "[GetVariableSystem.Set( 'oumma_tab', 'details' )]"
 							blockoverride "tab_label" { text = "OUMMA_TAB_DETAILS" max_width = 103 fontsize = 14 }
 						}
 						button_tab = {
 							name = "oumma_tab_movements"
 							down = "[GetVariableSystem.HasValue( 'oumma_tab', 'movements' )]"
+icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'movements' )]" }
 							onclick = "[GetVariableSystem.Set( 'oumma_tab', 'movements' )]"
 							blockoverride "tab_label" { text = "OUMMA_TAB_MOVEMENTS" max_width = 103 fontsize = 14 }
 						}
 						button_tab = {
 							name = "oumma_tab_catalysts"
 							down = "[GetVariableSystem.HasValue( 'oumma_tab', 'catalysts' )]"
+icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'catalysts' )]" }
 							onclick = "[GetVariableSystem.Set( 'oumma_tab', 'catalysts' )]"
 							blockoverride "tab_label" { text = "OUMMA_TAB_CATALYSTS" max_width = 103 fontsize = 14 }
 						}
 						button_tab = {
 							name = "oumma_tab_history"
 							down = "[GetVariableSystem.HasValue( 'oumma_tab', 'history' )]"
+icon = { parentanchor = bottom|hcenter size = { 98 3 } texture = "gfx/interface/colors/gold.dds" alwaystransparent = yes visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'history' )]" }
 							onclick = "[GetVariableSystem.Set( 'oumma_tab', 'history' )]"
 							blockoverride "tab_label" { text = "OUMMA_TAB_HISTORY" max_width = 103 fontsize = 14 }
 						}
@@ -590,7 +582,7 @@ window = {
 											}
 											progressbar_standard = {
 												layoutpolicy_horizontal = fixed
-												size = { 100 12 }
+												size = { 486 12 }
 												min = 0
 												max = 100
 												value = "[FutureSituationPhase.GetRelativeProgressPercent]"
@@ -603,7 +595,8 @@ window = {
 									}
 								}
 								widget = {
-									size = { 498 24 }
+									size = { 498 30 }
+background = { using = Background_Area_Dark }
 									layoutpolicy_horizontal = expanding
 									tooltip = "OUMMA_CATALYST_HINT"
 									text_single = { text = "OUMMA_FACT" parentanchor = left|vcenter position = { 12 0 } max_width = 292 default_format = "#high" }
@@ -639,7 +632,7 @@ window = {
 											ignoreinvisible = yes
 											spacing = 4
 											visible = "[ObjectsEqual( SituationWindow.GetSelectedOrLeadingFuturePhaseType.Self, FutureSituationPhase.GetType.Self )]"
-											text_single = { text = "OUMMA_RECENT" default_format = "#high" }
+											@@heading_recent@@
 											text_single = { text = "OUMMA_NO_RECORDS" visible = "[IsDataModelEmpty( SituationPhase.GetLatestCatalystHistoryFor(FutureSituationPhase.Self) )]" default_format = "#weak" }
 											vbox = {
 												layoutpolicy_horizontal = expanding
@@ -672,7 +665,7 @@ window = {
 								layoutpolicy_horizontal = expanding
 								margin = { 10 8 }
 								spacing = 8
-								text_single = { text = "OUMMA_BALANCE" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
+								@@heading_balance@@
 								hbox = {
 									spacing = 8
 									@@meters@@
@@ -745,7 +738,7 @@ window = {
 										@@rules@@
 										text_single = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" max_width = 460 using = Font_Size_Small }
 									}
-									text_single = { text = "OUMMA_OUTCOME" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
+									@@heading_outcome@@
 									@@benefits@@
 									fixedgridbox = {
 										layoutpolicy_horizontal = expanding
@@ -793,7 +786,7 @@ window = {
 										@@rules@@
 										text_single = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" max_width = 460 using = Font_Size_Small }
 									}
-									text_single = { text = "OUMMA_IN_FORCE" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
+									@@heading_in_force@@
 									@@benefits@@
 									fixedgridbox = {
 										layoutpolicy_horizontal = expanding

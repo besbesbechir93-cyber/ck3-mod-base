@@ -3,13 +3,13 @@ widget = {
 	size = { 94 96 }
 	tooltip = "OUMMA_SKILL_TT_@@key@@"
 	using = tooltip_ne
-	background = { using = Background_Area }
+	icon = { parentanchor = top|left position = { 0 0 } size = { 44 44 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
 	icon = {
 		texture = "gfx/interface/icons/icon_skills.dds"
 		framesize = { 60 60 }
 		frame = @@frame@@
 		parentanchor = top|left
-		position = { 7 5 }
+		position = { 5 5 }
 		size = { 34 34 }
 		alwaystransparent = yes
 	}
@@ -26,7 +26,7 @@ widget = {
 	text_single = {
 		text = "OUMMA_SKILL_@@key@@"
 		parentanchor = top|hcenter
-		position = { 0 40 }
+		position = { 0 42 }
 		max_width = 91
 		fontsize = 14
 		alwaystransparent = yes

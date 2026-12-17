@@ -3,7 +3,8 @@ widget = {
 	size = { 0 38 }
 	tooltip = "OUMMA_IND_TT_@@ind@@"
 	background = { using = Background_Area }
-	icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/@@tex@@.dds" alwaystransparent = yes }
+	icon = { parentanchor = left|vcenter position = { 4 0 } size = { 38 38 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+	icon = { parentanchor = left|vcenter position = { 11 0 } size = { 24 24 } texture = "gfx/interface/icons/@@tex@@.dds" alwaystransparent = yes }
 	text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_@@ind@@" default_format = "#high" alwaystransparent = yes }
 	text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_@@value@@" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
 	text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_@@threshold@@" default_format = "#high" alwaystransparent = yes }

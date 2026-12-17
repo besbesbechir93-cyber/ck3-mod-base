@@ -23,10 +23,10 @@ widget = {
 	icon = { parentanchor = top|hcenter position = { 0 3 } size = { 62 25 } texture = "gfx/interface/window_legend_chronicle/marginalia_illustration_mena.dds" alwaystransparent = yes }
 	text_single = { parentanchor = center position = { 0 -3 } text = "OUMMA_LEDGER" using = Font_Type_Flavor fontsize = 20 max_width = 345 }
 	text_single = { parentanchor = bottom|hcenter position = { 0 -12 } text = "OUMMA_PERIOD" max_width = 345 using = Font_Size_Small }
-	icon = { parentanchor = right|vcenter position = { -18 0 } size = { 55 55 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
-	icon = { parentanchor = right|vcenter position = { -25 0 } size = { 41 41 } texture = "[SituationPhase.GetType.GetIcon]" tooltip = "[SituationPhase.GetType.GetNameNoTooltip]" }
+	icon = { parentanchor = right|vcenter position = { -13 0 } size = { 66 66 } texture = "gfx/interface/oumma/seal.dds" alwaystransparent = yes }
+	icon = { parentanchor = right|vcenter position = { -26 0 } size = { 40 40 } texture = "[SituationPhase.GetType.GetIcon]" tooltip = "[SituationPhase.GetType.GetNameNoTooltip]" }
 }
-text_single = { text = "OUMMA_RECENT_REGION" using = Font_Type_Flavor fontsize = 19 max_width = 480 }
+@@chapter_deeds@@
 text_multi = { text = "OUMMA_NO_FACTS" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[IsDataModelEmpty( SituationPhase.GetLatestCatalystHistory )]" }
 vbox = {
 	name = "oumma_regional_records"
