@@ -675,6 +675,8 @@ window = {{
 								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'details' )]"
 								using = Animation_Tab_Switch
 								layoutpolicy_horizontal = expanding
+								margin_left = 6
+								margin_right = 18
 {vanilla_details()}
 							}}
 						}}
