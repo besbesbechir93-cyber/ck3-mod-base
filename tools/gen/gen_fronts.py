@@ -68,7 +68,9 @@ def effects():
                  f"\t\t\t\tset_global_variable = {{ name = oumma_awake_{k} value = yes }}\n"
                  f"\t\t\t\tset_global_variable = {{ name = oumma_stab_{k} value = oumma_front_stability }}\n"
                  f"\t\t\t\tset_global_variable = {{ name = oumma_phase_{k} value = oumma_front_phase_number }}\n"
-                 f"\t\t\t}}\n\t\t\telse_if = {{\n\t\t\t\tlimit = {{ has_global_variable = oumma_awake_{k} }}\n"
+                 + "".join(f"\t\t\t\tset_global_variable = {{ name = oumma_{i}_{k} value = oumma_front_{i} }}\n"
+                           for i in ("cohesion", "authority", "prosperity", "pressure"))
+                 + f"\t\t\t}}\n\t\t\telse_if = {{\n\t\t\t\tlimit = {{ has_global_variable = oumma_awake_{k} }}\n"
                  f"\t\t\t\tremove_global_variable = oumma_awake_{k}\n\t\t\t}}\n\t\t}}\n")
     o.append("\t}\n}\n")
     return "".join(o)

@@ -133,52 +133,13 @@ oumma_front_banner_share = {
 oumma_front_wake_threshold = 0.25
 oumma_front_sleep_threshold = 0.10
 
-# Stabilité visée par le bilan annuel (0 à 100).
+# Stabilité visée : moyenne des cibles des quatre indicateurs (oumma_indicator_values.txt).
 oumma_front_stability_target = {
-	value = 50
-	add = {
-		value = oumma_front_muslim_held_share
-		subtract = 0.5
-		multiply = 60
-	}
-	add = {
-		value = oumma_front_independent_muslim_rulers
-		subtract = 1
-		min = 0
-		multiply = -6
-		min = -30
-	}
-	add = {
-		value = oumma_front_muslim_civil_wars
-		multiply = -8
-		min = -24
-	}
-	add = {
-		value = oumma_front_has_great_muslim_power
-		multiply = 10
-	}
-	if = {
-		limit = { exists = var:oumma_aid_bonus }
-		add = var:oumma_aid_bonus
-	}
-	if = {
-		limit = { exists = var:oumma_invasion_malus }
-		subtract = var:oumma_invasion_malus
-	}
-	if = {
-		limit = {
-			exists = title:h_dar_al_islam.holder
-			save_temporary_scope_as = oumma_front_scope_h
-			title:h_dar_al_islam.holder = {
-				any_realm_county = {
-					scope:oumma_front_scope_h = { situation_sub_region_has_county = prev }
-				}
-			}
-		}
-		add = 10
-	}
-	min = 0
-	max = 100
+	value = oumma_front_cohesion_target
+	add = oumma_front_authority_target
+	add = oumma_front_prosperity_target
+	add = { value = 100 subtract = oumma_front_pressure_target }
+	divide = 4
 }
 
 oumma_front_stability = {
@@ -187,18 +148,6 @@ oumma_front_stability = {
 		limit = { exists = var:oumma_stability }
 		value = var:oumma_stability
 	}
-}
-
-oumma_front_stability_next = {
-	value = oumma_front_stability
-	add = {
-		value = oumma_front_stability_target
-		subtract = oumma_front_stability
-		multiply = oumma_stability_smoothing
-		multiply = oumma_speed_mult
-	}
-	min = 0
-	max = 100
 }
 
 oumma_front_phase_number = {

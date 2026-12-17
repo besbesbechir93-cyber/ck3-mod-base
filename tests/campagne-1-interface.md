@@ -1,6 +1,6 @@
 # Campagne de test 1 : interface et affichage
 
-**Mod :** Le Destin de l'Oumma v0.3.0 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
+**Mod :** Le Destin de l'Oumma v0.4.0 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
 **But :** vérifier que tout ce que le joueur voit s'affiche correctement (fenêtres, textes FR et EN, carte, décisions, postes, régiment, événements), sans encore juger l'équilibre.
 
 Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou **Bloqué**. Renvoyez-moi le tableau de la fin et le fichier `error.log`.
@@ -11,7 +11,7 @@ Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou
 
 | # | Action | Résultat attendu |
 |---|---|---|
-| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.3.0. |
+| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.4.0. |
 | 0.2 | Ajouter `-debug_mode` aux options de lancement Steam (clic droit sur CK3 > Propriétés > Options de lancement). | Le jeu affiche « Debug mode » en haut à gauche. |
 | 0.3 | Avant de lancer, supprimer `Documents/Paradox Interactive/Crusader Kings III/logs/error.log`. | Le fichier sera recréé propre. |
 | 0.4 | Lancer le jeu jusqu'au menu principal. Ouvrir `logs/error.log` et chercher `oumma`. | **Aucune ligne** contenant `oumma`. Sinon : KO, m'envoyer le fichier. |
@@ -41,6 +41,18 @@ Laisser les valeurs par défaut. Jouer **le calife abbasside à Bagdad** (rang r
 | 2.7 | Survoler un groupe. | Les modificateurs de la phase en cours s'affichent (politique, foi, guerre, terres). |
 | 2.8 | Carte entière, fenêtre ouverte. | Les 7 fronts en couleurs vives (orange, jaune, vert, violet, rouge, bleu, turquoise) ; le reste du monde en couleurs **pâles** (fronts en sommeil, un par empire). **Vérifier les frontières** : Sicile dans le Maghreb, Crète et Chypre en Anatolie, Irak avec l'Arabie, Transoxiane séparée de l'Iran. Capture d'écran de la carte entière. |
 | 2.9 | Décision de test **Test : réveiller ou endormir un front** avec un personnage dont la capitale est hors des 7 fronts (par exemple en Inde ou dans les Balkans), option « Réveiller mon front ». Rouvrir la situation. | Le front de votre capitale apparaît dans la liste, en phase Sultans et guerre sainte, et vous y êtes participant. Option « Endormir mon front » : il disparaît de la liste. |
+
+## 2 bis. Indicateurs, mouvements, actions de phase (nouveau en 0.4.0, 20 min)
+
+| # | Action | Attendu |
+|---|---|---|
+| 2b.1 | Ouvrir la situation, cliquer un front, descendre dans le cadre « Indicateurs du front ». | 4 barres avec un chiffre : Cohésion, Autorité, Prospérité, Pression. Survoler une barre : ce qui la fait monter ou baisser. |
+| 2b.2 | Survoler « Ce qui fait avancer chaque phase ». | La règle des 6 phases (ex. Califat : Autorité ≥ 65 et Cohésion ≥ 50). |
+| 2b.3 | Décision **Test : bilan annuel** 2 ou 3 fois, puis rouvrir la fenêtre. | Les barres bougent. Survoler l'icône de la phase suivante : catalyseurs « Conditions réunies : … » listés quand une règle tient. |
+| 2b.4 | Cadre « Mouvements du front » après 2 ou 3 bilans annuels. | 5 lignes (Légitimistes, Émirs indépendants, Ghazis, Oulémas réformateurs, Communautés protégées) avec un pourcentage et une barre ; un portrait et « Chef : … » quand un souverain IA a rejoint. |
+| 2b.5 | Bouton **Rejoindre un mouvement** (ou décision du même nom). | Un événement propose les mouvements qui vous sont ouverts, avec ce qu'ils poussent. Choisir : au bilan suivant, la part du mouvement inclut votre royaume. |
+| 2b.6 | Décisions de l'Oumma, selon la phase de votre front. | Une seule action de phase visible : Califat « Proclamer l'obéissance », Coexistence « Ouvrir une grande foire », Fragmentation « Appeler à l'union », Sultans « Appeler au jihad », Crise « Appeler les autres fronts », Renouveau « Fonder une madrasa ». La prendre : l'indicateur visé monte au bilan suivant. Changer de phase (Test : forcer une phase) change l'action proposée. |
+| 2b.7 | Forcer la phase visée par votre mouvement (ex. Califat pour les Légitimistes). | Notification « Victoire des … » et modificateur « Victoire des … » sur votre personnage. |
 
 ## 3. Décisions (20 min)
 
@@ -103,4 +115,4 @@ Utiliser les décisions de test pour déclencher chaque événement :
 |---|---|---|
 | 0.1 … 7.2 | | |
 
-**Ce qui n'a pas encore été vérifié par moi :** rien n'a tourné en jeu. Points incertains de la 0.3.0 : 2.2 et 2.8 (la carte s'active-t-elle avec notre fenêtre ?), 2.4 (les fronts en sommeil sont-ils bien cachés ?), 2.9 (le jeu ajoute-t-il les participants d'un front réveillé, et en combien de temps ?), et la vitesse du jeu avec 45 fronts (signalez tout ralentissement à la fin de chaque année).
+**Ce qui n'a pas encore été vérifié par moi :** rien n'a tourné en jeu. Points incertains de la 0.3.0 : 2.2 et 2.8 (la carte s'active-t-elle avec notre fenêtre ?), 2.4 (les fronts en sommeil sont-ils bien cachés ?), 2.9 (le jeu ajoute-t-il les participants d'un front réveillé, et en combien de temps ?), et la vitesse du jeu avec 45 fronts (signalez tout ralentissement à la fin de chaque année). En 0.4.0 s'ajoutent : affichage des barres et des portraits de chefs (2b.1, 2b.4), bouton du mouvement (2b.5), notification de victoire (2b.7).

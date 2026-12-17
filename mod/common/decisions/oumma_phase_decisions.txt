@@ -1,0 +1,203 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/gen_movements.py depuis tools/gen/movements.py : ne pas modifier à la main.
+
+oumma_join_movement_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+	decision_group_type = oumma
+	sort_order = 95
+	ai_check_interval = 0
+	is_shown = {
+		is_ai = no
+		highest_held_title_tier >= tier_county
+		oumma_character_in_awake_front_trigger = yes
+	}
+	effect = {
+		custom_tooltip = oumma_join_movement_decision_effect_tt
+		trigger_event = oumma_mv.0001
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_proclaim_obedience_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+	is_shown = {
+		oumma_muslim_ruler_trigger = yes
+		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate }
+	}
+	is_valid = { piety >= 100 }
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { piety = 100 }
+	effect = {
+		custom_tooltip = oumma_proclaim_obedience_decision_effect_tt
+		hidden_effect = {
+		oumma_front_bonus_effect = { IND = authority VALUE = 15 }
+		oumma_front_bonus_effect = { IND = cohesion VALUE = 5 }
+		}
+		oumma_change_rayonnement_effect = { VALUE = 3 }
+	}
+	ai_potential = { highest_held_title_tier >= tier_duchy }
+	ai_will_do = {
+		base = 15
+		modifier = { add = 15 highest_held_title_tier >= tier_kingdom }
+	}
+}
+
+oumma_hold_fair_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 89
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+	is_shown = {
+		oumma_muslim_ruler_trigger = yes
+		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence }
+	}
+	is_valid = { gold >= 150 }
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { gold = 150 }
+	effect = {
+		custom_tooltip = oumma_hold_fair_decision_effect_tt
+		hidden_effect = {
+		oumma_front_bonus_effect = { IND = prosperity VALUE = 15 }
+		}
+		oumma_change_rayonnement_effect = { VALUE = 3 }
+	}
+	ai_potential = { highest_held_title_tier >= tier_duchy }
+	ai_will_do = {
+		base = 15
+		modifier = { add = 15 highest_held_title_tier >= tier_kingdom }
+	}
+}
+
+oumma_unite_front_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 88
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+	is_shown = {
+		oumma_muslim_ruler_trigger = yes
+		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation }
+	}
+	is_valid = { prestige >= 200 }
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { prestige = 200 }
+	effect = {
+		custom_tooltip = oumma_unite_front_decision_effect_tt
+		hidden_effect = {
+		oumma_front_bonus_effect = { IND = cohesion VALUE = 15 }
+		}
+		oumma_change_rayonnement_effect = { VALUE = 3 }
+	}
+	ai_potential = { highest_held_title_tier >= tier_duchy }
+	ai_will_do = {
+		base = 15
+		modifier = { add = 15 highest_held_title_tier >= tier_kingdom }
+	}
+}
+
+oumma_call_jihad_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 87
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+	is_shown = {
+		oumma_muslim_ruler_trigger = yes
+		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans }
+	}
+	is_valid = { piety >= 150 }
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { piety = 150 }
+	effect = {
+		custom_tooltip = oumma_call_jihad_decision_effect_tt
+		hidden_effect = {
+		oumma_front_bonus_effect = { IND = pressure VALUE = -15 }
+		oumma_front_bonus_effect = { IND = cohesion VALUE = 5 }
+		}
+		oumma_change_rayonnement_effect = { VALUE = 3 }
+	}
+	ai_potential = { highest_held_title_tier >= tier_duchy }
+	ai_will_do = {
+		base = 15
+		modifier = { add = 15 highest_held_title_tier >= tier_kingdom }
+	}
+}
+
+oumma_call_for_help_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 86
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+	is_shown = {
+		oumma_muslim_ruler_trigger = yes
+		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis }
+	}
+	is_valid = { prestige >= 100 }
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { prestige = 100 }
+	effect = {
+		custom_tooltip = oumma_call_for_help_decision_effect_tt
+		hidden_effect = {
+		oumma_front_bonus_effect = { IND = pressure VALUE = -10 }
+		oumma_front_bonus_effect = { IND = prosperity VALUE = 10 }
+		}
+		oumma_change_rayonnement_effect = { VALUE = 3 }
+	}
+	ai_potential = { highest_held_title_tier >= tier_duchy }
+	ai_will_do = {
+		base = 15
+		modifier = { add = 15 highest_held_title_tier >= tier_kingdom }
+	}
+}
+
+oumma_found_madrasa_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 85
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+	is_shown = {
+		oumma_muslim_ruler_trigger = yes
+		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal }
+	}
+	is_valid = { gold >= 120 }
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { gold = 120 }
+	effect = {
+		custom_tooltip = oumma_found_madrasa_decision_effect_tt
+		hidden_effect = {
+		oumma_front_bonus_effect = { IND = authority VALUE = 10 }
+		oumma_front_bonus_effect = { IND = prosperity VALUE = 10 }
+		}
+		oumma_change_rayonnement_effect = { VALUE = 3 }
+	}
+	ai_potential = { highest_held_title_tier >= tier_duchy }
+	ai_will_do = {
+		base = 15
+		modifier = { add = 15 highest_held_title_tier >= tier_kingdom }
+	}
+}
+

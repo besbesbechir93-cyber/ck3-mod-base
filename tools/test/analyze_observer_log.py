@@ -4,7 +4,7 @@
 Usage :
     python3 tools/test/analyze_observer_log.py chemin/vers/debug.log [--start 867] [--md rapport.md]
 
-Le mod écrit des lignes « OUMMA|v=0.3.0|clé=valeur » dans logs/debug.log quand la règle
+Le mod écrit des lignes « OUMMA|v=0.4.0|clé=valeur » dans logs/debug.log quand la règle
 « Journal de test » est active. Ce script lit ces lignes, reconstruit une photo par an
 (événement YEAR) et vérifie les cibles d'équilibre du plan (EQU-01).
 Code de sortie : 0 si tout passe, 1 si au moins un critère échoue, 2 si le journal est vide.
@@ -78,6 +78,10 @@ def parse(path):
             snap = cur["years"][-1]
             if "front" in kv and "phase" in kv:
                 snap["phase"][kv["front"]] = kv["phase"]
+            elif "front" in kv and any(i in kv for i in ("cohesion", "authority", "prosperity", "pressure")):
+                for i in ("cohesion", "authority", "prosperity", "pressure"):
+                    if i in kv:
+                        snap.setdefault("ind", {}).setdefault(kv["front"], {})[i] = kv[i]
             elif "front" in kv and "stability" in kv:
                 snap["stability"][kv["front"]] = kv["stability"]
             else:
@@ -108,6 +112,14 @@ def analyse(run, start):
         out("FAIL", "aucune photo annuelle (YEAR) : la situation a-t-elle démarré ? la règle « Journal de test » est-elle active ?")
         return res
     res["lines"].append(f"[INFO] {len(years)} photos annuelles, de {years[0]['date']} à {years[-1]['date']}")
+
+    # Indicateurs : plage observée par front de base (tranches de 20)
+    for fr in FRONTS:
+        rng = []
+        for i in ("cohesion", "authority", "prosperity", "pressure"):
+            vals = [int(y["ind"][fr][i]) for y in years if y.get("ind", {}).get(fr, {}).get(i, "").isdigit()]
+            rng.append(f"{i} {min(vals)}-{max(vals)}" if vals else f"{i} absent")
+        res["lines"].append(f"[INFO] front {fr} : " + ", ".join(rng))
 
     # Fronts réveillés en cours de partie (fronts en sommeil)
     woken = sorted({k for y in years for k in y["phase"] if k not in FRONTS})

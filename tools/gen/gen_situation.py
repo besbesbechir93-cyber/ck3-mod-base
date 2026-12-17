@@ -16,6 +16,13 @@ SHORT = {p: p.replace("oumma_phase_", "") for p in PHASES}
 
 # Points de bascule apportés par chaque catalyseur, par phase visée (avant le réglage de vitesse).
 CAT = {
+    # Conditions de phase tenues (indicateurs, tools/gen/movements.py) : le moteur principal des passages
+    "oumma_catalyst_cond_caliphate": {"caliphate": 35},
+    "oumma_catalyst_cond_coexistence": {"coexistence": 35},
+    "oumma_catalyst_cond_fragmentation": {"fragmentation": 35},
+    "oumma_catalyst_cond_sultans": {"sultans": 35},
+    "oumma_catalyst_cond_crisis": {"crisis": 35},
+    "oumma_catalyst_cond_renewal": {"renewal": 35},
     "oumma_catalyst_front_consolidated": {"caliphate": 20, "renewal": 20, "coexistence": 10, "sultans": 5},
     "oumma_catalyst_front_divided": {"fragmentation": 25, "crisis": 10},
     "oumma_catalyst_infidel_pressure": {"sultans": 25, "crisis": 10},

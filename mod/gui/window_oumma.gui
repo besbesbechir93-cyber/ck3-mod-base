@@ -93,8 +93,8 @@ window = {
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = expanding
 
-					min_height = 210
-					max_height = 210
+					min_height = 150
+					max_height = 150
 
 					blockoverride "scrollbox_content"
 					{
@@ -156,6 +156,278 @@ window = {
 						background = { using = Background_Area }
 						text = "OUMMA_WINDOW_FRONT_STATE"
 					}
+
+					### OUMMA GEN START (tools/gen/gen_movements.py) ###
+					scrollbox = {
+						name = "oumma_front_details"
+						layoutpolicy_horizontal = expanding
+						min_height = 260
+						max_height = 260
+
+						blockoverride "scrollbox_content"
+						{
+							layoutpolicy_horizontal = expanding
+
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								margin = { 12 8 }
+								spacing = 4
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									text_single = {
+										text = "OUMMA_WINDOW_INDICATORS"
+										using = Font_Size_Medium
+										align = nobaseline
+									}
+									expand = {}
+									text_single = {
+										text = "OUMMA_WINDOW_PHASE_RULES"
+										tooltip = "OUMMA_WINDOW_PHASE_RULES_TT"
+										default_format = "#clickable"
+										align = nobaseline
+									}
+								}
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 8
+							tooltip = "OUMMA_IND_TT_cohesion"
+							text_single = {
+								minimumsize = { 150 -1 }
+								text = "OUMMA_IND_cohesion"
+								align = nobaseline
+							}
+							progressbar_standard = {
+								size = { 300 14 }
+								value = "[SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue]"
+							}
+							expand = {}
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 8
+							tooltip = "OUMMA_IND_TT_authority"
+							text_single = {
+								minimumsize = { 150 -1 }
+								text = "OUMMA_IND_authority"
+								align = nobaseline
+							}
+							progressbar_standard = {
+								size = { 300 14 }
+								value = "[SituationSubRegion.MakeScope.Var('oumma_authority').GetValue]"
+							}
+							expand = {}
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 8
+							tooltip = "OUMMA_IND_TT_prosperity"
+							text_single = {
+								minimumsize = { 150 -1 }
+								text = "OUMMA_IND_prosperity"
+								align = nobaseline
+							}
+							progressbar_standard = {
+								size = { 300 14 }
+								value = "[SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue]"
+							}
+							expand = {}
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 8
+							tooltip = "OUMMA_IND_TT_pressure"
+							text_single = {
+								minimumsize = { 150 -1 }
+								text = "OUMMA_IND_pressure"
+								align = nobaseline
+							}
+							progressbar_standard = {
+								size = { 300 14 }
+								value = "[SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue]"
+							}
+							expand = {}
+						}
+
+								text_single = {
+									text = "OUMMA_WINDOW_MOVEMENTS"
+									using = Font_Size_Medium
+									margin_top = 8
+									align = nobaseline
+								}
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 8
+							tooltip = "OUMMA_MV_TT_legitimists"
+							widget = {
+								size = { 64 64 }
+								portrait_head_tiny = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_legitimists').IsSet]"
+									datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_legitimists').Char]"
+								}
+							}
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									text = "OUMMA_MV_ROW_legitimists"
+									align = nobaseline
+								}
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_legitimists').IsSet]"
+									text = "OUMMA_MV_LEADER_legitimists"
+									default_format = "#weak"
+									align = nobaseline
+								}
+								progressbar_standard = {
+									size = { 260 10 }
+									max = 1
+									value = "[SituationSubRegion.MakeScope.Var('oumma_mv_share_legitimists').GetValue]"
+								}
+							}
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 8
+							tooltip = "OUMMA_MV_TT_emirs"
+							widget = {
+								size = { 64 64 }
+								portrait_head_tiny = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_emirs').IsSet]"
+									datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_emirs').Char]"
+								}
+							}
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									text = "OUMMA_MV_ROW_emirs"
+									align = nobaseline
+								}
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_emirs').IsSet]"
+									text = "OUMMA_MV_LEADER_emirs"
+									default_format = "#weak"
+									align = nobaseline
+								}
+								progressbar_standard = {
+									size = { 260 10 }
+									max = 1
+									value = "[SituationSubRegion.MakeScope.Var('oumma_mv_share_emirs').GetValue]"
+								}
+							}
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 8
+							tooltip = "OUMMA_MV_TT_ghazis"
+							widget = {
+								size = { 64 64 }
+								portrait_head_tiny = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_ghazis').IsSet]"
+									datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_ghazis').Char]"
+								}
+							}
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									text = "OUMMA_MV_ROW_ghazis"
+									align = nobaseline
+								}
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_ghazis').IsSet]"
+									text = "OUMMA_MV_LEADER_ghazis"
+									default_format = "#weak"
+									align = nobaseline
+								}
+								progressbar_standard = {
+									size = { 260 10 }
+									max = 1
+									value = "[SituationSubRegion.MakeScope.Var('oumma_mv_share_ghazis').GetValue]"
+								}
+							}
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 8
+							tooltip = "OUMMA_MV_TT_ulema"
+							widget = {
+								size = { 64 64 }
+								portrait_head_tiny = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_ulema').IsSet]"
+									datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_ulema').Char]"
+								}
+							}
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									text = "OUMMA_MV_ROW_ulema"
+									align = nobaseline
+								}
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_ulema').IsSet]"
+									text = "OUMMA_MV_LEADER_ulema"
+									default_format = "#weak"
+									align = nobaseline
+								}
+								progressbar_standard = {
+									size = { 260 10 }
+									max = 1
+									value = "[SituationSubRegion.MakeScope.Var('oumma_mv_share_ulema').GetValue]"
+								}
+							}
+						}
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 8
+							tooltip = "OUMMA_MV_TT_protected"
+							widget = {
+								size = { 64 64 }
+								portrait_head_tiny = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_protected').IsSet]"
+									datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_protected').Char]"
+								}
+							}
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									text = "OUMMA_MV_ROW_protected"
+									align = nobaseline
+								}
+								text_single = {
+									layoutpolicy_horizontal = expanding
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_protected').IsSet]"
+									text = "OUMMA_MV_LEADER_protected"
+									default_format = "#weak"
+									align = nobaseline
+								}
+								progressbar_standard = {
+									size = { 260 10 }
+									max = 1
+									value = "[SituationSubRegion.MakeScope.Var('oumma_mv_share_protected').GetValue]"
+								}
+							}
+						}
+
+								button_standard = {
+									size = { 240 32 }
+									text = "OUMMA_WINDOW_JOIN_MOVEMENT"
+									visible = "[GetScriptedGui('oumma_join_movement_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+									onclick = "[GetScriptedGui('oumma_join_movement_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								}
+							}
+						}
+					}
+					### OUMMA GEN END ###
 
 					vbox = {
 						layoutpolicy_horizontal = expanding

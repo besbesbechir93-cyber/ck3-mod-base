@@ -1,0 +1,11 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/gen_movements.py depuis tools/gen/movements.py : ne pas modifier à la main.
+
+# Bouton « Rejoindre un mouvement » de la fenêtre de la situation
+oumma_join_movement_sgui = {
+	scope = character
+	is_shown = {
+		highest_held_title_tier >= tier_county
+		oumma_character_in_awake_front_trigger = yes
+	}
+	effect = { trigger_event = oumma_mv.0001 }
+}

@@ -1,0 +1,209 @@
+﻿# Le Destin de l'Oumma : les quatre indicateurs d'un front (scope : sous-région de la situation).
+# Chaque année, chaque indicateur se rapproche de sa cible (lissage). La stabilité est leur moyenne
+# (la Pression comptée à l'envers). Les mouvements et les actions de phase poussent les cibles.
+
+oumma_indicator_smoothing = {
+	value = 0.35
+	multiply = oumma_speed_mult
+}
+
+# Bonus temporaires laissés par les actions de phase (s'estompent de 3 par an).
+oumma_front_bonus_cohesion = { value = 0 if = { limit = { exists = var:oumma_bonus_cohesion } value = var:oumma_bonus_cohesion } }
+oumma_front_bonus_authority = { value = 0 if = { limit = { exists = var:oumma_bonus_authority } value = var:oumma_bonus_authority } }
+oumma_front_bonus_prosperity = { value = 0 if = { limit = { exists = var:oumma_bonus_prosperity } value = var:oumma_bonus_prosperity } }
+oumma_front_bonus_pressure = { value = 0 if = { limit = { exists = var:oumma_bonus_pressure } value = var:oumma_bonus_pressure } }
+
+oumma_front_avg_prosperity = {
+	value = 0
+	every_situation_sub_region_county = { add = prosperity_level }
+	divide = { value = oumma_front_county_count min = 1 }
+}
+
+oumma_front_devastated_share = {
+	value = 0
+	every_situation_sub_region_county = {
+		limit = { has_county_modifier = oumma_steppe_devastation_modifier }
+		add = 1
+	}
+	divide = { value = oumma_front_county_count min = 1 }
+}
+
+# Souverains du front (capitale dans le front) qui emploient un cadi ou un grand mufti.
+oumma_front_jurists = {
+	value = 0
+	every_situation_sub_region_participant = {
+		limit = {
+			OR = {
+				employs_court_position = oumma_cadi_court_position
+				employs_court_position = oumma_mufti_court_position
+			}
+		}
+		add = 1
+	}
+}
+
+oumma_front_waqf_founders = {
+	value = 0
+	every_situation_sub_region_participant = {
+		limit = { has_variable = oumma_waqf_count }
+		add = 1
+	}
+}
+
+############################
+# Cibles (0 à 100)
+############################
+
+# Cohésion : peu de grands souverains rivaux, paix entre musulmans, terres tenues par des musulmans.
+oumma_front_cohesion_target = {
+	value = 50
+	add = {
+		value = oumma_front_muslim_held_share
+		subtract = 0.5
+		multiply = 40
+	}
+	add = {
+		value = oumma_front_independent_muslim_rulers
+		subtract = 1
+		min = 0
+		multiply = -7
+		min = -35
+	}
+	add = {
+		value = oumma_front_muslim_civil_wars
+		multiply = -10
+		min = -30
+	}
+	add = {
+		value = oumma_front_has_great_muslim_power
+		multiply = 15
+	}
+	if = {
+		limit = { exists = var:oumma_aid_bonus }
+		add = { value = var:oumma_aid_bonus multiply = 0.5 }
+	}
+	add = oumma_front_bonus_cohesion
+	add = oumma_mv_push_cohesion
+	min = 0
+	max = 100
+}
+
+# Autorité : légitimité du calife, présence du calife ou de l'hégémon, juristes en poste.
+oumma_front_authority_target = {
+	value = 20
+	if = {
+		limit = { has_global_variable = oumma_caliph_legitimacy }
+		add = { value = global_var:oumma_caliph_legitimacy multiply = 0.4 }
+	}
+	if = {
+		limit = {
+			exists = global_var:oumma_main_caliph
+			global_var:oumma_main_caliph = { is_alive = yes exists = capital_county }
+			situation_sub_region_has_county = global_var:oumma_main_caliph.capital_county
+		}
+		add = 15
+	}
+	if = {
+		limit = {
+			exists = title:h_dar_al_islam.holder
+			save_temporary_scope_as = oumma_auth_front
+			title:h_dar_al_islam.holder = {
+				any_realm_county = {
+					scope:oumma_auth_front = { situation_sub_region_has_county = prev }
+				}
+			}
+		}
+		add = 15
+	}
+	add = {
+		value = oumma_front_jurists
+		multiply = 3
+		max = 15
+	}
+	add = oumma_front_bonus_authority
+	add = oumma_mv_push_authority
+	min = 0
+	max = 100
+}
+
+# Prospérité : richesse des comtés, waqfs ; baisse avec les ravages et les invasions.
+oumma_front_prosperity_target = {
+	value = 15
+	add = {
+		value = oumma_front_avg_prosperity
+		multiply = 1.5
+		max = 50
+	}
+	add = {
+		value = oumma_front_waqf_founders
+		multiply = 2
+		max = 15
+	}
+	add = {
+		value = oumma_front_devastated_share
+		multiply = -60
+	}
+	if = {
+		limit = { exists = var:oumma_invasion_malus }
+		subtract = var:oumma_invasion_malus
+	}
+	add = oumma_front_bonus_prosperity
+	add = oumma_mv_push_prosperity
+	min = 0
+	max = 100
+}
+
+# Pression : terres non musulmanes, guerres contre les musulmans, invasions ; baisse avec un Protecteur.
+oumma_front_pressure_target = {
+	value = 15
+	add = {
+		value = 1
+		subtract = oumma_front_muslim_held_share
+		multiply = 60
+	}
+	if = {
+		limit = { exists = var:oumma_invasion_malus }
+		add = var:oumma_invasion_malus
+	}
+	if = {
+		limit = {
+			any_situation_sub_region_participant = {
+				oumma_is_muslim_trigger = no
+				is_independent_ruler = yes
+				any_war_enemy = { oumma_is_muslim_trigger = yes }
+			}
+		}
+		add = 15
+	}
+	if = {
+		limit = {
+			save_temporary_scope_as = oumma_press_front
+			any_situation_sub_region_participant = {
+				oumma_is_patron_of_sub_region_trigger = { SUB_REGION = scope:oumma_press_front }
+			}
+		}
+		subtract = 10
+	}
+	add = oumma_front_bonus_pressure
+	add = oumma_mv_push_pressure
+	min = 0
+	max = 100
+}
+
+############################
+# Valeurs lues
+############################
+
+oumma_front_cohesion = { value = 50 if = { limit = { exists = var:oumma_cohesion } value = var:oumma_cohesion } }
+oumma_front_authority = { value = 50 if = { limit = { exists = var:oumma_authority } value = var:oumma_authority } }
+oumma_front_prosperity = { value = 50 if = { limit = { exists = var:oumma_prosperity } value = var:oumma_prosperity } }
+oumma_front_pressure = { value = 50 if = { limit = { exists = var:oumma_pressure } value = var:oumma_pressure } }
+
+# Stabilité = moyenne des indicateurs, la Pression comptée à l'envers.
+oumma_front_stability_from_indicators = {
+	value = oumma_front_cohesion
+	add = oumma_front_authority
+	add = oumma_front_prosperity
+	add = { value = 100 subtract = oumma_front_pressure }
+	divide = 4
+}

@@ -1,0 +1,66 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/gen_movements.py depuis tools/gen/movements.py : ne pas modifier à la main.
+
+namespace = oumma_mv
+
+# Rejoindre ou quitter un mouvement du front de sa capitale
+oumma_mv.0001 = {
+	type = character_event
+	title = oumma_mv.0001.t
+	desc = oumma_mv.0001.desc
+	theme = diplomacy
+	left_portrait = { character = root animation = thinking }
+	option = {
+		name = oumma_mv.0001.legitimists
+		trigger = {
+			oumma_is_muslim_trigger = yes
+			NOT = { var:oumma_movement ?= flag:legitimists }
+		}
+		set_variable = { name = oumma_movement value = flag:legitimists }
+		custom_tooltip = oumma_mv.0001.legitimists.tt
+	}
+	option = {
+		name = oumma_mv.0001.emirs
+		trigger = {
+			oumma_is_muslim_trigger = yes
+				highest_held_title_tier >= tier_duchy
+			NOT = { var:oumma_movement ?= flag:emirs }
+		}
+		set_variable = { name = oumma_movement value = flag:emirs }
+		custom_tooltip = oumma_mv.0001.emirs.tt
+	}
+	option = {
+		name = oumma_mv.0001.ghazis
+		trigger = {
+			oumma_is_muslim_trigger = yes
+			NOT = { var:oumma_movement ?= flag:ghazis }
+		}
+		set_variable = { name = oumma_movement value = flag:ghazis }
+		custom_tooltip = oumma_mv.0001.ghazis.tt
+	}
+	option = {
+		name = oumma_mv.0001.ulema
+		trigger = {
+			oumma_is_muslim_trigger = yes
+			NOT = { var:oumma_movement ?= flag:ulema }
+		}
+		set_variable = { name = oumma_movement value = flag:ulema }
+		custom_tooltip = oumma_mv.0001.ulema.tt
+	}
+	option = {
+		name = oumma_mv.0001.protected
+		trigger = {
+			oumma_is_muslim_trigger = no
+			NOT = { var:oumma_movement ?= flag:protected }
+		}
+		set_variable = { name = oumma_movement value = flag:protected }
+		custom_tooltip = oumma_mv.0001.protected.tt
+	}
+	option = {
+		name = oumma_mv.0001.leave
+		trigger = { has_variable = oumma_movement }
+		remove_variable = oumma_movement
+	}
+	option = {
+		name = oumma_mv.0001.stay
+	}
+}

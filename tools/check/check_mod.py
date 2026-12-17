@@ -124,7 +124,7 @@ def main():
     mod_defs = set()
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
-                   "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data"]:
+                   "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis"]:
         mod_defs |= toplevel_names(files(folder))
 
     # événements définis
@@ -151,7 +151,7 @@ def main():
         on_court_position_invalidated on_court_position_vacated ai_position_score ai_candidate_score damage toughness pursuit screen
         control_value terrain_bonus counters winter_bonus can_recruit should_show_when_unavailable buy_cost low_maintenance_cost
         high_maintenance_cost provision_cost stack ai_quality normal_winter harsh_winter archers skirmishers selection_tooltip
-        order_by position check_range_bounds save_temporary_scope_as limit_to kingdoms
+        order_by position check_range_bounds save_temporary_scope_as limit_to kingdoms left_icon
     """.split())
     known = eng | vanilla_defs | mod_defs | structural
     # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement
@@ -169,7 +169,7 @@ def main():
             if head in known or ignore_re.match(head):
                 continue
             unknown.setdefault(k, set()).add(os.path.relpath(p, ROOT))
-    terrain = set("plains desert drylands hills mountains desert_mountains wetlands steppe CATALYST COUNTY COURT_POSITION_TYPE FRONT LOSER WINNER PHASE SUB_REGION VALUE".split())
+    terrain = set("plains desert drylands hills mountains desert_mountains wetlands steppe CATALYST COUNTY COURT_POSITION_TYPE FRONT IND LOSER WINNER PHASE SUB_REGION VALUE".split())
     for k, ps in sorted(unknown.items()):
         if k in terrain:
             continue
@@ -191,7 +191,7 @@ def main():
             continue
         if ref in ("oumma_situation", "oumma_debug"):
             continue
-        if re.search(r"(text|tooltip|custom_tooltip|key|desc|name)\s*=\s*" + ref, all_mod):
+        if re.search(r"(text|tooltip|custom_tooltip|key|desc|name|title)\s*=\s*" + ref, all_mod):
             continue
         errors.append(f"identifiant oumma_ utilisé mais non défini : {ref}")
 

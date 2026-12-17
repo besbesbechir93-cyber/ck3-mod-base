@@ -12,7 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fronts import FRONTS as FRONT_TABLE  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-V = "0.3.0"
+V = "0.4.0"
 FRONTS = [f["key"] for f in FRONT_TABLE]
 CORE = [f["key"] for f in FRONT_TABLE if f["core"]]
 PHASES = ["caliphate", "coexistence", "fragmentation", "sultans", "crisis", "renewal"]
@@ -101,7 +101,12 @@ def main():
         e.append(f"\t\telse = {{ debug_log = \"OUMMA|v={V}|front={f}|phase=FAIL_MISSING\" }}\n")
         e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_stab_%s }\n" % f)
         e.append(bucket(f"oumma_stab_{f}", f"front={f}|stability"))
-        e.append("\t\t}\n\t\t}\n")
+        e.append("\t\t}\n")
+        for ind in ("cohesion", "authority", "prosperity", "pressure"):
+            e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_%s_%s }\n" % (ind, f))
+            e.append(bucket(f"oumma_{ind}_{f}", f"front={f}|{ind}", step=20))
+            e.append("\t\t}\n")
+        e.append("\t\t}\n")
     e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_unity }\n")
     e.append(bucket("oumma_unity", "unity"))
     e.append("\t\t}\n")
@@ -128,6 +133,11 @@ def main():
         ("rulers_with_madhhab", "has_variable = oumma_madhhab"),
         ("rulers_with_waqf", "has_variable = oumma_waqf_count"),
         ("patrons", "has_variable = oumma_patron_front"),
+        ("mv_legitimists", "var:oumma_movement ?= flag:legitimists"),
+        ("mv_emirs", "var:oumma_movement ?= flag:emirs"),
+        ("mv_ghazis", "var:oumma_movement ?= flag:ghazis"),
+        ("mv_ulema", "var:oumma_movement ?= flag:ulema"),
+        ("mv_protected", "var:oumma_movement ?= flag:protected"),
         ("rulers_with_charter", "var:oumma_dhimma_policy ?= flag:charter"),
         ("rulers_strict_dhimma", "var:oumma_dhimma_policy ?= flag:strict"),
     ]:

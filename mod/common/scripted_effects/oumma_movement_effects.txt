@@ -1,0 +1,486 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/gen_movements.py depuis tools/gen/movements.py : ne pas modifier à la main.
+
+# scope = front. Parts, chefs et adhésions de l'IA.
+oumma_mv_front_update_effect = {
+	save_scope_as = oumma_mv_front
+	# L'IA rejoint ou quitte les mouvements
+	every_situation_sub_region_participant = {
+		limit = {
+			is_ai = yes
+			highest_held_title_tier >= tier_county
+			exists = capital_county
+			scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		if = {
+			limit = { NOT = { has_variable = oumma_movement } }
+			random = { chance = 25 oumma_mv_ai_pick_effect = yes }
+		}
+		else = {
+			random = { chance = 5 remove_variable = oumma_movement }
+		}
+	}
+	set_variable = { name = oumma_mv_total value = oumma_mv_power_total }
+	if = {
+		limit = { var:oumma_mv_total > 0 }
+		set_variable = { name = oumma_mv_share_legitimists value = { value = oumma_mv_power_legitimists divide = var:oumma_mv_total } }
+	}
+	else = { set_variable = { name = oumma_mv_share_legitimists value = 0 } }
+	if = {
+		limit = {
+			any_situation_sub_region_participant = {
+				var:oumma_movement ?= flag:legitimists
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+		}
+		ordered_situation_sub_region_participant = {
+			limit = {
+				var:oumma_movement ?= flag:legitimists
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+			order_by = realm_size
+			scope:oumma_mv_front = { set_variable = { name = oumma_leader_legitimists value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_legitimists }
+		remove_variable = oumma_leader_legitimists
+	}
+	if = {
+		limit = { var:oumma_mv_total > 0 }
+		set_variable = { name = oumma_mv_share_emirs value = { value = oumma_mv_power_emirs divide = var:oumma_mv_total } }
+	}
+	else = { set_variable = { name = oumma_mv_share_emirs value = 0 } }
+	if = {
+		limit = {
+			any_situation_sub_region_participant = {
+				var:oumma_movement ?= flag:emirs
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+		}
+		ordered_situation_sub_region_participant = {
+			limit = {
+				var:oumma_movement ?= flag:emirs
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+			order_by = realm_size
+			scope:oumma_mv_front = { set_variable = { name = oumma_leader_emirs value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_emirs }
+		remove_variable = oumma_leader_emirs
+	}
+	if = {
+		limit = { var:oumma_mv_total > 0 }
+		set_variable = { name = oumma_mv_share_ghazis value = { value = oumma_mv_power_ghazis divide = var:oumma_mv_total } }
+	}
+	else = { set_variable = { name = oumma_mv_share_ghazis value = 0 } }
+	if = {
+		limit = {
+			any_situation_sub_region_participant = {
+				var:oumma_movement ?= flag:ghazis
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+		}
+		ordered_situation_sub_region_participant = {
+			limit = {
+				var:oumma_movement ?= flag:ghazis
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+			order_by = realm_size
+			scope:oumma_mv_front = { set_variable = { name = oumma_leader_ghazis value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_ghazis }
+		remove_variable = oumma_leader_ghazis
+	}
+	if = {
+		limit = { var:oumma_mv_total > 0 }
+		set_variable = { name = oumma_mv_share_ulema value = { value = oumma_mv_power_ulema divide = var:oumma_mv_total } }
+	}
+	else = { set_variable = { name = oumma_mv_share_ulema value = 0 } }
+	if = {
+		limit = {
+			any_situation_sub_region_participant = {
+				var:oumma_movement ?= flag:ulema
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+		}
+		ordered_situation_sub_region_participant = {
+			limit = {
+				var:oumma_movement ?= flag:ulema
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+			order_by = realm_size
+			scope:oumma_mv_front = { set_variable = { name = oumma_leader_ulema value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_ulema }
+		remove_variable = oumma_leader_ulema
+	}
+	if = {
+		limit = { var:oumma_mv_total > 0 }
+		set_variable = { name = oumma_mv_share_protected value = { value = oumma_mv_power_protected divide = var:oumma_mv_total } }
+	}
+	else = { set_variable = { name = oumma_mv_share_protected value = 0 } }
+	if = {
+		limit = {
+			any_situation_sub_region_participant = {
+				var:oumma_movement ?= flag:protected
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+		}
+		ordered_situation_sub_region_participant = {
+			limit = {
+				var:oumma_movement ?= flag:protected
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+			order_by = realm_size
+			scope:oumma_mv_front = { set_variable = { name = oumma_leader_protected value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_protected }
+		remove_variable = oumma_leader_protected
+	}
+}
+
+# scope = personnage IA sans mouvement
+oumma_mv_ai_pick_effect = {
+	random_list = {
+		10 = {
+			trigger = {
+				oumma_is_muslim_trigger = yes
+			}
+			modifier = { add = 20 oumma_is_caliph_trigger = yes }
+			modifier = { add = 20 top_liege = { oumma_is_caliph_trigger = yes } }
+			modifier = { add = 10 has_trait = zealous }
+			set_variable = { name = oumma_movement value = flag:legitimists }
+		}
+		10 = {
+			trigger = {
+				oumma_is_muslim_trigger = yes
+				highest_held_title_tier >= tier_duchy
+			}
+			modifier = { add = 20 has_trait = ambitious }
+			modifier = { add = 15 is_independent_ruler = no }
+			modifier = { add = 10 has_trait = arrogant }
+			set_variable = { name = oumma_movement value = flag:emirs }
+		}
+		10 = {
+			trigger = {
+				oumma_is_muslim_trigger = yes
+			}
+			modifier = { add = 20 has_trait = brave }
+			modifier = { add = 15 any_war_enemy = { oumma_is_muslim_trigger = no } }
+			modifier = { add = 10 has_trait = wrathful }
+			set_variable = { name = oumma_movement value = flag:ghazis }
+		}
+		10 = {
+			trigger = {
+				oumma_is_muslim_trigger = yes
+			}
+			modifier = { add = 20 learning >= 12 }
+			modifier = { add = 15 employs_court_position = oumma_mufti_court_position }
+			modifier = { add = 10 has_trait = scholar }
+			set_variable = { name = oumma_movement value = flag:ulema }
+		}
+		10 = {
+			trigger = {
+				oumma_is_muslim_trigger = no
+			}
+			modifier = { add = 30 top_liege = { oumma_is_muslim_trigger = yes } }
+			set_variable = { name = oumma_movement value = flag:protected }
+		}
+		5 = {}
+	}
+}
+
+# scope = front, var:oumma_last_phase = phase qui commence. Les membres du mouvement qui la visait sont récompensés.
+oumma_mv_phase_rewards_effect = {
+	save_scope_as = oumma_mv_front
+	if = {
+		limit = { var:oumma_last_phase ?= flag:caliphate }
+		every_situation_sub_region_participant = {
+			limit = {
+				var:oumma_movement ?= flag:legitimists
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+			add_character_modifier = { modifier = oumma_mv_legitimists_victory_modifier years = 15 }
+			add_piety = 150
+			if = {
+				limit = { is_ai = no }
+				send_interface_toast = {
+					title = oumma_mv_victory_toast_legitimists
+					left_icon = this
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:oumma_last_phase ?= flag:fragmentation }
+		every_situation_sub_region_participant = {
+			limit = {
+				var:oumma_movement ?= flag:emirs
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+			add_character_modifier = { modifier = oumma_mv_emirs_victory_modifier years = 15 }
+			add_prestige = 200
+			if = {
+				limit = { is_ai = no }
+				send_interface_toast = {
+					title = oumma_mv_victory_toast_emirs
+					left_icon = this
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:oumma_last_phase ?= flag:sultans }
+		every_situation_sub_region_participant = {
+			limit = {
+				var:oumma_movement ?= flag:ghazis
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+			add_character_modifier = { modifier = oumma_mv_ghazis_victory_modifier years = 15 }
+			add_prestige = 200
+			if = {
+				limit = { is_ai = no }
+				send_interface_toast = {
+					title = oumma_mv_victory_toast_ghazis
+					left_icon = this
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:oumma_last_phase ?= flag:renewal }
+		every_situation_sub_region_participant = {
+			limit = {
+				var:oumma_movement ?= flag:ulema
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+			add_character_modifier = { modifier = oumma_mv_ulema_victory_modifier years = 15 }
+			add_piety = 150
+			if = {
+				limit = { is_ai = no }
+				send_interface_toast = {
+					title = oumma_mv_victory_toast_ulema
+					left_icon = this
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:oumma_last_phase ?= flag:coexistence }
+		every_situation_sub_region_participant = {
+			limit = {
+				var:oumma_movement ?= flag:protected
+				exists = capital_county
+				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
+			}
+			add_character_modifier = { modifier = oumma_mv_protected_victory_modifier years = 15 }
+			add_prestige = 150
+			if = {
+				limit = { is_ai = no }
+				send_interface_toast = {
+					title = oumma_mv_victory_toast_protected
+					left_icon = this
+				}
+			}
+		}
+	}
+}
+
+# scope = front. Les indicateurs se rapprochent de leur cible ; la stabilité est leur moyenne.
+oumma_front_indicators_update_effect = {
+	set_variable = {
+		name = oumma_cohesion
+		value = {
+			value = oumma_front_cohesion
+			add = {
+				value = oumma_front_cohesion_target
+				subtract = oumma_front_cohesion
+				multiply = oumma_indicator_smoothing
+			}
+			min = 0
+			max = 100
+		}
+	}
+	set_variable = {
+		name = oumma_authority
+		value = {
+			value = oumma_front_authority
+			add = {
+				value = oumma_front_authority_target
+				subtract = oumma_front_authority
+				multiply = oumma_indicator_smoothing
+			}
+			min = 0
+			max = 100
+		}
+	}
+	set_variable = {
+		name = oumma_prosperity
+		value = {
+			value = oumma_front_prosperity
+			add = {
+				value = oumma_front_prosperity_target
+				subtract = oumma_front_prosperity
+				multiply = oumma_indicator_smoothing
+			}
+			min = 0
+			max = 100
+		}
+	}
+	set_variable = {
+		name = oumma_pressure
+		value = {
+			value = oumma_front_pressure
+			add = {
+				value = oumma_front_pressure_target
+				subtract = oumma_front_pressure
+				multiply = oumma_indicator_smoothing
+			}
+			min = 0
+			max = 100
+		}
+	}
+	set_variable = { name = oumma_stability value = oumma_front_stability_from_indicators }
+	if = {
+		limit = { exists = var:oumma_bonus_cohesion }
+		if = {
+			limit = { var:oumma_bonus_cohesion > 3 }
+			change_variable = { name = oumma_bonus_cohesion subtract = 3 }
+		}
+		else_if = {
+			limit = { var:oumma_bonus_cohesion < -3 }
+			change_variable = { name = oumma_bonus_cohesion add = 3 }
+		}
+		else = { remove_variable = oumma_bonus_cohesion }
+	}
+	if = {
+		limit = { exists = var:oumma_bonus_authority }
+		if = {
+			limit = { var:oumma_bonus_authority > 3 }
+			change_variable = { name = oumma_bonus_authority subtract = 3 }
+		}
+		else_if = {
+			limit = { var:oumma_bonus_authority < -3 }
+			change_variable = { name = oumma_bonus_authority add = 3 }
+		}
+		else = { remove_variable = oumma_bonus_authority }
+	}
+	if = {
+		limit = { exists = var:oumma_bonus_prosperity }
+		if = {
+			limit = { var:oumma_bonus_prosperity > 3 }
+			change_variable = { name = oumma_bonus_prosperity subtract = 3 }
+		}
+		else_if = {
+			limit = { var:oumma_bonus_prosperity < -3 }
+			change_variable = { name = oumma_bonus_prosperity add = 3 }
+		}
+		else = { remove_variable = oumma_bonus_prosperity }
+	}
+	if = {
+		limit = { exists = var:oumma_bonus_pressure }
+		if = {
+			limit = { var:oumma_bonus_pressure > 3 }
+			change_variable = { name = oumma_bonus_pressure subtract = 3 }
+		}
+		else_if = {
+			limit = { var:oumma_bonus_pressure < -3 }
+			change_variable = { name = oumma_bonus_pressure add = 3 }
+		}
+		else = { remove_variable = oumma_bonus_pressure }
+	}
+}
+
+# scope = front. Mise en place des indicateurs (départ, réveil) : directement à leur cible.
+oumma_front_indicators_init_effect = {
+	set_variable = { name = oumma_cohesion value = oumma_front_cohesion_target }
+	set_variable = { name = oumma_authority value = oumma_front_authority_target }
+	set_variable = { name = oumma_prosperity value = oumma_front_prosperity_target }
+	set_variable = { name = oumma_pressure value = oumma_front_pressure_target }
+	set_variable = { name = oumma_stability value = oumma_front_stability_from_indicators }
+}
+
+# scope = front. Chaque phase dont la condition tient gagne des points cette année.
+oumma_front_phase_conditions_effect = {
+	if = {
+		limit = {
+			oumma_front_authority >= 65
+			oumma_front_cohesion >= 50
+		}
+		trigger_sub_region_catalyst = oumma_catalyst_cond_caliphate
+	}
+	if = {
+		limit = {
+			oumma_front_prosperity >= 60
+			oumma_front_pressure < 40
+		}
+		trigger_sub_region_catalyst = oumma_catalyst_cond_coexistence
+	}
+	if = {
+		limit = {
+			oumma_front_cohesion < 35
+		}
+		trigger_sub_region_catalyst = oumma_catalyst_cond_fragmentation
+	}
+	if = {
+		limit = {
+			oumma_front_pressure >= 55
+			oumma_front_has_great_muslim_power >= 1
+		}
+		trigger_sub_region_catalyst = oumma_catalyst_cond_sultans
+	}
+	if = {
+		limit = {
+			OR = { oumma_front_pressure >= 75 oumma_front_prosperity < 25 }
+		}
+		trigger_sub_region_catalyst = oumma_catalyst_cond_crisis
+	}
+	if = {
+		limit = {
+			OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation }
+			OR = { oumma_front_authority >= 50 oumma_front_prosperity >= 50 }
+		}
+		trigger_sub_region_catalyst = oumma_catalyst_cond_renewal
+	}
+}
+
+# scope = personnage. Ajoute un bonus à l'indicateur $IND$ du front de sa capitale.
+oumma_front_bonus_effect = {
+	save_scope_as = oumma_bonus_actor
+	situation:oumma_situation ?= {
+		every_situation_sub_region = {
+			limit = {
+				has_variable = oumma_awake
+				situation_sub_region_has_county = scope:oumma_bonus_actor.capital_county
+			}
+			if = {
+				limit = { NOT = { exists = var:oumma_bonus_$IND$ } }
+				set_variable = { name = oumma_bonus_$IND$ value = 0 }
+			}
+			change_variable = { name = oumma_bonus_$IND$ add = $VALUE$ }
+			clamp_variable = { name = oumma_bonus_$IND$ min = -30 max = 30 }
+		}
+	}
+}

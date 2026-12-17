@@ -8,6 +8,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fronts import FRONTS  # noqa: E402
+from movements import ACTIONS, INDICATORS, MOVEMENTS, PHASE_RULES  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 L = {}
@@ -322,6 +323,83 @@ t("oumma_mufti_court_position_desc", "Le grand mufti dirige les oulémas de votr
 t("oumma_mamluks", "Mamelouks", "Mamluks")
 t("oumma_mamluks_flavor", "Esclaves-soldats achetés jeunes et formés à la cavalerie lourde. Redoutables, mais leur loyauté se paie.",
   "Slave-soldiers bought young and trained as heavy cavalry. Formidable, but their loyalty has a price.")
+
+
+# Indicateurs, conditions de phase, mouvements, actions de phase (tools/gen/movements.py)
+IND_NAME = {k: (fr, en) for k, fr, en, _, _ in INDICATORS}
+for k, fr, en, dfr, den in INDICATORS:
+    t(f"oumma_indicator_{k}", fr, en)
+    t(f"oumma_indicator_{k}_desc", dfr, den)
+for ph, (_, rfr, ren) in PHASE_RULES.items():
+    t(f"oumma_catalyst_cond_{ph}", f"Conditions réunies : {PH[ph][0]}", f"Conditions met: {PH[ph][1]}")
+    t(f"oumma_catalyst_cond_{ph}_desc", f"Chaque année où {rfr[0].lower() + rfr[1:]}, le front avance vers la phase {PH[ph][0]}.",
+      f"Each year where {ren[0].lower() + ren[1:]}, the front moves toward the {PH[ph][1]} phase.")
+    t(f"OUMMA_PHASE_RULE_{ph}", f"#T {PH[ph][0]} :#! {rfr}", f"#T {PH[ph][1]}:#! {ren}")
+
+
+def push_txt(push, lang):
+    parts = []
+    for k, v in push.items():
+        n = IND_NAME[k][0 if lang == "fr" else 1]
+        if lang == "fr":
+            parts.append(f"{n} {'+' if v > 0 else '−'}{abs(v)} × part")
+        else:
+            parts.append(f"{n} {'+' if v > 0 else '−'}{abs(v)} × share")
+    return ", ".join(parts)
+
+
+t("oumma_mv.0001.t", "Les mouvements du front", "The Movements of the Front")
+t("oumma_mv.0001.desc",
+  "Sur notre front, les souverains se rangent derrière des causes. Chaque mouvement pèse selon la taille des royaumes de ses membres, pousse les indicateurs du front et vise une phase. Si cette phase arrive, ses membres sont récompensés.",
+  "On our front, rulers rally behind causes. Each movement weighs according to the size of its members' realms, pushes the front's indicators and aims for a phase. If that phase comes, its members are rewarded.")
+for m in MOVEMENTS:
+    k = m["key"]
+    t(f"oumma_movement_{k}", m["fr"], m["en"])
+    t(f"oumma_movement_{k}_desc", m["dfr"], m["den"])
+    t(f"oumma_mv.0001.{k}", f"Rejoindre les {m['fr']}", f"Join the {m['en']}")
+    t(f"oumma_mv.0001.{k}.tt", f"{m['dfr']}\nPousse : {push_txt(m['push'], 'fr')}. Vise : {PH[m['phase']][0]}.",
+      f"{m['den']}\nPushes: {push_txt(m['push'], 'en')}. Aims for: {PH[m['phase']][1]}.")
+    t(f"oumma_mv_{k}_victory_modifier", f"Victoire des {m['fr']}", f"Victory of the {m['en']}")
+    t(f"oumma_mv_victory_toast_{k}", f"Victoire des {m['fr']} : leur phase arrive sur le front", f"Victory of the {m['en']}: their phase reaches the front")
+    t(f"OUMMA_MV_ROW_{k}",
+      f"#T {m['fr']}#! #V [SituationSubRegion.MakeScope.Var('oumma_mv_share_{k}').GetValue|0%]#! · vise {PH[m['phase']][0]}",
+      f"#T {m['en']}#! #V [SituationSubRegion.MakeScope.Var('oumma_mv_share_{k}').GetValue|0%]#! · aims for {PH[m['phase']][1]}")
+    t(f"OUMMA_MV_LEADER_{k}", "Chef : [SituationSubRegion.MakeScope.Var('oumma_leader_" + k + "').Char.GetShortUIName]",
+      "Leader: [SituationSubRegion.MakeScope.Var('oumma_leader_" + k + "').Char.GetShortUIName]")
+    t(f"OUMMA_MV_TT_{k}", f"#T {m['fr']}#!\n{m['dfr']}\nPousse : {push_txt(m['push'], 'fr')}.",
+      f"#T {m['en']}#!\n{m['den']}\nPushes: {push_txt(m['push'], 'en')}.")
+t("oumma_mv.0001.leave", "Quitter mon mouvement", "Leave my movement")
+t("oumma_mv.0001.stay", "Ne rien changer", "Change nothing")
+t("oumma_join_movement_decision", "Rejoindre un mouvement", "Join a Movement")
+t("oumma_join_movement_decision_desc", "Rangez-vous derrière une cause de votre front : Légitimistes, Émirs indépendants, Ghazis, Oulémas réformateurs ou Communautés protégées.",
+  "Rally behind a cause of your front: Legitimists, Independent Emirs, Ghazis, Reformist Ulema or Protected Communities.")
+t("oumma_join_movement_decision_tooltip", "$oumma_join_movement_decision_desc$", "$oumma_join_movement_decision_desc$")
+t("oumma_join_movement_decision_confirm", "Choisir", "Choose")
+t("oumma_join_movement_decision_effect_tt", "Vous choisirez un mouvement de votre front.", "You will choose a movement of your front.")
+for a in ACTIONS:
+    k = f"oumma_{a['key']}_decision"
+    t(k, a["fr"], a["en"])
+    t(k + "_desc", a["dfr"] + f" Offert pendant la phase {PH[a['phase']][0]} de votre front.",
+      a["den"] + f" Offered during your front's {PH[a['phase']][1]} phase.")
+    t(k + "_tooltip", a["dfr"], a["den"])
+    t(k + "_confirm", a["cfr"], a["cen"])
+    eff_fr = ", ".join(f"{IND_NAME[i][0]} {'+' if v > 0 else '−'}{abs(v)}" for i, v in a["bonus"].items())
+    eff_en = ", ".join(f"{IND_NAME[i][1]} {'+' if v > 0 else '−'}{abs(v)}" for i, v in a["bonus"].items())
+    t(k + "_effect_tt", f"Cible des indicateurs de votre front : #P {eff_fr}#! (s'estompe de 3 par an). Rayonnement #P +3#!.",
+      f"Target of your front's indicators: #P {eff_en}#! (fades by 3 per year). Radiance #P +3#!.")
+
+# Fenêtre : indicateurs et mouvements
+for k, fr, en, dfr, den in INDICATORS:
+    t(f"OUMMA_IND_{k}", f"{fr} #V [SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue|0]#!",
+      f"{en} #V [SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue|0]#!")
+    t(f"OUMMA_IND_TT_{k}", f"#T {fr}#!\n{dfr}", f"#T {en}#!\n{den}")
+t("OUMMA_WINDOW_INDICATORS", "Indicateurs du front", "Front indicators")
+t("OUMMA_WINDOW_MOVEMENTS", "Mouvements du front", "Movements of the front")
+t("OUMMA_WINDOW_JOIN_MOVEMENT", "Rejoindre un mouvement", "Join a movement")
+t("OUMMA_WINDOW_PHASE_RULES", "Ce qui fait avancer chaque phase (points par an)", "What moves each phase forward (points per year)")
+t("OUMMA_WINDOW_PHASE_RULES_TT",
+  "\n".join(f"$OUMMA_PHASE_RULE_{p}$" for p in PHASE_RULES) + "\n\nLa première phase à 100 points l'emporte. Les actions de phase (décisions) et les mouvements déplacent les indicateurs.",
+  "\n".join(f"$OUMMA_PHASE_RULE_{p}$" for p in PHASE_RULES) + "\n\nThe first phase to 100 points wins. Phase actions (decisions) and movements shift the indicators.")
 
 # Événements de la situation
 t("oumma_sit.0001.t", "Un front change de phase", "A front changes phase")
