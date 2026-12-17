@@ -288,11 +288,11 @@ def window():
 												size = {{ 20 114 }}
 												parentanchor = center
 												direction = vertical
-												progresstexture = "gfx/interface/progressbars/progress_black.dds"
-												noprogresstexture = "gfx/interface/progressbars/{IND_BAR[k]}.dds"
+												progresstexture = "gfx/interface/progressbars/{IND_BAR[k]}.dds"
+												noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
 												min = 0
 												max = 100
-												value = "[Subtract_CFixedPoint( '(CFixedPoint)100', SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue )]"
+												value = "[SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue]"
 											}}
 										}}
 {ring_button(chr(9) * 10, f"{SIT_ICON}/{IND_ICON[k]}.dds", f"[SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue]", IND_RING[k], f"OUMMA_IND_TT_{k}", 52)}

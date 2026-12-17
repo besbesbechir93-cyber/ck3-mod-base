@@ -370,11 +370,11 @@ window = {
 												size = { 20 114 }
 												parentanchor = center
 												direction = vertical
-												progresstexture = "gfx/interface/progressbars/progress_black.dds"
-												noprogresstexture = "gfx/interface/progressbars/progress_blue.dds"
+												progresstexture = "gfx/interface/progressbars/progress_blue.dds"
+												noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
 												min = 0
 												max = 100
-												value = "[Subtract_CFixedPoint( '(CFixedPoint)100', SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue )]"
+												value = "[SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue]"
 											}
 										}
 
@@ -433,11 +433,11 @@ window = {
 												size = { 20 114 }
 												parentanchor = center
 												direction = vertical
-												progresstexture = "gfx/interface/progressbars/progress_black.dds"
-												noprogresstexture = "gfx/interface/progressbars/progress_blue.dds"
+												progresstexture = "gfx/interface/progressbars/progress_blue.dds"
+												noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
 												min = 0
 												max = 100
-												value = "[Subtract_CFixedPoint( '(CFixedPoint)100', SituationSubRegion.MakeScope.Var('oumma_authority').GetValue )]"
+												value = "[SituationSubRegion.MakeScope.Var('oumma_authority').GetValue]"
 											}
 										}
 
@@ -496,11 +496,11 @@ window = {
 												size = { 20 114 }
 												parentanchor = center
 												direction = vertical
-												progresstexture = "gfx/interface/progressbars/progress_black.dds"
-												noprogresstexture = "gfx/interface/progressbars/progress_blue.dds"
+												progresstexture = "gfx/interface/progressbars/progress_blue.dds"
+												noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
 												min = 0
 												max = 100
-												value = "[Subtract_CFixedPoint( '(CFixedPoint)100', SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue )]"
+												value = "[SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue]"
 											}
 										}
 
@@ -559,11 +559,11 @@ window = {
 												size = { 20 114 }
 												parentanchor = center
 												direction = vertical
-												progresstexture = "gfx/interface/progressbars/progress_black.dds"
-												noprogresstexture = "gfx/interface/progressbars/progress_red.dds"
+												progresstexture = "gfx/interface/progressbars/progress_red.dds"
+												noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
 												min = 0
 												max = 100
-												value = "[Subtract_CFixedPoint( '(CFixedPoint)100', SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue )]"
+												value = "[SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue]"
 											}
 										}
 
