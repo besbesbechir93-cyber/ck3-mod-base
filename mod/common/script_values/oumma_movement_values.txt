@@ -18,6 +18,7 @@ oumma_mv_power_legitimists = {
 	value = 0
 	every_situation_sub_region_participant = {
 		limit = {
+			highest_held_title_tier >= tier_county
 			var:oumma_movement ?= flag:legitimists
 			exists = capital_county
 			scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -32,6 +33,7 @@ oumma_mv_power_emirs = {
 	value = 0
 	every_situation_sub_region_participant = {
 		limit = {
+			highest_held_title_tier >= tier_county
 			var:oumma_movement ?= flag:emirs
 			exists = capital_county
 			scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -46,6 +48,7 @@ oumma_mv_power_ghazis = {
 	value = 0
 	every_situation_sub_region_participant = {
 		limit = {
+			highest_held_title_tier >= tier_county
 			var:oumma_movement ?= flag:ghazis
 			exists = capital_county
 			scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -60,6 +63,7 @@ oumma_mv_power_ulema = {
 	value = 0
 	every_situation_sub_region_participant = {
 		limit = {
+			highest_held_title_tier >= tier_county
 			var:oumma_movement ?= flag:ulema
 			exists = capital_county
 			scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -74,6 +78,7 @@ oumma_mv_power_protected = {
 	value = 0
 	every_situation_sub_region_participant = {
 		limit = {
+			highest_held_title_tier >= tier_county
 			var:oumma_movement ?= flag:protected
 			exists = capital_county
 			scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -108,3 +113,10 @@ oumma_mv_push_pressure = {
 	add = { value = oumma_mv_share_ghazis multiply = -20 }
 }
 
+oumma_contribution_legitimists_authority = { value = oumma_mv_share_legitimists multiply = 20 }
+oumma_contribution_legitimists_cohesion = { value = oumma_mv_share_legitimists multiply = 10 }
+oumma_contribution_emirs_cohesion = { value = oumma_mv_share_emirs multiply = -25 }
+oumma_contribution_ghazis_pressure = { value = oumma_mv_share_ghazis multiply = -20 }
+oumma_contribution_ulema_prosperity = { value = oumma_mv_share_ulema multiply = 10 }
+oumma_contribution_ulema_authority = { value = oumma_mv_share_ulema multiply = 10 }
+oumma_contribution_protected_prosperity = { value = oumma_mv_share_protected multiply = 20 }
