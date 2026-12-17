@@ -285,6 +285,42 @@ oumma_v07_confiscate_waqf_decision = {
 	}
 }
 
+oumma_v07_islamic_quarter_slot_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_spend_money.dds" }
+	decision_group_type = oumma
+	sort_order = 70
+	ai_check_interval = 120
+	is_shown = {
+		oumma_muslim_ruler_trigger = yes
+		exists = capital_province
+		capital_province = {
+			NOT = { has_province_modifier = oumma_v07_islamic_quarter_slot_modifier }
+		}
+	}
+	is_valid = {
+		capital_province = {
+			custom_tooltip = {
+				text = oumma_v07_islamic_quarter_slot_full_tt
+				has_free_district_slot = no
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { gold = 150 }
+	effect = {
+		capital_province = {
+			add_province_modifier = { modifier = oumma_v07_islamic_quarter_slot_modifier }
+		}
+		hidden_effect = {
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.3|event=islamic_quarter_slot" debug_log_scopes = yes }
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
 oumma_v07_change_own_allegiance_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
 	decision_group_type = oumma

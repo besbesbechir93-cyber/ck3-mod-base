@@ -1463,6 +1463,56 @@ oumma_v07_madhhab_cost = {
           "The waqf of [oumma_v07_waqf_county.GetName] is dissolved. You recover half its cost. Piety #N -200#!, ulema #N -25#!, and #N -25#! on their target for 10 years.")
 
 
+def district_slot():
+    """0.7.3 (choix de Malek) : une ville pleine reçoit un emplacement de quartier en plus,
+    pour bâtir madrasa, souk, mosquée ou ribat sans détruire un quartier vanilla."""
+    modifier("oumma_v07_islamic_quarter_slot_modifier", "\ticon = stewardship_positive\n\tdistrict_slot_add = 1\n",
+             ("Terrain du quartier islamique", "Le souverain a cédé un terrain dans la ville pour y bâtir un quartier islamique."),
+             ("Islamic Quarter Grounds", "The ruler has granted land in the city to build an Islamic quarter."))
+    decision("oumma_v07_islamic_quarter_slot_decision", """	picture = { reference = "gfx/interface/illustrations/decisions/decision_spend_money.dds" }
+	decision_group_type = oumma
+	sort_order = 70
+	ai_check_interval = 120
+	is_shown = {
+		oumma_muslim_ruler_trigger = yes
+		exists = capital_province
+		capital_province = {
+			NOT = { has_province_modifier = oumma_v07_islamic_quarter_slot_modifier }
+		}
+	}
+	is_valid = {
+		capital_province = {
+			custom_tooltip = {
+				text = oumma_v07_islamic_quarter_slot_full_tt
+				has_free_district_slot = no
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { gold = 150 }
+	effect = {
+		capital_province = {
+			add_province_modifier = { modifier = oumma_v07_islamic_quarter_slot_modifier }
+		}
+		hidden_effect = {
+			%s
+		}
+	}
+	ai_will_do = { base = 0 }
+""" % log("islamic_quarter_slot"),
+        ("Céder un terrain pour un quartier islamique", "Grant Land for an Islamic Quarter"),
+        ("Votre capitale n'a plus de place. Céder un terrain permet d'y bâtir une madrasa, un souk, une mosquée et ses waqfs, ou un ribat.",
+         "Your capital has no room left. Granting land lets you build a madrasa, a souk, a mosque with its waqfs, or a ribat there."),
+        ("Ajoute un emplacement de quartier à votre capitale, une seule fois.", "Adds one district slot to your capital, once."),
+        ("Céder le terrain", "Grant the land"))
+    L.add("oumma_v07_islamic_quarter_slot_full_tt",
+          "Votre capitale n'a plus d'emplacement de quartier libre",
+          "Your capital has no free district slot")
+
+
 ###############################################################################
 # 7. Mouvements : membres visibles (0.7.1) et allégeance au calife sans DLC
 ###############################################################################
@@ -1928,6 +1978,7 @@ if __name__ == "__main__":
     hajj()
     dhimmis()
     waqf_links()
+    district_slot()
     movements_allegiance()
     hooks()
     write()
