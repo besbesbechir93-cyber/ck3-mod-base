@@ -38,13 +38,18 @@ def effects():
     # Initialisation
     o.append("# root = situation. Identité et état de départ de chaque front.\noumma_init_fronts_effect = {\n")
     for f in FRONTS:
-        o.append(f"\t{sr(f)} ?= {{\n\t\tset_variable = {{ name = oumma_front value = flag:{f['key']} }}\n"
-                 f"\t\tif = {{ limit = {{ exists = title:{f['coa']} }} set_variable = {{ name = oumma_coa value = title:{f['coa']} }} }}\n")
+        o.append(f"\t{sr(f)} ?= {{\n\t\tset_variable = {{ name = oumma_front value = flag:{f['key']} }}\n")
         if f["core"]:
             o.append("\t\tset_variable = { name = oumma_core value = yes }\n\t\tset_variable = { name = oumma_awake value = yes }\n")
         if f["steppe"]:
             o.append("\t\tset_variable = { name = oumma_steppe value = yes }\n")
         o.append("\t}\n")
+    o.append("\toumma_set_front_coa_effect = yes\n}\n\n")
+    # Blasons des médaillons (aussi rattrapés à l'ouverture de la fenêtre pour les anciennes sauvegardes)
+    o.append("# root = situation. Blason affiché sur le médaillon de chaque front.\noumma_set_front_coa_effect = {\n")
+    for f in FRONTS:
+        o.append(f"\t{sr(f)} ?= {{\n\t\tif = {{\n\t\t\tlimit = {{ NOT = {{ has_variable = oumma_coa }} exists = title:{f['coa']} }}\n"
+                 f"\t\t\tset_variable = {{ name = oumma_coa value = title:{f['coa']} }}\n\t\t}}\n\t}}\n")
     o.append("}\n\n")
     # Phases historiques
     o.append("# root = situation. Phases de départ selon la date pour les fronts dont l'histoire est connue,\n"

@@ -205,6 +205,14 @@ oumma_join_movement_sgui = {
 	}
 	effect = { trigger_event = oumma_mv.0001 }
 }
+
+# Ouverture de la fenêtre : pose les blasons des médaillons s'ils manquent (anciennes sauvegardes)
+oumma_refresh_coa_sgui = {
+	scope = character
+	effect = {
+		situation:oumma_situation ?= { oumma_set_front_coa_effect = yes }
+	}
+}
 """
 
 
@@ -396,6 +404,7 @@ window = {{
 		using = Sound_WindowShow_Standard
 		using = Window_Position_MainTab
 		on_start = "[SetMapMode( 'situation' )]"
+		on_start = "[GetScriptedGui( 'oumma_refresh_coa_sgui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 	}}
 
 	state = {{
@@ -491,7 +500,7 @@ window = {{
 										size = {{ 72 72 }}
 										parentanchor = top|hcenter
 										position = {{ 0 6 }}
-										datacontext = "[SituationSubRegion.MakeScope.Var('oumma_coa').GetLandedTitle]"
+										datacontext = "[SituationSubRegion.MakeScope.Var('oumma_coa').Title]"
 										coat_of_arms_icon = {{
 											parentanchor = center
 											size = {{ 62 62 }}
