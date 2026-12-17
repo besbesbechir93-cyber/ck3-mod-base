@@ -302,6 +302,30 @@ task_conversion_valid_county_trigger = {
 }
 
 # Depuis scripted_triggers/00_generic_struggle_scripted_triggers.txt
+is_struggle_parameter_active_interfaith_marriages_available_between_involved_characters_trigger = {
+	scope:actor = {
+		OR = { any_character_struggle = {
+			involvement = involved
+			has_struggle_phase_parameter = interfaith_marriages_available_between_involved_characters
+			save_temporary_scope_as = struggle_temp
+			scope:recipient = {
+				any_character_struggle = {
+					involvement = involved
+					this = scope:struggle_temp
+				}
+			}
+		} AND = { oumma_sp_char_interfaith_marriages_available_between_involved_characters = yes } }
+	}
+}
+
+# Depuis scripted_triggers/00_generic_struggle_scripted_triggers.txt
+is_struggle_parameter_active_cheaper_to_convert_to_struggle_culture_trigger = {
+	capital_county = {
+		OR = { any_county_struggle = { has_struggle_phase_parameter = cheaper_to_convert_to_struggle_culture } AND = { oumma_sp_county_cheaper_to_convert_to_struggle_culture = yes } }
+	}
+}
+
+# Depuis scripted_triggers/00_generic_struggle_scripted_triggers.txt
 struggle_blocks_invasion_conquest_cb_trigger = {
 	trigger_if = {
 		limit = {

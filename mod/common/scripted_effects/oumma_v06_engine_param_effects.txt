@@ -1,0 +1,19 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_struggle_bridge.py : ne pas modifier à la main.
+
+oumma_v06_caliph_protection_effect = {
+	if = {
+		limit = {
+			has_game_rule = oumma_struggles_merged
+			exists = title:d_sunni.holder
+		}
+		if = {
+			limit = { title:d_sunni.holder = { oumma_sp_char_caliph_cant_be_dissolutioned = yes } }
+			title:d_sunni = { set_variable = struggle_block_dissolution_faction }
+			title:e_arabia = { set_variable = struggle_block_dissolution_faction }
+		}
+		else = {
+			title:d_sunni = { remove_variable = struggle_block_dissolution_faction }
+			title:e_arabia = { remove_variable = struggle_block_dissolution_faction }
+		}
+	}
+}

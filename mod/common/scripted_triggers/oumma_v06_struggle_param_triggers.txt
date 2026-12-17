@@ -6,144 +6,144 @@ oumma_bridge_on_trigger = {
 	exists = situation:oumma_situation
 }
 
-# apply_truce_when_sending_ward : phases caliphate, renewal
+# apply_truce_when_sending_ward : phases caliphate, coexistence, renewal
 oumma_sp_char_apply_truce_when_sending_ward = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_county_apply_truce_when_sending_ward = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_any_apply_truce_when_sending_ward = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
+}
+
+# caliph_cant_be_dissolutioned : phases caliphate, coexistence, fragmentation, renewal, sultans
+oumma_sp_char_caliph_cant_be_dissolutioned = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_county_caliph_cant_be_dissolutioned = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_any_caliph_cant_be_dissolutioned = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal sub_region_current_phase = oumma_phase_sultans } } } }
+}
+
+# can_trade_piety_for_marriage_acceptance : phases fragmentation, sultans
+oumma_sp_char_can_trade_piety_for_marriage_acceptance = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_county_can_trade_piety_for_marriage_acceptance = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_any_can_trade_piety_for_marriage_acceptance = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_sultans } } } }
+}
+
+# cheaper_incursions_vs_caliph : phases crisis, fragmentation
+oumma_sp_char_cheaper_incursions_vs_caliph = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+}
+oumma_sp_county_cheaper_incursions_vs_caliph = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+}
+oumma_sp_any_cheaper_incursions_vs_caliph = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation } } } }
+}
+
+# cheaper_to_convert_to_struggle_culture : phases caliphate, renewal
+oumma_sp_char_cheaper_to_convert_to_struggle_culture = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_county_cheaper_to_convert_to_struggle_culture = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_any_cheaper_to_convert_to_struggle_culture = {
 	oumma_bridge_on_trigger = yes
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# caliph_cant_be_dissolutioned : phases caliphate, fragmentation
-oumma_sp_char_caliph_cant_be_dissolutioned = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_caliph_cant_be_dissolutioned = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_caliph_cant_be_dissolutioned = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# can_trade_piety_for_marriage_acceptance : phases fragmentation
-oumma_sp_char_can_trade_piety_for_marriage_acceptance = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_can_trade_piety_for_marriage_acceptance = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_can_trade_piety_for_marriage_acceptance = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# cheaper_incursions_vs_caliph : phases fragmentation
-oumma_sp_char_cheaper_incursions_vs_caliph = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_cheaper_incursions_vs_caliph = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_cheaper_incursions_vs_caliph = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# cheaper_to_convert_to_struggle_culture : phases crisis
-oumma_sp_char_cheaper_to_convert_to_struggle_culture = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
-}
-oumma_sp_county_cheaper_to_convert_to_struggle_culture = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
-}
-oumma_sp_any_cheaper_to_convert_to_struggle_culture = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis } } } }
-}
-
-# cheaper_to_convert_to_struggle_faith : phases crisis
+# cheaper_to_convert_to_struggle_faith : phases crisis, sultans
 oumma_sp_char_cheaper_to_convert_to_struggle_faith = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_cheaper_to_convert_to_struggle_faith = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_cheaper_to_convert_to_struggle_faith = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
-# claims_in_region_cost_prestige_not_gold_for_involved_parties : phases crisis
+# claims_in_region_cost_prestige_not_gold_for_involved_parties : phases crisis, fragmentation
 oumma_sp_char_claims_in_region_cost_prestige_not_gold_for_involved_parties = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_county_claims_in_region_cost_prestige_not_gold_for_involved_parties = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_any_claims_in_region_cost_prestige_not_gold_for_involved_parties = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation } } } }
 }
 
-# claims_in_region_more_expensive_to_press_for_uninvolved : phases sultans
+# claims_in_region_more_expensive_to_press_for_uninvolved : phases caliphate, sultans
 oumma_sp_char_claims_in_region_more_expensive_to_press_for_uninvolved = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_claims_in_region_more_expensive_to_press_for_uninvolved = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_claims_in_region_more_expensive_to_press_for_uninvolved = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_sultans } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
-# completing_building_in_castle_gives_prosperity : phases renewal
+# completing_building_in_castle_gives_prosperity : phases caliphate, renewal
 oumma_sp_char_completing_building_in_castle_gives_prosperity = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_county_completing_building_in_castle_gives_prosperity = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_any_completing_building_in_castle_gives_prosperity = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_renewal } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# completing_building_in_temple_gives_piety : phases caliphate, fragmentation, renewal
+# completing_building_in_temple_gives_piety : phases caliphate, coexistence, crisis, fragmentation, renewal, sultans
 oumma_sp_char_completing_building_in_temple_gives_piety = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_completing_building_in_temple_gives_piety = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_completing_building_in_temple_gives_piety = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
 # county_conversion_disabled_for_involved_faiths_within_region : phases coexistence
@@ -160,242 +160,242 @@ oumma_sp_any_county_conversion_disabled_for_involved_faiths_within_region = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence } } } }
 }
 
-# county_culture_conversion_in_region_proceeds_faster : phases renewal
+# county_culture_conversion_in_region_proceeds_faster : phases caliphate, renewal
 oumma_sp_char_county_culture_conversion_in_region_proceeds_faster = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
-}
-oumma_sp_county_county_culture_conversion_in_region_proceeds_faster = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
-}
-oumma_sp_any_county_culture_conversion_in_region_proceeds_faster = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_renewal } } } }
-}
-
-# county_culture_conversion_in_region_proceeds_slower : phases sultans
-oumma_sp_char_county_culture_conversion_in_region_proceeds_slower = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
-}
-oumma_sp_county_county_culture_conversion_in_region_proceeds_slower = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
-}
-oumma_sp_any_county_culture_conversion_in_region_proceeds_slower = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_sultans } } } }
-}
-
-# county_faith_conversion_in_region_proceeds_faster : phases crisis
-oumma_sp_char_county_faith_conversion_in_region_proceeds_faster = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
-}
-oumma_sp_county_county_faith_conversion_in_region_proceeds_faster = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
-}
-oumma_sp_any_county_faith_conversion_in_region_proceeds_faster = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis } } } }
-}
-
-# county_faith_conversion_in_region_proceeds_slower : phases renewal, sultans
-oumma_sp_char_county_faith_conversion_in_region_proceeds_slower = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
-}
-oumma_sp_county_county_faith_conversion_in_region_proceeds_slower = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
-}
-oumma_sp_any_county_faith_conversion_in_region_proceeds_slower = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_renewal sub_region_current_phase = oumma_phase_sultans } } } }
-}
-
-# demand_submission_interaction_unlocked : phases fragmentation
-oumma_sp_char_demand_submission_interaction_unlocked = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_demand_submission_interaction_unlocked = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_demand_submission_interaction_unlocked = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# easier_culture_hybridising_for_involved_and_interlopers : phases coexistence
-oumma_sp_char_easier_culture_hybridising_for_involved_and_interlopers = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
-}
-oumma_sp_county_easier_culture_hybridising_for_involved_and_interlopers = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
-}
-oumma_sp_any_easier_culture_hybridising_for_involved_and_interlopers = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence } } } }
-}
-
-# empowered_vizierate : phases fragmentation
-oumma_sp_char_empowered_vizierate = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_empowered_vizierate = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_empowered_vizierate = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# fp3_caliph_gets_cheaper_subjugation_cb : phases fragmentation
-oumma_sp_char_fp3_caliph_gets_cheaper_subjugation_cb = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_fp3_caliph_gets_cheaper_subjugation_cb = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_fp3_caliph_gets_cheaper_subjugation_cb = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# fp3_sway_scheme_more_powerful : phases fragmentation
-oumma_sp_char_fp3_sway_scheme_more_powerful = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_fp3_sway_scheme_more_powerful = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_fp3_sway_scheme_more_powerful = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# fp3_sway_vassals_removes_disloyalty : phases fragmentation
-oumma_sp_char_fp3_sway_vassals_removes_disloyalty = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_fp3_sway_vassals_removes_disloyalty = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_fp3_sway_vassals_removes_disloyalty = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# gain_acceptance_when_developing_other_culture_county : phases caliphate, crisis
-oumma_sp_char_gain_acceptance_when_developing_other_culture_county = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
-}
-oumma_sp_county_gain_acceptance_when_developing_other_culture_county = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
-}
-oumma_sp_any_gain_acceptance_when_developing_other_culture_county = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_crisis } } } }
-}
-
-# granting_independence_to_non_dejure_gives_renown : phases caliphate, renewal
-oumma_sp_char_granting_independence_to_non_dejure_gives_renown = {
 	oumma_bridge_on_trigger = yes
 	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
-oumma_sp_county_granting_independence_to_non_dejure_gives_renown = {
+oumma_sp_county_county_culture_conversion_in_region_proceeds_faster = {
 	oumma_bridge_on_trigger = yes
 	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
-oumma_sp_any_granting_independence_to_non_dejure_gives_renown = {
+oumma_sp_any_county_culture_conversion_in_region_proceeds_faster = {
 	oumma_bridge_on_trigger = yes
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# granting_title_to_local_noble_gives_prestige : phases caliphate, crisis
+# county_culture_conversion_in_region_proceeds_slower : phases fragmentation, sultans
+oumma_sp_char_county_culture_conversion_in_region_proceeds_slower = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_county_county_culture_conversion_in_region_proceeds_slower = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_any_county_culture_conversion_in_region_proceeds_slower = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_sultans } } } }
+}
+
+# county_faith_conversion_in_region_proceeds_faster : phases crisis, sultans
+oumma_sp_char_county_faith_conversion_in_region_proceeds_faster = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_county_county_faith_conversion_in_region_proceeds_faster = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_any_county_faith_conversion_in_region_proceeds_faster = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_sultans } } } }
+}
+
+# county_faith_conversion_in_region_proceeds_slower : phases fragmentation, renewal
+oumma_sp_char_county_faith_conversion_in_region_proceeds_slower = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_county_county_faith_conversion_in_region_proceeds_slower = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_any_county_faith_conversion_in_region_proceeds_slower = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal } } } }
+}
+
+# demand_submission_interaction_unlocked : phases fragmentation, sultans
+oumma_sp_char_demand_submission_interaction_unlocked = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_county_demand_submission_interaction_unlocked = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_any_demand_submission_interaction_unlocked = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_sultans } } } }
+}
+
+# easier_culture_hybridising_for_involved_and_interlopers : phases caliphate, coexistence
+oumma_sp_char_easier_culture_hybridising_for_involved_and_interlopers = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+}
+oumma_sp_county_easier_culture_hybridising_for_involved_and_interlopers = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+}
+oumma_sp_any_easier_culture_hybridising_for_involved_and_interlopers = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence } } } }
+}
+
+# empowered_vizierate : phases caliphate, fragmentation
+oumma_sp_char_empowered_vizierate = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+}
+oumma_sp_county_empowered_vizierate = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+}
+oumma_sp_any_empowered_vizierate = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_fragmentation } } } }
+}
+
+# fp3_caliph_gets_cheaper_subjugation_cb : phases caliphate, renewal
+oumma_sp_char_fp3_caliph_gets_cheaper_subjugation_cb = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_county_fp3_caliph_gets_cheaper_subjugation_cb = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_any_fp3_caliph_gets_cheaper_subjugation_cb = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_renewal } } } }
+}
+
+# fp3_sway_scheme_more_powerful : phases coexistence, fragmentation
+oumma_sp_char_fp3_sway_scheme_more_powerful = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+}
+oumma_sp_county_fp3_sway_scheme_more_powerful = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+}
+oumma_sp_any_fp3_sway_scheme_more_powerful = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_fragmentation } } } }
+}
+
+# fp3_sway_vassals_removes_disloyalty : phases fragmentation, renewal
+oumma_sp_char_fp3_sway_vassals_removes_disloyalty = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_county_fp3_sway_vassals_removes_disloyalty = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_any_fp3_sway_vassals_removes_disloyalty = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal } } } }
+}
+
+# gain_acceptance_when_developing_other_culture_county : phases caliphate, coexistence, renewal
+oumma_sp_char_gain_acceptance_when_developing_other_culture_county = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_county_gain_acceptance_when_developing_other_culture_county = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_any_gain_acceptance_when_developing_other_culture_county = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
+}
+
+# granting_independence_to_non_dejure_gives_renown : phases fragmentation, renewal
+oumma_sp_char_granting_independence_to_non_dejure_gives_renown = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_county_granting_independence_to_non_dejure_gives_renown = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_any_granting_independence_to_non_dejure_gives_renown = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal } } } }
+}
+
+# granting_title_to_local_noble_gives_prestige : phases caliphate, renewal
 oumma_sp_char_granting_title_to_local_noble_gives_prestige = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_county_granting_title_to_local_noble_gives_prestige = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_any_granting_title_to_local_noble_gives_prestige = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_crisis } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# holy_order_can_be_created_by_dukes : phases sultans
+# holy_order_can_be_created_by_dukes : phases crisis, sultans
 oumma_sp_char_holy_order_can_be_created_by_dukes = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_holy_order_can_be_created_by_dukes = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_holy_order_can_be_created_by_dukes = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_sultans } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
-# holy_wars_in_region_cannot_be_declared : phases coexistence, crisis, renewal, sultans
+# holy_wars_in_region_cannot_be_declared : phases coexistence, renewal
 oumma_sp_char_holy_wars_in_region_cannot_be_declared = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_county_holy_wars_in_region_cannot_be_declared = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_any_holy_wars_in_region_cannot_be_declared = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_renewal sub_region_current_phase = oumma_phase_sultans } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# install_loyalist_cb_unlocked : phases fragmentation
+# install_loyalist_cb_unlocked : phases fragmentation, sultans
 oumma_sp_char_install_loyalist_cb_unlocked = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_install_loyalist_cb_unlocked = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_install_loyalist_cb_unlocked = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
-# interfaith_marriages_available_between_involved_characters : phases coexistence, crisis, renewal, sultans
+# interfaith_marriages_available_between_involved_characters : phases caliphate, coexistence, crisis, fragmentation, renewal, sultans
 oumma_sp_char_interfaith_marriages_available_between_involved_characters = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_interfaith_marriages_available_between_involved_characters = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_interfaith_marriages_available_between_involved_characters = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_renewal sub_region_current_phase = oumma_phase_sultans } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
 # interfaith_marriages_between_involved_characters_costs_piety : phases sultans
@@ -440,46 +440,46 @@ oumma_sp_any_invasion_conquest_war_cannot_be_declared = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# involved_form_alliances_with_each_other_easier : phases coexistence
+# involved_form_alliances_with_each_other_easier : phases coexistence, renewal
 oumma_sp_char_involved_form_alliances_with_each_other_easier = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_county_involved_form_alliances_with_each_other_easier = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_any_involved_form_alliances_with_each_other_easier = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# involved_or_interloper_diff_faith_wars_in_struggle_region_more_expensive_prestige_costs : phases renewal
+# involved_or_interloper_diff_faith_wars_in_struggle_region_more_expensive_prestige_costs : phases caliphate, renewal
 oumma_sp_char_involved_or_interloper_diff_faith_wars_in_struggle_region_more_expensive_prestige_costs = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_county_involved_or_interloper_diff_faith_wars_in_struggle_region_more_expensive_prestige_costs = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_any_involved_or_interloper_diff_faith_wars_in_struggle_region_more_expensive_prestige_costs = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_renewal } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# involved_or_interloper_wars_in_struggle_region_cheaper_costs : phases sultans
+# involved_or_interloper_wars_in_struggle_region_cheaper_costs : phases fragmentation, sultans
 oumma_sp_char_involved_or_interloper_wars_in_struggle_region_cheaper_costs = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_involved_or_interloper_wars_in_struggle_region_cheaper_costs = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_involved_or_interloper_wars_in_struggle_region_cheaper_costs = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_sultans } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
 # involved_or_interloper_wars_in_struggle_region_cheaper_piety_costs : phases sultans
@@ -496,130 +496,130 @@ oumma_sp_any_involved_or_interloper_wars_in_struggle_region_cheaper_piety_costs 
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
-# involved_or_interloper_wars_in_struggle_region_cheaper_prestige_costs : phases crisis
+# involved_or_interloper_wars_in_struggle_region_cheaper_prestige_costs : phases crisis, fragmentation
 oumma_sp_char_involved_or_interloper_wars_in_struggle_region_cheaper_prestige_costs = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_county_involved_or_interloper_wars_in_struggle_region_cheaper_prestige_costs = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_any_involved_or_interloper_wars_in_struggle_region_cheaper_prestige_costs = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation } } } }
 }
 
-# learning_languages_gives_piety : phases coexistence
+# learning_languages_gives_piety : phases caliphate, coexistence
 oumma_sp_char_learning_languages_gives_piety = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
 }
 oumma_sp_county_learning_languages_gives_piety = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
 }
 oumma_sp_any_learning_languages_gives_piety = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence } } } }
 }
 
-# learning_languages_gives_prestige : phases caliphate, crisis
+# learning_languages_gives_prestige : phases caliphate, renewal
 oumma_sp_char_learning_languages_gives_prestige = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
-}
-oumma_sp_county_learning_languages_gives_prestige = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
-}
-oumma_sp_any_learning_languages_gives_prestige = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_crisis } } } }
-}
-
-# less_dissolution_more_claimants : phases caliphate, fragmentation
-oumma_sp_char_less_dissolution_more_claimants = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_less_dissolution_more_claimants = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_less_dissolution_more_claimants = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# offer_vassalization_removes_disloyalty : phases fragmentation
-oumma_sp_char_offer_vassalization_removes_disloyalty = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_offer_vassalization_removes_disloyalty = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_offer_vassalization_removes_disloyalty = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# piety_from_converting_county : phases fragmentation
-oumma_sp_char_piety_from_converting_county = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_piety_from_converting_county = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_piety_from_converting_county = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# piety_from_converting_involved_rulers : phases fragmentation
-oumma_sp_char_piety_from_converting_involved_rulers = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_county_piety_from_converting_involved_rulers = {
-	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
-}
-oumma_sp_any_piety_from_converting_involved_rulers = {
-	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
-}
-
-# piety_from_new_alliance : phases caliphate, renewal
-oumma_sp_char_piety_from_new_alliance = {
 	oumma_bridge_on_trigger = yes
 	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
-oumma_sp_county_piety_from_new_alliance = {
+oumma_sp_county_learning_languages_gives_prestige = {
 	oumma_bridge_on_trigger = yes
 	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
-oumma_sp_any_piety_from_new_alliance = {
+oumma_sp_any_learning_languages_gives_prestige = {
 	oumma_bridge_on_trigger = yes
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# piety_level_affects_vassalage_acceptance : phases fragmentation
+# less_dissolution_more_claimants : phases caliphate, coexistence, crisis, fragmentation, renewal, sultans
+oumma_sp_char_less_dissolution_more_claimants = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_county_less_dissolution_more_claimants = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_any_less_dissolution_more_claimants = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal sub_region_current_phase = oumma_phase_sultans } } } }
+}
+
+# offer_vassalization_removes_disloyalty : phases fragmentation, renewal
+oumma_sp_char_offer_vassalization_removes_disloyalty = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_county_offer_vassalization_removes_disloyalty = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_any_offer_vassalization_removes_disloyalty = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal } } } }
+}
+
+# piety_from_converting_county : phases renewal, sultans
+oumma_sp_char_piety_from_converting_county = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_county_piety_from_converting_county = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_any_piety_from_converting_county = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_renewal sub_region_current_phase = oumma_phase_sultans } } } }
+}
+
+# piety_from_converting_involved_rulers : phases crisis, sultans
+oumma_sp_char_piety_from_converting_involved_rulers = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_county_piety_from_converting_involved_rulers = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+}
+oumma_sp_any_piety_from_converting_involved_rulers = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_sultans } } } }
+}
+
+# piety_from_new_alliance : phases caliphate, coexistence, renewal
+oumma_sp_char_piety_from_new_alliance = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_county_piety_from_new_alliance = {
+	oumma_bridge_on_trigger = yes
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+}
+oumma_sp_any_piety_from_new_alliance = {
+	oumma_bridge_on_trigger = yes
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
+}
+
+# piety_level_affects_vassalage_acceptance : phases caliphate, fragmentation, renewal
 oumma_sp_char_piety_level_affects_vassalage_acceptance = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_county_piety_level_affects_vassalage_acceptance = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_any_piety_level_affects_vassalage_acceptance = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
 # powerful_vassal_can_claim_liege_titles : phases sultans
@@ -664,32 +664,32 @@ oumma_sp_any_release_prisoner_diff_faith_gives_prestige = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# same_faith_friend_piety_gain : phases caliphate, renewal
+# same_faith_friend_piety_gain : phases caliphate, coexistence, crisis, fragmentation, renewal, sultans
 oumma_sp_char_same_faith_friend_piety_gain = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_same_faith_friend_piety_gain = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_same_faith_friend_piety_gain = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_renewal } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
-# struggle_agents_less_likely_to_join_schemes : phases coexistence
+# struggle_agents_less_likely_to_join_schemes : phases caliphate, coexistence
 oumma_sp_char_struggle_agents_less_likely_to_join_schemes = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
 }
 oumma_sp_county_struggle_agents_less_likely_to_join_schemes = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
 }
 oumma_sp_any_struggle_agents_less_likely_to_join_schemes = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence } } } }
 }
 
 # struggle_becoming_friend_gives_prestige : phases coexistence
@@ -734,18 +734,18 @@ oumma_sp_any_struggle_cb_cost_major = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# struggle_cb_cost_minor : phases sultans
+# struggle_cb_cost_minor : phases fragmentation, sultans
 oumma_sp_char_struggle_cb_cost_minor = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_struggle_cb_cost_minor = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_struggle_cb_cost_minor = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_sultans } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
 # struggle_cheaper_buy_truce : phases coexistence, renewal
@@ -832,18 +832,18 @@ oumma_sp_any_struggle_grant_titles_diff_faith_culture_to_leads_to_friendship = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence } } } }
 }
 
-# struggle_high_impact_on_terrain_danger : phases sultans
+# struggle_high_impact_on_terrain_danger : phases crisis, sultans
 oumma_sp_char_struggle_high_impact_on_terrain_danger = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_struggle_high_impact_on_terrain_danger = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_struggle_high_impact_on_terrain_danger = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_sultans } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
 # struggle_prestige_from_befriending_same_culture : phases fragmentation
@@ -860,18 +860,18 @@ oumma_sp_any_struggle_prestige_from_befriending_same_culture = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
 }
 
-# struggle_prestige_from_feast : phases coexistence
+# struggle_prestige_from_feast : phases caliphate, coexistence
 oumma_sp_char_struggle_prestige_from_feast = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
 }
 oumma_sp_county_struggle_prestige_from_feast = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
 }
 oumma_sp_any_struggle_prestige_from_feast = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence } } } }
 }
 
 # struggle_prestige_install_same_culture_claimant : phases fragmentation
@@ -888,46 +888,46 @@ oumma_sp_any_struggle_prestige_install_same_culture_claimant = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_fragmentation } } } }
 }
 
-# struggle_unlocks_befriend_schemes_for_everyone : phases caliphate, coexistence, crisis
+# struggle_unlocks_befriend_schemes_for_everyone : phases caliphate, coexistence, crisis, fragmentation, renewal, sultans
 oumma_sp_char_struggle_unlocks_befriend_schemes_for_everyone = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_struggle_unlocks_befriend_schemes_for_everyone = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_struggle_unlocks_befriend_schemes_for_everyone = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_crisis } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation sub_region_current_phase = oumma_phase_renewal sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
-# truces_by_involved_or_interlopers_within_region_longer : phases coexistence, renewal
+# truces_by_involved_or_interlopers_within_region_longer : phases caliphate, coexistence, renewal
 oumma_sp_char_truces_by_involved_or_interlopers_within_region_longer = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_county_truces_by_involved_or_interlopers_within_region_longer = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_any_truces_by_involved_or_interlopers_within_region_longer = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# truces_by_involved_or_interlopers_within_region_shorter : phases sultans
+# truces_by_involved_or_interlopers_within_region_shorter : phases crisis, sultans
 oumma_sp_char_truces_by_involved_or_interlopers_within_region_shorter = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_truces_by_involved_or_interlopers_within_region_shorter = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_truces_by_involved_or_interlopers_within_region_shorter = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_sultans } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
 # unlocks_abandon_hook_for_all : phases fragmentation
@@ -958,18 +958,18 @@ oumma_sp_any_unlocks_abduct_for_all = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis } } } }
 }
 
-# unlocks_bargain_fealty_interaction : phases crisis
+# unlocks_bargain_fealty_interaction : phases crisis, fragmentation
 oumma_sp_char_unlocks_bargain_fealty_interaction = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_county_unlocks_bargain_fealty_interaction = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_any_unlocks_bargain_fealty_interaction = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation } } } }
 }
 
 # unlocks_border_raid_casus_belli : phases crisis, sultans
@@ -986,18 +986,18 @@ oumma_sp_any_unlocks_border_raid_casus_belli = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
-# unlocks_build_pilgrim_roads_decision : phases coexistence
+# unlocks_build_pilgrim_roads_decision : phases caliphate, coexistence
 oumma_sp_char_unlocks_build_pilgrim_roads_decision = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
 }
 oumma_sp_county_unlocks_build_pilgrim_roads_decision = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
 }
 oumma_sp_any_unlocks_build_pilgrim_roads_decision = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence } } } }
 }
 
 # unlocks_buy_claim_for_all : phases crisis
@@ -1042,18 +1042,18 @@ oumma_sp_any_unlocks_claim_throne_for_all = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation } } } }
 }
 
-# unlocks_claim_throne_for_caliph_vassals : phases caliphate
+# unlocks_claim_throne_for_caliph_vassals : phases caliphate, fragmentation
 oumma_sp_char_unlocks_claim_throne_for_caliph_vassals = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_county_unlocks_claim_throne_for_caliph_vassals = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_any_unlocks_claim_throne_for_caliph_vassals = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_fragmentation } } } }
 }
 
 # unlocks_claim_throne_for_powerful_vassals : phases sultans
@@ -1084,18 +1084,18 @@ oumma_sp_any_unlocks_contract_assistance_interaction = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis } } } }
 }
 
-# unlocks_demand_payments_for_all : phases crisis
+# unlocks_demand_payments_for_all : phases crisis, sultans
 oumma_sp_char_unlocks_demand_payments_for_all = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_county_unlocks_demand_payments_for_all = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
 }
 oumma_sp_any_unlocks_demand_payments_for_all = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
 # unlocks_enforce_truces_interaction : phases renewal
@@ -1112,18 +1112,18 @@ oumma_sp_any_unlocks_enforce_truces_interaction = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
-# unlocks_epic_commission_for_independent_rulers : phases caliphate, crisis
+# unlocks_epic_commission_for_independent_rulers : phases caliphate, renewal
 oumma_sp_char_unlocks_epic_commission_for_independent_rulers = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_county_unlocks_epic_commission_for_independent_rulers = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_any_unlocks_epic_commission_for_independent_rulers = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_crisis } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_renewal } } } }
 }
 
 # unlocks_expedite_scheme_decision : phases sultans
@@ -1168,46 +1168,46 @@ oumma_sp_any_unlocks_forced_vassalization_casus_belli = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
-# unlocks_golden_age_jewish_science_decision : phases coexistence
+# unlocks_golden_age_jewish_science_decision : phases caliphate, coexistence
 oumma_sp_char_unlocks_golden_age_jewish_science_decision = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
 }
 oumma_sp_county_unlocks_golden_age_jewish_science_decision = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
 }
 oumma_sp_any_unlocks_golden_age_jewish_science_decision = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_caliphate sub_region_current_phase = oumma_phase_coexistence } } } }
 }
 
-# unlocks_iberian_reclamation_casus_belli : phases coexistence, renewal
+# unlocks_iberian_reclamation_casus_belli : phases crisis, fragmentation
 oumma_sp_char_unlocks_iberian_reclamation_casus_belli = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_county_unlocks_iberian_reclamation_casus_belli = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_any_unlocks_iberian_reclamation_casus_belli = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation } } } }
 }
 
-# unlocks_incite_revolts_interaction : phases crisis
+# unlocks_incite_revolts_interaction : phases crisis, fragmentation
 oumma_sp_char_unlocks_incite_revolts_interaction = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_county_unlocks_incite_revolts_interaction = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_any_unlocks_incite_revolts_interaction = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation } } } }
 }
 
 # unlocks_secure_iberian_foothold_decision : phases crisis, sultans
@@ -1224,18 +1224,18 @@ oumma_sp_any_unlocks_secure_iberian_foothold_decision = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
-# unlocks_sell_minor_title_for_kings_and_higher : phases crisis
+# unlocks_sell_minor_title_for_kings_and_higher : phases crisis, fragmentation
 oumma_sp_char_unlocks_sell_minor_title_for_kings_and_higher = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_county_unlocks_sell_minor_title_for_kings_and_higher = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_crisis } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 }
 oumma_sp_any_unlocks_sell_minor_title_for_kings_and_higher = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation } } } }
 }
 
 # unlocks_truce_purchasing_interaction : phases crisis, sultans
@@ -1252,17 +1252,17 @@ oumma_sp_any_unlocks_truce_purchasing_interaction = {
 	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_sultans } } } }
 }
 
-# white_peace_acceptance_between_involved_or_interloper_with_region_easier : phases renewal
+# white_peace_acceptance_between_involved_or_interloper_with_region_easier : phases coexistence, renewal
 oumma_sp_char_white_peace_acceptance_between_involved_or_interloper_with_region_easier = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_county_white_peace_acceptance_between_involved_or_interloper_with_region_easier = {
 	oumma_bridge_on_trigger = yes
-	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	OR = { oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_county_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 }
 oumma_sp_any_white_peace_acceptance_between_involved_or_interloper_with_region_easier = {
 	oumma_bridge_on_trigger = yes
-	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_renewal } } } }
+	OR = { situation:oumma_situation = { any_situation_sub_region = { has_variable = oumma_awake OR = { sub_region_current_phase = oumma_phase_coexistence sub_region_current_phase = oumma_phase_renewal } } } }
 }
 

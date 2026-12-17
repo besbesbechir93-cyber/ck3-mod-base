@@ -10,11 +10,18 @@ et pour chaque objet du jeu qui fait ce test, il écrit une copie du même nom, 
 Les fichiers du jeu ne sont pas modifiés. Avec la règle « luttes vanilla », oumma_sp_* est toujours faux :
 la copie se comporte exactement comme l'objet vanilla.
 
+0.6.4 : les phases de chaque effet viennent du tri par sens de param_sort.py (permanent / partagé / propre),
+et le tableau du tri est écrit dans tools/gen/v06/tri_des_effets.md.
+
 Relancer après chaque mise à jour du jeu : python3 tools/gen/v06/gen_struggle_bridge.py
 """
 import collections
 import pathlib
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import param_sort  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 import os
@@ -82,7 +89,18 @@ def phase_params():
     for oph, vph in PHASE_MAP.items():
         for p in per_phase.get(vph, ()):
             out[p].add(oph)
-    return out
+    all_params = set().union(*per_phase.values()) if per_phase else set()
+    # 0.6.4 : tri par sens (permanent / partagé / propre) ; repli sur PHASE_MAP pour un effet inconnu
+    sorted_pp, unsorted = collections.defaultdict(set), []
+    for p in all_params:
+        if p in param_sort.SORT:
+            sorted_pp[p] = {param_sort.PHASE_KEY[x] for x in param_sort.SORT[p][0]}
+        else:
+            sorted_pp[p] = out.get(p, set())
+            unsorted.append(p)
+    vanilla = {p: sorted(ph.replace("struggle_", "").replace("_phase", "") for ph, ps in per_phase.items() if p in ps)
+               for p in all_params}
+    return sorted_pp, unsorted, vanilla
 
 
 def top_objects(text):
@@ -257,6 +275,7 @@ def onaction_bridge(report):
                     if not tgt:
                         continue
                     kind = "county" if tgt[0].startswith("any_county") else "char"
+                    report["used"][(kind, mm.group(1))] += 1
                     ss, ee = opener_start(blk, tgt[1]), close_of(blk, tgt[1])
                     blk = blk[:ss] + f"oumma_sp_{kind}_{mm.group(1)} = yes" + blk[ee:]
                 for w in reversed(wrappers):
@@ -273,8 +292,85 @@ def onaction_bridge(report):
             "\ufeff" + HEAD + "\n" + "\n".join(hooks) + "\n" + "\n".join(bodies), encoding="utf-8")
 
 
+def caliph_protection():
+    """`caliph_cant_be_dissolutioned` n'est lu par aucun script : le jeu protège le califat par la variable
+    struggle_block_dissolution_faction sur d_sunni et e_arabia. Avec le cycle, le mod pose ou retire cette
+    variable chaque année selon la phase du front où siège le calife."""
+    eff = HEAD + """
+oumma_v06_caliph_protection_effect = {
+	if = {
+		limit = {
+			has_game_rule = oumma_struggles_merged
+			exists = title:d_sunni.holder
+		}
+		if = {
+			limit = { title:d_sunni.holder = { oumma_sp_char_caliph_cant_be_dissolutioned = yes } }
+			title:d_sunni = { set_variable = struggle_block_dissolution_faction }
+			title:e_arabia = { set_variable = struggle_block_dissolution_faction }
+		}
+		else = {
+			title:d_sunni = { remove_variable = struggle_block_dissolution_faction }
+			title:e_arabia = { remove_variable = struggle_block_dissolution_faction }
+		}
+	}
+}
+"""
+    (MOD / "common/scripted_effects/oumma_v06_engine_param_effects.txt").write_text("\ufeff" + eff, encoding="utf-8")
+    act = HEAD + """
+yearly_global_pulse = {
+	on_actions = { oumma_v06_caliph_protection }
+}
+
+oumma_v06_caliph_protection = {
+	effect = {
+		oumma_v06_caliph_protection_effect = yes
+	}
+}
+"""
+    (MOD / "common/on_action/oumma_v06_engine_param_on_actions.txt").write_text("\ufeff" + act, encoding="utf-8")
+
+
+def sort_table(pp, unsorted, vanilla, report):
+    """Tableau du tri, en français, pour le joueur."""
+    fr = {v: param_sort.PHASE_FR[k] for k, v in param_sort.PHASE_KEY.items()}
+    order = [param_sort.PHASE_KEY[k] for k in param_sort.ALL]
+    used = collections.Counter()
+    for (kind, p), n in report["used"].items():
+        used[p] += n
+    groups = {"permanent": [], "partagé": [], "propre": []}
+    for p in pp:
+        groups[param_sort.category([x for x in pp[p]]) if len(pp[p]) else "propre"].append(p)
+    o = ["# Tri des effets des luttes (0.6.4)\n\n",
+         "Chaque effet des luttes ibérique et perse est rangé par son sens : **permanent** (les 6 phases), ",
+         "**partagé** (2 à 5 phases) ou **propre** à une phase. Le soutien au calife (traits partisan et opposant, ",
+         "chaque année) est permanent lui aussi, hors tableau.\n\n",
+         "Colonne « Branché » : nombre de tests du jeu reliés au cycle. 0 veut dire que l'effet n'agit pas encore ",
+         "dans le cycle, la raison est écrite après son nom.\n\n"]
+    o.append("| Groupe | Nombre |\n|---|---|\n")
+    for g, ps in groups.items():
+        o.append(f"| {g.capitalize()} | {len(ps)} |\n")
+    o.append("\n## Effets par phase\n\n| Phase | Effets actifs |\n|---|---|\n")
+    for ph in order:
+        o.append(f"| {fr[ph]} | {sum(1 for p in pp if ph in pp[p])} |\n")
+    for g, ps in groups.items():
+        o.append(f"\n## {g.capitalize()}s ({len(ps)})\n\n| Effet | Phases de l'Oumma | Avant (vanilla) | Branché |\n|---|---|---|---|\n")
+        for p in sorted(ps, key=lambda x: (-len(pp[x]), [order.index(y) for y in sorted(pp[x], key=order.index)], x)):
+            label = param_sort.SORT.get(p, (None, p))[1]
+            if p in param_sort.ENGINE:
+                label += f" — {param_sort.ENGINE[p]}"
+            elif not used[p]:
+                label += " — lu seulement par des événements, le vizirat ou les postures de vassal (pas encore repris)"
+            phs = "toutes" if len(pp[p]) == 6 else ", ".join(fr[x] for x in sorted(pp[p], key=order.index))
+            n = "mod" if p in param_sort.MOD_HANDLED else used[p]
+            o.append(f"| {label} (`{p}`) | {phs} | {', '.join(vanilla[p])} | {n} |\n")
+    if unsorted:
+        o.append("\n## Nouveaux effets non triés (repli sur l'ancienne correspondance)\n\n")
+        o += [f"- `{p}`\n" for p in sorted(unsorted)]
+    (ROOT / "tools/gen/v06/tri_des_effets.md").write_text("".join(o), encoding="utf-8")
+
+
 def main():
-    pp = phase_params()
+    pp, unsorted, vanilla = phase_params()
     report = {"skipped": [], "used": collections.Counter(), "objects": [], "folders_skipped": collections.Counter()}
     per_folder = collections.defaultdict(list)
     # Paramètres passés par nom aux déclencheurs génériques (PARAMETER = x)
@@ -300,7 +396,9 @@ def main():
             body = text[s:e]
             if "has_struggle_phase_parameter" not in body and "is_struggle_parameter_active_" not in body:
                 continue
-            if folder == "scripted_triggers" and key.startswith("is_struggle_parameter_active_"):
+            # Les déclencheurs génériques à $PARAMETER$ sont traités à leurs appels (PARAMETER = x) ;
+            # les déclencheurs nommés (mariages entre fois, conversion culturelle) sont rechargés (0.6.4).
+            if folder == "scripted_triggers" and key.startswith("is_struggle_parameter_active_") and "$PARAMETER$" in body:
                 continue
             new = transform(body, report, f"{rel}:{key}")
             if new is None:
@@ -314,6 +412,7 @@ def main():
             report["folders_skipped"][str(e.relative_to(GAME))] += t.count("has_struggle_phase_parameter")
 
     onaction_bridge(report)
+    caliph_protection()
     # Écriture
     for folder, items in per_folder.items():
         out = [HEAD, "# Copies des objets vanilla qui testent un effet de lutte, avec le pont vers le cycle de l'Oumma.\n\n"]
@@ -337,10 +436,9 @@ def main():
     rep += [f"\n## Tests laissés de côté : {len(report['skipped'])}\n"] + [f"- {x}\n" for x in report["skipped"]]
     rep += ["\n## Fichiers non repris en 0.6.0 (événements, on_actions, compétences, vizirat, postures)\n"]
     rep += [f"- {k} : {v} test(s)\n" for k, v in sorted(report["folders_skipped"].items())]
-    rep += ["\n## Correspondance des effets\n"]
-    for p, ph in sorted(pp.items()):
-        rep.append(f"- {p} : {', '.join(sorted(ph))}\n")
+    rep += ["\n## Correspondance des effets : voir tri_des_effets.md\n"]
     (ROOT / "tools/gen/v06/bridge_report.md").write_text("".join(rep), encoding="utf-8")
+    sort_table(pp, unsorted, vanilla, report)
     print(len(report["objects"]), "objets,", len(report["skipped"]), "tests laissés,",
           sum(report["folders_skipped"].values()), "tests dans des dossiers non repris")
 
