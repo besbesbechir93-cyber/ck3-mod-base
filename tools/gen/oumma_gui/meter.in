@@ -13,10 +13,10 @@ widget = {
 		alwaystransparent = yes
 	}
 	icon = {
-		texture = "gfx/interface/icons/situations/@@icon@@.dds"
+		texture = "gfx/interface/icons/@@icon@@.dds"
 		parentanchor = top|left
-		position = { 20 28 }
-		size = { 30 30 }
+		position = { 17 25 }
+		size = { 34 34 }
 		alwaystransparent = yes
 	}
 	text_single = {
@@ -30,14 +30,14 @@ widget = {
 	}
 	widget = {
 		name = "oumma_column_@@key@@"
-		size = { 34 102 }
+		size = { 44 102 }
 		parentanchor = top|hcenter
 		position = { 0 60 }
 		alwaystransparent = yes
-		background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.68 }
+		background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.86 }
 		vbox = {
 			parentanchor = center
-			size = { 32 100 }
+			size = { 42 100 }
 			ignoreinvisible = yes
 			alwaystransparent = yes
 			vbox = {
@@ -53,18 +53,20 @@ widget = {
 				layoutstretchfactor_vertical = "[FixedPointToInt( SituationSubRegion.MakeScope.Var('oumma_@@key@@').GetValue )]"
 				visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_@@key@@').GetValue, '(CFixedPoint)0' )]"
 				background = { texture = "gfx/interface/progressbars/progress_@@color@@.dds" }
-				background = { texture = "gfx/interface/progressbars/progress_standard_vertical.dds" alpha = 0.24 }
+				background = { texture = "gfx/interface/progressbars/progress_standard_vertical.dds" alpha = 0.14 }
 			}
 		}
+		icon = { texture = "gfx/interface/colors/gold.dds" parentanchor = left|vcenter size = { 1 100 } alpha = 0.7 alwaystransparent = yes }
+		icon = { texture = "gfx/interface/colors/gold.dds" parentanchor = right|vcenter size = { 1 100 } alpha = 0.7 alwaystransparent = yes }
 		@@ticks@@
 	}
 	text_single = {
 		parentanchor = bottom|hcenter
-		position = { 0 -5 }
+		position = { 0 -4 }
 		text = "OUMMA_CHANGE_@@key@@"
 		visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]"
 		max_width = 111
-		fontsize = 14
+		fontsize = 16
 		alwaystransparent = yes
 	}
 }

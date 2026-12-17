@@ -1,0 +1,56 @@
+widget = {
+	name = "oumma_chapter"
+	layoutpolicy_horizontal = expanding
+	size = { 0 94 }
+	background = { using = Background_Area }
+	widget = {
+		size = { 66 70 }
+		parentanchor = left|vcenter
+		position = { 12 0 }
+		visible = "[SituationSubRegion.MakeScope.Var('oumma_coa').IsSet]"
+		datacontext = "[SituationSubRegion.MakeScope.Var('oumma_coa').Title]"
+		coat_of_arms_icon = {
+			parentanchor = center
+			size = { 55 55 }
+			coat_of_arms = "[Title.GetTitleCoA.GetTexture('(int32)124','(int32)124')]"
+			coat_of_arms_slot = "[Title.GetTitleCoA.GetSlot('(int32)124','(int32)124')]"
+			coat_of_arms_mask = "gfx/interface/coat_of_arms/title_mask.dds"
+			coat_of_arms_offset = "[DefaultCoATitleMaskOffset]"
+			coat_of_arms_scale = "[DefaultCoATitleMaskScale]"
+		}
+		icon = { parentanchor = center size = { 62 62 } texture = "gfx/interface/coat_of_arms/title_62.dds" alwaystransparent = yes }
+	}
+	icon = { parentanchor = top|hcenter position = { 0 3 } size = { 62 25 } texture = "gfx/interface/window_legend_chronicle/marginalia_illustration_mena.dds" alwaystransparent = yes }
+	text_single = { parentanchor = center position = { 0 -3 } text = "OUMMA_LEDGER" using = Font_Type_Flavor fontsize = 20 max_width = 345 }
+	text_single = { parentanchor = bottom|hcenter position = { 0 -12 } text = "OUMMA_PERIOD" max_width = 345 using = Font_Size_Small }
+	icon = { parentanchor = right|vcenter position = { -18 0 } size = { 55 55 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+	icon = { parentanchor = right|vcenter position = { -25 0 } size = { 41 41 } texture = "[SituationPhase.GetType.GetIcon]" tooltip = "[SituationPhase.GetType.GetNameNoTooltip]" }
+}
+text_single = { text = "OUMMA_RECENT_REGION" using = Font_Type_Flavor fontsize = 19 max_width = 480 }
+text_multi = { text = "OUMMA_NO_FACTS" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[IsDataModelEmpty( SituationPhase.GetLatestCatalystHistory )]" }
+vbox = {
+	name = "oumma_regional_records"
+	layoutpolicy_horizontal = expanding
+	datamodel = "[SituationPhase.GetLatestCatalystHistory]"
+	item = {
+		widget = {
+			layoutpolicy_horizontal = fixed
+			size = { 498 65 }
+			background = { using = Background_Area }
+			icon = { parentanchor = left|vcenter position = { 33 0 } size = { 2 65 } texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.6 alwaystransparent = yes }
+			icon = { parentanchor = left|vcenter position = { 10 0 } size = { 48 48 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+			icon = { parentanchor = left|vcenter position = { 16 0 } size = { 36 36 } texture = "[SituationCatalystHistory.GetPhase.GetIcon]" tooltip = "[SituationCatalystHistory.GetPhase.GetNameNoTooltip]" }
+			text_single = { parentanchor = top|left position = { 72 7 } max_width = 355 text = "[SituationCatalystHistory.GetCatalystType.GetNameNoTooltip]" default_format = "#high" tooltip = "[SituationCatalystHistory.GetCatalystType.GetName]" }
+			text_single = { parentanchor = bottom|left position = { 72 -7 } max_width = 358 text = "OUMMA_RECORD_AT" using = Font_Size_Small }
+			text_single = { parentanchor = right|vcenter position = { -14 0 } max_width = 57 text = "[SituationCatalystHistory.GetValue|+=]" using = Font_Type_Flavor fontsize = 19 }
+		}
+	}
+}
+widget = {
+	size = { 320 20 }
+	alwaystransparent = yes
+	icon = { parentanchor = center size = { 320 20 } texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds" }
+}
+text_single = { text = "OUMMA_ANNALS" using = Font_Type_Flavor fontsize = 19 max_width = 480 }
+text_single = { text = "OUMMA_NO_HISTORY" max_width = 476 visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_soc_year1').IsSet )]" default_format = "#weak" }
+@@timeline@@

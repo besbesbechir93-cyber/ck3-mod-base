@@ -251,7 +251,7 @@ window = {
 							parentanchor = left|vcenter
 							size = { 85% 100% }
 							alwaystransparent = yes
-							alpha = 0.89
+							alpha = 0.84
 							modify_texture = {
 								texture = "gfx/interface/component_masks/mask_fade_horizontal_right.dds"
 								blend_mode = alphamultiply
@@ -277,16 +277,17 @@ window = {
 							using = tooltip_ne
 							icon = { parentanchor = center size = { 76 76 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
 							icon = {
-								size = { 62 62 }
-								parentanchor = center
-								texture = "[SituationPhase.GetType.GetIcon]"
-							}
-							icon = {
 								texture = "gfx/interface/progressbars/action_progress_frame.dds"
 								parentanchor = center
 								position = { 0 0 }
 								size = { 78 78 }
 								alwaystransparent = yes
+							}
+							icon = {
+								size = { 57 57 }
+								parentanchor = center
+								alwaystransparent = yes
+								texture = "[SituationPhase.GetType.GetIcon]"
 							}
 						}
 						text_single = {
@@ -362,7 +363,7 @@ window = {
 							parentanchor = left|vcenter
 							size = { 85% 100% }
 							alwaystransparent = yes
-							alpha = 0.89
+							alpha = 0.84
 							modify_texture = {
 								texture = "gfx/interface/component_masks/mask_fade_horizontal_right.dds"
 								blend_mode = alphamultiply
@@ -388,16 +389,17 @@ window = {
 							using = tooltip_ne
 							icon = { parentanchor = center size = { 76 76 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
 							icon = {
-								size = { 62 62 }
-								parentanchor = center
-								texture = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetIcon]"
-							}
-							icon = {
 								texture = "gfx/interface/progressbars/action_progress_frame.dds"
 								parentanchor = center
 								position = { 0 0 }
 								size = { 78 78 }
 								alwaystransparent = yes
+							}
+							icon = {
+								size = { 57 57 }
+								parentanchor = center
+								alwaystransparent = yes
+								texture = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetIcon]"
 							}
 						}
 						text_single = {
@@ -798,8 +800,7 @@ window = {
 							vbox = {
 								layoutpolicy_horizontal = expanding
 								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'catalysts' )]" using = Animation_Tab_Switch margin = { 10 8 } spacing = 8
-								text_single = { text = "OUMMA_FAVOURITE" using = Font_Type_Flavor fontsize = 20 max_width = 486 align = center|nobaseline visible = "[Not( SituationWindow.GetSelectedFuturePhaseType.IsValid )]" }
-								text_single = { text = "OUMMA_DESTINATION" using = Font_Type_Flavor fontsize = 20 max_width = 486 align = center|nobaseline visible = "[SituationWindow.GetSelectedFuturePhaseType.IsValid]" }
+								ignoreinvisible = yes
 								vbox = {
 									layoutpolicy_horizontal = expanding
 									datamodel = "[SituationPhase.GetFuturePhases]" ignoreinvisible = yes
@@ -807,9 +808,17 @@ window = {
 										vbox = {
 											layoutpolicy_horizontal = expanding
 											visible = "[ObjectsEqual( SituationWindow.GetSelectedOrLeadingFuturePhaseType.Self, FutureSituationPhase.GetType.Self )]" spacing = 3
-											text_single = { text = "OUMMA_SCORE" using = Font_Type_Flavor fontsize = 20 max_width = 486 align = center|nobaseline  }
-											progressbar_standard = {
+											hbox = {
 												layoutpolicy_horizontal = expanding
+												margin = { 8 2 }
+												icon = { size = { 36 36 } texture = "[FutureSituationPhase.GetType.GetIcon]" alwaystransparent = yes }
+												text_single = { text = "[FutureSituationPhase.GetType.GetNameNoTooltip]" using = Font_Type_Flavor fontsize = 20 max_width = 282 }
+												expand = {}
+												text_single = { text = "OUMMA_SCORE" default_format = "#high" max_width = 144 }
+												spacing = 9
+											}
+											progressbar_standard = {
+												layoutpolicy_horizontal = fixed
 												size = { 100 12 }
 												min = 0
 												max = 100
@@ -822,29 +831,29 @@ window = {
 										}
 									}
 								}
-								divider_light = { layoutpolicy_horizontal = expanding }
-								text_single = { text = "OUMMA_POSSIBLE" using = Font_Type_Flavor fontsize = 20 max_width = 486 align = center|nobaseline  }
-								hbox = {
+								widget = {
+									size = { 498 24 }
 									layoutpolicy_horizontal = expanding
-									margin = { 8 2 }
 									tooltip = "OUMMA_CATALYST_HINT"
-									text_single = { text = "OUMMA_PTS" max_width = 60 default_format = "#high" }
-									expand = {}
-									text_single = { text = "OUMMA_FACT" max_width = 300 default_format = "#high" }
-									expand = {}
-									text_single = { text = "OUMMA_COUNT" max_width = 68 default_format = "#high" }
+									text_single = { text = "OUMMA_FACT" parentanchor = left|vcenter position = { 12 0 } max_width = 292 default_format = "#high" }
+									text_single = { text = "OUMMA_PTS" parentanchor = right|vcenter position = { -93 0 } max_width = 70 default_format = "#high" }
+									text_single = { text = "OUMMA_COUNT" parentanchor = right|vcenter position = { -15 0 } max_width = 70 default_format = "#high" }
 								}
 								text_multi = { text = "OUMMA_EMPTY" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486 visible = "[IsDataModelEmpty( SituationWindow.GetCatalystsForSelectedPhase )]" }
 								vbox = {
 									layoutpolicy_horizontal = expanding
 									name = "oumma_causes" datamodel = "[SituationWindow.GetCatalystsForSelectedPhase]" spacing = 3
 									item = {
-										hbox = {
-											layoutpolicy_horizontal = expanding
-											margin = { 5 6 } spacing = 6 background = { using = Background_Area }
-											widget = { size = { 48 26 } text_single = { parentanchor = center text = "[SituationCatalystEntry.GetPoints|+=]" max_width = 48 default_format = "#high" } }
-											text_multi = { text = "[SituationCatalystEntry.GetCatalystDescription]" max_width = 342 layoutpolicy_horizontal = expanding autoresize = yes }
-											widget = { size = { 44 26 } text_single = { parentanchor = center text = "OUMMA_TIMES" max_width = 44 } }
+										widget = {
+											layoutpolicy_horizontal = fixed
+											size = { 498 40 }
+											background = { using = Background_Area }
+											tooltip = "[SituationCatalystEntry.GetCatalystDescription]"
+											using = tooltip_ne
+											icon = { parentanchor = left|vcenter size = { 3 34 } texture = "gfx/interface/colors/gold.dds" visible = "[GreaterThan_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationWindow.GetSelectedOrLeadingFuturePhaseType, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]" alwaystransparent = yes }
+											text_single = { text = "[SituationCatalystEntry.GetCatalyst.GetNameNoTooltip]" parentanchor = left|vcenter position = { 10 0 } max_width = 325 alwaystransparent = yes }
+											text_single = { text = "[SituationCatalystEntry.GetPoints|+=]" parentanchor = right|vcenter position = { -96 0 } max_width = 60 alwaystransparent = yes using = Font_Type_Flavor fontsize = 18 }
+											text_single = { text = "OUMMA_TIMES" parentanchor = right|vcenter position = { -18 0 } max_width = 58 alwaystransparent = yes }
 										}
 									}
 								}
@@ -882,89 +891,221 @@ window = {
 							vbox = {
 								layoutpolicy_horizontal = expanding
 								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'history' )]" using = Animation_Tab_Switch margin = { 10 8 } spacing = 8
-								text_single = { text = "OUMMA_LEDGER" using = Font_Type_Flavor fontsize = 20 max_width = 486 align = center|nobaseline  }
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									background = { using = Background_Area }
-									margin = { 12 10 }
-									spacing = 5
-									text_single = { text = "OUMMA_PERIOD" max_width = 465 default_format = "#high" }
-									text_multi = { text = "[Localize( Concatenate( 'OUMMA_SCENE_', SituationPhase.GetType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 464 }
-								}
+								ignoreinvisible = yes
 								widget = {
-									size = { 320 20 }
-									alwaystransparent = yes
-									icon = {
-										parentanchor = center
-										size = { 320 20 }
-										texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds"
+									name = "oumma_chapter"
+									layoutpolicy_horizontal = expanding
+									size = { 0 94 }
+									background = { using = Background_Area }
+									widget = {
+										size = { 66 70 }
+										parentanchor = left|vcenter
+										position = { 12 0 }
+										visible = "[SituationSubRegion.MakeScope.Var('oumma_coa').IsSet]"
+										datacontext = "[SituationSubRegion.MakeScope.Var('oumma_coa').Title]"
+										coat_of_arms_icon = {
+											parentanchor = center
+											size = { 55 55 }
+											coat_of_arms = "[Title.GetTitleCoA.GetTexture('(int32)124','(int32)124')]"
+											coat_of_arms_slot = "[Title.GetTitleCoA.GetSlot('(int32)124','(int32)124')]"
+											coat_of_arms_mask = "gfx/interface/coat_of_arms/title_mask.dds"
+											coat_of_arms_offset = "[DefaultCoATitleMaskOffset]"
+											coat_of_arms_scale = "[DefaultCoATitleMaskScale]"
+										}
+										icon = { parentanchor = center size = { 62 62 } texture = "gfx/interface/coat_of_arms/title_62.dds" alwaystransparent = yes }
 									}
+									icon = { parentanchor = top|hcenter position = { 0 3 } size = { 62 25 } texture = "gfx/interface/window_legend_chronicle/marginalia_illustration_mena.dds" alwaystransparent = yes }
+									text_single = { parentanchor = center position = { 0 -3 } text = "OUMMA_LEDGER" using = Font_Type_Flavor fontsize = 20 max_width = 345 }
+									text_single = { parentanchor = bottom|hcenter position = { 0 -12 } text = "OUMMA_PERIOD" max_width = 345 using = Font_Size_Small }
+									icon = { parentanchor = right|vcenter position = { -18 0 } size = { 55 55 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+									icon = { parentanchor = right|vcenter position = { -25 0 } size = { 41 41 } texture = "[SituationPhase.GetType.GetIcon]" tooltip = "[SituationPhase.GetType.GetNameNoTooltip]" }
 								}
-								text_single = { text = "OUMMA_ANNALS" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-								text_multi = { text = "OUMMA_NO_HISTORY" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_soc_year1').IsSet )]" }
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year1').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_1" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year2').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_2" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year3').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_3" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year4').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_4" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year5').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_5" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year6').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_6" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year7').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_7" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year8').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_8" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								divider_light = { layoutpolicy_horizontal = expanding }
-								text_single = { text = "OUMMA_RECENT_REGION" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
+								text_single = { text = "OUMMA_RECENT_REGION" using = Font_Type_Flavor fontsize = 19 max_width = 480 }
 								text_multi = { text = "OUMMA_NO_FACTS" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[IsDataModelEmpty( SituationPhase.GetLatestCatalystHistory )]" }
 								vbox = {
 									name = "oumma_regional_records"
 									layoutpolicy_horizontal = expanding
 									datamodel = "[SituationPhase.GetLatestCatalystHistory]"
-									spacing = 4
 									item = {
-										hbox = {
+										widget = {
+											layoutpolicy_horizontal = fixed
+											size = { 498 65 }
 											background = { using = Background_Area }
-											layoutpolicy_horizontal = expanding
-											margin = { 6 6 }
-											spacing = 10
-											vbox = {
-												layoutpolicy_horizontal = expanding
-												text_single = { text = "[SituationCatalystHistory.GetDate.GetStringLong]" max_width = 394 default_format = "#high" }
-												text_multi = { text = "[SituationCatalystHistory.GetCatalystType.GetName]" max_width = 394 layoutpolicy_horizontal = expanding autoresize = yes }
-												text_single = { text = "[SituationCatalystHistory.GetPhase.GetNameNoTooltip]" max_width = 390 using = Font_Size_Small }
-											}
-											text_single = { text = "[SituationCatalystHistory.GetValue|+=]" max_width = 49 using = Font_Type_Flavor fontsize = 19 }
+											icon = { parentanchor = left|vcenter position = { 33 0 } size = { 2 65 } texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.6 alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 10 0 } size = { 48 48 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 16 0 } size = { 36 36 } texture = "[SituationCatalystHistory.GetPhase.GetIcon]" tooltip = "[SituationCatalystHistory.GetPhase.GetNameNoTooltip]" }
+											text_single = { parentanchor = top|left position = { 72 7 } max_width = 355 text = "[SituationCatalystHistory.GetCatalystType.GetNameNoTooltip]" default_format = "#high" tooltip = "[SituationCatalystHistory.GetCatalystType.GetName]" }
+											text_single = { parentanchor = bottom|left position = { 72 -7 } max_width = 358 text = "OUMMA_RECORD_AT" using = Font_Size_Small }
+											text_single = { parentanchor = right|vcenter position = { -14 0 } max_width = 57 text = "[SituationCatalystHistory.GetValue|+=]" using = Font_Type_Flavor fontsize = 19 }
 										}
 									}
+								}
+								widget = {
+									size = { 320 20 }
+									alwaystransparent = yes
+									icon = { parentanchor = center size = { 320 20 } texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds" }
+								}
+								text_single = { text = "OUMMA_ANNALS" using = Font_Type_Flavor fontsize = 19 max_width = 480 }
+								text_single = { text = "OUMMA_NO_HISTORY" max_width = 476 visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_soc_year1').IsSet )]" default_format = "#weak" }
+								widget = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year1').IsSet]"
+									layoutpolicy_horizontal = expanding
+									size = { 0 54 }
+									background = { using = Background_Area }
+									text_single = { parentanchor = left|vcenter position = { 8 0 } text = "OUMMA_YEAR_1" max_width = 55 using = Font_Type_Flavor fontsize = 18 }
+									widget = {
+										size = { 42 42 }
+										parentanchor = left|vcenter
+										position = { 67 0 }
+										icon = { parentanchor = center size = { 42 42 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to1').GetFlagName, 'caliphate' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to1').GetFlagName, 'coexistence' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to1').GetFlagName, 'fragmentation' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to1').GetFlagName, 'sultans' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to1').GetFlagName, 'crisis' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to1').GetFlagName, 'renewal' )]" alwaystransparent = yes }
+									}
+									text_single = { parentanchor = left|vcenter position = { 119 0 } text = "OUMMA_LOG_1" max_width = 371 using = Font_Size_Small tooltip = "OUMMA_LOG_1" }
+								}
+								widget = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year2').IsSet]"
+									layoutpolicy_horizontal = expanding
+									size = { 0 54 }
+									background = { using = Background_Area }
+									text_single = { parentanchor = left|vcenter position = { 8 0 } text = "OUMMA_YEAR_2" max_width = 55 using = Font_Type_Flavor fontsize = 18 }
+									widget = {
+										size = { 42 42 }
+										parentanchor = left|vcenter
+										position = { 67 0 }
+										icon = { parentanchor = center size = { 42 42 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to2').GetFlagName, 'caliphate' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to2').GetFlagName, 'coexistence' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to2').GetFlagName, 'fragmentation' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to2').GetFlagName, 'sultans' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to2').GetFlagName, 'crisis' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to2').GetFlagName, 'renewal' )]" alwaystransparent = yes }
+									}
+									text_single = { parentanchor = left|vcenter position = { 119 0 } text = "OUMMA_LOG_2" max_width = 371 using = Font_Size_Small tooltip = "OUMMA_LOG_2" }
+								}
+								widget = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year3').IsSet]"
+									layoutpolicy_horizontal = expanding
+									size = { 0 54 }
+									background = { using = Background_Area }
+									text_single = { parentanchor = left|vcenter position = { 8 0 } text = "OUMMA_YEAR_3" max_width = 55 using = Font_Type_Flavor fontsize = 18 }
+									widget = {
+										size = { 42 42 }
+										parentanchor = left|vcenter
+										position = { 67 0 }
+										icon = { parentanchor = center size = { 42 42 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to3').GetFlagName, 'caliphate' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to3').GetFlagName, 'coexistence' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to3').GetFlagName, 'fragmentation' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to3').GetFlagName, 'sultans' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to3').GetFlagName, 'crisis' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to3').GetFlagName, 'renewal' )]" alwaystransparent = yes }
+									}
+									text_single = { parentanchor = left|vcenter position = { 119 0 } text = "OUMMA_LOG_3" max_width = 371 using = Font_Size_Small tooltip = "OUMMA_LOG_3" }
+								}
+								widget = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year4').IsSet]"
+									layoutpolicy_horizontal = expanding
+									size = { 0 54 }
+									background = { using = Background_Area }
+									text_single = { parentanchor = left|vcenter position = { 8 0 } text = "OUMMA_YEAR_4" max_width = 55 using = Font_Type_Flavor fontsize = 18 }
+									widget = {
+										size = { 42 42 }
+										parentanchor = left|vcenter
+										position = { 67 0 }
+										icon = { parentanchor = center size = { 42 42 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to4').GetFlagName, 'caliphate' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to4').GetFlagName, 'coexistence' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to4').GetFlagName, 'fragmentation' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to4').GetFlagName, 'sultans' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to4').GetFlagName, 'crisis' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to4').GetFlagName, 'renewal' )]" alwaystransparent = yes }
+									}
+									text_single = { parentanchor = left|vcenter position = { 119 0 } text = "OUMMA_LOG_4" max_width = 371 using = Font_Size_Small tooltip = "OUMMA_LOG_4" }
+								}
+								widget = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year5').IsSet]"
+									layoutpolicy_horizontal = expanding
+									size = { 0 54 }
+									background = { using = Background_Area }
+									text_single = { parentanchor = left|vcenter position = { 8 0 } text = "OUMMA_YEAR_5" max_width = 55 using = Font_Type_Flavor fontsize = 18 }
+									widget = {
+										size = { 42 42 }
+										parentanchor = left|vcenter
+										position = { 67 0 }
+										icon = { parentanchor = center size = { 42 42 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to5').GetFlagName, 'caliphate' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to5').GetFlagName, 'coexistence' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to5').GetFlagName, 'fragmentation' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to5').GetFlagName, 'sultans' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to5').GetFlagName, 'crisis' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to5').GetFlagName, 'renewal' )]" alwaystransparent = yes }
+									}
+									text_single = { parentanchor = left|vcenter position = { 119 0 } text = "OUMMA_LOG_5" max_width = 371 using = Font_Size_Small tooltip = "OUMMA_LOG_5" }
+								}
+								widget = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year6').IsSet]"
+									layoutpolicy_horizontal = expanding
+									size = { 0 54 }
+									background = { using = Background_Area }
+									text_single = { parentanchor = left|vcenter position = { 8 0 } text = "OUMMA_YEAR_6" max_width = 55 using = Font_Type_Flavor fontsize = 18 }
+									widget = {
+										size = { 42 42 }
+										parentanchor = left|vcenter
+										position = { 67 0 }
+										icon = { parentanchor = center size = { 42 42 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to6').GetFlagName, 'caliphate' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to6').GetFlagName, 'coexistence' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to6').GetFlagName, 'fragmentation' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to6').GetFlagName, 'sultans' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to6').GetFlagName, 'crisis' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to6').GetFlagName, 'renewal' )]" alwaystransparent = yes }
+									}
+									text_single = { parentanchor = left|vcenter position = { 119 0 } text = "OUMMA_LOG_6" max_width = 371 using = Font_Size_Small tooltip = "OUMMA_LOG_6" }
+								}
+								widget = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year7').IsSet]"
+									layoutpolicy_horizontal = expanding
+									size = { 0 54 }
+									background = { using = Background_Area }
+									text_single = { parentanchor = left|vcenter position = { 8 0 } text = "OUMMA_YEAR_7" max_width = 55 using = Font_Type_Flavor fontsize = 18 }
+									widget = {
+										size = { 42 42 }
+										parentanchor = left|vcenter
+										position = { 67 0 }
+										icon = { parentanchor = center size = { 42 42 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to7').GetFlagName, 'caliphate' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to7').GetFlagName, 'coexistence' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to7').GetFlagName, 'fragmentation' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to7').GetFlagName, 'sultans' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to7').GetFlagName, 'crisis' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to7').GetFlagName, 'renewal' )]" alwaystransparent = yes }
+									}
+									text_single = { parentanchor = left|vcenter position = { 119 0 } text = "OUMMA_LOG_7" max_width = 371 using = Font_Size_Small tooltip = "OUMMA_LOG_7" }
+								}
+								widget = {
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year8').IsSet]"
+									layoutpolicy_horizontal = expanding
+									size = { 0 54 }
+									background = { using = Background_Area }
+									text_single = { parentanchor = left|vcenter position = { 8 0 } text = "OUMMA_YEAR_8" max_width = 55 using = Font_Type_Flavor fontsize = 18 }
+									widget = {
+										size = { 42 42 }
+										parentanchor = left|vcenter
+										position = { 67 0 }
+										icon = { parentanchor = center size = { 42 42 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to8').GetFlagName, 'caliphate' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to8').GetFlagName, 'coexistence' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to8').GetFlagName, 'fragmentation' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to8').GetFlagName, 'sultans' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to8').GetFlagName, 'crisis' )]" alwaystransparent = yes }
+										icon = { parentanchor = center size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds" visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_soc_to8').GetFlagName, 'renewal' )]" alwaystransparent = yes }
+									}
+									text_single = { parentanchor = left|vcenter position = { 119 0 } text = "OUMMA_LOG_8" max_width = 371 using = Font_Size_Small tooltip = "OUMMA_LOG_8" }
 								}
 							}
 							### ONGLET FRONT : indicateurs puis actions ###
@@ -992,10 +1133,10 @@ window = {
 											alwaystransparent = yes
 										}
 										icon = {
-											texture = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+											texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds"
 											parentanchor = top|left
-											position = { 20 28 }
-											size = { 30 30 }
+											position = { 17 25 }
+											size = { 34 34 }
 											alwaystransparent = yes
 										}
 										text_single = {
@@ -1009,14 +1150,14 @@ window = {
 										}
 										widget = {
 											name = "oumma_column_cohesion"
-											size = { 34 102 }
+											size = { 44 102 }
 											parentanchor = top|hcenter
 											position = { 0 60 }
 											alwaystransparent = yes
-											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.68 }
+											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.86 }
 											vbox = {
 												parentanchor = center
-												size = { 32 100 }
+												size = { 42 100 }
 												ignoreinvisible = yes
 												alwaystransparent = yes
 												vbox = {
@@ -1032,20 +1173,22 @@ window = {
 													layoutstretchfactor_vertical = "[FixedPointToInt( SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue )]"
 													visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue, '(CFixedPoint)0' )]"
 													background = { texture = "gfx/interface/progressbars/progress_blue.dds" }
-													background = { texture = "gfx/interface/progressbars/progress_standard_vertical.dds" alpha = 0.24 }
+													background = { texture = "gfx/interface/progressbars/progress_standard_vertical.dds" alpha = 0.14 }
 												}
 											}
-											icon = { parentanchor = top|left position = { 0 26 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 0 51 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 0 76 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
+											icon = { texture = "gfx/interface/colors/gold.dds" parentanchor = left|vcenter size = { 1 100 } alpha = 0.7 alwaystransparent = yes }
+											icon = { texture = "gfx/interface/colors/gold.dds" parentanchor = right|vcenter size = { 1 100 } alpha = 0.7 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 26 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 51 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 76 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 										}
 										text_single = {
 											parentanchor = bottom|hcenter
-											position = { 0 -5 }
+											position = { 0 -4 }
 											text = "OUMMA_CHANGE_cohesion"
 											visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]"
 											max_width = 111
-											fontsize = 14
+											fontsize = 16
 											alwaystransparent = yes
 										}
 									}
@@ -1064,10 +1207,10 @@ window = {
 											alwaystransparent = yes
 										}
 										icon = {
-											texture = "gfx/interface/icons/situations/situation_modifier_character.dds"
+											texture = "gfx/interface/icons/kingdom_crown.dds"
 											parentanchor = top|left
-											position = { 20 28 }
-											size = { 30 30 }
+											position = { 17 25 }
+											size = { 34 34 }
 											alwaystransparent = yes
 										}
 										text_single = {
@@ -1081,14 +1224,14 @@ window = {
 										}
 										widget = {
 											name = "oumma_column_authority"
-											size = { 34 102 }
+											size = { 44 102 }
 											parentanchor = top|hcenter
 											position = { 0 60 }
 											alwaystransparent = yes
-											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.68 }
+											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.86 }
 											vbox = {
 												parentanchor = center
-												size = { 32 100 }
+												size = { 42 100 }
 												ignoreinvisible = yes
 												alwaystransparent = yes
 												vbox = {
@@ -1104,20 +1247,22 @@ window = {
 													layoutstretchfactor_vertical = "[FixedPointToInt( SituationSubRegion.MakeScope.Var('oumma_authority').GetValue )]"
 													visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_authority').GetValue, '(CFixedPoint)0' )]"
 													background = { texture = "gfx/interface/progressbars/progress_purple.dds" }
-													background = { texture = "gfx/interface/progressbars/progress_standard_vertical.dds" alpha = 0.24 }
+													background = { texture = "gfx/interface/progressbars/progress_standard_vertical.dds" alpha = 0.14 }
 												}
 											}
-											icon = { parentanchor = top|left position = { 0 26 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 0 51 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 0 76 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
+											icon = { texture = "gfx/interface/colors/gold.dds" parentanchor = left|vcenter size = { 1 100 } alpha = 0.7 alwaystransparent = yes }
+											icon = { texture = "gfx/interface/colors/gold.dds" parentanchor = right|vcenter size = { 1 100 } alpha = 0.7 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 26 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 51 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 76 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 										}
 										text_single = {
 											parentanchor = bottom|hcenter
-											position = { 0 -5 }
+											position = { 0 -4 }
 											text = "OUMMA_CHANGE_authority"
 											visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]"
 											max_width = 111
-											fontsize = 14
+											fontsize = 16
 											alwaystransparent = yes
 										}
 									}
@@ -1136,10 +1281,10 @@ window = {
 											alwaystransparent = yes
 										}
 										icon = {
-											texture = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
+											texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds"
 											parentanchor = top|left
-											position = { 20 28 }
-											size = { 30 30 }
+											position = { 17 25 }
+											size = { 34 34 }
 											alwaystransparent = yes
 										}
 										text_single = {
@@ -1153,14 +1298,14 @@ window = {
 										}
 										widget = {
 											name = "oumma_column_prosperity"
-											size = { 34 102 }
+											size = { 44 102 }
 											parentanchor = top|hcenter
 											position = { 0 60 }
 											alwaystransparent = yes
-											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.68 }
+											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.86 }
 											vbox = {
 												parentanchor = center
-												size = { 32 100 }
+												size = { 42 100 }
 												ignoreinvisible = yes
 												alwaystransparent = yes
 												vbox = {
@@ -1176,20 +1321,22 @@ window = {
 													layoutstretchfactor_vertical = "[FixedPointToInt( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue )]"
 													visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)0' )]"
 													background = { texture = "gfx/interface/progressbars/progress_green.dds" }
-													background = { texture = "gfx/interface/progressbars/progress_standard_vertical.dds" alpha = 0.24 }
+													background = { texture = "gfx/interface/progressbars/progress_standard_vertical.dds" alpha = 0.14 }
 												}
 											}
-											icon = { parentanchor = top|left position = { 0 26 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 0 51 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 0 76 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
+											icon = { texture = "gfx/interface/colors/gold.dds" parentanchor = left|vcenter size = { 1 100 } alpha = 0.7 alwaystransparent = yes }
+											icon = { texture = "gfx/interface/colors/gold.dds" parentanchor = right|vcenter size = { 1 100 } alpha = 0.7 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 26 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 51 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 76 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 										}
 										text_single = {
 											parentanchor = bottom|hcenter
-											position = { 0 -5 }
+											position = { 0 -4 }
 											text = "OUMMA_CHANGE_prosperity"
 											visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]"
 											max_width = 111
-											fontsize = 14
+											fontsize = 16
 											alwaystransparent = yes
 										}
 									}
@@ -1208,10 +1355,10 @@ window = {
 											alwaystransparent = yes
 										}
 										icon = {
-											texture = "gfx/interface/icons/situations/situation_modifier_military.dds"
+											texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds"
 											parentanchor = top|left
-											position = { 20 28 }
-											size = { 30 30 }
+											position = { 17 25 }
+											size = { 34 34 }
 											alwaystransparent = yes
 										}
 										text_single = {
@@ -1225,14 +1372,14 @@ window = {
 										}
 										widget = {
 											name = "oumma_column_pressure"
-											size = { 34 102 }
+											size = { 44 102 }
 											parentanchor = top|hcenter
 											position = { 0 60 }
 											alwaystransparent = yes
-											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.68 }
+											background = { texture = "gfx/interface/colors/gold_darker.dds" alpha = 0.86 }
 											vbox = {
 												parentanchor = center
-												size = { 32 100 }
+												size = { 42 100 }
 												ignoreinvisible = yes
 												alwaystransparent = yes
 												vbox = {
@@ -1248,20 +1395,22 @@ window = {
 													layoutstretchfactor_vertical = "[FixedPointToInt( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue )]"
 													visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)0' )]"
 													background = { texture = "gfx/interface/progressbars/progress_red.dds" }
-													background = { texture = "gfx/interface/progressbars/progress_standard_vertical.dds" alpha = 0.24 }
+													background = { texture = "gfx/interface/progressbars/progress_standard_vertical.dds" alpha = 0.14 }
 												}
 											}
-											icon = { parentanchor = top|left position = { 0 26 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 0 51 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 0 76 } size = { 34 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.55 alwaystransparent = yes }
+											icon = { texture = "gfx/interface/colors/gold.dds" parentanchor = left|vcenter size = { 1 100 } alpha = 0.7 alwaystransparent = yes }
+											icon = { texture = "gfx/interface/colors/gold.dds" parentanchor = right|vcenter size = { 1 100 } alpha = 0.7 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 26 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 51 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 0 76 } size = { 44 1 } texture = "gfx/interface/colors/gold.dds" alpha = 0.67 alwaystransparent = yes }
 										}
 										text_single = {
 											parentanchor = bottom|hcenter
-											position = { 0 -5 }
+											position = { 0 -4 }
 											text = "OUMMA_CHANGE_pressure"
 											visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]"
 											max_width = 111
-											fontsize = 14
+											fontsize = 16
 											alwaystransparent = yes
 										}
 									}
@@ -1296,10 +1445,10 @@ window = {
 												texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds"
 												alwaystransparent = yes
 											}
-											icon = { parentanchor = top|left position = { 14 13 } size = { 32 32 } texture = "gfx/interface/icons/situations/situation_modifier_character.dds" visible = "[EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)0' )]" alpha = 1 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 14 13 } size = { 32 32 } texture = "gfx/interface/icons/situations/situation_modifier_diplomacy.dds" visible = "[EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)1' )]" alpha = 1 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 14 13 } size = { 32 32 } texture = "gfx/interface/icons/situations/situation_modifier_military.dds" visible = "[EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)2' )]" alpha = 1 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 14 13 } size = { 32 32 } texture = "gfx/interface/icons/situations/situation_modifier_faith.dds" visible = "[EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)3' )]" alpha = 1 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 14 13 } size = { 32 32 } texture = "gfx/interface/icons/icon_time.dds" visible = "[EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)0' )]" alpha = 1 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 14 13 } size = { 32 32 } texture = "gfx/interface/icons/currencies/house_unity/friendly.dds" visible = "[EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)1' )]" alpha = 1 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 14 13 } size = { 32 32 } texture = "gfx/interface/icons/currencies/house_unity/divided.dds" visible = "[EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)2' )]" alpha = 1 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 14 13 } size = { 32 32 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" visible = "[EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)3' )]" alpha = 1 alwaystransparent = yes }
 											icon = { parentanchor = top|left position = { 14 13 } size = { 32 32 } texture = "gfx/interface/icons/icon_skills.dds" visible = "[EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)4' )]" framesize = { 60 60 } frame = 1 alpha = 1 alwaystransparent = yes }
 											icon = { parentanchor = top|left position = { 14 13 } size = { 32 32 } texture = "gfx/interface/icons/icon_skills.dds" visible = "[EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)5' )]" framesize = { 60 60 } frame = 2 alpha = 1 alwaystransparent = yes }
 											icon = { parentanchor = top|left position = { 14 13 } size = { 32 32 } texture = "gfx/interface/icons/icon_skills.dds" visible = "[EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)6' )]" framesize = { 60 60 } frame = 3 alpha = 1 alwaystransparent = yes }
@@ -1323,17 +1472,17 @@ window = {
 												alwaystransparent = yes
 											}
 											icon = { parentanchor = top|left position = { 409 12 } size = { 34 34 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alpha = 1 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 415 18 } size = { 22 22 } texture = "gfx/interface/icons/situations/situation_modifier_faith.dds" visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)0' )]" alpha = 1 alwaystransparent = yes }
 											icon = { parentanchor = top|left position = { 409 12 } size = { 34 34 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alpha = 1 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 415 18 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)0' )]" alpha = 1 alwaystransparent = yes }
 											icon = { parentanchor = top|left position = { 450 12 } size = { 34 34 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alpha = 1 alwaystransparent = yes }
-											icon = { parentanchor = top|left position = { 456 18 } size = { 22 22 } texture = "gfx/interface/icons/situations/situation_modifier_faith.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)0' ), EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, SituationSubRegion.MakeScope.Var('oumma_soc_state').GetValue ) )]" alpha = 1 alwaystransparent = yes }
 											icon = { parentanchor = top|left position = { 450 12 } size = { 34 34 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alpha = 1 alwaystransparent = yes }
+											icon = { parentanchor = top|left position = { 456 18 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, '(CFixedPoint)0' ), EqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_candidate').GetValue, SituationSubRegion.MakeScope.Var('oumma_soc_state').GetValue ) )]" alpha = 1 alwaystransparent = yes }
 										}
 										hbox = {
 											spacing = 6
 											widget = {
 												name = "oumma_skill_d"
-												size = { 94 86 }
+												size = { 94 96 }
 												tooltip = "OUMMA_SKILL_TT_d"
 												using = tooltip_ne
 												background = { using = Background_Area }
@@ -1342,15 +1491,15 @@ window = {
 													framesize = { 60 60 }
 													frame = 1
 													parentanchor = top|left
-													position = { 9 6 }
-													size = { 30 30 }
+													position = { 7 5 }
+													size = { 34 34 }
 													alwaystransparent = yes
 												}
 												text_single = {
 													visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_d').GetValue, '(CFixedPoint)0' )]"
 													text = "[SituationSubRegion.MakeScope.Var('oumma_soc_d').GetValue|1]"
 													parentanchor = top|right
-													position = { -8 9 }
+													position = { -7 10 }
 													max_width = 45
 													using = Font_Type_Flavor
 													fontsize = 18
@@ -1359,34 +1508,34 @@ window = {
 												text_single = {
 													text = "OUMMA_SKILL_d"
 													parentanchor = top|hcenter
-													position = { 0 35 }
+													position = { 0 40 }
 													max_width = 91
 													fontsize = 14
 													alwaystransparent = yes
 												}
-												icon = { parentanchor = top|left position = { 8 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 8 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_d').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_d').GetValue, '(CFixedPoint)0' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 24 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 24 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_d').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_d').GetValue, '(CFixedPoint)4' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 40 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 40 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_d').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_d').GetValue, '(CFixedPoint)8' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 56 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 56 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_d').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_d').GetValue, '(CFixedPoint)12' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 72 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 72 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_d').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_d').GetValue, '(CFixedPoint)16' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 8 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 8 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_d').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_d').GetValue, '(CFixedPoint)0' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 24 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 24 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_d').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_d').GetValue, '(CFixedPoint)4' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 40 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 40 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_d').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_d').GetValue, '(CFixedPoint)8' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 56 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 56 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_d').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_d').GetValue, '(CFixedPoint)12' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 72 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 72 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_d').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_d').GetValue, '(CFixedPoint)16' ) )]" alpha = 1 alwaystransparent = yes }
 												text_single = {
 													text = "OUMMA_GRADE_d"
 													parentanchor = bottom|hcenter
-													position = { 0 -3 }
+													position = { 0 -4 }
 													max_width = 91
-													fontsize = 13
+													fontsize = 14
 													default_format = "#high"
 													alwaystransparent = yes
 												}
 											}
 											widget = {
 												name = "oumma_skill_m"
-												size = { 94 86 }
+												size = { 94 96 }
 												tooltip = "OUMMA_SKILL_TT_m"
 												using = tooltip_ne
 												background = { using = Background_Area }
@@ -1395,15 +1544,15 @@ window = {
 													framesize = { 60 60 }
 													frame = 2
 													parentanchor = top|left
-													position = { 9 6 }
-													size = { 30 30 }
+													position = { 7 5 }
+													size = { 34 34 }
 													alwaystransparent = yes
 												}
 												text_single = {
 													visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_m').GetValue, '(CFixedPoint)0' )]"
 													text = "[SituationSubRegion.MakeScope.Var('oumma_soc_m').GetValue|1]"
 													parentanchor = top|right
-													position = { -8 9 }
+													position = { -7 10 }
 													max_width = 45
 													using = Font_Type_Flavor
 													fontsize = 18
@@ -1412,34 +1561,34 @@ window = {
 												text_single = {
 													text = "OUMMA_SKILL_m"
 													parentanchor = top|hcenter
-													position = { 0 35 }
+													position = { 0 40 }
 													max_width = 91
 													fontsize = 14
 													alwaystransparent = yes
 												}
-												icon = { parentanchor = top|left position = { 8 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 8 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_m').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_m').GetValue, '(CFixedPoint)0' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 24 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 24 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_m').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_m').GetValue, '(CFixedPoint)4' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 40 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 40 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_m').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_m').GetValue, '(CFixedPoint)8' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 56 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 56 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_m').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_m').GetValue, '(CFixedPoint)12' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 72 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 72 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_m').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_m').GetValue, '(CFixedPoint)16' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 8 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 8 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_m').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_m').GetValue, '(CFixedPoint)0' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 24 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 24 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_m').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_m').GetValue, '(CFixedPoint)4' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 40 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 40 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_m').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_m').GetValue, '(CFixedPoint)8' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 56 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 56 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_m').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_m').GetValue, '(CFixedPoint)12' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 72 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 72 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_m').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_m').GetValue, '(CFixedPoint)16' ) )]" alpha = 1 alwaystransparent = yes }
 												text_single = {
 													text = "OUMMA_GRADE_m"
 													parentanchor = bottom|hcenter
-													position = { 0 -3 }
+													position = { 0 -4 }
 													max_width = 91
-													fontsize = 13
+													fontsize = 14
 													default_format = "#high"
 													alwaystransparent = yes
 												}
 											}
 											widget = {
 												name = "oumma_skill_i"
-												size = { 94 86 }
+												size = { 94 96 }
 												tooltip = "OUMMA_SKILL_TT_i"
 												using = tooltip_ne
 												background = { using = Background_Area }
@@ -1448,15 +1597,15 @@ window = {
 													framesize = { 60 60 }
 													frame = 3
 													parentanchor = top|left
-													position = { 9 6 }
-													size = { 30 30 }
+													position = { 7 5 }
+													size = { 34 34 }
 													alwaystransparent = yes
 												}
 												text_single = {
 													visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_i').GetValue, '(CFixedPoint)0' )]"
 													text = "[SituationSubRegion.MakeScope.Var('oumma_soc_i').GetValue|1]"
 													parentanchor = top|right
-													position = { -8 9 }
+													position = { -7 10 }
 													max_width = 45
 													using = Font_Type_Flavor
 													fontsize = 18
@@ -1465,34 +1614,34 @@ window = {
 												text_single = {
 													text = "OUMMA_SKILL_i"
 													parentanchor = top|hcenter
-													position = { 0 35 }
+													position = { 0 40 }
 													max_width = 91
 													fontsize = 14
 													alwaystransparent = yes
 												}
-												icon = { parentanchor = top|left position = { 8 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 8 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_i').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_i').GetValue, '(CFixedPoint)0' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 24 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 24 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_i').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_i').GetValue, '(CFixedPoint)4' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 40 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 40 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_i').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_i').GetValue, '(CFixedPoint)8' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 56 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 56 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_i').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_i').GetValue, '(CFixedPoint)12' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 72 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 72 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_i').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_i').GetValue, '(CFixedPoint)16' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 8 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 8 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_i').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_i').GetValue, '(CFixedPoint)0' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 24 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 24 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_i').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_i').GetValue, '(CFixedPoint)4' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 40 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 40 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_i').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_i').GetValue, '(CFixedPoint)8' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 56 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 56 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_i').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_i').GetValue, '(CFixedPoint)12' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 72 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 72 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_i').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_i').GetValue, '(CFixedPoint)16' ) )]" alpha = 1 alwaystransparent = yes }
 												text_single = {
 													text = "OUMMA_GRADE_i"
 													parentanchor = bottom|hcenter
-													position = { 0 -3 }
+													position = { 0 -4 }
 													max_width = 91
-													fontsize = 13
+													fontsize = 14
 													default_format = "#high"
 													alwaystransparent = yes
 												}
 											}
 											widget = {
 												name = "oumma_skill_r"
-												size = { 94 86 }
+												size = { 94 96 }
 												tooltip = "OUMMA_SKILL_TT_r"
 												using = tooltip_ne
 												background = { using = Background_Area }
@@ -1501,15 +1650,15 @@ window = {
 													framesize = { 60 60 }
 													frame = 4
 													parentanchor = top|left
-													position = { 9 6 }
-													size = { 30 30 }
+													position = { 7 5 }
+													size = { 34 34 }
 													alwaystransparent = yes
 												}
 												text_single = {
 													visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_r').GetValue, '(CFixedPoint)0' )]"
 													text = "[SituationSubRegion.MakeScope.Var('oumma_soc_r').GetValue|1]"
 													parentanchor = top|right
-													position = { -8 9 }
+													position = { -7 10 }
 													max_width = 45
 													using = Font_Type_Flavor
 													fontsize = 18
@@ -1518,34 +1667,34 @@ window = {
 												text_single = {
 													text = "OUMMA_SKILL_r"
 													parentanchor = top|hcenter
-													position = { 0 35 }
+													position = { 0 40 }
 													max_width = 91
 													fontsize = 14
 													alwaystransparent = yes
 												}
-												icon = { parentanchor = top|left position = { 8 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 8 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_r').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_r').GetValue, '(CFixedPoint)0' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 24 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 24 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_r').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_r').GetValue, '(CFixedPoint)4' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 40 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 40 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_r').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_r').GetValue, '(CFixedPoint)8' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 56 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 56 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_r').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_r').GetValue, '(CFixedPoint)12' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 72 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 72 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_r').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_r').GetValue, '(CFixedPoint)16' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 8 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 8 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_r').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_r').GetValue, '(CFixedPoint)0' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 24 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 24 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_r').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_r').GetValue, '(CFixedPoint)4' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 40 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 40 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_r').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_r').GetValue, '(CFixedPoint)8' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 56 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 56 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_r').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_r').GetValue, '(CFixedPoint)12' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 72 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 72 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_r').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_r').GetValue, '(CFixedPoint)16' ) )]" alpha = 1 alwaystransparent = yes }
 												text_single = {
 													text = "OUMMA_GRADE_r"
 													parentanchor = bottom|hcenter
-													position = { 0 -3 }
+													position = { 0 -4 }
 													max_width = 91
-													fontsize = 13
+													fontsize = 14
 													default_format = "#high"
 													alwaystransparent = yes
 												}
 											}
 											widget = {
 												name = "oumma_skill_e"
-												size = { 94 86 }
+												size = { 94 96 }
 												tooltip = "OUMMA_SKILL_TT_e"
 												using = tooltip_ne
 												background = { using = Background_Area }
@@ -1554,15 +1703,15 @@ window = {
 													framesize = { 60 60 }
 													frame = 5
 													parentanchor = top|left
-													position = { 9 6 }
-													size = { 30 30 }
+													position = { 7 5 }
+													size = { 34 34 }
 													alwaystransparent = yes
 												}
 												text_single = {
 													visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_e').GetValue, '(CFixedPoint)0' )]"
 													text = "[SituationSubRegion.MakeScope.Var('oumma_soc_e').GetValue|1]"
 													parentanchor = top|right
-													position = { -8 9 }
+													position = { -7 10 }
 													max_width = 45
 													using = Font_Type_Flavor
 													fontsize = 18
@@ -1571,27 +1720,27 @@ window = {
 												text_single = {
 													text = "OUMMA_SKILL_e"
 													parentanchor = top|hcenter
-													position = { 0 35 }
+													position = { 0 40 }
 													max_width = 91
 													fontsize = 14
 													alwaystransparent = yes
 												}
-												icon = { parentanchor = top|left position = { 8 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 8 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_e').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_e').GetValue, '(CFixedPoint)0' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 24 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 24 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_e').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_e').GetValue, '(CFixedPoint)4' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 40 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 40 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_e').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_e').GetValue, '(CFixedPoint)8' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 56 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 56 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_e').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_e').GetValue, '(CFixedPoint)12' ) )]" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 72 56 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
-												icon = { parentanchor = top|left position = { 72 56 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_e').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_e').GetValue, '(CFixedPoint)16' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 8 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 8 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_e').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_e').GetValue, '(CFixedPoint)0' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 24 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 24 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_e').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_e').GetValue, '(CFixedPoint)4' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 40 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 40 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_e').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_e').GetValue, '(CFixedPoint)8' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 56 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 56 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_e').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_e').GetValue, '(CFixedPoint)12' ) )]" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 72 65 } size = { 14 5 } texture = "gfx/interface/colors/black.dds" alpha = 1 alwaystransparent = yes }
+												icon = { parentanchor = top|left position = { 72 65 } size = { 14 5 } texture = "gfx/interface/colors/gold.dds" visible = "[And( GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_e').GetValue, '(CFixedPoint)0' ), GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_e').GetValue, '(CFixedPoint)16' ) )]" alpha = 1 alwaystransparent = yes }
 												text_single = {
 													text = "OUMMA_GRADE_e"
 													parentanchor = bottom|hcenter
-													position = { 0 -3 }
+													position = { 0 -4 }
 													max_width = 91
-													fontsize = 13
+													fontsize = 14
 													default_format = "#high"
 													alwaystransparent = yes
 												}
@@ -1650,6 +1799,7 @@ window = {
 											}
 											alwaystransparent = yes
 										}
+										icon = { parentanchor = top|left position = { 111 79 } size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds" tooltip = "OUMMA_UI_AIM_legitimists" }
 										portrait_head_small = {
 											parentanchor = left|vcenter
 											position = { 12 0 }
@@ -1681,9 +1831,9 @@ window = {
 										}
 										text_single = {
 											parentanchor = top|left
-											position = { 112 85 }
-											text = "OUMMA_UI_AIM_legitimists"
-											max_width = 374
+											position = { 147 85 }
+											text = "OUMMA_GOAL_legitimists"
+											max_width = 328
 										}
 									}
 									vbox = {
@@ -1696,7 +1846,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											text_single = { text = "OUMMA_WEIGHT_legitimists" default_format = "#high" max_width = 240 }
 											expand = {}
-											text_single = { text = "OUMMA_SHIFT_legitimists" max_width = 211 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
+											text_single = { text = "OUMMA_SHIFT_legitimists" tooltip = "OUMMA_SHIFT_TT" max_width = 211 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
 										}
 										progressbar_standard = {
 											layoutpolicy_horizontal = expanding
@@ -1710,10 +1860,30 @@ window = {
 											}
 										}
 									}
-									text_multi = { text = "OUMMA_STORY_legitimists" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486 }
+									text_multi = { text = "OUMMA_STORY_legitimists" tooltip = "OUMMA_MV_TT_legitimists" autoresize = yes layoutpolicy_horizontal = expanding max_width = 474 align = center|nobaseline }
 									divider_light = { layoutpolicy_horizontal = expanding }
 									text_single = { text = "OUMMA_CONTRIBUTION" using = Font_Type_Flavor fontsize = 18 max_width = 480 tooltip = "OUMMA_INFLUENCE_legitimists" }
-									text_single = { text = "OUMMA_PUSH_legitimists" max_width = 482 tooltip = "OUMMA_INFLUENCE_legitimists" }
+									hbox = {
+										spacing = 10
+										widget = {
+											size = { 212 54 }
+											tooltip = "OUMMA_INFLUENCE_legitimists"
+											background = { using = Background_Area }
+											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
+											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_authority" using = Font_Size_Small alwaystransparent = yes }
+											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_legitimists_authority" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
+										}
+										widget = {
+											size = { 212 54 }
+											tooltip = "OUMMA_INFLUENCE_legitimists"
+											background = { using = Background_Area }
+											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
+											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_cohesion" using = Font_Size_Small alwaystransparent = yes }
+											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_legitimists_cohesion" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
+										}
+									}
 									hbox = {
 										visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_legitimists_1').IsSet]"
 										spacing = 12
@@ -1750,6 +1920,7 @@ window = {
 											}
 											alwaystransparent = yes
 										}
+										icon = { parentanchor = top|left position = { 111 79 } size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds" tooltip = "OUMMA_UI_AIM_emirs" }
 										portrait_head_small = {
 											parentanchor = left|vcenter
 											position = { 12 0 }
@@ -1781,9 +1952,9 @@ window = {
 										}
 										text_single = {
 											parentanchor = top|left
-											position = { 112 85 }
-											text = "OUMMA_UI_AIM_emirs"
-											max_width = 374
+											position = { 147 85 }
+											text = "OUMMA_GOAL_emirs"
+											max_width = 328
 										}
 									}
 									vbox = {
@@ -1796,7 +1967,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											text_single = { text = "OUMMA_WEIGHT_emirs" default_format = "#high" max_width = 240 }
 											expand = {}
-											text_single = { text = "OUMMA_SHIFT_emirs" max_width = 211 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
+											text_single = { text = "OUMMA_SHIFT_emirs" tooltip = "OUMMA_SHIFT_TT" max_width = 211 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
 										}
 										progressbar_standard = {
 											layoutpolicy_horizontal = expanding
@@ -1810,10 +1981,21 @@ window = {
 											}
 										}
 									}
-									text_multi = { text = "OUMMA_STORY_emirs" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486 }
+									text_multi = { text = "OUMMA_STORY_emirs" tooltip = "OUMMA_MV_TT_emirs" autoresize = yes layoutpolicy_horizontal = expanding max_width = 474 align = center|nobaseline }
 									divider_light = { layoutpolicy_horizontal = expanding }
 									text_single = { text = "OUMMA_CONTRIBUTION" using = Font_Type_Flavor fontsize = 18 max_width = 480 tooltip = "OUMMA_INFLUENCE_emirs" }
-									text_single = { text = "OUMMA_PUSH_emirs" max_width = 482 tooltip = "OUMMA_INFLUENCE_emirs" }
+									hbox = {
+										spacing = 10
+										widget = {
+											size = { 212 54 }
+											tooltip = "OUMMA_INFLUENCE_emirs"
+											background = { using = Background_Area }
+											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
+											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_cohesion" using = Font_Size_Small alwaystransparent = yes }
+											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_emirs_cohesion" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
+										}
+									}
 									hbox = {
 										visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_emirs_1').IsSet]"
 										spacing = 12
@@ -1850,6 +2032,7 @@ window = {
 											}
 											alwaystransparent = yes
 										}
+										icon = { parentanchor = top|left position = { 111 79 } size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds" tooltip = "OUMMA_UI_AIM_ghazis" }
 										portrait_head_small = {
 											parentanchor = left|vcenter
 											position = { 12 0 }
@@ -1881,9 +2064,9 @@ window = {
 										}
 										text_single = {
 											parentanchor = top|left
-											position = { 112 85 }
-											text = "OUMMA_UI_AIM_ghazis"
-											max_width = 374
+											position = { 147 85 }
+											text = "OUMMA_GOAL_ghazis"
+											max_width = 328
 										}
 									}
 									vbox = {
@@ -1896,7 +2079,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											text_single = { text = "OUMMA_WEIGHT_ghazis" default_format = "#high" max_width = 240 }
 											expand = {}
-											text_single = { text = "OUMMA_SHIFT_ghazis" max_width = 211 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
+											text_single = { text = "OUMMA_SHIFT_ghazis" tooltip = "OUMMA_SHIFT_TT" max_width = 211 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
 										}
 										progressbar_standard = {
 											layoutpolicy_horizontal = expanding
@@ -1910,10 +2093,21 @@ window = {
 											}
 										}
 									}
-									text_multi = { text = "OUMMA_STORY_ghazis" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486 }
+									text_multi = { text = "OUMMA_STORY_ghazis" tooltip = "OUMMA_MV_TT_ghazis" autoresize = yes layoutpolicy_horizontal = expanding max_width = 474 align = center|nobaseline }
 									divider_light = { layoutpolicy_horizontal = expanding }
 									text_single = { text = "OUMMA_CONTRIBUTION" using = Font_Type_Flavor fontsize = 18 max_width = 480 tooltip = "OUMMA_INFLUENCE_ghazis" }
-									text_single = { text = "OUMMA_PUSH_ghazis" max_width = 482 tooltip = "OUMMA_INFLUENCE_ghazis" }
+									hbox = {
+										spacing = 10
+										widget = {
+											size = { 212 54 }
+											tooltip = "OUMMA_INFLUENCE_ghazis"
+											background = { using = Background_Area }
+											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_pressure" using = Font_Size_Small alwaystransparent = yes }
+											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_ghazis_pressure" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
+										}
+									}
 									hbox = {
 										visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ghazis_1').IsSet]"
 										spacing = 12
@@ -1950,6 +2144,7 @@ window = {
 											}
 											alwaystransparent = yes
 										}
+										icon = { parentanchor = top|left position = { 111 79 } size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds" tooltip = "OUMMA_UI_AIM_ulema" }
 										portrait_head_small = {
 											parentanchor = left|vcenter
 											position = { 12 0 }
@@ -1981,9 +2176,9 @@ window = {
 										}
 										text_single = {
 											parentanchor = top|left
-											position = { 112 85 }
-											text = "OUMMA_UI_AIM_ulema"
-											max_width = 374
+											position = { 147 85 }
+											text = "OUMMA_GOAL_ulema"
+											max_width = 328
 										}
 									}
 									vbox = {
@@ -1996,7 +2191,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											text_single = { text = "OUMMA_WEIGHT_ulema" default_format = "#high" max_width = 240 }
 											expand = {}
-											text_single = { text = "OUMMA_SHIFT_ulema" max_width = 211 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
+											text_single = { text = "OUMMA_SHIFT_ulema" tooltip = "OUMMA_SHIFT_TT" max_width = 211 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
 										}
 										progressbar_standard = {
 											layoutpolicy_horizontal = expanding
@@ -2010,10 +2205,30 @@ window = {
 											}
 										}
 									}
-									text_multi = { text = "OUMMA_STORY_ulema" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486 }
+									text_multi = { text = "OUMMA_STORY_ulema" tooltip = "OUMMA_MV_TT_ulema" autoresize = yes layoutpolicy_horizontal = expanding max_width = 474 align = center|nobaseline }
 									divider_light = { layoutpolicy_horizontal = expanding }
 									text_single = { text = "OUMMA_CONTRIBUTION" using = Font_Type_Flavor fontsize = 18 max_width = 480 tooltip = "OUMMA_INFLUENCE_ulema" }
-									text_single = { text = "OUMMA_PUSH_ulema" max_width = 482 tooltip = "OUMMA_INFLUENCE_ulema" }
+									hbox = {
+										spacing = 10
+										widget = {
+											size = { 212 54 }
+											tooltip = "OUMMA_INFLUENCE_ulema"
+											background = { using = Background_Area }
+											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_prosperity" using = Font_Size_Small alwaystransparent = yes }
+											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_ulema_prosperity" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
+										}
+										widget = {
+											size = { 212 54 }
+											tooltip = "OUMMA_INFLUENCE_ulema"
+											background = { using = Background_Area }
+											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
+											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_authority" using = Font_Size_Small alwaystransparent = yes }
+											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_ulema_authority" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
+										}
+									}
 									hbox = {
 										visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ulema_1').IsSet]"
 										spacing = 12
@@ -2050,6 +2265,7 @@ window = {
 											}
 											alwaystransparent = yes
 										}
+										icon = { parentanchor = top|left position = { 111 79 } size = { 31 31 } texture = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds" tooltip = "OUMMA_UI_AIM_protected" }
 										portrait_head_small = {
 											parentanchor = left|vcenter
 											position = { 12 0 }
@@ -2081,9 +2297,9 @@ window = {
 										}
 										text_single = {
 											parentanchor = top|left
-											position = { 112 85 }
-											text = "OUMMA_UI_AIM_protected"
-											max_width = 374
+											position = { 147 85 }
+											text = "OUMMA_GOAL_protected"
+											max_width = 328
 										}
 									}
 									vbox = {
@@ -2096,7 +2312,7 @@ window = {
 											layoutpolicy_horizontal = expanding
 											text_single = { text = "OUMMA_WEIGHT_protected" default_format = "#high" max_width = 240 }
 											expand = {}
-											text_single = { text = "OUMMA_SHIFT_protected" max_width = 211 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
+											text_single = { text = "OUMMA_SHIFT_protected" tooltip = "OUMMA_SHIFT_TT" max_width = 211 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
 										}
 										progressbar_standard = {
 											layoutpolicy_horizontal = expanding
@@ -2110,10 +2326,21 @@ window = {
 											}
 										}
 									}
-									text_multi = { text = "OUMMA_STORY_protected" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486 }
+									text_multi = { text = "OUMMA_STORY_protected" tooltip = "OUMMA_MV_TT_protected" autoresize = yes layoutpolicy_horizontal = expanding max_width = 474 align = center|nobaseline }
 									divider_light = { layoutpolicy_horizontal = expanding }
 									text_single = { text = "OUMMA_CONTRIBUTION" using = Font_Type_Flavor fontsize = 18 max_width = 480 tooltip = "OUMMA_INFLUENCE_protected" }
-									text_single = { text = "OUMMA_PUSH_protected" max_width = 482 tooltip = "OUMMA_INFLUENCE_protected" }
+									hbox = {
+										spacing = 10
+										widget = {
+											size = { 212 54 }
+											tooltip = "OUMMA_INFLUENCE_protected"
+											background = { using = Background_Area }
+											icon = { parentanchor = left|vcenter position = { 7 0 } size = { 44 44 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+											icon = { parentanchor = left|vcenter position = { 13 0 } size = { 32 32 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+											text_single = { parentanchor = left|vcenter position = { 59 0 } max_width = 92 text = "OUMMA_IND_NAME_prosperity" using = Font_Size_Small alwaystransparent = yes }
+											text_single = { parentanchor = right|vcenter position = { -9 0 } max_width = 50 text = "OUMMA_IMPACT_protected_prosperity" using = Font_Type_Flavor fontsize = 19 alwaystransparent = yes }
+										}
+									}
 									hbox = {
 										visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_protected_1').IsSet]"
 										spacing = 12
@@ -2147,33 +2374,193 @@ window = {
 									visible = "[SituationWindow.GetSelectedFuturePhaseType.IsValid]"
 									datacontext = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType]"
 									spacing = 7
-									text_multi = { text = "[Localize( Concatenate( 'OUMMA_SCENE_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
-									widget = {
-										size = { 320 20 }
-										alwaystransparent = yes
-										icon = {
-											parentanchor = center
-											size = { 320 20 }
-											texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds"
-										}
-									}
+									text_multi = { text = "[Localize( Concatenate( 'OUMMA_SCENE_', SituationPhaseType.GetKey ) )]" autoresize = yes layoutpolicy_horizontal = expanding max_width = 468 align = center|nobaseline }
+									widget = { size = { 300 16 } alwaystransparent = yes icon = { parentanchor = center size = { 300 16 } texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds" } }
 									vbox = {
 										layoutpolicy_horizontal = expanding
 										margin = { 12 8 }
 										spacing = 4
 										background = { using = Background_Area }
 										ignoreinvisible = yes
-										text_single = { text = "OUMMA_REQUIREMENTS" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_caliphate" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_caliphate' )]" }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_coexistence" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_coexistence' )]" }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_fragmentation" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_fragmentation' )]" }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_sultans" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_sultans' )]" }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_crisis" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_crisis' )]" }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_renewal" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_renewal' )]" }
-										text_multi = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
+										widget = {
+											layoutpolicy_horizontal = expanding
+											size = { 0 26 }
+											text_single = { text = "OUMMA_REQUIREMENTS" parentanchor = left|vcenter position = { 7 0 } using = Font_Type_Flavor fontsize = 17 max_width = 230 }
+											text_single = { text = "OUMMA_NOW" parentanchor = right|vcenter position = { -158 0 } max_width = 71 using = Font_Size_Small }
+											text_single = { text = "OUMMA_NEED" parentanchor = right|vcenter position = { -63 0 } max_width = 71 using = Font_Size_Small }
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_caliphate' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_authority"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_authority" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_caliphate" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_caliphate0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_authority').GetValue, '(CFixedPoint)65' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_authority').GetValue, '(CFixedPoint)65' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_cohesion"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_cohesion" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_caliphate" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_caliphate1" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue, '(CFixedPoint)50' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue, '(CFixedPoint)50' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_coexistence' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_prosperity"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_coexistence" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_coexistence0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)60' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)60' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_pressure"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_coexistence" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_coexistence1" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)40' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)40' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_fragmentation' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_cohesion"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_cohesion" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_fragmentation" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_fragmentation0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue, '(CFixedPoint)35' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue, '(CFixedPoint)35' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_sultans' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_pressure"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_sultans" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_sultans0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)55' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)55' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											text_multi = { text = "OUMMA_RULE_NOTE_sultans" layoutpolicy_horizontal = expanding max_width = 464 autoresize = yes using = Font_Size_Small }
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_crisis' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_pressure"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_crisis" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_crisis0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)75' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)75' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_prosperity"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_crisis" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_crisis1" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)25' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)25' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											text_multi = { text = "OUMMA_RULE_NOTE_crisis" layoutpolicy_horizontal = expanding max_width = 464 autoresize = yes using = Font_Size_Small }
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_renewal' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_authority"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_authority" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_renewal" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_renewal0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_authority').GetValue, '(CFixedPoint)50' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_authority').GetValue, '(CFixedPoint)50' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_prosperity"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_renewal" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_renewal1" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)50' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)50' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											text_multi = { text = "OUMMA_RULE_NOTE_renewal" layoutpolicy_horizontal = expanding max_width = 464 autoresize = yes using = Font_Size_Small }
+										}
+										text_single = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" max_width = 460 using = Font_Size_Small }
 									}
 									text_single = { text = "OUMMA_OUTCOME" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-									text_multi = { text = "[Localize( Concatenate( 'OUMMA_EFFECT_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
+									widget = {
+										layoutpolicy_horizontal = expanding
+										size = { 0 39 }
+										background = { using = Background_Area }
+										text_single = { parentanchor = left|vcenter position = { 10 0 } text = "[Localize( Concatenate( 'OUMMA_BENEFIT_0_', SituationPhaseType.GetKey ) )]" max_width = 213 default_format = "#high" }
+										text_single = { parentanchor = left|vcenter position = { 230 0 } text = "[Localize( Concatenate( 'OUMMA_WHO_0_', SituationPhaseType.GetKey ) )]" max_width = 194 using = Font_Size_Small }
+										text_single = { parentanchor = right|vcenter position = { -10 0 } text = "[Localize( Concatenate( 'OUMMA_AMOUNT_0_', SituationPhaseType.GetKey ) )]" max_width = 63 using = Font_Type_Flavor fontsize = 18 }
+									}
+									widget = {
+										layoutpolicy_horizontal = expanding
+										size = { 0 39 }
+										background = { using = Background_Area }
+										text_single = { parentanchor = left|vcenter position = { 10 0 } text = "[Localize( Concatenate( 'OUMMA_BENEFIT_1_', SituationPhaseType.GetKey ) )]" max_width = 213 default_format = "#high" }
+										text_single = { parentanchor = left|vcenter position = { 230 0 } text = "[Localize( Concatenate( 'OUMMA_WHO_1_', SituationPhaseType.GetKey ) )]" max_width = 194 using = Font_Size_Small }
+										text_single = { parentanchor = right|vcenter position = { -10 0 } text = "[Localize( Concatenate( 'OUMMA_AMOUNT_1_', SituationPhaseType.GetKey ) )]" max_width = 63 using = Font_Type_Flavor fontsize = 18 }
+									}
 									fixedgridbox = {
 										layoutpolicy_horizontal = expanding
 										addcolumn = 160
@@ -2202,33 +2589,193 @@ window = {
 									visible = "[Not( SituationWindow.GetSelectedFuturePhaseType.IsValid )]"
 									datacontext = "[SituationPhase.GetType]"
 									spacing = 7
-									text_multi = { text = "[Localize( Concatenate( 'OUMMA_SCENE_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
-									widget = {
-										size = { 320 20 }
-										alwaystransparent = yes
-										icon = {
-											parentanchor = center
-											size = { 320 20 }
-											texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds"
-										}
-									}
+									text_multi = { text = "[Localize( Concatenate( 'OUMMA_SCENE_', SituationPhaseType.GetKey ) )]" autoresize = yes layoutpolicy_horizontal = expanding max_width = 468 align = center|nobaseline }
+									widget = { size = { 300 16 } alwaystransparent = yes icon = { parentanchor = center size = { 300 16 } texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds" } }
 									vbox = {
 										layoutpolicy_horizontal = expanding
 										margin = { 12 8 }
 										spacing = 4
 										background = { using = Background_Area }
 										ignoreinvisible = yes
-										text_single = { text = "OUMMA_ORIGINS" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_caliphate" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_caliphate' )]" }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_coexistence" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_coexistence' )]" }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_fragmentation" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_fragmentation' )]" }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_sultans" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_sultans' )]" }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_crisis" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_crisis' )]" }
-										text_multi = { text = "OUMMA_RULE_oumma_phase_renewal" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_renewal' )]" }
-										text_multi = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
+										widget = {
+											layoutpolicy_horizontal = expanding
+											size = { 0 26 }
+											text_single = { text = "OUMMA_ORIGINS" parentanchor = left|vcenter position = { 7 0 } using = Font_Type_Flavor fontsize = 17 max_width = 230 }
+											text_single = { text = "OUMMA_NOW" parentanchor = right|vcenter position = { -158 0 } max_width = 71 using = Font_Size_Small }
+											text_single = { text = "OUMMA_NEED" parentanchor = right|vcenter position = { -63 0 } max_width = 71 using = Font_Size_Small }
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_caliphate' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_authority"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_authority" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_caliphate" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_caliphate0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_authority').GetValue, '(CFixedPoint)65' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_authority').GetValue, '(CFixedPoint)65' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_cohesion"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_cohesion" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_caliphate" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_caliphate1" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue, '(CFixedPoint)50' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue, '(CFixedPoint)50' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_coexistence' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_prosperity"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_coexistence" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_coexistence0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)60' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)60' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_pressure"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_coexistence" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_coexistence1" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)40' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)40' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_fragmentation' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_cohesion"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/currencies/house_unity/harmonious.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_cohesion" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_fragmentation" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_fragmentation0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue, '(CFixedPoint)35' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue, '(CFixedPoint)35' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_sultans' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_pressure"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_sultans" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_sultans0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)55' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)55' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											text_multi = { text = "OUMMA_RULE_NOTE_sultans" layoutpolicy_horizontal = expanding max_width = 464 autoresize = yes using = Font_Size_Small }
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_crisis' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_pressure"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/character_interactions/declare_war_interaction.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_pressure" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_crisis" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_crisis0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)75' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue, '(CFixedPoint)75' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_prosperity"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_crisis" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_crisis1" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)25' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( LessThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)25' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											text_multi = { text = "OUMMA_RULE_NOTE_crisis" layoutpolicy_horizontal = expanding max_width = 464 autoresize = yes using = Font_Size_Small }
+										}
+										vbox = {
+											layoutpolicy_horizontal = expanding
+											spacing = 4
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'oumma_phase_renewal' )]"
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_authority"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/kingdom_crown.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_authority" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_RULE_oumma_phase_renewal" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_renewal0" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_authority').GetValue, '(CFixedPoint)50' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_authority').GetValue, '(CFixedPoint)50' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											widget = {
+												layoutpolicy_horizontal = expanding
+												size = { 0 38 }
+												tooltip = "OUMMA_IND_TT_prosperity"
+												background = { using = Background_Area }
+												icon = { parentanchor = left|vcenter position = { 8 0 } size = { 30 30 } texture = "gfx/interface/icons/modifiers/county_modifier_prosperity_positive.dds" alwaystransparent = yes }
+												text_single = { parentanchor = left|vcenter position = { 46 0 } max_width = 178 text = "OUMMA_IND_NAME_prosperity" default_format = "#high" alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -161 0 } max_width = 60 text = "OUMMA_ALT_oumma_phase_renewal" using = Font_Type_Flavor fontsize = 18 alwaystransparent = yes }
+												text_single = { parentanchor = right|vcenter position = { -66 0 } max_width = 65 text = "OUMMA_TEST_renewal1" default_format = "#high" alwaystransparent = yes }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 22 22 } texture = "gfx/interface/icons/symbols/icon_check.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)50' )]" tooltip = "OUMMA_MET" }
+												icon = { parentanchor = right|vcenter position = { -13 0 } size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_cross.dds" visible = "[Not( GreaterThanOrEqualTo_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue, '(CFixedPoint)50' ) )]" tooltip = "OUMMA_UNMET" }
+											}
+											text_multi = { text = "OUMMA_RULE_NOTE_renewal" layoutpolicy_horizontal = expanding max_width = 464 autoresize = yes using = Font_Size_Small }
+										}
+										text_single = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" max_width = 460 using = Font_Size_Small }
 									}
 									text_single = { text = "OUMMA_IN_FORCE" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-									text_multi = { text = "[Localize( Concatenate( 'OUMMA_EFFECT_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
+									widget = {
+										layoutpolicy_horizontal = expanding
+										size = { 0 39 }
+										background = { using = Background_Area }
+										text_single = { parentanchor = left|vcenter position = { 10 0 } text = "[Localize( Concatenate( 'OUMMA_BENEFIT_0_', SituationPhaseType.GetKey ) )]" max_width = 213 default_format = "#high" }
+										text_single = { parentanchor = left|vcenter position = { 230 0 } text = "[Localize( Concatenate( 'OUMMA_WHO_0_', SituationPhaseType.GetKey ) )]" max_width = 194 using = Font_Size_Small }
+										text_single = { parentanchor = right|vcenter position = { -10 0 } text = "[Localize( Concatenate( 'OUMMA_AMOUNT_0_', SituationPhaseType.GetKey ) )]" max_width = 63 using = Font_Type_Flavor fontsize = 18 }
+									}
+									widget = {
+										layoutpolicy_horizontal = expanding
+										size = { 0 39 }
+										background = { using = Background_Area }
+										text_single = { parentanchor = left|vcenter position = { 10 0 } text = "[Localize( Concatenate( 'OUMMA_BENEFIT_1_', SituationPhaseType.GetKey ) )]" max_width = 213 default_format = "#high" }
+										text_single = { parentanchor = left|vcenter position = { 230 0 } text = "[Localize( Concatenate( 'OUMMA_WHO_1_', SituationPhaseType.GetKey ) )]" max_width = 194 using = Font_Size_Small }
+										text_single = { parentanchor = right|vcenter position = { -10 0 } text = "[Localize( Concatenate( 'OUMMA_AMOUNT_1_', SituationPhaseType.GetKey ) )]" max_width = 63 using = Font_Type_Flavor fontsize = 18 }
+									}
 									fixedgridbox = {
 										layoutpolicy_horizontal = expanding
 										addcolumn = 160

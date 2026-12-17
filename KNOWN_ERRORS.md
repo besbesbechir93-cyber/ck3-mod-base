@@ -14,3 +14,9 @@ Confirmer la disparition des erreurs ciblées sur des journaux neufs. Les contr�
 ## Diagnostic de la 0.5.1
 
 Le journal de référence ne reproduit plus les six erreurs de position ni le trait scholar. Il contient 4 627 erreurs de localisation dans les six clés OUMMA_RULE et 8 218 échecs de résolution de SituationSubRegion. La construction de clé par Localize et Concatenate perdait le contexte du widget lors de la lecture des nombres. La 0.5.2 emploie une clé directe par phase et sélectionne la ligne avec EqualTo_string sur SituationPhaseType.GetKey. Les clés dynamiques sans lecture régionale peuvent rester dynamiques. La disparition effective des diagnostics doit être confirmée en jeu.
+
+## Observation locale de la 0.5.2 et prévention en 0.5.3
+
+La fenêtre installée du lot 0.5.2 correspond octet par octet à la référence. Le journal local ne contient plus les diagnostics OUMMA_RULE ni de défaut de contexte SituationSubRegion. Le journal des avertissements GUI est vide. La copie compressée reçue n’a pas été ouverte. Les avertissements de lecture de variables par localisation demeurent.
+
+Le moteur de mise en page peut réduire à zéro la largeur d’un widget directement dans un élément de liste simulé. Les lignes des catalyseurs et des faits ont une largeur explicite de 498 unités dans le panneau de 507 unités. Garder le cadre sous le dessin dans les médaillons. Placer le dessin du niveau de compétence à distance du texte. Vérifier les dates, les emblèmes, les infobulles et les cibles dans CK3 avant validation visuelle.

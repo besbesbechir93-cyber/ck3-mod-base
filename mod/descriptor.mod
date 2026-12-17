@@ -1,4 +1,4 @@
-version="0.5.2"
+version="0.5.3"
 name="Le Destin de l'Oumma"
 supported_version="1.21.*"
 tags={

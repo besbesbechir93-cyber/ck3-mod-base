@@ -251,7 +251,7 @@ window = {
 							parentanchor = left|vcenter
 							size = { 85% 100% }
 							alwaystransparent = yes
-							alpha = 0.89
+							alpha = 0.84
 							modify_texture = {
 								texture = "gfx/interface/component_masks/mask_fade_horizontal_right.dds"
 								blend_mode = alphamultiply
@@ -277,16 +277,17 @@ window = {
 							using = tooltip_ne
 							icon = { parentanchor = center size = { 76 76 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
 							icon = {
-								size = { 62 62 }
-								parentanchor = center
-								texture = "[SituationPhase.GetType.GetIcon]"
-							}
-							icon = {
 								texture = "gfx/interface/progressbars/action_progress_frame.dds"
 								parentanchor = center
 								position = { 0 0 }
 								size = { 78 78 }
 								alwaystransparent = yes
+							}
+							icon = {
+								size = { 57 57 }
+								parentanchor = center
+								alwaystransparent = yes
+								texture = "[SituationPhase.GetType.GetIcon]"
 							}
 						}
 						text_single = {
@@ -362,7 +363,7 @@ window = {
 							parentanchor = left|vcenter
 							size = { 85% 100% }
 							alwaystransparent = yes
-							alpha = 0.89
+							alpha = 0.84
 							modify_texture = {
 								texture = "gfx/interface/component_masks/mask_fade_horizontal_right.dds"
 								blend_mode = alphamultiply
@@ -388,16 +389,17 @@ window = {
 							using = tooltip_ne
 							icon = { parentanchor = center size = { 76 76 } texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds" alwaystransparent = yes }
 							icon = {
-								size = { 62 62 }
-								parentanchor = center
-								texture = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetIcon]"
-							}
-							icon = {
 								texture = "gfx/interface/progressbars/action_progress_frame.dds"
 								parentanchor = center
 								position = { 0 0 }
 								size = { 78 78 }
 								alwaystransparent = yes
+							}
+							icon = {
+								size = { 57 57 }
+								parentanchor = center
+								alwaystransparent = yes
+								texture = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType.GetIcon]"
 							}
 						}
 						text_single = {
@@ -569,8 +571,7 @@ window = {
 							vbox = {
 								layoutpolicy_horizontal = expanding
 								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'catalysts' )]" using = Animation_Tab_Switch margin = { 10 8 } spacing = 8
-								text_single = { text = "OUMMA_FAVOURITE" using = Font_Type_Flavor fontsize = 20 max_width = 486 align = center|nobaseline visible = "[Not( SituationWindow.GetSelectedFuturePhaseType.IsValid )]" }
-								text_single = { text = "OUMMA_DESTINATION" using = Font_Type_Flavor fontsize = 20 max_width = 486 align = center|nobaseline visible = "[SituationWindow.GetSelectedFuturePhaseType.IsValid]" }
+								ignoreinvisible = yes
 								vbox = {
 									layoutpolicy_horizontal = expanding
 									datamodel = "[SituationPhase.GetFuturePhases]" ignoreinvisible = yes
@@ -578,9 +579,17 @@ window = {
 										vbox = {
 											layoutpolicy_horizontal = expanding
 											visible = "[ObjectsEqual( SituationWindow.GetSelectedOrLeadingFuturePhaseType.Self, FutureSituationPhase.GetType.Self )]" spacing = 3
-											text_single = { text = "OUMMA_SCORE" using = Font_Type_Flavor fontsize = 20 max_width = 486 align = center|nobaseline  }
-											progressbar_standard = {
+											hbox = {
 												layoutpolicy_horizontal = expanding
+												margin = { 8 2 }
+												icon = { size = { 36 36 } texture = "[FutureSituationPhase.GetType.GetIcon]" alwaystransparent = yes }
+												text_single = { text = "[FutureSituationPhase.GetType.GetNameNoTooltip]" using = Font_Type_Flavor fontsize = 20 max_width = 282 }
+												expand = {}
+												text_single = { text = "OUMMA_SCORE" default_format = "#high" max_width = 144 }
+												spacing = 9
+											}
+											progressbar_standard = {
+												layoutpolicy_horizontal = fixed
 												size = { 100 12 }
 												min = 0
 												max = 100
@@ -593,29 +602,29 @@ window = {
 										}
 									}
 								}
-								divider_light = { layoutpolicy_horizontal = expanding }
-								text_single = { text = "OUMMA_POSSIBLE" using = Font_Type_Flavor fontsize = 20 max_width = 486 align = center|nobaseline  }
-								hbox = {
+								widget = {
+									size = { 498 24 }
 									layoutpolicy_horizontal = expanding
-									margin = { 8 2 }
 									tooltip = "OUMMA_CATALYST_HINT"
-									text_single = { text = "OUMMA_PTS" max_width = 60 default_format = "#high" }
-									expand = {}
-									text_single = { text = "OUMMA_FACT" max_width = 300 default_format = "#high" }
-									expand = {}
-									text_single = { text = "OUMMA_COUNT" max_width = 68 default_format = "#high" }
+									text_single = { text = "OUMMA_FACT" parentanchor = left|vcenter position = { 12 0 } max_width = 292 default_format = "#high" }
+									text_single = { text = "OUMMA_PTS" parentanchor = right|vcenter position = { -93 0 } max_width = 70 default_format = "#high" }
+									text_single = { text = "OUMMA_COUNT" parentanchor = right|vcenter position = { -15 0 } max_width = 70 default_format = "#high" }
 								}
 								text_multi = { text = "OUMMA_EMPTY" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486 visible = "[IsDataModelEmpty( SituationWindow.GetCatalystsForSelectedPhase )]" }
 								vbox = {
 									layoutpolicy_horizontal = expanding
 									name = "oumma_causes" datamodel = "[SituationWindow.GetCatalystsForSelectedPhase]" spacing = 3
 									item = {
-										hbox = {
-											layoutpolicy_horizontal = expanding
-											margin = { 5 6 } spacing = 6 background = { using = Background_Area }
-											widget = { size = { 48 26 } text_single = { parentanchor = center text = "[SituationCatalystEntry.GetPoints|+=]" max_width = 48 default_format = "#high" } }
-											text_multi = { text = "[SituationCatalystEntry.GetCatalystDescription]" max_width = 342 layoutpolicy_horizontal = expanding autoresize = yes }
-											widget = { size = { 44 26 } text_single = { parentanchor = center text = "OUMMA_TIMES" max_width = 44 } }
+										widget = {
+											layoutpolicy_horizontal = fixed
+											size = { 498 40 }
+											background = { using = Background_Area }
+											tooltip = "[SituationCatalystEntry.GetCatalystDescription]"
+											using = tooltip_ne
+											icon = { parentanchor = left|vcenter size = { 3 34 } texture = "gfx/interface/colors/gold.dds" visible = "[GreaterThan_int32( SituationPhase.GetNumCompletionsOfCatalystForPhase( SituationWindow.GetSelectedOrLeadingFuturePhaseType, SituationCatalystEntry.GetCatalyst ), '(int32)0' )]" alwaystransparent = yes }
+											text_single = { text = "[SituationCatalystEntry.GetCatalyst.GetNameNoTooltip]" parentanchor = left|vcenter position = { 10 0 } max_width = 325 alwaystransparent = yes }
+											text_single = { text = "[SituationCatalystEntry.GetPoints|+=]" parentanchor = right|vcenter position = { -96 0 } max_width = 60 alwaystransparent = yes using = Font_Type_Flavor fontsize = 18 }
+											text_single = { text = "OUMMA_TIMES" parentanchor = right|vcenter position = { -18 0 } max_width = 58 alwaystransparent = yes }
 										}
 									}
 								}
@@ -653,90 +662,8 @@ window = {
 							vbox = {
 								layoutpolicy_horizontal = expanding
 								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'history' )]" using = Animation_Tab_Switch margin = { 10 8 } spacing = 8
-								text_single = { text = "OUMMA_LEDGER" using = Font_Type_Flavor fontsize = 20 max_width = 486 align = center|nobaseline  }
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									background = { using = Background_Area }
-									margin = { 12 10 }
-									spacing = 5
-									text_single = { text = "OUMMA_PERIOD" max_width = 465 default_format = "#high" }
-									text_multi = { text = "[Localize( Concatenate( 'OUMMA_SCENE_', SituationPhase.GetType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 464 }
-								}
-								widget = {
-									size = { 320 20 }
-									alwaystransparent = yes
-									icon = {
-										parentanchor = center
-										size = { 320 20 }
-										texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds"
-									}
-								}
-								text_single = { text = "OUMMA_ANNALS" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-								text_multi = { text = "OUMMA_NO_HISTORY" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_soc_year1').IsSet )]" }
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year1').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_1" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year2').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_2" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year3').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_3" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year4').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_4" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year5').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_5" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year6').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_6" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year7').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_7" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year8').IsSet]" margin = { 12 9 } background = { using = Background_Area }
-									text_multi = { text = "OUMMA_LOG_8" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486  }
-								}
-								divider_light = { layoutpolicy_horizontal = expanding }
-								text_single = { text = "OUMMA_RECENT_REGION" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-								text_multi = { text = "OUMMA_NO_FACTS" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 visible = "[IsDataModelEmpty( SituationPhase.GetLatestCatalystHistory )]" }
-								vbox = {
-									name = "oumma_regional_records"
-									layoutpolicy_horizontal = expanding
-									datamodel = "[SituationPhase.GetLatestCatalystHistory]"
-									spacing = 4
-									item = {
-										hbox = {
-											background = { using = Background_Area }
-											layoutpolicy_horizontal = expanding
-											margin = { 6 6 }
-											spacing = 10
-											vbox = {
-												layoutpolicy_horizontal = expanding
-												text_single = { text = "[SituationCatalystHistory.GetDate.GetStringLong]" max_width = 394 default_format = "#high" }
-												text_multi = { text = "[SituationCatalystHistory.GetCatalystType.GetName]" max_width = 394 layoutpolicy_horizontal = expanding autoresize = yes }
-												text_single = { text = "[SituationCatalystHistory.GetPhase.GetNameNoTooltip]" max_width = 390 using = Font_Size_Small }
-											}
-											text_single = { text = "[SituationCatalystHistory.GetValue|+=]" max_width = 49 using = Font_Type_Flavor fontsize = 19 }
-										}
-									}
-								}
+								ignoreinvisible = yes
+								@@annals@@
 							}
 							### ONGLET FRONT : indicateurs puis actions ###
 							vbox = {
@@ -800,28 +727,26 @@ window = {
 									visible = "[SituationWindow.GetSelectedFuturePhaseType.IsValid]"
 									datacontext = "[SituationWindow.GetSelectedOrLeadingFuturePhaseType]"
 									spacing = 7
-									text_multi = { text = "[Localize( Concatenate( 'OUMMA_SCENE_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
-									widget = {
-										size = { 320 20 }
-										alwaystransparent = yes
-										icon = {
-											parentanchor = center
-											size = { 320 20 }
-											texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds"
-										}
-									}
+									text_multi = { text = "[Localize( Concatenate( 'OUMMA_SCENE_', SituationPhaseType.GetKey ) )]" autoresize = yes layoutpolicy_horizontal = expanding max_width = 468 align = center|nobaseline }
+									widget = { size = { 300 16 } alwaystransparent = yes icon = { parentanchor = center size = { 300 16 } texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds" } }
 									vbox = {
 										layoutpolicy_horizontal = expanding
 										margin = { 12 8 }
 										spacing = 4
 										background = { using = Background_Area }
 										ignoreinvisible = yes
-										text_single = { text = "OUMMA_REQUIREMENTS" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
+										widget = {
+											layoutpolicy_horizontal = expanding
+											size = { 0 26 }
+											text_single = { text = "OUMMA_REQUIREMENTS" parentanchor = left|vcenter position = { 7 0 } using = Font_Type_Flavor fontsize = 17 max_width = 230 }
+											text_single = { text = "OUMMA_NOW" parentanchor = right|vcenter position = { -158 0 } max_width = 71 using = Font_Size_Small }
+											text_single = { text = "OUMMA_NEED" parentanchor = right|vcenter position = { -63 0 } max_width = 71 using = Font_Size_Small }
+										}
 										@@rules@@
-										text_multi = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
+										text_single = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" max_width = 460 using = Font_Size_Small }
 									}
 									text_single = { text = "OUMMA_OUTCOME" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-									text_multi = { text = "[Localize( Concatenate( 'OUMMA_EFFECT_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
+									@@benefits@@
 									fixedgridbox = {
 										layoutpolicy_horizontal = expanding
 										addcolumn = 160
@@ -850,28 +775,26 @@ window = {
 									visible = "[Not( SituationWindow.GetSelectedFuturePhaseType.IsValid )]"
 									datacontext = "[SituationPhase.GetType]"
 									spacing = 7
-									text_multi = { text = "[Localize( Concatenate( 'OUMMA_SCENE_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
-									widget = {
-										size = { 320 20 }
-										alwaystransparent = yes
-										icon = {
-											parentanchor = center
-											size = { 320 20 }
-											texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds"
-										}
-									}
+									text_multi = { text = "[Localize( Concatenate( 'OUMMA_SCENE_', SituationPhaseType.GetKey ) )]" autoresize = yes layoutpolicy_horizontal = expanding max_width = 468 align = center|nobaseline }
+									widget = { size = { 300 16 } alwaystransparent = yes icon = { parentanchor = center size = { 300 16 } texture = "gfx/interface/window_legend_chronicle/marginalia_divider_mena.dds" } }
 									vbox = {
 										layoutpolicy_horizontal = expanding
 										margin = { 12 8 }
 										spacing = 4
 										background = { using = Background_Area }
 										ignoreinvisible = yes
-										text_single = { text = "OUMMA_ORIGINS" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
+										widget = {
+											layoutpolicy_horizontal = expanding
+											size = { 0 26 }
+											text_single = { text = "OUMMA_ORIGINS" parentanchor = left|vcenter position = { 7 0 } using = Font_Type_Flavor fontsize = 17 max_width = 230 }
+											text_single = { text = "OUMMA_NOW" parentanchor = right|vcenter position = { -158 0 } max_width = 71 using = Font_Size_Small }
+											text_single = { text = "OUMMA_NEED" parentanchor = right|vcenter position = { -63 0 } max_width = 71 using = Font_Size_Small }
+										}
 										@@rules@@
-										text_multi = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
+										text_single = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" max_width = 460 using = Font_Size_Small }
 									}
 									text_single = { text = "OUMMA_IN_FORCE" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-									text_multi = { text = "[Localize( Concatenate( 'OUMMA_EFFECT_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
+									@@benefits@@
 									fixedgridbox = {
 										layoutpolicy_horizontal = expanding
 										addcolumn = 160

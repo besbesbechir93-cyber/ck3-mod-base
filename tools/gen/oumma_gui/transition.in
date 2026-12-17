@@ -1,0 +1,15 @@
+widget = {
+	visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_year@@index@@').IsSet]"
+	layoutpolicy_horizontal = expanding
+	size = { 0 54 }
+	background = { using = Background_Area }
+	text_single = { parentanchor = left|vcenter position = { 8 0 } text = "OUMMA_YEAR_@@index@@" max_width = 55 using = Font_Type_Flavor fontsize = 18 }
+	widget = {
+		size = { 42 42 }
+		parentanchor = left|vcenter
+		position = { 67 0 }
+		icon = { parentanchor = center size = { 42 42 } texture = "gfx/interface/progressbars/action_progress_frame.dds" alwaystransparent = yes }
+		@@seals@@
+	}
+	text_single = { parentanchor = left|vcenter position = { 119 0 } text = "OUMMA_LOG_@@index@@" max_width = 371 using = Font_Size_Small tooltip = "OUMMA_LOG_@@index@@" }
+}

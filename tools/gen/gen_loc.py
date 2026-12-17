@@ -591,6 +591,9 @@ from oumma_panels import panels
 panels(L, PHASE_RULES, SCENES, MOVEMENTS)
 from oumma_review_text import review_text
 review_text(L, MOVEMENTS)
+from oumma_visuals import install as install_visuals
+install_visuals(L, MOVEMENTS)
+t('OUMMA_RECORD_AT', *["[SituationCatalystHistory.GetDate.GetStringLong]   ·   [SituationCatalystHistory.GetPhase.GetNameNoTooltip]"]*2)
 
 
 def esc(s):
