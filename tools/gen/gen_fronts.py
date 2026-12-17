@@ -38,7 +38,8 @@ def effects():
     # Initialisation
     o.append("# root = situation. Identité et état de départ de chaque front.\noumma_init_fronts_effect = {\n")
     for f in FRONTS:
-        o.append(f"\t{sr(f)} ?= {{\n\t\tset_variable = {{ name = oumma_front value = flag:{f['key']} }}\n")
+        o.append(f"\t{sr(f)} ?= {{\n\t\tset_variable = {{ name = oumma_front value = flag:{f['key']} }}\n"
+                 f"\t\tif = {{ limit = {{ exists = title:{f['coa']} }} set_variable = {{ name = oumma_coa value = title:{f['coa']} }} }}\n")
         if f["core"]:
             o.append("\t\tset_variable = { name = oumma_core value = yes }\n\t\tset_variable = { name = oumma_awake value = yes }\n")
         if f["steppe"]:

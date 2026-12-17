@@ -4,163 +4,208 @@
 oumma_init_fronts_effect = {
 	situation_sub_region:oumma_front_iberia ?= {
 		set_variable = { name = oumma_front value = flag:iberia }
+		if = { limit = { exists = title:k_andalusia } set_variable = { name = oumma_coa value = title:k_andalusia } }
 		set_variable = { name = oumma_core value = yes }
 		set_variable = { name = oumma_awake value = yes }
 	}
 	situation_sub_region:oumma_front_maghreb ?= {
 		set_variable = { name = oumma_front value = flag:maghreb }
+		if = { limit = { exists = title:k_maghreb } set_variable = { name = oumma_coa value = title:k_maghreb } }
 		set_variable = { name = oumma_core value = yes }
 		set_variable = { name = oumma_awake value = yes }
 		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_levant ?= {
 		set_variable = { name = oumma_front value = flag:levant }
+		if = { limit = { exists = title:k_egypt } set_variable = { name = oumma_coa value = title:k_egypt } }
 		set_variable = { name = oumma_core value = yes }
 		set_variable = { name = oumma_awake value = yes }
 	}
 	situation_sub_region:oumma_front_anatolia ?= {
 		set_variable = { name = oumma_front value = flag:anatolia }
+		if = { limit = { exists = title:k_rum } set_variable = { name = oumma_coa value = title:k_rum } }
 		set_variable = { name = oumma_core value = yes }
 		set_variable = { name = oumma_awake value = yes }
 		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_iraq ?= {
 		set_variable = { name = oumma_front value = flag:iraq }
+		if = { limit = { exists = title:k_mesopotamia } set_variable = { name = oumma_coa value = title:k_mesopotamia } }
 		set_variable = { name = oumma_core value = yes }
 		set_variable = { name = oumma_awake value = yes }
 		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_iran ?= {
 		set_variable = { name = oumma_front value = flag:iran }
+		if = { limit = { exists = title:k_persia } set_variable = { name = oumma_coa value = title:k_persia } }
 		set_variable = { name = oumma_core value = yes }
 		set_variable = { name = oumma_awake value = yes }
 		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_transoxiana ?= {
 		set_variable = { name = oumma_front value = flag:transoxiana }
+		if = { limit = { exists = title:k_transoxiana } set_variable = { name = oumma_coa value = title:k_transoxiana } }
 		set_variable = { name = oumma_core value = yes }
 		set_variable = { name = oumma_awake value = yes }
 		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_balkans ?= {
 		set_variable = { name = oumma_front value = flag:balkans }
+		if = { limit = { exists = title:e_byzantium } set_variable = { name = oumma_coa value = title:e_byzantium } }
 	}
 	situation_sub_region:oumma_front_britannia ?= {
 		set_variable = { name = oumma_front value = flag:britannia }
+		if = { limit = { exists = title:e_britannia } set_variable = { name = oumma_coa value = title:e_britannia } }
 	}
 	situation_sub_region:oumma_front_germany ?= {
 		set_variable = { name = oumma_front value = flag:germany }
+		if = { limit = { exists = title:e_germany } set_variable = { name = oumma_coa value = title:e_germany } }
 	}
 	situation_sub_region:oumma_front_italy ?= {
 		set_variable = { name = oumma_front value = flag:italy }
+		if = { limit = { exists = title:e_italy } set_variable = { name = oumma_coa value = title:e_italy } }
 	}
 	situation_sub_region:oumma_front_scandinavia ?= {
 		set_variable = { name = oumma_front value = flag:scandinavia }
+		if = { limit = { exists = title:e_scandinavia } set_variable = { name = oumma_coa value = title:e_scandinavia } }
 	}
 	situation_sub_region:oumma_front_wendish_empire ?= {
 		set_variable = { name = oumma_front value = flag:wendish_empire }
+		if = { limit = { exists = title:e_wendish_empire } set_variable = { name = oumma_coa value = title:e_wendish_empire } }
 	}
 	situation_sub_region:oumma_front_west_slavia ?= {
 		set_variable = { name = oumma_front value = flag:west_slavia }
+		if = { limit = { exists = title:e_west_slavia } set_variable = { name = oumma_coa value = title:e_west_slavia } }
 	}
 	situation_sub_region:oumma_front_russia ?= {
 		set_variable = { name = oumma_front value = flag:russia }
+		if = { limit = { exists = title:e_russia } set_variable = { name = oumma_coa value = title:e_russia } }
 		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_caspian_pontic_steppe ?= {
 		set_variable = { name = oumma_front value = flag:caspian_pontic_steppe }
+		if = { limit = { exists = title:e_caspian-pontic_steppe } set_variable = { name = oumma_coa value = title:e_caspian-pontic_steppe } }
 		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_volga_ural ?= {
 		set_variable = { name = oumma_front value = flag:volga_ural }
+		if = { limit = { exists = title:e_volga-ural } set_variable = { name = oumma_coa value = title:e_volga-ural } }
 		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_siberia ?= {
 		set_variable = { name = oumma_front value = flag:siberia }
+		if = { limit = { exists = title:e_siberia } set_variable = { name = oumma_coa value = title:e_siberia } }
 	}
 	situation_sub_region:oumma_front_mongolia ?= {
 		set_variable = { name = oumma_front value = flag:mongolia }
+		if = { limit = { exists = title:e_mongolia } set_variable = { name = oumma_coa value = title:e_mongolia } }
 	}
 	situation_sub_region:oumma_front_tartaria ?= {
 		set_variable = { name = oumma_front value = flag:tartaria }
+		if = { limit = { exists = title:e_tartaria } set_variable = { name = oumma_coa value = title:e_tartaria } }
 		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_carpathia ?= {
 		set_variable = { name = oumma_front value = flag:carpathia }
+		if = { limit = { exists = title:e_carpathia } set_variable = { name = oumma_coa value = title:e_carpathia } }
 		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_france ?= {
 		set_variable = { name = oumma_front value = flag:france }
+		if = { limit = { exists = title:e_france } set_variable = { name = oumma_coa value = title:e_france } }
 	}
 	situation_sub_region:oumma_front_abyssinia ?= {
 		set_variable = { name = oumma_front value = flag:abyssinia }
+		if = { limit = { exists = title:e_abyssinia } set_variable = { name = oumma_coa value = title:e_abyssinia } }
 	}
 	situation_sub_region:oumma_front_azania ?= {
 		set_variable = { name = oumma_front value = flag:azania }
+		if = { limit = { exists = title:e_azania } set_variable = { name = oumma_coa value = title:e_azania } }
 	}
 	situation_sub_region:oumma_front_kanem_bornu ?= {
 		set_variable = { name = oumma_front value = flag:kanem_bornu }
+		if = { limit = { exists = title:e_kanem_bornu } set_variable = { name = oumma_coa value = title:e_kanem_bornu } }
 	}
 	situation_sub_region:oumma_front_mali ?= {
 		set_variable = { name = oumma_front value = flag:mali }
+		if = { limit = { exists = title:e_mali } set_variable = { name = oumma_coa value = title:e_mali } }
 	}
 	situation_sub_region:oumma_front_guinea ?= {
 		set_variable = { name = oumma_front value = flag:guinea }
+		if = { limit = { exists = title:e_guinea } set_variable = { name = oumma_coa value = title:e_guinea } }
 	}
 	situation_sub_region:oumma_front_rajastan ?= {
 		set_variable = { name = oumma_front value = flag:rajastan }
+		if = { limit = { exists = title:e_rajastan } set_variable = { name = oumma_coa value = title:e_rajastan } }
 		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_bengal ?= {
 		set_variable = { name = oumma_front value = flag:bengal }
+		if = { limit = { exists = title:e_bengal } set_variable = { name = oumma_coa value = title:e_bengal } }
 	}
 	situation_sub_region:oumma_front_deccan ?= {
 		set_variable = { name = oumma_front value = flag:deccan }
+		if = { limit = { exists = title:e_deccan } set_variable = { name = oumma_coa value = title:e_deccan } }
 	}
 	situation_sub_region:oumma_front_tibet ?= {
 		set_variable = { name = oumma_front value = flag:tibet }
+		if = { limit = { exists = title:e_tibet } set_variable = { name = oumma_coa value = title:e_tibet } }
 	}
 	situation_sub_region:oumma_front_andong ?= {
 		set_variable = { name = oumma_front value = flag:andong }
+		if = { limit = { exists = title:e_andong } set_variable = { name = oumma_coa value = title:e_andong } }
 	}
 	situation_sub_region:oumma_front_amur ?= {
 		set_variable = { name = oumma_front value = flag:amur }
+		if = { limit = { exists = title:e_amur } set_variable = { name = oumma_coa value = title:e_amur } }
 	}
 	situation_sub_region:oumma_front_srivijaya ?= {
 		set_variable = { name = oumma_front value = flag:srivijaya }
+		if = { limit = { exists = title:e_srivijaya } set_variable = { name = oumma_coa value = title:e_srivijaya } }
 	}
 	situation_sub_region:oumma_front_japan ?= {
 		set_variable = { name = oumma_front value = flag:japan }
+		if = { limit = { exists = title:e_japan } set_variable = { name = oumma_coa value = title:e_japan } }
 	}
 	situation_sub_region:oumma_front_zhongyuan ?= {
 		set_variable = { name = oumma_front value = flag:zhongyuan }
+		if = { limit = { exists = title:e_zhongyuan } set_variable = { name = oumma_coa value = title:e_zhongyuan } }
 	}
 	situation_sub_region:oumma_front_yongliang ?= {
 		set_variable = { name = oumma_front value = flag:yongliang }
+		if = { limit = { exists = title:e_yongliang } set_variable = { name = oumma_coa value = title:e_yongliang } }
 	}
 	situation_sub_region:oumma_front_jingyang ?= {
 		set_variable = { name = oumma_front value = flag:jingyang }
+		if = { limit = { exists = title:e_jingyang } set_variable = { name = oumma_coa value = title:e_jingyang } }
 	}
 	situation_sub_region:oumma_front_liangyi ?= {
 		set_variable = { name = oumma_front value = flag:liangyi }
+		if = { limit = { exists = title:e_liangyi } set_variable = { name = oumma_coa value = title:e_liangyi } }
 	}
 	situation_sub_region:oumma_front_lingnan ?= {
 		set_variable = { name = oumma_front value = flag:lingnan }
+		if = { limit = { exists = title:e_lingnan } set_variable = { name = oumma_coa value = title:e_lingnan } }
 	}
 	situation_sub_region:oumma_front_suvarnabhumi ?= {
 		set_variable = { name = oumma_front value = flag:suvarnabhumi }
+		if = { limit = { exists = title:e_suvarnabhumi } set_variable = { name = oumma_coa value = title:e_suvarnabhumi } }
 	}
 	situation_sub_region:oumma_front_brunei ?= {
 		set_variable = { name = oumma_front value = flag:brunei }
+		if = { limit = { exists = title:e_brunei } set_variable = { name = oumma_coa value = title:e_brunei } }
 	}
 	situation_sub_region:oumma_front_kambuja ?= {
 		set_variable = { name = oumma_front value = flag:kambuja }
+		if = { limit = { exists = title:e_kambuja } set_variable = { name = oumma_coa value = title:e_kambuja } }
 	}
 	situation_sub_region:oumma_front_goryeo ?= {
 		set_variable = { name = oumma_front value = flag:goryeo }
+		if = { limit = { exists = title:e_goryeo } set_variable = { name = oumma_coa value = title:e_goryeo } }
 	}
 	situation_sub_region:oumma_front_nusantara ?= {
 		set_variable = { name = oumma_front value = flag:nusantara }
+		if = { limit = { exists = title:e_nusantara } set_variable = { name = oumma_coa value = title:e_nusantara } }
 	}
 }
 

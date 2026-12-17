@@ -465,7 +465,9 @@ window = {{
 				scrollarea = {{
 					name = "oumma_fronts"
 					layoutpolicy_horizontal = expanding
-					minimumsize = {{ 0 128 }}
+					layoutpolicy_vertical = fixed
+					size = {{ 0 134 }}
+					minimumsize = {{ 0 134 }}
 					scrollbarpolicy_vertical = always_off
 					scrollbarpolicy_horizontal = as_needed
 					scrollbar_horizontal = {{
@@ -480,30 +482,37 @@ window = {{
 							item = {{
 								button_tab = {{
 									visible = "[SituationSubRegion.MakeScope.Var('oumma_awake').IsSet]"
-									size = {{ 92 116 }}
+									size = {{ 96 118 }}
 									down = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.Self, SituationSubRegion.Self )]"
 									onclick = "[SituationWindow.SetSelectedSubRegion( SituationSubRegion.Self )]"
 									tooltip = "OUMMA_WINDOW_FRONT_TT"
 									using = tooltip_se
-									icon = {{
-										size = {{ 56 56 }}
+									widget = {{
+										size = {{ 72 72 }}
 										parentanchor = top|hcenter
-										position = {{ 0 8 }}
-										texture = "[SituationSubRegion.GetCurrentPhase.GetType.GetIcon]"
+										position = {{ 0 6 }}
+										datacontext = "[SituationSubRegion.MakeScope.Var('oumma_coa').GetLandedTitle]"
+										coat_of_arms_icon = {{
+											parentanchor = center
+											size = {{ 62 62 }}
+											coat_of_arms = "[Title.GetTitleCoA.GetTexture('(int32)124','(int32)124')]"
+											coat_of_arms_slot = "[Title.GetTitleCoA.GetSlot('(int32)124','(int32)124')]"
+											coat_of_arms_mask = "gfx/interface/coat_of_arms/title_mask.dds"
+											coat_of_arms_offset = "[DefaultCoATitleMaskOffset]"
+											coat_of_arms_scale = "[DefaultCoATitleMaskScale]"
+										}}
+										icon = {{
+											parentanchor = center
+											size = {{ 72 72 }}
+											texture = "gfx/interface/coat_of_arms/title_62.dds"
+										}}
 									}}
 									text_multi = {{
-										parentanchor = top|hcenter
-										position = {{ 0 66 }}
-										size = {{ 86 30 }}
-										max_width = 86
-										text = "[SituationSubRegion.GetNameNoTooltip]"
-										using = Font_Size_Small
-										align = center|nobaseline
-									}}
-									text_single = {{
 										parentanchor = bottom|hcenter
-										position = {{ 0 -4 }}
-										text = "OUMMA_FRONT_TILE_STABILITY"
+										position = {{ 0 -6 }}
+										size = {{ 88 32 }}
+										max_width = 88
+										text = "[SituationSubRegion.GetNameNoTooltip]"
 										using = Font_Size_Small
 										align = center|nobaseline
 									}}
@@ -580,6 +589,11 @@ window = {{
 							text_single = {{
 								text = "OUMMA_SELECTED_FRONT_PHASE"
 								default_format = "#high"
+								align = center|nobaseline
+							}}
+							text_single = {{
+								text = "SITUATION_CURRENT_PHASE_ENDS"
+								default_format = "#weak"
 								align = center|nobaseline
 							}}
 
@@ -695,7 +709,7 @@ window = {{
 								}}
 							}}
 
-							### ONGLET PHASE : phase en cours, effets par groupe, phases suivantes ###
+							### ONGLET PHASE : description et effets par groupe (le reste est déjà dans la zone illustrée) ###
 							vbox = {{
 								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'details' )]"
 								using = Animation_Tab_Switch
@@ -703,41 +717,6 @@ window = {{
 								margin = {{ 10 8 }}
 								spacing = 8
 
-								hbox = {{
-									layoutpolicy_horizontal = expanding
-									spacing = 12
-									widget = {{
-										size = {{ 84 84 }}
-										icon_round_button_base = {{}}
-										icon = {{
-											parentanchor = center
-											size = {{ 100% 100% }}
-											texture = "gfx/interface/progressbars/action_progress_frame.dds"
-										}}
-										icon = {{
-											parentanchor = center
-											size = {{ 68 68 }}
-											texture = "[SituationPhase.GetType.GetIcon]"
-										}}
-									}}
-									vbox = {{
-										layoutpolicy_horizontal = expanding
-										spacing = 2
-										text_single = {{
-											layoutpolicy_horizontal = expanding
-											text = "[SituationPhase.GetType.GetNameNoTooltip]"
-											using = Font_Type_Flavor
-											fontsize = 22
-											align = nobaseline
-										}}
-										text_single = {{
-											layoutpolicy_horizontal = expanding
-											text = "SITUATION_CURRENT_PHASE_ENDS"
-											default_format = "#weak"
-											align = nobaseline
-										}}
-									}}
-								}}
 								text_multi = {{
 									layoutpolicy_horizontal = expanding
 									autoresize = yes
@@ -771,60 +750,6 @@ window = {{
 									}}
 								}}
 
-								divider_light = {{ layoutpolicy_horizontal = expanding }}
-
-								text_single = {{
-									layoutpolicy_horizontal = expanding
-									text = "OUMMA_NEXT_PHASES"
-									default_format = "#bold;italic"
-									align = nobaseline
-								}}
-								vbox = {{
-									layoutpolicy_horizontal = expanding
-									spacing = 6
-									datamodel = "[SituationPhase.GetFuturePhases]"
-									item = {{
-										hbox = {{
-											layoutpolicy_horizontal = expanding
-											spacing = 10
-											tooltip = "OUMMA_FUTURE_PHASE_TT"
-											using = tooltip_ne
-											widget = {{
-												size = {{ 52 52 }}
-												icon_round_button_base = {{}}
-												progresspie = {{
-													size = {{ 46 46 }}
-													parentanchor = center
-													texture = "gfx/interface/progressbars/action_progress_thin_gold.dds"
-													framesize = {{ 128 128 }}
-													frame = 2
-													min = 0
-													max = 100
-													value = "[FutureSituationPhase.GetRelativeProgressPercent]"
-												}}
-												icon = {{
-													parentanchor = center
-													size = {{ 40 40 }}
-													texture = "[FutureSituationPhase.GetType.GetIcon]"
-												}}
-											}}
-											vbox = {{
-												layoutpolicy_horizontal = expanding
-												text_single = {{
-													layoutpolicy_horizontal = expanding
-													text = "OUMMA_FUTURE_PHASE_ROW"
-													align = nobaseline
-												}}
-												progressbar_standard = {{
-													layoutpolicy_horizontal = expanding
-													size = {{ 300 8 }}
-													value = "[FutureSituationPhase.GetRelativeProgressPercent]"
-													progresstexture = "gfx/interface/progressbars/progress_gold.dds"
-												}}
-											}}
-										}}
-									}}
-								}}
 							}}
 						}}
 					}}
