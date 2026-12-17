@@ -95,7 +95,8 @@ def effects():
              "oumma_front_indicators_init_effect = {\n")
     for i in IND:
         o.append(f"\tset_variable = {{ name = oumma_{i} value = oumma_front_{i}_target }}\n")
-    o.append("\tset_variable = { name = oumma_stability value = oumma_front_stability_from_indicators }\n}\n\n")
+    o.append("\tset_variable = { name = oumma_stability value = oumma_front_stability_from_indicators }\n"
+             "\tset_variable = { name = oumma_banner_share value = oumma_front_banner_share }\n}\n\n")
     o.append("# scope = front. Chaque phase dont la condition tient gagne des points cette année.\noumma_front_phase_conditions_effect = {\n")
     for p, (code, _, _) in PHASE_RULES.items():
         o.append(f"\tif = {{\n\t\tlimit = {{\n\t\t\t{code}\n\t\t}}\n\t\ttrigger_sub_region_catalyst = oumma_catalyst_cond_{p}\n\t}}\n")
@@ -207,113 +208,420 @@ oumma_join_movement_sgui = {
 """
 
 
-def gui_block():
-    T = "\t" * 5
-    rows = []
-    for k, *_ in INDICATORS:
-        rows.append(f"""
-						hbox = {{
-							layoutpolicy_horizontal = expanding
-							spacing = 8
-							tooltip = "OUMMA_IND_TT_{k}"
-							text_single = {{
-								minimumsize = {{ 150 -1 }}
-								text = "OUMMA_IND_{k}"
-								align = nobaseline
-							}}
-							progressbar_standard = {{
-								size = {{ 300 14 }}
-								value = "[SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue]"
-							}}
-							expand = {{}}
-						}}""")
-    mvs = []
-    for m in MOVEMENTS:
-        k = m["key"]
-        mvs.append(f"""
-						hbox = {{
-							layoutpolicy_horizontal = expanding
-							spacing = 8
-							tooltip = "OUMMA_MV_TT_{k}"
-							widget = {{
-								size = {{ 64 64 }}
-								portrait_head_tiny = {{
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_{k}').IsSet]"
-									datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_{k}').Char]"
-								}}
-							}}
-							vbox = {{
-								layoutpolicy_horizontal = expanding
-								text_single = {{
-									layoutpolicy_horizontal = expanding
-									text = "OUMMA_MV_ROW_{k}"
-									align = nobaseline
-								}}
-								text_single = {{
-									layoutpolicy_horizontal = expanding
-									visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_{k}').IsSet]"
-									text = "OUMMA_MV_LEADER_{k}"
-									default_format = "#weak"
-									align = nobaseline
-								}}
-								progressbar_standard = {{
-									size = {{ 260 10 }}
-									max = 1
-									value = "[SituationSubRegion.MakeScope.Var('oumma_mv_share_{k}').GetValue]"
-								}}
-							}}
-						}}""")
-    return f"""### OUMMA GEN START (tools/gen/gen_movements.py) ###
-					scrollbox = {{
-						name = "oumma_front_details"
-						layoutpolicy_horizontal = expanding
-						min_height = 260
-						max_height = 260
+IND_ICON = {"cohesion": "house_unity", "authority": "county_crown", "prosperity": "prosperity", "pressure": "army"}
+IND_BAR = {"cohesion": "progress_blue", "authority": "progress_orange", "prosperity": "progress_green", "pressure": "progress_red"}
+TABS = [("front", "OUMMA_TAB_FRONT", "faith"), ("phases", "OUMMA_TAB_PHASES", "dynastic_cycle"),
+        ("movements", "OUMMA_TAB_MOVEMENTS", "group_power"), ("details", "OUMMA_TAB_DETAILS", "known_faiths")]
 
+
+def vanilla_details():
+    """Bloc « sous-région choisie » de la fenêtre de situation du jeu (phase actuelle et future, effets, catalyseurs)."""
+    src = (ROOT / "base/game/gui/window_situation.gui").read_text(encoding="utf-8-sig").split("\n")
+    body = "\n".join(src[105:718])  # lignes 106 à 718 : les deux vbox et l'expand de fin
+    return "\n".join("\t\t\t\t" + line if line.strip() else line for line in body.split("\n"))
+
+
+def window():
+    ind_rows = "".join(f"""
+							hbox = {{
+								layoutpolicy_horizontal = expanding
+								spacing = 10
+								margin = {{ 6 4 }}
+								tooltip = "OUMMA_IND_TT_{k}"
+								background = {{ using = Background_Area }}
+								button_round = {{
+									size = {{ 44 44 }}
+									tooltip = "OUMMA_IND_TT_{k}"
+									icon = {{
+										size = {{ 30 30 }}
+										parentanchor = center
+										texture = "gfx/interface/icons/flat_icons/{IND_ICON[k]}.dds"
+									}}
+								}}
+								vbox = {{
+									layoutpolicy_horizontal = expanding
+									spacing = 2
+									text_single = {{
+										layoutpolicy_horizontal = expanding
+										text = "OUMMA_IND_{k}"
+										using = Font_Size_Medium
+										align = nobaseline
+									}}
+									progressbar_standard = {{
+										layoutpolicy_horizontal = expanding
+										size = {{ 380 16 }}
+										value = "[SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue]"
+										progresstexture = "gfx/interface/progressbars/{IND_BAR[k]}.dds"
+									}}
+								}}
+							}}""" for k, *_ in INDICATORS)
+    mv_rows = "".join(f"""
+							hbox = {{
+								layoutpolicy_horizontal = expanding
+								spacing = 10
+								margin = {{ 6 4 }}
+								tooltip = "OUMMA_MV_TT_{m['key']}"
+								background = {{ using = Background_Area }}
+								widget = {{
+									size = {{ 64 64 }}
+									portrait_head_tiny = {{
+										visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_{m['key']}').IsSet]"
+										datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_{m['key']}').Char]"
+									}}
+									icon = {{
+										visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_leader_{m['key']}').IsSet )]"
+										size = {{ 40 40 }}
+										parentanchor = center
+										texture = "gfx/interface/icons/flat_icons/group_power.dds"
+									}}
+								}}
+								vbox = {{
+									layoutpolicy_horizontal = expanding
+									spacing = 2
+									text_single = {{
+										layoutpolicy_horizontal = expanding
+										text = "OUMMA_MV_ROW_{m['key']}"
+										align = nobaseline
+									}}
+									text_single = {{
+										layoutpolicy_horizontal = expanding
+										text = "OUMMA_MV_LEADER_LINE_{m['key']}"
+										default_format = "#weak"
+										align = nobaseline
+									}}
+									progressbar_standard = {{
+										layoutpolicy_horizontal = expanding
+										size = {{ 320 12 }}
+										max = 1
+										value = "[SituationSubRegion.MakeScope.Var('oumma_mv_share_{m['key']}').GetValue]"
+										progresstexture = "gfx/interface/progressbars/progress_grandeur.dds"
+									}}
+								}}
+							}}""" for m in MOVEMENTS)
+    tabs = "".join(f"""
+					button_tab = {{
+						name = "oumma_tab_{k}"
+						down = "[GetVariableSystem.HasValue( 'oumma_tab', '{k}' )]"
+						onclick = "[GetVariableSystem.Set( 'oumma_tab', '{k}' )]"
+						blockoverride "tab_label"
+						{{
+							text = "{lbl}"
+							max_width = 120
+						}}
+						blockoverride "icon_visible" {{}}
+						blockoverride "tab_icon"
+						{{
+							texture = "gfx/interface/icons/flat_icons/{ico}.dds"
+							down = "[GetVariableSystem.HasValue( 'oumma_tab', '{k}' )]"
+						}}
+					}}""" for k, lbl, ico in TABS)
+    return f"""\ufeff# FICHIER GÉNÉRÉ par tools/gen/gen_movements.py : ne pas modifier à la main.
+# Le Destin de l'Oumma : fenêtre de la situation (window = situation, gui_window_name = window_oumma).
+# Inspirée de la fenêtre du cycle dynastique : bandeau de l'Oumma, liste des fronts éveillés, puis des onglets
+# Front (indicateurs et actions de phase), Phases (évolution du cycle), Mouvements, Détails (vue du jeu de base).
+# La carte des fronts s'allume à l'ouverture, comme la situation Guelfes et Gibelins.
+window = {{
+	name = "window_oumma"
+	widgetid = "window_oumma"
+	datacontext = "[SituationWindow.GetSituation]"
+	datacontext = "[GetVariableSystem]"
+	datacontext = "[GetPlayer]"
+	parentanchor = top|right
+	layer = windows_layer
+	movable = no
+	allow_outside = yes
+
+	using = Window_Size_MainTab
+
+	state = {{
+		name = on_create
+		trigger_on_create = yes
+		on_start = "[GetVariableSystem.Set( 'oumma_tab', 'front' )]"
+	}}
+
+	state = {{
+		name = _show
+		using = Animation_FadeIn_Quick
+		using = Sound_WindowShow_Standard
+		using = Window_Position_MainTab
+		on_start = "[SetMapMode( 'situation' )]"
+	}}
+
+	state = {{
+		name = _hide
+		using = Animation_FadeOut_Quick
+		using = Sound_WindowHide_Standard
+		using = Window_Position_MainTab_Hide
+		on_start = "[SetMapMode( 'realms' )]"
+	}}
+
+	margin_widget = {{
+		size = {{ 100% 100% }}
+		margin = {{ 0 26 }}
+		margin_right = 13
+
+		widget = {{
+			size = {{ 100% 100% }}
+
+			vbox = {{
+				using = Window_Margins
+				layoutpolicy_vertical = expanding
+				layoutpolicy_horizontal = expanding
+				spacing = 4
+
+				header_pattern = {{
+					layoutpolicy_horizontal = expanding
+					blockoverride "header_text"
+					{{
+						text = "[Situation.GetNameNoTooltip]"
+					}}
+					blockoverride "button_back"
+					{{
+						onclick = "[OpenGameView( 'situations' )]"
+					}}
+					blockoverride "button_close"
+					{{
+						onclick = "[SituationWindow.Close]"
+					}}
+				}}
+
+				### BANDEAU DE L'OUMMA ###
+				vbox = {{
+					name = "oumma_banner"
+					layoutpolicy_horizontal = expanding
+					margin = {{ 12 6 }}
+					spacing = 3
+					background = {{ using = Background_Area_Dark }}
+					hbox = {{
+						layoutpolicy_horizontal = expanding
+						spacing = 10
+						tooltip = "OUMMA_UNITY_TT"
+						text_single = {{
+							text = "OUMMA_UNITY_LABEL"
+							using = Font_Size_Medium
+							align = nobaseline
+						}}
+						progressbar_standard = {{
+							layoutpolicy_horizontal = expanding
+							size = {{ 200 14 }}
+							value = "[EmptyScope.ScriptValue('oumma_unity')]"
+							progresstexture = "gfx/interface/progressbars/progress_gold.dds"
+						}}
+					}}
+					text_single = {{
+						layoutpolicy_horizontal = expanding
+						text = "OUMMA_BANNER_LINE"
+						align = nobaseline
+					}}
+				}}
+
+				### FRONTS ÉVEILLÉS ###
+				scrollbox = {{
+					name = "oumma_fronts"
+					layoutpolicy_horizontal = expanding
+					min_height = 160
+					max_height = 160
+					blockoverride "scrollbox_content"
+					{{
+						layoutpolicy_horizontal = expanding
+						vbox = {{
+							layoutpolicy_horizontal = expanding
+							spacing = 2
+							ignoreinvisible = yes
+							datamodel = "[Situation.GetSubRegions]"
+							item = {{
+								button_situation_subregion = {{
+									visible = "[SituationSubRegion.MakeScope.Var('oumma_awake').IsSet]"
+									tooltip = "OUMMA_WINDOW_FRONT_TT"
+								}}
+							}}
+						}}
+						blockoverride "scrollbox_expand" {{
+							expand = {{}}
+						}}
+					}}
+				}}
+
+				### FRONT CHOISI ###
+				vbox = {{
+					name = "oumma_selected_front"
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					datacontext = "[SituationWindow.GetSelectedSubRegion]"
+					visible = "[SituationSubRegion.IsValid]"
+
+					text_label_center = {{
+						layoutpolicy_horizontal = expanding
+						margin = {{ 10 5 }}
+						using = Background_Area_Dark
+						text = "OUMMA_SELECTED_FRONT_TITLE"
+						using = Font_Size_Medium
+						align = nobaseline
+					}}
+
+					hbox = {{
+						name = "oumma_tabs"
+						layoutpolicy_horizontal = expanding
+{tabs}
+					}}
+
+					scrollbox = {{
+						name = "oumma_tab_contents"
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
 						blockoverride "scrollbox_content"
 						{{
 							layoutpolicy_horizontal = expanding
 
+							### ONGLET FRONT ###
 							vbox = {{
+								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'front' )]"
 								layoutpolicy_horizontal = expanding
-								margin = {{ 12 8 }}
 								spacing = 4
+								margin = {{ 4 6 }}
+								text_multi = {{
+									layoutpolicy_horizontal = expanding
+									autoresize = yes
+									max_width = 540
+									text = "OUMMA_WINDOW_FRONT_STATE"
+								}}
+{ind_rows}
+								text_label_center = {{
+									layoutpolicy_horizontal = expanding
+									text = "OUMMA_WINDOW_ACTIONS"
+								}}
+								vbox = {{
+									layoutpolicy_horizontal = expanding
+									spacing = 2
+									datamodel = "[SituationWindow.GetSituationDecisions]"
+									item = {{
+										button_decision_entry = {{
+											visible = "[Decision.IsShownForPlayer]"
+											layoutpolicy_horizontal = expanding
+											onclick = "[SituationWindow.OnDecisionClick( Decision.Self )]"
+										}}
+									}}
+								}}
+							}}
+
+							### ONGLET PHASES ###
+							vbox = {{
+								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'phases' )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+								margin = {{ 4 6 }}
+								datacontext = "[SituationSubRegion.GetCurrentPhase]"
 
 								hbox = {{
 									layoutpolicy_horizontal = expanding
-									text_single = {{
-										text = "OUMMA_WINDOW_INDICATORS"
-										using = Font_Size_Medium
-										align = nobaseline
+									spacing = 10
+									margin = {{ 8 6 }}
+									background = {{ using = Background_Area_Dark }}
+									icon = {{
+										size = {{ 60 60 }}
+										texture = "[SituationPhase.GetType.GetIcon]"
 									}}
-									expand = {{}}
-									text_single = {{
-										text = "OUMMA_WINDOW_PHASE_RULES"
-										tooltip = "OUMMA_WINDOW_PHASE_RULES_TT"
-										default_format = "#clickable"
-										align = nobaseline
+									vbox = {{
+										layoutpolicy_horizontal = expanding
+										text_single = {{
+											layoutpolicy_horizontal = expanding
+											text = "OUMMA_CURRENT_PHASE"
+											using = Font_Size_Medium
+											align = nobaseline
+										}}
+										text_multi = {{
+											layoutpolicy_horizontal = expanding
+											autoresize = yes
+											max_width = 440
+											text = "[SituationPhase.GetType.GetDesc]"
+											default_format = "#weak"
+										}}
 									}}
 								}}
-{"".join(rows)}
-
 								text_single = {{
-									text = "OUMMA_WINDOW_MOVEMENTS"
-									using = Font_Size_Medium
-									margin_top = 8
+									layoutpolicy_horizontal = expanding
+									text = "OUMMA_NEXT_PHASES"
+									tooltip = "OUMMA_WINDOW_PHASE_RULES_TT"
 									align = nobaseline
 								}}
-{"".join(mvs)}
+								vbox = {{
+									layoutpolicy_horizontal = expanding
+									spacing = 3
+									datamodel = "[SituationPhase.GetFuturePhases]"
+									item = {{
+										hbox = {{
+											layoutpolicy_horizontal = expanding
+											spacing = 10
+											margin = {{ 6 4 }}
+											tooltip = "[FutureSituationPhase.GetType.GetDesc]"
+											background = {{ using = Background_Area }}
+											button_round = {{
+												size = {{ 44 44 }}
+												icon = {{
+													size = {{ 36 36 }}
+													parentanchor = center
+													texture = "[FutureSituationPhase.GetType.GetIcon]"
+												}}
+											}}
+											vbox = {{
+												layoutpolicy_horizontal = expanding
+												text_single = {{
+													layoutpolicy_horizontal = expanding
+													text = "OUMMA_FUTURE_PHASE_ROW"
+													align = nobaseline
+												}}
+												progressbar_standard = {{
+													layoutpolicy_horizontal = expanding
+													size = {{ 360 14 }}
+													value = "[FutureSituationPhase.GetRelativeProgressPercent]"
+													progresstexture = "gfx/interface/progressbars/progress_grandeur_increase.dds"
+												}}
+											}}
+										}}
+									}}
+								}}
+							}}
 
+							### ONGLET MOUVEMENTS ###
+							vbox = {{
+								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'movements' )]"
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+								margin = {{ 4 6 }}
+{mv_rows}
 								button_standard = {{
-									size = {{ 240 32 }}
+									size = {{ 260 34 }}
 									text = "OUMMA_WINDOW_JOIN_MOVEMENT"
 									visible = "[GetScriptedGui('oumma_join_movement_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 									onclick = "[GetScriptedGui('oumma_join_movement_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 								}}
 							}}
+
+							### ONGLET DÉTAILS (vue du jeu de base) ###
+							vbox = {{
+								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'details' )]"
+								layoutpolicy_horizontal = expanding
+{vanilla_details()}
+							}}
 						}}
 					}}
-					### OUMMA GEN END ###"""
+				}}
+			}}
+		}}
+	}}
+
+	window_situation_participant_groups = {{
+		datacontext = "[SituationWindow.AccessParticipantCharacterList]"
+		datacontext = "[SituationParticipantCharacterList.AccessCharacterList]"
+		visible = "[SituationParticipantCharacterList.IsVisible]"
+		datacontext = "[SituationWindow.GetSelectedSubRegion]"
+		blockoverride "header_text"
+		{{
+			text = "[SituationWindow.GetParticipationWindowHeader]"
+		}}
+	}}
+}}
+"""
 
 
 def main():
@@ -326,10 +634,7 @@ def main():
         "mod/common/decisions/oumma_phase_decisions.txt": decisions(),
         "mod/common/scripted_guis/oumma_scripted_guis.txt": guis(),
     }
-    win = (ROOT / "mod/gui/window_oumma.gui").read_text(encoding="utf-8")
-    a = win.index("### OUMMA GEN START")
-    b = win.index("### OUMMA GEN END ###") + len("### OUMMA GEN END ###")
-    files["mod/gui/window_oumma.gui"] = win[:a] + gui_block() + win[b:]
+    files["mod/gui/window_oumma.gui"] = window()
     for p, txt in files.items():
         (ROOT / p).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / p).write_text(txt, encoding="utf-8")

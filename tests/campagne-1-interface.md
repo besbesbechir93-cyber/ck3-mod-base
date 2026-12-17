@@ -1,6 +1,6 @@
 # Campagne de test 1 : interface et affichage
 
-**Mod :** Le Destin de l'Oumma v0.4.2 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
+**Mod :** Le Destin de l'Oumma v0.4.3 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
 **But :** vérifier que tout ce que le joueur voit s'affiche correctement (fenêtres, textes FR et EN, carte, décisions, postes, régiment, événements), sans encore juger l'équilibre.
 
 Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou **Bloqué**. Renvoyez-moi le tableau de la fin et le fichier `error.log`.
@@ -11,7 +11,7 @@ Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou
 
 | # | Action | Résultat attendu |
 |---|---|---|
-| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.4.2. |
+| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.4.3. |
 | 0.2 | Ajouter `-debug_mode` aux options de lancement Steam (clic droit sur CK3 > Propriétés > Options de lancement). | Le jeu affiche « Debug mode » en haut à gauche. |
 | 0.3 | Avant de lancer, supprimer `Documents/Paradox Interactive/Crusader Kings III/logs/error.log`. | Le fichier sera recréé propre. |
 | 0.4 | Lancer le jeu jusqu'au menu principal. Ouvrir `logs/error.log` et chercher `oumma`. | **Aucune ligne** contenant `oumma`. Sinon : KO, m'envoyer le fichier. |
@@ -30,29 +30,34 @@ Laisser les valeurs par défaut. Jouer **le calife abbasside à Bagdad** (rang r
 
 ## 2. Fenêtre de situation (15 min)
 
+La fenêtre a été refaite en 0.4.3 sur le modèle du cycle dynastique : en haut l'Unité de l'Oumma (barre dorée), puis la liste des fronts, puis le front choisi avec **4 onglets** : Front, Phases, Mouvements, Détails.
+
 | # | Action | Attendu |
 |---|---|---|
-| 2.1 | Ouvrir la liste des situations (bouton en haut à droite / menu Situations). | « Le destin de l'Oumma » est listé. Les luttes ibérique et perse **n'y sont pas** (fusionnées). |
-| 2.2 | Ouvrir la situation. | **La carte passe d'elle-même en couleurs des fronts** (nouveau en 0.3.0). Titre, icône de phase en français. Sous le titre : un encadré avec des **chiffres** pour Unité, années unies, légitimité du calife et votre Rayonnement (pas de `[...]`). |
+| 2.1 | Ouvrir la liste des situations (bouton en haut à droite / menu Situations). | « Le destin de l'Oumma » est listé, avec son icône (croissant doré sur fond vert). Les luttes ibérique et perse **n'y sont pas** (fusionnées). |
+| 2.2 | Ouvrir la situation. | **La carte passe d'elle-même en couleurs des fronts.** En haut : « Unité de l'Oumma » avec une **barre dorée**, puis une ligne avec années unies, calife et votre Rayonnement (des chiffres, pas de `[...]`). Rien ne se chevauche. |
 | 2.3 | Fermer la fenêtre de la situation. | La carte revient au mode royaumes. |
-| 2.4 | Liste des fronts en haut de la fenêtre. | **7 fronts** seulement : Al-Andalus, Maghreb et Sicile, Égypte et Levant, Anatolie Arménie et Caucase, Irak et Arabie, Iran, Transoxiane (les fronts en sommeil sont cachés). Cliquer un front : encadré « Stabilité du front … / 100 · sous la bannière de l'islam … % des comtés ». |
-| 2.5 | Survoler chaque phase et ses paramètres. | Nom et description de la phase, et une ligne par paramètre (`situation_parameter_…` traduit). |
-| 2.6 | Onglet des participants. | Groupes : Hégémon, Calife, Sultans, Émirs, Protecteurs, Communautés protégées, Byzance, Chrétiens, Envahisseurs. Votre personnage est dans le bon groupe. |
-| 2.7 | Survoler un groupe. | Les modificateurs de la phase en cours s'affichent (politique, foi, guerre, terres). |
-| 2.8 | Carte entière, fenêtre ouverte. | Les 7 fronts en couleurs vives (orange, jaune, vert, violet, rouge, bleu, turquoise) ; le reste du monde en **gris** (fronts en sommeil, un par empire). **Vérifier les frontières** : Sicile dans le Maghreb, Crète et Chypre en Anatolie, Irak avec l'Arabie, Transoxiane séparée de l'Iran. Capture d'écran de la carte entière. |
-| 2.9 | Décision de test **Test : réveiller ou endormir un front** avec un personnage dont la capitale est hors des 7 fronts (par exemple en Inde ou dans les Balkans), option « Réveiller mon front ». Rouvrir la situation. | Le front de votre capitale apparaît dans la liste, en phase Sultans et guerre sainte, et vous y êtes participant. Option « Endormir mon front » : il disparaît de la liste. |
+| 2.4 | Liste des fronts (zone qui défile sous l'Unité). | **7 fronts** au départ (Al-Andalus, Maghreb et Sicile, Égypte et Levant, Anatolie, Irak et Arabie, Iran, Transoxiane), parfois 1 ou 2 de plus réveillés au départ (ex. Azania). Les fronts en sommeil sont cachés. Cliquer un front : son nom s'affiche au-dessus des onglets. |
+| 2.5 | Les 4 onglets sous le front choisi. | Chaque onglet a une icône et un nom. Cliquer un onglet change le contenu, l'onglet actif est surligné. À l'ouverture, l'onglet **Front** est actif. |
+| 2.6 | Onglet des participants (bas de la fenêtre). | Groupes avec icônes : Hégémon, Calife, Sultans, Émirs, Protecteurs, Communautés protégées, Byzance, Chrétiens, Envahisseurs. Votre personnage est dans le bon groupe. |
+| 2.7 | Survoler un groupe. | Les modificateurs de la phase en cours s'affichent. |
+| 2.8 | Carte entière, fenêtre ouverte. | Les fronts éveillés en couleurs vives, le reste du monde en **gris**. Vérifier : Sicile dans le Maghreb, Crète et Chypre en Anatolie, Irak avec l'Arabie, Transoxiane séparée de l'Iran. Capture de la carte entière. |
+| 2.9 | Décision **Test : réveiller ou endormir un front** avec une capitale hors des 7 fronts (Inde, Balkans), option « Réveiller mon front ». Rouvrir la situation. | Le front apparaît dans la liste, en phase Sultans, et vous y êtes participant. « Endormir mon front » : il disparaît. |
 
-## 2 bis. Indicateurs, mouvements, actions de phase (nouveau en 0.4.0, 20 min)
+## 2 bis. Les 4 onglets (nouveau en 0.4.3, 20 min)
+
+Faire 2 ou 3 fois la décision **Test : bilan annuel** avant de commencer, pour que les chiffres bougent.
 
 | # | Action | Attendu |
 |---|---|---|
-| 2b.1 | Ouvrir la situation, cliquer un front, descendre dans le cadre « Indicateurs du front ». | 4 barres avec un chiffre : Cohésion, Autorité, Prospérité, Pression. Survoler une barre : ce qui la fait monter ou baisser. |
-| 2b.2 | Survoler « Ce qui fait avancer chaque phase ». | La règle des 6 phases (ex. Califat : Autorité ≥ 65 et Cohésion ≥ 50). |
-| 2b.3 | Décision **Test : bilan annuel** 2 ou 3 fois, puis rouvrir la fenêtre. | Les barres bougent. Survoler l'icône de la phase suivante : catalyseurs « Conditions réunies : … » listés quand une règle tient. |
-| 2b.4 | Cadre « Mouvements du front » après 2 ou 3 bilans annuels. | 5 lignes (Légitimistes, Émirs indépendants, Ghazis, Oulémas réformateurs, Communautés protégées) avec un pourcentage et une barre ; un portrait et « Chef : … » quand un souverain IA a rejoint. |
-| 2b.5 | Bouton **Rejoindre un mouvement** (ou décision du même nom). | Un événement propose les mouvements qui vous sont ouverts, avec ce qu'ils poussent. Choisir : au bilan suivant, la part du mouvement inclut votre royaume. |
-| 2b.6 | Décisions de l'Oumma, selon la phase de votre front. | Une seule action de phase visible : Califat « Proclamer l'obéissance », Coexistence « Ouvrir une grande foire », Fragmentation « Appeler à l'union », Sultans « Appeler au jihad », Crise « Appeler les autres fronts », Renouveau « Fonder une madrasa ». La prendre : l'indicateur visé monte au bilan suivant. Changer de phase (Test : forcer une phase) change l'action proposée. |
+| 2b.1 | Onglet **Front**. | Une ligne « Stabilité … / 100 · sous la bannière … % » (**plus 0 %** au départ). Puis 4 lignes : un **bouton rond avec une icône** (Cohésion, Autorité, Prospérité, Pression), le nom et la valeur, et une **barre colorée** (bleu, orange, vert, rouge). Survoler le bouton ou la barre : ce qui fait monter ou baisser l'indicateur. |
+| 2b.2 | Onglet **Front**, partie « Actions ». | Les actions de l'Oumma disponibles sur ce front, comme des boutons de décision : « Rejoindre un mouvement » et **une** action de phase (Califat « Proclamer l'obéissance », Coexistence « Ouvrir une grande foire », Fragmentation « Appeler à l'union », Sultans « Appeler au jihad », Crise « Appeler les autres fronts », Renouveau « Fonder une madrasa »). Cliquer ouvre la décision. La prendre : l'indicateur visé monte au bilan suivant. |
+| 2b.3 | Onglet **Phases**. | En haut, une carte de la **phase actuelle** (grande icône, nom, description avec « Avance quand : … »). Dessous, la liste des **phases suivantes** : chacune a son bouton-icône, son nom, ses points / 100 et une barre. Survoler un bouton : la règle et les catalyseurs « Conditions réunies : … ». |
+| 2b.4 | Test : forcer une phase, puis revenir à l'onglet Phases. | La carte de phase actuelle change, l'action proposée dans l'onglet Front change aussi. |
+| 2b.5 | Onglet **Mouvements**. | 5 lignes (Légitimistes, Émirs indépendants, Ghazis, Oulémas réformateurs, Communautés protégées), chacune avec un portrait du chef (ou une icône s'il n'y en a pas), « Chef : … » ou « Pas encore de chef », la part en % et une barre. Toutes les 5 sont visibles (faire défiler si besoin). Bouton **Rejoindre un mouvement** en bas. |
+| 2b.6 | Cliquer **Rejoindre un mouvement**. | Un événement propose les mouvements ouverts. Choisir : au bilan suivant, la part du mouvement inclut votre royaume. |
 | 2b.7 | Forcer la phase visée par votre mouvement (ex. Califat pour les Légitimistes). | Notification « Victoire des … » et modificateur « Victoire des … » sur votre personnage. |
+| 2b.8 | Onglet **Détails**. | Le détail habituel des situations : phase en cours et ses paramètres, phases futures, catalyseurs. Survoler chaque paramètre : texte traduit, pas de `situation_parameter_…` brut. |
 
 ## 3. Décisions (20 min)
 
@@ -115,4 +120,4 @@ Utiliser les décisions de test pour déclencher chaque événement :
 |---|---|---|
 | 0.1 … 7.2 | | |
 
-**Ce qui n'a pas encore été vérifié par moi :** rien n'a tourné en jeu. Points incertains de la 0.3.0 : 2.2 et 2.8 (la carte s'active-t-elle avec notre fenêtre ?), 2.4 (les fronts en sommeil sont-ils bien cachés ?), 2.9 (le jeu ajoute-t-il les participants d'un front réveillé, et en combien de temps ?), et la vitesse du jeu avec 45 fronts (signalez tout ralentissement à la fin de chaque année). En 0.4.0 s'ajoutent : affichage des barres et des portraits de chefs (2b.1, 2b.4), bouton du mouvement (2b.5), notification de victoire (2b.7).
+**Ce qui n'a pas encore été vérifié par moi :** rien n'a tourné en jeu. Points incertains de la 0.3.0 : 2.2 et 2.8 (la carte s'active-t-elle avec notre fenêtre ?), 2.4 (les fronts en sommeil sont-ils bien cachés ?), 2.9 (le jeu ajoute-t-il les participants d'un front réveillé, et en combien de temps ?), et la vitesse du jeu avec 45 fronts (signalez tout ralentissement à la fin de chaque année). En 0.4.3 : la nouvelle fenêtre à onglets (2.5, 2b.1 à 2b.8). Je l'ai vérifiée avec le Paradox Modding Toolkit (0 erreur, aperçu de mise en page sans chevauchement), mais l'aperçu est statique : le changement d'onglet, les barres et les portraits restent à voir en jeu.

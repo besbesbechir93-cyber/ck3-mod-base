@@ -70,7 +70,7 @@ for f in FRONTS:
 
 for p, (fr, en, dfr, den) in PH.items():
     t(f"oumma_phase_{p}", fr, en)
-    t(f"oumma_phase_{p}_desc", dfr, den)
+    t(f"oumma_phase_{p}_desc", dfr + f"\n\n#T Avance quand :#! {PHASE_RULES[p][1]}", den + f"\n\n#T Moves forward when:#! {PHASE_RULES[p][2]}")
     t(f"oumma_situation_oumma_phase_{p}_situation_phase", f"${'oumma_phase_' + p}$", f"${'oumma_phase_' + p}$")
     t(f"situation_parameter_oumma_param_{p}", f"Les mécaniques de l'Oumma suivent la phase #V {fr}#!",
       f"Ummah mechanics follow the #V {en}#! phase")
@@ -401,6 +401,30 @@ t("OUMMA_WINDOW_PHASE_RULES_TT",
   "\n".join(f"$OUMMA_PHASE_RULE_{p}$" for p in PHASE_RULES) + "\n\nLa première phase à 100 points l'emporte. Les actions de phase (décisions) et les mouvements déplacent les indicateurs.",
   "\n".join(f"$OUMMA_PHASE_RULE_{p}$" for p in PHASE_RULES) + "\n\nThe first phase to 100 points wins. Phase actions (decisions) and movements shift the indicators.")
 
+
+# Fenêtre à onglets (gen_movements.window)
+t("OUMMA_TAB_FRONT", "Front", "Front")
+t("OUMMA_TAB_PHASES", "Phases", "Phases")
+t("OUMMA_TAB_MOVEMENTS", "Mouvements", "Movements")
+t("OUMMA_TAB_DETAILS", "Détails", "Details")
+t("OUMMA_UNITY_LABEL", "Unité de l'Oumma #V [EmptyScope.ScriptValue('oumma_unity')|0]#! / 100", "Unity of the Ummah #V [EmptyScope.ScriptValue('oumma_unity')|0]#! / 100")
+t("OUMMA_UNITY_TT", "#T Unité de l'Oumma#!\nMoyenne de la stabilité des fronts éveillés, plus le poids du calife. Unie à partir de 80, divisée sous 60. 25 années unies ouvrent la fondation de Dar al-Islam par l'unité.",
+  "#T Unity of the Ummah#!\nAverage stability of the awake fronts, plus the caliph's weight. United from 80, divided below 60. 25 united years open the founding of Dar al-Islam through unity.")
+t("OUMMA_BANNER_LINE", "Années unies #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! / 25 · Calife #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#! · Votre Rayonnement #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#!",
+  "United years #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! / 25 · Caliph #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#! · Your Radiance #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#!")
+t("OUMMA_SELECTED_FRONT_TITLE", "[SituationSubRegion.GetNameNoTooltip] · [SituationSubRegion.GetCurrentPhase.GetType.GetNameNoTooltip]",
+  "[SituationSubRegion.GetNameNoTooltip] · [SituationSubRegion.GetCurrentPhase.GetType.GetNameNoTooltip]")
+t("OUMMA_WINDOW_ACTIONS", "Actions", "Actions")
+t("OUMMA_CURRENT_PHASE", "Phase actuelle : #V [SituationPhase.GetType.GetNameNoTooltip]#!", "Current phase: #V [SituationPhase.GetType.GetNameNoTooltip]#!")
+t("OUMMA_NEXT_PHASES", "Phases suivantes (survoler pour la règle)", "Next phases (hover for the rule)")
+t("OUMMA_FUTURE_PHASE_ROW", "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#! #V [FutureSituationPhase.GetProgress]#! / [FutureSituationPhase.GetTakeoverPoints] points",
+  "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#! #V [FutureSituationPhase.GetProgress]#! / [FutureSituationPhase.GetTakeoverPoints] points")
+t("OUMMA_MV_NO_LEADER", "Pas encore de chef", "No leader yet")
+for m in MOVEMENTS:
+    k = m["key"]
+    expr = f"[SelectLocalization( SituationSubRegion.MakeScope.Var('oumma_leader_{k}').IsSet, 'OUMMA_MV_LEADER_{k}', 'OUMMA_MV_NO_LEADER' )]"
+    t(f"OUMMA_MV_LEADER_LINE_{k}", expr, expr)
+
 # Événements de la situation
 t("oumma_sit.0001.t", "Un front change de phase", "A front changes phase")
 for f in FRONTS:
@@ -497,8 +521,8 @@ t("OUMMA_WINDOW_SUMMARY",
   "#T Unity of the Ummah:#! #V [EmptyScope.ScriptValue('oumma_unity')|0]#! / 100 (united from 80) · #T united years:#! #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! / 25\n"
   "#T Caliph's legitimacy:#! #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#! / 100 · #T your Radiance:#! #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#! / 100")
 t("OUMMA_WINDOW_FRONT_STATE",
-  "#T Stabilité du front :#! #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100 · #T sous la bannière de l'islam :#! #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#! des comtés\n#weak [SituationSubRegion.GetTooltipDesc]#!",
-  "#T Front stability:#! #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100 · #T under the banner of Islam:#! #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#! of counties\n#weak [SituationSubRegion.GetTooltipDesc]#!")
+  "Stabilité #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100 · sous la bannière de l'islam #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#! des comtés",
+  "Stability #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100 · under the banner of Islam #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#! of counties")
 t("OUMMA_WINDOW_FRONT_TT",
   "#T [SituationSubRegion.GetNameNoTooltip]#!\nStabilité : #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100",
   "#T [SituationSubRegion.GetNameNoTooltip]#!\nStability: #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100")

@@ -4,7 +4,7 @@
 Usage :
     python3 tools/test/analyze_observer_log.py chemin/vers/debug.log [--start 867] [--md rapport.md]
 
-Le mod écrit des lignes « OUMMA|v=0.4.2|clé=valeur » dans logs/debug.log quand la règle
+Le mod écrit des lignes « OUMMA|v=0.4.3|clé=valeur » dans logs/debug.log quand la règle
 « Journal de test » est active. Ce script lit ces lignes, reconstruit une photo par an
 (événement YEAR) et vérifie les cibles d'équilibre du plan (EQU-01).
 Code de sortie : 0 si tout passe, 1 si au moins un critère échoue, 2 si le journal est vide.

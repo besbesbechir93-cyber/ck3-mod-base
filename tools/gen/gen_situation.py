@@ -8,6 +8,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fronts import FRONTS  # noqa: E402
+from movements import ACTIONS  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PHASES = ["oumma_phase_caliphate", "oumma_phase_coexistence", "oumma_phase_fragmentation",
@@ -256,8 +257,9 @@ def main():
     txt += "\ton_yearly = { oumma_situation_yearly_effect = yes }\n"
     txt += "\n\tphases = {\n" + "".join(phase_block(p) for p in PHASES) + "\t}\n"
     txt += "\n\tsituation_decisions = {\n"
-    for d in ["oumma_aid_front_decision", "oumma_become_patron_decision", "oumma_arbitrate_front_decision",
-              "oumma_found_dar_al_islam_unity_decision"]:
+    for d in (["oumma_aid_front_decision", "oumma_become_patron_decision", "oumma_arbitrate_front_decision",
+               "oumma_found_dar_al_islam_unity_decision", "oumma_join_movement_decision"]
+              + [f"oumma_{a['key']}_decision" for a in ACTIONS]):
         txt += f"\t\t{d}\n"
     txt += "\t}\n}\n"
     (ROOT / "mod/common/situation/situations/oumma_situation.txt").write_text(txt, encoding="utf-8")
