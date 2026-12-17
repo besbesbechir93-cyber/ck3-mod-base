@@ -422,6 +422,8 @@ t("OUMMA_CURRENT_PHASE", "Phase actuelle : #V [SituationPhase.GetType.GetNameNoT
 t("OUMMA_NEXT_PHASES", "Phases suivantes", "Next phases")
 t("OUMMA_FUTURE_PHASE_ROW", "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#! #V [FutureSituationPhase.GetProgress]#! / [FutureSituationPhase.GetTakeoverPoints] points",
   "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#! #V [FutureSituationPhase.GetProgress]#! / [FutureSituationPhase.GetTakeoverPoints] points")
+t("OUMMA_FUTURE_PHASE_TT", "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#!\n#V [FutureSituationPhase.GetProgress]#! / [FutureSituationPhase.GetTakeoverPoints] points\n\n[FutureSituationPhase.GetType.GetDesc]",
+  "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#!\n#V [FutureSituationPhase.GetProgress]#! / [FutureSituationPhase.GetTakeoverPoints] points\n\n[FutureSituationPhase.GetType.GetDesc]")
 t("OUMMA_MV_NO_LEADER", "Pas encore de chef", "No leader yet")
 for m in MOVEMENTS:
     k = m["key"]
@@ -524,8 +526,8 @@ t("OUMMA_WINDOW_SUMMARY",
   "#T Unity of the Ummah:#! #V [EmptyScope.ScriptValue('oumma_unity')|0]#! / 100 (united from 80) · #T united years:#! #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! / 25\n"
   "#T Caliph's legitimacy:#! #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#! / 100 · #T your Radiance:#! #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#! / 100")
 t("OUMMA_WINDOW_FRONT_STATE",
-  "Stabilité #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100 · sous la bannière de l'islam #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#! des comtés",
-  "Stability #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100 · under the banner of Islam #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#! of counties")
+  "Stabilité #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100 · sous la bannière #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#!",
+  "Stability #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100 · under the banner #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#!")
 t("OUMMA_WINDOW_FRONT_TT",
   "#T [SituationSubRegion.GetNameNoTooltip]#!\nStabilité : #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100",
   "#T [SituationSubRegion.GetNameNoTooltip]#!\nStability: #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100")
