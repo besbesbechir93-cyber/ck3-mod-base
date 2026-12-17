@@ -65,6 +65,15 @@ ICON = {
     "crisis": "gfx/interface/icons/situations/situation_modifier_military.dds",
     "renewal": "gfx/interface/icons/situations/situation_modifier_fertility.dds",
 }
+# Illustration de chaque phase (scènes du jeu de base, sans DLC) : fond de la fenêtre.
+ILLU = {
+    "caliphate": "gfx/interface/illustrations/event_scenes/throneroom_east.dds",
+    "coexistence": "gfx/interface/illustrations/event_scenes/market_east.dds",
+    "fragmentation": "gfx/interface/illustrations/event_scenes/councilchamber.dds",
+    "sultans": "gfx/interface/illustrations/event_scenes/battlefield.dds",
+    "crisis": "gfx/interface/illustrations/event_scenes/raid_burning.dds",
+    "renewal": "gfx/interface/illustrations/event_scenes/mosque.dds",
+}
 
 # Effets de chaque phase : (groupe, type, {modificateur: valeur})
 M = "character_modifier"
@@ -196,6 +205,7 @@ def phase_block(p):
     s = SHORT[p]
     out = [f"\t\t{p} = {{\n"]
     out.append(f"\t\t\ticon = \"{ICON[s]}\"\n")
+    out.append(f"\t\t\tillustration = \"{ILLU[s]}\"\n")
     out.append(f"\t\t\tparameters = {{ oumma_param_{s} = yes }}\n")
     out.append(f"\t\t\tmax_duration = {{ days = {MAX_DAYS[s]} }}  # littéral : valeur scriptée non prouvée ici (vitesse = points)\n")
     out.append("\t\t\tmax_duration_next_phase = highest_points\n")

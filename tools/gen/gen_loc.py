@@ -412,11 +412,14 @@ t("OUMMA_UNITY_TT", "#T Unité de l'Oumma#!\nMoyenne de la stabilité des fronts
   "#T Unity of the Ummah#!\nAverage stability of the awake fronts, plus the caliph's weight. United from 80, divided below 60. 25 united years open the founding of Dar al-Islam through unity.")
 t("OUMMA_BANNER_LINE", "Années unies #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! / 25 · Calife #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#! · Votre Rayonnement #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#!",
   "United years #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! / 25 · Caliph #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#! · Your Radiance #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#!")
-t("OUMMA_SELECTED_FRONT_TITLE", "[SituationSubRegion.GetNameNoTooltip] · [SituationSubRegion.GetCurrentPhase.GetType.GetNameNoTooltip]",
-  "[SituationSubRegion.GetNameNoTooltip] · [SituationSubRegion.GetCurrentPhase.GetType.GetNameNoTooltip]")
+t("OUMMA_SELECTED_FRONT_TITLE", "[SituationSubRegion.GetNameNoTooltip]", "[SituationSubRegion.GetNameNoTooltip]")
+t("OUMMA_SELECTED_FRONT_PHASE", "Phase : #V [SituationSubRegion.GetCurrentPhase.GetType.GetNameNoTooltip]#!", "Phase: #V [SituationSubRegion.GetCurrentPhase.GetType.GetNameNoTooltip]#!")
+t("OUMMA_FRONTS_HEADER", "Les fronts de l'Oumma", "The fronts of the Ummah")
+t("OUMMA_INDICATORS_HEADER", "Indicateurs du front", "Front indicators")
+t("OUMMA_MOVEMENTS_HEADER", "Mouvements du front", "Front movements")
 t("OUMMA_WINDOW_ACTIONS", "Actions", "Actions")
 t("OUMMA_CURRENT_PHASE", "Phase actuelle : #V [SituationPhase.GetType.GetNameNoTooltip]#!", "Current phase: #V [SituationPhase.GetType.GetNameNoTooltip]#!")
-t("OUMMA_NEXT_PHASES", "Phases suivantes (survoler pour la règle)", "Next phases (hover for the rule)")
+t("OUMMA_NEXT_PHASES", "Phases suivantes", "Next phases")
 t("OUMMA_FUTURE_PHASE_ROW", "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#! #V [FutureSituationPhase.GetProgress]#! / [FutureSituationPhase.GetTakeoverPoints] points",
   "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#! #V [FutureSituationPhase.GetProgress]#! / [FutureSituationPhase.GetTakeoverPoints] points")
 t("OUMMA_MV_NO_LEADER", "Pas encore de chef", "No leader yet")

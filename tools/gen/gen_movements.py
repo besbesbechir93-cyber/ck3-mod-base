@@ -221,6 +221,47 @@ def vanilla_details():
     return "\n".join("\t\t\t\t" + line if line.strip() else line for line in body.split("\n"))
 
 
+def section(key, tabs):
+    """Titre de section décoré, à la manière du jeu : trait, titre en police d'apparat, trait."""
+    t = "\t" * tabs
+    return f"""
+{t}hbox = {{
+{t}	layoutpolicy_horizontal = expanding
+{t}	margin = {{ 0 6 }}
+{t}	spacing = 8
+{t}	divider_light = {{ layoutpolicy_horizontal = growing alpha = 0.6 }}
+{t}	text_single = {{
+{t}		text = "{key}"
+{t}		using = Font_Type_Flavor
+{t}		fontsize = 20
+{t}		default_format = "#T"
+{t}		align = nobaseline
+{t}	}}
+{t}	divider_light = {{ layoutpolicy_horizontal = growing alpha = 0.6 }}
+{t}}}"""
+
+
+def illustration(texture, tabs, alpha="0.5", tint="green"):
+    """Fond illustré (scène du jeu), bords rugueux, teinte et fondu vers le bas, comme le cycle dynastique."""
+    t = "\t" * tabs
+    return f"""
+{t}background = {{
+{t}	texture = "{texture}"
+{t}	fittype = centercrop
+{t}	alpha = {alpha}
+{t}	using = Mask_Rough_Edges
+{t}	modify_texture = {{
+{t}		texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+{t}		blend_mode = alphamultiply
+{t}	}}
+{t}	modify_texture = {{
+{t}		texture = "gfx/interface/colors/{tint}.dds"
+{t}		blend_mode = normal
+{t}		alpha = 0.35
+{t}	}}
+{t}}}"""
+
+
 def window():
     ind_rows = "".join(f"""
 							hbox = {{
@@ -228,7 +269,8 @@ def window():
 								spacing = 10
 								margin = {{ 6 4 }}
 								tooltip = "OUMMA_IND_TT_{k}"
-								background = {{ using = Background_Area }}
+								background = {{ using = Background_Area_Dark }}
+								background = {{ using = Background_Frame alpha = 0.5 }}
 								button_round = {{
 									size = {{ 44 44 }}
 									tooltip = "OUMMA_IND_TT_{k}"
@@ -249,10 +291,18 @@ def window():
 									}}
 									progressbar_standard = {{
 										layoutpolicy_horizontal = expanding
-										size = {{ 380 16 }}
+										size = {{ 320 18 }}
 										value = "[SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue]"
 										progresstexture = "gfx/interface/progressbars/{IND_BAR[k]}.dds"
+										noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
 									}}
+								}}
+								text_single = {{
+									minimumsize = {{ 56 0 }}
+									text = "[SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue|0]"
+									using = Font_Type_Flavor
+									fontsize = 26
+									align = right|nobaseline
 								}}
 							}}""" for k, *_ in INDICATORS)
     mv_rows = "".join(f"""
@@ -261,9 +311,11 @@ def window():
 								spacing = 10
 								margin = {{ 6 4 }}
 								tooltip = "OUMMA_MV_TT_{m['key']}"
-								background = {{ using = Background_Area }}
+								background = {{ using = Background_Area_Dark }}
+								background = {{ using = Background_Frame alpha = 0.5 }}
 								widget = {{
 									size = {{ 64 64 }}
+									background = {{ using = Background_Portrait_Glow }}
 									portrait_head_tiny = {{
 										visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_{m['key']}').IsSet]"
 										datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_{m['key']}').Char]"
@@ -295,6 +347,7 @@ def window():
 										max = 1
 										value = "[SituationSubRegion.MakeScope.Var('oumma_mv_share_{m['key']}').GetValue]"
 										progresstexture = "gfx/interface/progressbars/progress_grandeur.dds"
+										noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
 									}}
 								}}
 							}}""" for m in MOVEMENTS)
@@ -385,35 +438,55 @@ window = {{
 					}}
 				}}
 
-				### BANDEAU DE L'OUMMA ###
-				vbox = {{
+				### BANDEAU ILLUSTRÉ DE L'OUMMA ###
+				widget = {{
 					name = "oumma_banner"
 					layoutpolicy_horizontal = expanding
-					margin = {{ 12 6 }}
-					spacing = 3
-					background = {{ using = Background_Area_Dark }}
-					hbox = {{
-						layoutpolicy_horizontal = expanding
-						spacing = 10
+					size = {{ 0 150 }}
+					scissor = yes
+{illustration("[Situation.GetType.GetIllustration]", 5, "0.7", "green")}
+					icon = {{
+						texture = "gfx/interface/colors/black.dds"
+						size = {{ 100% 40 }}
+						parentanchor = bottom|hcenter
+						alpha = 0.7
+						using = Mask_Rough_Edges
+						modify_texture = {{
+							texture = "gfx/interface/component_masks/mask_fade_vertical_up.dds"
+							blend_mode = alphamultiply
+						}}
+					}}
+					vbox = {{
+						parentanchor = center
+						spacing = 4
 						tooltip = "OUMMA_UNITY_TT"
-						text_single = {{
-							text = "OUMMA_UNITY_LABEL"
-							using = Font_Size_Medium
-							align = nobaseline
+						hbox = {{
+							spacing = 10
+							icon = {{
+								size = {{ 48 48 }}
+								texture = "gfx/interface/icons/situation_types/oumma_situation.dds"
+							}}
+							text_single = {{
+								text = "OUMMA_UNITY_LABEL"
+								using = Font_Type_Flavor
+								fontsize = 26
+								align = nobaseline
+							}}
 						}}
 						progressbar_standard = {{
-							layoutpolicy_horizontal = expanding
-							size = {{ 200 14 }}
+							size = {{ 360 16 }}
 							value = "[EmptyScope.ScriptValue('oumma_unity')]"
 							progresstexture = "gfx/interface/progressbars/progress_gold.dds"
+							noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
+						}}
+						text_single = {{
+							text = "OUMMA_BANNER_LINE"
+							align = center|nobaseline
+							max_width = 540
 						}}
 					}}
-					text_single = {{
-						layoutpolicy_horizontal = expanding
-						text = "OUMMA_BANNER_LINE"
-						align = nobaseline
-					}}
 				}}
+{section("OUMMA_FRONTS_HEADER", 4)}
 
 				### FRONTS ÉVEILLÉS ###
 				scrollbox = {{
@@ -450,13 +523,40 @@ window = {{
 					datacontext = "[SituationWindow.GetSelectedSubRegion]"
 					visible = "[SituationSubRegion.IsValid]"
 
-					text_label_center = {{
+					widget = {{
+						name = "oumma_front_header"
 						layoutpolicy_horizontal = expanding
-						margin = {{ 10 5 }}
-						using = Background_Area_Dark
-						text = "OUMMA_SELECTED_FRONT_TITLE"
-						using = Font_Size_Medium
-						align = nobaseline
+						size = {{ 0 96 }}
+						scissor = yes
+{illustration("[SituationSubRegion.GetCurrentPhase.GetType.GetIllustration]", 6, "0.6", "blue")}
+						hbox = {{
+							size = {{ 100% 100% }}
+							margin_left = 14
+							spacing = 12
+							widget = {{
+								size = {{ 72 72 }}
+								background = {{ using = Background_Frame_Gold }}
+								icon = {{
+									size = {{ 60 60 }}
+									parentanchor = center
+									texture = "[SituationSubRegion.GetCurrentPhase.GetType.GetIcon]"
+								}}
+							}}
+							vbox = {{
+								text_single = {{
+									text = "OUMMA_SELECTED_FRONT_TITLE"
+									using = Font_Type_Flavor
+									fontsize = 24
+									align = nobaseline
+								}}
+								text_single = {{
+									text = "OUMMA_SELECTED_FRONT_PHASE"
+									default_format = "#weak"
+									align = nobaseline
+								}}
+							}}
+							expand = {{}}
+						}}
 					}}
 
 					hbox = {{
@@ -476,6 +576,7 @@ window = {{
 							### ONGLET FRONT ###
 							vbox = {{
 								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'front' )]"
+								using = Animation_Tab_Switch
 								layoutpolicy_horizontal = expanding
 								spacing = 4
 								margin = {{ 4 6 }}
@@ -485,11 +586,9 @@ window = {{
 									max_width = 540
 									text = "OUMMA_WINDOW_FRONT_STATE"
 								}}
+{section("OUMMA_INDICATORS_HEADER", 8)}
 {ind_rows}
-								text_label_center = {{
-									layoutpolicy_horizontal = expanding
-									text = "OUMMA_WINDOW_ACTIONS"
-								}}
+{section("OUMMA_WINDOW_ACTIONS", 8)}
 								vbox = {{
 									layoutpolicy_horizontal = expanding
 									spacing = 2
@@ -507,6 +606,7 @@ window = {{
 							### ONGLET PHASES ###
 							vbox = {{
 								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'phases' )]"
+								using = Animation_Tab_Switch
 								layoutpolicy_horizontal = expanding
 								spacing = 4
 								margin = {{ 4 6 }}
@@ -515,10 +615,12 @@ window = {{
 								hbox = {{
 									layoutpolicy_horizontal = expanding
 									spacing = 10
-									margin = {{ 8 6 }}
+									margin = {{ 10 10 }}
 									background = {{ using = Background_Area_Dark }}
+{illustration("[SituationPhase.GetType.GetIllustration]", 9, "0.45", "blue")}
+									background = {{ using = Background_Frame_Gold }}
 									icon = {{
-										size = {{ 60 60 }}
+										size = {{ 72 72 }}
 										texture = "[SituationPhase.GetType.GetIcon]"
 									}}
 									vbox = {{
@@ -538,11 +640,11 @@ window = {{
 										}}
 									}}
 								}}
-								text_single = {{
+								widget = {{
 									layoutpolicy_horizontal = expanding
-									text = "OUMMA_NEXT_PHASES"
 									tooltip = "OUMMA_WINDOW_PHASE_RULES_TT"
-									align = nobaseline
+									size = {{ 0 40 }}
+{section("OUMMA_NEXT_PHASES", 9).replace("hbox = {", "hbox = {\n" + chr(9)*10 + "size = { 100% 100% }", 1)}
 								}}
 								vbox = {{
 									layoutpolicy_horizontal = expanding
@@ -554,7 +656,8 @@ window = {{
 											spacing = 10
 											margin = {{ 6 4 }}
 											tooltip = "[FutureSituationPhase.GetType.GetDesc]"
-											background = {{ using = Background_Area }}
+											background = {{ using = Background_Area_Dark }}
+											background = {{ using = Background_Frame alpha = 0.5 }}
 											button_round = {{
 												size = {{ 44 44 }}
 												icon = {{
@@ -575,6 +678,7 @@ window = {{
 													size = {{ 360 14 }}
 													value = "[FutureSituationPhase.GetRelativeProgressPercent]"
 													progresstexture = "gfx/interface/progressbars/progress_grandeur_increase.dds"
+													noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
 												}}
 											}}
 										}}
@@ -585,9 +689,11 @@ window = {{
 							### ONGLET MOUVEMENTS ###
 							vbox = {{
 								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'movements' )]"
+								using = Animation_Tab_Switch
 								layoutpolicy_horizontal = expanding
 								spacing = 4
 								margin = {{ 4 6 }}
+{section("OUMMA_MOVEMENTS_HEADER", 8)}
 {mv_rows}
 								button_standard = {{
 									size = {{ 260 34 }}
@@ -600,6 +706,7 @@ window = {{
 							### ONGLET DÉTAILS (vue du jeu de base) ###
 							vbox = {{
 								visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'details' )]"
+								using = Animation_Tab_Switch
 								layoutpolicy_horizontal = expanding
 {vanilla_details()}
 							}}
