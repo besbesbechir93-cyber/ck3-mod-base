@@ -21,7 +21,7 @@ from loc import Loc, write_loc  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MOD = ROOT / "mod"
-V = "0.7.2"
+V = "0.7.3"
 HEAD = "# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.\n"
 L = Loc()
 OUT = {}
@@ -45,10 +45,11 @@ def decision(key, body, name, desc, tt, confirm):
     L.add(key + "_confirm", *confirm)
 
 
-def modifier(key, body, name, desc, rel="common/modifiers/oumma_v07_modifiers.txt"):
+def modifier(key, body, fr, en, rel="common/modifiers/oumma_v07_modifiers.txt"):
+    """fr = (nom, description) en français, en = (nom, description) en anglais."""
     put(rel, "%s = {\n%s}\n\n" % (key, body))
-    L.add(key, *name)
-    L.add(key + "_desc", *desc)
+    L.add(key, fr[0], en[0])
+    L.add(key + "_desc", fr[1], en[1])
 
 
 ULEMA_TRAITS = "OR = { has_trait = oumma_hafiz has_trait = oumma_talib has_trait = oumma_faqih has_trait = oumma_mujtahid }"
@@ -128,6 +129,10 @@ oumma_v07_ulema_init_effect = {
 }
 
 oumma_v07_ulema_tier_effect = {
+	hidden_effect = { oumma_v07_ulema_tier_inner_effect = yes }
+}
+
+oumma_v07_ulema_tier_inner_effect = {
 	remove_character_modifier = oumma_v07_ulema_supported_modifier
 	remove_character_modifier = oumma_v07_ulema_contested_modifier
 	if = {
@@ -151,9 +156,7 @@ oumma_v07_change_ulema_effect = {
 # Une fois par an, chaque souverain musulman.
 oumma_v07_ulema_yearly_effect = {
 	oumma_v07_ulema_init_effect = yes
-	change_variable = { name = oumma_ulema_approval add = oumma_v07_ulema_step }
-	clamp_variable = { name = oumma_ulema_approval min = 0 max = 100 }
-	oumma_v07_ulema_tier_effect = yes
+	# La fatwa juge l'année écoulée : on regarde la jauge AVANT qu'elle remonte vers sa cible.
 	if = {
 		limit = {
 			var:oumma_ulema_approval < 10
@@ -162,6 +165,9 @@ oumma_v07_ulema_yearly_effect = {
 		add_character_flag = { flag = oumma_v07_hostile_fatwa_cd years = 5 }
 		trigger_event = oumma_ulema.0001
 	}
+	change_variable = { name = oumma_ulema_approval add = oumma_v07_ulema_step }
+	clamp_variable = { name = oumma_ulema_approval min = 0 max = 100 }
+	oumma_v07_ulema_tier_effect = yes
 }
 """)
 
@@ -206,15 +212,15 @@ oumma_ulema.0001 = {
 """ % log("hostile_fatwa"))
     L.add("oumma_ulema.0001.t", "Une fatwa contre le prince", "A Fatwa Against the Prince")
     L.add("oumma_ulema.0001.desc",
-          "Les oulémas de [ROOT.Char.GetPrimaryTitle.GetName] se sont réunis dans la grande mosquée. Leur avis est tombé : un prince qui méprise la Loi ne mérite pas l'obéissance des croyants.\n\nApprobation des oulémas : [ROOT.Char.MakeScope.Var('oumma_ulema_approval').GetValue|0] sur 100.",
-          "The ulema of [ROOT.Char.GetPrimaryTitle.GetName] have gathered in the great mosque. Their opinion is clear: a prince who scorns the Law does not deserve the obedience of the faithful.\n\nUlema approval: [ROOT.Char.MakeScope.Var('oumma_ulema_approval').GetValue|0] out of 100.")
+          "Les oulémas de [ROOT.Char.GetPrimaryTitle.GetName] se sont réunis dans la grande mosquée. Leur avis est tombé : un prince qui méprise la Loi ne mérite pas l'obéissance des croyants.\n\nApprobation des oulémas : [ROOT.Char.MakeScope.ScriptValue('oumma_v07_ulema_approval')|0] sur 100.",
+          "The ulema of [ROOT.Char.GetPrimaryTitle.GetName] have gathered in the great mosque. Their opinion is clear: a prince who scorns the Law does not deserve the obedience of the faithful.\n\nUlema approval: [ROOT.Char.MakeScope.ScriptValue('oumma_v07_ulema_approval')|0] out of 100.")
     L.add("oumma_ulema.0001.a", "Faire pénitence publiquement.", "Do public penance.")
     L.add("oumma_ulema.0001.b", "Je n'ai de comptes à rendre qu'à Dieu.", "I answer to God alone.")
 
     # Textes utilisés par le patch de la décision de fatwa (0.5.4)
     L.add("oumma_v07_fatwa_needs_ulema_tt",
-          "Approbation des oulémas d'au moins 40 (actuelle : [ROOT.Char.MakeScope.Var('oumma_ulema_approval').GetValue|0])",
-          "Ulema approval of at least 40 (now: [ROOT.Char.MakeScope.Var('oumma_ulema_approval').GetValue|0])")
+          "Approbation des oulémas d'au moins 40 (actuelle : [GetPlayer.MakeScope.ScriptValue('oumma_v07_ulema_approval')|0])",
+          "Ulema approval of at least 40 (now: [GetPlayer.MakeScope.ScriptValue('oumma_v07_ulema_approval')|0])")
 
 
 ###############################################################################
@@ -1863,9 +1869,9 @@ oumma_v07_yearly_playable = {
     dbg = []
     for key, eff, fr, en in [
         ("oumma_v07_debug_ulema_low_decision",
-         "set_variable = { name = oumma_ulema_approval value = 5 }\n\t\tremove_character_flag = oumma_v07_hostile_fatwa_cd\n\t\toumma_v07_ulema_tier_effect = yes",
-         ("Test : oulémas à 5", "L'approbation passe à 5 ; la fatwa hostile tombera au prochain bilan annuel."),
-         ("Test: ulema at 5", "Approval drops to 5; the hostile fatwa comes at the next yearly tally.")),
+         "set_variable = { name = oumma_ulema_approval value = 5 }\n\t\tremove_character_flag = oumma_v07_hostile_fatwa_cd\n\t\toumma_v07_ulema_tier_effect = yes\n\t\toumma_v07_ulema_yearly_effect = yes",
+         ("Test : oulémas à 5", "L'approbation passe à 5 ; le bilan des oulémas est fait tout de suite : la fatwa hostile tombe."),
+         ("Test: ulema at 5", "Approval drops to 5; the ulema review runs at once and the hostile fatwa falls.")),
         ("oumma_v07_debug_adult_mamluks_decision",
          "create_character = {\n\t\t\temployer = root\n\t\t\tage = 16\n\t\t\tgender_female_chance = 0\n\t\t\tfaith = root.faith\n\t\t\tculture = culture:kipchak\n\t\t\tdynasty = none\n\t\t\tmartial = 12\n\t\t\tprowess = 14\n\t\t\ttrait = oumma_mamluk_origin\n\t\t}\n\t\tcreate_character = {\n\t\t\temployer = root\n\t\t\tage = 17\n\t\t\tgender_female_chance = 0\n\t\t\tfaith = root.faith\n\t\t\tculture = culture:turkish\n\t\t\tdynasty = none\n\t\t\tmartial = 8\n\t\t\tprowess = 10\n\t\t\ttrait = oumma_mamluk_origin\n\t\t}",
          ("Test : deux mamelouks adultes", "Deux mamelouks adultes (16 et 17 ans) rejoignent la cour."),
