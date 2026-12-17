@@ -1,0 +1,114 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_b.py : ne pas modifier à la main.
+
+# Examens : majlis al-ʿilm et épreuve de furusiyya, plus le grand majlis du calife.
+
+oumma_v06_hold_majlis_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_erudition.dds" }
+	decision_group_type = oumma
+	sort_order = 60
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+	is_shown = {
+		is_ruler = yes
+		oumma_is_muslim_trigger = yes
+		oumma_v06_has_district_trigger = { DISTRICT = oumma_madrasa_district }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_v06_exam_no_candidate_tt
+			any_courtier = { oumma_v06_ilm_candidate_trigger = yes }
+		}
+		gold >= 75
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { gold = 75 }
+	effect = {
+		custom_tooltip = oumma_v06_hold_majlis_decision_effect_tt
+		
+		trigger_event = oumma_exam.0001
+	}
+	ai_potential = { is_ruler = yes }
+	ai_will_do = {
+		base = 20
+		modifier = { factor = 0 gold < 225 }
+	}
+}
+
+oumma_v06_hold_furusiyya_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_invite_knights.dds" }
+	decision_group_type = oumma
+	sort_order = 60
+	ai_check_interval = 60
+	cooldown = { years = 5 }
+	is_shown = {
+		is_ruler = yes
+		oumma_is_muslim_trigger = yes
+		oumma_v06_has_district_trigger = { DISTRICT = oumma_ribat_district }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_v06_exam_no_candidate_tt
+			any_courtier = { oumma_v06_furu_candidate_trigger = { OWNER = root } }
+		}
+		gold >= 75
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { gold = 75 }
+	effect = {
+		custom_tooltip = oumma_v06_hold_furusiyya_decision_effect_tt
+		
+		trigger_event = oumma_exam.0101
+	}
+	ai_potential = { is_ruler = yes }
+	ai_will_do = {
+		base = 20
+		modifier = { factor = 0 gold < 225 }
+	}
+}
+
+oumma_v06_grand_majlis_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_golden_age.dds" }
+	decision_group_type = oumma
+	sort_order = 70
+	ai_check_interval = 60
+	cooldown = { years = 10 }
+	is_shown = {
+		is_ruler = yes
+		oumma_is_muslim_trigger = yes
+		oumma_is_caliph_trigger = yes
+		oumma_v06_has_district_trigger = { DISTRICT = oumma_madrasa_district }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_v06_exam_no_candidate_tt
+			any_courtier = { oumma_v06_ilm_candidate_trigger = yes }
+		}
+		gold >= 200
+		any_directly_owned_province = {
+			province_has_district = oumma_madrasa_district
+			has_building_or_higher = pb_oumma_madrasa_03
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { gold = 200 }
+	effect = {
+		custom_tooltip = oumma_v06_grand_majlis_decision_effect_tt
+		set_variable = { name = oumma_exam_grand value = yes }
+		trigger_event = oumma_exam.0001
+	}
+	ai_potential = { is_ruler = yes }
+	ai_will_do = {
+		base = 20
+		modifier = { factor = 0 gold < 600 }
+	}
+}
+

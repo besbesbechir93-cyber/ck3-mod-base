@@ -126,8 +126,11 @@ def main():
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
                    "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
-                   "common/buildings", "common/districts"]:
+                   "common/buildings", "common/districts", "common/traits"]:
         mod_defs |= toplevel_names(files(folder))
+    # drapeaux de personnage posés par le mod
+    for p in files("common") + files("events"):
+        mod_defs |= set(re.findall(r"add_character_flag = (?:\{ flag = )?(\w+)", read(p)))
 
     # événements définis
     ev_defs = set()
@@ -156,11 +159,12 @@ def main():
         order_by position check_range_bounds save_temporary_scope_as limit_to kingdoms left_icon
         primary_building district_track can_be_replaced buildings can_construct_potential can_construct
         can_construct_showing_failures_only show_disabled unlocked_by construction_time cost_gold type_icon next_building
-        district_level_requirement province_modifier ai_value LEVEL
+        district_level_requirement province_modifier ai_value LEVEL minimum_age shown_in_ruler_designer variable
+        integer_range
     """.split())
     known = eng | vanilla_defs | mod_defs | structural
     # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement
-    ignore_re = re.compile(r"^(oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|situation_sub_region:|struggle:|\$|\d)")
+    ignore_re = re.compile(r"^([A-Z][A-Z0-9_]*$|oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|situation_sub_region:|struggle:|\$|\d)")
     unknown = {}
     for p in txt:
         if "/localization/" in p or "zz_oumma_v06_bridge" in p or "oumma_v06_bridge_on_actions" in p:

@@ -198,6 +198,7 @@ oumma_mv_ai_pick_effect = {
 			modifier = { add = 20 has_trait = brave }
 			modifier = { add = 15 any_war_enemy = { oumma_is_muslim_trigger = no } }
 			modifier = { add = 10 has_trait = wrathful }
+			modifier = { add = 30 OR = { has_trait = oumma_faris has_trait = oumma_muallim } } # 0.6.2
 			set_variable = { name = oumma_movement value = flag:ghazis }
 		}
 		10 = {
@@ -207,6 +208,7 @@ oumma_mv_ai_pick_effect = {
 			modifier = { add = 20 learning >= 12 }
 			modifier = { add = 15 employs_court_position = oumma_mufti_court_position }
 			modifier = { add = 10 has_trait = lifestyle_scholar }
+			modifier = { add = 30 oumma_v06_has_ijaza_trigger = yes } # 0.6.2
 			set_variable = { name = oumma_movement value = flag:ulema }
 		}
 		10 = {

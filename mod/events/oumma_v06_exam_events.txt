@@ -1,0 +1,353 @@
+﻿﻿namespace = oumma_exam
+
+# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_b.py : ne pas modifier à la main.
+
+oumma_exam.0001 = {
+	type = character_event
+	title = oumma_exam.0001.t
+	desc = oumma_exam.0001.desc
+	theme = learning
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:oumma_exam_star animation = happiness }
+	immediate = {
+		save_scope_as = oumma_exam_host
+		clear_variable_list = oumma_exam_cands
+		set_variable = { name = oumma_exam_bonus value = 0 }
+		ordered_courtier = {
+			limit = { oumma_v06_ilm_candidate_trigger = yes }
+			order_by = learning
+			max = 5
+			check_range_bounds = no
+			root = { add_to_variable_list = { name = oumma_exam_cands target = prev } }
+			set_variable = { name = oumma_exam_score value = 0 }
+		}
+		ordered_in_list = {
+			variable = oumma_exam_cands
+			order_by = learning
+			save_scope_as = oumma_exam_star
+		}
+	}
+	option = {
+		name = oumma_exam.0001.a
+		trigger_event = { id = oumma_exam.0002 days = 3 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_exam.0001.b
+		trigger = { gold >= 100 }
+		remove_short_term_gold = 100
+		set_variable = { name = oumma_exam_bonus value = 2 }
+		trigger_event = { id = oumma_exam.0002 days = 3 }
+		ai_chance = { base = 25 }
+	}
+}
+
+oumma_exam.0002 = {
+	type = character_event
+	title = oumma_exam.0002.t
+	desc = oumma_exam.0002.desc
+	theme = learning
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:oumma_exam_star animation = thinking }
+	immediate = {
+		oumma_v06_exam_test_effect = { N = 1 SKILL = learning SKILL2 = learning EXTRA = oumma_v06_exam_hafiz_bonus }
+	}
+	option = {
+		name = oumma_exam.0002.a
+		trigger_event = { id = oumma_exam.0003 days = 2 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_exam.0002.b
+		trigger = { piety >= 25 }
+		add_piety = -25
+		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
+		custom_tooltip = oumma_exam.0002.b.tt
+		trigger_event = { id = oumma_exam.0003 days = 2 }
+		ai_chance = { base = 15 }
+	}
+}
+
+oumma_exam.0003 = {
+	type = character_event
+	title = oumma_exam.0003.t
+	desc = oumma_exam.0003.desc
+	theme = learning
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:oumma_exam_star animation = thinking }
+	immediate = {
+		oumma_v06_exam_test_effect = { N = 2 SKILL = learning SKILL2 = diplomacy EXTRA = 0 }
+	}
+	option = {
+		name = oumma_exam.0003.a
+		trigger_event = { id = oumma_exam.0004 days = 2 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_exam.0003.b
+		trigger = { piety >= 25 }
+		add_piety = -25
+		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
+		custom_tooltip = oumma_exam.0003.b.tt
+		trigger_event = { id = oumma_exam.0004 days = 2 }
+		ai_chance = { base = 15 }
+	}
+}
+
+oumma_exam.0004 = {
+	type = character_event
+	title = oumma_exam.0004.t
+	desc = oumma_exam.0004.desc
+	theme = learning
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:oumma_exam_star animation = thinking }
+	immediate = {
+		oumma_v06_exam_test_effect = { N = 3 SKILL = learning SKILL2 = intrigue EXTRA = 0 }
+	}
+	option = {
+		name = oumma_exam.0004.a
+		trigger_event = { id = oumma_exam.0005 days = 2 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_exam.0004.b
+		trigger = { piety >= 25 }
+		add_piety = -25
+		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
+		custom_tooltip = oumma_exam.0004.b.tt
+		trigger_event = { id = oumma_exam.0005 days = 2 }
+		ai_chance = { base = 15 }
+	}
+	option = {
+		name = oumma_exam.0004.c
+		trigger = {
+			gold >= 100
+			any_in_list = { variable = oumma_exam_cands is_close_family_of = root }
+		}
+		remove_short_term_gold = 100
+		random_in_list = {
+			variable = oumma_exam_cands
+			limit = { is_close_family_of = root }
+			set_variable = { name = oumma_exam_cheat value = yes }
+		}
+		custom_tooltip = oumma_exam.0004.c.tt
+		trigger_event = { id = oumma_exam.0005 days = 2 }
+		ai_chance = { base = 5 modifier = { add = 20 has_trait = deceitful } }
+	}
+}
+
+oumma_exam.0005 = {
+	type = character_event
+	title = oumma_exam.0005.t
+	desc = oumma_exam.0005.desc
+	theme = learning
+	left_portrait = { character = root animation = happiness }
+	right_portrait = { character = scope:oumma_exam_star animation = happiness }
+	immediate = {
+		save_scope_as = oumma_exam_host
+		ordered_in_list = {
+			variable = oumma_exam_cands
+			limit = { is_alive = yes }
+			order_by = var:oumma_exam_score
+			save_scope_as = oumma_exam_star
+		}
+	}
+	option = {
+		name = oumma_exam.0005.a
+		every_in_list = {
+			variable = oumma_exam_cands
+			limit = { is_alive = yes }
+			save_scope_as = oumma_exam_c
+			oumma_v06_ilm_reward_effect = yes
+		}
+		hidden_effect = { oumma_v06_exam_cleanup_effect = yes }
+		ai_chance = { base = 100 }
+	}
+}
+
+oumma_exam.0101 = {
+	type = character_event
+	title = oumma_exam.0101.t
+	desc = oumma_exam.0101.desc
+	theme = martial
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:oumma_exam_star animation = happiness }
+	immediate = {
+		save_scope_as = oumma_exam_host
+		clear_variable_list = oumma_exam_cands
+		set_variable = { name = oumma_exam_bonus value = 0 }
+		ordered_courtier = {
+			limit = { oumma_v06_furu_candidate_trigger = { OWNER = root } }
+			order_by = martial
+			max = 5
+			check_range_bounds = no
+			root = { add_to_variable_list = { name = oumma_exam_cands target = prev } }
+			set_variable = { name = oumma_exam_score value = 0 }
+		}
+		ordered_in_list = {
+			variable = oumma_exam_cands
+			order_by = martial
+			save_scope_as = oumma_exam_star
+		}
+	}
+	option = {
+		name = oumma_exam.0101.a
+		trigger_event = { id = oumma_exam.0102 days = 3 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_exam.0101.b
+		trigger = { gold >= 100 }
+		remove_short_term_gold = 100
+		set_variable = { name = oumma_exam_bonus value = 2 }
+		trigger_event = { id = oumma_exam.0102 days = 3 }
+		ai_chance = { base = 25 }
+	}
+}
+
+oumma_exam.0102 = {
+	type = character_event
+	title = oumma_exam.0102.t
+	desc = oumma_exam.0102.desc
+	theme = martial
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:oumma_exam_star animation = marshal }
+	immediate = {
+		oumma_v06_exam_test_effect = { N = 1 SKILL = martial SKILL2 = prowess EXTRA = 0 }
+	}
+	option = {
+		name = oumma_exam.0102.a
+		trigger_event = { id = oumma_exam.0103 days = 2 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_exam.0102.b
+		trigger = { prestige >= 25 }
+		add_prestige = -25
+		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
+		custom_tooltip = oumma_exam.0102.b.tt
+		trigger_event = { id = oumma_exam.0103 days = 2 }
+		ai_chance = { base = 15 }
+	}
+}
+
+oumma_exam.0103 = {
+	type = character_event
+	title = oumma_exam.0103.t
+	desc = oumma_exam.0103.desc
+	theme = martial
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:oumma_exam_star animation = marshal }
+	immediate = {
+		oumma_v06_exam_test_effect = { N = 2 SKILL = prowess SKILL2 = prowess EXTRA = 0 }
+	}
+	option = {
+		name = oumma_exam.0103.a
+		trigger_event = { id = oumma_exam.0104 days = 2 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_exam.0103.b
+		trigger = { prestige >= 25 }
+		add_prestige = -25
+		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
+		custom_tooltip = oumma_exam.0103.b.tt
+		trigger_event = { id = oumma_exam.0104 days = 2 }
+		ai_chance = { base = 15 }
+	}
+}
+
+oumma_exam.0104 = {
+	type = character_event
+	title = oumma_exam.0104.t
+	desc = oumma_exam.0104.desc
+	theme = martial
+	left_portrait = { character = root animation = personality_rational }
+	right_portrait = { character = scope:oumma_exam_star animation = marshal }
+	immediate = {
+		oumma_v06_exam_test_effect = { N = 3 SKILL = martial SKILL2 = martial EXTRA = 0 }
+	}
+	option = {
+		name = oumma_exam.0104.a
+		trigger_event = { id = oumma_exam.0105 days = 2 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_exam.0104.b
+		trigger = { prestige >= 25 }
+		add_prestige = -25
+		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
+		custom_tooltip = oumma_exam.0104.b.tt
+		trigger_event = { id = oumma_exam.0105 days = 2 }
+		ai_chance = { base = 15 }
+	}
+	option = {
+		name = oumma_exam.0104.c
+		trigger = {
+			gold >= 100
+			any_in_list = { variable = oumma_exam_cands is_close_family_of = root }
+		}
+		remove_short_term_gold = 100
+		random_in_list = {
+			variable = oumma_exam_cands
+			limit = { is_close_family_of = root }
+			set_variable = { name = oumma_exam_cheat value = yes }
+		}
+		custom_tooltip = oumma_exam.0104.c.tt
+		trigger_event = { id = oumma_exam.0105 days = 2 }
+		ai_chance = { base = 5 modifier = { add = 20 has_trait = deceitful } }
+	}
+}
+
+oumma_exam.0105 = {
+	type = character_event
+	title = oumma_exam.0105.t
+	desc = oumma_exam.0105.desc
+	theme = martial
+	left_portrait = { character = root animation = happiness }
+	right_portrait = { character = scope:oumma_exam_star animation = personality_bold }
+	immediate = {
+		save_scope_as = oumma_exam_host
+		ordered_in_list = {
+			variable = oumma_exam_cands
+			limit = { is_alive = yes }
+			order_by = var:oumma_exam_score
+			save_scope_as = oumma_exam_star
+		}
+	}
+	option = {
+		name = oumma_exam.0105.a
+		every_in_list = {
+			variable = oumma_exam_cands
+			limit = { is_alive = yes }
+			save_scope_as = oumma_exam_c
+			oumma_v06_furu_reward_effect = yes
+		}
+		hidden_effect = { oumma_v06_exam_cleanup_effect = yes }
+		ai_chance = { base = 100 }
+	}
+}
+
+oumma_exam.0201 = {
+	type = character_event
+	title = oumma_exam.0201.t
+	desc = oumma_exam.0201.desc
+	theme = intrigue
+	left_portrait = { character = root animation = shame }
+	trigger = { has_variable = oumma_false_ijaza }
+	immediate = {
+		var:oumma_false_ijaza ?= { save_scope_as = oumma_exam_host }
+	}
+	option = {
+		name = oumma_exam.0201.a
+		add_prestige = -100
+		if = { limit = { has_trait = oumma_mujtahid } remove_trait = oumma_mujtahid }
+		if = { limit = { has_trait = oumma_faqih } remove_trait = oumma_faqih }
+		if = { limit = { has_trait = oumma_talib } remove_trait = oumma_talib }
+		if = { limit = { has_trait = oumma_muallim } remove_trait = oumma_muallim }
+		if = { limit = { has_trait = oumma_faris } remove_trait = oumma_faris }
+		scope:oumma_exam_host ?= { add_prestige = -150 }
+		remove_variable = oumma_false_ijaza
+		remove_list_global_variable = { name = oumma_false_ijazas target = this }
+	}
+}

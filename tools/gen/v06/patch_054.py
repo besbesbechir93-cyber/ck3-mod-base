@@ -53,6 +53,15 @@ PATCHES = [
     ("common/script_values/oumma_indicator_values.txt",
      "\tif = { limit = { has_variable = oumma_soc_impact_pressure } add = var:oumma_soc_impact_pressure }\n",
      "\tif = { limit = { has_variable = oumma_soc_impact_pressure } add = var:oumma_soc_impact_pressure }\n\tif = { limit = { has_variable = oumma_dist_pressure } subtract = var:oumma_dist_pressure } # 0.6.1 quartiers\n"),
+    # Examens (0.6.2) : les diplômés penchent vers les Oulémas ou les Ghazis
+    ("common/scripted_effects/oumma_movement_effects.txt",
+     "\t\t\tmodifier = { add = 10 has_trait = lifestyle_scholar }\n\t\t\tset_variable = { name = oumma_movement value = flag:ulema }\n",
+     "\t\t\tmodifier = { add = 10 has_trait = lifestyle_scholar }\n\t\t\tmodifier = { add = 30 oumma_v06_has_ijaza_trigger = yes } # 0.6.2\n"
+     "\t\t\tset_variable = { name = oumma_movement value = flag:ulema }\n"),
+    ("common/scripted_effects/oumma_movement_effects.txt",
+     "\t\t\tmodifier = { add = 10 has_trait = wrathful }\n\t\t\tset_variable = { name = oumma_movement value = flag:ghazis }\n",
+     "\t\t\tmodifier = { add = 10 has_trait = wrathful }\n\t\t\tmodifier = { add = 30 OR = { has_trait = oumma_faris has_trait = oumma_muallim } } # 0.6.2\n"
+     "\t\t\tset_variable = { name = oumma_movement value = flag:ghazis }\n"),
 ]
 
 
