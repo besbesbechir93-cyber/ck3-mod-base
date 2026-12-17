@@ -419,6 +419,7 @@ window = {{
 				using = Window_Margins
 				layoutpolicy_vertical = expanding
 				layoutpolicy_horizontal = expanding
+				spacing = 6
 
 				header_pattern = {{
 					layoutpolicy_horizontal = expanding
@@ -500,7 +501,7 @@ window = {{
 					widget = {{
 						name = "oumma_cycle_area"
 						layoutpolicy_horizontal = expanding
-						size = {{ 0 250 }}
+						size = {{ 0 268 }}
 						scissor = yes
 
 						background = {{
@@ -518,6 +519,7 @@ window = {{
 						vbox = {{
 							size = {{ 100% 100% }}
 							margin = {{ 10 8 }}
+							margin_bottom = 18
 							spacing = 4
 
 							text_single = {{
@@ -610,6 +612,8 @@ window = {{
 					divider_light = {{
 						layoutpolicy_horizontal = expanding
 					}}
+
+					widget = {{ size = {{ 0 4 }} }}
 
 					hbox = {{
 						name = "oumma_tabs"
