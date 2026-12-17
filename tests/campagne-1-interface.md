@@ -1,6 +1,6 @@
 # Campagne de test 1 : interface et affichage
 
-**Mod :** Le Destin de l'Oumma v0.4.0 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
+**Mod :** Le Destin de l'Oumma v0.4.1 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
 **But :** vérifier que tout ce que le joueur voit s'affiche correctement (fenêtres, textes FR et EN, carte, décisions, postes, régiment, événements), sans encore juger l'équilibre.
 
 Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou **Bloqué**. Renvoyez-moi le tableau de la fin et le fichier `error.log`.
@@ -11,7 +11,7 @@ Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou
 
 | # | Action | Résultat attendu |
 |---|---|---|
-| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.4.0. |
+| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.4.1. |
 | 0.2 | Ajouter `-debug_mode` aux options de lancement Steam (clic droit sur CK3 > Propriétés > Options de lancement). | Le jeu affiche « Debug mode » en haut à gauche. |
 | 0.3 | Avant de lancer, supprimer `Documents/Paradox Interactive/Crusader Kings III/logs/error.log`. | Le fichier sera recréé propre. |
 | 0.4 | Lancer le jeu jusqu'au menu principal. Ouvrir `logs/error.log` et chercher `oumma`. | **Aucune ligne** contenant `oumma`. Sinon : KO, m'envoyer le fichier. |
@@ -39,7 +39,7 @@ Laisser les valeurs par défaut. Jouer **le calife abbasside à Bagdad** (rang r
 | 2.5 | Survoler chaque phase et ses paramètres. | Nom et description de la phase, et une ligne par paramètre (`situation_parameter_…` traduit). |
 | 2.6 | Onglet des participants. | Groupes : Hégémon, Calife, Sultans, Émirs, Protecteurs, Communautés protégées, Byzance, Chrétiens, Envahisseurs. Votre personnage est dans le bon groupe. |
 | 2.7 | Survoler un groupe. | Les modificateurs de la phase en cours s'affichent (politique, foi, guerre, terres). |
-| 2.8 | Carte entière, fenêtre ouverte. | Les 7 fronts en couleurs vives (orange, jaune, vert, violet, rouge, bleu, turquoise) ; le reste du monde en couleurs **pâles** (fronts en sommeil, un par empire). **Vérifier les frontières** : Sicile dans le Maghreb, Crète et Chypre en Anatolie, Irak avec l'Arabie, Transoxiane séparée de l'Iran. Capture d'écran de la carte entière. |
+| 2.8 | Carte entière, fenêtre ouverte. | Les 7 fronts en couleurs vives (orange, jaune, vert, violet, rouge, bleu, turquoise) ; le reste du monde en **gris** (fronts en sommeil, un par empire). **Vérifier les frontières** : Sicile dans le Maghreb, Crète et Chypre en Anatolie, Irak avec l'Arabie, Transoxiane séparée de l'Iran. Capture d'écran de la carte entière. |
 | 2.9 | Décision de test **Test : réveiller ou endormir un front** avec un personnage dont la capitale est hors des 7 fronts (par exemple en Inde ou dans les Balkans), option « Réveiller mon front ». Rouvrir la situation. | Le front de votre capitale apparaît dans la liste, en phase Sultans et guerre sainte, et vous y êtes participant. Option « Endormir mon front » : il disparaît de la liste. |
 
 ## 2 bis. Indicateurs, mouvements, actions de phase (nouveau en 0.4.0, 20 min)

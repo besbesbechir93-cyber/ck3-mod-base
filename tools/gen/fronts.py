@@ -14,7 +14,6 @@ Champs d'un front :
   steppe    front exposé aux invasions des steppes
   raids     fenêtres d'invasions historiques : (début, fin, multiplicateur)
 """
-import colorsys
 import json
 import pathlib
 
@@ -81,11 +80,10 @@ def _dormant():
                         dfr="Empire de jure : " + ", ".join(n for _, n in v["k"]),
                         den="De jure empire: " + ", ".join(n for _, n in v["k_en"]),
                         kingdoms=[k for k, _ in v["k"]], steppe=e in STEPPE_EMPIRES))
-    # Couleurs atténuées et distinctes : un front en sommeil reste discret sur la carte
-    n = len(out)
     for i, f in enumerate(out):
-        r, g, b = colorsys.hsv_to_rgb((i * 0.618034) % 1.0, 0.30, 0.62)
-        f.update(core=False, color=(int(r * 255), int(g * 255), int(b * 255)), history=None, raids=[])
+        # Gris neutre presque uniforme : hors du cycle, le reste du monde ne doit pas ressembler à des fronts
+        g = 78 if i % 2 else 70
+        f.update(core=False, color=(g, g, g), history=None, raids=[])
     return out
 
 
