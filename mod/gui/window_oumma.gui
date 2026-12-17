@@ -345,206 +345,264 @@ window = {
 								margin = { 10 8 }
 								spacing = 8
 
-							hbox = {
-								layoutpolicy_horizontal = expanding
-								spacing = 10
-								tooltip = "OUMMA_IND_TT_cohesion"
-
-								button_normal = {
-									size = { 48 48 }
-									tooltip = "OUMMA_IND_TT_cohesion"
-									using = tooltip_ne
-									icon = {
-										texture = "gfx/interface/icons/activity_phases/button_activity_base.dds"
-										size = { 100% 100% }
-									}
-									icon = {
-										texture = "gfx/interface/progressbars/action_progress_frame.dds"
-										size = { 100% 100% }
-									}
-									icon = {
-										parentanchor = center
-										size = { 34 34 }
-										texture = "gfx/interface/icons/situations/situation_modifier_subject.dds"
-									}
-									progresspie = {
-										size = { 42 42 }
-										parentanchor = center
-										texture = "gfx/interface/progressbars/action_progress_thin_blue.dds"
-										framesize = { 128 128 }
-										frame = 2
-										min = 0
-										max = 100
-										value = "[SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue]"
-									}
-								}
-								vbox = {
+								hbox = {
 									layoutpolicy_horizontal = expanding
-									spacing = 3
-									text_single = {
-										layoutpolicy_horizontal = expanding
-										text = "OUMMA_IND_cohesion"
-										default_format = "#high"
-										align = nobaseline
-									}
-									progressbar_standard = {
-										layoutpolicy_horizontal = expanding
-										size = { 300 10 }
-										value = "[SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue]"
-										progresstexture = "gfx/interface/progressbars/progress_blue.dds"
-									}
-								}
-							}
-							hbox = {
-								layoutpolicy_horizontal = expanding
-								spacing = 10
-								tooltip = "OUMMA_IND_TT_authority"
+									margin_top = 6
+									expand = {}
+									vbox = {
+										spacing = 4
+										minimumsize = { 100 0 }
+										tooltip = "OUMMA_IND_TT_cohesion"
+										text_single = {
+											text = "[SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue|0]"
+											using = Font_Type_Flavor
+											fontsize = 22
+											align = center|nobaseline
+										}
+										widget = {
+											size = { 26 120 }
+											tooltip = "OUMMA_IND_TT_cohesion"
+											icon = {
+												size = { 100% 100% }
+												texture = "gfx/interface/progressbars/progress_black.dds"
+											}
+											progressbar_standard = {
+												size = { 20 114 }
+												parentanchor = center
+												direction = vertical
+												progresstexture = "gfx/interface/progressbars/progress_black.dds"
+												noprogresstexture = "gfx/interface/progressbars/progress_blue.dds"
+												min = 0
+												max = 100
+												value = "[Subtract_CFixedPoint( '(CFixedPoint)100', SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue )]"
+											}
+										}
 
-								button_normal = {
-									size = { 48 48 }
-									tooltip = "OUMMA_IND_TT_authority"
-									using = tooltip_ne
-									icon = {
-										texture = "gfx/interface/icons/activity_phases/button_activity_base.dds"
-										size = { 100% 100% }
+										button_normal = {
+											size = { 52 52 }
+											tooltip = "OUMMA_IND_TT_cohesion"
+											using = tooltip_ne
+											icon = {
+												texture = "gfx/interface/icons/activity_phases/button_activity_base.dds"
+												size = { 100% 100% }
+											}
+											icon = {
+												texture = "gfx/interface/progressbars/action_progress_frame.dds"
+												size = { 100% 100% }
+											}
+											icon = {
+												parentanchor = center
+												size = { 38 38 }
+												texture = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+											}
+											progresspie = {
+												size = { 46 46 }
+												parentanchor = center
+												texture = "gfx/interface/progressbars/action_progress_thin_blue.dds"
+												framesize = { 128 128 }
+												frame = 2
+												min = 0
+												max = 100
+												value = "[SituationSubRegion.MakeScope.Var('oumma_cohesion').GetValue]"
+											}
+										}
+										text_single = {
+											text = "OUMMA_IND_NAME_cohesion"
+											default_format = "#high"
+											align = center|nobaseline
+										}
 									}
-									icon = {
-										texture = "gfx/interface/progressbars/action_progress_frame.dds"
-										size = { 100% 100% }
-									}
-									icon = {
-										parentanchor = center
-										size = { 34 34 }
-										texture = "gfx/interface/icons/situations/situation_modifier_character.dds"
-									}
-									progresspie = {
-										size = { 42 42 }
-										parentanchor = center
-										texture = "gfx/interface/progressbars/action_progress_thin_blue.dds"
-										framesize = { 128 128 }
-										frame = 2
-										min = 0
-										max = 100
-										value = "[SituationSubRegion.MakeScope.Var('oumma_authority').GetValue]"
-									}
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									spacing = 3
-									text_single = {
-										layoutpolicy_horizontal = expanding
-										text = "OUMMA_IND_authority"
-										default_format = "#high"
-										align = nobaseline
-									}
-									progressbar_standard = {
-										layoutpolicy_horizontal = expanding
-										size = { 300 10 }
-										value = "[SituationSubRegion.MakeScope.Var('oumma_authority').GetValue]"
-										progresstexture = "gfx/interface/progressbars/progress_blue.dds"
-									}
-								}
-							}
-							hbox = {
-								layoutpolicy_horizontal = expanding
-								spacing = 10
-								tooltip = "OUMMA_IND_TT_prosperity"
+									vbox = {
+										spacing = 4
+										minimumsize = { 100 0 }
+										tooltip = "OUMMA_IND_TT_authority"
+										text_single = {
+											text = "[SituationSubRegion.MakeScope.Var('oumma_authority').GetValue|0]"
+											using = Font_Type_Flavor
+											fontsize = 22
+											align = center|nobaseline
+										}
+										widget = {
+											size = { 26 120 }
+											tooltip = "OUMMA_IND_TT_authority"
+											icon = {
+												size = { 100% 100% }
+												texture = "gfx/interface/progressbars/progress_black.dds"
+											}
+											progressbar_standard = {
+												size = { 20 114 }
+												parentanchor = center
+												direction = vertical
+												progresstexture = "gfx/interface/progressbars/progress_black.dds"
+												noprogresstexture = "gfx/interface/progressbars/progress_blue.dds"
+												min = 0
+												max = 100
+												value = "[Subtract_CFixedPoint( '(CFixedPoint)100', SituationSubRegion.MakeScope.Var('oumma_authority').GetValue )]"
+											}
+										}
 
-								button_normal = {
-									size = { 48 48 }
-									tooltip = "OUMMA_IND_TT_prosperity"
-									using = tooltip_ne
-									icon = {
-										texture = "gfx/interface/icons/activity_phases/button_activity_base.dds"
-										size = { 100% 100% }
+										button_normal = {
+											size = { 52 52 }
+											tooltip = "OUMMA_IND_TT_authority"
+											using = tooltip_ne
+											icon = {
+												texture = "gfx/interface/icons/activity_phases/button_activity_base.dds"
+												size = { 100% 100% }
+											}
+											icon = {
+												texture = "gfx/interface/progressbars/action_progress_frame.dds"
+												size = { 100% 100% }
+											}
+											icon = {
+												parentanchor = center
+												size = { 38 38 }
+												texture = "gfx/interface/icons/situations/situation_modifier_character.dds"
+											}
+											progresspie = {
+												size = { 46 46 }
+												parentanchor = center
+												texture = "gfx/interface/progressbars/action_progress_thin_blue.dds"
+												framesize = { 128 128 }
+												frame = 2
+												min = 0
+												max = 100
+												value = "[SituationSubRegion.MakeScope.Var('oumma_authority').GetValue]"
+											}
+										}
+										text_single = {
+											text = "OUMMA_IND_NAME_authority"
+											default_format = "#high"
+											align = center|nobaseline
+										}
 									}
-									icon = {
-										texture = "gfx/interface/progressbars/action_progress_frame.dds"
-										size = { 100% 100% }
-									}
-									icon = {
-										parentanchor = center
-										size = { 34 34 }
-										texture = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
-									}
-									progresspie = {
-										size = { 42 42 }
-										parentanchor = center
-										texture = "gfx/interface/progressbars/action_progress_thin_blue.dds"
-										framesize = { 128 128 }
-										frame = 2
-										min = 0
-										max = 100
-										value = "[SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue]"
-									}
-								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									spacing = 3
-									text_single = {
-										layoutpolicy_horizontal = expanding
-										text = "OUMMA_IND_prosperity"
-										default_format = "#high"
-										align = nobaseline
-									}
-									progressbar_standard = {
-										layoutpolicy_horizontal = expanding
-										size = { 300 10 }
-										value = "[SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue]"
-										progresstexture = "gfx/interface/progressbars/progress_blue.dds"
-									}
-								}
-							}
-							hbox = {
-								layoutpolicy_horizontal = expanding
-								spacing = 10
-								tooltip = "OUMMA_IND_TT_pressure"
+									vbox = {
+										spacing = 4
+										minimumsize = { 100 0 }
+										tooltip = "OUMMA_IND_TT_prosperity"
+										text_single = {
+											text = "[SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue|0]"
+											using = Font_Type_Flavor
+											fontsize = 22
+											align = center|nobaseline
+										}
+										widget = {
+											size = { 26 120 }
+											tooltip = "OUMMA_IND_TT_prosperity"
+											icon = {
+												size = { 100% 100% }
+												texture = "gfx/interface/progressbars/progress_black.dds"
+											}
+											progressbar_standard = {
+												size = { 20 114 }
+												parentanchor = center
+												direction = vertical
+												progresstexture = "gfx/interface/progressbars/progress_black.dds"
+												noprogresstexture = "gfx/interface/progressbars/progress_blue.dds"
+												min = 0
+												max = 100
+												value = "[Subtract_CFixedPoint( '(CFixedPoint)100', SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue )]"
+											}
+										}
 
-								button_normal = {
-									size = { 48 48 }
-									tooltip = "OUMMA_IND_TT_pressure"
-									using = tooltip_ne
-									icon = {
-										texture = "gfx/interface/icons/activity_phases/button_activity_base.dds"
-										size = { 100% 100% }
+										button_normal = {
+											size = { 52 52 }
+											tooltip = "OUMMA_IND_TT_prosperity"
+											using = tooltip_ne
+											icon = {
+												texture = "gfx/interface/icons/activity_phases/button_activity_base.dds"
+												size = { 100% 100% }
+											}
+											icon = {
+												texture = "gfx/interface/progressbars/action_progress_frame.dds"
+												size = { 100% 100% }
+											}
+											icon = {
+												parentanchor = center
+												size = { 38 38 }
+												texture = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
+											}
+											progresspie = {
+												size = { 46 46 }
+												parentanchor = center
+												texture = "gfx/interface/progressbars/action_progress_thin_blue.dds"
+												framesize = { 128 128 }
+												frame = 2
+												min = 0
+												max = 100
+												value = "[SituationSubRegion.MakeScope.Var('oumma_prosperity').GetValue]"
+											}
+										}
+										text_single = {
+											text = "OUMMA_IND_NAME_prosperity"
+											default_format = "#high"
+											align = center|nobaseline
+										}
 									}
-									icon = {
-										texture = "gfx/interface/progressbars/action_progress_frame.dds"
-										size = { 100% 100% }
+									vbox = {
+										spacing = 4
+										minimumsize = { 100 0 }
+										tooltip = "OUMMA_IND_TT_pressure"
+										text_single = {
+											text = "[SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue|0]"
+											using = Font_Type_Flavor
+											fontsize = 22
+											align = center|nobaseline
+										}
+										widget = {
+											size = { 26 120 }
+											tooltip = "OUMMA_IND_TT_pressure"
+											icon = {
+												size = { 100% 100% }
+												texture = "gfx/interface/progressbars/progress_black.dds"
+											}
+											progressbar_standard = {
+												size = { 20 114 }
+												parentanchor = center
+												direction = vertical
+												progresstexture = "gfx/interface/progressbars/progress_black.dds"
+												noprogresstexture = "gfx/interface/progressbars/progress_red.dds"
+												min = 0
+												max = 100
+												value = "[Subtract_CFixedPoint( '(CFixedPoint)100', SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue )]"
+											}
+										}
+
+										button_normal = {
+											size = { 52 52 }
+											tooltip = "OUMMA_IND_TT_pressure"
+											using = tooltip_ne
+											icon = {
+												texture = "gfx/interface/icons/activity_phases/button_activity_base.dds"
+												size = { 100% 100% }
+											}
+											icon = {
+												texture = "gfx/interface/progressbars/action_progress_frame.dds"
+												size = { 100% 100% }
+											}
+											icon = {
+												parentanchor = center
+												size = { 38 38 }
+												texture = "gfx/interface/icons/situations/situation_modifier_military.dds"
+											}
+											progresspie = {
+												size = { 46 46 }
+												parentanchor = center
+												texture = "gfx/interface/progressbars/action_progress_thin_red.dds"
+												framesize = { 128 128 }
+												frame = 2
+												min = 0
+												max = 100
+												value = "[SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue]"
+											}
+										}
+										text_single = {
+											text = "OUMMA_IND_NAME_pressure"
+											default_format = "#high"
+											align = center|nobaseline
+										}
 									}
-									icon = {
-										parentanchor = center
-										size = { 34 34 }
-										texture = "gfx/interface/icons/situations/situation_modifier_military.dds"
-									}
-									progresspie = {
-										size = { 42 42 }
-										parentanchor = center
-										texture = "gfx/interface/progressbars/action_progress_thin_red.dds"
-										framesize = { 128 128 }
-										frame = 2
-										min = 0
-										max = 100
-										value = "[SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue]"
-									}
+									expand = {}
 								}
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									spacing = 3
-									text_single = {
-										layoutpolicy_horizontal = expanding
-										text = "OUMMA_IND_pressure"
-										default_format = "#high"
-										align = nobaseline
-									}
-									progressbar_standard = {
-										layoutpolicy_horizontal = expanding
-										size = { 300 10 }
-										value = "[SituationSubRegion.MakeScope.Var('oumma_pressure').GetValue]"
-										progresstexture = "gfx/interface/progressbars/progress_red.dds"
-									}
-								}
-							}
 								divider_light = {
 									layoutpolicy_horizontal = expanding
 								}

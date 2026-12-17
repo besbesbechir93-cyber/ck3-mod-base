@@ -1,6 +1,6 @@
 # Campagne de test 1 : interface et affichage
 
-**Mod :** Le Destin de l'Oumma v0.4.6 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
+**Mod :** Le Destin de l'Oumma v0.4.7 · **Jeu :** CK3 1.21.x · **Durée estimée :** 1 h 30
 **But :** vérifier que tout ce que le joueur voit s'affiche correctement (fenêtres, textes FR et EN, carte, décisions, postes, régiment, événements), sans encore juger l'équilibre.
 
 Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou **Bloqué**. Renvoyez-moi le tableau de la fin et le fichier `error.log`.
@@ -11,7 +11,7 @@ Chaque test a un numéro. Notez pour chacun **OK**, **KO** (avec une capture) ou
 
 | # | Action | Résultat attendu |
 |---|---|---|
-| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.4.6. |
+| 0.1 | Construire le mod (`bash build.sh`) puis l'installer (`bash install.sh`). Dans le lanceur, activer **Le Destin de l'Oumma** seul (aucun autre mod). | Le mod apparaît avec sa vignette et la version 0.4.7. |
 | 0.2 | Ajouter `-debug_mode` aux options de lancement Steam (clic droit sur CK3 > Propriétés > Options de lancement). | Le jeu affiche « Debug mode » en haut à gauche. |
 | 0.3 | Avant de lancer, supprimer `Documents/Paradox Interactive/Crusader Kings III/logs/error.log`. | Le fichier sera recréé propre. |
 | 0.4 | Lancer le jeu jusqu'au menu principal. Ouvrir `logs/error.log` et chercher `oumma`. | **Aucune ligne** contenant `oumma`. Sinon : KO, m'envoyer le fichier. |
@@ -30,7 +30,7 @@ Laisser les valeurs par défaut. Jouer **le calife abbasside à Bagdad** (rang r
 
 ## 2. Fenêtre de situation (15 min)
 
-En 0.4.6, la fenêtre suit de près celle du cycle chinois. Elle se lit de haut en bas :
+En 0.4.7, la fenêtre suit de près celle du cycle chinois. Elle se lit de haut en bas :
 - une ligne pour l'**Unité** de l'Oumma ;
 - la liste des fronts ;
 - pour le front choisi, une **zone illustrée** : la phase actuelle au centre et les **phases suivantes en boutons ronds** avec un anneau de progression ;
@@ -56,7 +56,7 @@ Faire 2 ou 3 fois **Test : bilan annuel** avant, pour que les chiffres bougent.
 
 | # | Action | Attendu |
 |---|---|---|
-| 2b.1 | Onglet **Front**. | 4 lignes, chacune avec un **bouton rond à icône bleue** et un anneau (rouge pour la Pression), le nom et la valeur, et une barre fine. Survoler : ce qui fait monter ou baisser l'indicateur. |
+| 2b.1 | Onglet **Front**. | 4 **jauges verticales** côte à côte (Cohésion, Autorité, Prospérité, Pression) : la valeur en haut, la barre qui se remplit du bas (rouge pour la Pression), un bouton rond à icône bleue à la base, le nom dessous. Survoler : ce qui fait monter ou baisser l'indicateur. |
 | 2b.2 | Onglet **Front**, sous le trait. | Les actions du front en boutons de décision : « Rejoindre un mouvement » et **une** action de phase (Califat « Proclamer l'obéissance », Coexistence « Ouvrir une grande foire », Fragmentation « Appeler à l'union », Sultans « Appeler au jihad », Crise « Appeler les autres fronts », Renouveau « Fonder une madrasa »). Cliquer ouvre la décision. |
 | 2b.3 | Test : forcer une phase. | L'illustration, la grande icône, les boutons des phases suivantes et l'action proposée changent. |
 | 2b.4 | Onglet **Mouvements**. | 5 lignes : portrait du chef (ou icône bleue), nom, part en %, « Chef : … » ou « Pas encore de chef », barre fine. Bouton **Rejoindre un mouvement** en bas. |
@@ -125,4 +125,4 @@ Utiliser les décisions de test pour déclencher chaque événement :
 |---|---|---|
 | 0.1 … 7.2 | | |
 
-**Ce qui n'a pas encore été vérifié par moi :** rien n'a tourné en jeu. Points incertains de la 0.3.0 : 2.2 et 2.8 (la carte s'active-t-elle avec notre fenêtre ?), 2.4 (les fronts en sommeil sont-ils bien cachés ?), 2.9 (le jeu ajoute-t-il les participants d'un front réveillé, et en combien de temps ?), et la vitesse du jeu avec 45 fronts (signalez tout ralentissement à la fin de chaque année). En 0.4.6 : la nouvelle fenêtre à onglets (2.5, 2b.1 à 2b.8). Je l'ai vérifiée avec le Paradox Modding Toolkit (0 erreur, aperçu de mise en page sans chevauchement), mais l'aperçu est statique : le changement d'onglet, les barres et les portraits restent à voir en jeu.
+**Ce qui n'a pas encore été vérifié par moi :** rien n'a tourné en jeu. Points incertains de la 0.3.0 : 2.2 et 2.8 (la carte s'active-t-elle avec notre fenêtre ?), 2.4 (les fronts en sommeil sont-ils bien cachés ?), 2.9 (le jeu ajoute-t-il les participants d'un front réveillé, et en combien de temps ?), et la vitesse du jeu avec 45 fronts (signalez tout ralentissement à la fin de chaque année). En 0.4.7 : la nouvelle fenêtre à onglets (2.5, 2b.1 à 2b.8). Je l'ai vérifiée avec le Paradox Modding Toolkit (0 erreur, aperçu de mise en page sans chevauchement), mais l'aperçu est statique : le changement d'onglet, les barres et les portraits restent à voir en jeu.

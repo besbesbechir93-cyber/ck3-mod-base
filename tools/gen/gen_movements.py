@@ -262,29 +262,48 @@ def ring_button(t, icon, value, ring, tooltip, size=48):
 
 def window():
     T8 = "\t" * 8
-    ind_rows = "".join(f"""
-							hbox = {{
-								layoutpolicy_horizontal = expanding
-								spacing = 10
-								tooltip = "OUMMA_IND_TT_{k}"
-{ring_button(T8, f"{SIT_ICON}/{IND_ICON[k]}.dds", f"[SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue]", IND_RING[k], f"OUMMA_IND_TT_{k}")}
-								vbox = {{
+    ind_rows = """
+								hbox = {
 									layoutpolicy_horizontal = expanding
-									spacing = 3
-									text_single = {{
-										layoutpolicy_horizontal = expanding
-										text = "OUMMA_IND_{k}"
-										default_format = "#high"
-										align = nobaseline
-									}}
-									progressbar_standard = {{
-										layoutpolicy_horizontal = expanding
-										size = {{ 300 10 }}
-										value = "[SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue]"
-										progresstexture = "gfx/interface/progressbars/{IND_BAR[k]}.dds"
-									}}
-								}}
-							}}""" for k, *_ in INDICATORS)
+									margin_top = 6
+									expand = {}""" + "".join(f"""
+									vbox = {{
+										spacing = 4
+										minimumsize = {{ 100 0 }}
+										tooltip = "OUMMA_IND_TT_{k}"
+										text_single = {{
+											text = "[SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue|0]"
+											using = Font_Type_Flavor
+											fontsize = 22
+											align = center|nobaseline
+										}}
+										widget = {{
+											size = {{ 26 120 }}
+											tooltip = "OUMMA_IND_TT_{k}"
+											icon = {{
+												size = {{ 100% 100% }}
+												texture = "gfx/interface/progressbars/progress_black.dds"
+											}}
+											progressbar_standard = {{
+												size = {{ 20 114 }}
+												parentanchor = center
+												direction = vertical
+												progresstexture = "gfx/interface/progressbars/progress_black.dds"
+												noprogresstexture = "gfx/interface/progressbars/{IND_BAR[k]}.dds"
+												min = 0
+												max = 100
+												value = "[Subtract_CFixedPoint( '(CFixedPoint)100', SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue )]"
+											}}
+										}}
+{ring_button(chr(9) * 10, f"{SIT_ICON}/{IND_ICON[k]}.dds", f"[SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue]", IND_RING[k], f"OUMMA_IND_TT_{k}", 52)}
+										text_single = {{
+											text = "OUMMA_IND_NAME_{k}"
+											default_format = "#high"
+											align = center|nobaseline
+										}}
+									}}""" for k, *_ in INDICATORS) + """
+									expand = {}
+								}"""
     mv_rows = "".join(f"""
 							hbox = {{
 								layoutpolicy_horizontal = expanding

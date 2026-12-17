@@ -392,6 +392,7 @@ for a in ACTIONS:
 for k, fr, en, dfr, den in INDICATORS:
     t(f"OUMMA_IND_{k}", f"{fr} #V [SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue|0]#!",
       f"{en} #V [SituationSubRegion.MakeScope.Var('oumma_{k}').GetValue|0]#!")
+    t(f"OUMMA_IND_NAME_{k}", fr, en)
     t(f"OUMMA_IND_TT_{k}", f"#T {fr}#!\n{dfr}", f"#T {en}#!\n{den}")
 t("OUMMA_WINDOW_INDICATORS", "Indicateurs du front", "Front indicators")
 t("OUMMA_WINDOW_MOVEMENTS", "Mouvements du front", "Movements of the front")
