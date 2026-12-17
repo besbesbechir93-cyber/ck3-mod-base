@@ -127,7 +127,8 @@ def main():
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
                    "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
                    "common/buildings", "common/districts", "common/traits",
-                   "common/lifestyles", "common/focuses", "common/lifestyle_perks", "common/secret_types"]:
+                   "common/lifestyles", "common/focuses", "common/lifestyle_perks", "common/secret_types",
+                   "common/opinion_modifiers", "common/casus_belli_types"]:
         mod_defs |= toplevel_names(files(folder))
     for p in files("common/lifestyle_perks"):
         mod_defs |= set(re.findall(r"tree = (\w+)", read(p)))
@@ -152,7 +153,7 @@ def main():
         participant_groups is_character_valid auto_add_rulers auto_add_landless_rulers require_realm_in_sub_region on_start on_end
         on_yearly on_monthly phases parameters max_duration max_duration_next_phase future_phases takeover_type takeover_points
         catalysts modifier_sets character_modifier county_modifier all situation_decisions duchies regions location employer age
-        gender_female_chance faith culture learning random_traits_list save_scope_as target opinion modifier operation key phase
+        gender_female_chance faith culture learning random_traits_list save_scope_as target opinion modifier operation key phase add_claim_on_loss allow_hostages allowed_against_character allowed_for_character attacker_allies_inherit attacker_wargoal_percentage cb_name change defender_allies_inherit group ignore_effect interface_priority monthly_learning_lifestyle_xp_gain_mult on_declaration on_defeat on_defeat_desc on_invalidated_desc on_primary_attacker_death on_primary_defender_death on_victory on_victory_desc on_white_peace on_white_peace_desc random_traits region should_invalidate spread_to_descendants take_baronies target_titles transfer_behavior valid_to_start war_name war_name_base
         sort_order max_available_positions minimum_rank skill court_position_asset background aptitude_level_breakpoints aptitude
         valid_position is_shown_character valid_character revoke_cost prestige gold piety salary received_salary base_employer_modifier
         scaling_employer_modifiers terrible poor average good excellent on_court_position_received on_court_position_revoked
@@ -191,6 +192,7 @@ def main():
     # 3. références
     all_mod = "\n".join(strip_comments(read(p)) for p in txt)
     mod_defs |= set(re.findall(r"save_(?:temporary_)?scope_as\s*=\s*(\w+)", all_mod))
+    mod_defs |= set(re.findall(r"add_to_(?:temporary_)?list\s*=\s*(\w+)", all_mod))
     mod_defs |= set(re.findall(r"^\t(oumma_\w+) = \{", read(os.path.join(MOD, "common/game_rules/oumma_rules.txt")), re.M))
     for ev in set(re.findall(r"trigger_event\s*=\s*(?:\{\s*id\s*=\s*)?([\w]+\.\d+)", all_mod)) | set(re.findall(r"^\s+(oumma_\w+\.\d+)\s*(?:#.*)?$", all_mod, re.M)):
         if ev not in ev_defs:

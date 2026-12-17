@@ -74,6 +74,17 @@ PATCHES = [
     ("common/court_positions/types/oumma_court_positions.txt",
      "\t\tif = {\n\t\t\tlimit = { has_trait = zealous }\n",
      '\t\tif = {\n\t\t\tlimit = { has_trait = oumma_mujtahid }\n\t\t\tadd = { value = 30 desc = oumma_v06_court_ijaza_bonus }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = { has_trait = oumma_faqih }\n\t\t\tadd = { value = 20 desc = oumma_v06_court_ijaza_bonus }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = { has_trait = oumma_talib }\n\t\t\tadd = { value = 10 desc = oumma_v06_court_ijaza_bonus }\n\t\t}\n' + "\t\tif = {\n\t\t\tlimit = { has_trait = zealous }\n"),
+    # 0.7.0 : la fatwa exige 40 d'approbation des oulémas et en coûte 10
+    ("common/decisions/oumma_decisions.txt",
+     "\t\t\temploys_court_position = oumma_mufti_court_position\n\t\t}\n\t}\n\tcost = { piety = oumma_fatwa_piety_cost }",
+     "\t\t\temploys_court_position = oumma_mufti_court_position\n\t\t}\n\t\tcustom_tooltip = {\n\t\t\ttext = oumma_v07_fatwa_needs_ulema_tt\n\t\t\toumma_v07_ulema_approval >= 40\n\t\t}\n\t}\n\tcost = { piety = oumma_fatwa_piety_cost }"),
+    ("common/decisions/oumma_decisions.txt",
+     "\t\tcustom_tooltip = oumma_request_fatwa_decision_effect_tt\n",
+     "\t\tcustom_tooltip = oumma_request_fatwa_decision_effect_tt\n\t\toumma_v07_change_ulema_effect = { VALUE = -10 } # 0.7.0\n"),
+    # 0.7.0 : coût du choix d'école juridique lié à la phase du front
+    ("common/decisions/oumma_decisions.txt",
+     "\tis_valid = { piety >= 50 }\n\tcost = { piety = 50 }\n\teffect = {\n\t\tcustom_tooltip = oumma_choose_madhhab_decision_effect_tt",
+     "\tis_valid = { piety >= oumma_v07_madhhab_cost }\n\tcost = { piety = oumma_v07_madhhab_cost }\n\teffect = {\n\t\tcustom_tooltip = oumma_choose_madhhab_decision_effect_tt"),
 ]
 
 

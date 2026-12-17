@@ -1,0 +1,316 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
+namespace = oumma_hajj
+
+# Choix de la caravane, au premier pas du hajj.
+oumma_hajj.0001 = {
+	type = character_event
+	title = oumma_hajj.0001.t
+	desc = oumma_hajj.0001.desc
+	theme = travel
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		is_on_a_hajj_trigger = yes
+		oumma_is_muslim_trigger = yes
+		NOT = { has_variable = oumma_v07_hajj_route }
+	}
+	immediate = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.0|event=hajj_route" debug_log_scopes = yes } }
+	option = {
+		name = oumma_hajj.0001.a
+		set_variable = { name = oumma_v07_hajj_route value = flag:desert }
+		add_piety = 20
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = oumma_hajj.0001.b
+		trigger = { gold >= 25 }
+		remove_short_term_gold = 25
+		set_variable = { name = oumma_v07_hajj_route value = flag:damascus }
+		add_prestige = 15
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = oumma_hajj.0001.c
+		trigger = { gold >= 40 }
+		remove_short_term_gold = 40
+		set_variable = { name = oumma_v07_hajj_route value = flag:cairo }
+		add_prestige = 10
+		ai_chance = { base = 30 }
+	}
+}
+
+oumma_hajj.0101 = {
+	type = character_event
+	title = oumma_hajj.0101.t
+	desc = oumma_hajj.0101.desc
+	theme = travel_danger
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		oumma_v07_hajj_event_ok_trigger = yes
+		NOT = { has_character_flag = oumma_v07_hajj_seen_0101 }
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = { factor = 2 oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		modifier = { factor = 1.5 var:oumma_v07_hajj_route ?= flag:desert }
+	}
+	immediate = {
+		oumma_v07_hajj_count_effect = yes
+		add_character_flag = { flag = oumma_v07_hajj_seen_0101 years = 1 }
+	}
+	option = {
+		name = oumma_hajj.0101.a
+		trigger = { gold >= 30 }
+		remove_short_term_gold = 30
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_hajj.0101.b
+		random_list = {
+			50 = { modifier = { add = { value = prowess multiply = 3 } } add_prestige = 75 }
+			50 = { add_character_modifier = { modifier = oumma_v07_hajj_wounded_modifier years = 2 } }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+oumma_hajj.0102 = {
+	type = character_event
+	title = oumma_hajj.0102.t
+	desc = oumma_hajj.0102.desc
+	theme = travel_danger
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		oumma_v07_hajj_event_ok_trigger = yes
+		var:oumma_v07_hajj_route = flag:desert
+		NOT = { has_character_flag = oumma_v07_hajj_seen_0102 }
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = { factor = 2 oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		modifier = { factor = 1.5 var:oumma_v07_hajj_route ?= flag:desert }
+	}
+	immediate = {
+		oumma_v07_hajj_count_effect = yes
+		add_character_flag = { flag = oumma_v07_hajj_seen_0102 years = 1 }
+	}
+	option = {
+		name = oumma_hajj.0102.a
+		add_piety = 40
+		add_stress = 15
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_hajj.0102.b
+		add_piety = -20
+		add_stress = -10
+		ai_chance = { base = 50 }
+	}
+}
+
+oumma_hajj.0103 = {
+	type = character_event
+	title = oumma_hajj.0103.t
+	desc = oumma_hajj.0103.desc
+	theme = travel
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		oumma_v07_hajj_event_ok_trigger = yes
+		var:oumma_v07_hajj_route = flag:damascus
+		NOT = { has_character_flag = oumma_v07_hajj_seen_0103 }
+	}
+	immediate = {
+		oumma_v07_hajj_count_effect = yes
+		add_character_flag = { flag = oumma_v07_hajj_seen_0103 years = 1 }
+	}
+	option = {
+		name = oumma_hajj.0103.a
+		add_learning_skill = 1
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_hajj.0103.b
+		trigger = { gold >= 50 }
+		remove_short_term_gold = 50
+		oumma_v07_hajj_scholar_effect = yes
+		ai_chance = { base = 50 }
+	}
+}
+
+oumma_hajj.0104 = {
+	type = character_event
+	title = oumma_hajj.0104.t
+	desc = oumma_hajj.0104.desc
+	theme = travel
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		oumma_v07_hajj_event_ok_trigger = yes
+		var:oumma_v07_hajj_route = flag:damascus
+		NOT = { has_character_flag = oumma_v07_hajj_seen_0104 }
+	}
+	immediate = {
+		oumma_v07_hajj_count_effect = yes
+		add_character_flag = { flag = oumma_v07_hajj_seen_0104 years = 1 }
+	}
+	option = {
+		name = oumma_hajj.0104.a
+		trigger = { gold >= 30 }
+		remove_short_term_gold = 30
+		add_prestige = 60
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_hajj.0104.b
+		add_stress = -5
+		ai_chance = { base = 50 }
+	}
+}
+
+oumma_hajj.0105 = {
+	type = character_event
+	title = oumma_hajj.0105.t
+	desc = oumma_hajj.0105.desc
+	theme = travel_danger
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		oumma_v07_hajj_event_ok_trigger = yes
+		var:oumma_v07_hajj_route = flag:cairo
+		NOT = { has_character_flag = oumma_v07_hajj_seen_0105 }
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = { factor = 2 oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		modifier = { factor = 1.5 var:oumma_v07_hajj_route ?= flag:desert }
+	}
+	immediate = {
+		oumma_v07_hajj_count_effect = yes
+		add_character_flag = { flag = oumma_v07_hajj_seen_0105 years = 1 }
+	}
+	option = {
+		name = oumma_hajj.0105.a
+		add_piety = 30
+		add_stress = 10
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_hajj.0105.b
+		trigger = { gold >= 20 }
+		remove_short_term_gold = 20
+		ai_chance = { base = 50 }
+	}
+}
+
+oumma_hajj.0106 = {
+	type = character_event
+	title = oumma_hajj.0106.t
+	desc = oumma_hajj.0106.desc
+	theme = travel
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		oumma_v07_hajj_event_ok_trigger = yes
+		var:oumma_v07_hajj_route = flag:cairo
+		NOT = { has_character_flag = oumma_v07_hajj_seen_0106 }
+	}
+	immediate = {
+		oumma_v07_hajj_count_effect = yes
+		add_character_flag = { flag = oumma_v07_hajj_seen_0106 years = 1 }
+	}
+	option = {
+		name = oumma_hajj.0106.a
+		if = {
+			limit = { learning >= 12 }
+			add_prestige = 75
+		}
+		else = { add_prestige = -25 }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_hajj.0106.b
+		add_piety = 30
+		ai_chance = { base = 50 }
+	}
+}
+
+oumma_hajj.0107 = {
+	type = character_event
+	title = oumma_hajj.0107.t
+	desc = oumma_hajj.0107.desc
+	theme = travel
+	left_portrait = { character = root animation = thinking }
+	trigger = {
+		oumma_v07_hajj_event_ok_trigger = yes
+		NOT = { has_character_flag = oumma_v07_hajj_seen_0107 }
+	}
+	immediate = {
+		oumma_v07_hajj_count_effect = yes
+		add_character_flag = { flag = oumma_v07_hajj_seen_0107 years = 1 }
+	}
+	option = {
+		name = oumma_hajj.0107.a
+		trigger = { gold >= 20 }
+		remove_short_term_gold = 20
+		add_piety = 50
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_hajj.0107.b
+		add_piety = -10
+		ai_chance = { base = 50 }
+	}
+}
+
+oumma_hajj.0108 = {
+	type = character_event
+	title = oumma_hajj.0108.t
+	desc = oumma_hajj.0108.desc
+	theme = travel_danger
+	left_portrait = { character = root animation = worry }
+	trigger = {
+		oumma_v07_hajj_event_ok_trigger = yes
+		NOT = { has_character_flag = oumma_v07_hajj_seen_0108 }
+	}
+	weight_multiplier = {
+		base = 1
+		modifier = { factor = 2 oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		modifier = { factor = 1.5 var:oumma_v07_hajj_route ?= flag:desert }
+	}
+	immediate = {
+		oumma_v07_hajj_count_effect = yes
+		add_character_flag = { flag = oumma_v07_hajj_seen_0108 years = 1 }
+	}
+	option = {
+		name = oumma_hajj.0108.a
+		add_stress = 10
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_hajj.0108.b
+		random = {
+			chance = 40
+			add_character_modifier = { modifier = oumma_v07_hajj_fatigue_modifier years = 1 }
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# Retour du hajj
+oumma_hajj.0010 = {
+	type = character_event
+	title = oumma_hajj.0010.t
+	desc = oumma_hajj.0010.desc
+	theme = pilgrimage_return
+	left_portrait = { character = root animation = happiness }
+	immediate = {
+		oumma_v07_change_ulema_effect = { VALUE = 5 }
+		oumma_change_rayonnement_effect = { VALUE = 3 }
+		random = {
+			chance = 25
+			oumma_v07_hajj_scholar_effect = yes
+		}
+		oumma_v07_hajj_cleanup_effect = yes
+		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.0|event=hajj_return" debug_log_scopes = yes }
+	}
+	option = {
+		name = oumma_hajj.0010.a
+		custom_tooltip = oumma_hajj.0010.tt
+	}
+}

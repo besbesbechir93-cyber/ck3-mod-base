@@ -130,12 +130,9 @@ oumma_v06_front_ending_effect = {
 	}
 }
 
+# 0.7.0 : passe par l'effet 0.7, qui change aussi la variable du calife (celle que lit l'effet annuel).
 oumma_v06_change_legitimacy_effect = {
-	if = {
-		limit = { has_global_variable = oumma_caliph_legitimacy }
-		change_global_variable = { name = oumma_caliph_legitimacy add = $VALUE$ }
-		clamp_global_variable = { name = oumma_caliph_legitimacy min = 0 max = 100 }
-	}
+	oumma_v07_change_legitimacy_effect = { VALUE = $VALUE$ }
 }
 """)
     return "".join(o)

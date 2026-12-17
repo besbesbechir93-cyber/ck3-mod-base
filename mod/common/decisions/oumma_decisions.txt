@@ -633,8 +633,8 @@ oumma_choose_madhhab_decision = {
 	cooldown = { years = 20 }
 
 	is_shown = { oumma_muslim_ruler_trigger = yes }
-	is_valid = { piety >= 50 }
-	cost = { piety = 50 }
+	is_valid = { piety >= oumma_v07_madhhab_cost }
+	cost = { piety = oumma_v07_madhhab_cost }
 	effect = {
 		custom_tooltip = oumma_choose_madhhab_decision_effect_tt
 		trigger_event = oumma_mech.0601
@@ -692,10 +692,15 @@ oumma_request_fatwa_decision = {
 			text = oumma_fatwa_needs_mufti_tt
 			employs_court_position = oumma_mufti_court_position
 		}
+		custom_tooltip = {
+			text = oumma_v07_fatwa_needs_ulema_tt
+			oumma_v07_ulema_approval >= 40
+		}
 	}
 	cost = { piety = oumma_fatwa_piety_cost }
 	effect = {
 		custom_tooltip = oumma_request_fatwa_decision_effect_tt
+		oumma_v07_change_ulema_effect = { VALUE = -10 } # 0.7.0
 		trigger_event = oumma_mech.0101
 	}
 	ai_will_do = {
