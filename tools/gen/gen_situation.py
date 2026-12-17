@@ -114,14 +114,17 @@ EFFECTS = {
 GROUPS = """
 	participant_groups = {
 		oumma_group_hegemon = {
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
 			map_color = { 242 204 64 }
 			is_character_valid = { has_title = title:h_dar_al_islam }
 		}
 		oumma_group_caliph = {
+			icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
 			map_color = { 26 140 76 }
 			is_character_valid = { oumma_is_caliph_trigger = yes }
 		}
 		oumma_group_sultans = {
+			icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
 			map_color = { 51 178 102 }
 			is_character_valid = {
 				oumma_is_muslim_trigger = yes
@@ -130,6 +133,7 @@ GROUPS = """
 			}
 		}
 		oumma_group_emirs = {
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
 			map_color = { 115 204 128 }
 			is_character_valid = {
 				oumma_is_muslim_trigger = yes
@@ -137,6 +141,7 @@ GROUPS = """
 			}
 		}
 		oumma_group_patrons = {
+			icon = "gfx/interface/icons/situations/situation_modifier_diplomacy.dds"
 			map_color = { 140 230 191 }
 			auto_add_rulers = no
 			auto_add_landless_rulers = no
@@ -147,6 +152,7 @@ GROUPS = """
 			}
 		}
 		oumma_group_protected = {
+			icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
 			map_color = { 178 153 217 }
 			is_character_valid = {
 				oumma_is_muslim_trigger = no
@@ -155,6 +161,7 @@ GROUPS = """
 			}
 		}
 		oumma_group_byzantium = {
+			icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
 			map_color = { 140 38 140 }
 			is_character_valid = {
 				highest_held_title_tier >= tier_county
@@ -162,6 +169,7 @@ GROUPS = """
 			}
 		}
 		oumma_group_christians = {
+			icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
 			map_color = { 51 89 204 }
 			is_character_valid = {
 				highest_held_title_tier >= tier_county
@@ -169,6 +177,7 @@ GROUPS = """
 			}
 		}
 		oumma_group_interlopers = {
+			icon = "gfx/interface/icons/situations/situation_modifier_herd.dds"
 			map_color = { 140 140 140 }
 			is_character_valid = { highest_held_title_tier >= tier_county }
 		}
@@ -229,6 +238,7 @@ def phase_block(p):
 def main():
     subs = "".join(
         f"\t\toumma_front_{f['key']} = {{\n\t\t\tmap_color = {{ {' '.join(map(str, f['color']))} }}\n"
+        f"\t\t\ticon = \"gfx/interface/icons/situations/situation_modifier_{'faith' if f['core'] else 'subject'}.dds\"\n"
         f"\t\t\tgeographical_regions = {{ oumma_region_{f['key']} }}\n\t\t}}\n" for f in FRONTS)
     txt = "﻿# FICHIER GÉNÉRÉ par tools/gen/gen_situation.py : ne pas modifier à la main.\n"
     txt += "# Le Destin de l'Oumma : situation cyclique ; fronts de base et fronts en sommeil (table tools/gen/fronts.py).\n\n"
@@ -236,7 +246,7 @@ def main():
     txt += "\twindow = situation\n\tgui_window_name = window_oumma\n"
     txt += "\tillustration = \"gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds\"\n"
     txt += "\tsituation_group_type = major\n\tsort_order = 50\n\treligion = islam_religion\n"
-    txt += "\tmap_mode = sub_regions\n\tis_unique = yes\n\tkeep_full_history = no\n"
+    txt += "\tmap_mode = sub_regions\n\tis_unique = yes\n\tkeep_full_history = yes\n"
     txt += "\tstart_phase = oumma_phase_fragmentation\n\n"
     txt += "\tsub_regions = {\n" + subs + "\t}\n"
     # Fronts en sommeil : aucun participant tant que le front n'est pas réveillé
