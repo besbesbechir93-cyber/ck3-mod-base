@@ -91,7 +91,7 @@ TREES = {
 def traits():
     o = [HEAD, "\n"]
     for key, mods, fr, en in TRAITS:
-        o.append(f"{key} = {{\n\tcategory = fame\n\tminimum_age = 14\n\ticon = \"gfx/interface/icons/traits/{key}.dds\"\n{mods}"
+        o.append(f"{key} = {{\n\tcategory = fame\n\tminimum_age = 14\n\ticon = {key}.dds\n{mods}"
                  "\tshown_in_ruler_designer = no\n}\n\n")
         L.add(f"trait_{key}", fr[0], en[0])
         L.add(f"trait_{key}_desc", fr[1], en[1])
@@ -208,7 +208,8 @@ oumma_v06_ribat_service_effect = {
 		}
 		every_knight = {
 			limit = { NOT = { has_trait = oumma_murabit } }
-			change_variable = { name = oumma_ribat_years add = 1 }
+			if = { limit = { has_variable = oumma_ribat_years } change_variable = { name = oumma_ribat_years add = 1 } }
+			else = { set_variable = { name = oumma_ribat_years value = 1 } }
 			if = {
 				limit = { var:oumma_ribat_years >= 5 }
 				add_trait = oumma_murabit
@@ -220,7 +221,14 @@ oumma_v06_ribat_service_effect = {
 """]
     (MOD / "common" / "scripted_effects" / "oumma_v06_din_effects.txt").write_text("\ufeff" + "".join(o), encoding="utf-8")
     on = [HEAD, "\nyearly_global_pulse = {\n\ton_actions = { oumma_v06_d_yearly_global }\n}\n\n",
-          "oumma_v06_d_yearly_global = {\n\teffect = {\n\t\toumma_v06_ribat_service_effect = yes\n\t}\n}\n"]
+          "oumma_v06_d_yearly_global = {\n\teffect = {\n\t\toumma_v06_ribat_service_effect = yes\n\t}\n}\n",
+          # 0.6.5 : un jeune musulman éduqué en érudition peut devenir Hafiz à 16 ans
+          "\non_16th_birthday = {\n\ton_actions = { oumma_v06_hafiz_coming_of_age }\n}\n\n"
+          "oumma_v06_hafiz_coming_of_age = {\n\ttrigger = {\n\t\toumma_is_muslim_trigger = yes\n"
+          "\t\thas_focus = education_learning\n\t\tNOT = { has_trait = oumma_hafiz }\n\t}\n"
+          "\teffect = {\n\t\trandom = {\n\t\t\tchance = 20\n"
+          "\t\t\tmodifier = { add = 20 learning >= 10 }\n\t\t\tmodifier = { add = 20 learning >= 15 }\n"
+          "\t\t\tadd_trait = oumma_hafiz\n\t\t}\n\t}\n}\n"]
     (MOD / "common" / "on_action" / "oumma_v06_d_on_actions.txt").write_text("\ufeff" + "".join(on), encoding="utf-8")
 
 
@@ -262,7 +270,7 @@ oumma_v06_free_mamluk_decision = {
 				add_trait = oumma_mamluk_origin
 			}
 			add_courtier = scope:oumma_freed_mamluk
-			add_opinion = { target = scope:oumma_freed_mamluk modifier = grateful_opinion opinion = 30 }
+			scope:oumma_freed_mamluk = { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
 		}
 	}
 	ai_potential = { is_ruler = yes }

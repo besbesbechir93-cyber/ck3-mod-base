@@ -15,6 +15,24 @@ oumma_v06_exam_hafiz_bonus = {
 	value = 0
 	if = { limit = { has_trait = oumma_hafiz } add = 3 }
 }
+# Droit : -2 si le candidat n'a pas la foi de l'organisateur, -1 s'il suit un autre madhhab (scope = candidat)
+oumma_v06_exam_law_malus = {
+	value = 0
+	if = { limit = { NOT = { faith = scope:oumma_exam_host.faith } } add = -2 }
+	else_if = {
+		limit = {
+			has_variable = oumma_madhhab
+			scope:oumma_exam_host = { has_variable = oumma_madhhab }
+			NOR = { AND = { var:oumma_madhhab = flag:hanafi scope:oumma_exam_host.var:oumma_madhhab = flag:hanafi } AND = { var:oumma_madhhab = flag:maliki scope:oumma_exam_host.var:oumma_madhhab = flag:maliki } AND = { var:oumma_madhhab = flag:shafii scope:oumma_exam_host.var:oumma_madhhab = flag:shafii } AND = { var:oumma_madhhab = flag:hanbali scope:oumma_exam_host.var:oumma_madhhab = flag:hanbali } AND = { var:oumma_madhhab = flag:jafari scope:oumma_exam_host.var:oumma_madhhab = flag:jafari } }
+		}
+		add = -1
+	}
+}
+# Tactique : +1 par trait de commandant déjà acquis, au plus 3 (scope = candidat)
+oumma_v06_exam_tactics_bonus = {
+	value = number_of_commander_traits
+	max = 3
+}
 oumma_v06_exam_host_prestige = {
 	value = 15
 	if = { limit = { scope:oumma_exam_host = { has_variable = oumma_exam_grand } } multiply = 2 }

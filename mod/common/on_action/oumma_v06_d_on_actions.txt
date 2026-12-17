@@ -9,3 +9,23 @@ oumma_v06_d_yearly_global = {
 		oumma_v06_ribat_service_effect = yes
 	}
 }
+
+on_16th_birthday = {
+	on_actions = { oumma_v06_hafiz_coming_of_age }
+}
+
+oumma_v06_hafiz_coming_of_age = {
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		has_focus = education_learning
+		NOT = { has_trait = oumma_hafiz }
+	}
+	effect = {
+		random = {
+			chance = 20
+			modifier = { add = 20 learning >= 10 }
+			modifier = { add = 20 learning >= 15 }
+			add_trait = oumma_hafiz
+		}
+	}
+}

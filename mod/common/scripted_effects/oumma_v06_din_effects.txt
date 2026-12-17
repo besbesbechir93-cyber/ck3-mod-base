@@ -10,7 +10,8 @@ oumma_v06_ribat_service_effect = {
 		}
 		every_knight = {
 			limit = { NOT = { has_trait = oumma_murabit } }
-			change_variable = { name = oumma_ribat_years add = 1 }
+			if = { limit = { has_variable = oumma_ribat_years } change_variable = { name = oumma_ribat_years add = 1 } }
+			else = { set_variable = { name = oumma_ribat_years value = 1 } }
 			if = {
 				limit = { var:oumma_ribat_years >= 5 }
 				add_trait = oumma_murabit

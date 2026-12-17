@@ -67,6 +67,13 @@ PATCHES = [
      "\t\tchange_variable = { name = oumma_waqf_count add = 1 }\n\t\tadd_piety = 75\n",
      "\t\tchange_variable = { name = oumma_waqf_count add = 1 }\n\t\tadd_piety = 75\n"
      "\t\tif = { # 0.6.3\n\t\t\tlimit = { var:oumma_waqf_count >= 3 NOT = { has_trait = oumma_waqf_patron } }\n\t\t\tadd_trait = oumma_waqf_patron\n\t\t}\n"),
+    # 0.6.5 : l'ijâza ouvre les charges de cadi et de mufti (aptitude)
+    ("common/court_positions/types/oumma_court_positions.txt",
+     "\t\tif = {\n\t\t\tlimit = { has_trait = just }\n",
+     '\t\tif = {\n\t\t\tlimit = { has_trait = oumma_mujtahid }\n\t\t\tadd = { value = 30 desc = oumma_v06_court_ijaza_bonus }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = { has_trait = oumma_faqih }\n\t\t\tadd = { value = 20 desc = oumma_v06_court_ijaza_bonus }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = { has_trait = oumma_talib }\n\t\t\tadd = { value = 10 desc = oumma_v06_court_ijaza_bonus }\n\t\t}\n' + "\t\tif = {\n\t\t\tlimit = { has_trait = just }\n"),
+    ("common/court_positions/types/oumma_court_positions.txt",
+     "\t\tif = {\n\t\t\tlimit = { has_trait = zealous }\n",
+     '\t\tif = {\n\t\t\tlimit = { has_trait = oumma_mujtahid }\n\t\t\tadd = { value = 30 desc = oumma_v06_court_ijaza_bonus }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = { has_trait = oumma_faqih }\n\t\t\tadd = { value = 20 desc = oumma_v06_court_ijaza_bonus }\n\t\t}\n\t\telse_if = {\n\t\t\tlimit = { has_trait = oumma_talib }\n\t\t\tadd = { value = 10 desc = oumma_v06_court_ijaza_bonus }\n\t\t}\n' + "\t\tif = {\n\t\t\tlimit = { has_trait = zealous }\n"),
 ]
 
 

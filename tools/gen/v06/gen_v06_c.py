@@ -155,7 +155,7 @@ def districts():
     o = [HEAD, "# Quartiers islamiques : construits comme les districts vanilla, dans un comté tenu par un musulman.\n\n"]
     for d in DISTRICTS:
         k = d["key"]
-        o.append(f"oumma_{k}_district = {{\n\tprimary_building = pb_oumma_{k}_01\n\tdistrict_track = {d['track']}\n\n"
+        o.append(f"oumma_{k}_district = {{\n\tprimary_building = pb_oumma_{k}_01\n\n"
                  f"\tbackground = {{\n\t\treference = \"{d['bg']}\"\n\t}}\n\n\tcan_be_replaced = yes\n\n"
                  f"\tcan_construct_potential = {{\n{is_muslim_holder()}\t}}\n\n\tbuildings = {{\n")
         for b in d["buildings"]:

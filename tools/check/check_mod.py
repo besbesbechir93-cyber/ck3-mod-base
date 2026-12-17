@@ -16,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MOD = os.path.join(ROOT, "mod")
-BASE = os.path.join(ROOT, "base", "game")
+BASE = os.environ.get("CHECK_GAME", os.path.join(ROOT, "base", "game"))
 
 errors, warnings = [], []
 

@@ -23,8 +23,8 @@ PASS, GOOD, EXCELLENT = 15, 21, 27
 TRAITS = [
     # clé, icône vanilla, modificateurs, FR (nom, desc), EN (nom, desc)
     ("oumma_hafiz", "lifestyle_poet_1.dds", "\tlearning = 2\n\tmonthly_piety = 0.3\n",
-     ("Hafiz", "Ce personnage connaît le Coran par cœur. On l'écoute avec respect dans toutes les mosquées."),
-     ("Hafiz", "This character knows the Quran by heart, and is heard with respect in every mosque.")),
+     ("Hafiz", "Ce personnage connaît le Coran par cœur. On l'écoute avec respect dans toutes les mosquées. Il s'obtient par une récitation brillante au majlis, ou parfois à 16 ans après une éducation en érudition."),
+     ("Hafiz", "This character knows the Quran by heart, and is heard with respect in every mosque. Gained by a brilliant recitation at the majlis, or sometimes at 16 after a learning education.")),
     ("oumma_talib", "scholarly_court_1.dds", "\tlearning = 1\n",
      ("Talib", "Étudiant reconnu par un majlis, ce personnage a reçu sa première ijâza."),
      ("Talib", "A student recognised by a majlis, this character has received a first ijaza.")),
@@ -46,12 +46,12 @@ TRAITS = [
 TRACKS = {
     "ilm": dict(
         district="oumma_madrasa_district", first=1,
-        tests=[("learning", None, "oumma_hafiz"), ("learning", "diplomacy", None), ("learning", "intrigue", None)],
+        tests=[("learning", None, "oumma_v06_exam_hafiz_bonus"), ("learning", "diplomacy", "oumma_v06_exam_law_malus"), ("learning", "intrigue", None)],
         commanders=[None, None, None],
         cand="oumma_v06_ilm_candidate_trigger", order="learning"),
     "furu": dict(
         district="oumma_ribat_district", first=101,
-        tests=[("martial", "prowess", None), ("prowess", None, None), ("martial", None, None)],
+        tests=[("martial", "prowess", None), ("prowess", None, None), ("martial", None, "oumma_v06_exam_tactics_bonus")],
         commanders=["open_terrain_expert", "aggressive_attacker", "organizer"],
         cand="oumma_v06_furu_candidate_trigger", order="martial"),
 }
@@ -62,7 +62,7 @@ L = Loc()
 def traits():
     o = [HEAD, "# Traits d'examen. Icônes du jeu de base (chemin), aucune image ajoutée.\n\n"]
     for key, icon, mods, fr, en in TRAITS:
-        o.append(f"{key} = {{\n\tcategory = fame\n\tminimum_age = 14\n\ticon = \"gfx/interface/icons/traits/{icon}\"\n{mods}"
+        o.append(f"{key} = {{\n\tcategory = fame\n\tminimum_age = 14\n\ticon = {icon}\n{mods}"
                  "\tshown_in_ruler_designer = no\n}\n\n")
         L.add(f"trait_{key}", fr[0], en[0])
         L.add(f"trait_{key}_desc", fr[1], en[1])
@@ -294,6 +294,24 @@ oumma_v06_exam_hafiz_bonus = {
 	value = 0
 	if = { limit = { has_trait = oumma_hafiz } add = 3 }
 }
+# Droit : -2 si le candidat n'a pas la foi de l'organisateur, -1 s'il suit un autre madhhab (scope = candidat)
+oumma_v06_exam_law_malus = {
+	value = 0
+	if = { limit = { NOT = { faith = scope:oumma_exam_host.faith } } add = -2 }
+	else_if = {
+		limit = {
+			has_variable = oumma_madhhab
+			scope:oumma_exam_host = { has_variable = oumma_madhhab }
+			NOR = { AND = { var:oumma_madhhab = flag:hanafi scope:oumma_exam_host.var:oumma_madhhab = flag:hanafi } AND = { var:oumma_madhhab = flag:maliki scope:oumma_exam_host.var:oumma_madhhab = flag:maliki } AND = { var:oumma_madhhab = flag:shafii scope:oumma_exam_host.var:oumma_madhhab = flag:shafii } AND = { var:oumma_madhhab = flag:hanbali scope:oumma_exam_host.var:oumma_madhhab = flag:hanbali } AND = { var:oumma_madhhab = flag:jafari scope:oumma_exam_host.var:oumma_madhhab = flag:jafari } }
+		}
+		add = -1
+	}
+}
+# Tactique : +1 par trait de commandant déjà acquis, au plus 3 (scope = candidat)
+oumma_v06_exam_tactics_bonus = {
+	value = number_of_commander_traits
+	max = 3
+}
 oumma_v06_exam_host_prestige = {
 	value = 15
 	if = { limit = { scope:oumma_exam_host = { has_variable = oumma_exam_grand } } multiply = 2 }
@@ -404,7 +422,7 @@ def events():
         # Trois épreuves
         for i, (s1, s2, bonus_trait) in enumerate(t["tests"], 1):
             eid = b + i
-            extra = "oumma_v06_exam_hafiz_bonus" if bonus_trait else "0"  # pas d'accolades dans un argument de macro
+            extra = bonus_trait or "0"  # nom de valeur scriptée : pas d'accolades dans un argument de macro
             nxt = f"trigger_event = {{ id = {NS}.{eid + 1:04d} days = 2 }}"
             cheat = ""
             if i == 3:
@@ -508,7 +526,7 @@ def events():
 	}}
 }}
 """)
-    (MOD / "events" / "oumma_v06_exam_events.txt").write_text("".join(o), encoding="utf-8-sig")
+    (MOD / "events" / "oumma_v06_exam_events.txt").write_text("".join(o), encoding="utf-8")
     (MOD / "common" / "on_action" / "oumma_v06_b_on_actions.txt").unlink(missing_ok=True)  # remplacé par le secret
     sec = [HEAD, """
 # Fausse ijâza ou fausse épreuve de furusiyya : diplôme obtenu en soudoyant les examinateurs.
@@ -538,6 +556,7 @@ oumma_secret_false_ijaza = {
 
 
 def texts():
+    L.add("oumma_v06_court_ijaza_bonus", "Ijâza (examens)", "Ijaza (examinations)")
     star = "[oumma_exam_star.GetShortUIName]"
     score = "[oumma_exam_star.MakeScope.Var('oumma_exam_score').GetValue|0]"
     L.add("oumma_v06_exam_no_candidate_tt", "Un courtisan musulman de 14 ans ou plus peut se présenter (pas d'examen pour lui depuis 3 ans)",
@@ -572,8 +591,8 @@ def texts():
         2: ("Première épreuve : la récitation", f"Chaque candidat récite une sourate entière sans regarder le texte. Ceux qui sont déjà hafiz ont un net avantage. Après cette épreuve, {star} est en tête.",
             "First Trial: Recitation", f"Each candidate recites a whole surah without looking at the text. Those who are already hafiz have a clear advantage. After this trial, {star} leads.",
             ("Écouter en silence.", "Listen in silence."), ("Prier pour les candidats (25 piété)", "Pray for the candidates (25 piety)")),
-        3: ("Deuxième épreuve : le droit", f"Les maîtres posent des cas de droit : héritages, contrats, serments rompus. {star} est toujours en tête.",
-            "Second Trial: Law", f"The masters set legal cases: inheritances, contracts, broken oaths. {star} still leads.",
+        3: ("Deuxième épreuve : le droit", f"Les maîtres posent des cas de droit : héritages, contrats, serments rompus. Un candidat d'une autre foi ou d'un autre madhhab que le vôtre perd des points. {star} est toujours en tête.",
+            "Second Trial: Law", f"The masters set legal cases: inheritances, contracts, broken oaths. A candidate of another faith or madhhab than yours loses points. {star} still leads.",
             ("Écouter les réponses.", "Hear the answers."), ("Prier pour les candidats (25 piété)", "Pray for the candidates (25 piety)")),
         4: ("Troisième épreuve : la munâzara", f"Deux par deux, les candidats débattent devant l'assemblée. L'éloquence compte autant que le savoir. {star} mène le majlis.",
             "Third Trial: The Munazara", f"In pairs, the candidates debate before the assembly. Eloquence counts as much as learning. {star} leads the majlis.",
@@ -590,8 +609,8 @@ def texts():
         103: ("Deuxième épreuve : le tir à l'arc", f"Les cavaliers tirent au galop sur une cible de paille, puis se retournent en selle pour tirer en arrière. {star} reste en tête.",
               "Second Trial: Archery", f"The horsemen shoot at a straw target at full gallop, then turn in the saddle to shoot backwards. {star} still leads.",
               ("Compter les flèches.", "Count the arrows."), ("Offrir un prix au vainqueur (25 prestige)", "Offer a prize to the winner (25 prestige)")),
-        104: ("Troisième épreuve : la tactique", f"Chaque candidat mène un petit escadron dans une bataille simulée. {star} commande le mieux.",
-              "Third Trial: Tactics", f"Each candidate leads a small squadron in a mock battle. {star} commands best.",
+        104: ("Troisième épreuve : la tactique", f"Chaque candidat mène un petit escadron dans une bataille simulée. Les traits de commandant déjà acquis rapportent des points. {star} commande le mieux.",
+              "Third Trial: Tactics", f"Each candidate leads a small squadron in a mock battle. Commander traits already earned are worth points. {star} commands best.",
               ("Laisser les maîtres juger.", "Let the masters judge."), ("Offrir un prix au vainqueur (25 prestige)", "Offer a prize to the winner (25 prestige)")),
         105: ("Les cavaliers sont jugés", f"Les maîtres de furusiyya rendent leur jugement. Le meilleur cavalier, {star}, obtient {score} points. Il faut {PASS} points pour passer, {GOOD} pour un trait de commandant et {EXCELLENT} pour devenir maître.",
               "The Horsemen Are Judged", f"The furusiyya masters give their verdict. The best horseman, {star}, scores {score} points. {PASS} points are needed to pass, {GOOD} for a commander trait and {EXCELLENT} to become a master.",

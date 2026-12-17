@@ -36,7 +36,7 @@ oumma_v06_free_mamluk_decision = {
 				add_trait = oumma_mamluk_origin
 			}
 			add_courtier = scope:oumma_freed_mamluk
-			add_opinion = { target = scope:oumma_freed_mamluk modifier = grateful_opinion opinion = 30 }
+			scope:oumma_freed_mamluk = { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
 		}
 	}
 	ai_potential = { is_ruler = yes }
