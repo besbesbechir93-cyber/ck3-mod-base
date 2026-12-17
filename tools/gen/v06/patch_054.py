@@ -87,15 +87,62 @@ PATCHES = [
      "\tis_valid = { piety >= oumma_v07_madhhab_cost }\n\tcost = { piety = oumma_v07_madhhab_cost }\n\teffect = {\n\t\tcustom_tooltip = oumma_choose_madhhab_decision_effect_tt"),
 ]
 
+# 0.7.1 : membres des mouvements visibles, chef recalculé dès l'adhésion
+_MV = ["legitimists", "emirs", "ghazis", "ulema", "protected"]
+_T9, _T10 = "\t" * 9, "\t" * 10
+
+
+def _members_gui(m):
+    t, u, v = _T9, _T10, _T10 + "\t"
+    member = f"ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, '{m}' )"
+    lst = f"SituationSubRegion.MakeScope.GetList('oumma_mv_members_{m}')"
+    sgui = ("GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope )"
+            ".AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )")
+    return (f'{t}hbox = {{ # 0.7.1 membres\n'
+            f'{u}layoutpolicy_horizontal = expanding\n{u}spacing = 8\n'
+            f'{u}text_single = {{ text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[{member}]" }}\n'
+            f'{u}text_single = {{ text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( {member} )]" }}\n'
+            f'{u}expand = {{}}\n'
+            f'{u}button_standard = {{\n{v}size = {{ 150 30 }}\n{v}text = "OUMMA_V07_MEMBERS_BUTTON"\n{v}tooltip = "OUMMA_V07_MEMBERS_TT"\n'
+            f'{v}onclick = "[{sgui}]"\n{v}onclick = "[GetVariableSystem.Toggle( \'oumma_members_{m}\' )]"\n{u}}}\n'
+            f'{u}text_single = {{ text = "[GetDataModelSize( {lst} )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }}\n'
+            f'{t}}}\n'
+            f'{t}vbox = {{\n{u}visible = "[GetVariableSystem.Exists( \'oumma_members_{m}\' )]"\n'
+            f'{u}layoutpolicy_horizontal = expanding\n{u}margin = {{ 8 6 }}\n{u}background = {{ using = Background_Area }}\n'
+            f'{u}text_single = {{ text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( {lst} )]" }}\n'
+            f'{u}fixedgridbox = {{\n{v}layoutpolicy_horizontal = expanding\n{v}addcolumn = 66\n{v}addrow = 70\n'
+            f'{v}setitemsizefromcell = yes\n{v}datamodel_wrap = 7\n{v}maxhorizontalslots = 7\n{v}flipdirection = yes\n'
+            f'{v}layoutanchor = topleft\n{v}datamodel = "[{lst}]"\n'
+            f'{v}item = {{ widget = {{ size = {{ 64 64 }} portrait_head_tiny = {{ parentanchor = center datacontext = "[Scope.Char]" }} }} }}\n'
+            f'{u}}}\n{t}}}\n')
+
+
+for _m in _MV:
+    _a = (f"""portrait_head_tiny = {{ parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_{_m}_3').Char]" }} }}\n"""
+          + _T9 + "}\n")
+    PATCHES.append(("gui/window_oumma.gui", _a, _a + _members_gui(_m)))
+    _j = f"set_variable = {{ name = oumma_movement value = flag:{_m} }}\n"
+    PATCHES.append(("events/oumma_movement_events.txt", _j, _j + "\t\toumma_v07_mv_refresh_player_effect = yes # 0.7.1\n"))
+PATCHES.append(("events/oumma_movement_events.txt", "\t\tremove_variable = oumma_movement\n",
+                "\t\tremove_variable = oumma_movement\n\t\toumma_v07_mv_refresh_player_effect = yes # 0.7.1\n"))
+PATCHES.append(("common/scripted_effects/oumma_movement_effects.txt",
+                "\tset_variable = { name = oumma_mv_total value = oumma_mv_power_total }\n",
+                "\tset_variable = { name = oumma_mv_total value = oumma_mv_power_total }\n\toumma_v07_mv_refresh_effect = yes # 0.7.1 : listes des membres\n"))
+
 
 def main():
     for rel, old, new in PATCHES:
         p = MOD / rel
-        s = p.read_text(encoding="utf-8-sig")
+        raw = p.read_bytes().decode("utf-8-sig")
+        crlf = "\r\n" in raw
+        s = raw.replace("\r\n", "\n")
         if new in s:
             continue
         assert s.count(old) == 1, f"{rel} : motif introuvable ou multiple : {old[:60]!r}"
-        p.write_text("\ufeff" + s.replace(old, new), encoding="utf-8")
+        s = s.replace(old, new)
+        if crlf:  # garder les fins de ligne du fichier
+            s = s.replace("\n", "\r\n")
+        p.write_bytes(("\ufeff" + s).encode("utf-8"))
         print("retouché :", rel)
 
 

@@ -20,6 +20,7 @@ oumma_mv_front_update_effect = {
 		}
 	}
 	set_variable = { name = oumma_mv_total value = oumma_mv_power_total }
+	oumma_v07_mv_refresh_effect = yes # 0.7.1 : listes des membres
 	if = {
 		limit = { var:oumma_mv_total > 0 }
 		set_variable = { name = oumma_mv_share_legitimists value = { value = oumma_mv_power_legitimists divide = var:oumma_mv_total } }

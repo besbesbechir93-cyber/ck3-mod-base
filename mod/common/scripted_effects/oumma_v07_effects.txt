@@ -156,7 +156,7 @@ oumma_v07_legitimacy_war_end_effect = {
 		$WINNER$ = { add_piety = 300 }
 		oumma_v07_change_legitimacy_effect = { VALUE = 10 }
 	}
-	if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.0|event=legitimacy_war_end" debug_log_scopes = yes }
+	if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.1|event=legitimacy_war_end" debug_log_scopes = yes }
 }
 
 ############################
@@ -277,7 +277,7 @@ oumma_v07_mamluk_coup_effect = {
 		trigger_event = oumma_mam.0002
 	}
 	trigger_event = oumma_mam.0003
-	if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.0|event=mamluk_coup" debug_log_scopes = yes }
+	if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.1|event=mamluk_coup" debug_log_scopes = yes }
 }
 
 ############################
@@ -552,4 +552,157 @@ oumma_v07_dhimmi_yearly_effect = {
 			oumma_v07_dhimmi_refresh_effect = yes
 		}
 	}
+}
+
+############################
+# Mouvements : membres et chefs (0.7.1)
+############################
+
+# scope = front. Liste des membres de chaque mouvement et chef (le plus grand royaume), sans toucher à l'IA.
+oumma_v07_mv_refresh_effect = {
+	save_scope_as = oumma_v07_mv_front
+	clear_variable_list = oumma_mv_members_legitimists
+	every_situation_sub_region_participant = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			var:oumma_movement ?= flag:legitimists
+			exists = capital_county
+			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_legitimists target = prev } }
+	}
+	if = {
+		limit = { has_variable_list = oumma_mv_members_legitimists }
+		ordered_in_list = {
+			variable = oumma_mv_members_legitimists
+			order_by = realm_size
+			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_legitimists value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_legitimists }
+		remove_variable = oumma_leader_legitimists
+	}
+	clear_variable_list = oumma_mv_members_emirs
+	every_situation_sub_region_participant = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			var:oumma_movement ?= flag:emirs
+			exists = capital_county
+			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_emirs target = prev } }
+	}
+	if = {
+		limit = { has_variable_list = oumma_mv_members_emirs }
+		ordered_in_list = {
+			variable = oumma_mv_members_emirs
+			order_by = realm_size
+			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_emirs value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_emirs }
+		remove_variable = oumma_leader_emirs
+	}
+	clear_variable_list = oumma_mv_members_ghazis
+	every_situation_sub_region_participant = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			var:oumma_movement ?= flag:ghazis
+			exists = capital_county
+			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_ghazis target = prev } }
+	}
+	if = {
+		limit = { has_variable_list = oumma_mv_members_ghazis }
+		ordered_in_list = {
+			variable = oumma_mv_members_ghazis
+			order_by = realm_size
+			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_ghazis value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_ghazis }
+		remove_variable = oumma_leader_ghazis
+	}
+	clear_variable_list = oumma_mv_members_ulema
+	every_situation_sub_region_participant = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			var:oumma_movement ?= flag:ulema
+			exists = capital_county
+			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_ulema target = prev } }
+	}
+	if = {
+		limit = { has_variable_list = oumma_mv_members_ulema }
+		ordered_in_list = {
+			variable = oumma_mv_members_ulema
+			order_by = realm_size
+			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_ulema value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_ulema }
+		remove_variable = oumma_leader_ulema
+	}
+	clear_variable_list = oumma_mv_members_protected
+	every_situation_sub_region_participant = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			var:oumma_movement ?= flag:protected
+			exists = capital_county
+			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_protected target = prev } }
+	}
+	if = {
+		limit = { has_variable_list = oumma_mv_members_protected }
+		ordered_in_list = {
+			variable = oumma_mv_members_protected
+			order_by = realm_size
+			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_protected value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_protected }
+		remove_variable = oumma_leader_protected
+	}
+}
+
+# scope = personnage : rafraîchit le front de sa capitale (appelé quand on rejoint ou quitte un mouvement).
+oumma_v07_mv_refresh_player_effect = {
+	if = {
+		limit = { exists = capital_county }
+		capital_county = { save_scope_as = oumma_v07_mv_county }
+		situation:oumma_situation ?= {
+			every_situation_sub_region = {
+				limit = { has_variable = oumma_awake situation_sub_region_has_county = scope:oumma_v07_mv_county }
+				oumma_v07_mv_refresh_effect = yes
+			}
+		}
+	}
+}
+
+############################
+# Allégeance au calife (0.7.1), sans DLC : traits partisan et détracteur du jeu
+############################
+
+oumma_v07_become_supporter_effect = {
+	if = {
+		limit = { has_trait = fp3_struggle_detractor }
+		remove_trait = fp3_struggle_detractor
+	}
+	add_trait_force_tooltip = fp3_struggle_supporter
+}
+
+oumma_v07_become_detractor_effect = {
+	if = {
+		limit = { has_trait = fp3_struggle_supporter }
+		remove_trait = fp3_struggle_supporter
+	}
+	add_trait_force_tooltip = fp3_struggle_detractor
 }

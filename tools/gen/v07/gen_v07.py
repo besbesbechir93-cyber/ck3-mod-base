@@ -21,7 +21,7 @@ from loc import Loc, write_loc  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MOD = ROOT / "mod"
-V = "0.7.0"
+V = "0.7.1"
 HEAD = "# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.\n"
 L = Loc()
 OUT = {}
@@ -1459,6 +1459,365 @@ oumma_v07_madhhab_cost = {
 
 
 ###############################################################################
+# 7. Mouvements : membres visibles (0.7.1) et allégeance au calife sans DLC
+###############################################################################
+MOVEMENTS = ["legitimists", "emirs", "ghazis", "ulema", "protected"]
+
+
+def movements_allegiance():
+    blocks = []
+    for m in MOVEMENTS:
+        blocks.append("""	clear_variable_list = oumma_mv_members_%(m)s
+	every_situation_sub_region_participant = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			var:oumma_movement ?= flag:%(m)s
+			exists = capital_county
+			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_%(m)s target = prev } }
+	}
+	if = {
+		limit = { has_variable_list = oumma_mv_members_%(m)s }
+		ordered_in_list = {
+			variable = oumma_mv_members_%(m)s
+			order_by = realm_size
+			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_%(m)s value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_%(m)s }
+		remove_variable = oumma_leader_%(m)s
+	}
+""" % {"m": m})
+    put("common/scripted_effects/oumma_v07_effects.txt", """
+############################
+# Mouvements : membres et chefs (0.7.1)
+############################
+
+# scope = front. Liste des membres de chaque mouvement et chef (le plus grand royaume), sans toucher à l'IA.
+oumma_v07_mv_refresh_effect = {
+	save_scope_as = oumma_v07_mv_front
+%s}
+
+# scope = personnage : rafraîchit le front de sa capitale (appelé quand on rejoint ou quitte un mouvement).
+oumma_v07_mv_refresh_player_effect = {
+	if = {
+		limit = { exists = capital_county }
+		capital_county = { save_scope_as = oumma_v07_mv_county }
+		situation:oumma_situation ?= {
+			every_situation_sub_region = {
+				limit = { has_variable = oumma_awake situation_sub_region_has_county = scope:oumma_v07_mv_county }
+				oumma_v07_mv_refresh_effect = yes
+			}
+		}
+	}
+}
+
+############################
+# Allégeance au calife (0.7.1), sans DLC : traits partisan et détracteur du jeu
+############################
+
+oumma_v07_become_supporter_effect = {
+	if = {
+		limit = { has_trait = fp3_struggle_detractor }
+		remove_trait = fp3_struggle_detractor
+	}
+	add_trait_force_tooltip = fp3_struggle_supporter
+}
+
+oumma_v07_become_detractor_effect = {
+	if = {
+		limit = { has_trait = fp3_struggle_supporter }
+		remove_trait = fp3_struggle_supporter
+	}
+	add_trait_force_tooltip = fp3_struggle_detractor
+}
+""" % "".join(blocks))
+
+    put("common/scripted_guis/oumma_v07_scripted_guis.txt", """
+# Bouton « Membres » des cartes de mouvement : recalcule la liste avant de l'afficher.
+oumma_v07_refresh_members_sgui = {
+	scope = character
+	saved_scopes = { oumma_view }
+	effect = {
+		scope:oumma_view ?= { oumma_v07_mv_refresh_effect = yes }
+	}
+}
+""")
+    L.add("OUMMA_V07_MEMBERS_BUTTON", "Membres", "Members")
+    L.add("OUMMA_V07_MEMBERS_TT", "Afficher ou masquer les souverains de ce front qui ont rejoint le mouvement. Le chef est celui qui a le plus grand royaume.",
+          "Show or hide the rulers of this front who joined the movement. The leader is the one with the largest realm.")
+    L.add("OUMMA_V07_YOU_ARE_MEMBER", "Vous êtes membre de ce mouvement", "You are a member of this movement")
+    L.add("OUMMA_V07_YOU_ARE_NOT_MEMBER", "Vous n'êtes pas membre", "You are not a member")
+    L.add("OUMMA_V07_NO_MEMBERS", "Aucun membre sur ce front.", "No members on this front.")
+
+    # Interaction « Changer d'allégeance »
+    put("common/character_interactions/oumma_v07_interactions.txt", """
+# Comme l'interaction du jeu de base (DLC Legacy of Persia, lutte persane active), mais sans DLC :
+# entre musulmans d'un front éveillé, convaincre un souverain de rejoindre votre camp envers le calife.
+oumma_v07_change_allegiance_interaction = {
+	interface_priority = 30
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	desc = oumma_v07_change_allegiance_interaction_desc
+	icon = change_allegiance
+	greeting = positive
+	notification_text = oumma_v07_change_allegiance_notification
+	send_options_exclusive = no
+	ai_maybe = yes
+
+	is_shown = {
+		scope:recipient != scope:actor
+		oumma_v07_caliph_exists_trigger = yes
+		scope:actor = {
+			oumma_is_muslim_trigger = yes
+			OR = {
+				has_trait = fp3_struggle_supporter
+				has_trait = fp3_struggle_detractor
+			}
+		}
+		scope:recipient = {
+			is_ruler = yes
+			oumma_is_muslim_trigger = yes
+			oumma_character_in_awake_front_trigger = yes
+			NOT = { this = global_var:oumma_main_caliph }
+		}
+		OR = {
+			AND = {
+				scope:actor = { has_trait = fp3_struggle_detractor }
+				scope:recipient = { NOT = { has_trait = fp3_struggle_detractor } }
+			}
+			AND = {
+				scope:actor = { has_trait = fp3_struggle_supporter }
+				scope:recipient = { NOT = { has_trait = fp3_struggle_supporter } }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_at_war = no
+			custom_tooltip = {
+				text = oumma_v07_change_allegiance_recent_tt
+				NOT = { has_character_flag = oumma_v07_allegiance_cooldown }
+			}
+			custom_tooltip = {
+				text = oumma_v07_change_allegiance_refused_tt
+				NOT = { has_character_flag = oumma_v07_allegiance_refused }
+			}
+			trigger_if = {
+				limit = { has_trait = fp3_struggle_supporter }
+				NOT = { is_allied_to = global_var:oumma_main_caliph }
+			}
+		}
+		scope:actor = { is_available_adult = yes }
+	}
+
+	auto_accept = {
+		custom_description = {
+			text = "spending_hook"
+			subject = scope:actor
+			object = scope:recipient
+			scope:hook = yes
+		}
+	}
+
+	ai_accept = {
+		base = 0
+		modifier = {
+			add = -25
+			scope:actor = { has_trait = fp3_struggle_supporter }
+			scope:recipient = { has_trait = fp3_struggle_detractor }
+			desc = INTERACTION_DETRACTOR
+		}
+		modifier = {
+			add = -25
+			scope:actor = { has_trait = fp3_struggle_detractor }
+			scope:recipient = { has_trait = fp3_struggle_supporter }
+			desc = INTERACTION_SUPPORTER
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = global_var:oumma_main_caliph
+			multiplier = {
+				value = 0.5
+				if = {
+					limit = { scope:actor = { has_trait = fp3_struggle_detractor } }
+					multiply = -1
+				}
+			}
+		}
+		modifier = {
+			add = 25
+			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_ZEALOUS
+			scope:actor = { has_trait = fp3_struggle_supporter }
+			scope:recipient = { has_trait = zealous }
+		}
+		modifier = {
+			add = 25
+			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_CYNICAL
+			scope:actor = { has_trait = fp3_struggle_detractor }
+			scope:recipient = { has_trait = cynical }
+		}
+		modifier = {
+			add = 25
+			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_FICKLE
+			scope:recipient = { has_trait = fickle }
+		}
+		modifier = {
+			add = -25
+			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_STUBBORN
+			scope:recipient = { has_trait = stubborn }
+		}
+		modifier = {
+			add = { value = scope:actor.diplomacy multiply = 5 }
+			desc = INTERACTION_DIPLOMACY_ACTOR
+		}
+		modifier = {
+			add = { value = scope:recipient.diplomacy multiply = -3 }
+			desc = INTERACTION_DIPLOMACY_RECIPIENT
+		}
+	}
+
+	cost = {
+		prestige = 100
+	}
+
+	send_option = {
+		flag = hook
+		is_valid = {
+			scope:actor = { has_usable_hook = scope:recipient }
+		}
+		localization = GENERIC_SPEND_A_HOOK
+	}
+
+	on_accept = {
+		if = {
+			limit = { always = scope:hook }
+			scope:actor = { use_hook = scope:recipient }
+		}
+		scope:recipient = {
+			add_character_flag = { flag = oumma_v07_allegiance_cooldown years = 5 }
+			if = {
+				limit = { scope:actor = { has_trait = fp3_struggle_detractor } }
+				oumma_v07_become_detractor_effect = yes
+			}
+			else = {
+				oumma_v07_become_supporter_effect = yes
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = oumma_v07_change_allegiance_accepted
+				left_icon = scope:recipient
+			}
+		}
+		hidden_effect = { %s }
+	}
+
+	on_decline = {
+		scope:recipient = {
+			add_character_flag = { flag = oumma_v07_allegiance_refused years = 2 }
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = oumma_v07_change_allegiance_declined
+				left_icon = scope:recipient
+			}
+		}
+	}
+
+	ai_frequency = 24
+	ai_potential = {
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			has_trait = fp3_struggle_supporter
+			has_trait = fp3_struggle_detractor
+		}
+	}
+	ai_targets = { ai_recipients = neighboring_rulers }
+	ai_will_do = {
+		base = 10
+		modifier = { add = 20 oumma_is_caliph_trigger = yes }
+	}
+}
+""" % log("change_allegiance"))
+    for k, fr, en in [
+        ("oumma_v07_change_allegiance_interaction", "Changer d'allégeance", "Change Allegiance"),
+        ("oumma_v07_change_allegiance_interaction_desc",
+         "Convaincre [recipient.GetTitledFirstName] de rejoindre votre camp envers le calife : partisan si vous l'êtes, détracteur si vous l'êtes.",
+         "Convince [recipient.GetTitledFirstName] to join your side towards the Caliph: supporter if you are one, detractor if you are one."),
+        ("oumma_v07_change_allegiance_notification", "[actor.GetTitledFirstName] vous demande de changer de camp envers le calife.",
+         "[actor.GetTitledFirstName] asks you to change sides towards the Caliph."),
+        ("oumma_v07_change_allegiance_recent_tt", "A changé de camp il y a moins de 5 ans", "Changed sides less than 5 years ago"),
+        ("oumma_v07_change_allegiance_refused_tt", "A refusé une demande il y a moins de 2 ans", "Refused a request less than 2 years ago"),
+        ("oumma_v07_change_allegiance_accepted", "Il rejoint votre camp", "They join your side"),
+        ("oumma_v07_change_allegiance_declined", "Il refuse de changer de camp", "They refuse to change sides"),
+    ]:
+        L.add(k, fr, en)
+
+    decision("oumma_v07_change_own_allegiance_decision", """	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+	decision_group_type = oumma
+	sort_order = 81
+	ai_check_interval = 120
+	cooldown = { years = 10 }
+	is_shown = {
+		oumma_muslim_ruler_trigger = yes
+		oumma_is_caliph_trigger = no
+		oumma_v07_caliph_exists_trigger = yes
+		oumma_character_in_awake_front_trigger = yes
+	}
+	is_valid = {
+		is_at_war = no
+		trigger_if = {
+			limit = { has_trait = fp3_struggle_detractor }
+			piety >= 150
+		}
+		trigger_else = {
+			prestige >= 150
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	effect = {
+		if = {
+			limit = { has_trait = fp3_struggle_detractor }
+			add_piety = -150
+			oumma_v07_become_supporter_effect = yes
+			global_var:oumma_main_caliph = { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }
+		}
+		else = {
+			add_prestige = -150
+			oumma_v07_become_detractor_effect = yes
+			global_var:oumma_main_caliph = { add_opinion = { target = root modifier = angry_opinion opinion = -15 } }
+		}
+		hidden_effect = { %s }
+	}
+	ai_potential = { highest_held_title_tier >= tier_duchy }
+	ai_will_do = {
+		base = 0
+		modifier = { add = 10 has_trait = fp3_struggle_supporter global_var:oumma_main_caliph = { opinion = { target = root value <= -25 } } }
+		modifier = { add = 10 has_trait = fp3_struggle_detractor global_var:oumma_main_caliph = { opinion = { target = root value >= 40 } } }
+	}
+""" % log("change_own_allegiance"),
+        ("Changer de camp envers le calife", "Change Sides towards the Caliph"),
+        ("Partisan, vous rompez avec le calife ; détracteur, vous faites dire la prière du vendredi en son nom.",
+         "As a supporter you break with the Caliph; as a detractor you have the Friday prayer said in his name."),
+        ("Détracteur : 150 piété pour devenir partisan. Partisan ou sans camp : 150 prestige pour devenir détracteur.",
+         "Detractor: 150 piety to become a supporter. Supporter or neutral: 150 prestige to become a detractor."),
+        ("Changer de camp", "Change sides"))
+
+
+###############################################################################
 # Branchements annuels, début de partie et décisions de test
 ###############################################################################
 def hooks():
@@ -1564,5 +1923,6 @@ if __name__ == "__main__":
     hajj()
     dhimmis()
     waqf_links()
+    movements_allegiance()
     hooks()
     write()

@@ -1938,6 +1938,40 @@ window = {
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_legitimists_2').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_legitimists_2').Char]" } }
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_legitimists_3').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_legitimists_3').Char]" } }
 									}
+									hbox = { # 0.7.1 membres
+										layoutpolicy_horizontal = expanding
+										spacing = 8
+										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'legitimists' )]" }
+										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'legitimists' ) )]" }
+										expand = {}
+										button_standard = {
+											size = { 150 30 }
+											text = "OUMMA_V07_MEMBERS_BUTTON"
+											tooltip = "OUMMA_V07_MEMBERS_TT"
+											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
+											onclick = "[GetVariableSystem.Toggle( 'oumma_members_legitimists' )]"
+										}
+										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
+									}
+									vbox = {
+										visible = "[GetVariableSystem.Exists( 'oumma_members_legitimists' )]"
+										layoutpolicy_horizontal = expanding
+										margin = { 8 6 }
+										background = { using = Background_Area }
+										text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists') )]" }
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 66
+											addrow = 70
+											setitemsizefromcell = yes
+											datamodel_wrap = 7
+											maxhorizontalslots = 7
+											flipdirection = yes
+											layoutanchor = topleft
+											datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists')]"
+											item = { widget = { size = { 64 64 } portrait_head_tiny = { parentanchor = center datacontext = "[Scope.Char]" } } }
+										}
+									}
 								}
 								vbox = {
 									name = "oumma_bloc_emirs"
@@ -2052,6 +2086,40 @@ window = {
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_emirs_2').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_emirs_2').Char]" } }
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_emirs_3').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_emirs_3').Char]" } }
 									}
+									hbox = { # 0.7.1 membres
+										layoutpolicy_horizontal = expanding
+										spacing = 8
+										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'emirs' )]" }
+										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'emirs' ) )]" }
+										expand = {}
+										button_standard = {
+											size = { 150 30 }
+											text = "OUMMA_V07_MEMBERS_BUTTON"
+											tooltip = "OUMMA_V07_MEMBERS_TT"
+											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
+											onclick = "[GetVariableSystem.Toggle( 'oumma_members_emirs' )]"
+										}
+										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
+									}
+									vbox = {
+										visible = "[GetVariableSystem.Exists( 'oumma_members_emirs' )]"
+										layoutpolicy_horizontal = expanding
+										margin = { 8 6 }
+										background = { using = Background_Area }
+										text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs') )]" }
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 66
+											addrow = 70
+											setitemsizefromcell = yes
+											datamodel_wrap = 7
+											maxhorizontalslots = 7
+											flipdirection = yes
+											layoutanchor = topleft
+											datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs')]"
+											item = { widget = { size = { 64 64 } portrait_head_tiny = { parentanchor = center datacontext = "[Scope.Char]" } } }
+										}
+									}
 								}
 								vbox = {
 									name = "oumma_bloc_ghazis"
@@ -2165,6 +2233,40 @@ window = {
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ghazis_1').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ghazis_1').Char]" } }
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ghazis_2').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ghazis_2').Char]" } }
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ghazis_3').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ghazis_3').Char]" } }
+									}
+									hbox = { # 0.7.1 membres
+										layoutpolicy_horizontal = expanding
+										spacing = 8
+										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ghazis' )]" }
+										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ghazis' ) )]" }
+										expand = {}
+										button_standard = {
+											size = { 150 30 }
+											text = "OUMMA_V07_MEMBERS_BUTTON"
+											tooltip = "OUMMA_V07_MEMBERS_TT"
+											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
+											onclick = "[GetVariableSystem.Toggle( 'oumma_members_ghazis' )]"
+										}
+										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
+									}
+									vbox = {
+										visible = "[GetVariableSystem.Exists( 'oumma_members_ghazis' )]"
+										layoutpolicy_horizontal = expanding
+										margin = { 8 6 }
+										background = { using = Background_Area }
+										text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis') )]" }
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 66
+											addrow = 70
+											setitemsizefromcell = yes
+											datamodel_wrap = 7
+											maxhorizontalslots = 7
+											flipdirection = yes
+											layoutanchor = topleft
+											datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis')]"
+											item = { widget = { size = { 64 64 } portrait_head_tiny = { parentanchor = center datacontext = "[Scope.Char]" } } }
+										}
 									}
 								}
 								vbox = {
@@ -2289,6 +2391,40 @@ window = {
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ulema_2').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ulema_2').Char]" } }
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ulema_3').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_ulema_3').Char]" } }
 									}
+									hbox = { # 0.7.1 membres
+										layoutpolicy_horizontal = expanding
+										spacing = 8
+										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ulema' )]" }
+										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ulema' ) )]" }
+										expand = {}
+										button_standard = {
+											size = { 150 30 }
+											text = "OUMMA_V07_MEMBERS_BUTTON"
+											tooltip = "OUMMA_V07_MEMBERS_TT"
+											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
+											onclick = "[GetVariableSystem.Toggle( 'oumma_members_ulema' )]"
+										}
+										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
+									}
+									vbox = {
+										visible = "[GetVariableSystem.Exists( 'oumma_members_ulema' )]"
+										layoutpolicy_horizontal = expanding
+										margin = { 8 6 }
+										background = { using = Background_Area }
+										text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema') )]" }
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 66
+											addrow = 70
+											setitemsizefromcell = yes
+											datamodel_wrap = 7
+											maxhorizontalslots = 7
+											flipdirection = yes
+											layoutanchor = topleft
+											datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema')]"
+											item = { widget = { size = { 64 64 } portrait_head_tiny = { parentanchor = center datacontext = "[Scope.Char]" } } }
+										}
+									}
 								}
 								vbox = {
 									name = "oumma_bloc_protected"
@@ -2402,6 +2538,40 @@ window = {
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_protected_1').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_protected_1').Char]" } }
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_protected_2').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_protected_2').Char]" } }
 										widget = { size = { 64 64 } visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_protected_3').IsSet]" portrait_head_tiny = { parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_protected_3').Char]" } }
+									}
+									hbox = { # 0.7.1 membres
+										layoutpolicy_horizontal = expanding
+										spacing = 8
+										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'protected' )]" }
+										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'protected' ) )]" }
+										expand = {}
+										button_standard = {
+											size = { 150 30 }
+											text = "OUMMA_V07_MEMBERS_BUTTON"
+											tooltip = "OUMMA_V07_MEMBERS_TT"
+											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
+											onclick = "[GetVariableSystem.Toggle( 'oumma_members_protected' )]"
+										}
+										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
+									}
+									vbox = {
+										visible = "[GetVariableSystem.Exists( 'oumma_members_protected' )]"
+										layoutpolicy_horizontal = expanding
+										margin = { 8 6 }
+										background = { using = Background_Area }
+										text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected') )]" }
+										fixedgridbox = {
+											layoutpolicy_horizontal = expanding
+											addcolumn = 66
+											addrow = 70
+											setitemsizefromcell = yes
+											datamodel_wrap = 7
+											maxhorizontalslots = 7
+											flipdirection = yes
+											layoutanchor = topleft
+											datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected')]"
+											item = { widget = { size = { 64 64 } portrait_head_tiny = { parentanchor = center datacontext = "[Scope.Char]" } } }
+										}
 									}
 								}
 								divider_light = { layoutpolicy_horizontal = expanding }

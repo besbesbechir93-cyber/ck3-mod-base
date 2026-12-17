@@ -1,0 +1,196 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
+
+# Comme l'interaction du jeu de base (DLC Legacy of Persia, lutte persane active), mais sans DLC :
+# entre musulmans d'un front éveillé, convaincre un souverain de rejoindre votre camp envers le calife.
+oumma_v07_change_allegiance_interaction = {
+	interface_priority = 30
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	desc = oumma_v07_change_allegiance_interaction_desc
+	icon = change_allegiance
+	greeting = positive
+	notification_text = oumma_v07_change_allegiance_notification
+	send_options_exclusive = no
+	ai_maybe = yes
+
+	is_shown = {
+		scope:recipient != scope:actor
+		oumma_v07_caliph_exists_trigger = yes
+		scope:actor = {
+			oumma_is_muslim_trigger = yes
+			OR = {
+				has_trait = fp3_struggle_supporter
+				has_trait = fp3_struggle_detractor
+			}
+		}
+		scope:recipient = {
+			is_ruler = yes
+			oumma_is_muslim_trigger = yes
+			oumma_character_in_awake_front_trigger = yes
+			NOT = { this = global_var:oumma_main_caliph }
+		}
+		OR = {
+			AND = {
+				scope:actor = { has_trait = fp3_struggle_detractor }
+				scope:recipient = { NOT = { has_trait = fp3_struggle_detractor } }
+			}
+			AND = {
+				scope:actor = { has_trait = fp3_struggle_supporter }
+				scope:recipient = { NOT = { has_trait = fp3_struggle_supporter } }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_at_war = no
+			custom_tooltip = {
+				text = oumma_v07_change_allegiance_recent_tt
+				NOT = { has_character_flag = oumma_v07_allegiance_cooldown }
+			}
+			custom_tooltip = {
+				text = oumma_v07_change_allegiance_refused_tt
+				NOT = { has_character_flag = oumma_v07_allegiance_refused }
+			}
+			trigger_if = {
+				limit = { has_trait = fp3_struggle_supporter }
+				NOT = { is_allied_to = global_var:oumma_main_caliph }
+			}
+		}
+		scope:actor = { is_available_adult = yes }
+	}
+
+	auto_accept = {
+		custom_description = {
+			text = "spending_hook"
+			subject = scope:actor
+			object = scope:recipient
+			scope:hook = yes
+		}
+	}
+
+	ai_accept = {
+		base = 0
+		modifier = {
+			add = -25
+			scope:actor = { has_trait = fp3_struggle_supporter }
+			scope:recipient = { has_trait = fp3_struggle_detractor }
+			desc = INTERACTION_DETRACTOR
+		}
+		modifier = {
+			add = -25
+			scope:actor = { has_trait = fp3_struggle_detractor }
+			scope:recipient = { has_trait = fp3_struggle_supporter }
+			desc = INTERACTION_SUPPORTER
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = global_var:oumma_main_caliph
+			multiplier = {
+				value = 0.5
+				if = {
+					limit = { scope:actor = { has_trait = fp3_struggle_detractor } }
+					multiply = -1
+				}
+			}
+		}
+		modifier = {
+			add = 25
+			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_ZEALOUS
+			scope:actor = { has_trait = fp3_struggle_supporter }
+			scope:recipient = { has_trait = zealous }
+		}
+		modifier = {
+			add = 25
+			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_CYNICAL
+			scope:actor = { has_trait = fp3_struggle_detractor }
+			scope:recipient = { has_trait = cynical }
+		}
+		modifier = {
+			add = 25
+			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_FICKLE
+			scope:recipient = { has_trait = fickle }
+		}
+		modifier = {
+			add = -25
+			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_STUBBORN
+			scope:recipient = { has_trait = stubborn }
+		}
+		modifier = {
+			add = { value = scope:actor.diplomacy multiply = 5 }
+			desc = INTERACTION_DIPLOMACY_ACTOR
+		}
+		modifier = {
+			add = { value = scope:recipient.diplomacy multiply = -3 }
+			desc = INTERACTION_DIPLOMACY_RECIPIENT
+		}
+	}
+
+	cost = {
+		prestige = 100
+	}
+
+	send_option = {
+		flag = hook
+		is_valid = {
+			scope:actor = { has_usable_hook = scope:recipient }
+		}
+		localization = GENERIC_SPEND_A_HOOK
+	}
+
+	on_accept = {
+		if = {
+			limit = { always = scope:hook }
+			scope:actor = { use_hook = scope:recipient }
+		}
+		scope:recipient = {
+			add_character_flag = { flag = oumma_v07_allegiance_cooldown years = 5 }
+			if = {
+				limit = { scope:actor = { has_trait = fp3_struggle_detractor } }
+				oumma_v07_become_detractor_effect = yes
+			}
+			else = {
+				oumma_v07_become_supporter_effect = yes
+			}
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = oumma_v07_change_allegiance_accepted
+				left_icon = scope:recipient
+			}
+		}
+		hidden_effect = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.1|event=change_allegiance" debug_log_scopes = yes } }
+	}
+
+	on_decline = {
+		scope:recipient = {
+			add_character_flag = { flag = oumma_v07_allegiance_refused years = 2 }
+		}
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = oumma_v07_change_allegiance_declined
+				left_icon = scope:recipient
+			}
+		}
+	}
+
+	ai_frequency = 24
+	ai_potential = {
+		highest_held_title_tier >= tier_duchy
+		OR = {
+			has_trait = fp3_struggle_supporter
+			has_trait = fp3_struggle_detractor
+		}
+	}
+	ai_targets = { ai_recipients = neighboring_rulers }
+	ai_will_do = {
+		base = 10
+		modifier = { add = 20 oumma_is_caliph_trigger = yes }
+	}
+}

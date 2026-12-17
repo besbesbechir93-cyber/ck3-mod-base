@@ -16,6 +16,7 @@ oumma_mv.0001 = {
 			NOT = { var:oumma_movement ?= flag:legitimists }
 		}
 		set_variable = { name = oumma_movement value = flag:legitimists }
+		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.legitimists.tt
 	}
 	option = {
@@ -26,6 +27,7 @@ oumma_mv.0001 = {
 			NOT = { var:oumma_movement ?= flag:emirs }
 		}
 		set_variable = { name = oumma_movement value = flag:emirs }
+		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.emirs.tt
 	}
 	option = {
@@ -35,6 +37,7 @@ oumma_mv.0001 = {
 			NOT = { var:oumma_movement ?= flag:ghazis }
 		}
 		set_variable = { name = oumma_movement value = flag:ghazis }
+		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.ghazis.tt
 	}
 	option = {
@@ -44,6 +47,7 @@ oumma_mv.0001 = {
 			NOT = { var:oumma_movement ?= flag:ulema }
 		}
 		set_variable = { name = oumma_movement value = flag:ulema }
+		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.ulema.tt
 	}
 	option = {
@@ -53,12 +57,14 @@ oumma_mv.0001 = {
 			NOT = { var:oumma_movement ?= flag:protected }
 		}
 		set_variable = { name = oumma_movement value = flag:protected }
+		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.protected.tt
 	}
 	option = {
 		name = oumma_mv.0001.leave
 		trigger = { has_variable = oumma_movement }
 		remove_variable = oumma_movement
+		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 	}
 	option = {
 		name = oumma_mv.0001.stay

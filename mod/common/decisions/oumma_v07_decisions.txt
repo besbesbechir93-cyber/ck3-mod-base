@@ -42,7 +42,7 @@ oumma_v07_seek_investiture_decision = {
 		oumma_v07_change_legitimacy_effect = { VALUE = 2 }
 		oumma_v07_change_ulema_effect = { VALUE = 5 }
 		custom_tooltip = oumma_v07_seek_investiture_decision_effect_tt
-		hidden_effect = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.0|event=investiture" debug_log_scopes = yes } }
+		hidden_effect = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.1|event=investiture" debug_log_scopes = yes } }
 	}
 	ai_potential = { is_independent_ruler = yes }
 	ai_will_do = {
@@ -98,7 +98,7 @@ oumma_v07_become_protector_decision = {
 		save_scope_as = oumma_v07_rival
 		hidden_effect = {
 			global_var:oumma_main_caliph = { trigger_event = oumma_cal.0003 }
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.0|event=protector" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.1|event=protector" debug_log_scopes = yes }
 		}
 	}
 	ai_potential = { highest_held_title_tier >= tier_kingdom }
@@ -168,7 +168,7 @@ oumma_v07_proclaim_anticaliph_decision = {
 			add_opinion = { target = root modifier = angry_opinion opinion = -50 }
 			hidden_effect = { trigger_event = oumma_cal.0002 }
 		}
-		hidden_effect = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.0|event=anticaliph" debug_log_scopes = yes } }
+		hidden_effect = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.1|event=anticaliph" debug_log_scopes = yes } }
 	}
 	ai_potential = { highest_held_title_tier >= tier_kingdom }
 	ai_will_do = {
@@ -220,7 +220,7 @@ oumma_v07_buy_mamluk_boys_decision = {
 			oumma_v07_buy_mamluk_boy_effect = yes
 			oumma_v07_buy_mamluk_boy_effect = yes
 			oumma_v07_buy_mamluk_boy_effect = yes
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.0|event=mamluk_boys" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.1|event=mamluk_boys" debug_log_scopes = yes }
 		}
 	}
 	ai_potential = { highest_held_title_tier >= tier_duchy }
@@ -273,7 +273,7 @@ oumma_v07_confiscate_waqf_decision = {
 				limit = { has_global_variable = oumma_waqfs_total }
 				change_global_variable = { name = oumma_waqfs_total add = -1 }
 			}
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.0|event=waqf_confiscated" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.1|event=waqf_confiscated" debug_log_scopes = yes }
 		}
 	}
 	ai_potential = { gold < 0 }
@@ -282,6 +282,54 @@ oumma_v07_confiscate_waqf_decision = {
 		modifier = { add = 20 gold < -100 }
 		modifier = { add = 10 is_at_war = yes }
 		modifier = { factor = 0 ai_zeal >= 25 }
+	}
+}
+
+oumma_v07_change_own_allegiance_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+	decision_group_type = oumma
+	sort_order = 81
+	ai_check_interval = 120
+	cooldown = { years = 10 }
+	is_shown = {
+		oumma_muslim_ruler_trigger = yes
+		oumma_is_caliph_trigger = no
+		oumma_v07_caliph_exists_trigger = yes
+		oumma_character_in_awake_front_trigger = yes
+	}
+	is_valid = {
+		is_at_war = no
+		trigger_if = {
+			limit = { has_trait = fp3_struggle_detractor }
+			piety >= 150
+		}
+		trigger_else = {
+			prestige >= 150
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	effect = {
+		if = {
+			limit = { has_trait = fp3_struggle_detractor }
+			add_piety = -150
+			oumma_v07_become_supporter_effect = yes
+			global_var:oumma_main_caliph = { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }
+		}
+		else = {
+			add_prestige = -150
+			oumma_v07_become_detractor_effect = yes
+			global_var:oumma_main_caliph = { add_opinion = { target = root modifier = angry_opinion opinion = -15 } }
+		}
+		hidden_effect = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.7.1|event=change_own_allegiance" debug_log_scopes = yes } }
+	}
+	ai_potential = { highest_held_title_tier >= tier_duchy }
+	ai_will_do = {
+		base = 0
+		modifier = { add = 10 has_trait = fp3_struggle_supporter global_var:oumma_main_caliph = { opinion = { target = root value <= -25 } } }
+		modifier = { add = 10 has_trait = fp3_struggle_detractor global_var:oumma_main_caliph = { opinion = { target = root value >= 40 } } }
 	}
 }
 
