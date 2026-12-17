@@ -1,0 +1,61 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_d.py : ne pas modifier à la main.
+
+oumma_din_fiqh_focus = {
+	lifestyle = oumma_din_lifestyle
+	is_shown = { faith.religion = religion:islam_religion }
+	is_valid = { faith.religion = religion:islam_religion }
+	desc = {
+		desc = oumma_din_fiqh_focus_desc
+		desc = line_break
+	}
+	modifier = {
+		diplomacy = 1
+		vassal_opinion = 5
+		monthly_piety = 0.5
+	}
+	auto_selection_weight = {
+		value = 5
+		if = { limit = { diplomacy >= 10 } add = 50 }
+		if = { limit = { NOT = { faith.religion = religion:islam_religion } } multiply = 0 }
+	}
+}
+
+oumma_din_tasawwuf_focus = {
+	lifestyle = oumma_din_lifestyle
+	is_shown = { faith.religion = religion:islam_religion }
+	is_valid = { faith.religion = religion:islam_religion }
+	desc = {
+		desc = oumma_din_tasawwuf_focus_desc
+		desc = line_break
+	}
+	modifier = {
+		stress_loss_mult = 0.15
+		monthly_piety = 0.75
+	}
+	auto_selection_weight = {
+		value = 5
+		if = { limit = { has_trait = calm } add = 50 }
+		if = { limit = { NOT = { faith.religion = religion:islam_religion } } multiply = 0 }
+	}
+}
+
+oumma_din_ribat_focus = {
+	lifestyle = oumma_din_lifestyle
+	is_shown = { faith.religion = religion:islam_religion }
+	is_valid = { faith.religion = religion:islam_religion }
+	desc = {
+		desc = oumma_din_ribat_focus_desc
+		desc = line_break
+	}
+	modifier = {
+		prowess = 2
+		knight_effectiveness_mult = 0.1
+		monthly_piety = 0.3
+	}
+	auto_selection_weight = {
+		value = 5
+		if = { limit = { martial >= 10 } add = 50 }
+		if = { limit = { NOT = { faith.religion = religion:islam_religion } } multiply = 0 }
+	}
+}
+

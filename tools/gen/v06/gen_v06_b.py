@@ -6,7 +6,7 @@ Deux cursus sur un seul moteur : le majlis al-ʿilm (quartier des madrasas) et l
 
 Écrit : mod/common/traits/oumma_v06_traits.txt, mod/common/scripted_triggers/oumma_v06_exam_triggers.txt,
 mod/common/scripted_effects/oumma_v06_exam_effects.txt, mod/common/decisions/oumma_v06_exam_decisions.txt,
-mod/events/oumma_v06_exam_events.txt, mod/common/on_action/oumma_v06_b_on_actions.txt et les textes.
+mod/events/oumma_v06_exam_events.txt, mod/common/secret_types/oumma_v06_secret_types.txt et les textes.
 """
 import pathlib
 
@@ -246,10 +246,15 @@ oumma_v06_exam_host_reward_effect = {
 	}
 }
 
-# Fausse ijâza : connue du seul organisateur, peut éclater chaque année (oumma_v06_false_ijaza_yearly_effect)
+# Fausse ijâza : un vrai secret du jeu (oumma_secret_false_ijaza). Le diplômé en est le propriétaire,
+# l'organisateur qui a soudoyé les examinateurs en est la cible et le connaît dès le départ. Les maîtres
+# espions peuvent le découvrir, s'en servir comme moyen de pression ou le révéler.
 oumma_v06_false_ijaza_effect = {
-	set_variable = { name = oumma_false_ijaza value = scope:oumma_exam_host }
-	add_to_global_variable_list = { name = oumma_false_ijazas target = this }
+	add_secret = { type = oumma_secret_false_ijaza target = scope:oumma_exam_host }
+	random_secret = {
+		limit = { secret_type = oumma_secret_false_ijaza }
+		reveal_to = scope:oumma_exam_host
+	}
 	remove_variable = oumma_exam_cheat
 }
 
@@ -270,22 +275,6 @@ oumma_v06_exam_cleanup_effect = {
 	if = { limit = { has_variable = oumma_exam_grand } remove_variable = oumma_exam_grand }
 }
 
-# Chaque année : une fausse ijâza sur 10 est découverte
-oumma_v06_false_ijaza_yearly_effect = {
-	every_in_global_list = {
-		variable = oumma_false_ijazas
-		limit = { is_alive = yes }
-		random = {
-			chance = 10
-			trigger_event = %(NS)s.0201
-		}
-	}
-	every_in_global_list = {
-		variable = oumma_false_ijazas
-		limit = { is_alive = no }
-		remove_list_global_variable = { name = oumma_false_ijazas target = this }
-	}
-}
 """ % dict(PASS=PASS, GOOD=GOOD, EXCELLENT=EXCELLENT, NS=NS,
            C1=TRACKS["furu"]["commanders"][0], C2=TRACKS["furu"]["commanders"][1], C3=TRACKS["furu"]["commanders"][2])]
     (MOD / "common" / "scripted_effects" / "oumma_v06_exam_effects.txt").write_text("\ufeff" + "".join(o), encoding="utf-8")
@@ -496,16 +485,16 @@ def events():
 }}
 
 """)
-    # Fausse ijâza découverte (scope = diplômé tricheur)
+    # Fausse ijâza révélée (scope = diplômé ; scope:secret sauvé par on_expose)
     o.append(f"""{NS}.0201 = {{
 	type = character_event
 	title = {NS}.0201.t
 	desc = {NS}.0201.desc
 	theme = intrigue
 	left_portrait = {{ character = root animation = shame }}
-	trigger = {{ has_variable = oumma_false_ijaza }}
+	right_portrait = {{ character = scope:oumma_exam_host animation = worry }}
 	immediate = {{
-		var:oumma_false_ijaza ?= {{ save_scope_as = oumma_exam_host }}
+		scope:secret ?= {{ secret_target ?= {{ save_scope_as = oumma_exam_host }} }}
 	}}
 	option = {{
 		name = {NS}.0201.a
@@ -516,15 +505,36 @@ def events():
 		if = {{ limit = {{ has_trait = oumma_muallim }} remove_trait = oumma_muallim }}
 		if = {{ limit = {{ has_trait = oumma_faris }} remove_trait = oumma_faris }}
 		scope:oumma_exam_host ?= {{ add_prestige = -150 }}
-		remove_variable = oumma_false_ijaza
-		remove_list_global_variable = {{ name = oumma_false_ijazas target = this }}
 	}}
 }}
 """)
     (MOD / "events" / "oumma_v06_exam_events.txt").write_text("".join(o), encoding="utf-8-sig")
-    on = [HEAD, "\nyearly_global_pulse = {\n\ton_actions = { oumma_v06_b_yearly_global }\n}\n\n",
-          "oumma_v06_b_yearly_global = {\n\teffect = {\n\t\toumma_v06_false_ijaza_yearly_effect = yes\n\t}\n}\n"]
-    (MOD / "common" / "on_action" / "oumma_v06_b_on_actions.txt").write_text("\ufeff" + "".join(on), encoding="utf-8")
+    (MOD / "common" / "on_action" / "oumma_v06_b_on_actions.txt").unlink(missing_ok=True)  # remplacé par le secret
+    sec = [HEAD, """
+# Fausse ijâza ou fausse épreuve de furusiyya : diplôme obtenu en soudoyant les examinateurs.
+oumma_secret_false_ijaza = {
+	category = civil
+	is_valid = {
+		scope:secret_owner = {
+			OR = {
+				has_trait = oumma_talib
+				has_trait = oumma_faqih
+				has_trait = oumma_mujtahid
+				has_trait = oumma_faris
+				has_trait = oumma_muallim
+			}
+		}
+	}
+	is_shunned = { always = yes }
+	is_criminal = { always = no }
+	on_expose = {
+		save_scope_as = secret
+		scope:secret_owner = { trigger_event = """ + NS + """.0201 }
+	}
+}
+"""]
+    (MOD / "common" / "secret_types").mkdir(parents=True, exist_ok=True)
+    (MOD / "common" / "secret_types" / "oumma_v06_secret_types.txt").write_text("\ufeff" + "".join(sec), encoding="utf-8")
 
 
 def texts():
@@ -599,8 +609,15 @@ def texts():
     for n in (4, 104):
         k = f"{NS}.{n:04d}"
         L.add(k + ".c", "Glisser une bourse aux examinateurs pour un proche (100 or)", "Slip the examiners a purse for a relative (100 gold)")
-        L.add(k + ".c.tt", "Votre proche obtient au moins la mention bien. Le secret peut éclater un jour.",
-              "Your relative gets at least a good grade. The secret may come out one day.")
+        L.add(k + ".c.tt", "Votre proche obtient au moins la mention bien, mais porte désormais un secret : « Diplôme acheté ». Un maître espion peut le découvrir et s'en servir contre lui ou contre vous.",
+              "Your relative gets at least a good grade, but now carries a secret: \"Bought Diploma\". A spymaster may discover it and use it against them or you.")
+    L.add("oumma_secret_false_ijaza", "Diplôme acheté", "Bought Diploma")
+    L.add("oumma_secret_false_ijaza_desc", "A obtenu son diplôme grâce aux pots-de-vin de [TARGET_CHARACTER.GetShortUIName]",
+          "Earned their diploma through [TARGET_CHARACTER.GetShortUIName]'s bribes")
+    L.add("oumma_secret_false_ijaza_tooltip_desc", "Ce personnage doit son ijâza ou son titre de cavalier à une bourse glissée aux examinateurs par [TARGET_CHARACTER.GetShortUIName].",
+          "This character owes their ijaza or horseman's title to a purse that [TARGET_CHARACTER.GetShortUIName] slipped to the examiners.")
+    L.add("oumma_secret_false_ijaza_type_desc", "Ce personnage a obtenu son diplôme en faisant soudoyer les examinateurs.",
+          "This character earned their diploma by having the examiners bribed.")
     L.add(f"{NS}.0201.t", "Une ijâza achetée", "A Bought Ijaza")
     L.add(f"{NS}.0201.desc", "On murmure dans les mosquées que mon diplôme a été payé. Les maîtres l'ont annulé, et celui qui avait soudoyé les examinateurs est couvert de honte.",
           "Word in the mosques is that my diploma was paid for. The masters have revoked it, and the one who bribed the examiners is covered in shame.")

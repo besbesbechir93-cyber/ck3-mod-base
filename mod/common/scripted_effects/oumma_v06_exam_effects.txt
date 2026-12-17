@@ -131,10 +131,15 @@ oumma_v06_exam_host_reward_effect = {
 	}
 }
 
-# Fausse ijâza : connue du seul organisateur, peut éclater chaque année (oumma_v06_false_ijaza_yearly_effect)
+# Fausse ijâza : un vrai secret du jeu (oumma_secret_false_ijaza). Le diplômé en est le propriétaire,
+# l'organisateur qui a soudoyé les examinateurs en est la cible et le connaît dès le départ. Les maîtres
+# espions peuvent le découvrir, s'en servir comme moyen de pression ou le révéler.
 oumma_v06_false_ijaza_effect = {
-	set_variable = { name = oumma_false_ijaza value = scope:oumma_exam_host }
-	add_to_global_variable_list = { name = oumma_false_ijazas target = this }
+	add_secret = { type = oumma_secret_false_ijaza target = scope:oumma_exam_host }
+	random_secret = {
+		limit = { secret_type = oumma_secret_false_ijaza }
+		reveal_to = scope:oumma_exam_host
+	}
 	remove_variable = oumma_exam_cheat
 }
 
@@ -155,19 +160,3 @@ oumma_v06_exam_cleanup_effect = {
 	if = { limit = { has_variable = oumma_exam_grand } remove_variable = oumma_exam_grand }
 }
 
-# Chaque année : une fausse ijâza sur 10 est découverte
-oumma_v06_false_ijaza_yearly_effect = {
-	every_in_global_list = {
-		variable = oumma_false_ijazas
-		limit = { is_alive = yes }
-		random = {
-			chance = 10
-			trigger_event = oumma_exam.0201
-		}
-	}
-	every_in_global_list = {
-		variable = oumma_false_ijazas
-		limit = { is_alive = no }
-		remove_list_global_variable = { name = oumma_false_ijazas target = this }
-	}
-}

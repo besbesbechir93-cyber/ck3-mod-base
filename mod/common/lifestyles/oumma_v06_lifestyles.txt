@@ -1,0 +1,17 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_d.py : ne pas modifier à la main.
+
+oumma_din_lifestyle = {
+	is_valid = {
+		faith.religion = religion:islam_religion
+	}
+	is_highlighted = {
+		OR = {
+			has_trait = oumma_hafiz
+			has_trait = oumma_talib
+			has_trait = oumma_faqih
+			has_trait = oumma_mujtahid
+		}
+	}
+	xp_per_level = 1000
+	base_xp_gain = 20
+}

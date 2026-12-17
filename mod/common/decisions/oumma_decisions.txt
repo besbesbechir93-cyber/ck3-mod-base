@@ -382,6 +382,10 @@ oumma_found_waqf_decision = {
 		}
 		change_variable = { name = oumma_waqf_count add = 1 }
 		add_piety = 75
+		if = { # 0.6.3
+			limit = { var:oumma_waqf_count >= 3 NOT = { has_trait = oumma_waqf_patron } }
+			add_trait = oumma_waqf_patron
+		}
 		hidden_effect = {
 			oumma_county_catalyst_effect = { COUNTY = scope:oumma_waqf_county CATALYST = oumma_catalyst_waqf_founded }
 			change_global_variable = { name = oumma_waqfs_total add = 1 }

@@ -126,8 +126,11 @@ def main():
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
                    "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
-                   "common/buildings", "common/districts", "common/traits"]:
+                   "common/buildings", "common/districts", "common/traits",
+                   "common/lifestyles", "common/focuses", "common/lifestyle_perks", "common/secret_types"]:
         mod_defs |= toplevel_names(files(folder))
+    for p in files("common/lifestyle_perks"):
+        mod_defs |= set(re.findall(r"tree = (\w+)", read(p)))
     # drapeaux de personnage posés par le mod
     for p in files("common") + files("events"):
         mod_defs |= set(re.findall(r"add_character_flag = (?:\{ flag = )?(\w+)", read(p)))
@@ -160,7 +163,8 @@ def main():
         primary_building district_track can_be_replaced buildings can_construct_potential can_construct
         can_construct_showing_failures_only show_disabled unlocked_by construction_time cost_gold type_icon next_building
         district_level_requirement province_modifier ai_value LEVEL minimum_age shown_in_ruler_designer variable
-        integer_range
+        integer_range lifestyle tree parent is_highlighted xp_per_level base_xp_gain auto_selection_weight
+        character_modifier_desc
     """.split())
     known = eng | vanilla_defs | mod_defs | structural
     # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement

@@ -334,9 +334,9 @@ oumma_exam.0201 = {
 	desc = oumma_exam.0201.desc
 	theme = intrigue
 	left_portrait = { character = root animation = shame }
-	trigger = { has_variable = oumma_false_ijaza }
+	right_portrait = { character = scope:oumma_exam_host animation = worry }
 	immediate = {
-		var:oumma_false_ijaza ?= { save_scope_as = oumma_exam_host }
+		scope:secret ?= { secret_target ?= { save_scope_as = oumma_exam_host } }
 	}
 	option = {
 		name = oumma_exam.0201.a
@@ -347,7 +347,5 @@ oumma_exam.0201 = {
 		if = { limit = { has_trait = oumma_muallim } remove_trait = oumma_muallim }
 		if = { limit = { has_trait = oumma_faris } remove_trait = oumma_faris }
 		scope:oumma_exam_host ?= { add_prestige = -150 }
-		remove_variable = oumma_false_ijaza
-		remove_list_global_variable = { name = oumma_false_ijazas target = this }
 	}
 }

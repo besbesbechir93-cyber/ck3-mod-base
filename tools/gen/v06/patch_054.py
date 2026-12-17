@@ -62,6 +62,11 @@ PATCHES = [
      "\t\t\tmodifier = { add = 10 has_trait = wrathful }\n\t\t\tset_variable = { name = oumma_movement value = flag:ghazis }\n",
      "\t\t\tmodifier = { add = 10 has_trait = wrathful }\n\t\t\tmodifier = { add = 30 OR = { has_trait = oumma_faris has_trait = oumma_muallim } } # 0.6.2\n"
      "\t\t\tset_variable = { name = oumma_movement value = flag:ghazis }\n"),
+    # Mécène de waqf (0.6.3) : au troisième waqf fondé
+    ("common/decisions/oumma_decisions.txt",
+     "\t\tchange_variable = { name = oumma_waqf_count add = 1 }\n\t\tadd_piety = 75\n",
+     "\t\tchange_variable = { name = oumma_waqf_count add = 1 }\n\t\tadd_piety = 75\n"
+     "\t\tif = { # 0.6.3\n\t\t\tlimit = { var:oumma_waqf_count >= 3 NOT = { has_trait = oumma_waqf_patron } }\n\t\t\tadd_trait = oumma_waqf_patron\n\t\t}\n"),
 ]
 
 
