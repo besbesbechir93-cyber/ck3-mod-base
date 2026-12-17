@@ -68,9 +68,13 @@ for f in FRONTS:
     t(f"oumma_front_line_{f['key']}", f"$BULLET_WITH_TAB${f['fr']} : [EmptyScope.ScriptValue('oumma_display_stab_{f['key']}')|0]\n",
       f"$BULLET_WITH_TAB${f['en']}: [EmptyScope.ScriptValue('oumma_display_stab_{f['key']}')|0]\n")
 
+from oumma_texts import SCENES, install
+for slug, words in SCENES.items():
+    PH[slug] = (*PH[slug][:2], *words)
+
 for p, (fr, en, dfr, den) in PH.items():
     t(f"oumma_phase_{p}", fr, en)
-    t(f"oumma_phase_{p}_desc", dfr + f"\n\n#T Avance quand :#! {PHASE_RULES[p][1]}", den + f"\n\n#T Moves forward when:#! {PHASE_RULES[p][2]}")
+    t(f"oumma_phase_{p}_desc", dfr + f"\n\n#T Conditions de progression#! {PHASE_RULES[p][1]}", den + f"\n\n#T Conditions for progress#! {PHASE_RULES[p][2]}")
     t(f"oumma_situation_oumma_phase_{p}_situation_phase", f"${'oumma_phase_' + p}$", f"${'oumma_phase_' + p}$")
     t(f"situation_parameter_oumma_param_{p}", f"Les mécaniques de l'Oumma suivent la phase #V {fr}#!",
       f"Ummah mechanics follow the #V {en}#! phase")
@@ -571,6 +575,16 @@ fr, en = L["OUMMA_FUTURE_PHASE_TT"]
 t("OUMMA_FUTURE_PHASE_TT",
   fr + "\n\n#weak Cliquez pour comparer les effets. Cliquez de nouveau pour fermer la comparaison.#!",
   en + "\n\n#weak Click to compare effects. Click again to close the comparison.#!")
+
+
+install(L, PH, MOVEMENTS)
+for phase in PH:
+    key = f"oumma_phase_{phase}_desc"
+    faction = next((m for m in MOVEMENTS if m["phase"] == phase), None)
+    if faction:
+        fr, en = L[key]
+        t(key, fr + "\n\n#high Soutiens#!  " + faction["fr"], en + "\n\n#high Supporters#!  " + faction["en"])
+    t(f"oumma_situation_oumma_phase_{phase}_situation_phase_desc", *L[key])
 
 
 def esc(s):

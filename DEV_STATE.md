@@ -1,44 +1,37 @@
-# Le Destin de l’Oumma 0.4.11
+# Le Destin de l’Oumma 0.5.0
 
-La fenêtre de situation dérive de la version 0.4.10 du commit 762d095bf7e828c3cca9cf5e730e7ca5e2f001d6. Les 36 fichiers de départ du mod correspondent à cet arbre. La cible de contrôle est CK3 Florin 1.21.2. Le chargement en jeu reste à vérifier.
+Version de test pour Florin 1.21.2, issue de la 0.4.11 au commit `afa540c73bb3fed3d02767b66fb0b35ca1f2f623`. Les vérifications statiques sont terminées. Aucune campagne CK3 ni validation Tiger dans ce lot.
 
-## Modifications
+## Fonctionnalités
 
-Le bandeau d’unité reprend le motif régional du jeu. Le front choisi conserve sa scène et son blason. La rangée des phases montre les points de chaque issue. Cliquer sur une issue ouvre l’onglet Phase pour comparer ses effets avec ceux de la phase en cours. Un second clic désélectionne l’issue.
+- Cinq onglets. « Réduire » masque le bandeau et les blasons. « Les fronts » les rétablit. Cliquer sur un médaillon ouvre l’issue correspondante, « Revenir au présent » ferme l’aperçu. Les derniers gains sont dans Catalyseurs.
+- Les quatre indicateurs sont lissés selon les vitesses précédentes. Les cinq compétences influencent leurs cibles à hauteur de dix points au maximum. Diplomatie et érudition agissent sur la cohésion, diplomatie, intrigue et martialité sur l’autorité, intendance et érudition sur la prospérité. La martialité et la diplomatie réduisent la pression.
+- Le front est celui de la capitale pour les seigneurs et de l’employeur pour ses agents sans terre. Les groupes pèsent 30, 35, 20 et 15. Les charges absentes sont exclues et les petites populations sont ramenées vers 12. Les officiers sont agrégés par cour. Le premier bilan crée les données. Deux bilans concordants confirment une orientation.
+- Variantes régionales de guerre sainte gagnée et de guerre civile. Une seule variante par déclenchement. Les autres attributions et le seuil de 100 points restent inchangés. La fréquence des causes indépendantes de la v0.4.11 est conservée.
+- Cinq fiches de mouvements. Les portraits supplémentaires montrent jusqu’à trois membres locaux autres que le chef, sans classement de prestige. Chaque contribution de mouvement est présentée à plein soutien, à pondérer par sa part du pouvoir. Le bouton d’adhésion vérifie le front de la capitale.
+- Les huit derniers changements de phase sont enregistrés par sous-région avec année, départ et arrivée. Aucun passé reconstitué. Les entrées initiales et les réveils sont exclus de la chronique. Les effets indirects de justice et de tyrannie ne reçoivent pas de coefficient supplémentaire.
+- 921 clés par langue. Révision ciblée des scènes, mouvements, transitions et textes affichés. Les textes de la 0.4.11 hors de ces parcours n’ont pas tous été réécrits.
 
-Les quatre indicateurs occupent deux lignes. Chaque mouvement présente son soutien, son chef et son objectif. Les décisions, le changement de mouvement et la mise en évidence de la carte utilisent les scripts existants. Aucun fichier de règles, de personnage, de sauvegarde ou de texture ne change.
+## Régénération
 
-## Reproduction
-
-Modifier les gabarits de `tools/gen/oumma_gui/`, les tables de `tools/gen/movements.py` et les traductions de `tools/gen/gen_loc.py`. Depuis la racine du dépôt, exécuter les trois commandes suivantes. Le dernier argument est le dossier game de CK3 et peut être omis pour un contrôle sans les ressources locales.
+Depuis la racine, avec Python 3, remplacer le chemin du dossier game dans ces commandes.
 
 ```sh
 python tools/gen/gen_movements.py
+python tools/gen/gen_situation.py --game-art "/chemin/vers/Crusader Kings III/game"
 python tools/gen/gen_loc.py
+python tools/gen/gen_tests.py
 python tools/check/check_oumma_gui.py "/chemin/vers/Crusader Kings III/game"
+python tools/check/check_oumma_society.py
 ```
 
-## Contrôles statiques
+Sans `--game-art`, le générateur emploie les scènes communes. Avec ce paramètre il retient les trois variantes illustrées présentes sur la machine cible. Les DDS de CK3 ne sont pas distribués. Le générateur de mouvements appelle celui des institutions. Les fichiers de gabarit restent dans `tools/gen/oumma_gui`.
 
-- La régénération reproduit les textes et la fenêtre. Les sept fichiers de mécanique produits par le générateur restent identiques après normalisation des fins de ligne.
-- 832 clés par langue. Les 45 noms de front tiennent sur deux lignes dans chaque langue avec Gitan Regular à 13 px selon les métriques locales.
-- Le parseur et le moteur de mise en page de Paradox Modding Toolkit 81e6b069 ont été exécutés sous Node avec les dépendances GUI nécessaires et les définitions Vanilla locales. Les essais utilisent trois puis cinq éléments simulés. Les chemins d’import ont été adaptés et le libellé de diagnostic du jeu a été fixé à CK3. Le parseur ne relève aucune erreur structurelle.
-- Paradox Modding Tool 8eab5204 a fourni DdsHeader.cs. Les 42 chemins DDS explicites de la fenêtre et de la situation possèdent un en-tête lisible et des dimensions positives. Les ressources restent dans le jeu et dans le mod.
-- CWTools 27db56f9 a servi à contrôler les valeurs d’ancrage et les politiques de mise en page. Le graphe CK3 Elements 2ee968f8 ne signale aucune référence non résolue dans la fenêtre. Les traductions homologues sont comptées comme doublons par cet indexeur. Les références globales non indexées ne constituent pas une validation moteur.
+## Résultats
 
-| Hauteur logique | Zone des onglets en 0.4.10 | Zone en 0.4.11 |
-| --- | ---: | ---: |
-| 720 | 100 | 137 |
-| 768 | 100 | 185 |
-| 900 | 224 | 317 |
-| 1080 | 404 | 497 |
-| 1440 | 764 | 857 |
+- Régénération identique des 37 fichiers internes et contrôle de l’archive, avec son descripteur externe.
+- Contrôle du dépôt avec les sources locales 1.21.2 et les exports 1.21.0. Zéro erreur, un avertissement déjà présent sur `monthly_learning_lifestyle_xp_gain_mult`, utilisé par les postes de cour Vanilla. Les contrôles structurels des cinq profils ne signalent aucune erreur. Le validateur interne conserve des diagnostics sur les arguments, les portées dynamiques et les références hors du mod. Les deux événements externes `middle_east_decisions.1100` et `.1101` sont présents dans les fichiers du jeu.
+- Moteur de mise en page du Paradox Modding Toolkit, 110 cas sur les cinq vues, les deux états de sélection et les modes normal et compact. Hauteurs logiques de 720, 768, 900, 1080 et 1440, plus 576 uniquement en compact. Les éléments de liste et conditions sont simulés. Le lecteur DDS de Paradox Modding Tool vérifie les en-têtes des 39 références explicites examinées. Les 31 alertes de géométrie du cadre et de la fenêtre secondaire existaient déjà.
+- Modèle synthétique, 45 régions × 50 bilans × 3 vitesses. Les 6 750 bilans contrôlent les bornes et les cas limites. Il ne mesure ni les performances ni les durées de règne des phases dans le jeu.
 
-Les mesures sont des estimations du Toolkit à échelle unitaire. Les contrôles complémentaires du dépôt avec les exports moteur 1.21.0 et les scripts du jeu 1.21.2 donnent zéro erreur et un avertissement sur `monthly_learning_lifestyle_xp_gain_mult`. Ce modificateur préexistant figure aussi dans `common/court_positions/types/00_court_positions.txt` du jeu à la ligne 2250. L’audit de géométrie signale les mêmes 31 alertes conditionnelles ou approximatives sur six scénarios avant et après la refonte. Elles concernent la fenêtre secondaire des participants et le cadre Vanilla. Les contextes multiples et les deux actions au clic restent à contrôler dans le moteur. Tiger et CK3 n’ont pas été exécutés.
-
-## Prochain contrôle en jeu
-
-1. À 1280 × 720 puis 1920 × 1080, vérifier le défilement, les noms, la sélection des blasons et la fenêtre des participants.
-2. Comparer deux phases possibles, désélectionner la seconde et changer de front. Vérifier le titre, les points, les effets et la fermeture.
-3. Tester les mouvements avec et sans chef, les infobulles, la décision du front et le retour au mode de carte précédent prévu par le mod.
-4. Contrôler les journaux GUI et les traductions françaises et anglaises sur une session neuve.
+Voir [le protocole des essais en jeu](tests/validation-0.5.md).

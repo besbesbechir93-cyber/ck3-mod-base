@@ -17,6 +17,9 @@ SHORT = {p: p.replace("oumma_phase_", "") for p in PHASES}
 
 # Points de bascule apportés par chaque catalyseur, par phase visée (avant le réglage de vitesse).
 CAT = {
+    "oumma_catalyst_holy_war_won_command": {"sultans": 25, "caliphate": 10},
+    "oumma_catalyst_holy_war_won_accord": {"sultans": 15, "caliphate": 10},
+    "oumma_catalyst_muslim_civil_war_accord": {"fragmentation": 15, "crisis": 10},
     # Conditions de phase tenues (indicateurs, tools/gen/movements.py) : le moteur principal des passages
     "oumma_catalyst_cond_caliphate": {"caliphate": 35},
     "oumma_catalyst_cond_coexistence": {"coexistence": 35},
@@ -247,6 +250,13 @@ def phase_block(p):
 
 
 def main():
+    # These illustrations are shipped with the local game. Pass --game-art only for a verified installation.
+    if "--game-art" in sys.argv:
+        game = pathlib.Path(sys.argv[sys.argv.index("--game-art")+1])
+        for phase, art in {"fragmentation":"fp3_courtyard_night", "sultans":"ep3_military_tent", "renewal":"fp4_study_physician_mena"}.items():
+            path = f"gfx/interface/illustrations/event_scenes/{art}.dds"
+            if (game / path).is_file():
+                ILLU[phase] = path
     subs = "".join(
         f"\t\toumma_front_{f['key']} = {{\n\t\t\tmap_color = {{ {' '.join(map(str, f['color']))} }}\n"
         f"\t\t\ticon = \"gfx/interface/icons/situations/situation_modifier_{'faith' if f['core'] else 'subject'}.dds\"\n"

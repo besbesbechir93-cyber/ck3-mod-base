@@ -14,7 +14,7 @@ IND = [i[0] for i in INDICATORS]
 
 # Membre d'un mouvement dont la capitale est dans le front (scope:oumma_mv_front doit être sauvé avant)
 def member(m):
-    return (f"var:oumma_movement ?= flag:{m}\n\t\t\texists = capital_county\n"
+    return (f"highest_held_title_tier >= tier_county\n\t\t\tvar:oumma_movement ?= flag:{m}\n\t\t\texists = capital_county\n"
             "\t\t\tscope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }")
 
 
@@ -83,7 +83,7 @@ def effects():
              "oumma_front_indicators_update_effect = {\n")
     for i in IND:
         o.append(f"\tset_variable = {{\n\t\tname = oumma_{i}\n\t\tvalue = {{\n\t\t\tvalue = oumma_front_{i}\n"
-                 f"\t\t\tadd = {{\n\t\t\t\tvalue = oumma_front_{i}_target\n\t\t\t\tsubtract = oumma_front_{i}\n"
+                 f"\t\t\tadd = {{\n\t\t\t\tvalue = var:oumma_soc_goal_{i}\n\t\t\t\tsubtract = oumma_front_{i}\n"
                  f"\t\t\t\tmultiply = oumma_indicator_smoothing\n\t\t\t}}\n\t\t\tmin = 0\n\t\t\tmax = 100\n\t\t}}\n\t}}\n")
     o.append("\tset_variable = { name = oumma_stability value = oumma_front_stability_from_indicators }\n")
     for i in IND:
@@ -202,6 +202,9 @@ oumma_join_movement_sgui = {
 	is_shown = {
 		highest_held_title_tier >= tier_county
 		oumma_character_in_awake_front_trigger = yes
+		exists = capital_county
+		exists = scope:oumma_view
+		scope:oumma_view = { situation_sub_region_has_county = root.capital_county }
 	}
 	effect = { trigger_event = oumma_mv.0001 }
 }
@@ -254,6 +257,8 @@ def window():
 
 
 def main():
+    from gen_oumma_society import generate
+    generate()
     files = {
         "mod/common/script_values/oumma_movement_values.txt": values(),
         "mod/common/scripted_effects/oumma_movement_effects.txt": effects(),

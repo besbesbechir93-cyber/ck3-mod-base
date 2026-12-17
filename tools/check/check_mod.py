@@ -153,7 +153,11 @@ def main():
         high_maintenance_cost provision_cost stack ai_quality normal_winter harsh_winter archers skirmishers selection_tooltip
         order_by position check_range_bounds save_temporary_scope_as limit_to kingdoms left_icon
     """.split())
-    known = eng | vanilla_defs | mod_defs | structural
+    # Named parameters explicitly declared by the mod's scripted effects.
+    macro_args = set()
+    for definition in glob.glob(os.path.join(MOD, "common/scripted_effects/*.txt")):
+        macro_args.update(re.findall(r"\$([A-Z_]+)\$", strip_comments(read(definition))))
+    known = eng | vanilla_defs | mod_defs | structural | macro_args
     # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement
     ignore_re = re.compile(r"^(oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|situation_sub_region:|struggle:|\$|\d)")
     unknown = {}
@@ -182,6 +186,8 @@ def main():
     for ev in set(re.findall(r"trigger_event\s*=\s*(?:\{\s*id\s*=\s*)?([\w]+\.\d+)", all_mod)) | set(re.findall(r"^\s+(oumma_\w+\.\d+)\s*(?:#.*)?$", all_mod, re.M)):
         if ev not in ev_defs:
             errors.append(f"événement appelé mais non défini : {ev}")
+    for gui in glob.glob(os.path.join(MOD, "gui/**/*.gui"), recursive=True):
+        mod_defs.update(re.findall(r"\.AddScope\(\s*'(\w+)'", read(gui)))
     for ref in set(re.findall(r"\b(oumma_[a-z0-9_]+)\b", all_mod)):
         if ref in mod_defs or ref.startswith(("oumma_phase_", "oumma_front_", "oumma_group_", "oumma_set_", "oumma_param_",
                                               "oumma_region_", "oumma_catalyst_", "oumma_rule_", "oumma_chronicle_")):

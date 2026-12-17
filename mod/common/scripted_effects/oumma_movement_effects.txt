@@ -28,6 +28,7 @@ oumma_mv_front_update_effect = {
 	if = {
 		limit = {
 			any_situation_sub_region_participant = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:legitimists
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -35,6 +36,7 @@ oumma_mv_front_update_effect = {
 		}
 		ordered_situation_sub_region_participant = {
 			limit = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:legitimists
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -55,6 +57,7 @@ oumma_mv_front_update_effect = {
 	if = {
 		limit = {
 			any_situation_sub_region_participant = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:emirs
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -62,6 +65,7 @@ oumma_mv_front_update_effect = {
 		}
 		ordered_situation_sub_region_participant = {
 			limit = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:emirs
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -82,6 +86,7 @@ oumma_mv_front_update_effect = {
 	if = {
 		limit = {
 			any_situation_sub_region_participant = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:ghazis
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -89,6 +94,7 @@ oumma_mv_front_update_effect = {
 		}
 		ordered_situation_sub_region_participant = {
 			limit = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:ghazis
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -109,6 +115,7 @@ oumma_mv_front_update_effect = {
 	if = {
 		limit = {
 			any_situation_sub_region_participant = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:ulema
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -116,6 +123,7 @@ oumma_mv_front_update_effect = {
 		}
 		ordered_situation_sub_region_participant = {
 			limit = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:ulema
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -136,6 +144,7 @@ oumma_mv_front_update_effect = {
 	if = {
 		limit = {
 			any_situation_sub_region_participant = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:protected
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -143,6 +152,7 @@ oumma_mv_front_update_effect = {
 		}
 		ordered_situation_sub_region_participant = {
 			limit = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:protected
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -215,6 +225,7 @@ oumma_mv_phase_rewards_effect = {
 		limit = { var:oumma_last_phase ?= flag:caliphate }
 		every_situation_sub_region_participant = {
 			limit = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:legitimists
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -234,6 +245,7 @@ oumma_mv_phase_rewards_effect = {
 		limit = { var:oumma_last_phase ?= flag:fragmentation }
 		every_situation_sub_region_participant = {
 			limit = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:emirs
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -253,6 +265,7 @@ oumma_mv_phase_rewards_effect = {
 		limit = { var:oumma_last_phase ?= flag:sultans }
 		every_situation_sub_region_participant = {
 			limit = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:ghazis
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -272,6 +285,7 @@ oumma_mv_phase_rewards_effect = {
 		limit = { var:oumma_last_phase ?= flag:renewal }
 		every_situation_sub_region_participant = {
 			limit = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:ulema
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -291,6 +305,7 @@ oumma_mv_phase_rewards_effect = {
 		limit = { var:oumma_last_phase ?= flag:coexistence }
 		every_situation_sub_region_participant = {
 			limit = {
+				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:protected
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
@@ -315,7 +330,7 @@ oumma_front_indicators_update_effect = {
 		value = {
 			value = oumma_front_cohesion
 			add = {
-				value = oumma_front_cohesion_target
+				value = var:oumma_soc_goal_cohesion
 				subtract = oumma_front_cohesion
 				multiply = oumma_indicator_smoothing
 			}
@@ -328,7 +343,7 @@ oumma_front_indicators_update_effect = {
 		value = {
 			value = oumma_front_authority
 			add = {
-				value = oumma_front_authority_target
+				value = var:oumma_soc_goal_authority
 				subtract = oumma_front_authority
 				multiply = oumma_indicator_smoothing
 			}
@@ -341,7 +356,7 @@ oumma_front_indicators_update_effect = {
 		value = {
 			value = oumma_front_prosperity
 			add = {
-				value = oumma_front_prosperity_target
+				value = var:oumma_soc_goal_prosperity
 				subtract = oumma_front_prosperity
 				multiply = oumma_indicator_smoothing
 			}
@@ -354,7 +369,7 @@ oumma_front_indicators_update_effect = {
 		value = {
 			value = oumma_front_pressure
 			add = {
-				value = oumma_front_pressure_target
+				value = var:oumma_soc_goal_pressure
 				subtract = oumma_front_pressure
 				multiply = oumma_indicator_smoothing
 			}

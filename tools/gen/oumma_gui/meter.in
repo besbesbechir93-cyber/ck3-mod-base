@@ -1,52 +1,53 @@
-									hbox = {
-										name = "oumma_meter_@@key@@"
-										layoutpolicy_horizontal = expanding
-										margin = { 8 5 }
-										spacing = 6
-										background = { using = Background_Area }
-										tooltip = "OUMMA_IND_TT_@@key@@"
-										using = tooltip_ne
-										icon = {
-											texture = "gfx/interface/icons/situations/@@icon@@.dds"
-											parentanchor = center
-											position = { 0 0 }
-											size = { 36 36 }
-											alwaystransparent = yes
-										}
-										vbox = {
-											layoutpolicy_horizontal = expanding
-											spacing = 2
-											widget = {
-												size = { 0 24 }
-												layoutpolicy_horizontal = expanding
-												text_single = {
-													parentanchor = left|vcenter
-													position = { 0 0 }
-													max_width = 132
-													text = "OUMMA_IND_NAME_@@key@@"
-													align = left|nobaseline
-													default_format = "#high"
-												}
-												text_single = {
-													parentanchor = right|vcenter
-													position = { -2 0 }
-													max_width = 48
-													text = "[SituationSubRegion.MakeScope.Var('oumma_@@key@@').GetValue|0]"
-													align = right|nobaseline
-													using = Font_Type_Flavor fontsize = 18
-												}
-											}
-											progressbar_standard = {
-												layoutpolicy_horizontal = expanding
-												size = { 100 12 }
-												min = 0
-												max = 100
-												value = "[SituationSubRegion.MakeScope.Var('oumma_@@key@@').GetValue]"
-												blockoverride "progress_textures"
-												{
-													progresstexture = "gfx/interface/progressbars/progress_@@color@@.dds"
-													noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
-												}
-											}
-										}
-									}
+hbox = {
+	name = "oumma_meter_@@key@@"
+	layoutpolicy_horizontal = expanding
+	margin = { 8 5 }
+	spacing = 6
+	background = { using = Background_Area }
+	tooltip = "OUMMA_IND_TT_@@key@@"
+	using = tooltip_ne
+	icon = {
+		texture = "gfx/interface/icons/situations/@@icon@@.dds"
+		parentanchor = center
+		position = { 0 0 }
+		size = { 36 36 }
+		alwaystransparent = yes
+	}
+	vbox = {
+		layoutpolicy_horizontal = expanding
+		spacing = 2
+		widget = {
+			size = { 0 24 }
+			layoutpolicy_horizontal = expanding
+			text_single = {
+				parentanchor = left|vcenter
+				position = { 0 0 }
+				max_width = 132
+				text = "OUMMA_IND_NAME_@@key@@"
+				align = left|nobaseline
+				default_format = "#high"
+			}
+			text_single = {
+				parentanchor = right|vcenter
+				position = { -2 0 }
+				max_width = 48
+				text = "[SituationSubRegion.MakeScope.Var('oumma_@@key@@').GetValue|0]"
+				align = right|nobaseline
+				using = Font_Type_Flavor fontsize = 18
+			}
+		}
+		progressbar_standard = {
+			layoutpolicy_horizontal = expanding
+			size = { 100 12 }
+			min = 0
+			max = 100
+			value = "[SituationSubRegion.MakeScope.Var('oumma_@@key@@').GetValue]"
+			blockoverride "progress_textures"
+			{
+				progresstexture = "gfx/interface/progressbars/progress_@@color@@.dds"
+				noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
+			}
+		}
+		text_single = { text = "OUMMA_CHANGE_@@key@@" fontsize = 13 max_width = 188 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
+	}
+}
