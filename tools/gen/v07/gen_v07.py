@@ -21,7 +21,7 @@ from loc import Loc, write_loc  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MOD = ROOT / "mod"
-V = "0.7.1"
+V = "0.7.2"
 HEAD = "# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.\n"
 L = Loc()
 OUT = {}
@@ -762,7 +762,6 @@ oumma_v07_create_mamluk_boy_effect = {
 		save_scope_as = oumma_v07_new_mamluk
 	}
 	scope:oumma_v07_new_mamluk = {
-		set_variable = { name = oumma_v07_mamluk_master value = root }
 		add_character_flag = oumma_v07_mamluk_trainee
 	}
 	add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_v07_new_mamluk }

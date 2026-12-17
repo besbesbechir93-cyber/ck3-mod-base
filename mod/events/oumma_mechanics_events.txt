@@ -22,7 +22,8 @@ oumma_mech.0001 = {
 			add_prestige = oumma_cadi_yearly_authority
 			if = {
 				limit = { exists = capital_county }
-				capital_county = { change_county_control = oumma_cadi_yearly_authority }
+				save_scope_value_as = { name = oumma_cadi_auth value = oumma_cadi_yearly_authority }
+				capital_county = { change_county_control = scope:oumma_cadi_auth }
 			}
 		}
 		if = {

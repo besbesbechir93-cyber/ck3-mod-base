@@ -56,7 +56,7 @@ oumma_v06_alignment_effect = {
 		add_trait = fp3_struggle_supporter
 		if = {
 			limit = { is_ai = no }
-			send_interface_toast = { title = oumma_v06_alignment_supporter_toast left_icon = root }
+			send_interface_toast = { title = oumma_v06_alignment_supporter_toast left_icon = this }
 		}
 	}
 	else_if = {
@@ -69,7 +69,7 @@ oumma_v06_alignment_effect = {
 		add_trait = fp3_struggle_detractor
 		if = {
 			limit = { is_ai = no }
-			send_interface_toast = { title = oumma_v06_alignment_detractor_toast left_icon = root }
+			send_interface_toast = { title = oumma_v06_alignment_detractor_toast left_icon = this }
 		}
 	}
 }
@@ -263,7 +263,7 @@ oumma_v06_ending_hostility_modifier = {
 
 oumma_v06_ending_conciliation_modifier = {
 	icon = learning_positive
-	cultural_acceptance_gain_mult = 0.25
+	different_culture_opinion = 10
 	same_faith_opinion = 5
 }
 """

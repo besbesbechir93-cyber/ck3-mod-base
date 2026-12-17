@@ -129,6 +129,12 @@ PATCHES.append(("common/scripted_effects/oumma_movement_effects.txt",
                 "\tset_variable = { name = oumma_mv_total value = oumma_mv_power_total }\n",
                 "\tset_variable = { name = oumma_mv_total value = oumma_mv_power_total }\n\toumma_v07_mv_refresh_effect = yes # 0.7.1 : listes des membres\n"))
 
+# 0.7.2 : la valeur du cadi se calcule sur le personnage, pas sur le comté (erreur de portée vue dans error.log)
+PATCHES.append(("events/oumma_mechanics_events.txt",
+                "\t\t\t\tcapital_county = { change_county_control = oumma_cadi_yearly_authority }\n",
+                "\t\t\t\tsave_scope_value_as = { name = oumma_cadi_auth value = oumma_cadi_yearly_authority }\n"
+                "\t\t\t\tcapital_county = { change_county_control = scope:oumma_cadi_auth }\n"))
+
 
 def main():
     for rel, old, new in PATCHES:
