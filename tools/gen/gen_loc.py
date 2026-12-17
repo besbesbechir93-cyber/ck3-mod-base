@@ -548,6 +548,31 @@ for k, v in [("aid", "oumma_aid_cost"), ("patron", "oumma_patron_cost"), ("arbit
     t(f"oumma_rayonnement_needed_{k}_tt", RAY_FR.format(v), RAY_EN.format(v))
 
 
+# Fenêtre de situation, chronologie et comparaison des effets
+t("OUMMA_UI_YEARS", "Années d’unité  #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! / 25", "Years united  #V [EmptyScope.ScriptValue('oumma_display_united_years')|0]#! / 25")
+t("OUMMA_UI_CALIPH", "Légitimité du calife  #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#!", "Caliphal legitimacy  #V [EmptyScope.ScriptValue('oumma_display_caliph_legitimacy')|0]#!")
+t("OUMMA_UI_RADIANCE", "Votre rayonnement  #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#!", "Your Radiance  #V [GetPlayer.MakeScope.ScriptValue('oumma_rayonnement')|0]#!")
+t("OUMMA_UI_STABILITY", "Stabilité  #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100", "Stability  #V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100")
+t("OUMMA_UI_BANNER", "Sous la bannière  #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#!", "Under the banner  #V [SituationSubRegion.MakeScope.Var('oumma_banner_share').GetValue|0%]#!")
+t("OUMMA_UI_POINTS", "Objectif de 100 pts", "Target of 100 pts")
+t("OUMMA_UI_JOIN_TT", "Choisissez un mouvement pour votre personnage ou quittez celui que vous soutenez.", "Choose a movement for your character or leave the one you support.")
+t("OUMMA_UI_CURRENT", "Phase actuelle · [SituationPhaseType.GetName]", "Current phase · [SituationPhaseType.GetName]")
+t("OUMMA_UI_FORECAST", "Phase possible · [SituationPhaseType.GetName]", "Possible phase · [SituationPhaseType.GetName]")
+
+for m in MOVEMENTS:
+    k = m["key"]
+    t(f"OUMMA_UI_NAME_{k}", m["fr"], m["en"])
+    target = "$oumma_phase_" + m["phase"] + "$"
+    t(f"OUMMA_UI_AIM_{k}", "Vise " + target, "Seeks " + target)
+    key = "OUMMA_MV_TT_" + k
+    t(key, *(v + "\n\n$OUMMA_MV_LEADER_LINE_" + k + "$" for v in L[key]))
+
+fr, en = L["OUMMA_FUTURE_PHASE_TT"]
+t("OUMMA_FUTURE_PHASE_TT",
+  fr + "\n\n#weak Cliquez pour comparer les effets. Cliquez de nouveau pour fermer la comparaison.#!",
+  en + "\n\n#weak Click to compare effects. Click again to close the comparison.#!")
+
+
 def esc(s):
     return s.replace('"', '\\"').replace("\n", "\\n")
 
