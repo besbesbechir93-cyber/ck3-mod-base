@@ -3,6 +3,7 @@
 # Bouton « Rejoindre un mouvement » de la fenêtre de la situation
 oumma_join_movement_sgui = {
 	scope = character
+	saved_scopes = { oumma_view }
 	is_shown = {
 		highest_held_title_tier >= tier_county
 		oumma_character_in_awake_front_trigger = yes

@@ -1,4 +1,4 @@
-# Recette CK3 0.5.0
+# Recette CK3 0.5.1
 
 ## Interface
 
@@ -11,6 +11,14 @@
 7. Vérifier la chronique avant et après une transition, un réveil, une sauvegarde et un rechargement. Produire neuf changements sur le même front et vérifier l’éviction de l’entrée la plus ancienne. Contrôler la localisation des noms de phase.
 8. Refaire le parcours en anglais. Vérifier les journaux error.log et gui_warnings.log. Capturer les problèmes avec la date et la région.
 
+## Régressions 0.5.1 à vérifier dans CK3
+
+- Comparer les quatre icônes et les jauges. Aucune icône sur le texte ou la barre. Rechercher les six anciens diagnostics de placement et les erreurs de trait dans le journal.
+- Vérifier les seuils et les données du front face à chaque issue, puis les trois catégories d’effets. Le survol du médaillon tient en trois lignes. Revenir au présent puis changer de région.
+- Dans Catalyseurs, sélectionner successivement deux issues et contrôler que la liste des causes possibles reste visible avant les dernières contributions. Comparer le total et les gains aux journaux.
+- Avec 9 % de poids chez les légitimistes, vérifier environ +1,8 d’autorité et +0,9 de cohésion sur les cibles. La part affichée est arrondie. Replier et changer de front.
+- Comparer le début de la période et les dernières contributions aux événements de la région. Une ancienne sauvegarde sans historique n’invente aucune date passée.
+
 ## Observateur
 
-Sur deux départs comparables, l’un en 0.4.11, l’autre en 0.5.0, activer la règle de journal du mod et observer 50 années. Mesurer le temps réel et les changements de phase. Examiner le rythme des transitions, les fronts endormis et les mouvements sans chef. Relever les écarts de plus de 10 % sur les temps de simulation et de plus de 20 % sur la durée médiane des phases. Refaire les cas sensibles à vitesse lente et rapide. Aucun résultat de cette campagne n’est encore enregistré.
+Sur deux départs comparables, l’un en 0.5.0, l’autre en 0.5.1, activer la règle de journal du mod et observer 50 années. Mesurer le temps réel et les changements de phase. Examiner le rythme des transitions, les fronts endormis et les mouvements sans chef. Relever les écarts de plus de 10 % sur les temps de simulation et de plus de 20 % sur la durée médiane des phases. Refaire les cas sensibles à vitesse lente et rapide. Aucun résultat de cette campagne n’est encore enregistré.

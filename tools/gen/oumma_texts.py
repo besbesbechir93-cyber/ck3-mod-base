@@ -96,4 +96,4 @@ def install(L,PH,MOVEMENTS):
     for k,fr,en in [('holy_war_won_command','Victoire sous l’ascendant des chefs de guerre','Victory under military ascendancy'),('holy_war_won_accord','Victoire sous des institutions harmonieuses','Victory under harmonious institutions'),('muslim_civil_war_accord','Guerre fratricide contenue par les institutions','Civil strife tempered by strong institutions')]:
         L['oumma_catalyst_'+k]=(fr,en)
         L['oumma_catalyst_'+k+'_desc']=(fr,en)
-    t('FUTURE_PHASE_TT',*[f"#T [FutureSituationPhase.GetType.GetNameNoTooltip]#!\n$OUMMA_SCORE$\n\n[FutureSituationPhase.GetType.GetDesc]\n\n#weak {msg}#!" for msg in ('Cliquez pour examiner cette issue.','Click to examine this outcome.')])
+    t('FUTURE_PHASE_TT',*[f"#T [FutureSituationPhase.GetType.GetNameNoTooltip]#!\n$OUMMA_SCORE$\n#weak {msg}#!" for msg in ('Cliquez pour examiner cette issue.','Click to examine this outcome.')])

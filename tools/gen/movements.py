@@ -62,7 +62,7 @@ MOVEMENTS = [
          den="Qadis, muftis and scholars. They raise Prosperity and Authority and prepare the Renewal.",
          push={"prosperity": 10, "authority": 10}, phase="renewal",
          elig="oumma_is_muslim_trigger = yes",
-         ai=["add = 20 learning >= 12", "add = 15 employs_court_position = oumma_mufti_court_position", "add = 10 has_trait = scholar"],
+         ai=["add = 20 learning >= 12", "add = 15 employs_court_position = oumma_mufti_court_position", "add = 10 has_trait = lifestyle_scholar"],
          mods={"monthly_lifestyle_xp_gain_mult": "0.1", "monthly_piety_gain_mult": "0.15"}, reward="add_piety = 150"),
     dict(key="protected", fr="Communautés protégées", en="Protected Communities",
          dfr="Les dhimmis : chrétiens, juifs, zoroastriens. Ils enrichissent le front et veulent la Coexistence.",

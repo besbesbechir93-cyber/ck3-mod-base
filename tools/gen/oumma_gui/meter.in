@@ -6,23 +6,26 @@ hbox = {
 	background = { using = Background_Area }
 	tooltip = "OUMMA_IND_TT_@@key@@"
 	using = tooltip_ne
-	icon = {
-		texture = "gfx/interface/icons/situations/@@icon@@.dds"
-		parentanchor = center
-		position = { 0 0 }
-		size = { 36 36 }
+	widget = {
+		size = { 36 40 }
 		alwaystransparent = yes
+		icon = {
+			texture = "gfx/interface/icons/situations/@@icon@@.dds"
+			parentanchor = center
+			size = { 34 34 }
+			alwaystransparent = yes
+		}
 	}
 	vbox = {
 		layoutpolicy_horizontal = expanding
-		spacing = 2
+		spacing = 3 ignoreinvisible = yes
 		widget = {
 			size = { 0 24 }
 			layoutpolicy_horizontal = expanding
 			text_single = {
 				parentanchor = left|vcenter
 				position = { 0 0 }
-				max_width = 132
+				max_width = 122
 				text = "OUMMA_IND_NAME_@@key@@"
 				align = left|nobaseline
 				default_format = "#high"
@@ -48,6 +51,6 @@ hbox = {
 				noprogresstexture = "gfx/interface/progressbars/progress_black.dds"
 			}
 		}
-		text_single = { text = "OUMMA_CHANGE_@@key@@" fontsize = 13 max_width = 188 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
+		text_single = { text = "OUMMA_CHANGE_@@key@@" fontsize = 14 max_width = 170 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
 	}
 }

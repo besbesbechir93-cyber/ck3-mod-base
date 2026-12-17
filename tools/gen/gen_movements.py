@@ -36,6 +36,10 @@ def values():
             if i in m["push"]:
                 o.append(f"\tadd = {{ value = oumma_mv_share_{m['key']} multiply = {m['push'][i]} }}\n")
         o.append("}\n\n")
+    for m in MOVEMENTS:
+        for ind, factor in m["push"].items():
+            k = m["key"]
+            o.append(f"oumma_contribution_{k}_{ind} = {{ value = oumma_mv_share_{k} multiply = {factor} }}\n")
     return "".join(o)
 
 
@@ -199,6 +203,7 @@ def guis():
     return HEAD + """# Bouton « Rejoindre un mouvement » de la fenêtre de la situation
 oumma_join_movement_sgui = {
 	scope = character
+	saved_scopes = { oumma_view }
 	is_shown = {
 		highest_held_title_tier >= tier_county
 		oumma_character_in_awake_front_trigger = yes
@@ -242,18 +247,19 @@ def render_part(name, **fields):
 
 
 def window():
+    from textwrap import indent as pad
     rows = []
     indent = "\t" * 8
     for i in range(0, len(IND), 2):
         cells = []
         for k in IND[i:i+2]:
             icon, color = METERS[k]
-            cells.append(render_part("meter", key=k, icon=icon, color=color))
+            cells.append(pad(render_part("meter", key=k, icon=icon, color=color), indent+"\t"))
         rows.append(indent + "hbox = {\n" + indent + "\tlayoutpolicy_horizontal = expanding\n"
                     + indent + "\tspacing = 8\n" + "\n".join(cells) + "\n" + indent + "}")
     groups = [render_part("movement", key=m["key"], icon=PHASE_ICON[m["phase"]],
                           color=MOVEMENT_COLORS.get(m["key"], "blue")) for m in MOVEMENTS]
-    return "\ufeff" + render_part("window", meters="\n".join(rows), movements="\n".join(groups)) + "\n"
+    return "\ufeff" + render_part("window", meters="\n".join(rows).lstrip(), movements=pad("\n".join(groups),indent).lstrip()) + "\n"
 
 
 def main():

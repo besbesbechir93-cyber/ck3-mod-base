@@ -587,6 +587,10 @@ for phase in PH:
     t(f"oumma_situation_oumma_phase_{phase}_situation_phase_desc", *L[key])
 
 
+from oumma_panels import panels
+panels(L, PHASE_RULES, SCENES, MOVEMENTS)
+
+
 def esc(s):
     return s.replace('"', '\\"').replace("\n", "\\n")
 
