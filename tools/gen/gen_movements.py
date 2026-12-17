@@ -247,19 +247,8 @@ def render_part(name, **fields):
 
 
 def window():
-    from textwrap import indent as pad
-    rows = []
-    indent = "\t" * 8
-    for i in range(0, len(IND), 2):
-        cells = []
-        for k in IND[i:i+2]:
-            icon, color = METERS[k]
-            cells.append(pad(render_part("meter", key=k, icon=icon, color=color), indent+"\t"))
-        rows.append(indent + "hbox = {\n" + indent + "\tlayoutpolicy_horizontal = expanding\n"
-                    + indent + "\tspacing = 8\n" + "\n".join(cells) + "\n" + indent + "}")
-    groups = [render_part("movement", key=m["key"], icon=PHASE_ICON[m["phase"]],
-                          color=MOVEMENT_COLORS.get(m["key"], "blue")) for m in MOVEMENTS]
-    return "\ufeff" + render_part("window", meters="\n".join(rows).lstrip(), movements=pad("\n".join(groups),indent).lstrip()) + "\n"
+    from oumma_display import render_display
+    return render_display(render_part, METERS, MOVEMENTS, PHASE_ICON, MOVEMENT_COLORS)
 
 
 def main():

@@ -1,6 +1,6 @@
 # Le Destin de l’Oumma
 
-La branche 0.5.1 regroupe la navigation, les panneaux des phases, les mouvements, les catalyseurs, les annales et les correctifs issus des journaux.
+La 0.5.2 regroupe les bannières de mouvements, les jauges verticales, les cinq compétences graduées et le correctif des textes régionaux.
 
 1. Exécuter les deux essais décrits dans [la recette](tests/validation-0.5.md) avec CK3 1.21.2.
 2. Comparer les journaux neufs aux diagnostics de [KNOWN_ERRORS.md](KNOWN_ERRORS.md). Vérifier les changements de région et le passage en mode réduit.

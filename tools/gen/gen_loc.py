@@ -589,6 +589,8 @@ for phase in PH:
 
 from oumma_panels import panels
 panels(L, PHASE_RULES, SCENES, MOVEMENTS)
+from oumma_review_text import review_text
+review_text(L, MOVEMENTS)
 
 
 def esc(s):

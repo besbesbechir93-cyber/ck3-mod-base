@@ -1,0 +1,56 @@
+vbox = {
+	name = "oumma_assessment"
+	layoutpolicy_horizontal = expanding
+	ignoreinvisible = yes
+	spacing = 5
+	divider_light = { layoutpolicy_horizontal = expanding }
+	text_single = {
+		visible = "[Not( SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet )]"
+		text = "OUMMA_PENDING"
+		max_width = 480
+		tooltip = "OUMMA_FIRST_TT"
+	}
+	vbox = {
+		layoutpolicy_horizontal = expanding
+		visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]"
+		spacing = 5
+		widget = {
+			name = "oumma_verdict"
+			layoutpolicy_horizontal = expanding
+			size = { 0 58 }
+			tooltip = "OUMMA_INSTITUTIONS_TT"
+			using = tooltip_ne
+			background = { using = Background_Area }
+			icon = {
+				size = { 44 44 }
+				parentanchor = left|vcenter
+				position = { 8 0 }
+				texture = "gfx/interface/icons/struggle_banners/icon_background_dark.dds"
+				alwaystransparent = yes
+			}
+			@@emblems@@
+			text_single = {
+				parentanchor = top|left
+				position = { 62 4 }
+				max_width = 328
+				text = "OUMMA_CANDIDATE"
+				using = Font_Type_Flavor
+				fontsize = 18
+				alwaystransparent = yes
+			}
+			text_single = {
+				parentanchor = bottom|left
+				position = { 62 -6 }
+				max_width = 335
+				text = "OUMMA_CONFIRM"
+				using = Font_Size_Small
+				alwaystransparent = yes
+			}
+			@@seals@@
+		}
+		hbox = {
+			spacing = 6
+			@@skills@@
+		}
+	}
+}

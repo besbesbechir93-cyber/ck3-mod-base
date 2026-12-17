@@ -1,0 +1,44 @@
+widget = {
+	name = "oumma_skill_@@key@@"
+	size = { 94 86 }
+	tooltip = "OUMMA_SKILL_TT_@@key@@"
+	using = tooltip_ne
+	background = { using = Background_Area }
+	icon = {
+		texture = "gfx/interface/icons/icon_skills.dds"
+		framesize = { 60 60 }
+		frame = @@frame@@
+		parentanchor = top|left
+		position = { 9 6 }
+		size = { 30 30 }
+		alwaystransparent = yes
+	}
+	text_single = {
+		visible = "[GreaterThan_CFixedPoint( SituationSubRegion.MakeScope.Var('oumma_soc_n_@@key@@').GetValue, '(CFixedPoint)0' )]"
+		text = "[SituationSubRegion.MakeScope.Var('oumma_soc_@@key@@').GetValue|1]"
+		parentanchor = top|right
+		position = { -8 9 }
+		max_width = 45
+		using = Font_Type_Flavor
+		fontsize = 18
+		alwaystransparent = yes
+	}
+	text_single = {
+		text = "OUMMA_SKILL_@@key@@"
+		parentanchor = top|hcenter
+		position = { 0 35 }
+		max_width = 91
+		fontsize = 14
+		alwaystransparent = yes
+	}
+	@@steps@@
+	text_single = {
+		text = "OUMMA_GRADE_@@key@@"
+		parentanchor = bottom|hcenter
+		position = { 0 -3 }
+		max_width = 91
+		fontsize = 13
+		default_format = "#high"
+		alwaystransparent = yes
+	}
+}

@@ -13,6 +13,7 @@ window = {
 	state = {
 		name = on_create
 		trigger_on_create = yes
+		on_start = "[GetVariableSystem.Set( 'oumma_bloc', 'legitimists' )]"
 		on_start = "[GetVariableSystem.Set( 'oumma_tab', 'front' )]"
 	}
 	state = {
@@ -28,6 +29,7 @@ window = {
 		using = Animation_FadeOut_Quick
 		using = Sound_WindowHide_Standard
 		using = Window_Position_MainTab_Hide
+		on_start = "[GetVariableSystem.Set( 'oumma_bloc', 'legitimists' )]"
 		on_start = "[SetMapMode( 'realms' )]"
 	}
 	margin_widget = {
@@ -182,7 +184,7 @@ window = {
 									size = { 108 86 }
 									down = "[ObjectsEqual( SituationWindow.GetSelectedSubRegion.Self, SituationSubRegion.Self )]"
 									onclick = "[SituationWindow.SetSelectedSubRegion( SituationSubRegion.Self )]"
-									onclick = "[GetVariableSystem.Set( 'oumma_bloc', 'closed' )]"
+									onclick = "[GetVariableSystem.Set( 'oumma_bloc', 'legitimists' )]"
 									onclick = "[GetVariableSystem.Set( 'oumma_tab', 'front' )]"
 									tooltip = "OUMMA_WINDOW_FRONT_TT"
 									using = tooltip_se
@@ -550,6 +552,12 @@ window = {
 						}
 						expand = {}
 					}
+					hbox = {
+						name = "oumma_choices"
+						visible = "[GetVariableSystem.HasValue( 'oumma_tab', 'movements' )]"
+						spacing = 4
+						@@banners@@
+					}
 					scrollbox = {
 						name = "oumma_tab_contents"
 						layoutpolicy_horizontal = expanding
@@ -738,9 +746,11 @@ window = {
 								margin = { 10 8 }
 								spacing = 8
 								text_single = { text = "OUMMA_BALANCE" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-								@@meters@@
-								text_single = { text = "OUMMA_INSTITUTIONS" default_format = "#high" max_width = 486 align = center|nobaseline tooltip = "OUMMA_INSTITUTIONS_TT" }
-								text_multi = { text = "OUMMA_SKILLS" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" tooltip = "OUMMA_INSTITUTIONS_TT" }
+								hbox = {
+									spacing = 8
+									@@meters@@
+								}
+								@@review@@
 								text_single = { text = "OUMMA_ACTIONS" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
 								divider_light = {
 									layoutpolicy_horizontal = expanding
@@ -765,6 +775,9 @@ window = {
 								layoutpolicy_horizontal = expanding
 								margin = { 10 8 }
 								spacing = 8
+								ignoreinvisible = yes
+								@@movements@@
+								divider_light = { layoutpolicy_horizontal = expanding }
 								button_standard = {
 									size = { 292 34 }
 									tooltip = "OUMMA_HOME_NOTE"
@@ -773,8 +786,6 @@ window = {
 									onclick = "[GetScriptedGui('oumma_join_movement_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
 								}
 								text_multi = { text = "OUMMA_FREE" autoresize = yes layoutpolicy_horizontal = expanding max_width = 486 visible = "[SituationSubRegion.MakeScope.Var('oumma_soc_version').IsSet]" }
-								divider_light = { layoutpolicy_horizontal = expanding }
-								@@movements@@
 							}
 							### ONGLET PHASE : description et effets par groupe (le reste est déjà dans la zone illustrée) ###
 							vbox = {
@@ -804,8 +815,9 @@ window = {
 										margin = { 12 8 }
 										spacing = 4
 										background = { using = Background_Area }
+										ignoreinvisible = yes
 										text_single = { text = "OUMMA_REQUIREMENTS" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-										text_multi = { text = "[Localize( Concatenate( 'OUMMA_RULE_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
+										@@rules@@
 										text_multi = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
 									}
 									text_single = { text = "OUMMA_OUTCOME" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
@@ -853,8 +865,9 @@ window = {
 										margin = { 12 8 }
 										spacing = 4
 										background = { using = Background_Area }
+										ignoreinvisible = yes
 										text_single = { text = "OUMMA_ORIGINS" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }
-										text_multi = { text = "[Localize( Concatenate( 'OUMMA_RULE_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
+										@@rules@@
 										text_multi = { text = "[Localize( Concatenate( 'OUMMA_SUPPORT_', SituationPhaseType.GetKey ) )]" layoutpolicy_horizontal = expanding autoresize = yes max_width = 476 }
 									}
 									text_single = { text = "OUMMA_IN_FORCE" using = Font_Type_Flavor fontsize = 20 max_width = 484 align = center|nobaseline }

@@ -10,3 +10,7 @@
 ## Vérifications à poursuivre
 
 Confirmer la disparition des erreurs ciblées sur des journaux neufs. Les contrôles statiques ne prouvent ni les dimensions finales des textes ni la résolution de chaque donnée dans le moteur. Les journaux de la partie de référence ne sont pas inclus.
+
+## Diagnostic de la 0.5.1
+
+Le journal de référence ne reproduit plus les six erreurs de position ni le trait scholar. Il contient 4 627 erreurs de localisation dans les six clés OUMMA_RULE et 8 218 échecs de résolution de SituationSubRegion. La construction de clé par Localize et Concatenate perdait le contexte du widget lors de la lecture des nombres. La 0.5.2 emploie une clé directe par phase et sélectionne la ligne avec EqualTo_string sur SituationPhaseType.GetKey. Les clés dynamiques sans lecture régionale peuvent rester dynamiques. La disparition effective des diagnostics doit être confirmée en jeu.
