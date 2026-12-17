@@ -1,0 +1,119 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_c.py : ne pas modifier à la main.
+# Un quartier complet compte 4 + 3 x 3 = 13 niveaux. 3 niveaux = 1 point, au plus 15.
+
+oumma_v06_district_levels_madrasa = {
+	value = 0
+	every_situation_sub_region_county = {
+		every_county_province = {
+			limit = { province_has_district = oumma_madrasa_district }
+			if = { limit = { has_building_or_higher = pb_oumma_madrasa_01 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_madrasa_02 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_madrasa_03 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_madrasa_04 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_madrasa_hall_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_madrasa_hall_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_madrasa_hall_3 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_library_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_library_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_library_3 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_observatory_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_observatory_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_observatory_3 } add = 1 }
+		}
+	}
+}
+
+oumma_v06_district_points_madrasa = {
+	value = oumma_v06_district_levels_madrasa
+	divide = 3
+	floor = yes
+	max = 15
+}
+
+oumma_v06_district_levels_souk = {
+	value = 0
+	every_situation_sub_region_county = {
+		every_county_province = {
+			limit = { province_has_district = oumma_souk_district }
+			if = { limit = { has_building_or_higher = pb_oumma_souk_01 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_souk_02 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_souk_03 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_souk_04 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_qaysariyya_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_qaysariyya_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_qaysariyya_3 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_caravanserai_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_caravanserai_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_caravanserai_3 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_dar_al_darb_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_dar_al_darb_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_dar_al_darb_3 } add = 1 }
+		}
+	}
+}
+
+oumma_v06_district_points_souk = {
+	value = oumma_v06_district_levels_souk
+	divide = 3
+	floor = yes
+	max = 15
+}
+
+oumma_v06_district_levels_waqf = {
+	value = 0
+	every_situation_sub_region_county = {
+		every_county_province = {
+			limit = { province_has_district = oumma_waqf_district }
+			if = { limit = { has_building_or_higher = pb_oumma_waqf_01 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_waqf_02 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_waqf_03 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_waqf_04 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_bimaristan_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_bimaristan_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_bimaristan_3 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_waqf_foundation_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_waqf_foundation_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_waqf_foundation_3 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_sabil_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_sabil_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_sabil_3 } add = 1 }
+		}
+	}
+}
+
+oumma_v06_district_points_waqf = {
+	value = oumma_v06_district_levels_waqf
+	divide = 3
+	floor = yes
+	max = 15
+}
+
+oumma_v06_district_levels_ribat = {
+	value = 0
+	every_situation_sub_region_county = {
+		every_county_province = {
+			limit = { province_has_district = oumma_ribat_district }
+			if = { limit = { has_building_or_higher = pb_oumma_ribat_01 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_ribat_02 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_ribat_03 } add = 1 }
+			if = { limit = { has_building_or_higher = pb_oumma_ribat_04 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_barracks_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_barracks_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_barracks_3 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_maydan_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_maydan_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_maydan_3 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_manar_1 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_manar_2 } add = 1 }
+			if = { limit = { has_building_or_higher = oumma_manar_3 } add = 1 }
+		}
+	}
+}
+
+oumma_v06_district_points_ribat = {
+	value = oumma_v06_district_levels_ribat
+	divide = 3
+	floor = yes
+	max = 15
+}
+

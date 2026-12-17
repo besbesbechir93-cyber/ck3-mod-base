@@ -85,6 +85,7 @@ oumma_front_cohesion_target = {
 	add = oumma_front_bonus_cohesion
 	add = oumma_mv_push_cohesion
 	if = { limit = { has_variable = oumma_soc_impact_cohesion } add = var:oumma_soc_impact_cohesion }
+	if = { limit = { has_variable = oumma_dist_cohesion } add = var:oumma_dist_cohesion } # 0.6.1 quartiers
 	min = 0
 	max = 100
 }
@@ -124,6 +125,7 @@ oumma_front_authority_target = {
 	add = oumma_front_bonus_authority
 	add = oumma_mv_push_authority
 	if = { limit = { has_variable = oumma_soc_impact_authority } add = var:oumma_soc_impact_authority }
+	if = { limit = { has_variable = oumma_dist_authority } add = var:oumma_dist_authority } # 0.6.1 quartiers
 	min = 0
 	max = 100
 }
@@ -152,6 +154,7 @@ oumma_front_prosperity_target = {
 	add = oumma_front_bonus_prosperity
 	add = oumma_mv_push_prosperity
 	if = { limit = { has_variable = oumma_soc_impact_prosperity } add = var:oumma_soc_impact_prosperity }
+	if = { limit = { has_variable = oumma_dist_prosperity } add = var:oumma_dist_prosperity } # 0.6.1 quartiers
 	min = 0
 	max = 100
 }
@@ -190,6 +193,7 @@ oumma_front_pressure_target = {
 	add = oumma_front_bonus_pressure
 	add = oumma_mv_push_pressure
 	if = { limit = { has_variable = oumma_soc_impact_pressure } add = var:oumma_soc_impact_pressure }
+	if = { limit = { has_variable = oumma_dist_pressure } subtract = var:oumma_dist_pressure } # 0.6.1 quartiers
 	min = 0
 	max = 100
 }

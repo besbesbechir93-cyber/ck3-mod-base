@@ -119,12 +119,14 @@ def main():
 
     vanilla_defs = set()
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
-                   "common/opinion_modifiers", "common/traits", "common/court_positions/types"]:
+                   "common/opinion_modifiers", "common/traits", "common/court_positions/types",
+                   "common/scripted_modifiers", "common/buildings", "common/districts"]:
         vanilla_defs |= toplevel_names(files(folder, BASE))
     mod_defs = set()
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
-                   "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis"]:
+                   "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
+                   "common/buildings", "common/districts"]:
         mod_defs |= toplevel_names(files(folder))
 
     # événements définis
@@ -152,6 +154,9 @@ def main():
         control_value terrain_bonus counters winter_bonus can_recruit should_show_when_unavailable buy_cost low_maintenance_cost
         high_maintenance_cost provision_cost stack ai_quality normal_winter harsh_winter archers skirmishers selection_tooltip
         order_by position check_range_bounds save_temporary_scope_as limit_to kingdoms left_icon
+        primary_building district_track can_be_replaced buildings can_construct_potential can_construct
+        can_construct_showing_failures_only show_disabled unlocked_by construction_time cost_gold type_icon next_building
+        district_level_requirement province_modifier ai_value LEVEL
     """.split())
     known = eng | vanilla_defs | mod_defs | structural
     # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement

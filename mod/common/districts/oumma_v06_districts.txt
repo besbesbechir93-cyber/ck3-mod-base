@@ -1,0 +1,87 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_c.py : ne pas modifier à la main.
+# Quartiers islamiques : construits comme les districts vanilla, dans un comté tenu par un musulman.
+
+oumma_madrasa_district = {
+	primary_building = pb_oumma_madrasa_01
+	district_track = urban
+
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/bp2_university_mena.dds"
+	}
+
+	can_be_replaced = yes
+
+	can_construct_potential = {
+		scope:holder ?= { oumma_is_muslim_trigger = yes }
+	}
+
+	buildings = {
+		oumma_madrasa_hall_1
+		oumma_library_1
+		oumma_observatory_1
+	}
+}
+
+oumma_souk_district = {
+	primary_building = pb_oumma_souk_01
+	district_track = urban
+
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/market_east_crowd.dds"
+	}
+
+	can_be_replaced = yes
+
+	can_construct_potential = {
+		scope:holder ?= { oumma_is_muslim_trigger = yes }
+	}
+
+	buildings = {
+		oumma_qaysariyya_1
+		oumma_caravanserai_1
+		oumma_dar_al_darb_1
+	}
+}
+
+oumma_waqf_district = {
+	primary_building = pb_oumma_waqf_01
+	district_track = urban
+
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/mosque.dds"
+	}
+
+	can_be_replaced = yes
+
+	can_construct_potential = {
+		scope:holder ?= { oumma_is_muslim_trigger = yes }
+	}
+
+	buildings = {
+		oumma_bimaristan_1
+		oumma_waqf_foundation_1
+		oumma_sabil_1
+	}
+}
+
+oumma_ribat_district = {
+	primary_building = pb_oumma_ribat_01
+	district_track = standard
+
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/armory.dds"
+	}
+
+	can_be_replaced = yes
+
+	can_construct_potential = {
+		scope:holder ?= { oumma_is_muslim_trigger = yes }
+	}
+
+	buildings = {
+		oumma_barracks_1
+		oumma_maydan_1
+		oumma_manar_1
+	}
+}
+

@@ -40,6 +40,19 @@ PATCHES = [
     ("localization/english/oumma_l_english.yml",
      ' setting_oumma_struggles_merged_desc:0 "The two game struggles are stopped: the Ummah situation replaces them."\n',
      ' setting_oumma_struggles_merged_desc:0 "Both game struggles are stopped: their effects, caliph supporters and endings move to the Ummah fronts, according to each front\'s phase."\n'),
+    # Quartiers (0.6.1) : les niveaux construits poussent la cible de chaque indicateur
+    ("common/script_values/oumma_indicator_values.txt",
+     "\tif = { limit = { has_variable = oumma_soc_impact_cohesion } add = var:oumma_soc_impact_cohesion }\n",
+     "\tif = { limit = { has_variable = oumma_soc_impact_cohesion } add = var:oumma_soc_impact_cohesion }\n\tif = { limit = { has_variable = oumma_dist_cohesion } add = var:oumma_dist_cohesion } # 0.6.1 quartiers\n"),
+    ("common/script_values/oumma_indicator_values.txt",
+     "\tif = { limit = { has_variable = oumma_soc_impact_authority } add = var:oumma_soc_impact_authority }\n",
+     "\tif = { limit = { has_variable = oumma_soc_impact_authority } add = var:oumma_soc_impact_authority }\n\tif = { limit = { has_variable = oumma_dist_authority } add = var:oumma_dist_authority } # 0.6.1 quartiers\n"),
+    ("common/script_values/oumma_indicator_values.txt",
+     "\tif = { limit = { has_variable = oumma_soc_impact_prosperity } add = var:oumma_soc_impact_prosperity }\n",
+     "\tif = { limit = { has_variable = oumma_soc_impact_prosperity } add = var:oumma_soc_impact_prosperity }\n\tif = { limit = { has_variable = oumma_dist_prosperity } add = var:oumma_dist_prosperity } # 0.6.1 quartiers\n"),
+    ("common/script_values/oumma_indicator_values.txt",
+     "\tif = { limit = { has_variable = oumma_soc_impact_pressure } add = var:oumma_soc_impact_pressure }\n",
+     "\tif = { limit = { has_variable = oumma_soc_impact_pressure } add = var:oumma_soc_impact_pressure }\n\tif = { limit = { has_variable = oumma_dist_pressure } subtract = var:oumma_dist_pressure } # 0.6.1 quartiers\n"),
 ]
 
 
