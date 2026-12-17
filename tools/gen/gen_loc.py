@@ -63,7 +63,7 @@ t("situation_oumma_situation_desc", DESC_FR, DESC_EN)
 for f in FRONTS:
     etat_fr = "" if f["core"] else " Front en sommeil : il se réveille quand un quart de ses comtés passe sous la bannière de l'islam."
     etat_en = "" if f["core"] else " Sleeping front: it wakes when a quarter of its counties come under the banner of Islam."
-    t(f"oumma_situation_sub_region_oumma_front_{f['key']}", f"Front : {f['fr']}", f"Front: {f['en']}")
+    t(f"oumma_situation_sub_region_oumma_front_{f['key']}", f['fr'], f['en'])
     t(f"oumma_situation_sub_region_oumma_front_{f['key']}_desc", f["dfr"] + "." + etat_fr, f["den"] + "." + etat_en)
     t(f"oumma_front_line_{f['key']}", f"$BULLET_WITH_TAB${f['fr']} : [EmptyScope.ScriptValue('oumma_display_stab_{f['key']}')|0]\n",
       f"$BULLET_WITH_TAB${f['en']}: [EmptyScope.ScriptValue('oumma_display_stab_{f['key']}')|0]\n")
@@ -407,7 +407,7 @@ t("OUMMA_WINDOW_PHASE_RULES_TT",
 t("OUMMA_TAB_FRONT", "Front", "Front")
 t("OUMMA_TAB_PHASES", "Phases", "Phases")
 t("OUMMA_TAB_MOVEMENTS", "Mouvements", "Movements")
-t("OUMMA_TAB_DETAILS", "Détails", "Details")
+t("OUMMA_TAB_DETAILS", "Phase", "Phase")
 t("OUMMA_UNITY_LABEL", "Unité de l'Oumma #V [EmptyScope.ScriptValue('oumma_unity')|0]#! / 100", "Unity of the Ummah #V [EmptyScope.ScriptValue('oumma_unity')|0]#! / 100")
 t("OUMMA_UNITY_TT", "#T Unité de l'Oumma#!\nMoyenne de la stabilité des fronts éveillés, plus le poids du calife. Unie à partir de 80, divisée sous 60. 25 années unies ouvrent la fondation de Dar al-Islam par l'unité.",
   "#T Unity of the Ummah#!\nAverage stability of the awake fronts, plus the caliph's weight. United from 80, divided below 60. 25 united years open the founding of Dar al-Islam through unity.")
@@ -425,6 +425,7 @@ t("OUMMA_FUTURE_PHASE_ROW", "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#
   "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#! #V [FutureSituationPhase.GetProgress]#! / [FutureSituationPhase.GetTakeoverPoints] points")
 t("OUMMA_FUTURE_PHASE_TT", "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#!\n#V [FutureSituationPhase.GetProgress]#! / [FutureSituationPhase.GetTakeoverPoints] points\n\n[FutureSituationPhase.GetType.GetDesc]",
   "#T [FutureSituationPhase.GetType.GetNameNoTooltip]#!\n#V [FutureSituationPhase.GetProgress]#! / [FutureSituationPhase.GetTakeoverPoints] points\n\n[FutureSituationPhase.GetType.GetDesc]")
+t("OUMMA_FRONT_TILE_STABILITY", "#V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#!", "#V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#!")
 t("OUMMA_MV_NO_LEADER", "Pas encore de chef", "No leader yet")
 for m in MOVEMENTS:
     k = m["key"]
