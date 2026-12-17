@@ -1,0 +1,575 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_struggle_bridge.py : ne pas modifier à la main.
+# Copies des objets vanilla qui testent un effet de lutte, avec le pont vers le cycle de l'Oumma.
+
+@sale_of_titles_cooldown_time = 1825
+@commission_epic_cooldown_time = 3650
+@deceitful_progress_hostile_schemes_cooldown_time = 1095
+
+# Depuis decisions/00_holy_order_decisions.txt
+create_holy_order_decision = {
+	picture = {
+		trigger = {
+			culture = { has_graphical_east_asia_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/holding_types/tgp_chinese_pagoda.dds"
+	}
+	picture = {
+		trigger = {
+			culture = { has_graphical_india_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/holding_types/tgp_castle_se_asia.dds"
+	}
+	picture = {
+		trigger = {
+			religion = religion:christianity_religion
+		}
+		reference = "gfx/interface/illustrations/event_story/pam_the_christian_church_crusade.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+	decision_group_type = realm
+	sort_order = 30
+
+	ai_goal = yes
+
+	is_shown = {
+		is_landed = yes
+		OR = {
+			highest_held_title_tier >= tier_kingdom
+			any_held_county = {
+				any_in_de_jure_hierarchy = {
+					holder = root
+					barony_is_valid_for_holy_order_lease_trigger = { CHARACTER = root }
+				}
+			}
+			AND = {
+				highest_held_title_tier >= tier_duchy
+				OR = { any_character_struggle = {
+					involvement = involved
+					has_struggle_phase_parameter = holy_order_can_be_created_by_dukes
+				} AND = { oumma_sp_char_holy_order_can_be_created_by_dukes = yes } }
+			}
+		}
+		any_patroned_holy_order = {
+			count = 0
+			leader ?= {
+				government_has_flag = government_is_military_holy_order
+			}
+		}
+
+		character_can_create_holy_order_basic_trigger = yes
+
+		
+		trigger_if = {
+			limit = { has_fp1_dlc_trigger = yes }
+			faith = {
+				fp1_valid_norse_faith_for_jomsvikings_trigger = no
+			}
+		}
+	}
+
+	widget = {
+		controller = create_holy_order
+		title_valid = {
+			trigger_if = {
+				limit = { exists = this }
+				holder = scope:ruler
+				barony_is_valid_for_holy_order_lease_trigger = { CHARACTER = scope:ruler }
+			}
+			trigger_else = {
+				custom_description = {
+					text = "has_holy_order_barony_selected"
+					always = no
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = {
+				OR = { any_character_struggle = {
+					involvement = involved
+					has_struggle_phase_parameter = holy_order_can_be_created_by_dukes
+				} AND = { oumma_sp_char_holy_order_can_be_created_by_dukes = yes } }
+			}
+			highest_held_title_tier >= tier_duchy
+		}
+		trigger_else = {
+			custom_description = {
+				text = "is_king_or_emperor"
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+
+		custom_description = {
+			text = "has_two_castle_county"
+			any_held_county = {
+				any_in_de_jure_hierarchy = {
+					holder = root
+					barony_is_valid_for_holy_order_lease_trigger = { CHARACTER = root }
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				exists = faith.religious_head
+				root != root.faith.religious_head
+			}
+			faith.religious_head = {
+				opinion = {
+					target = root
+					value >= {
+						value = 0
+						if = {
+							limit = { is_ai = no }
+					 		add = high_positive_opinion
+						}
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				has_pam_dlc_trigger = yes
+				NOT = { rite = { rite_has_parameter = lay_clergy } }
+			}
+			OR = {
+				custom_tooltip = {
+					text = government_is_theocracy
+					government_has_flag = government_is_theocracy
+				}
+				custom_tooltip = {
+					text = has_clerical_puppet_tt
+					OR = {
+						exists = root.puppet:theological_agent_puppet
+						exists = root.puppet:external_theological_agent_puppet
+					}
+				}
+			}
+		}
+		
+		trigger_if = {
+			limit = {
+				is_ai = yes
+			}
+			piety_level >= 1
+		}
+		trigger_else = {
+			piety_level >= 3
+		}
+	}
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = no
+				}
+				add = holy_order_gold_cost
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = yes
+				}
+				add = holy_order_gold_cost
+			}
+		}
+		piety = {
+			value = holy_order_piety_cost
+		}
+	}
+
+	effect = {
+		custom_tooltip = create_holy_order_decision_effect_message
+
+		if = { 
+			limit = {
+				exists = scope:barony
+			}
+			create_character = {
+				template = holy_order_leader_character
+				location = scope:barony.title_province
+				save_scope_as = leader
+			}
+			hidden_effect = {
+				scope:leader = { set_character_rite ?= root.rite }
+			}
+
+			create_holy_order_neutral_effect = {
+				LEADER = scope:leader
+				CAPITAL = scope:barony
+				NEW_HO_SCOPE = new_holy_order
+				FOUNDER = root
+				ORDER_TYPE = military
+			}
+			
+			if = {
+				limit = {
+					has_pam_dlc_trigger = yes
+					religion = religion:christianity_religion
+					situation:the_christian_church ?= {
+						situation_top_has_catalyst = catalyst_the_christian_church_founded_military_order
+					}
+				}
+				situation:the_christian_church = {
+					trigger_situation_catalyst = catalyst_the_christian_church_founded_military_order
+				}
+			}
+		}
+		create_holy_order_accompanying_effect = yes
+	}
+	
+	ai_potential = {
+		highest_held_title_tier >= tier_kingdom
+		is_playable_character = yes
+		is_at_war = no
+		piety_level >= 1
+		trigger_if = { limit = { has_pam_dlc_trigger = yes } OR = { government_has_flag = government_is_theocracy exists = root.puppet:theological_agent_puppet exists = root.puppet:external_theological_agent_puppet } }
+		is_available_adult = yes
+		any_held_title = { title_tier = barony barony_is_valid_for_holy_order_lease_trigger = { CHARACTER = root } }
+	}
+
+	ai_will_do = {
+		base = 200
+		modifier = {
+			add = {
+				faith = {
+					
+					every_faith_holy_order = {
+						subtract = 40
+					}
+				}
+			}
+		}
+		modifier = {
+			government_has_flag = government_is_mandala
+			add = -150
+		}
+	}
+}
+
+# Depuis decisions/00_lifestyle_decisions.txt
+sale_of_titles_decision = {
+	picture = {
+		trigger = {
+			culture = {
+				has_graphical_east_asia_culture_group_trigger = yes
+			}
+		}
+		reference = "gfx/interface/illustrations/decisions/tgp_debate.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_spend_money.dds"
+	}
+	desc = sale_of_titles_decision_desc
+
+	selection_tooltip = sale_of_titles_decision_tooltip
+
+	cooldown = { days = @sale_of_titles_cooldown_time }
+
+	is_shown = {
+		is_landed = yes
+		OR = {
+			has_perk = at_any_cost_perk
+			AND = {
+				highest_held_title_tier >= tier_kingdom
+				OR = { any_character_struggle = {
+					involvement = involved
+					has_struggle_phase_parameter = unlocks_sell_minor_title_for_kings_and_higher
+				} AND = { oumma_sp_char_unlocks_sell_minor_title_for_kings_and_higher = yes } }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	is_valid = {
+		OR = {
+			has_perk = at_any_cost_perk
+			AND = {
+				highest_held_title_tier >= tier_kingdom
+				OR = { any_character_struggle = {
+					involvement = involved
+					has_struggle_phase_parameter = unlocks_sell_minor_title_for_kings_and_higher
+				} AND = { oumma_sp_char_unlocks_sell_minor_title_for_kings_and_higher = yes } }
+			}
+		}
+	}
+
+	cost = {
+		prestige = {
+			value = 250
+			multiply = {
+				value = root.highest_held_title_tier
+				subtract = 1
+				min = 1
+			}
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			random = {
+				chance = 2
+				modifier = {
+					add = 3
+					has_trait = greedy
+				}
+				send_interface_toast = {
+					type = event_toast_effect_neutral
+					title = sell_titles_nickname_gained
+					left_icon = root
+					set_nickname_effect = {
+						NICKNAME = nick_the_greedy
+					}
+				}
+			}
+		}
+
+		add_gold = {
+			value = medium_gold_value
+			divide = 2
+		}
+
+		custom_tooltip = sale_of_titles_side_effects_tt
+
+		trigger_event = {
+			on_action = sell_titles_side_effect_events
+			days = 5
+		}
+	}
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 72
+		duchy = 72
+		kingdom = 72
+		empire = 72
+		hegemony = 72
+	}
+	
+	ai_potential = {
+		OR = {
+			ai_greed >= medium_positive_ai_value
+			gold < medium_gold_value
+		}
+	}
+
+	ai_will_do = {
+		base = 30
+		
+		modifier = {
+			add = 70
+			ai_greed >= high_positive_ai_value
+		}
+	}
+}
+
+# Depuis decisions/00_lifestyle_decisions.txt
+commission_epic_decision = {
+	picture = {
+		trigger = {
+			culture = { has_graphical_mediterranean_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/event_scenes/ep3_medi_study.dds"
+	}
+	picture = {
+		trigger = {
+			culture = { has_building_gfx = japanese_building_gfx } 
+		}
+		reference = "gfx/interface/illustrations/event_scenes/tgp_study_japan.dds"
+	}
+	picture = {
+		trigger = {
+			culture = { has_graphical_east_asia_culture_group_trigger = yes } 
+		}
+		reference = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
+	}
+	picture = {
+		trigger = {
+			culture = { has_graphical_india_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/event_scenes/bp2_study_indian.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}
+	desc = commission_epic_decision_desc
+
+	selection_tooltip = commission_epic_decision_tooltip
+
+	cooldown = { days = @commission_epic_cooldown_time }
+
+	is_shown = {
+		is_landed = yes
+		OR = {
+			AND = {
+				has_perk = writing_history_perk
+				NOT = { government_has_flag = government_is_merchant }
+			}
+			AND = {
+				OR = { any_character_struggle = {
+   					involvement = involved
+					has_struggle_phase_parameter = unlocks_epic_commission_for_independent_rulers
+	 			} AND = { oumma_sp_char_unlocks_epic_commission_for_independent_rulers = yes } }	
+				top_liege ?= this
+			}
+		}
+		exists = house
+		is_landless_adventurer = no
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = {
+		gold = medium_gold_value
+	}
+
+	effect = {
+		custom_description_no_bullet = {
+			text = "commission_epic_once_complete_effect"
+		}
+		show_as_tooltip = {
+			add_prestige = medium_prestige_gain
+			custom_tooltip = commission_epic_artifact_tt
+		}
+		custom_description_no_bullet = {
+			text = "commission_epic_potential_cost_effect"
+		}
+		trigger_event = commission_epic.0001
+	}
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 120
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}
+	
+	ai_potential = {
+		short_term_gold >= major_gold_value
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+# Depuis decisions/00_trait_decisions.txt
+deceitful_progress_hostile_schemes_decision = {
+	ai_check_interval = 0
+	picture = {
+		trigger = {
+			culture = {
+				has_graphical_east_asia_culture_group_trigger = yes
+			}
+		}
+		reference = "gfx/interface/illustrations/decisions/tgp_poet.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	sort_order = 60
+
+	desc = deceitful_progress_hostile_schemes_decision_desc
+
+	selection_tooltip = deceitful_progress_hostile_schemes_decision_tooltip
+
+	cooldown = { days = @deceitful_progress_hostile_schemes_cooldown_time }
+
+	is_shown = {
+		OR = {
+			has_trait = deceitful
+			OR = { any_character_struggle = {
+				has_struggle_phase_parameter = unlocks_expedite_scheme_decision
+			} AND = { oumma_sp_char_unlocks_expedite_scheme_decision = yes } }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		custom_description = {
+			stress_level >= 1
+			text = not_enough_stress
+		}
+		custom_description = {
+			text = "deceitful_progress_hostile_schemes_decision_missing_scheme"
+			any_scheme = {
+				hostile_scheme_trigger = yes
+			}
+		}
+	}
+
+
+	effect = {
+		if = {
+			limit = {
+				any_scheme = {
+					hostile_scheme_trigger = yes
+					count > 0
+				}
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = msg_deceitful_progress_hostile_schemes
+				left_icon = root
+
+				every_scheme = {
+					limit = {
+						hostile_scheme_trigger = yes
+					}
+					add_scheme_modifier = {
+						type = deceitful_progress_hostile_schemes_modifier
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = deceitful_progress_hostile_schemes_decision_missing_scheme_effect
+		}
+		
+	}
+	
+	ai_potential = {
+		OR = {
+			has_trait = deceitful
+			has_trait = vengeful
+			has_trait = sadistic
+			has_trait = schemer
+			has_trait = impatient
+			has_trait = ambitious
+			has_trait = diligent
+			has_trait = arbitrary
+		}
+		NOR = {
+			has_trait = calm
+			has_trait = patient
+		}
+		any_scheme = {
+			is_hostile = yes
+			save_temporary_scope_as = current_hostile_scheme
+		}
+		exists = scope:current_hostile_scheme
+		has_relation_rival = scope:current_hostile_scheme.scheme_target_character
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+

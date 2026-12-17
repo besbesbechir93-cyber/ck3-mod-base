@@ -1,0 +1,58 @@
+"""Petites retouches des fichiers 0.5.4 (gelés) pour brancher le contenu 0.6. Rejouable sans effet en double."""
+import pathlib
+
+MOD = pathlib.Path(__file__).resolve().parents[3] / "mod"
+
+PATCHES = [
+    # Règle « l'un ou l'autre » : appliquée juste après l'initialisation des fronts
+    ("common/scripted_effects/oumma_effects.txt",
+     "\toumma_init_fronts_effect = yes\n",
+     "\toumma_init_fronts_effect = yes\n\toumma_v06_struggle_rule_effect = yes # 0.6 : règle l'un ou l'autre\n"),
+    # Un front laissé à une lutte vanilla ne se réveille jamais
+    ("common/scripted_effects/oumma_effects.txt",
+     "\t\t\tNOT = { has_variable = oumma_awake }\n\t\t\tvar:oumma_banner_share >= oumma_front_wake_threshold\n",
+     "\t\t\tNOT = { has_variable = oumma_awake }\n\t\t\tNOT = { has_variable = oumma_vanilla_struggle } # 0.6\n"
+     "\t\t\tvar:oumma_banner_share >= oumma_front_wake_threshold\n"),
+    # Guerre entre musulmans : partisans et détracteurs du calife
+    ("common/scripted_effects/oumma_effects.txt",
+     "\t\t\t$LOSER$ = { oumma_soc_war_region_effect = { TYPE = muslim_civil_war } }\n",
+     "\t\t\t$LOSER$ = { oumma_soc_war_region_effect = { TYPE = muslim_civil_war } }\n"
+     "\t\t\toumma_v06_alignment_war_effect = { WINNER = $WINNER$ LOSER = $LOSER$ } # 0.6\n"),
+    # L'IA choisit son mouvement selon son alignement sur le calife
+    ("common/scripted_effects/oumma_movement_effects.txt",
+     "\t\t\tmodifier = { add = 10 has_trait = zealous }\n\t\t\tset_variable = { name = oumma_movement value = flag:legitimists }\n",
+     "\t\t\tmodifier = { add = 10 has_trait = zealous }\n\t\t\tmodifier = { add = 40 has_trait = fp3_struggle_supporter } # 0.6\n"
+     "\t\t\tset_variable = { name = oumma_movement value = flag:legitimists }\n"),
+    ("common/scripted_effects/oumma_movement_effects.txt",
+     "\t\t\tmodifier = { add = 10 has_trait = arrogant }\n\t\t\tset_variable = { name = oumma_movement value = flag:emirs }\n",
+     "\t\t\tmodifier = { add = 10 has_trait = arrogant }\n\t\t\tmodifier = { add = 40 has_trait = fp3_struggle_detractor } # 0.6\n"
+     "\t\t\tset_variable = { name = oumma_movement value = flag:emirs }\n"),
+    # Règle « l'un ou l'autre » : textes mis à jour
+    ("localization/french/oumma_l_french.yml",
+     ' setting_oumma_struggles_kept_desc:0 "Les luttes du jeu restent actives à côté de la situation."\n',
+     ' setting_oumma_struggles_kept_desc:0 "Les luttes ibérique et persane du jeu de base fonctionnent comme d\'habitude. Les fronts Ibérie et Iran de l\'Oumma restent endormis."\n'),
+    ("localization/french/oumma_l_french.yml",
+     ' setting_oumma_struggles_merged_desc:0 "Les deux luttes du jeu sont arrêtées : la situation de l\'Oumma les remplace."\n',
+     ' setting_oumma_struggles_merged_desc:0 "Les deux luttes du jeu sont arrêtées : leurs effets, partisans du calife et fins passent sur les fronts de l\'Oumma, selon la phase de chaque front."\n'),
+    ("localization/english/oumma_l_english.yml",
+     ' setting_oumma_struggles_kept_desc:0 "The game\'s struggles stay active alongside the situation."\n',
+     ' setting_oumma_struggles_kept_desc:0 "The base game Iberian and Persian struggles work as usual. The Ummah\'s Iberia and Iran fronts stay dormant."\n'),
+    ("localization/english/oumma_l_english.yml",
+     ' setting_oumma_struggles_merged_desc:0 "The two game struggles are stopped: the Ummah situation replaces them."\n',
+     ' setting_oumma_struggles_merged_desc:0 "Both game struggles are stopped: their effects, caliph supporters and endings move to the Ummah fronts, according to each front\'s phase."\n'),
+]
+
+
+def main():
+    for rel, old, new in PATCHES:
+        p = MOD / rel
+        s = p.read_text(encoding="utf-8-sig")
+        if new in s:
+            continue
+        assert s.count(old) == 1, f"{rel} : motif introuvable ou multiple : {old[:60]!r}"
+        p.write_text("\ufeff" + s.replace(old, new), encoding="utf-8")
+        print("retouché :", rel)
+
+
+if __name__ == "__main__":
+    main()

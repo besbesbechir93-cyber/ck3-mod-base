@@ -1,0 +1,544 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_struggle_bridge.py : ne pas modifier à la main.
+# Copies des objets vanilla qui testent un effet de lutte, avec le pont vers le cycle de l'Oumma.
+
+
+# Depuis decisions/dlc_decisions/03_fp2_decisions.txt
+golden_age_jewish_science_in_iberia_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_golden_age.dds"
+	}
+	desc = golden_age_jewish_science_in_iberia_decision_desc
+	decision_group_type = struggle
+
+	is_shown = {
+		AND = {
+			OR = { any_character_struggle = {
+				involvement = involved
+				has_struggle_phase_parameter = unlocks_golden_age_jewish_science_decision
+			} AND = { oumma_sp_char_unlocks_golden_age_jewish_science_decision = yes } }
+			exists = struggle:iberian_struggle
+		}
+		has_fp2_dlc_trigger = yes
+		top_liege ?= root
+		is_landed_or_landless_administrative_or_theocratic = yes
+		top_liege ?= this 
+	}
+
+	is_valid = {
+		OR = { 
+			NOT = { exists = global_var:fp2_current_jewish_science_sponsor }
+			trigger_if = {
+				limit = { exists = global_var:fp2_current_jewish_science_sponsor }
+				custom_tooltip = {
+					text = golden_age_jewish_science_in_iberia_decision_hardcoded_trigger_text.b
+					NOT = { root = global_var:fp2_current_jewish_science_sponsor }
+					is_ai = no 
+				}
+			}
+		}
+		trigger_if = { 
+			limit = {
+				exists = culture.culture_head 
+				culture.culture_head != root
+			}
+			custom_tooltip = {
+				text = golden_age_jewish_science_in_iberia_decision_hardcoded_trigger_text.a
+				culture.culture_head = {
+					save_temporary_opinion_value_as = {
+						name = target_opinion
+						target = root
+					}
+					scope:target_opinion > 0
+				}
+			}
+		}
+	}
+
+	effect = {
+		hidden_effect = { 
+			struggle:iberian_struggle ?= {
+				every_involved_ruler = {
+					remove_character_modifier = fp2_sponsored_golden_age_modifier
+					remove_character_modifier = fp2_part_of_golden_age_modifier
+				}
+			}
+		}
+
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = golden_age_jewish_science_in_iberia_decision.player_notif.t
+			right_icon = root
+			play_music_cue = mx_cue_meadandwine
+
+			add_character_modifier = {
+				modifier = fp2_sponsored_golden_age_modifier
+				years = 120
+			}
+			capital_county = {
+				add_county_modifier = {
+					modifier = fp2_epicenter_of_golden_age_modifier
+					years = 60
+				}
+			}
+		}
+		culture = { add_to_list = already_involved_cultures } 
+		struggle:iberian_struggle ?= {
+			every_involved_ruler = {
+				custom = fp2_one_independent_ruler_of_each_culture_notifier
+				limit = {
+					culture = { save_temporary_scope_as = current_culture }
+					NOT = { 
+						this = root 
+						any_in_list = {
+							list = already_involved_cultures
+							this = scope:current_culture
+						}
+					}
+					top_liege = this	
+					top_liege = this			
+				}
+				if = {
+					limit = { NOT = { has_character_modifier = fp2_part_of_golden_age_modifier } }
+					culture = { add_to_list = already_involved_cultures }
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = golden_age_jewish_science_in_iberia_decision.player_notif.t
+						right_icon = root 
+
+						add_character_modifier = {
+							modifier = fp2_part_of_golden_age_modifier
+							years = 120
+						}
+					}
+				}
+			}
+		}
+
+		hidden_effect = {
+			random_list = {
+				100 = {
+					trigger_event = { 
+						id = iberia_north_africa.2001
+						days = { 4 32 }
+					}
+				}
+				110 = {
+					trigger_event = { 
+						id = iberia_north_africa.2002
+						days = { 4 32 }
+					}
+				}
+				90 = {
+					trigger_event = { 
+						id = iberia_north_africa.2003
+						days = { 4 32 }
+					}
+				}
+			}
+		}
+
+		set_global_variable = {
+			name = fp2_current_jewish_science_sponsor
+			value = root
+			years = 120
+		}
+	}
+
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = no
+				}
+				add = major_gold_value
+				multiply = 2.25
+				round = yes
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = yes
+				}
+				add = major_gold_value
+				multiply = 2.25
+				round = yes
+			}
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 730
+		empire = 730
+		hegemony = 730
+	}
+
+	ai_potential = {}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = {
+				value = learning
+				multiply = 5
+				round = yes
+			}
+			always = yes
+		}
+	}
+}
+
+# Depuis decisions/dlc_decisions/03_fp2_decisions.txt
+secure_iberian_foothold_decision = {
+	title = secure_iberian_foothold_decision_title
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds"
+	}
+	desc = secure_iberian_foothold_decision_desc
+	selection_tooltip = secure_iberian_foothold_decision_tooltip
+	sort_order = 80
+	decision_group_type = struggle
+
+	is_shown = {
+		
+		any_sub_realm_county = {
+			title_province = {
+				geographical_region = world_europe_west_iberia 
+			}
+		}
+		
+		custom_tooltip = {
+			text = fp2_struggle_uninvolved_or_external_tt
+			NOR = {
+				any_character_struggle = {
+					involvement = involved
+					is_struggle_type = iberian_struggle
+				}
+			}
+		}
+		NOT = { has_title = title:e_spain }
+		
+		exists = struggle:iberian_struggle
+		
+		has_fp2_dlc_trigger = yes
+		is_landless_adventurer = no
+	}
+
+	is_valid = {
+		
+		
+		custom_tooltip = {
+			text = fp2_struggle_uninvolved_or_external_tt
+			NOT = {
+				capital_province = { geographical_region = world_europe_west_iberia }
+			}
+		}
+		custom_tooltip = {
+			text = fp2_struggle_secure_iberian_foothold_empire_tt
+			any_held_title = {
+				title_tier >= empire
+				this != title:e_spain
+			}
+		}
+		
+		trigger_if = {
+			limit = {
+				religion = {
+					any_faith = {
+						struggle:iberian_struggle ?= { is_faith_involved_in_struggle = prev }
+					}
+				}
+			}
+			custom_tooltip = {
+				text = fp2_struggle_secure_iberian_foothold_religion_tt
+				fp2_struggle_secure_iberian_foothold_religion_percent_value >= fp2_struggle_secure_iberian_foothold_religion_target_percent_value
+			}
+		}
+		
+		trigger_else = {
+			custom_tooltip = {
+				text = fp2_struggle_secure_iberian_foothold_outsider_tt
+				any_county_in_region = {
+					region = world_europe_west_iberia
+					percent >= fp2_struggle_secure_iberian_foothold_outsider_target_percent_decimal_value
+					holder.top_liege = root
+				}
+			}
+		}
+
+		
+		
+		trigger_if = {
+			limit = {
+				any_sub_realm_kingdom = { fp2_struggle_secure_iberian_foothold_iberian_kingdom_trigger = yes }
+			}
+			
+			custom_tooltip = {
+				text = fp2_struggle_secure_iberian_foothold_kingdom_faith_tt
+				fp2_struggle_secure_iberian_foothold_faith_trigger = yes
+			}
+			any_sub_realm_kingdom = {
+				
+				custom_tooltip = {
+					text = fp2_struggle_secure_iberian_foothold_kingdom_iberian_tt
+					fp2_struggle_secure_iberian_foothold_iberian_kingdom_trigger = yes
+				}
+				
+				custom_tooltip = {
+					text = fp2_struggle_secure_iberian_foothold_kingdom_border_tt
+					fp2_struggle_secure_iberian_foothold_neighbor_with_outsider_kingdom_trigger = yes
+				}
+				
+				custom_tooltip = {
+					text = fp2_struggle_secure_iberian_foothold_kingdom_held_tt
+					title_held_years >= fp2_struggle_secure_iberian_foothold_years_value
+				}
+			}
+		}
+		
+		trigger_else = {
+			custom_tooltip = {
+				text = fp2_struggle_secure_iberian_foothold_kingdom_iberian_tt
+				always = no
+			}
+			custom_tooltip = {
+				text = fp2_struggle_secure_iberian_foothold_kingdom_faith_tt
+				always = no
+			}
+			
+			custom_tooltip = {
+				text = fp2_struggle_secure_iberian_foothold_kingdom_border_tt
+				always = no
+			}
+			custom_tooltip = {
+				text = fp2_struggle_secure_iberian_foothold_kingdom_held_tt
+				always = no
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		trigger_if = {
+			limit = { exists = struggle:iberian_struggle }
+			custom_tooltip = {
+				text = fp2_struggle_phase_hostility_or_opportunity_tt
+				OR = { struggle:iberian_struggle = {
+					has_struggle_phase_parameter = unlocks_secure_iberian_foothold_decision
+				} AND = { oumma_sp_any_unlocks_secure_iberian_foothold_decision = yes } }
+			}
+		}
+	}
+
+	effect = {
+		legend_seed_struggle_ending_effect = {
+			ENDER = root
+			STRUGGLE = iberian_struggle
+		}
+		if = {
+			limit = { has_ach_dlc_trigger = yes }
+			add_character_flag = ach_ended_struggle
+		}
+		custom_tooltip = fp2_struggle_secure_iberian_foothold_empire_dejure_effect_tt
+
+		trigger_event = {
+			id = fp2_other_decisions.1000
+		}
+
+		custom_tooltip = fp2_struggle_secure_iberian_foothold_ends_the_struggle_tt
+	}
+
+	cost = {}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 120
+		empire = 120
+		hegemony = 120
+	}
+
+	ai_potential = {}
+
+	ai_will_do = {
+		base = 100
+	}
+}
+
+# Depuis decisions/dlc_decisions/03_fp2_decisions.txt
+build_holy_pilgrim_roads_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp2_decision_struggle_opening.dds"
+	}
+	sort_order = 300
+	decision_group_type = struggle
+
+	is_shown = {
+		OR = { any_character_struggle = {
+			involvement = involved
+			has_struggle_phase_parameter = unlocks_build_pilgrim_roads_decision
+		} AND = { oumma_sp_char_unlocks_build_pilgrim_roads_decision = yes } }
+		faith ?= {
+			any_holy_site_barony = {
+				holder.top_liege = root
+				count > 0
+			}
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = build_holy_pilgrim_roads_decision_hardcoded_trigger_text.a
+			faith = {
+				any_holy_site_barony = {
+					holder.top_liege = root
+					NOT = { county = { has_county_modifier = fp2_pilgrim_roads_modifier } }
+					count > 0
+				}
+			}
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			faith = {
+				random_holy_site_barony = {
+					limit = {
+						holder.top_liege = root
+						NOT = { county = { has_county_modifier = fp2_pilgrim_roads_modifier } }
+					}
+					save_scope_as = chosen_holy_site_for_pilgrim_roads
+					county = {
+						save_scope_as = chosen_location_for_pilgrim_roads
+						add_county_modifier = {
+							modifier = fp2_pilgrim_roads_modifier
+							years = 50
+						}
+					}
+				}
+			}
+		}
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = build_holy_pilgrim_roads_decision_construction_notif.t
+			desc = build_holy_pilgrim_roads_decision_construction_notif.desc
+
+			add_piety = major_piety_gain
+			show_as_tooltip = {
+				scope:chosen_location_for_pilgrim_roads = {
+					add_county_modifier = {
+						modifier = fp2_pilgrim_roads_modifier
+						years = 50
+					}
+				}
+			}
+		}
+
+		if = { 
+			limit = { debug_only = yes }
+			custom_tooltip = debug_generic_option_shortened_trigger_can_disable
+			hidden_effect = {
+				random_list = {
+					1 = {
+						trigger_event = {
+							id = iberia_north_africa.2011
+							days = 4
+						}
+					}
+					1 = {
+						trigger_event = {
+							id = iberia_north_africa.2012
+							days = 4
+						}
+					}
+					1 = {
+						trigger_event = {
+							id = iberia_north_africa.2013
+							days = 4
+						}
+					}
+				}
+			}
+		}
+		else = {
+			hidden_effect = {
+				random_list = {
+					1 = {
+						trigger_event = {
+							id = iberia_north_africa.2011
+							days = { 32 2048 }
+						}
+					}
+					1 = {
+						trigger_event = {
+							id = iberia_north_africa.2012
+							days = { 32 2048 }
+						}
+					}
+					1 = {
+						trigger_event = {
+							id = iberia_north_africa.2013
+							days = { 32 2048 }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = no
+				}
+				add = massive_gold_value
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = yes
+				}
+				add = massive_gold_value
+			}
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 730
+		duchy = 730
+		kingdom = 730
+		empire = 730
+		hegemony = 730
+	}
+	ai_potential = {}
+	ai_will_do = {
+		base = 50
+		modifier = {
+			add = learning
+			always = yes
+		}
+		modifier = {
+			add = -50
+			has_trait = cynical
+		}
+		modifier = {
+			add = 10
+			has_trait = zealous
+		}
+		modifier = {
+			add = -40
+			short_term_gold < massive_gold_value
+		}
+	}
+}
+

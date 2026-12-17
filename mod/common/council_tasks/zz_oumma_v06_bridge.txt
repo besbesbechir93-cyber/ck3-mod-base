@@ -1,0 +1,1134 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_struggle_bridge.py : ne pas modifier à la main.
+# Copies des objets vanilla qui testent un effet de lutte, avec le pont vers le cycle de l'Oumma.
+
+
+# Depuis council_tasks/00_court_chaplain_tasks.txt
+task_conversion = {
+	position = councillor_court_chaplain
+
+	task_type = task_type_county
+	county_target = realm
+	ai_county_target = realm
+	task_progress = task_progress_percentage
+	highlight_own_realm = yes
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_conversion.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	is_valid_showing_failures_only = {
+		
+		trigger_if = {
+			limit = {
+				is_ruler = yes
+				government_has_flag = government_is_theocracy
+				rite != scope:councillor_liege.rite
+				scope:councillor_liege.rite = { rite_has_doctrine = doctrine_theocracy_temporal }
+			}
+			custom_tooltip = {
+				text = task_conversion.tt.forbidden.theocratic_off_rite_chaplain
+				scope:councillor_liege = {
+					has_theological_agent_puppet_trigger = yes
+				}
+			}
+		}
+	}
+
+	effect_desc = {
+		
+		triggered_desc = {
+			trigger = {
+				scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+				scope:county.faith != scope:councillor_liege.faith
+			}
+			desc = task_conversion_china_effect_desc
+		}
+		
+		triggered_desc = {
+			trigger = {
+				scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+				scope:county.faith = scope:councillor_liege.faith
+			}
+			desc = task_conversion_china_rite_only_effect_desc
+		}
+		
+		triggered_desc = {
+			trigger = {
+				scope:councillor_liege = { tgp_has_access_to_ministry_trigger = no }
+				scope:county.faith ?= scope:councillor_liege.faith
+			}
+			desc = task_conversion_liege_rite_only_effect_desc
+		}
+		
+		triggered_desc = {
+			trigger = {
+				scope:councillor_liege = { tgp_has_access_to_ministry_trigger = no }
+				exists = scope:county.faith
+				scope:county.faith != scope:councillor_liege.faith
+				scope:county.faith != scope:councillor.faith
+				scope:councillor.faith = scope:councillor_liege.faith
+			}
+			desc = task_conversion_aligned_chaplain_effect_desc
+		}
+		
+		triggered_desc = {
+			trigger = {
+				scope:councillor_liege = { tgp_has_access_to_ministry_trigger = no }
+				exists = scope:county.faith
+				scope:county.faith != scope:councillor_liege.faith
+				scope:county.faith != scope:councillor.faith
+				scope:councillor.faith != scope:councillor_liege.faith
+			}
+			desc = task_conversion_effect_desc
+		}
+		
+		triggered_desc = {
+			trigger = {
+				scope:councillor_liege = { tgp_has_access_to_ministry_trigger = no }
+				exists = scope:county.faith
+				scope:county.faith != scope:councillor_liege.faith
+				scope:county.faith = scope:councillor.faith
+			}
+			desc = task_conversion_rite_only_effect_desc
+		}
+		
+		triggered_desc = {
+			trigger = {
+				trigger_if = {
+					limit = {
+						scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+					}
+					exists = scope:county.faith
+					scope:county.faith != scope:councillor_liege.faith
+				}
+				trigger_else = {
+					exists = scope:county.faith
+					scope:county.faith != scope:councillor_liege.faith
+					scope:county.faith != scope:councillor.faith
+				}
+			}
+			desc = task_conversion_prosperity_loss_desc
+		}
+		triggered_desc = {
+			trigger = {
+				trigger_if = {
+					limit = {
+						scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+					}
+					exists = scope:county.faith
+					scope:county.faith != scope:councillor_liege.faith
+				}
+				trigger_else = {
+					exists = scope:county.faith
+					scope:county.faith != scope:councillor_liege.faith
+					scope:county.faith != scope:councillor.faith
+				}
+			}
+			desc = task_conversion_settlement_size_loss_desc
+		}
+		
+		triggered_desc = {
+			trigger = {
+				exists = scope:county.faith
+				trigger_if = {
+					limit = {
+						scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+					}
+					scope:county.faith != scope:councillor_liege.faith
+				}
+				trigger_else = {
+					exists = scope:county.faith
+					scope:county.faith != scope:councillor_liege.faith
+					scope:county.faith != scope:councillor.faith
+				}
+			}
+			desc = task_conversion_fervor_effect_desc
+		}
+		triggered_desc = {
+			trigger = {
+				scope:councillor_liege = {
+					any_vassal = {
+						vassal_stance = minority
+					}
+				}
+			}
+			desc = minority_disapproves_conversion_tooltip
+		}
+		desc = {
+			desc = council_task_possible_side_effects
+			triggered_desc = {
+				trigger = {
+					learning > mediocre_skill_rating
+				}
+				desc = task_conversion_opinion_gain
+			}
+			triggered_desc = {
+				trigger = {
+					learning > mediocre_skill_rating
+				}
+				desc = task_conversion_prosperity_gain
+			}
+			triggered_desc = {
+				trigger = {
+					learning > mediocre_skill_rating
+				}
+				desc = task_conversion_levy_gain
+			}
+			triggered_desc = {
+				trigger = {
+					learning < high_skill_rating
+				}
+				desc = task_conversion_resistance_to_conversion
+			}
+			triggered_desc = {
+				trigger = {
+					learning < high_skill_rating
+				}
+				desc = task_conversion_opinion_loss
+			}
+			triggered_desc = {
+				trigger = {
+					scope:councillor_liege = {
+						rite = { rite_has_parameter = tenet_acts_of_apostles_legitimacy_from_converts }
+					}
+				}
+				desc = task_conversion_act_of_apostles_bonus
+			}
+		}
+	}
+
+	progress = {
+		value = 0
+		
+		add = {
+			value = court_chaplain_conversion_base
+			desc = COURT_CHAPLAIN_PROGRESS_BASE
+		}
+		add = {
+			value = scope:councillor.court_chaplain_conversion_monthly_increase
+			desc = SCALED_COUNCILLOR_LEARNING_VALUE
+		}
+		
+		if = {
+			limit = { 
+				exists = scope:county
+				exists = scope:councillor.faith	
+				exists = scope:county.faith
+			}
+			add = {
+				add = {
+					add = scope:councillor.court_chaplain_progress_percentage
+					multiply = scope:councillor.faith.fervor
+					multiply = convert_faith_fervor_modifier_scale
+				}
+				subtract = {
+					add = scope:councillor.court_chaplain_progress_percentage
+					multiply = scope:county.faith.fervor
+					multiply = convert_faith_fervor_modifier_scale
+				}
+				if = {
+					limit = {
+						scope:councillor_liege = { has_perk = religious_icon_perk }
+					}
+					min = 0
+				}
+				desc = COURT_CHAPLAIN_CONVERSION_FERVOR_IMPACT
+			}
+		}
+		add = court_chaplain_conversion_contextual_bonuses
+		multiply = court_chaplain_conversion_factors
+		min = {
+			value = 0.1
+			desc = minimum_conversion
+		}
+	}
+
+	potential_county = {
+		scope:county = {
+			task_conversion_valid_county_trigger = yes
+		}
+	}
+
+	on_start_task_county = {
+		
+		scope:county = { save_scope_as = set_county }
+		trigger_event = {
+			id = court_chaplain_task.8000
+			days = 2 
+		}
+		
+		if = {
+			limit = {
+				any_pool_character = {
+					province = scope:county.title_province
+					faith = scope:county.faith
+					is_adult = yes
+					save_temporary_scope_as = employer
+				}
+				any_ruler = {
+					government_type_filter = government_type:landless_adventurer_government
+					is_within_diplo_range = { CHARACTER = scope:councillor }
+					any_character_task_contract = {
+						task_contract_type = laamp_fight_faith_conversion_contract
+						count <= council_task_contracts_limit_value
+					}
+					NOT = {
+						any_task_contract = {
+							task_contract_type = laamp_fight_faith_conversion_contract
+							task_contract_location = scope:employer.location
+						}
+					}
+					save_temporary_scope_as = player_laamp
+				}
+			}
+			scope:player_laamp = {
+				create_task_contract = {
+					task_contract_type = laamp_fight_faith_conversion_contract
+					task_contract_tier = scope:employer.task_contract_tier_value
+					location = scope:county.title_province
+					task_contract_employer = scope:employer
+					target = scope:councillor
+					destination = scope:county.title_province
+				}
+			}
+		}
+	}
+
+	on_cancel_task_county = {
+		
+		trigger_event = {
+			id = court_chaplain_task.8001
+			days = 1 
+		}
+	}
+
+	on_finish_task_county = {
+		scope:county.faith = { save_scope_as = old_faith }
+		scope:county.rite = { save_scope_as = old_rite }
+		scope:councillor_liege = {
+			if = {
+				limit = {
+					any_vassal = {
+						vassal_stance = minority
+					}
+				}
+				custom_tooltip = minority_disapproves_conversion
+				hidden_effect = {
+					every_vassal = {
+						vassal_stance = minority
+						add_opinion = {
+							target = scope:councillor_liege
+							modifier = minority_disapproves_of_conversion_opinion
+						}
+					}
+				}
+			}
+			
+			if = {
+				limit = { scope:councillor_liege.faith != scope:old_faith }
+				add_to_variable_list = {
+					name = rites_converted_in_counties
+					target = scope:old_rite
+				}
+			}
+		}
+		scope:county = {
+			if = {
+				limit = { scope:councillor_liege.faith != scope:old_faith }
+				add_to_variable_list = {
+					name = rites_converted_in_the_county
+					target = scope:old_rite
+					years = 40
+				}
+				scope:old_rite = {
+					if = {
+						limit = {
+							OR = {
+								NOT = { has_variable = associated_county }
+								AND = {
+									has_variable = converted_prosperity
+									var:converted_prosperity <= 0
+								}
+							}
+						}
+						set_variable = {
+							name = associated_county
+							value = scope:county
+						}
+					}
+					if = {
+						limit = {
+							OR = {
+								NOT = { has_variable = associated_culture }
+								AND = {
+									has_variable = converted_prosperity
+									var:converted_prosperity <= 0
+								}
+							}
+						}
+						set_variable = {
+							name = associated_culture
+							value = scope:county.culture
+						}
+					}
+					if = {
+						limit = {
+							NOT = { has_variable = converted_prosperity }
+						}
+						set_variable = {
+							name = converted_prosperity
+							value = scope:county.convert_faith_prosperity_value
+						}
+					}
+					else = {
+						change_variable = {
+							name = converted_prosperity
+							add = scope:county.convert_faith_prosperity_value
+						}
+					}
+				}
+			}
+
+			scope:old_faith = {
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_variable = associated_county }
+							AND = {
+								has_variable = converted_prosperity
+								var:converted_prosperity <= 0
+							}
+						}
+					}
+					set_variable = {
+						name = associated_county
+						value = scope:county
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_variable = associated_culture }
+							AND = {
+								has_variable = converted_prosperity
+								var:converted_prosperity <= 0
+							}
+						}
+					}
+					set_variable = {
+						name = associated_culture
+						value = scope:county.culture
+					}
+				}
+				if = {
+					limit = {
+						NOT = { has_variable = converted_prosperity }
+					}
+					set_variable = {
+						name = converted_prosperity
+						value = scope:county.convert_faith_prosperity_value
+					}
+				}
+				else = {
+					change_variable = {
+						name = converted_prosperity
+						add = scope:county.convert_faith_prosperity_value
+					}
+				}
+			}
+
+			
+			if = {
+				limit = {
+					OR = {
+						scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+						faith = scope:councillor_liege.faith
+						scope:councillor.faith = scope:councillor_liege.faith
+					}
+				}
+				set_county_rite = scope:councillor_liege.rite
+			}
+			else = { set_county_rite = scope:councillor.rite }
+
+			if = {
+				limit = { scope:councillor_liege.faith != scope:old_faith }
+				change_prosperity_level = convert_faith_prosperity_loss
+				every_county_province = {
+					limit = { has_holding = yes }
+					change_province_size_progress = convert_faith_settlement_size_loss
+				}
+				scope:councillor_liege.faith = {
+					change_fervor = {
+						value = trivial_fervor_gain
+						desc = fervor_gain_county_converted
+					}
+				}
+				scope:old_faith = {
+					change_fervor = {
+						value = small_fervor_gain
+						desc = fervor_gain_county_lost
+					}
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					OR = {
+						NOT = { has_variable_list = converted_faiths }
+						NOT = {
+							is_target_in_variable_list = {
+								name = converted_faiths
+								target = scope:old_faith
+							}
+						}
+					}
+				}
+			}
+			scope:councillor_liege = {
+				add_to_variable_list = {
+					name = converted_faiths
+					target = scope:old_faith
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:councillor = {
+					has_council_position = councillor_court_chaplain
+				}
+			}
+			scope:councillor = {
+				start_default_task = yes
+			}
+		}
+
+		
+		scope:councillor_liege = {
+			if = {
+				limit = {
+					OR = { any_character_struggle = {
+						involvement = involved
+						has_struggle_phase_parameter = piety_from_converting_county
+					} AND = { oumma_sp_char_piety_from_converting_county = yes } }
+				}
+				add_piety = medium_piety_gain
+			}
+			if = {
+				limit = {
+					rite = { rite_has_parameter = tenet_acts_of_apostles_legitimacy_from_converts }
+				}
+				add_legitimacy_effect = { LEGITIMACY = medium_legitimacy_gain }
+				change_spiritual_fulfillment = medium_spiritual_fulfillment_value
+			}
+			if = {
+				limit = {
+					has_personal_tenet_flag = tenet_mendicant_preachers_conversion_fulfillment
+				}
+				change_spiritual_fulfillment = medium_spiritual_fulfillment_value
+			}
+		}
+		
+		trigger_event = court_chaplain_task.8002
+	}
+
+	monthly_on_action = task_convert_side_effects
+
+	ai_will_do = {
+		value = 1000 
+
+		if = {	
+			limit = {
+				scope:councillor_liege = {
+					any_secret = { type = secret_crypto_religionist }
+				}
+			}
+			multiply = 0
+		}
+
+		
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					has_character_flag = vassal_directive_convert_faith
+					vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+				}
+			}
+			add = 10000
+		}
+	}
+}
+
+# Depuis council_tasks/00_steward_tasks.txt
+task_develop_county = {
+	position = councillor_steward
+
+	task_type = task_type_county
+	county_target = realm
+	ai_county_target = domain
+	task_progress = task_progress_value
+	task_current_value = scope:councillor_liege.steward_develop_county_current_progress
+	task_max_value = 100
+	highlight_own_realm = yes
+
+	is_shown = {
+		scope:councillor_liege = {
+			trigger_if = {
+				limit = {
+					government_has_flag = government_is_republic
+				}
+				is_landed = yes
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+			}
+			has_council_position = minister_works
+		}
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_increase_prosperity_county.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = {
+		triggered_desc = {
+			trigger = { council_task_not_started_in_county_trigger = yes }
+			desc = task_develop_county_current_status
+		}
+		desc = task_develop_county_complete_effect_desc
+		desc = task_develop_county_effect_desc
+		desc = {
+			desc = council_task_possible_side_effects
+			triggered_desc = {
+				trigger = {
+					stewardship > mediocre_skill_rating
+					trigger_if = {
+						limit = {
+							exists = scope:county
+						}
+						scope:county = {
+							NOT = { has_county_modifier = steward_task_efficient_taxation_modifier }
+						}
+					}
+				}
+				desc = task_develop_county_efficient_taxation
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship > mediocre_skill_rating
+					trigger_if = {
+						limit = { exists = scope:county }
+						scope:county = {
+							county_control < county_control_baseline
+						}
+					}
+				}
+				desc = task_develop_county_increased_control
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship < high_skill_rating
+					trigger_if = {
+						limit = { exists = scope:county }
+						scope:county = {
+							NOT = { has_county_modifier = steward_settler_resistance_modifier }
+						}
+					}
+				}
+				desc = task_develop_county_increased_control
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship < high_skill_rating
+					trigger_if = {
+						limit = { exists = scope:county }
+						scope:county = {
+							NOT = { has_county_modifier = steward_construction_slowdown_modifier }
+						}
+					}
+				}
+				desc = task_develop_county_slow_construction
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship < high_skill_rating
+					trigger_if = {
+						limit = { exists = scope:county }
+						scope:county = {
+							NOT = { has_county_modifier = steward_population_mismanaged_modifier }
+						}
+					}
+				}
+				desc = task_develop_county_loss_of_opinion
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship < high_skill_rating
+					trigger_if = {
+						limit = { exists = scope:county }
+						scope:county = {
+							county_control > low_county_control
+						}
+					}
+				}
+				desc = task_develop_county_loss_of_control
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		tgp_natural_disaster_councillor_available_for_task_trigger = yes
+	}
+
+	
+		
+		
+	progress = {
+		value = 0
+		add = {
+			value = steward_develop_county_base
+			desc = STEWARD_PROGRESS_BASE
+		}
+		add = {
+			value = scope:councillor.steward_develop_county_monthly_increase
+			desc = SCALED_COUNCILLOR_STEWARDSHIP_VALUE
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = { has_perk = planned_cultivation_perk }
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_perk_bonus_monthly_increase
+				desc = DEVELOP_COUNTY_PERK_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_erudition_bonus_monthly_increase
+				desc = ERUDITION_DYNASTY_PERK_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_family_business_monthly_increase
+				desc = FAMILY_BUSINESS_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_consulted_house_bonus = yes
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_consulted_house_monthly_increase
+				desc = CONSULTED_HOUSE_BONUS_VALUE
+			}
+		}
+
+		
+		if = { 
+			limit = {
+				scope:councillor_liege = {
+					has_relation_friend = scope:councillor
+					NOT = { has_relation_best_friend = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_monthly_increase_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_FRIEND
+			}
+		}
+		if = { 
+			limit = {
+				scope:councillor_liege = {
+					has_relation_best_friend = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_monthly_increase_best_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_BEST_FRIEND
+			}
+		}
+		if = { 
+			limit = {
+				scope:councillor_liege = {
+					has_relation_rival = scope:councillor
+					NOT = { has_relation_nemesis = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_monthly_increase_rival_bonus
+				desc = COUNCILLOR_IS_YOUR_RIVAL
+			}
+		}
+		if = { 
+			limit = {
+				scope:councillor_liege = {
+					has_relation_nemesis = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_monthly_increase_nemesis_bonus
+				desc = COUNCILLOR_IS_YOUR_NEMESIS
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:county
+				scope:county.title_province = {
+					has_building_or_higher = manor_chamber_blocks_1
+				}
+			}
+			add = {
+				value = scope:councillor.manor_chamber_blocks_steward_develop_county_bonus
+				desc = MANOR_CHAMBER_BLOCKS_STEWARD_PROSPERITY_BONUS
+			}
+		}
+		if = { 
+			limit = {
+				scope:councillor_liege = {
+					should_apply_tribal_prosperity_penalty_trigger = yes	
+				}
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_tribal_penalty
+				desc = DEVELOP_COUNTY_TRIBAL_PENALTY_VALUE
+			}
+		}	
+		if = { 
+			limit = {
+				exists = scope:county
+				scope:county = {
+					prosperity_level > 0
+				}
+			}
+			add = {
+				value = scope:county.current_prosperity_penalty
+				desc = STEWARD_CURRENT_PROSPERITY_PENALTY
+			}
+		}
+		
+		if = {
+			limit = { exists = scope:county }
+			multiply = {
+				value = scope:county.prosperity_rate_modifier
+				desc = STEWARD_COUNTY_SPEED_MODIFIERS
+			}
+		}
+
+        
+        if = {
+            limit = {
+                scope:councillor_liege = { has_character_modifier = employer_booner_royal_architect_2_modifier }
+                OR = {
+                    target_is_vassal_or_below = scope:target_character
+                    this = scope:target_character
+                }
+            }
+            multiply = {
+                value = 1.1
+                desc = employer_booner_royal_architect_2_modifier
+            }
+        }
+        else_if = {
+            limit = {
+                scope:councillor_liege = { has_character_modifier = employer_booner_royal_architect_3_modifier }
+                OR = {
+                    target_is_vassal_or_below = scope:target_character
+                    this = scope:target_character
+                }
+            }
+            multiply = {
+                value = 1.1
+                desc = employer_booner_royal_architect_3_modifier
+            }
+        }
+	}
+	full_progress = steward_develop_county_full_progress
+	custom_other_loc = STEWARD_COUNTY_SPEED_OTHER
+
+	potential_county = {
+		scope:county = {
+			is_landless_type_title = no
+			prosperity_level < max_prosperity_level
+			trigger_if = {
+				limit = {
+					scope:councillor_liege = {
+						is_ai = yes
+						exists = capital_county
+					}
+				}
+				OR = {
+					this = scope:councillor_liege.capital_county
+					AND = {
+						holder = scope:councillor_liege
+						title_province = {
+							OR = {
+								terrain = oasis
+								terrain = farmlands
+								terrain = floodplains
+							}
+						}
+					}
+				}
+				OR = {
+					scope:councillor_liege = {
+						has_character_flag = vassal_directive_improve_prosperity
+						vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+					}
+					culture = scope:councillor_liege.culture
+					culture = {
+						cultural_acceptance = { target = scope:councillor_liege.culture value >= 50 }
+					}
+					scope:councillor_liege = {
+						primary_title.tier < tier_duchy
+					}
+					AND = {
+						scope:councillor_liege = {
+							has_character_flag = agenda_towards_deescalation
+						}
+						culture != scope:councillor_liege.culture
+					}
+				}
+			}
+		}
+	}
+
+	county_modifier = {
+		name = steward_develop_county_modifier
+		prosperity_growth = 100
+		holding_build_speed = -7
+		
+		build_speed = -7
+		district_build_speed = -7
+		
+		scale = { value = steward_develop_county_total divide = 100 }
+	}
+
+	county_modifier = {
+		name = steward_develop_county_current_prosperity_modifier
+		prosperity_growth = 100
+		scale = {
+			value = 0
+			if = {
+				limit = { scope:county ?= { prosperity_level > 0 } }
+				add = scope:councillor.current_prosperity_penalty
+				divide = 100
+			}
+		}
+	}
+
+	county_modifier = {
+		name = steward_develop_county_tribal_penalty_modifier
+		prosperity_growth = 100
+		scale = {
+			value = 0
+			if = {
+				limit = {
+					scope:councillor_liege = {
+						should_apply_tribal_prosperity_penalty_trigger = yes
+					}
+				}
+				value = scope:councillor.steward_develop_county_tribal_penalty
+				divide = 100
+			}
+		}
+	}
+
+	on_start_task_county = {
+		
+		if = {
+			limit = { exists = scope:county }
+			scope:county = {
+				set_variable = {
+					name = current_prosperity_level
+					value = prosperity_level
+				}
+			}
+		}
+	}
+
+	on_finish_task_county = {
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						exists = scope:county
+						scope:county = {
+							prosperity_level = max_prosperity_level
+						}
+					}
+					scope:councillor_liege = {
+						is_ai = yes
+					}
+				}
+			}
+			start_default_task = yes
+		}
+	}
+
+	monthly_on_action = task_develop_county_side_effects
+
+	on_monthly_county = {
+		scope:councillor_liege = {
+			
+			if = {
+				limit = {
+					exists = scope:county
+					scope:county = {
+						has_variable = current_prosperity_level
+						prosperity_level > var:current_prosperity_level
+					}
+				}
+				scope:county = {
+					set_variable = {
+						name = current_prosperity_level
+						value = prosperity_level
+					}
+				}
+				
+				scope:councillor_liege = {
+					if = { 
+						limit = {
+							exists = primary_title
+							primary_title.tier >= tier_kingdom
+							NOT = {
+								has_focus = stewardship_domain_focus
+							}
+							any_sub_realm_county = {
+								culture = {
+									cultural_acceptance = { target = scope:councillor_liege.culture value < 52 }
+								}
+							}
+						}
+						add_character_flag = {
+							flag = no_ai_increase_prosperity
+							years = 15
+						}
+					}
+					else = {
+						add_character_flag = {
+							flag = no_ai_increase_prosperity
+							years = 5
+						}
+					}
+				}
+				
+				
+				if = {
+					limit = {
+						exists = scope:county
+						
+						scope:county = {
+							NAND = {
+								faith = scope:councillor_liege.faith
+								culture = scope:councillor_liege.culture
+							}
+						}
+
+						any_character_struggle = {
+							involvement = involved
+							phase_has_catalyst = catalyst_improve_prosperity_vassal_diff_faith_culture
+						}
+					}
+					scope:councillor_liege = {
+						every_character_struggle = {
+							involvement = involved
+							activate_struggle_catalyst = {
+								catalyst = catalyst_improve_prosperity_vassal_diff_faith_culture
+								character = scope:councillor_liege
+							}
+						}
+					}
+					
+					if = {
+						limit = {
+							scope:county.culture != scope:councillor_liege.culture
+							OR = { any_character_struggle = {
+								involvement = involved
+								has_struggle_phase_parameter = gain_acceptance_when_developing_other_culture_county
+							} AND = { oumma_sp_char_gain_acceptance_when_developing_other_culture_county = yes } }
+						}
+						scope:county.culture = {
+							save_scope_as = current_culture
+							change_cultural_acceptance = {
+								target = scope:councillor_liege.culture
+								value =	miniscule_cultural_acceptance_value
+								desc = cultural_acceptance_gain_from_phase_effects
+							}
+						}
+					}
+
+				}
+			}
+			else_if = { 
+				limit = {
+					exists = scope:county
+				}
+				scope:county = {
+					set_variable = {
+						name = current_prosperity_level
+						value = prosperity_level
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				scope:councillor = {
+					is_performing_council_task = task_develop_county
+				}
+			}
+			add = 10000 
+		}
+		if = {
+			
+			limit = {
+				scope:councillor_liege = { has_character_flag = no_ai_increase_prosperity }
+			}
+			multiply = 0
+		}
+		else_if = {
+			limit = {
+				scope:councillor_liege.gold >= steward_increase_prosperity_value
+			}
+			add = 300
+		}
+		if = {
+			limit = {
+				scope:councillor_liege.gold < 10
+			}
+			multiply = 0
+		}
+		
+		
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					has_character_flag = vassal_directive_improve_prosperity
+					vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+				}
+			}
+			add = 50000
+		}
+	}
+}
+

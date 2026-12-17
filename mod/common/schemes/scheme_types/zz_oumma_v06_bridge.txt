@@ -1,0 +1,822 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_struggle_bridge.py : ne pas modifier à la main.
+# Copies des objets vanilla qui testent un effet de lutte, avec le pont vers le cycle de l'Oumma.
+
+
+# Depuis schemes/scheme_types/abduct_scheme.txt
+abduct = {
+	
+	skill = intrigue
+	desc = "abduct_desc_general"
+	success_desc = "ABDUCT_SUCCESS_DESC"
+	discovery_desc = "ABDUCT_DISCOVERY_DESC"
+	icon = icon_scheme_abduct
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	category = hostile
+	target_type = character
+	is_secret = yes
+	maximum_breaches = 5
+	cooldown = { years = 10 }
+
+	
+	speed_per_skill_point = t2_spsp_owner_value
+	speed_per_target_skill_point = t2_spsp_target_value
+	base_progress_goal = t2_base_phase_length_value
+	maximum_secrecy = 85
+	base_maximum_success = t2_base_max_success_value
+	phases_per_agent_charge = 1
+	success_chance_growth_per_skill_point = t2_scgpsp_value
+
+	
+	allow = {
+		OR = {
+			has_perk = kidnapper_perk 
+			domicile ?= { has_domicile_parameter = camp_unlocks_abduct_scheme }
+			AND = {
+				OR = { any_character_struggle = {
+					involvement = involved
+					has_struggle_phase_parameter = unlocks_abduct_for_all
+					is_secondary_character_involvement_involved_trigger = {
+						CHAR = scope:target
+					}
+				} AND = { oumma_sp_char_unlocks_abduct_for_all = yes } }
+			}
+		}
+
+		is_adult = yes
+		is_playable_character = yes
+		is_imprisoned = no
+	}
+	valid = {
+		is_playable_character = yes
+		is_ruler = yes
+		is_incapable = no
+		custom_description = { 
+			text = abduct_own_children_block
+			object = scope:target
+
+			trigger_if = {
+				limit = {
+					is_parent_of = scope:target
+				}
+				has_trait_with_flag = can_murder_own_children
+			}
+		}
+		scope:target = {
+			is_imprisoned = no
+			is_hostage = no
+			exists = location
+			in_diplomatic_range = scope:owner
+		}
+		
+		NOT = {
+			scope:owner = {
+				is_ai = yes
+				has_opinion_modifier = {
+					target = scope:target
+					modifier = repentant_opinion
+				}
+			}
+		}
+		trigger_if = {
+			limit = { has_variable = no_scheming_allowed_var }
+			custom_tooltip = {
+				text = no_scheming_allowed_var_tt
+				var:no_scheming_allowed_var != scope:target
+			}
+		}
+	}
+
+	
+	agent_leave_threshold = -25
+	agent_join_chance = {
+		base = 0
+
+		ai_agent_join_chance_basic_suite_modifier = yes
+		ai_agent_join_chance_hostile_grievous_modifier = yes
+	}
+	agent_groups_owner_perspective = { courtiers guests scripted_relations puppets }
+	agent_groups_target_character_perspective = { courtiers vassals }
+	valid_agent = { is_valid_agent_standard_trigger = yes }
+
+	odds_prediction = {
+		add = hostile_scheme_base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_intrigue_value
+		add = agent_groups_owner_perspective_value
+		add = agent_groups_target_character_perspective_value
+		add = odds_abduct_scheme_misc_value 
+		min = 0
+	}
+	
+	
+	base_success_chance = {
+		base = 0
+		scheme_type_skill_success_chance_modifier = { SKILL = INTRIGUE }
+
+		hostile_scheme_base_chance_modifier = yes
+
+		
+		apply_calculated_scheme_success_chance_adjustments_modifier = yes
+
+		
+		modifier = {
+			add = 100
+			desc = "SCHEME_DISCOVERED_ESCAPE_TUNNEL"
+			scope:owner = {
+				exists = var:discovered_escape_tunnel_of
+				var:discovered_escape_tunnel_of = scope:target
+			}
+		}
+		
+		dangerous_hostile_scheme_base_chance_modifier = yes
+
+		
+		house_feud_hostile_scheme_success_modifier = yes
+
+		
+		first_valid = {
+			modifier = { 
+				add = -75
+				desc = "sway_foreign_target"
+				scope:target = {
+					is_ruler = yes
+					scope:target.top_liege != scope:owner.top_liege
+				}
+			}
+			modifier = { 
+				add = -40
+				desc = "sway_foreign_target"
+				scope:target = {
+					is_foreign_court_or_pool_guest = no
+					scope:target.top_liege != scope:owner.top_liege
+				}
+			}
+			modifier = { 
+				add = -50
+				desc = "FABRICATE_HOOK_RULER_TARGET"
+				scope:target = {
+					is_ruler = yes
+					scope:target.top_liege = scope:owner.top_liege
+				}
+			}
+		}
+
+		
+		first_valid = {
+			modifier = {
+				add = -500
+				desc = "SCHEME_AT_WAR"
+				scope:target = {
+					is_at_war_with = scope:owner
+				}
+			}
+			modifier = {
+				add = -350
+				scope:target = {
+					is_playable_character = no
+					this != top_liege
+					any_liege_or_above = {
+						is_at_war_with = scope:owner
+					}
+				}
+				desc = "SCHEME_AT_WAR_WITH_LIEGE"
+			}
+			modifier = {
+				add = -250
+				scope:target = {
+					is_playable_character = yes
+					this != top_liege
+					any_liege_or_above = {
+						is_at_war_with = scope:owner
+					}
+				}
+				desc = "SCHEME_AT_WAR_WITH_LIEGE"
+			}
+		}
+
+		
+		diarch_scheming_within_realm_bonus_modifier = yes
+		
+		
+		modifier = {
+			add = 25
+			desc = "SCHEME_SECRET_DOMICILE_TUNNEL"
+			scope:owner = {
+				exists = var:ep3_secret_tunnels_var
+			}
+		}
+	}
+	base_secrecy = {
+		add = secrecy_base_value
+		add = countermeasure_apply_secrecy_maluses_value
+	}
+
+	
+	on_start = {
+		set_variable = {
+			name = apply_countermeasures
+			value = flag:calculating
+		}
+		add_scheme_starting_opportunities_intrigue_effect = yes
+		
+		if = {
+			limit = {
+				scheme_owner = {
+					NOT = { has_variable = agents_added }
+				}
+			}
+			add_agent_slot = agent_thug
+			add_agent_slot = agent_thug
+			add_agent_slot = agent_muscle
+			add_agent_slot = agent_footpad
+			add_agent_slot = agent_lookout
+		}
+	}
+	on_phase_completed = {
+		suppress_scheme_follow_up_event_till_input_given_effect = yes
+		abduct_scheme_prep_effect = yes
+		cap_schemes_and_fire_reminders_effect = yes
+	}
+	on_hud_click  = { abduct_scheme_prep_effect = yes }
+	on_semiyearly = {
+		if = {
+			limit = {
+				scheme_owner = { is_ai = yes }
+			}
+			abduct_scheme_prep_effect = yes
+			purge_ai_scheme_slots_effect = yes
+		}
+	}
+	on_monthly = {
+		hostile_scheme_monthly_discovery_chance_effect = yes
+
+		if = {
+			limit = {
+				NOT = { exists = scope:discovery_event_happening }
+			}
+			scheme_owner = {
+				trigger_event = {
+					on_action = abduct_ongoing
+					days = { 1 30 }
+				}
+			}
+		}
+	}
+	on_invalidated = {
+		scheme_target_character = {
+			save_scope_as = target
+		}
+		scheme_owner = {
+			save_scope_as = owner
+		}
+		if = {
+			limit = {
+				scope:target = { is_alive = no }
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = abduct_scheme_invalidated_title
+					left_icon = scope:target
+					custom_tooltip = scheme_target_died
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target = {
+					is_imprisoned = yes
+					imprisoner = scope:owner
+				}
+				scope:owner = {
+					NOT = { has_character_flag = is_in_event_abduct_outcome_0001 } 
+				}
+			}
+			scope:owner = {
+				send_interface_message = {
+					title = abduct_scheme_invalidated_title
+					type = abduct_invalidated_i_imprisoned_message
+					desc = abduct_scheme_i_imprisoned_them_message
+					left_icon = scope:target
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target = {
+					is_imprisoned = yes
+					imprisoner != scope:owner
+				}
+			}
+			scope:target.imprisoner = {
+				save_scope_as = other_imprisoner
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = abduct_scheme_invalidated_title
+					left_icon = scope:target
+					right_icon = scope:other_imprisoner
+					custom_description_no_bullet = {
+						subject = scope:other_imprisoner
+						object = scope:target
+						text = scheme_target_imprisoned_by_other
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target = {
+					NOT = { in_diplomatic_range = scope:owner }
+				}
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = abduct_scheme_invalidated_title
+					left_icon = scope:target
+					custom_description_no_bullet = {
+						object = scope:target
+						text = scheme_target_not_in_diplomatic_range
+					}
+				}
+			}
+		}
+	}
+}
+
+# Depuis schemes/scheme_types/fabricate_hook_scheme.txt
+fabricate_hook = {
+	
+	skill = intrigue
+	desc = fabricate_hook_desc_general
+	success_desc = "FABRICATE_HOOK_SUCCESS_DESC"
+	discovery_desc = "FABRICATE_HOOK_DISCOVERY_DESC"
+	icon = icon_scheme_fabricate_hook
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	category = hostile
+	target_type = character
+	is_secret = yes
+	maximum_breaches = 5
+	cooldown = { years = 2 }
+
+	
+	speed_per_skill_point = t2_spsp_owner_value
+	speed_per_target_skill_point = t2_spsp_target_value
+	spymaster_speed_per_skill_point = t2_spsp_owner_spy_value
+	target_spymaster_speed_per_skill_point = t2_spsp_target_spy_value
+	tier_speed = 1	
+	base_progress_goal = t2_base_phase_length_value
+	maximum_secrecy = 95
+	base_maximum_success = t2_base_max_success_value
+	phases_per_agent_charge = 1
+	success_chance_growth_per_skill_point = t2_scgpsp_value
+
+	
+	allow = {
+		OR = {
+			AND = {
+				has_fulfillment_parameter = sp_fabricate_hook_court_chaplain
+				custom_tooltip = {
+					text = fabricate_hook_target_is_court_chaplain_tt
+					scope:owner.cp:councillor_court_chaplain ?= scope:target
+				}
+			}
+			has_personal_tenet_flag = tenet_sacred_shadows_fabricate_hook
+			has_perk = truth_is_relative_perk 
+			scope:owner = { 
+				has_trait = vengeful 
+				has_relation_rival = scope:target 
+			}
+			AND = {
+				OR = { any_character_struggle = {
+					involvement = involved
+					has_struggle_phase_parameter = unlocks_fabricate_hooks_for_all
+					is_secondary_character_involvement_either_trigger = {
+						CHAR = scope:target
+					}
+				} AND = { oumma_sp_char_unlocks_fabricate_hooks_for_all = yes } }
+			}
+			AND = {
+				government_has_flag = government_uses_house_unity
+				house ?= { has_house_unity_parameter = unity_unlock_fabricate_hooks }
+				scope:target.house ?= house
+			}
+		}
+		
+		is_adult = yes
+		is_playable_character = yes
+		is_imprisoned = no
+	}
+	valid = {
+		is_incapable = no
+		trigger_if = {
+			limit = { exists = scope:target.court_owner }
+			custom_description = {
+				text = was_discovered_fabricating_hooks_already
+				NOT = {
+					scope:target.court_owner = {
+						has_opinion_modifier = {
+							target = scope:owner
+							modifier = fabricated_hook_against_court_opinion
+						}
+					}
+				}
+			}
+		}
+		trigger_else = {
+			custom_description = {
+				text = can_not_fabricate_hooks_on_wanderers
+				always = no
+			}
+		}
+		scope:target = {
+			is_adult = yes
+			is_imprisoned = no
+			is_incapable = no
+			
+			in_diplomatic_range = scope:owner
+		}
+
+		
+		
+		
+		custom_description = {
+			text = in_diplomatic_range
+			scope:target = {
+				exists = location
+			}
+		}
+
+		custom_description = {
+			text = already_has_hook_on_ruler_target
+			NOT = { scope:owner = { has_hook = scope:target } }
+			object = scope:target
+		}
+		custom_description = {
+			text = already_has_strong_hook_on_target
+			NOT = { scope:owner = { has_strong_hook = scope:target } }
+			object = scope:target
+		}
+		custom_description = {
+			text = already_knows_secret_about_ruler_target
+			NOT = {
+				scope:target = {
+					is_ruler = yes
+					any_secret = {
+						is_known_by = scope:owner
+						is_blackmailable_secret_trigger = { BLACKMAILER = scope:owner PARTICIPANT = scope:target }
+					}
+				}	
+			}
+		}
+		custom_description = {
+			text = already_knows_criminal_secret_about_target
+			NOT = {
+				scope:target = {
+					any_secret = {
+						is_criminal_for = scope:target
+						is_known_by = scope:owner
+						is_blackmailable_secret_trigger = { BLACKMAILER = scope:owner PARTICIPANT = scope:target }
+					}
+				}
+			}
+		}
+		
+		NOT = {
+			scope:owner = {
+				is_ai = yes
+				has_opinion_modifier = {
+					target = scope:target
+					modifier = repentant_opinion
+				}
+			}
+		}
+	}
+
+	
+	agent_leave_threshold = -25
+	agent_join_chance = {
+		base = 0
+		
+		ai_agent_join_chance_basic_suite_modifier = yes
+		ai_agent_join_chance_hostile_taboo_modifier = yes
+	}
+	valid_agent = { is_valid_agent_standard_trigger = yes }
+	agent_groups_owner_perspective = { courtiers guests scripted_relations puppets }
+	agent_groups_target_character_perspective = { courtiers vassals }
+
+	odds_prediction = {
+		add = hostile_scheme_base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_intrigue_value
+		add = agent_groups_owner_perspective_value
+		add = agent_groups_target_character_perspective_value
+		add = odds_fabricate_hook_scheme_misc_value
+		min = 0
+	}
+
+	
+	base_success_chance = {
+		base = 0
+		scheme_type_skill_success_chance_modifier = { SKILL = INTRIGUE }
+
+		hostile_scheme_base_chance_modifier = yes
+
+		
+		apply_indirect_scheme_success_chance_adjustments_modifier = yes
+
+		modifier = {
+			add = 20
+			desc = FABRICATE_HOOK_DECEITFUL
+			scope:owner = {
+				has_trait = deceitful
+			}
+		}
+
+		modifier = {
+			add = -20
+			desc = FABRICATE_HOOK_HONEST
+			scope:owner = {
+				has_trait = honest
+			}
+		}
+
+		modifier = {
+			add = 10
+			desc = FABRICATE_HOOK_TARGET_TRUSTING
+			scope:target = {
+				has_trait = trusting
+			}
+		}
+
+		modifier = {
+			add = 10
+			desc = FABRICATE_HOOK_TARGET_INTELLECT_BAD_1
+			scope:target = {
+				has_trait = intellect_bad_1
+			}
+		}
+
+		modifier = {
+			add = 20
+			desc = FABRICATE_HOOK_TARGET_INTELLECT_BAD_2
+			scope:target = {
+				has_trait = intellect_bad_2
+			}
+		}
+
+		modifier = {
+			add = 30
+			desc = FABRICATE_HOOK_TARGET_INTELLECT_BAD_3
+			scope:target = {
+				has_trait = intellect_bad_3
+			}
+		}
+
+		modifier = {
+			add = -10
+			desc = FABRICATE_HOOK_TARGET_INTELLECT_GOOD_1
+			scope:target = {
+				has_trait = intellect_good_1
+			}
+		}
+
+		modifier = {
+			add = -20
+			desc = FABRICATE_HOOK_TARGET_INTELLECT_GOOD_2
+			scope:target = {
+				has_trait = intellect_good_2
+			}
+		}
+
+		modifier = {
+			add = -30
+			desc = FABRICATE_HOOK_TARGET_INTELLECT_GOOD_3
+			scope:target = {
+				has_trait = intellect_good_3
+			}
+		}
+
+		modifier = {
+			add = -20
+			desc = FABRICATE_HOOK_TARGET_SCHEMER
+			scope:target = {
+				has_trait = schemer
+			}
+		}
+
+		modifier = {
+			add = -20
+			desc = FABRICATE_HOOK_TARGET_PARANOID
+			scope:target = {
+				has_trait = paranoid
+			}
+		}
+
+		modifier = {
+			add = -10
+			desc = FABRICATE_HOOK_TARGET_FICKLE
+			scope:target = {
+				has_trait = fickle
+			}
+		}
+
+		modifier = {
+			add = 10
+			desc = FABRICATE_HOOK_TARGET_ARROGANT
+			scope:target = {
+				has_trait = arrogant
+			}
+		}
+
+		modifier = {
+			add = 20
+			desc = FABRICATE_HOOK_TARGET_GREEDY
+			scope:target = {
+				has_trait = greedy
+			}
+		}
+
+		modifier = {
+			add = 10
+			desc = FABRICATE_HOOK_TARGET_CRAVEN
+			scope:target = {
+				has_trait = craven
+			}
+		}
+
+		
+		diarch_scheming_within_realm_bonus_modifier = yes
+
+		compare_modifier = {
+			value = scope:owner.cp:councillor_spymaster.intrigue
+			multiplier = 2
+			desc = FABRICATE_HOOK_SPYMASTER_INTRIGUE
+			trigger = {
+				exists = scope:owner.cp:councillor_spymaster
+				scope:owner.cp:councillor_spymaster != scope:target
+			}
+		}
+		
+		modifier = {
+			add = -50
+			desc = FABRICATE_HOOK_TARGETING_SPYMASTER
+			scope:target = {
+				has_council_position = councillor_spymaster
+			}
+		}
+		
+		
+		modifier = {
+			add = -100
+			desc = "SCHEME_VS_SPIRITUAL_HOF"
+			scope:target = {
+				faith = scope:owner.faith
+				faith = {
+					has_doctrine = doctrine_spiritual_head
+				}
+				faith = {
+					religious_head ?= {
+			 			this = scope:target
+			 		}
+				}
+			}
+		}
+	}	
+	base_secrecy = {
+		add = secrecy_base_value
+		add = countermeasure_apply_secrecy_maluses_value
+	}
+
+	
+	on_start = {
+		set_variable = {
+			name = apply_countermeasures
+			value = flag:indirect
+		}
+		add_scheme_starting_opportunities_intrigue_effect = yes
+		
+		if = {
+			limit = {
+				scheme_owner = {
+					NOT = { has_variable = agents_added }
+				}
+			}
+			add_agent_slot = agent_outcast
+			add_agent_slot = agent_diplomat
+			add_agent_slot = agent_thief
+			add_agent_slot = agent_infiltrator
+			add_agent_slot = agent_lookout
+		}
+	}
+	on_phase_completed = {
+		suppress_scheme_follow_up_event_till_input_given_effect = yes
+		fabricate_hook_scheme_prep_effect = yes
+		cap_schemes_and_fire_reminders_effect = yes
+	}
+	on_hud_click  = { fabricate_hook_scheme_prep_effect = yes }
+	on_monthly = {
+		hostile_scheme_monthly_discovery_chance_effect = yes
+		if = {
+			limit = {
+				NOT = { exists = scope:discovery_event_happening }
+			}
+			scheme_owner = {
+				trigger_event = {
+					on_action = fabricate_hook_ongoing
+					days = { 1 30 }
+				}
+			}
+		}
+	}
+	on_semiyearly = {
+		if = {
+			limit = {
+				scheme_owner = { is_ai = yes }
+			}
+			fabricate_hook_scheme_prep_effect = yes
+		}
+	}
+	on_invalidated = {
+		scheme_target_character = {
+			save_scope_as = target
+		}
+		scheme_owner = {
+			save_scope_as = owner
+		}
+		if = {
+			limit = {
+				scope:target = { is_alive = no }
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = fabricate_hook_scheme_invalidated_title
+					left_icon = scope:target
+					custom_tooltip = scheme_target_died
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target = {
+					is_imprisoned = yes
+				}
+			}
+			scope:target.imprisoner = { save_scope_as = other_imprisoner }
+			scope:owner = {
+				send_interface_toast = {
+					title = fabricate_hook_scheme_invalidated_title
+					left_icon = scope:target
+					custom_description_no_bullet = {
+						subject = scope:other_imprisoner
+						object = scope:target
+						text = scheme_target_imprisoned_by_other
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target = {
+					has_trait = incapable
+				}
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = fabricate_hook_scheme_invalidated_title
+					left_icon = scope:target
+					custom_tooltip = scheme_target_is_incapable
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:owner = {
+					has_hook = scope:target
+				}
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = fabricate_hook_scheme_invalidated_title
+					left_icon = scope:target
+					custom_tooltip = fabricate_hook_has_gained_hook
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target = { 
+					NOT = { in_diplomatic_range = scope:owner } 
+				}
+			}
+			scope:owner = {
+				send_interface_toast = {
+					title = fabricate_hook_scheme_invalidated_title
+					left_icon = scope:target
+					custom_description_no_bullet = {
+						object = scope:target
+						text = scheme_target_not_in_diplomatic_range
+					}
+				}
+			}
+		}
+	}
+}
+

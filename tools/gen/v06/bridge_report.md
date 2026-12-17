@@ -1,0 +1,195 @@
+# Rapport du pont des luttes (0.6.0)
+
+## Objets rechargés : 87
+- casus_belli_types : county_struggle_cb (00_struggle_war.txt)
+- casus_belli_types : tribal_subjugation_cb (00_subjugation.txt)
+- casus_belli_types : vassalization_cb (00_vassalization.txt)
+- casus_belli_types : fp2_border_raid (03_fp2_wars.txt)
+- casus_belli_types : fp2_expel_interloper (03_fp2_wars.txt)
+- character_interactions : offer_vassalization_interaction (00_character_interactions.txt)
+- character_interactions : grant_independence_interaction (00_character_interactions.txt)
+- character_interactions : fp3_demand_submission_interaction (00_fp3_interactions.txt)
+- character_interactions : fp3_request_turkic_invasion_interaction (00_fp3_interactions.txt)
+- character_interactions : fp3_challenge_house_head_interaction (00_fp3_interactions.txt)
+- character_interactions : grant_titles_interaction (00_grant_titles_interaction.txt)
+- character_interactions : grant_governorship_interaction (00_grant_titles_interaction.txt)
+- character_interactions : arrange_marriage_interaction (00_marriage_interactions.txt)
+- character_interactions : marry_off_interaction (00_marriage_interactions.txt)
+- character_interactions : fabricate_hook_interaction (00_perk_interactions.txt)
+- character_interactions : demand_payment_interaction (00_perk_interactions.txt)
+- character_interactions : buy_claim_interaction (00_perk_interactions.txt)
+- character_interactions : release_from_prison_interaction (00_prison_interactions.txt)
+- character_interactions : execute_prisoner_interaction (00_prison_interactions.txt)
+- character_interactions : ask_for_conversion_interaction (00_religious_interactions.txt)
+- character_interactions : ask_for_conversion_courtier_interaction (00_religious_interactions.txt)
+- character_interactions : demand_conversion_interaction (00_religious_interactions.txt)
+- character_interactions : demand_conversion_vassal_ruler_interaction (00_religious_interactions.txt)
+- character_interactions : demand_conversion_player_ruler_interaction (00_religious_interactions.txt)
+- character_interactions : attempt_conversion_of_local_ruler_interaction (00_religious_interactions.txt)
+- character_interactions : start_abduct (00_scheme_interactions.txt)
+- character_interactions : befriend_interaction (00_scheme_interactions.txt)
+- character_interactions : abandon_hook_interaction (00_trait_interactions.txt)
+- character_interactions : vassal_claim_liege_title_interaction (00_vassal_interactions.txt)
+- character_interactions : end_war_attacker_white_peace_interaction (00_war.txt)
+- character_interactions : incite_revolts_interaction (03_fp2_interactions.txt)
+- character_interactions : contract_assistance_interaction (03_fp2_interactions.txt)
+- character_interactions : request_contract_assistance_interaction (03_fp2_interactions.txt)
+- character_interactions : enforce_truce_interaction (03_fp2_interactions.txt)
+- character_interactions : bargain_fealty_interaction (03_fp2_interactions.txt)
+- character_interactions : transfer_county_interaction (06_ep3_interactions.txt)
+- character_interactions : offer_confederation_interaction (09_mpo_interactions.txt)
+- character_interactions : mpo_offer_submission_or_ruin (09_mpo_interactions.txt)
+- character_interactions : celestial_extinguish_noble_family_interaction (10_tgp_interactions.txt)
+- council_tasks : task_conversion (00_court_chaplain_tasks.txt)
+- council_tasks : task_develop_county (00_steward_tasks.txt)
+- decisions : create_holy_order_decision (00_holy_order_decisions.txt)
+- decisions : sale_of_titles_decision (00_lifestyle_decisions.txt)
+- decisions : commission_epic_decision (00_lifestyle_decisions.txt)
+- decisions : deceitful_progress_hostile_schemes_decision (00_trait_decisions.txt)
+- decisions/dlc_decisions : golden_age_jewish_science_in_iberia_decision (03_fp2_decisions.txt)
+- decisions/dlc_decisions : secure_iberian_foothold_decision (03_fp2_decisions.txt)
+- decisions/dlc_decisions : build_holy_pilgrim_roads_decision (03_fp2_decisions.txt)
+- important_actions : action_can_offer_assistance (03_fp2_actions.txt)
+- schemes/scheme_types : abduct (abduct_scheme.txt)
+- schemes/scheme_types : fabricate_hook (fabricate_hook_scheme.txt)
+- script_values : hybridization_threshold_value (00_culture_values.txt)
+- script_values : befriend_interaction_cost_value (00_interaction_values.txt)
+- script_values : hostile_scheme_base_odds_prediction_guts_value (00_scheme_values.txt)
+- script_values : standard_truce_duration_days (00_war_values.txt)
+- script_values : faith_conversion_cost_mult (02_religion_values.txt)
+- script_values : pt_sum_small_value (03_dlc_fp2_script_values.txt)
+- script_values : pt_sum_medium_value (03_dlc_fp2_script_values.txt)
+- script_values : pt_sum_large_value (03_dlc_fp2_script_values.txt)
+- script_values : common_cb_cost_multiplier (99_casus_belli_values.txt)
+- script_values : common_cb_piety_cost_multiplier (99_casus_belli_values.txt)
+- script_values : common_cb_prestige_cost_multiplier (99_casus_belli_values.txt)
+- script_values : court_chaplain_fabricate_claim_struggle_penalty_multiplier_value (99_court_chaplain_values.txt)
+- script_values : court_chaplain_conversion_contextual_bonuses (99_court_chaplain_values.txt)
+- script_values : steward_promote_culture_contextual_bonuses (99_steward_values.txt)
+- scripted_effects : disburse_feast_activity_rewards (00_activity_effects.txt)
+- scripted_effects : marriage_interaction_on_accept_effect (00_marriage_interaction_effects.txt)
+- scripted_effects : on_claimant_faction_war_win_common (00_war_effects.txt)
+- scripted_effects : on_ceremonial_claimant_faction_war_win_common (00_war_effects.txt)
+- scripted_effects : gifting_leads_towards_friendship_effect (03_dlc_fp2_scripted_effects.txt)
+- scripted_modifiers : offer_vassalization_interaction_ai_acceptance_bonus (00_character_interaction_modifiers.txt)
+- scripted_modifiers : marriage_ai_accept_modifier (00_marriage_scripted_modifiers.txt)
+- scripted_modifiers : hostile_scheme_base_chance_modifier (00_scheme_scripted_modifiers.txt)
+- scripted_modifiers : hostile_scheme_title_base_chance_modifier (00_scheme_scripted_modifiers.txt)
+- scripted_triggers : task_conversion_valid_county_trigger (00_councillor_triggers.txt)
+- scripted_triggers : struggle_blocks_invasion_conquest_cb_trigger (00_generic_struggle_scripted_triggers.txt)
+- scripted_triggers : can_use_befriend_scheme_trigger (00_scheme_triggers.txt)
+- scripted_triggers : has_access_to_claim_throne_scheme_trigger (00_scheme_triggers.txt)
+- scripted_triggers : religious_war_struggle_check_trigger (00_war_and_peace_triggers.txt)
+- scripted_triggers : fp2_purchase_truce_interaction_soft_requirements_trigger (03_fp2_scripted_triggers.txt)
+- on_action : on_alliance_added (rejoué)
+- on_action : on_county_auto_granted_to_liege_culture (rejoué)
+- on_action : on_county_auto_granted_to_local_culture (rejoué)
+- on_action : on_building_completed (rejoué)
+- on_action : on_set_relation_friend (rejoué)
+- on_action : on_set_relation_guardian (rejoué)
+- on_action : on_remove_relation_guardian (rejoué)
+
+## Tests laissés de côté : 3
+- important_actions/03_fp2_actions.txt:action_can_offer_assistance : unlocks_contract_assistance_interaction (test sous NOT ou hors d'un bloc de lutte)
+- scripted_triggers/00_generic_struggle_scripted_triggers.txt:are_holy_wars_disabled_in_struggle_phase_trigger : holy_wars_in_region_cannot_be_declared (test sous NOT ou hors d'un bloc de lutte)
+- scripted_triggers/00_generic_struggle_scripted_triggers.txt:are_holy_wars_disabled_in_struggle_phase_trigger : holy_wars_in_region_cannot_be_declared (test sous NOT ou hors d'un bloc de lutte)
+
+## Fichiers non repris en 0.6.0 (événements, on_actions, compétences, vizirat, postures)
+- diarchies/diarchy_types/00_primeministerships.txt : 1 test(s)
+- events/activities/coronation_activity/coronation_events_1.txt : 4 test(s)
+- events/scheme_events/learn_language_scheme/learn_language_outcome_events.txt : 2 test(s)
+- events/scheme_events/sway_scheme/sway_outcome_events.txt : 9 test(s)
+- lifestyle_perks/00_diplomacy_3_family_tree_perks.txt : 1 test(s)
+- vassal_stances/00_vassal_stances.txt : 2 test(s)
+
+## Correspondance des effets
+- apply_truce_when_sending_ward : caliphate, renewal
+- caliph_cant_be_dissolutioned : caliphate, fragmentation
+- can_trade_piety_for_marriage_acceptance : fragmentation
+- cheaper_incursions_vs_caliph : fragmentation
+- cheaper_to_convert_to_struggle_culture : crisis
+- cheaper_to_convert_to_struggle_faith : crisis
+- claims_in_region_cost_prestige_not_gold_for_involved_parties : crisis
+- claims_in_region_more_expensive_to_press_for_uninvolved : sultans
+- completing_building_in_castle_gives_prosperity : renewal
+- completing_building_in_temple_gives_piety : caliphate, fragmentation, renewal
+- county_conversion_disabled_for_involved_faiths_within_region : coexistence
+- county_culture_conversion_in_region_proceeds_faster : renewal
+- county_culture_conversion_in_region_proceeds_slower : sultans
+- county_faith_conversion_in_region_proceeds_faster : crisis
+- county_faith_conversion_in_region_proceeds_slower : renewal, sultans
+- demand_submission_interaction_unlocked : fragmentation
+- easier_culture_hybridising_for_involved_and_interlopers : coexistence
+- empowered_vizierate : fragmentation
+- fp3_caliph_gets_cheaper_subjugation_cb : fragmentation
+- fp3_sway_scheme_more_powerful : fragmentation
+- fp3_sway_vassals_removes_disloyalty : fragmentation
+- gain_acceptance_when_developing_other_culture_county : caliphate, crisis
+- granting_independence_to_non_dejure_gives_renown : caliphate, renewal
+- granting_title_to_local_noble_gives_prestige : caliphate, crisis
+- holy_order_can_be_created_by_dukes : sultans
+- holy_wars_in_region_cannot_be_declared : coexistence, crisis, renewal, sultans
+- install_loyalist_cb_unlocked : fragmentation
+- interfaith_marriages_available_between_involved_characters : coexistence, crisis, renewal, sultans
+- interfaith_marriages_between_involved_characters_costs_piety : sultans
+- interfaith_marriages_between_involved_characters_gives_piety : coexistence
+- invasion_conquest_war_cannot_be_declared : caliphate, coexistence, renewal
+- involved_form_alliances_with_each_other_easier : coexistence
+- involved_or_interloper_diff_faith_wars_in_struggle_region_more_expensive_prestige_costs : renewal
+- involved_or_interloper_wars_in_struggle_region_cheaper_costs : sultans
+- involved_or_interloper_wars_in_struggle_region_cheaper_piety_costs : sultans
+- involved_or_interloper_wars_in_struggle_region_cheaper_prestige_costs : crisis
+- learning_languages_gives_piety : coexistence
+- learning_languages_gives_prestige : caliphate, crisis
+- less_dissolution_more_claimants : caliphate, fragmentation
+- offer_vassalization_removes_disloyalty : fragmentation
+- piety_from_converting_county : fragmentation
+- piety_from_converting_involved_rulers : fragmentation
+- piety_from_new_alliance : caliphate, renewal
+- piety_level_affects_vassalage_acceptance : fragmentation
+- powerful_vassal_can_claim_liege_titles : sultans
+- release_prisoner_diff_culture_gives_prestige : caliphate, coexistence, renewal
+- release_prisoner_diff_faith_gives_prestige : coexistence, renewal
+- same_faith_friend_piety_gain : caliphate, renewal
+- struggle_agents_less_likely_to_join_schemes : coexistence
+- struggle_becoming_friend_gives_prestige : coexistence
+- struggle_cannot_execute_involved_prisoners : coexistence
+- struggle_cb_cost_major : coexistence, renewal
+- struggle_cb_cost_minor : sultans
+- struggle_cheaper_buy_truce : coexistence, renewal
+- struggle_clash_restricted_to_single_county : coexistence, renewal
+- struggle_different_culture_more_likely_to_use_minority_stance : fragmentation
+- struggle_gifts_involved_diff_faith_culture_leads_to_friendship : coexistence
+- struggle_grant_titles_diff_faith_culture_gives_prestige : renewal
+- struggle_grant_titles_diff_faith_culture_to_leads_to_friendship : coexistence
+- struggle_high_impact_on_terrain_danger : sultans
+- struggle_prestige_from_befriending_same_culture : fragmentation
+- struggle_prestige_from_feast : coexistence
+- struggle_prestige_install_same_culture_claimant : fragmentation
+- struggle_unlocks_befriend_schemes_for_everyone : caliphate, coexistence, crisis
+- truces_by_involved_or_interlopers_within_region_longer : coexistence, renewal
+- truces_by_involved_or_interlopers_within_region_shorter : sultans
+- unlocks_abandon_hook_for_all : fragmentation
+- unlocks_abduct_for_all : crisis
+- unlocks_bargain_fealty_interaction : crisis
+- unlocks_border_raid_casus_belli : crisis, sultans
+- unlocks_build_pilgrim_roads_decision : coexistence
+- unlocks_buy_claim_for_all : crisis
+- unlocks_challenge_house_head_for_clans : fragmentation
+- unlocks_claim_throne_for_all : crisis, fragmentation
+- unlocks_claim_throne_for_caliph_vassals : caliphate
+- unlocks_claim_throne_for_powerful_vassals : sultans
+- unlocks_contract_assistance_interaction : crisis
+- unlocks_demand_payments_for_all : crisis
+- unlocks_enforce_truces_interaction : renewal
+- unlocks_epic_commission_for_independent_rulers : caliphate, crisis
+- unlocks_expedite_scheme_decision : sultans
+- unlocks_fabricate_hooks_for_all : crisis
+- unlocks_forced_vassalization_casus_belli : sultans
+- unlocks_golden_age_jewish_science_decision : coexistence
+- unlocks_iberian_reclamation_casus_belli : coexistence, renewal
+- unlocks_incite_revolts_interaction : crisis
+- unlocks_secure_iberian_foothold_decision : crisis, sultans
+- unlocks_sell_minor_title_for_kings_and_higher : crisis
+- unlocks_truce_purchasing_interaction : crisis, sultans
+- white_peace_acceptance_between_involved_or_interloper_with_region_easier : renewal

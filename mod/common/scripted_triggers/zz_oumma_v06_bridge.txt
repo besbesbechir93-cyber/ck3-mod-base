@@ -1,0 +1,484 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_struggle_bridge.py : ne pas modifier à la main.
+# Copies des objets vanilla qui testent un effet de lutte, avec le pont vers le cycle de l'Oumma.
+
+
+# Depuis scripted_triggers/00_councillor_triggers.txt
+task_conversion_valid_county_trigger = {
+	is_landless_type_title = no
+	save_temporary_scope_as = county_check
+	
+	trigger_if = {
+		limit = {
+			OR = {
+				scope:councillor_liege = {
+					tgp_has_access_to_ministry_trigger = yes
+				}
+				faith = scope:councillor_liege.faith
+				scope:councillor.faith = scope:councillor_liege.faith
+			}
+		}
+		custom_tooltip = {
+			text = task_conversion.tt.county_rite_already_matches_liege
+			rite != scope:councillor_liege.rite
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = task_conversion.tt.county_rite_already_matches_chaplain
+			rite != scope:councillor.rite
+		}
+	}
+
+	trigger_if = {
+		limit = {
+			scope:councillor_liege = {
+				is_alive = yes
+				has_variable = hold_court_8120_religion_block
+			}
+		}
+		custom_tooltip = {
+			text = hold_court_8120_conversion_tt
+			faith != scope:councillor_liege.var:hold_court_8120_religion_block
+		}
+	}
+	custom_description = { 
+		text = "is_protected_via_contract_self_or_liege"
+		subject = holder
+		
+		trigger_if = {
+			limit = {
+				scope:county_check.holder = { is_vassal_or_below_of = scope:councillor_liege }
+				scope:councillor_liege.faith != scope:county_check.holder.faith
+			}
+			holder = {
+				NOR = {
+					vassal_contract_has_flag = religiously_protected
+					any_liege_or_above = {
+						is_vassal_or_below_of = scope:councillor_liege
+						vassal_contract_has_flag = religiously_protected
+					}
+				}
+			}
+		}
+	}
+	trigger_if = {
+		limit = {	
+			var:cannot_be_converted_by_value ?= scope:councillor_liege		
+		}
+		custom_tooltip = {
+			text = promised_to_not_convert_county	
+			NOT = {
+				var:cannot_be_converted_by_value ?= scope:councillor_liege	
+			}
+		}
+	}
+	trigger_if = {
+		limit = {
+			scope:councillor_liege = { is_ai = yes }
+			OR = {
+				faith = scope:councillor_liege.faith
+				faith = scope:councillor.faith
+			}
+		}
+		NOT = {
+			rite = { has_variable = pam_rite_grace_period }
+		}
+	}
+	trigger_if = {
+		limit = { scope:councillor_liege = { is_ai = yes } }
+		
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = {
+					faith = {
+						has_doctrine_parameter = unreformed
+					}
+				}
+			}
+			OR = {
+				scope:councillor_liege = {
+					has_character_flag = vassal_directive_convert_faith
+					vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+				}
+				scope:councillor_liege = { ai_zeal >= 50 }
+				scope:county_check.faith = { has_doctrine_parameter = unreformed }
+				scope:county_check = { 
+					any_county_province = {
+						barony = {
+							is_holy_site_of = scope:councillor_liege.faith
+						}
+					}
+				}
+			}
+		}
+		
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = {
+					faith = {
+						faith_hostility_level = {
+							target = scope:county_check.faith
+							value <= faith_fully_accepted_level
+						}
+					}
+				}
+			}
+			OR = {
+				scope:councillor_liege = {
+					has_character_flag = vassal_directive_convert_faith
+					vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+				}
+				scope:councillor_liege = {
+					ai_zeal >= 100
+					ai_rationality <= -50
+				}
+				scope:county_check = { 
+					any_county_province = {
+						barony = {
+							is_holy_site_of = scope:councillor_liege.faith
+						}
+					}
+				}
+			}
+		}
+		
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = {
+					faith = {
+						faith_hostility_level = {
+							target = scope:county_check.faith
+							value <= faith_astray_level
+						}
+					}
+				}
+			}
+			trigger_if = {
+				limit = {
+					scope:councillor_liege = {
+						has_tolerant_faith_or_culture_trigger = yes
+					}
+				}
+				OR = {
+					scope:councillor_liege = {
+						has_character_flag = vassal_directive_convert_faith
+						vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+					}
+					scope:councillor_liege = { ai_zeal >= 100 }
+					scope:county_check = { popular_opinion <= -25 }
+					scope:county_check = { 
+						any_county_province = {
+							barony = {
+								is_holy_site_of = scope:councillor_liege.faith
+							}
+						}
+					}
+				}
+			}
+			trigger_else_if = {
+				limit = {
+					scope:councillor_liege = {
+						rite = { rite_has_doctrine = doctrine_pluralism_fundamentalist }
+					}
+				}
+				OR = {
+					scope:councillor_liege = {
+						has_character_flag = vassal_directive_convert_faith
+						vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+					}
+					scope:councillor_liege = { ai_zeal >= 0 }
+					scope:county_check = { popular_opinion <= -10 }
+					scope:county_check = { 
+						any_county_province = {
+							barony = {
+								is_holy_site_of = scope:councillor_liege.faith
+							}
+						}
+					}
+				}
+			}
+			trigger_else = {
+				OR = {
+					scope:councillor_liege = {
+						has_character_flag = vassal_directive_convert_faith
+						vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+					}
+					scope:councillor_liege = { ai_zeal >= 25 }
+					scope:county_check = { popular_opinion <= -15 }
+					scope:county_check = { 
+						any_county_province = {
+							barony = {
+								is_holy_site_of = scope:councillor_liege.faith
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = {
+					faith = faith:sunni
+					capital_province ?= { geographical_region = world_europe_west_iberia }
+					scope:county_check.rite = rite:maliki
+				}
+				scope:county_check = {
+					title_province = { geographical_region = world_europe_west_iberia }
+				}
+			}
+			OR = {
+				scope:councillor_liege = {
+					has_character_flag = vassal_directive_convert_faith
+					vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+				}
+				scope:councillor_liege = { ai_zeal >= 50 }
+				scope:county_check = { popular_opinion <= -20 }
+				scope:county_check = { 
+					any_county_province = {
+						barony = {
+							is_holy_site_of = scope:councillor_liege.faith
+						}
+					}
+				}
+			}
+		}
+		
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = {
+					OR = {
+						rite = { rite_has_tenet = tenet_tax_nonbelievers }
+						faith = { has_doctrine = special_doctrine_jizya }
+					}
+				}
+				scope:councillor_liege.faith = { faith_is_in_same_rf = { FAITH = scope:county_check.faith } }
+			}
+			OR = {
+				scope:councillor_liege = {
+					has_character_flag = vassal_directive_convert_faith
+					vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+				}
+				scope:councillor_liege = { ai_zeal >= 50 }
+				scope:county_check.faith = { has_doctrine_parameter = unreformed }
+				scope:councillor_liege.faith = {
+					any_holy_site_barony = {
+						kingdom = scope:county_check.kingdom
+					}
+				}
+				
+				AND = { 
+					scope:councillor_liege.religion = religion:islam_religion
+					scope:county_check.title_province = {
+						geographical_region = islamic_heartlands
+					}
+				}
+			}
+		}
+	}
+	
+	trigger_if = {
+		
+		limit = {
+			NOT = {
+				scope:county_check = { is_target_of_council_task = task_conversion }
+			}
+		}
+		NOT = {
+			scope:councillor_liege = {
+				custom_tooltip = {
+					text = task_conversion.tt.forbidden.due_to_struggle_phase
+					OR = { any_character_struggle = {
+						involvement = involved
+						is_struggle_parameter_active_secondary_county_trigger = {
+							PARAMETER = county_conversion_disabled_for_involved_faiths_within_region
+							COUNTY = scope:county_check
+						}
+					} AND = { oumma_sp_char_county_conversion_disabled_for_involved_faiths_within_region = yes } }
+				}
+			}
+		}
+	}
+}
+
+# Depuis scripted_triggers/00_generic_struggle_scripted_triggers.txt
+struggle_blocks_invasion_conquest_cb_trigger = {
+	trigger_if = {
+		limit = {
+			scope:attacker = {
+				OR = { any_character_struggle = {
+					involvement = involved
+					has_struggle_phase_parameter = invasion_conquest_war_cannot_be_declared
+				} AND = { oumma_sp_char_invasion_conquest_war_cannot_be_declared = yes } }
+			}
+			exists = scope:defender
+		}
+		scope:defender = {
+			NOR = {
+				OR = { any_character_struggle = {
+					involvement = involved
+					has_struggle_phase_parameter = invasion_conquest_war_cannot_be_declared
+				} AND = { oumma_sp_char_invasion_conquest_war_cannot_be_declared = yes } }
+				OR = { any_character_struggle = {
+					involvement = interloper
+					has_struggle_phase_parameter = invasion_conquest_war_cannot_be_declared
+				} AND = { oumma_sp_char_invasion_conquest_war_cannot_be_declared = yes } }
+			}
+		}
+	}
+	trigger_else = { always = yes }
+}
+
+# Depuis scripted_triggers/00_scheme_triggers.txt
+can_use_befriend_scheme_trigger = {
+	OR = {
+		custom_tooltip = { 
+			text = sp_befriend_chaplain_tt
+			has_fulfillment_parameter = sp_befriend_chaplain
+			exists = cp:councillor_court_chaplain
+			$TARGET$ = { this = prev.cp:councillor_court_chaplain }
+		}
+		custom_tooltip = { 
+			text = sp_befriend_hor_tt
+			has_fulfillment_parameter = sp_befriend_hor
+			exists = rite.head_of_rite
+			$TARGET$ = { this = prev.rite.head_of_rite }
+		}
+		custom_tooltip = {
+			text = sp_befriend_hof_tt
+			has_fulfillment_parameter = sp_befriend_hof
+			exists = faith.religious_head
+			$TARGET$ = { this = prev.faith.religious_head }
+		}
+		AND = {
+			house ?= { has_house_head_parameter = unlock_befriend_scheme }
+			is_house_head = yes
+		}
+		has_perk = befriend_perk
+		has_character_modifier = gdp_toast_to_relations_modifier
+		AND = {
+			dynasty ?= {
+				has_dynasty_perk = fp1_adventure_legacy_5
+			}
+			target_is_vassal_or_below = $TARGET$
+		}
+		culture = { has_cultural_parameter = automatic_befriend_access }
+		OR = { any_character_struggle = {
+			involvement = involved
+			has_struggle_phase_parameter = struggle_unlocks_befriend_schemes_for_everyone
+		} AND = { oumma_sp_char_struggle_unlocks_befriend_schemes_for_everyone = yes } }
+		AND = {
+			government_has_flag = government_uses_house_unity
+			house ?= { has_house_unity_parameter = unity_unlock_befriend_scheme }
+			$TARGET$.house ?= house	
+		}
+		government_has_flag = government_is_nomadic	
+	}
+}
+
+# Depuis scripted_triggers/00_scheme_triggers.txt
+has_access_to_claim_throne_scheme_trigger = {
+	OR = {
+		has_perk = meritocracy_perk
+		AND = {
+			is_diarch_of_target = $TARGET$
+			$TARGET$ = {
+				NOT = { has_diarchy_parameter = can_be_instantly_dismissed }
+			}
+		}
+		AND = {
+			is_powerful_vassal_of = $TARGET$
+			OR = { any_character_struggle = {
+				involvement = involved
+				has_struggle_phase_parameter = unlocks_claim_throne_for_powerful_vassals
+				is_secondary_character_involvement_involved_trigger = {
+					CHAR = $TARGET$
+				}
+			} AND = { oumma_sp_char_unlocks_claim_throne_for_powerful_vassals = yes } }
+		}
+		AND = {
+			OR = { any_character_struggle = {
+				involvement = involved
+				has_struggle_phase_parameter = unlocks_claim_throne_for_all
+				is_secondary_character_involvement_involved_trigger = {
+					CHAR = $TARGET$
+				}
+			} AND = { oumma_sp_char_unlocks_claim_throne_for_all = yes } }
+		}
+		AND = {
+			exists = title:d_sunni.holder
+			is_vassal_of = title:d_sunni.holder
+			OR = { any_character_struggle = {
+				involvement = involved
+				has_struggle_phase_parameter = unlocks_claim_throne_for_caliph_vassals
+			} AND = { oumma_sp_char_unlocks_claim_throne_for_caliph_vassals = yes } }
+		}
+		has_character_flag = confederation_claim_throne
+	}
+	trigger_if = {
+		limit = {
+			government_has_flag = government_is_celestial
+		}
+		NOT = {
+			any_liege_or_above = { has_title = title:h_china }
+		}
+	}
+	NOT = { government_has_flag = government_is_republic }
+}
+
+# Depuis scripted_triggers/00_war_and_peace_triggers.txt
+religious_war_struggle_check_trigger = {
+	
+	trigger_if = {
+		limit = {
+			scope:defender = {
+				OR = { any_character_struggle = {
+					involvement = involved
+					has_struggle_phase_parameter = holy_wars_in_region_cannot_be_declared
+				} AND = { oumma_sp_char_holy_wars_in_region_cannot_be_declared = yes } }
+			}
+		}
+		exists = scope:target
+		trigger_if = {
+			limit = { scope:target.tier = tier_county }
+			scope:target = {
+				NOT = {
+					OR = { any_county_struggle = {
+						has_struggle_phase_parameter = holy_wars_in_region_cannot_be_declared
+					} AND = { oumma_sp_county_holy_wars_in_region_cannot_be_declared = yes } }
+				}
+			}
+		}
+		trigger_else = { 
+			scope:target = {
+				any_in_de_facto_hierarchy = {  
+					tier = tier_county
+					NOT = {
+						OR = { any_county_struggle = {
+							has_struggle_phase_parameter = holy_wars_in_region_cannot_be_declared
+						} AND = { oumma_sp_county_holy_wars_in_region_cannot_be_declared = yes } }
+					}
+				}
+			}
+		}
+	}
+	are_holy_wars_disabled_by_struggle_conciliation_trigger = no 
+}
+
+# Depuis scripted_triggers/03_fp2_scripted_triggers.txt
+fp2_purchase_truce_interaction_soft_requirements_trigger = {
+	OR = {
+		always = no
+		OR = { any_character_struggle = {
+			involvement = involved
+			has_struggle_phase_parameter = unlocks_truce_purchasing_interaction
+		} AND = { oumma_sp_char_unlocks_truce_purchasing_interaction = yes } }
+		AND = {
+			has_perk = defensive_negotiations_perk
+			NOT = { government_has_flag = government_is_merchant }
+		}
+		culture = { has_cultural_parameter = unlocks_purchase_truce }
+		has_personal_tenet_flag = tenet_peace_of_god_personal_truce
+	}
+}
+
