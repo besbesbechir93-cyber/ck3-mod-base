@@ -29,7 +29,7 @@ oumma_selftest.0001 = {
 		oumma_v07_mamluk_training_effect = yes
 		if = { limit = { exists = scope:oumma_st_trainee } set_variable = { name = oumma_st_skill2 value = scope:oumma_st_trainee.martial } change_variable = { name = oumma_st_skill2 add = scope:oumma_st_trainee.prowess } }
 		if = { limit = { scope:oumma_st_trainee = { employer ?= root } } debug_log = "OUMMA_TEST|A7.2e|OK|trainee employed by me" } else = { debug_log = "OUMMA_TEST|A7.2e|KO|trainee employed by me" }
-		if = { limit = { is_target_in_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee } } debug_log = "OUMMA_TEST|A7.2l|OK|trainee still in list (should be removed after graduating)" } else = { debug_log = "OUMMA_TEST|A7.2l|KO|trainee still in list (should be removed after graduating)" }
+		if = { limit = { NOT = { is_target_in_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee } } } debug_log = "OUMMA_TEST|A7.2l|OK|graduated trainee removed from list" } else = { debug_log = "OUMMA_TEST|A7.2l|KO|graduated trainee removed from list" }
 		if = { limit = { var:oumma_st_skill2 > var:oumma_st_skill } debug_log = "OUMMA_TEST|A7.2s|OK|trainee gains +1 skill" } else = { debug_log = "OUMMA_TEST|A7.2s|KO|trainee gains +1 skill" }
 		if = { limit = { scope:oumma_st_trainee = { has_trait = oumma_mamluk_origin } } debug_log = "OUMMA_TEST|A7.2t|OK|trainee graduates with Mamluk Born" } else = { debug_log = "OUMMA_TEST|A7.2t|KO|trainee graduates with Mamluk Born" }
 		set_variable = { name = oumma_st_mam value = 0 } every_courtier = { limit = { has_trait = oumma_mamluk_origin } root = { change_variable = { name = oumma_st_mam add = 1 } } }

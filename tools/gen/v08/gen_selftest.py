@@ -66,7 +66,7 @@ STEP1 = "\n\t\t".join([
     "oumma_v07_mamluk_training_effect = yes",
     "if = { limit = { exists = scope:oumma_st_trainee } set_variable = { name = oumma_st_skill2 value = scope:oumma_st_trainee.martial } change_variable = { name = oumma_st_skill2 add = scope:oumma_st_trainee.prowess } }",
     check("A7.2e", "scope:oumma_st_trainee = { employer ?= root }", "trainee employed by me"),
-    check("A7.2l", "is_target_in_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee }", "trainee still in list (should be removed after graduating)"),
+    check("A7.2l", "NOT = { is_target_in_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee } }", "graduated trainee removed from list"),
     check("A7.2s", "var:oumma_st_skill2 > var:oumma_st_skill", "trainee gains +1 skill"),
     check("A7.2t", "scope:oumma_st_trainee = { has_trait = oumma_mamluk_origin }", "trainee graduates with Mamluk Born"),
     # A7.3 affranchir
