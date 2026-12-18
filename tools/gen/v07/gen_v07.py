@@ -21,7 +21,7 @@ from loc import Loc, write_loc  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MOD = ROOT / "mod"
-V = "0.8.2"
+V = "0.8.3"
 HEAD = "# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.\n"
 L = Loc()
 OUT = {}

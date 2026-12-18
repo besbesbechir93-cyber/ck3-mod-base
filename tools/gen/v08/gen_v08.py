@@ -23,7 +23,7 @@ from loc import Loc, write_loc  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MOD = ROOT / "mod"
-V = "0.8.2"
+V = "0.8.3"
 HEAD = "# FICHIER GÉNÉRÉ par tools/gen/v08/gen_v08.py : ne pas modifier à la main.\n"
 NS = "oumma_act"
 L = Loc()
@@ -417,7 +417,7 @@ def exam_activity(key, track, district, first_event, scale_cat, opts, phase, ani
 %(shown)s	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_%(key)s }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 	}
 %(valid)s%(inval)s	wait_time_before_start = { months = 2 }
 	max_guest_arrival_delay_time = { months = 4 }
@@ -456,9 +456,12 @@ def exam_activity(key, track, district, first_event, scale_cat, opts, phase, ani
 		}
 	}
 	is_location_valid = {
-		OR = {
-			this = scope:host.capital_province
-			oumma_v08_host_district_province_trigger = { DISTRICT = %(district)s }
+		custom_tooltip = {
+			text = oumma_v08_location_capital_or_district_tt
+			OR = {
+				this = scope:host.capital_province
+				oumma_v08_host_district_province_trigger = { DISTRICT = %(district)s }
+			}
 		}
 	}
 	province_description = {
@@ -745,7 +748,7 @@ def sulh():
 	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_sulh }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 		piety >= 100
 		custom_tooltip = {
 			text = oumma_rayonnement_needed_arbitration_tt
@@ -803,7 +806,10 @@ def sulh():
 %(tiers)s
 	ai_will_select_province = { value = 10 }
 	is_location_valid = {
-		this = scope:host.capital_province
+		custom_tooltip = {
+			text = oumma_v08_location_capital_tt
+			this = scope:host.capital_province
+		}
 	}
 	province_description = {
 		desc = activity_oumma_sulh_province_capital_desc
@@ -1087,7 +1093,7 @@ def khutba():
 %(shown)s	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_khutba }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 	}
 %(valid)s%(inval)s	wait_time_before_start = { days = 14 }
 	max_guest_arrival_delay_time = { months = 2 }
@@ -1148,9 +1154,12 @@ def khutba():
 		if = { limit = { province_has_district = oumma_waqf_district } add = 30 }
 	}
 	is_location_valid = {
-		OR = {
-			this = scope:host.capital_province
-			oumma_v08_host_district_province_trigger = { DISTRICT = oumma_waqf_district }
+		custom_tooltip = {
+			text = oumma_v08_location_capital_or_district_tt
+			OR = {
+				this = scope:host.capital_province
+				oumma_v08_host_district_province_trigger = { DISTRICT = oumma_waqf_district }
+			}
 		}
 	}
 	province_description = {
@@ -1392,7 +1401,7 @@ def hajj_caravan():
 	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_hajj_caravan }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 		is_at_war = no
 	}
 %(valid)s%(inval)s	wait_time_before_start = { months = 3 }
@@ -1441,7 +1450,10 @@ def hajj_caravan():
 %(tiers)s
 	ai_will_select_province = { value = 10 }
 	is_location_valid = {
-		this = title:c_mecca.title_province
+		custom_tooltip = {
+			text = oumma_v08_location_mecca_tt
+			this = title:c_mecca.title_province
+		}
 	}
 	province_description = {
 		desc = activity_oumma_hajj_caravan_province_desc
@@ -1565,6 +1577,9 @@ def hajj_caravan():
            window=WINDOW_CHARACTERS % dict(host_anim="personality_honorable", guest_anim="prayer")))
     L.add("activity_oumma_hajj_caravan_province_desc", "La Mecque, la ville sainte", "Mecca, the holy city")
     # 0.8.2 : le jeu affiche cette clé quand une province n'est pas le titre visé (le Vanilla ne la traduit pas)
+    L.add("oumma_v08_location_capital_or_district_tt", "Dans votre capitale ou une province de votre domaine qui a le quartier requis", "In your capital or a province of your domain with the required quarter")
+    L.add("oumma_v08_location_capital_tt", "Dans votre capitale", "In your capital")
+    L.add("oumma_v08_location_mecca_tt", "À La Mecque", "In Mecca")
     L.add("activity_filter_landed_title_blocker",
           "@warning_icon! #X [Province.GetBaronyNameExplicitlyNoTooltip] n'est #bold pas#! le lieu de cette activité#!",
           "@warning_icon! #X [Province.GetBaronyNameExplicitlyNoTooltip] is #bold not#! the place of this activity#!")

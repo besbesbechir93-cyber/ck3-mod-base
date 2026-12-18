@@ -13,7 +13,7 @@ oumma_hajj.0001 = {
 		oumma_is_muslim_trigger = yes
 		NOT = { has_variable = oumma_v07_hajj_route }
 	}
-	immediate = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.2|event=hajj_route" debug_log_scopes = yes } }
+	immediate = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.3|event=hajj_route" debug_log_scopes = yes } }
 	option = {
 		name = oumma_hajj.0001.a
 		set_variable = { name = oumma_v07_hajj_route value = flag:desert }
@@ -307,7 +307,7 @@ oumma_hajj.0010 = {
 			oumma_v07_hajj_scholar_effect = yes
 		}
 		oumma_v07_hajj_cleanup_effect = yes
-		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.2|event=hajj_return" debug_log_scopes = yes }
+		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.3|event=hajj_return" debug_log_scopes = yes }
 	}
 	option = {
 		name = oumma_hajj.0010.a
