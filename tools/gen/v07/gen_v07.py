@@ -903,15 +903,9 @@ oumma_v07_mamluk_coup_effect = {
 }
 
 # 0.8.4 : révolte armée. root = héritier, scope:oumma_v07_usurper = chef des mamelouks.
-# Un seul comté : l'ancien coup immédiat (pas de guerre possible sans terre).
+# Même avec un seul comté, l'héritier garde ses titres et ses vassaux pour mener la guerre.
 oumma_v07_mamluk_revolt_effect = {
-	if = {
-		limit = {
-			NOT = { any_held_title = { tier = tier_county count >= 2 } }
-		}
-		oumma_v07_mamluk_coup_effect = yes
-	}
-	else = {
+	if = { limit = { always = yes }
 		save_scope_as = oumma_v07_deposed
 		capital_county = { save_scope_as = oumma_v07_coup_county }
 		primary_title = { save_scope_as = oumma_v07_coup_title }
