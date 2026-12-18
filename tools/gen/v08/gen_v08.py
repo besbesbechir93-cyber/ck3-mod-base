@@ -23,7 +23,7 @@ from loc import Loc, write_loc  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MOD = ROOT / "mod"
-V = "0.8.1"
+V = "0.8.2"
 HEAD = "# FICHIER GÉNÉRÉ par tools/gen/v08/gen_v08.py : ne pas modifier à la main.\n"
 NS = "oumma_act"
 L = Loc()
@@ -1286,10 +1286,12 @@ def khutba():
 		if = {
 			limit = { has_activity_intent = oumma_preach_intent }
 			add_piety = 50
+			custom_tooltip = %(ns)s.0001.tt_ulema_2
 			oumma_v07_change_ulema_effect = { VALUE = 2 }
 		}
 		if = {
 			limit = { %(caliph)s }
+			custom_tooltip = %(ns)s.0001.tt_caliph
 			oumma_v07_change_legitimacy_effect = { VALUE = 3 }
 			oumma_v07_change_ulema_effect = { VALUE = 5 }
 			global_var:oumma_main_caliph ?= {
@@ -1301,16 +1303,19 @@ def khutba():
 		}
 		else_if = {
 			limit = { %(protector)s }
+			custom_tooltip = %(ns)s.0001.tt_ulema_2
 			oumma_v07_change_ulema_effect = { VALUE = 2 }
 			global_var:oumma_v07_protector ?= { add_prestige = 50 }
 		}
 		else_if = {
 			limit = { %(self)s }
 			add_prestige = 100
+			custom_tooltip = %(ns)s.0001.tt_self
 			oumma_v07_change_legitimacy_effect = { VALUE = -3 }
 			oumma_v07_change_ulema_effect = { VALUE = -5 }
 		}
 		else = {
+			custom_tooltip = %(ns)s.0001.tt_none
 			oumma_v07_change_ulema_effect = { VALUE = -3 }
 		}
 		scope:oumma_khutba_province ?= {
@@ -1340,6 +1345,11 @@ def khutba():
     L.add(NS + ".0001.desc_none", "Le khatib passe directement à la prière, sans citer aucun souverain. Ce silence fera parler les oulémas pendant des semaines.",
           "The khatib goes straight to the prayer without naming any sovereign. That silence will keep the ulema talking for weeks.")
     L.add(NS + ".0001.a", "Amîn.", "Amin.")
+    # 0.8.2 : ces changements sont des variables, invisibles sans ces lignes d'infobulle
+    L.add(NS + ".0001.tt_ulema_2", "Faveur des oulémas : #P +2#!", "Ulema approval: #P +2#!")
+    L.add(NS + ".0001.tt_caliph", "Légitimité du calife : #P +3#!, faveur des oulémas : #P +5#!", "Caliph's legitimacy: #P +3#!, ulema approval: #P +5#!")
+    L.add(NS + ".0001.tt_self", "Légitimité du calife : #N -3#!, faveur des oulémas : #N -5#!", "Caliph's legitimacy: #N -3#!, ulema approval: #N -5#!")
+    L.add(NS + ".0001.tt_none", "Faveur des oulémas : #N -3#!", "Ulema approval: #N -3#!")
 
     pulse("oumma_apa_tears", """		any_attending_character = {
 			location = scope:province
@@ -1554,6 +1564,10 @@ def hajj_caravan():
            bg=background("ep2_holysite_mecca", "environment_mecca", "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_holysite_mena"),
            window=WINDOW_CHARACTERS % dict(host_anim="personality_honorable", guest_anim="prayer")))
     L.add("activity_oumma_hajj_caravan_province_desc", "La Mecque, la ville sainte", "Mecca, the holy city")
+    # 0.8.2 : le jeu affiche cette clé quand une province n'est pas le titre visé (le Vanilla ne la traduit pas)
+    L.add("activity_filter_landed_title_blocker",
+          "@warning_icon! #X [Province.GetBaronyNameExplicitlyNoTooltip] n'est #bold pas#! le lieu de cette activité#!",
+          "@warning_icon! #X [Province.GetBaronyNameExplicitlyNoTooltip] is #bold not#! the place of this activity#!")
     act_loc("oumma_hajj_caravan",
             dict(name="Caravane du hajj",
                  desc="Vous conduisez une grande caravane jusqu'à La Mecque. Vos courtisans, vos vassaux et leurs gens font le pèlerinage sous votre protection.",

@@ -512,6 +512,14 @@ def events():
 			order_by = var:oumma_exam_score
 			save_scope_as = oumma_exam_star
 		}}
+		# 0.8.2 : la mention est calculée ici, avant l'option, sinon l'infobulle lit une variable absente
+		hidden_effect = {{
+			every_in_list = {{
+				variable = oumma_exam_cands
+				limit = {{ is_alive = yes }}
+				oumma_v06_exam_grade_effect = yes
+			}}
+		}}
 	}}
 	option = {{
 		name = {NS}.{rid:04d}.a
