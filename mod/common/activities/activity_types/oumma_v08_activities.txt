@@ -65,7 +65,7 @@ activity_oumma_majlis = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
 					trigger_event = { id = oumma_exam.0001 days = 1 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=majlis_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.1|event=majlis_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -170,7 +170,7 @@ activity_oumma_majlis = {
 		if = {
 			limit = { this = scope:host }
 			add_prestige = 25
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=majlis_done" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.1|event=majlis_done" debug_log_scopes = yes }
 		}
 		else_if = {
 			limit = { has_activity_intent = oumma_exam_audience_intent }
@@ -205,7 +205,7 @@ activity_oumma_majlis = {
 				}
 			}
 			scripted_animation = {
-				animation = { personality_rational thinking }
+				animation = happy_teacher
 			}
 		}
 		travel_host = {
@@ -230,7 +230,7 @@ activity_oumma_majlis = {
 				}
 			}
 			scripted_animation = {
-				animation = { thinking admiration boredom }
+				animation = reading
 			}
 		}
 	}
@@ -292,7 +292,7 @@ activity_oumma_furusiyya = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
 					trigger_event = { id = oumma_exam.0101 days = 1 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=furusiyya_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.1|event=furusiyya_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -397,7 +397,7 @@ activity_oumma_furusiyya = {
 		if = {
 			limit = { this = scope:host }
 			add_prestige = 25
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=furusiyya_done" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.1|event=furusiyya_done" debug_log_scopes = yes }
 		}
 		else_if = {
 			limit = { has_activity_intent = oumma_exam_audience_intent }
@@ -432,7 +432,7 @@ activity_oumma_furusiyya = {
 				}
 			}
 			scripted_animation = {
-				animation = { personality_bold marshal }
+				animation = marshal
 			}
 		}
 		travel_host = {
@@ -457,7 +457,7 @@ activity_oumma_furusiyya = {
 				}
 			}
 			scripted_animation = {
-				animation = { admiration ecstasy boredom }
+				animation = personality_content
 			}
 		}
 	}
@@ -532,7 +532,7 @@ activity_oumma_sulh = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
 					trigger_event = { id = oumma_act.0101 days = 10 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=sulh_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.1|event=sulh_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -639,7 +639,7 @@ activity_oumma_sulh = {
 				}
 			}
 			scripted_animation = {
-				animation = { personality_honorable }
+				animation = chancellor
 			}
 		}
 		travel_host = {
@@ -664,7 +664,7 @@ activity_oumma_sulh = {
 				}
 			}
 			scripted_animation = {
-				animation = { anger worry personality_honorable }
+				animation = pondering
 			}
 		}
 	}
@@ -738,7 +738,7 @@ activity_oumma_khutba = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { days = 7 } }
 					trigger_event = { id = oumma_act.0001 days = 2 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=khutba_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.1|event=khutba_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -869,7 +869,7 @@ activity_oumma_khutba = {
 				}
 			}
 			scripted_animation = {
-				animation = { personality_zealous }
+				animation = personality_zealous
 			}
 		}
 		travel_host = {
@@ -894,7 +894,7 @@ activity_oumma_khutba = {
 				}
 			}
 			scripted_animation = {
-				animation = { admiration happiness boredom }
+				animation = prayer_standing
 			}
 		}
 	}
@@ -958,7 +958,7 @@ activity_oumma_hajj_caravan = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 2 } }
 					trigger_event = { id = oumma_act.0201 days = 3 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=caravan_arrival" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.1|event=caravan_arrival" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -1087,7 +1087,7 @@ activity_oumma_hajj_caravan = {
 					}
 				}
 			}
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=caravan_done" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.1|event=caravan_done" debug_log_scopes = yes }
 		}
 		else_if = {
 			limit = { location = title:c_mecca.title_province }
@@ -1113,7 +1113,7 @@ activity_oumma_hajj_caravan = {
 				}
 			}
 			scripted_animation = {
-				animation = { personality_honorable admiration }
+				animation = personality_honorable
 			}
 		}
 		travel_host = {
@@ -1138,7 +1138,7 @@ activity_oumma_hajj_caravan = {
 				}
 			}
 			scripted_animation = {
-				animation = { admiration happiness ecstasy }
+				animation = prayer
 			}
 		}
 	}

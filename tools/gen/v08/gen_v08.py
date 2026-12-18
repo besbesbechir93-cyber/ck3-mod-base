@@ -23,7 +23,7 @@ from loc import Loc, write_loc  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MOD = ROOT / "mod"
-V = "0.8.0"
+V = "0.8.1"
 HEAD = "# FICHIER GÉNÉRÉ par tools/gen/v08/gen_v08.py : ne pas modifier à la main.\n"
 NS = "oumma_act"
 L = Loc()
@@ -94,7 +94,7 @@ WINDOW_CHARACTERS = """	window_characters = {
 				}
 			}
 			scripted_animation = {
-				animation = { %(host_anim)s }
+				animation = %(host_anim)s
 			}
 		}
 		travel_host = {
@@ -119,7 +119,7 @@ WINDOW_CHARACTERS = """	window_characters = {
 				}
 			}
 			scripted_animation = {
-				animation = { %(guest_anim)s }
+				animation = %(guest_anim)s
 			}
 		}
 	}
@@ -576,7 +576,7 @@ def exams():
 """
     exam_activity(
         "oumma_majlis", "ilm", "oumma_madrasa_district", 1, "oumma_majlis_scale", madrasa_opts, "oumma_majlis_phase",
-        ("personality_rational thinking", "thinking admiration boredom"),
+        ("happy_teacher", "reading"),
         background("bp2_university_mena", "environment_bp2_university_mena", "event:/SFX/Events/Backgrounds/meetingchamber_western"),
         3, 50,
         dict(header="activity_local_examination", pulses=["oumma_apa_recitation", "oumma_apa_dispute"],
@@ -627,7 +627,7 @@ def exams():
 """
     exam_activity(
         "oumma_furusiyya", "furu", "oumma_ribat_district", 101, "oumma_furusiyya_scale", furu_opts, "oumma_furusiyya_phase",
-        ("personality_bold marshal", "admiration ecstasy boredom"),
+        ("marshal", "personality_content"),
         background("ep2_tournament_mena", "environment_event_bp1_desert", "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_feast_mena"),
         3, 50,
         dict(header="activity_tournament", pulses=["oumma_apa_horse_bolts", "oumma_apa_archery"],
@@ -857,7 +857,7 @@ def sulh():
 """ % dict(shown=IS_SHOWN, valid=IS_VALID, inval=INVALIDATED, ns=NS, log=log("sulh_start"),
            tiers=AI_TIERS % (0, 120, 96, 72, 72), cost=cost_block("piety", 100), map=MAP_ENTITY,
            bg=background("councilchamber", "environment_council", "event:/SFX/Events/Backgrounds/meetingchamber_western"),
-           window=WINDOW_CHARACTERS % dict(host_anim="personality_honorable", guest_anim="anger worry personality_honorable")))
+           window=WINDOW_CHARACTERS % dict(host_anim="chancellor", guest_anim="pondering")))
     L.add("activity_oumma_sulh_province_capital_desc", "C'est votre [capital|E]", "This is your [capital|E]")
     L.add("oumma_sulh_needs_war_tt", "Une guerre entre souverains musulmans à portée diplomatique",
           "A war between Muslim rulers within diplomatic range")
@@ -1224,7 +1224,7 @@ def khutba():
 """ % dict(shown=IS_SHOWN, valid=IS_VALID, inval=INVALIDATED, ns=NS, log=log("khutba_start"),
            tiers=AI_TIERS % (120, 60, 48, 48, 48), cost=cost_block("gold", 15), map=MAP_ENTITY,
            bg=background("ep2_holysite_mena", "environment_generic_holy_site_mena", "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_holysite_mena"),
-           window=WINDOW_CHARACTERS % dict(host_anim="personality_zealous", guest_anim="admiration happiness boredom")))
+           window=WINDOW_CHARACTERS % dict(host_anim="personality_zealous", guest_anim="prayer_standing")))
     L.add("activity_oumma_khutba_province_capital_desc", "C'est votre [capital|E]", "This is your [capital|E]")
     L.add("activity_oumma_khutba_province_district_desc", "Une grande mosquée financée par un waqf s'élève ici : la khutba y touche toute la ville",
           "A great mosque funded by a waqf stands here: the khutba reaches the whole city")
@@ -1552,7 +1552,7 @@ def hajj_caravan():
 """ % dict(shown=IS_SHOWN, valid=IS_VALID, inval=INVALIDATED, ns=NS, log=log("caravan_arrival"),
            log_done=log("caravan_done"), tiers=AI_TIERS % (0, 120, 96, 72, 72),
            bg=background("ep2_holysite_mecca", "environment_mecca", "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_holysite_mena"),
-           window=WINDOW_CHARACTERS % dict(host_anim="personality_honorable admiration", guest_anim="admiration happiness ecstasy")))
+           window=WINDOW_CHARACTERS % dict(host_anim="personality_honorable", guest_anim="prayer")))
     L.add("activity_oumma_hajj_caravan_province_desc", "La Mecque, la ville sainte", "Mecca, the holy city")
     act_loc("oumma_hajj_caravan",
             dict(name="Caravane du hajj",
