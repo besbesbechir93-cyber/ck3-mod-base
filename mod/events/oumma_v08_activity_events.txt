@@ -26,14 +26,22 @@ oumma_act.0101 = {
 		set_variable = { name = oumma_sulh_wars value = 0 }
 		set_variable = { name = oumma_sulh_chance value = oumma_v08_sulh_chance }
 		set_variable = { name = oumma_sulh_roll value = { integer_range = { min = 1 max = 100 } } }
-		scope:activity = {
-			every_attending_character = {
-				limit = { this != root }
-				every_character_war = {
-					limit = { oumma_v08_war_both_present_trigger = yes }
-					root = { change_variable = { name = oumma_sulh_wars add = 1 } }
-				}
+		# 0.8.4 : un camp peut être représenté par un envoyé ; on part des chefs attaquants pour compter chaque guerre une fois
+		every_ruler = {
+			limit = {
+				this != root
+				oumma_v08_muslim_war_leader_trigger = yes
+				in_diplomatic_range = root
 			}
+			every_character_war = {
+				limit = {
+					primary_attacker = prev
+					oumma_v08_war_both_present_trigger = yes
+				}
+				root = { change_variable = { name = oumma_sulh_wars add = 1 } }
+			}
+		}
+		scope:activity = {
 			random_attending_character = {
 				limit = { this != root }
 				save_scope_as = oumma_sulh_guest
@@ -52,13 +60,23 @@ oumma_act.0101 = {
 			var:oumma_sulh_wars > 0
 			var:oumma_sulh_roll <= var:oumma_sulh_chance
 		}
+		every_ruler = {
+			limit = {
+				this != root
+				oumma_v08_muslim_war_leader_trigger = yes
+				in_diplomatic_range = root
+			}
+			every_character_war = {
+				limit = {
+					primary_attacker = prev
+					oumma_v08_war_both_present_trigger = yes
+				}
+				end_war = white_peace
+			}
+		}
 		scope:activity = {
 			every_attending_character = {
 				limit = { this != root }
-				every_character_war = {
-					limit = { oumma_v08_war_both_present_trigger = yes }
-					end_war = white_peace
-				}
 				if = {
 					limit = { has_activity_intent = oumma_demand_terms_intent }
 					add_prestige = 100

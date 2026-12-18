@@ -282,8 +282,24 @@ def shared():
 				in_diplomatic_range = root
 			}
 			add_to_list = characters
+			# 0.8.4 : son envoyé (chancelier, sinon héritier, sinon conjoint) est invité aussi
+			if = {
+				limit = { cp:councillor_chancellor ?= { oumma_v08_sulh_envoy_ok_trigger = yes } }
+				cp:councillor_chancellor = { add_to_list = characters }
+			}
+			else_if = {
+				limit = { primary_heir ?= { oumma_v08_sulh_envoy_ok_trigger = yes } }
+				primary_heir = { add_to_list = characters }
+			}
+			else_if = {
+				limit = { any_spouse = { oumma_v08_sulh_envoy_ok_trigger = yes } }
+				random_spouse = {
+					limit = { oumma_v08_sulh_envoy_ok_trigger = yes }
+					add_to_list = characters
+				}
+			}
 		}
-""", "Chefs des guerres entre musulmans", "Leaders of Wars between Muslims")
+""", "Chefs des guerres entre musulmans et leurs envoyés", "Leaders of Wars between Muslims and Their Envoys")
     rule("activity_invite_rule_oumma_pilgrims", """		every_courtier = {
 			limit = {
 				oumma_is_muslim_trigger = yes
@@ -322,15 +338,45 @@ oumma_v08_muslim_war_leader_trigger = {
 	}
 }
 
-# Guerre entre deux musulmans dont les deux chefs assistent à l'activité (scope = guerre)
+# 0.8.4 : personnage qui peut servir d'envoyé au conseil (scope = personnage)
+oumma_v08_sulh_envoy_ok_trigger = {
+	is_adult = yes
+	oumma_is_muslim_trigger = yes
+	is_available_adult = yes
+}
+
+# 0.8.4 : chef de guerre présent au conseil, en personne ou par son envoyé (scope = chef ; scope:activity)
+oumma_v08_sulh_represented_trigger = {
+	OR = {
+		is_participant_in_activity = scope:activity
+		cp:councillor_chancellor ?= { is_participant_in_activity = scope:activity }
+		primary_heir ?= { is_participant_in_activity = scope:activity }
+		any_spouse = { is_participant_in_activity = scope:activity }
+	}
+}
+
+# Envoyé d'un chef de guerre musulman (scope = personnage)
+oumma_v08_sulh_envoy_trigger = {
+	OR = {
+		AND = {
+			exists = liege
+			liege = { oumma_v08_muslim_war_leader_trigger = yes }
+			liege.cp:councillor_chancellor ?= this
+		}
+		any_parent = { oumma_v08_muslim_war_leader_trigger = yes primary_heir ?= prev }
+		any_spouse = { oumma_v08_muslim_war_leader_trigger = yes }
+	}
+}
+
+# Guerre entre deux musulmans dont les deux camps sont représentés au conseil (scope = guerre)
 oumma_v08_war_both_present_trigger = {
 	primary_attacker = {
 		oumma_is_muslim_trigger = yes
-		is_participant_in_activity = scope:activity
+		oumma_v08_sulh_represented_trigger = yes
 	}
 	primary_defender = {
 		oumma_is_muslim_trigger = yes
-		is_participant_in_activity = scope:activity
+		oumma_v08_sulh_represented_trigger = yes
 	}
 }
 
@@ -853,6 +899,7 @@ def sulh():
 		base_activity_modifier = yes
 		activity_guest_shared_ai_accept_modifier = yes
 		modifier = { add = 25 oumma_v08_muslim_war_leader_trigger = yes }
+		modifier = { add = 40 oumma_v08_sulh_envoy_trigger = yes } # 0.8.4
 		modifier = { add = 15 has_trait = calm }
 		modifier = { add = -20 has_trait = wrathful }
 	}
@@ -872,7 +919,7 @@ def sulh():
                  desc="Vous invitez les souverains musulmans en guerre à votre cour pour les réconcilier, au nom de la paix entre croyants.",
                  dest="Le conseil se tient dans votre [capital|E].",
                  sel="Réconcilier les musulmans en guerre\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Paix blanche entre les camps présents\n$BULLET_WITH_TAB$Stabilité du front et rayonnement",
-                 host="$BULLET_WITH_TAB$Si les deux chefs d'une guerre viennent, vous tentez une paix blanche\n$BULLET_WITH_TAB$Chances selon votre [diplomacy|E], votre niveau de [piety|E] et les intentions des invités\n$BULLET_WITH_TAB$Un échec vous coûte du [prestige|E]",
+                 host="$BULLET_WITH_TAB$Si les deux camps d'une guerre viennent (le chef ou son envoyé : chancelier, héritier ou conjoint), vous tentez une paix blanche\n$BULLET_WITH_TAB$Chances selon votre [diplomacy|E], votre niveau de [piety|E] et les intentions des invités\n$BULLET_WITH_TAB$Un échec vous coûte du [prestige|E]",
                  guest="$BULLET_WITH_TAB$« Chercher la paix » augmente les chances\n$BULLET_WITH_TAB$« Exiger des conditions » les baisse, mais une paix vous rapporte du [prestige|E]",
                  cost="Le conseil coûte de la [piety|E] ; la version solennelle coûte aussi de l'or.",
                  travel="Voyage vers le conseil"),
@@ -880,7 +927,7 @@ def sulh():
                  desc="You invite the Muslim rulers at war to your court to reconcile them, in the name of peace between believers.",
                  dest="The council is held in your [capital|E].",
                  sel="Reconcile the Muslims at war\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$White peace between the sides present\n$BULLET_WITH_TAB$Front stability and influence",
-                 host="$BULLET_WITH_TAB$If both leaders of a war attend, you attempt a white peace\n$BULLET_WITH_TAB$Chances depend on your [diplomacy|E], your [piety|E] level and the guests' intents\n$BULLET_WITH_TAB$Failure costs you [prestige|E]",
+                 host="$BULLET_WITH_TAB$If both sides of a war attend (the leader or their envoy: chancellor, heir or spouse), you attempt a white peace\n$BULLET_WITH_TAB$Chances depend on your [diplomacy|E], your [piety|E] level and the guests' intents\n$BULLET_WITH_TAB$Failure costs you [prestige|E]",
                  guest="$BULLET_WITH_TAB$\"Seek Peace\" raises the chances\n$BULLET_WITH_TAB$\"Demand Terms\" lowers them, but a peace earns you [prestige|E]",
                  cost="The council costs [piety|E]; the solemn version also costs gold.",
                  travel="Travel to the Council"))
@@ -982,14 +1029,22 @@ oumma_v08_sulh_chance = {
 		set_variable = { name = oumma_sulh_wars value = 0 }
 		set_variable = { name = oumma_sulh_chance value = oumma_v08_sulh_chance }
 		set_variable = { name = oumma_sulh_roll value = { integer_range = { min = 1 max = 100 } } }
-		scope:activity = {
-			every_attending_character = {
-				limit = { this != root }
-				every_character_war = {
-					limit = { oumma_v08_war_both_present_trigger = yes }
-					root = { change_variable = { name = oumma_sulh_wars add = 1 } }
-				}
+		# 0.8.4 : un camp peut être représenté par un envoyé ; on part des chefs attaquants pour compter chaque guerre une fois
+		every_ruler = {
+			limit = {
+				this != root
+				oumma_v08_muslim_war_leader_trigger = yes
+				in_diplomatic_range = root
 			}
+			every_character_war = {
+				limit = {
+					primary_attacker = prev
+					oumma_v08_war_both_present_trigger = yes
+				}
+				root = { change_variable = { name = oumma_sulh_wars add = 1 } }
+			}
+		}
+		scope:activity = {
 			random_attending_character = {
 				limit = { this != root }
 				save_scope_as = oumma_sulh_guest
@@ -1008,13 +1063,23 @@ oumma_v08_sulh_chance = {
 			var:oumma_sulh_wars > 0
 			var:oumma_sulh_roll <= var:oumma_sulh_chance
 		}
+		every_ruler = {
+			limit = {
+				this != root
+				oumma_v08_muslim_war_leader_trigger = yes
+				in_diplomatic_range = root
+			}
+			every_character_war = {
+				limit = {
+					primary_attacker = prev
+					oumma_v08_war_both_present_trigger = yes
+				}
+				end_war = white_peace
+			}
+		}
 		scope:activity = {
 			every_attending_character = {
 				limit = { this != root }
-				every_character_war = {
-					limit = { oumma_v08_war_both_present_trigger = yes }
-					end_war = white_peace
-				}
 				if = {
 					limit = { has_activity_intent = oumma_demand_terms_intent }
 					add_prestige = 100
