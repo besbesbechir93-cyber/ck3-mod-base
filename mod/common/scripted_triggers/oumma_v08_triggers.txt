@@ -1,0 +1,37 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v08/gen_v08.py : ne pas modifier à la main.
+
+# Chef (attaquant ou défenseur principal) d'une guerre contre un autre souverain musulman (scope = personnage)
+oumma_v08_muslim_war_leader_trigger = {
+	is_at_war = yes
+	oumma_is_muslim_trigger = yes
+	any_character_war = {
+		OR = {
+			AND = {
+				primary_attacker = prev
+				primary_defender = { oumma_is_muslim_trigger = yes }
+			}
+			AND = {
+				primary_defender = prev
+				primary_attacker = { oumma_is_muslim_trigger = yes }
+			}
+		}
+	}
+}
+
+# Guerre entre deux musulmans dont les deux chefs assistent à l'activité (scope = guerre)
+oumma_v08_war_both_present_trigger = {
+	primary_attacker = {
+		oumma_is_muslim_trigger = yes
+		is_participant_in_activity = scope:activity
+	}
+	primary_defender = {
+		oumma_is_muslim_trigger = yes
+		is_participant_in_activity = scope:activity
+	}
+}
+
+# Province avec un quartier donné, dans le domaine de l'hôte (scope = province)
+oumma_v08_host_district_province_trigger = {
+	province_owner ?= scope:host
+	province_has_district = $DISTRICT$
+}

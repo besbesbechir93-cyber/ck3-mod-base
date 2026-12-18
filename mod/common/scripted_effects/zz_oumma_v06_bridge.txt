@@ -1,0 +1,1875 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_struggle_bridge.py : ne pas modifier à la main.
+# Copies des objets vanilla qui testent un effet de lutte, avec le pont vers le cycle de l'Oumma.
+
+
+# Depuis scripted_effects/00_activity_effects.txt
+disburse_feast_activity_rewards = {
+	
+	save_scope_as = root_scope
+	gdp_trader_feast_expertise_reward_effect = yes
+
+	
+
+	
+	if = {
+		limit = {
+			scope:activity = {
+				has_activity_option = {
+					category = feast_option_courses
+					option = feast_courses_good
+				}
+			}
+		}
+		scope:activity = {
+			add_activity_log_entry = {
+				key = courses_good_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				
+				root = {
+					
+
+					
+					
+					if = {
+						limit = {
+							NOT = { government_has_flag = government_is_merchant }
+						}
+						every_vassal_or_below = {
+							vassal_stance = courtly
+							limit = {
+								is_participant_in_activity = scope:activity
+							}
+							custom = every_courtly_vassal
+							add_opinion = {
+								modifier = hosted_feast_opinion
+								target = root
+								opinion = feast_opinion_max_food_value
+							}
+						}
+						
+						scope:activity = {
+							every_attending_character = {
+								limit = {
+									this != root
+									trigger_if = {
+										limit = {
+											is_vassal_of = root
+										}
+										NOT = { has_vassal_stance = courtly }
+									}
+								}
+								custom = custom.every_attending_character_but_courtly
+								add_opinion = {
+									target = root
+									modifier = impressed_opinion
+									opinion = feast_opinion_max_food_value
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:activity = {
+				has_activity_option = {
+					category = feast_option_courses
+					option = feast_courses_normal
+				}
+			}
+		}
+		
+		scope:activity = {
+			add_activity_log_entry = {
+				key = courses_normal_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				
+				root = {
+					
+
+					
+					
+					if = {
+						limit = {
+							NOT = { government_has_flag = government_is_merchant }
+						}
+						
+						every_vassal_or_below = {
+							vassal_stance = courtly
+							limit = {
+								is_participant_in_activity = scope:activity
+							}
+							custom = every_courtly_vassal
+							add_opinion = {
+								modifier = hosted_feast_opinion
+								target = root
+								opinion = feast_opinion_medium_food_value
+							}
+						}
+						
+						scope:activity = {
+							every_attending_character = {
+								limit = {
+									this != root
+									trigger_if = {
+										limit = {
+											is_vassal_of = root
+										}
+										NOT = { has_vassal_stance = courtly }
+									}
+								}
+								custom = custom.every_attending_character_but_courtly
+								add_opinion = {
+									target = root
+									modifier = impressed_opinion
+									opinion = feast_opinion_medium_food_value
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	else = {
+		scope:activity = {
+			add_activity_log_entry = {
+				key = courses_bad_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				
+				root = {
+					
+
+					
+					if = {
+						limit = {
+							NOT = { government_has_flag = government_is_merchant }
+						}
+						every_vassal_or_below = {
+							vassal_stance = courtly
+							limit = {
+								is_participant_in_activity = scope:activity
+							}
+							custom = every_courtly_vassal
+							add_opinion = {
+								modifier = hosted_mediocre_feast_opinion
+								target = root
+								opinion = feast_opinion_mediocre_food_value
+							}
+						}
+						
+						scope:activity = {
+							
+							every_attending_character = {
+								limit = {
+									this != root
+									trigger_if = {
+										limit = {
+											is_vassal_of = root
+										}
+										NOT = { has_vassal_stance = courtly }
+									}
+								}
+								custom = custom.every_attending_character_but_courtly
+								add_opinion = {
+									target = root
+									modifier = impressed_opinion
+									opinion = feast_opinion_mediocre_food_value
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	
+	
+	if = {
+		limit = {
+			scope:host = {
+				domicile ?= {
+					has_domicile_parameter = estate_improved_feast_opinion
+					domicile_location = scope:activity_location
+				}
+			}
+		}
+		scope:activity = {
+			add_activity_log_entry = {
+				key = feast_estate_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				root = {
+					scope:activity = {
+						every_attending_character = {
+							limit = {
+								this != root
+							}
+							custom = custom.every_attending_character
+							add_opinion = {
+								target = root
+								modifier = impressed_opinion
+								opinion = 5
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	
+	if = {
+		limit = {
+			scope:activity = {
+				has_activity_option = {
+					category = feast_option_food
+					option = feast_food_good
+				}
+			}
+		}
+		scope:activity = {
+			add_activity_log_entry = {
+				key = food_good_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				
+				root = {
+					
+					add_prestige = {
+						value = 225
+						scope:host = {
+							if = {
+								limit = {
+									has_royal_court = yes
+									has_dlc_feature = royal_court
+									amenity_level = { target = court_food_quality value >= 5 }
+								}
+								multiply = 1.5
+							}
+							multiply = court_brewmaster_multiplier
+						}
+						if = {
+							limit = {
+								culture = {
+									has_cultural_parameter = refined_feasts
+								}
+							}
+							add = major_prestige_gain
+						}
+						if = {
+							limit = {
+								OR = { any_character_struggle = {
+									involvement = involved
+									has_struggle_phase_parameter = struggle_prestige_from_feast
+								} AND = { oumma_sp_char_struggle_prestige_from_feast = yes } }
+							}
+							add = medium_prestige_gain
+						}
+						if = {
+							limit = {
+								confederation ?= { has_cohesion_level_parameter = any_member_increased_feast_rewards }
+							}
+							multiply = 1.1
+						}
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:activity = {
+				has_activity_option = {
+					category = feast_option_food
+					option = feast_food_normal
+				}
+			}
+		}
+		scope:activity = {
+			add_activity_log_entry = {
+				key = food_normal_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				
+				root = {
+					
+					add_prestige = {
+						value = 115
+						scope:host = {
+							if = {
+								limit = {
+									scope:host = {
+										has_royal_court = yes
+										has_dlc_feature = royal_court
+										amenity_level = { target = court_food_quality value >= 5 }
+									}
+								}
+								multiply = 2
+							}
+							else_if = {
+								limit = {
+									scope:host = {
+										has_royal_court = yes
+										has_dlc_feature = royal_court
+										amenity_level = { target = court_food_quality value >= 3 }
+									}
+								}
+								multiply = 1.5
+							}
+							multiply = court_brewmaster_multiplier
+						}
+
+
+						if = {
+							limit = {
+								culture = {
+									has_cultural_parameter = refined_feasts
+								}
+							}
+							add = major_prestige_gain
+						}
+						if = {
+							limit = {
+								OR = { any_character_struggle = {
+									involvement = involved
+									has_struggle_phase_parameter = struggle_prestige_from_feast
+								} AND = { oumma_sp_char_struggle_prestige_from_feast = yes } }
+							}
+							add = medium_prestige_gain
+						}
+						if = {
+							limit = {
+								confederation ?= { has_cohesion_level_parameter = any_member_increased_feast_rewards }
+							}
+							multiply = 1.1
+						}
+					}
+				}
+			}
+		}
+	}
+	else = {
+		scope:activity = {
+			add_activity_log_entry = {
+				key = food_bad_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				
+				root = {
+					
+					add_prestige = {
+						value = 35
+						scope:host = {
+							if = {
+								limit = {
+									scope:host = {
+										has_royal_court = yes
+										has_dlc_feature = royal_court
+										amenity_level = { target = court_food_quality value >= 5 }
+									}
+								}
+								multiply = 2
+							}
+							else_if = {
+								limit = {
+									scope:host = {
+										has_royal_court = yes
+										has_dlc_feature = royal_court
+										amenity_level = { target = court_food_quality value >= 3 }
+									}
+								}
+								multiply = 1.5
+							}
+							multiply = court_brewmaster_multiplier
+						}
+
+						if = {
+							limit = {
+								culture = {
+									has_cultural_parameter = refined_feasts
+								}
+							}
+							add = major_prestige_gain
+						}
+						if = {
+							limit = {
+								OR = { any_character_struggle = {
+									involvement = involved
+									has_struggle_phase_parameter = struggle_prestige_from_feast
+								} AND = { oumma_sp_char_struggle_prestige_from_feast = yes } }
+							}
+							add = medium_prestige_gain
+						}
+						if = {
+							limit = {
+								confederation ?= { has_cohesion_level_parameter = any_member_increased_feast_rewards }
+							}
+							multiply = 1.1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	
+	if = {
+		limit = {
+			scope:activity = {
+				has_activity_option = {
+					category = feast_option_wine
+					option = feast_wine_extensive
+				}
+			}
+			scope:host = { government_has_flag = government_has_influence }
+		}
+		scope:activity = {
+			add_activity_log_entry = {
+				key = wine_extensive_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				
+				root = {
+					change_influence = {
+						value = 15
+
+						scope:activity = {
+							every_attending_character = {
+								limit = {
+									NOR = {
+										this = root
+										is_courtier_of = root 
+									}
+								}
+								add = 15
+							}
+						}
+						scope:host = { multiply = court_brewmaster_multiplier }
+						if = {
+							limit = {
+								domicile ?= { has_domicile_parameter = estate_improved_wine_cellar_3 }
+							}
+							multiply = {
+								value = 1
+								add = estate_improved_wine_cellar_3_value
+							}
+						}
+						else_if = {
+							limit = {
+								domicile ?= { has_domicile_parameter = estate_improved_wine_cellar_2 }
+							}
+							multiply = {
+								value = 1
+								add = estate_improved_wine_cellar_2_value
+							}
+						}
+						else_if = {
+							limit = {
+								domicile ?= { has_domicile_parameter = estate_improved_wine_cellar_1 }
+							}
+							multiply = {
+								value = 1
+								add = estate_improved_wine_cellar_1_value
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:activity = {
+				has_activity_option = {
+					category = feast_option_wine
+					option = feast_wine_normal
+				}
+			}
+			scope:host = { government_has_flag = government_has_influence }
+		}
+		scope:activity = {
+			add_activity_log_entry = {
+				key = wine_normal_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				
+				root = {
+					change_influence = {
+						value = 10
+
+						scope:activity = {
+							every_attending_character = {
+								limit = {
+									NOR = {
+										this = root
+										is_courtier_of = root 
+									}
+								}
+								add = 10
+							}
+						}
+						scope:host = { multiply = court_brewmaster_multiplier }
+						if = {
+							limit = {
+								domicile ?= { has_domicile_parameter = estate_improved_wine_cellar_3 }
+							}
+							multiply = {
+								value = 1
+								add = estate_improved_wine_cellar_3_value
+							}
+						}
+						else_if = {
+							limit = {
+								domicile ?= { has_domicile_parameter = estate_improved_wine_cellar_2 }
+							}
+							multiply = {
+								value = 1
+								add = estate_improved_wine_cellar_2_value
+							}
+						}
+						else_if = {
+							limit = {
+								domicile ?= { has_domicile_parameter = estate_improved_wine_cellar_1 }
+							}
+							multiply = {
+								value = 1
+								add = estate_improved_wine_cellar_1_value
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:activity = {
+				has_activity_option = {
+					category = feast_option_wine
+					option = feast_wine_limited
+				}
+			}
+			scope:host = { government_has_flag = government_has_influence }
+		}
+		scope:activity = {
+			add_activity_log_entry = {
+				key = wine_limited_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				
+				root = {
+					change_influence = {
+						value = 5
+
+						scope:activity = {
+							every_attending_character = {
+								limit = {
+									NOR = {
+										this = root
+										is_courtier_of = root 
+									}
+								}
+								add = 5
+							}
+						}
+						scope:host = { multiply = court_brewmaster_multiplier }
+						if = {
+							limit = {
+								domicile ?= { has_domicile_parameter = estate_improved_wine_cellar_3 }
+							}
+							multiply = {
+								value = 1
+								add = estate_improved_wine_cellar_3_value
+							}
+						}
+						else_if = {
+							limit = {
+								domicile ?= { has_domicile_parameter = estate_improved_wine_cellar_2 }
+							}
+							multiply = {
+								value = 1
+								add = estate_improved_wine_cellar_2_value
+							}
+						}
+						else_if = {
+							limit = {
+								domicile ?= { has_domicile_parameter = estate_improved_wine_cellar_1 }
+							}
+							multiply = {
+								value = 1
+								add = estate_improved_wine_cellar_1_value
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:host = {
+				has_personal_tenet_flag = tenet_transubstantiation_feast_bonding
+			}
+		}
+		scope:activity = {
+			add_activity_log_entry = {
+				key = feast_transubstantiation_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				root = {
+					scope:activity = {
+						every_attending_character = {
+							limit = {
+								this != root
+								faith = root.faith
+							}
+							custom = custom.every_attending_character_of_same_faith
+							add_opinion = {
+								target = root
+								modifier = pious_opinion
+								opinion = 5
+							}
+							root = {
+								add_piety = 5
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	if = {
+		limit = {
+			scope:host = {
+				has_personal_tenet_flag = tenet_communion_shared_table
+			}
+		}
+		scope:activity = {
+			add_activity_log_entry = {
+				key = feast_communion_reward_tt
+				tags = { completed }
+				character = scope:root_scope
+				show_in_conclusion = yes
+				score = 50
+
+				root = {
+					scope:activity = {
+						every_attending_character = {
+							limit = {
+								this != root
+								faith = root.faith
+							}
+							custom = custom.every_attending_character_of_same_faith
+							add_opinion = {
+								target = root
+								modifier = pious_opinion
+								opinion = 10
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	
+	hosted_successful_feast_new_effect = yes
+	
+	disburse_feast_reveler_rewards = yes
+	hedonistic_feast_gout_risk_effect = yes
+	hedonistic_obesity_modifier_sync_effect = yes
+	
+	hidden_effect = {
+		accolades_activity_complete_feast_glory_effect = yes
+	}
+	
+	if = {
+		limit = {
+			OR = {
+				has_trait = shy
+				has_trait = reclusive
+			}
+		}
+		custom_tooltip = host_feast_decision_desc_shy
+	}
+	else = {
+		if = {
+			limit = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+					amenity_level = { target = court_food_quality value >= 5 }
+			}
+			stress_and_fulfillment_impact = {
+				base = exotic_feast_stress_loss_value
+				gluttonous = feast_stress_loss_value
+				gregarious = feast_stress_loss_value
+				lifestyle_reveler = feast_stress_loss_value
+				drunkard = feast_stress_loss_value
+				comfort_eater = feast_stress_loss_value
+				generous = feast_stress_loss_value
+				greedy = activity_stress_gain_impact
+			}
+		}
+		else_if = {
+			limit = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+				amenity_level = { target = court_food_quality value >= 4 }
+			}
+			stress_and_fulfillment_impact = {
+				base = lavish_feast_stress_loss_value
+				gluttonous = feast_stress_loss_value
+				gregarious = feast_stress_loss_value
+				lifestyle_reveler = feast_stress_loss_value
+				drunkard = feast_stress_loss_value
+				comfort_eater = feast_stress_loss_value
+				generous = feast_stress_loss_value
+				greedy = activity_stress_gain_impact
+			}
+		}
+	    else_if = {
+			limit = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+				amenity_level = { target = court_food_quality value >= 3 }
+			}
+			stress_and_fulfillment_impact = {
+				base = medium_feast_stress_loss_value
+				gluttonous = feast_stress_loss_value
+				gregarious = feast_stress_loss_value
+				lifestyle_reveler = feast_stress_loss_value
+				drunkard = feast_stress_loss_value
+				comfort_eater = feast_stress_loss_value
+				generous = feast_stress_loss_value
+				greedy = activity_stress_gain_impact
+			}
+		}
+		else_if = {
+			limit = {
+				has_royal_court = yes
+				has_dlc_feature = royal_court
+				amenity_level = { target = court_food_quality value <= 1 }
+			}
+			stress_and_fulfillment_impact = {
+				base = meager_feast_stress_loss_value
+				gluttonous = feast_stress_loss_value
+				gregarious = feast_stress_loss_value
+				lifestyle_reveler = feast_stress_loss_value
+				drunkard = feast_stress_loss_value
+				comfort_eater = feast_stress_loss_value
+				generous = feast_stress_loss_value
+				greedy = activity_stress_gain_impact
+			}
+		}
+		else = {
+			stress_and_fulfillment_impact = {
+				base = feast_stress_loss_value
+				gluttonous = activity_stress_loss_impact
+				gregarious = activity_stress_loss_impact
+				lifestyle_reveler = feast_stress_loss_value
+				drunkard = activity_stress_loss_impact
+				comfort_eater = activity_stress_loss_impact
+				generous = activity_stress_loss_impact
+				greedy = activity_stress_gain_impact
+			}
+		}
+	}
+
+	
+	remove_strife_per_invited_powerful_vassal_effect = yes
+	pam_vows_of_poverty_host_completion_piety_effect = yes
+}
+
+# Depuis scripted_effects/00_marriage_interaction_effects.txt
+marriage_interaction_on_accept_effect = {
+	
+	if = {
+		limit = { always = scope:hook }
+		scope:puppet_or_actor = {
+			use_hook = scope:recipient
+		}
+		
+		if = {
+			limit = {
+				OR = {
+					scope:secondary_actor = { is_adult = no }
+					scope:secondary_recipient = { is_adult = no }
+				}
+			}
+			scope:secondary_actor = {
+				set_variable = {
+					name = hook_used_for_betrothal
+					value = scope:secondary_recipient
+				}
+			}
+		}
+	}
+	
+	
+	scope:puppet_or_actor = {
+		if = {
+			limit = {
+				this = scope:secondary_actor 
+				scope:secondary_recipient = { is_lowborn = yes }
+			}
+			
+			
+			show_as_tooltip = {
+				vassals_dislike_marry_lowborn_effect = {
+					SPOUSE = scope:secondary_recipient
+					RULER = scope:puppet_or_actor
+				}
+			}
+			
+			if = {
+				limit = {
+					is_valid_for_legitimacy_change = yes
+					NOT = { rite = { rite_has_parameter = piety_from_marrying_lowborn_active } }
+					NOT = { has_variable = lowborn_legitimacy_cooldown }
+					OR = {
+						NOT = { exists = primary_spouse }
+						primary_spouse ?= scope:secondary_recipient
+					}
+				}
+				if = {
+					limit = { is_ai = no }
+					send_interface_toast = {
+						type = event_toast_effect_neutral
+						title = married_lowborn_toast
+						left_icon = scope:puppet_or_actor
+						add_legitimacy = {
+							value = medium_legitimacy_loss
+							multiply = scope:puppet_or_actor.primary_title.tier
+						}
+					}
+				}
+				else = { 
+					send_interface_toast = {
+						type = event_toast_effect_neutral
+						title = married_lowborn_toast
+						left_icon = scope:puppet_or_actor
+						add_legitimacy = { value = minor_legitimacy_loss }
+					}
+					hidden_effect = {
+						set_variable = {
+							name = lowborn_legitimacy_cooldown
+							years = 10
+						}
+					}
+				}
+			}
+		}
+		else_if = { 
+			limit = {
+				this = scope:secondary_actor 
+				scope:secondary_recipient = { is_lowborn = no }
+				is_valid_for_nomadic_legitimacy_change = yes
+				scope:recipient = { government_has_flag = government_is_nomadic }
+				mpo_lower_nomad_authority_trigger = { CHARACTER = scope:recipient } 
+			}
+			add_legitimacy = medium_legitimacy_gain
+		}
+	}
+	scope:recipient = {
+		if = {
+			limit = {
+				this = scope:secondary_recipient 
+				scope:secondary_actor = { is_lowborn = yes }
+			}
+			
+			
+			show_as_tooltip = {
+				vassals_dislike_marry_lowborn_effect = {
+					SPOUSE = scope:secondary_actor
+					RULER = scope:recipient
+				}
+			}
+			
+			if = {
+				limit = {
+					is_valid_for_legitimacy_change = yes
+					NOT = { rite = { rite_has_parameter = piety_from_marrying_lowborn_active } }
+					NOT = { has_variable = lowborn_legitimacy_cooldown }
+					OR = {
+						NOT = { exists = primary_spouse }
+						primary_spouse ?= scope:secondary_actor
+					}
+				}
+				if = {
+					limit = { is_ai = no }
+					send_interface_toast = {
+						type = event_toast_effect_neutral
+						title = married_lowborn_toast
+						left_icon = scope:recipient
+						add_legitimacy = {
+							value = medium_legitimacy_loss
+							multiply = scope:recipient.primary_title.tier
+						}
+					}
+				}
+				else = { 
+					send_interface_toast = {
+						type = event_toast_effect_neutral
+						title = married_lowborn_toast
+						left_icon = scope:recipient
+						add_legitimacy = { value = minor_legitimacy_loss }
+					}
+					hidden_effect = {
+						set_variable = {
+							name = lowborn_legitimacy_cooldown
+							years = 10
+						}
+					}
+				}
+			}
+		}
+		else_if = { 
+			limit = {
+				this = scope:secondary_recipient 
+				scope:secondary_actor = { is_lowborn = no }
+				is_valid_for_nomadic_legitimacy_change = yes
+				scope:puppet_or_actor = { government_has_flag = government_is_nomadic }
+				mpo_lower_nomad_authority_trigger = { CHARACTER = scope:puppet_or_actor } 
+			}
+			add_legitimacy = medium_legitimacy_gain
+		}
+	}
+	
+	
+	if = {
+		limit = {
+			scope:secondary_recipient = {
+				is_landed = yes
+				government_has_flag = government_is_herder
+			}
+		}
+		scope:puppet_or_actor = {
+			switch = {
+				trigger = has_government
+				feudal_government = {
+					scope:secondary_recipient = { change_government = feudal_government }
+				}
+				tribal_government = {
+					scope:secondary_recipient = { change_government = tribal_government }
+				}
+				clan_government = {
+					scope:secondary_recipient = { change_government = clan_government }
+				}
+				nomad_government = {
+					scope:secondary_recipient = { change_government = nomad_government }
+				}
+				administrative_government = {
+					scope:secondary_recipient = { change_government = administrative_government }
+				}
+				landless_adventurer_government = {
+					scope:secondary_recipient = { change_government = landless_adventurer_government }
+				}
+			}
+		}
+	}
+
+	
+	if = {
+		limit = {
+			scope:secondary_recipient = { is_concubine = yes }
+		}
+		scope:secondary_recipient = {
+			random_consort = {
+				limit = {
+					any_concubine = { this = scope:secondary_recipient }
+				}
+				remove_concubine = scope:secondary_recipient
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:secondary_actor = { is_concubine = yes }
+		}
+		scope:secondary_actor = {
+			random_consort = {
+				limit = {
+					any_concubine = { this = scope:secondary_actor }
+				}
+				remove_concubine = scope:secondary_actor
+			}
+		}
+	}
+
+	
+	if = {
+		limit = {
+			scope:secondary_actor.house.house_head ?= {
+				government_has_flag = government_uses_company_sentiment
+				government_has_flag = government_is_merchant
+				exists = domicile
+			}
+			scope:secondary_recipient.house.house_head ?= {
+				government_has_flag = government_uses_company_sentiment
+				government_has_flag = government_is_merchant
+				exists = domicile
+			}
+		}
+		scope:secondary_actor.house ?= {
+			add_unity_value = {
+				value = gdp_merchant_unity_intermarriage_value
+				character = scope:secondary_actor
+				desc = gdp_merchant_unity_intermarriage_desc
+			}
+		}
+		scope:secondary_recipient.house ?= {
+			add_unity_value = {
+				value = gdp_merchant_unity_intermarriage_value
+				character = scope:secondary_recipient
+				desc = gdp_merchant_unity_intermarriage_desc
+			}
+		}
+	}
+	
+	else_if = {
+		limit = {
+			scope:secondary_actor.house.house_head ?= {
+				government_has_flag = government_uses_company_sentiment
+				government_has_flag = government_is_merchant
+				exists = domicile
+			}
+			scope:secondary_recipient.house.house_head ?= {
+				is_landed = yes
+				NOR = {
+					government_has_flag = government_is_republic
+					government_has_flag = government_is_herder
+				}
+			}
+		}
+		scope:secondary_actor.house ?= {
+			add_unity_value = {
+				value = gdp_merchant_unity_noble_marriage_value
+				character = scope:secondary_actor
+				desc = gdp_merchant_unity_noble_marriage_desc
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:secondary_recipient.house.house_head ?= {
+				government_has_flag = government_uses_company_sentiment
+				government_has_flag = government_is_merchant
+				exists = domicile
+			}
+			scope:secondary_actor.house.house_head ?= {
+				is_landed = yes
+				NOR = {
+					government_has_flag = government_is_republic
+					government_has_flag = government_is_herder
+				}
+			}
+		}
+		scope:secondary_recipient.house ?= {
+			add_unity_value = {
+				value = gdp_merchant_unity_noble_marriage_value
+				character = scope:secondary_recipient
+				desc = gdp_merchant_unity_noble_marriage_desc
+			}
+		}
+	}
+
+	
+	if = {
+		limit = {
+			scope:grand_wedding_promise = yes
+		}
+		set_grand_wedding_betrothal_variables = {
+			SPOUSE_1 = scope:secondary_actor
+			SPOUSE_2 = scope:secondary_recipient
+			HOST = scope:puppet_or_actor
+			PROMISEE = scope:recipient
+		}
+	}
+
+	
+	hidden_effect = {
+		scope:puppet_or_actor = {
+			if = {
+				limit = { this != scope:recipient }
+				trigger_event = marriage_interaction.0010
+			}
+			else = { 
+				if = {
+					limit = { 
+						OR = {
+							scope:secondary_actor = { is_adult = no }
+							scope:secondary_recipient = { is_adult = no }
+							scope:secondary_actor = { has_been_promised_grand_wedding = yes }
+							scope:secondary_recipient = { has_been_promised_grand_wedding = yes }
+						}
+					}
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = arrange_marriage_interaction_accept_betrothal_toast
+						left_icon = scope:secondary_actor
+						right_icon = scope:secondary_recipient
+						custom_tooltip  = arrange_marriage_interaction_accept_betrothal_toast_desc
+					}
+				}
+				else = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = arrange_marriage_interaction_accept_toast
+						left_icon = scope:secondary_actor
+						right_icon = scope:secondary_recipient
+						custom_tooltip  = arrange_marriage_interaction_accept_toast_desc
+					}
+				}
+			}
+		}
+
+		
+		scope:secondary_actor = {
+			if = { 
+				limit = {
+					any_consort = {
+						count >= 2
+					}
+				}
+				every_consort = {
+					
+					limit = {
+						NOR = {
+							culture = { has_cultural_tradition = tradition_polygamous }
+							rite = { rite_has_doctrine = doctrine_polygamy }
+							rite = { rite_has_doctrine = doctrine_concubines }
+						}
+					}
+
+					
+					every_close_family_member = {
+						if = {
+							limit = { 
+								NOR = {
+									culture = { has_cultural_tradition = tradition_polygamous }
+									rite = { rite_has_doctrine = doctrine_polygamy }
+									rite = { rite_has_doctrine = doctrine_concubines }
+								}
+							}
+							add_opinion = {
+								target = scope:secondary_actor
+								modifier = relative_in_blasphemous_union_opinion
+							}
+						}
+					}
+
+					
+				}
+			}
+		}
+		scope:secondary_recipient = {
+			if = { 
+				limit = {
+					allowed_to_marry_same_sex_trigger = no
+					sex_same_as = scope:secondary_actor
+				}
+				every_close_family_member = {
+					if = {
+						limit = { 
+							allowed_to_marry_same_sex_trigger = no
+						}
+						add_opinion = {
+							target = scope:secondary_actor
+							modifier = relative_in_blasphemous_union_opinion
+						}
+					}
+				}
+			}
+		}
+		
+		scope:secondary_actor = {
+			if = {
+				limit = {
+					any_vassal = {
+						vassal_stance = courtly
+					}
+				}
+				if = {
+					limit = {
+						has_been_promised_grand_wedding = yes
+					}
+					every_vassal = {
+						vassal_stance = courtly
+						add_opinion = {
+							target = scope:secondary_actor
+							modifier = prestigious_wedding_opinion
+						}
+					}
+				}
+			}
+		}
+		scope:secondary_recipient = {
+			if = {
+				limit = {
+					any_vassal = {
+						vassal_stance = courtly
+					}
+				}
+				if = {
+					limit = {
+						has_been_promised_grand_wedding = yes
+					}
+					every_vassal = {
+						vassal_stance = courtly
+						add_opinion = {
+							target = scope:secondary_recipient
+							modifier = prestigious_wedding_opinion
+						}
+					}
+				}
+			}
+		}
+	}
+
+	
+	
+	
+	if = {
+		limit = {
+			scope:secondary_actor = {
+				has_character_modifier = heir_easier_to_marry_off_modifier
+			}
+			scope:puppet_or_actor = { player_heir = scope:secondary_actor }
+		}
+		scope:secondary_actor = {
+			remove_character_modifier = heir_easier_to_marry_off_modifier
+		}
+	}
+	if = {
+		limit = {
+			scope:secondary_actor = {
+				is_child_of = scope:puppet_or_actor
+				has_character_modifier = child_easier_to_marry_off_modifier
+			}
+		}
+		scope:secondary_actor = {
+			remove_character_modifier = child_easier_to_marry_off_modifier
+		}
+	}
+
+	
+	scope:secondary_recipient = { 
+		if = {
+			limit = {
+				is_adult = yes
+				is_ai = yes
+			}
+			scope:secondary_actor = { save_scope_as = new_spouse_secondary_actor }
+			trigger_event = lover.0205
+		}
+	}
+	scope:secondary_actor = {
+		if = {
+			limit = {
+				is_adult = yes
+				is_ai = yes
+			}
+			scope:secondary_recipient = { save_scope_as = new_spouse_secondary_recipient }
+			trigger_event = lover.0205
+		}
+	}
+
+	
+	
+	if = {
+		limit = {
+			scope:puppet_or_actor = scope:secondary_actor
+			scope:secondary_actor = {
+				faith != scope:secondary_recipient.faith
+			}
+			scope:puppet_or_actor = {
+				OR = { any_character_struggle = {
+					has_struggle_phase_parameter = interfaith_marriages_between_involved_characters_gives_piety
+				} AND = { oumma_sp_char_interfaith_marriages_between_involved_characters_gives_piety = yes } }
+			}
+		}
+		scope:puppet_or_actor = {
+			add_piety = medium_piety_gain
+		}
+	}
+
+	
+	
+	if = {
+		limit = {
+			scope:puppet_or_actor = scope:secondary_actor
+			scope:secondary_recipient = {
+				is_lowborn = yes 
+			}
+			scope:puppet_or_actor.rite = {
+				rite_has_parameter = piety_from_marrying_lowborn_active
+			}
+		}
+		scope:puppet_or_actor = {
+			add_piety = medium_piety_gain
+		}
+	}
+}
+
+# Depuis scripted_effects/00_war_effects.txt
+on_claimant_faction_war_win_common = {
+	$DEFENDER$ = {
+		if = {
+			limit = {
+				is_tributary = yes
+				exists = suzerain
+				$CLAIMANT$ = {
+					is_tributary = no
+					OR = {
+						is_ruler = no
+						is_vassal_or_below_of = $DEFENDER$
+					}
+				}
+			}
+			suzerain = { save_scope_as = handover_suzerain }
+		}
+	}
+	$ATTACKER$.joined_faction.special_title ?= {
+		save_scope_as = faction_targeted_title
+	}
+	$CLAIMANT$ = {
+		save_scope_as = the_claimant
+	}
+
+	
+	scope:the_claimant = {
+		if = {
+			limit = {
+				is_imprisoned_by = $DEFENDER$
+			}
+			release_from_prison = yes
+		}
+	}
+
+	
+	$ATTACKER$.joined_faction = {
+		every_faction_member = {
+			custom = FACTION_CLAIMANT_EVERY_FACTION_MEMBER
+			limit = {
+				NOT = { this = $ATTACKER$.joined_faction.special_character }
+			}
+			hidden_effect = {
+				add_opinion = {
+					modifier = claimant_faction_member_opinion
+					target = $ATTACKER$.joined_faction.special_character
+				}
+				reverse_add_opinion = {
+					modifier = claimant_faction_claimant_opinion
+					target = $ATTACKER$.joined_faction.special_character
+				}
+			}
+			if = {
+				limit = {
+					can_add_hook = {
+						type = favor_hook
+						target = $ATTACKER$.joined_faction.special_character
+					}
+				}
+				add_hook = {
+					type = favor_hook
+					target = $ATTACKER$.joined_faction.special_character
+				}
+			}
+			
+			if = {
+				limit = {
+					culture = $ATTACKER$.joined_faction.special_character.culture
+					OR = { any_character_struggle = {
+						involvement = involved
+						has_struggle_phase_parameter = struggle_prestige_install_same_culture_claimant
+					} AND = { oumma_sp_char_struggle_prestige_install_same_culture_claimant = yes } }
+				}
+				add_prestige = major_prestige_gain
+			}
+
+			
+			add_to_list = num_faction_members
+		}
+	}
+
+	
+	create_title_and_vassal_change = {
+		type = faction_demand
+		save_scope_as = change
+		add_claim_on_loss = yes
+	}
+
+	
+	if = {
+		limit = {
+			exists = $DEFENDER$.ceremonial_liege_title
+			scope:faction_targeted_title ?= $DEFENDER$.ceremonial_liege_title
+		}
+		$DEFENDER$ = {
+			every_held_title = {
+				limit = {
+					is_noble_family_title = no
+					is_landless_type_title = no
+					tier >= scope:faction_targeted_title.tier
+				}
+				add_to_list = faction_titles
+			}
+		}
+	}
+	every_in_list = {
+		list = $TARGET_TITLES$
+		add_to_list = faction_titles
+		holder = {
+			save_scope_as = target_holder
+		}
+	}
+	scope:target_holder ?= {
+		if = {
+			limit = {
+				top_liege = this
+				government_has_mechanic = administrative
+				primary_title = { is_in_list = faction_titles }
+			}
+			every_held_title = {
+				title_tier > barony
+				limit = {
+					is_noble_family_title = no
+				}
+				add_to_list = faction_titles
+			}
+		}
+	}
+	ordered_in_list = {
+		list = $TARGET_TITLES$
+		position = 0
+		order_by = tier
+		save_scope_as = target_title
+	}
+	$ATTACKER$.joined_faction = {
+		every_faction_county_member = {
+			limit = {
+				NOT = { is_in_list = faction_titles }
+			}
+			add_to_list = faction_titles
+		}
+	}
+
+	setup_claim_cb = {
+		titles = faction_titles
+		attacker = $ATTACKER$
+		defender = $DEFENDER$
+		claimant = scope:the_claimant
+		change = scope:change
+		civil_war = yes
+	}
+
+	
+	if = {
+		limit = {
+			scope:target_holder ?= { top_liege != this }
+			scope:the_claimant.primary_title.tier < scope:target_title.tier
+		}
+		scope:the_claimant = {
+			change_liege = {
+				liege = scope:target_holder.liege
+				change = scope:change
+			}
+		}
+	}
+
+	
+	save_grandeur_for_claimant = yes
+
+	hidden_effect = {
+		if = {
+			limit = {
+				exists = scope:target_holder.dynasty
+				exists = scope:the_claimant.dynasty
+				scope:target_holder = {
+					has_variable = conqueror
+					scope:target_title.holder.dynasty = scope:the_claimant.dynasty
+				}
+				scope:the_claimant = {
+					OR = {
+						is_ai = no
+						ai_has_cautious_personality = no
+					}
+					NOT = { has_variable = conqueror }
+				}
+			}
+			scope:the_claimant = {
+				if = {
+					limit = {
+						is_ai = no
+					}
+					trigger_event = {
+						id = conqueror.0001
+						days = 10
+					}
+				}
+				else = {
+					trigger_event = conqueror.0001
+				}
+			}
+		}
+	}
+
+	resolve_title_and_vassal_change = scope:change
+
+	
+	
+	if = {
+		limit = {
+			scope:the_claimant = {
+				is_valid_for_legitimacy_change = yes
+			}
+		}
+		
+		if = {
+			limit = {
+				scope:target_title.tier >= tier_empire
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 1000
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target_title.tier = tier_kingdom
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 750
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target_title.tier = tier_duchy
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 500
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		else = {
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 300
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				list_size:num_faction_members > 0
+				scope:the_claimant = {
+					is_valid_for_legitimacy_change = yes
+				}
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = list_size:num_faction_members
+					multiply = 50
+				}
+			}
+		}
+	}
+
+	
+	set_grandeur_for_claimant = yes
+
+	
+	if = {
+		limit = {
+			scope:target_title = title:e_byzantium
+			has_ep3_dlc_trigger = yes
+		}
+		scope:the_claimant = {
+			trigger_event = {
+				id = ep3_emperor_yearly.2030
+				days = 15
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			exists = scope:handover_suzerain
+		}
+		start_tributary_interaction_effect = {
+			TRIBUTARY = scope:the_claimant
+			SUZERAIN = scope:handover_suzerain
+		}
+	}
+
+}
+
+# Depuis scripted_effects/00_war_effects.txt
+on_ceremonial_claimant_faction_war_win_common = {
+	$TITLE$ = {
+		save_scope_as = target_title
+		holder = { save_scope_as = previous_emperor }
+	}
+	$CLAIMANT$ = {
+		save_scope_as = the_claimant
+		
+		if = {
+			limit = { is_imprisoned_by = $DEFENDER$ }
+			release_from_prison = yes
+		}
+	}
+
+	if = { 
+		limit = { exists = $ATTACKER$.joined_faction }
+		$ATTACKER$.joined_faction = {
+			every_faction_member = {
+				limit = {
+					NOT = { this = scope:the_claimant }
+				}
+				add_to_list = supporters
+			}
+		}
+	}
+
+	
+	every_in_list = {
+		custom = FACTION_CLAIMANT_EVERY_FACTION_MEMBER
+		list = supporters
+		limit = {
+			NOT = { this = scope:the_claimant }
+		}
+		hidden_effect = {
+			add_opinion = {
+				modifier = ceremonial_claimant_faction_member_opinion
+				target = scope:the_claimant
+			}
+			reverse_add_opinion = {
+				modifier = ceremonial_claimant_faction_claimant_opinion
+				target = scope:the_claimant
+			}
+		}
+		if = {
+			limit = {
+				can_add_hook = {
+					type = favor_hook
+					target = scope:the_claimant
+				}
+			}
+			add_hook = {
+				type = favor_hook
+				target = scope:the_claimant
+			}
+		}
+		
+		if = {
+			limit = {
+				culture = scope:the_claimant.culture
+				OR = { any_character_struggle = {
+					involvement = involved
+					has_struggle_phase_parameter = struggle_prestige_install_same_culture_claimant
+				} AND = { oumma_sp_char_struggle_prestige_install_same_culture_claimant = yes } }
+			}
+			add_prestige = major_prestige_gain
+		}
+	}
+
+	scope:the_claimant = {
+		if = {
+			limit = { is_landed = yes }
+			force_step_down_landed_titles = yes
+		}
+	}
+
+	
+	create_title_and_vassal_change = {
+		type = faction_demand
+		save_scope_as = change
+		add_claim_on_loss = yes
+	}
+
+	
+	save_grandeur_for_claimant = yes
+
+	scope:the_claimant = {
+		if = {
+			limit = { has_trait = former_emperor }
+			remove_trait = former_emperor
+		}
+	}
+
+	scope:target_title = {
+		change_title_holder = {
+			holder = scope:the_claimant
+			change = scope:change
+		}
+	}
+
+	resolve_title_and_vassal_change = scope:change
+
+	if = {
+		limit = {
+			scope:the_claimant = {
+				top_liege != $ATTACKER$.top_liege
+				primary_title.tier < $ATTACKER$.primary_title.tier
+			}
+		}
+		create_title_and_vassal_change = {
+			type = conquest_claim
+			save_scope_as = change_two
+			add_claim_on_loss = no
+		}
+		scope:the_claimant = {
+			change_liege = {
+				liege = $ATTACKER$.top_liege
+				change = scope:change_two
+			}
+		}
+		resolve_title_and_vassal_change = scope:change_two
+	}
+
+	scope:previous_emperor = {
+		add_trait = former_emperor
+	}
+
+	
+	
+	if = {
+		limit = {
+			scope:the_claimant = {
+				is_valid_for_legitimacy_change = yes
+			}
+		}
+		
+		if = {
+			limit = {
+				scope:target_title.tier >= tier_empire
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 1000
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target_title.tier = tier_kingdom
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 750
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:target_title.tier = tier_duchy
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 500
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		else = {
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = 300
+					multiply = nomadic_legitimacy_claimant_multiplier
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				list_size:supporters > 0
+				scope:the_claimant = {
+					is_valid_for_legitimacy_change = yes
+				}
+			}
+			scope:the_claimant = {
+				add_legitimacy = {
+					value = list_size:supporters
+					multiply = 50
+				}
+			}
+		}
+
+	}
+
+	
+	set_grandeur_for_claimant = yes
+}
+
+# Depuis scripted_effects/03_dlc_fp2_scripted_effects.txt
+gifting_leads_towards_friendship_effect = {
+	if = {
+		
+		limit = {
+			is_diff_faith_or_culture_trigger = {
+				CHAR = scope:puppet_or_actor
+				STATUS = involved
+			}
+			OR = { any_character_struggle = {
+				involvement = involved
+				has_struggle_phase_parameter = struggle_gifts_involved_diff_faith_culture_leads_to_friendship
+			} AND = { oumma_sp_char_struggle_gifts_involved_diff_faith_culture_leads_to_friendship = yes } }
+		}
+		progress_towards_friend_effect = {
+			REASON = friend_struggle_gift
+			CHARACTER = scope:puppet_or_actor
+			OPINION = 0
+		}
+	}
+}
+

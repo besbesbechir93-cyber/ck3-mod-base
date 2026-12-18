@@ -1,0 +1,47 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_d.py : ne pas modifier à la main.
+
+# Affranchir un mamelouk : un soldat du régiment de mamelouks devient chevalier de la cour.
+oumma_v06_free_mamluk_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds" }
+	decision_group_type = oumma
+	sort_order = 55
+	ai_check_interval = 60
+	cooldown = { years = 3 }
+	is_shown = {
+		is_ruler = yes
+		oumma_is_muslim_trigger = yes
+		any_maa_regiment = { is_maa_type = oumma_mamluks }
+	}
+	is_valid = {
+		gold >= 100
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+	}
+	cost = { gold = 100 }
+	effect = {
+		custom_tooltip = oumma_v06_free_mamluk_decision_effect_tt
+		hidden_effect = {
+			create_character = {
+				template = mercenary
+				location = root.capital_province
+				dynasty = none
+				culture = root.culture
+				faith = root.faith
+				gender_female_chance = 0
+				save_scope_as = oumma_freed_mamluk
+			}
+			scope:oumma_freed_mamluk = {
+				add_trait = oumma_mamluk_origin
+			}
+			add_courtier = scope:oumma_freed_mamluk
+			scope:oumma_freed_mamluk = { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		}
+	}
+	ai_potential = { is_ruler = yes }
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 0 gold < 300 }
+	}
+}

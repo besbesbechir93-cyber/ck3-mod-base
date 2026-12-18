@@ -1,0 +1,337 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_struggle_bridge.py : ne pas modifier à la main.
+
+on_alliance_added = {
+	on_actions = { oumma_v06_bridge_on_alliance_added }
+}
+
+on_county_auto_granted_to_liege_culture = {
+	on_actions = { oumma_v06_bridge_on_county_auto_granted_to_liege_culture }
+}
+
+on_county_auto_granted_to_local_culture = {
+	on_actions = { oumma_v06_bridge_on_county_auto_granted_to_local_culture }
+}
+
+on_building_completed = {
+	on_actions = { oumma_v06_bridge_on_building_completed }
+}
+
+on_set_relation_friend = {
+	on_actions = { oumma_v06_bridge_on_set_relation_friend }
+}
+
+on_set_relation_guardian = {
+	on_actions = { oumma_v06_bridge_on_set_relation_guardian }
+}
+
+on_remove_relation_guardian = {
+	on_actions = { oumma_v06_bridge_on_remove_relation_guardian }
+}
+
+# Depuis common/on_action/alliance_on_actions.txt
+oumma_v06_bridge_on_alliance_added = {
+	effect = {
+scope:first = { if = {
+				limit = {
+					oumma_sp_char_piety_from_new_alliance = yes
+				}
+				add_piety = medium_piety_gain
+			} }
+scope:second = { if = {
+				limit = {
+					oumma_sp_char_piety_from_new_alliance = yes
+				}
+				add_piety = medium_piety_gain
+			} }
+if = {
+			limit = {
+				scope:first = {
+					faith != scope:second.faith
+					oumma_sp_char_interfaith_marriages_available_between_involved_characters = yes
+				}
+				scope:second = {
+					oumma_sp_char_interfaith_marriages_available_between_involved_characters = yes
+				}
+			}
+			scope:first = {
+				every_character_struggle = {
+					involvement = involved
+					limit = {
+						activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+							CATALYST = catalyst_formed_interreligious_alliance_with_important_character
+							CHAR = scope:second
+						}
+					}
+					activate_struggle_catalyst = {
+						catalyst = catalyst_formed_interreligious_alliance_with_important_character
+						character = scope:first
+					}
+				}
+			}
+		}
+	}
+}
+
+# Depuis common/on_action/culture_on_actions.txt
+oumma_v06_bridge_on_county_auto_granted_to_liege_culture = {
+	effect = {
+hidden_effect = { scope:actor = { if = {
+					limit = {
+						oumma_sp_char_granting_title_to_local_noble_gives_prestige = yes
+					}
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = prestige_from_granting_title.tt
+	 					left_icon = scope:actor
+						add_prestige = medium_prestige_gain
+					}
+				} } }
+	}
+}
+
+# Depuis common/on_action/culture_on_actions.txt
+oumma_v06_bridge_on_county_auto_granted_to_local_culture = {
+	effect = {
+hidden_effect = { scope:actor = { if = {
+					limit = {
+						oumma_sp_char_granting_title_to_local_noble_gives_prestige = yes
+					}
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = prestige_from_granting_title.tt
+	 					left_icon = scope:actor
+						add_prestige = medium_prestige_gain
+					}
+				} } }
+	}
+}
+
+# Depuis common/on_action/province_on_actions.txt
+oumma_v06_bridge_on_building_completed = {
+	effect = {
+root = { if = {
+				limit = {
+					has_holding_type = castle_holding
+					scope:character = {
+						oumma_sp_char_completing_building_in_castle_gives_prosperity = yes
+					}
+				}
+				county = { change_prosperity_progress_with_overflow = 10 }
+			} }
+root = { if = {
+				limit = {
+					has_holding_type = church_holding
+					scope:character = {
+						oumma_sp_char_completing_building_in_temple_gives_piety = yes
+					}
+				}
+				scope:character = { add_piety = medium_piety_gain }
+			} }
+	}
+}
+
+# Depuis common/on_action/relations/relation_on_actions.txt
+oumma_v06_bridge_on_set_relation_friend = {
+	effect = {
+if = {
+			limit = {
+				
+				oumma_sp_char_struggle_becoming_friend_gives_prestige = yes
+					
+				is_diff_faith_or_culture_trigger = {
+					CHAR = scope:target
+					STATUS = involved
+				}
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = bonus_from_new_friend
+				left_icon = root
+				right_icon = scope:target
+				add_prestige = {
+					value = {
+						add = minor_prestige_gain
+						multiply = scope:target.primary_title.tier
+					}
+				}
+			}
+			scope:target = {
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = bonus_from_new_friend
+					left_icon = scope:target
+					right_icon = root
+					add_prestige = {
+						value = {
+							add = minor_prestige_gain
+							multiply = scope:target.primary_title.tier
+						}
+					}
+				}
+			}
+		}
+if = {
+			limit = {
+				faith = scope:target.faith
+				
+				oumma_sp_char_same_faith_friend_piety_gain = yes
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = bonus_from_new_friend
+				left_icon = root
+				right_icon = scope:target
+				add_piety = medium_piety_gain
+			}
+			scope:target = {
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = bonus_from_new_friend
+					left_icon = scope:target
+					right_icon = root
+					add_piety = medium_piety_gain
+				}
+			}
+		}
+if = {
+			limit = {
+				
+				oumma_sp_char_struggle_prestige_from_befriending_same_culture = yes
+					
+				is_same_culture_trigger = {
+					CHAR = scope:target
+					STATUS = involved
+				}
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = bonus_from_new_friend
+				left_icon = root
+				right_icon = scope:target
+				add_prestige = {
+					value = {
+						add = minor_prestige_gain
+						multiply = scope:target.primary_title.tier
+					}
+				}
+			}
+			scope:target = {
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = bonus_from_new_friend
+					left_icon = scope:target
+					right_icon = root
+					add_prestige = {
+						value = {
+							add = minor_prestige_gain
+							multiply = scope:target.primary_title.tier
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Depuis common/on_action/relations/relation_on_actions.txt
+oumma_v06_bridge_on_set_relation_guardian = {
+	effect = {
+if = {
+			limit = { exists = liege }
+			liege = { save_scope_as = ward_liege }
+
+
+			
+			if = {
+				limit = {
+					scope:target = {
+						this != scope:ward_liege
+						is_playable_character = yes
+						oumma_sp_char_apply_truce_when_sending_ward = yes
+					}
+					scope:ward_liege = {
+						oumma_sp_char_apply_truce_when_sending_ward = yes
+					}
+				}
+				scope:target = {
+					add_truce_both_ways = {
+						character = scope:ward_liege
+						days = 3650
+						name = TRUCE_FP2_WARD
+					}
+				}
+
+				
+				if = {
+					limit = {
+						scope:ward_liege = {
+							any_character_struggle = {
+								involvement = involved
+								activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+									CATALYST = catalyst_sign_truce_outside_war
+									CHAR = scope:target
+								}
+							}
+						}
+					}
+					scope:ward_liege = {
+						every_character_struggle = {
+							involvement = involved
+							limit = {
+								activate_struggle_catalyst_secondary_character_involvement_involved_trigger = {
+									CATALYST = catalyst_sign_truce_outside_war
+									CHAR = scope:target
+								}
+							}
+							activate_struggle_catalyst = {
+								catalyst = catalyst_sign_truce_outside_war
+								character = scope:ward_liege
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Depuis common/on_action/relations/relation_on_actions.txt
+oumma_v06_bridge_on_remove_relation_guardian = {
+	effect = {
+if = {
+			limit = { exists = liege }
+			liege = { save_scope_as = ward_liege }
+			guardian_remove_opinion_effect = {
+				WARD = root
+				GUARDIAN = scope:target
+				WARD_LIEGE = scope:ward_liege
+			}
+			
+			if = {
+				limit = {
+					is_foreign_court_guest = yes
+					host != liege
+				}
+				return_to_court = yes
+			}
+
+
+			
+			if = {
+				limit = {
+					scope:target = {
+						this != scope:ward_liege
+						oumma_sp_char_apply_truce_when_sending_ward = yes
+						has_truce = scope:ward_liege
+					}
+					scope:ward_liege = {
+						oumma_sp_char_apply_truce_when_sending_ward = yes
+					}
+				}
+				scope:target = {
+					cancel_truce_both_ways = scope:ward_liege
+				}
+			}
+		}
+	}
+}

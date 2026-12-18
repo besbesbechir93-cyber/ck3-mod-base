@@ -1,104 +1,332 @@
 ﻿# FICHIER GÉNÉRÉ par tools/gen/gen_situation.py : ne pas modifier à la main.
-# Le Destin de l'Oumma : situation cyclique à six fronts (fiches SIT-01 à SIT-06).
+# Le Destin de l'Oumma : situation cyclique ; fronts de base et fronts en sommeil (table tools/gen/fronts.py).
 
 oumma_situation = {
 	window = situation
-	gui_window_name = window_situation
+	gui_window_name = window_oumma
 	illustration = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds"
 	situation_group_type = major
 	sort_order = 50
 	religion = islam_religion
 	map_mode = sub_regions
 	is_unique = yes
-	keep_full_history = no
+	keep_full_history = yes
 	start_phase = oumma_phase_fragmentation
 
 	sub_regions = {
 		oumma_front_iberia = {
-			map_color = { 0.80 0.55 0.20 }
+			map_color = { 230 120 30 }
+			icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
 			geographical_regions = { oumma_region_iberia }
 		}
 		oumma_front_maghreb = {
-			map_color = { 0.85 0.75 0.35 }
+			map_color = { 240 210 60 }
+			icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
 			geographical_regions = { oumma_region_maghreb }
 		}
 		oumma_front_levant = {
-			map_color = { 0.30 0.65 0.35 }
+			map_color = { 60 170 80 }
+			icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
 			geographical_regions = { oumma_region_levant }
 		}
 		oumma_front_anatolia = {
-			map_color = { 0.55 0.25 0.55 }
+			map_color = { 150 60 170 }
+			icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
 			geographical_regions = { oumma_region_anatolia }
 		}
 		oumma_front_iraq = {
-			map_color = { 0.15 0.45 0.30 }
+			map_color = { 200 40 40 }
+			icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
 			geographical_regions = { oumma_region_iraq }
 		}
 		oumma_front_iran = {
-			map_color = { 0.20 0.50 0.65 }
+			map_color = { 40 110 210 }
+			icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
 			geographical_regions = { oumma_region_iran }
+		}
+		oumma_front_transoxiana = {
+			map_color = { 30 190 190 }
+			icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+			geographical_regions = { oumma_region_transoxiana }
+		}
+		oumma_front_balkans = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_balkans }
+		}
+		oumma_front_britannia = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_britannia }
+		}
+		oumma_front_germany = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_germany }
+		}
+		oumma_front_italy = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_italy }
+		}
+		oumma_front_scandinavia = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_scandinavia }
+		}
+		oumma_front_wendish_empire = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_wendish_empire }
+		}
+		oumma_front_west_slavia = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_west_slavia }
+		}
+		oumma_front_russia = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_russia }
+		}
+		oumma_front_caspian_pontic_steppe = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_caspian_pontic_steppe }
+		}
+		oumma_front_volga_ural = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_volga_ural }
+		}
+		oumma_front_siberia = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_siberia }
+		}
+		oumma_front_mongolia = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_mongolia }
+		}
+		oumma_front_tartaria = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_tartaria }
+		}
+		oumma_front_carpathia = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_carpathia }
+		}
+		oumma_front_france = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_france }
+		}
+		oumma_front_abyssinia = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_abyssinia }
+		}
+		oumma_front_azania = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_azania }
+		}
+		oumma_front_kanem_bornu = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_kanem_bornu }
+		}
+		oumma_front_mali = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_mali }
+		}
+		oumma_front_guinea = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_guinea }
+		}
+		oumma_front_rajastan = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_rajastan }
+		}
+		oumma_front_bengal = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_bengal }
+		}
+		oumma_front_deccan = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_deccan }
+		}
+		oumma_front_tibet = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_tibet }
+		}
+		oumma_front_andong = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_andong }
+		}
+		oumma_front_amur = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_amur }
+		}
+		oumma_front_srivijaya = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_srivijaya }
+		}
+		oumma_front_japan = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_japan }
+		}
+		oumma_front_zhongyuan = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_zhongyuan }
+		}
+		oumma_front_yongliang = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_yongliang }
+		}
+		oumma_front_jingyang = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_jingyang }
+		}
+		oumma_front_liangyi = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_liangyi }
+		}
+		oumma_front_lingnan = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_lingnan }
+		}
+		oumma_front_suvarnabhumi = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_suvarnabhumi }
+		}
+		oumma_front_brunei = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_brunei }
+		}
+		oumma_front_kambuja = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_kambuja }
+		}
+		oumma_front_goryeo = {
+			map_color = { 70 70 70 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_goryeo }
+		}
+		oumma_front_nusantara = {
+			map_color = { 78 78 78 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			geographical_regions = { oumma_region_nusantara }
 		}
 	}
 
 	participant_groups = {
 		oumma_group_hegemon = {
-			map_color = { 0.95 0.80 0.25 }
-			is_character_valid = { has_title = title:h_dar_al_islam }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			map_color = { 242 204 64 }
+			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				 has_title = title:h_dar_al_islam }
 		}
 		oumma_group_caliph = {
-			map_color = { 0.10 0.55 0.30 }
-			is_character_valid = { oumma_is_caliph_trigger = yes }
+			icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+			map_color = { 26 140 76 }
+			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				 oumma_is_caliph_trigger = yes }
 		}
 		oumma_group_sultans = {
-			map_color = { 0.20 0.70 0.40 }
+			icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+			map_color = { 51 178 102 }
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				oumma_is_muslim_trigger = yes
 				is_independent_ruler = yes
 				highest_held_title_tier >= tier_kingdom
 			}
 		}
 		oumma_group_emirs = {
-			map_color = { 0.45 0.80 0.50 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			map_color = { 115 204 128 }
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				oumma_is_muslim_trigger = yes
 				highest_held_title_tier >= tier_county
 			}
 		}
 		oumma_group_patrons = {
-			map_color = { 0.55 0.90 0.75 }
+			icon = "gfx/interface/icons/situations/situation_modifier_diplomacy.dds"
+			map_color = { 140 230 191 }
 			auto_add_rulers = no
 			auto_add_landless_rulers = no
 			require_realm_in_sub_region = no
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				oumma_is_muslim_trigger = yes
 				oumma_is_patron_of_sub_region_trigger = { SUB_REGION = scope:situation_sub_region }
 			}
 		}
 		oumma_group_protected = {
-			map_color = { 0.70 0.60 0.85 }
+			icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+			map_color = { 178 153 217 }
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				oumma_is_muslim_trigger = no
 				highest_held_title_tier >= tier_county
 				top_liege = { oumma_is_muslim_trigger = yes }
 			}
 		}
 		oumma_group_byzantium = {
-			map_color = { 0.55 0.15 0.55 }
+			icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+			map_color = { 140 38 140 }
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				highest_held_title_tier >= tier_county
 				top_liege = { has_title = title:e_byzantium }
 			}
 		}
 		oumma_group_christians = {
-			map_color = { 0.20 0.35 0.80 }
+			icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+			map_color = { 51 89 204 }
 			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				
 				highest_held_title_tier >= tier_county
 				has_religion = religion:christianity_religion
 			}
 		}
 		oumma_group_interlopers = {
-			map_color = { 0.55 0.55 0.55 }
-			is_character_valid = { highest_held_title_tier >= tier_county }
+			icon = "gfx/interface/icons/situations/situation_modifier_herd.dds"
+			map_color = { 140 140 140 }
+			is_character_valid = {
+				scope:situation_sub_region ?= { has_variable = oumma_awake }
+				 highest_held_title_tier >= tier_county }
 		}
 	}
 
@@ -107,7 +335,8 @@ oumma_situation = {
 
 	phases = {
 		oumma_phase_caliphate = {
-			icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+			icon = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/throneroom_east.dds"
 			parameters = { oumma_param_caliphate = yes }
 			max_duration = { days = 14600 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
 			max_duration_next_phase = highest_points
@@ -117,6 +346,7 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_cond_coexistence = oumma_cat_cond_coexistence_to_coexistence
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_coexistence
 						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_coexistence
 						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_coexistence
@@ -132,6 +362,8 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_muslim_civil_war_accord = oumma_cat_muslim_civil_war_accord_to_fragmentation
+						oumma_catalyst_cond_fragmentation = oumma_cat_cond_fragmentation_to_fragmentation
 						oumma_catalyst_front_divided = oumma_cat_front_divided_to_fragmentation
 						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_fragmentation
 						oumma_catalyst_unity_low = oumma_cat_unity_low_to_fragmentation
@@ -145,6 +377,9 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_holy_war_won_command = oumma_cat_holy_war_won_command_to_sultans
+						oumma_catalyst_holy_war_won_accord = oumma_cat_holy_war_won_accord_to_sultans
+						oumma_catalyst_cond_sultans = oumma_cat_cond_sultans_to_sultans
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_sultans
 						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_sultans
 						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_sultans
@@ -160,6 +395,8 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_muslim_civil_war_accord = oumma_cat_muslim_civil_war_accord_to_crisis
+						oumma_catalyst_cond_crisis = oumma_cat_cond_crisis_to_crisis
 						oumma_catalyst_front_divided = oumma_cat_front_divided_to_crisis
 						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_crisis
 						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_crisis
@@ -176,6 +413,7 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_cond_renewal = oumma_cat_cond_renewal_to_renewal
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_renewal
 						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_renewal
 						oumma_catalyst_unity_high = oumma_cat_unity_high_to_renewal
@@ -294,7 +532,8 @@ oumma_situation = {
 			}
 		}
 		oumma_phase_coexistence = {
-			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			icon = "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/market_east.dds"
 			parameters = { oumma_param_coexistence = yes }
 			max_duration = { days = 12775 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
 			max_duration_next_phase = highest_points
@@ -304,6 +543,9 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_holy_war_won_command = oumma_cat_holy_war_won_command_to_caliphate
+						oumma_catalyst_holy_war_won_accord = oumma_cat_holy_war_won_accord_to_caliphate
+						oumma_catalyst_cond_caliphate = oumma_cat_cond_caliphate_to_caliphate
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_caliphate
 						oumma_catalyst_unity_high = oumma_cat_unity_high_to_caliphate
 						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_caliphate
@@ -318,6 +560,8 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_muslim_civil_war_accord = oumma_cat_muslim_civil_war_accord_to_fragmentation
+						oumma_catalyst_cond_fragmentation = oumma_cat_cond_fragmentation_to_fragmentation
 						oumma_catalyst_front_divided = oumma_cat_front_divided_to_fragmentation
 						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_fragmentation
 						oumma_catalyst_unity_low = oumma_cat_unity_low_to_fragmentation
@@ -332,6 +576,9 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_holy_war_won_command = oumma_cat_holy_war_won_command_to_sultans
+						oumma_catalyst_holy_war_won_accord = oumma_cat_holy_war_won_accord_to_sultans
+						oumma_catalyst_cond_sultans = oumma_cat_cond_sultans_to_sultans
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_sultans
 						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_sultans
 						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_sultans
@@ -347,6 +594,8 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_muslim_civil_war_accord = oumma_cat_muslim_civil_war_accord_to_crisis
+						oumma_catalyst_cond_crisis = oumma_cat_cond_crisis_to_crisis
 						oumma_catalyst_front_divided = oumma_cat_front_divided_to_crisis
 						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_crisis
 						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_crisis
@@ -363,6 +612,7 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_cond_renewal = oumma_cat_cond_renewal_to_renewal
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_renewal
 						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_renewal
 						oumma_catalyst_unity_high = oumma_cat_unity_high_to_renewal
@@ -488,7 +738,8 @@ oumma_situation = {
 			}
 		}
 		oumma_phase_fragmentation = {
-			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			icon = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/fp3_courtyard_night.dds"
 			parameters = { oumma_param_fragmentation = yes }
 			max_duration = { days = 10950 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
 			max_duration_next_phase = highest_points
@@ -498,6 +749,9 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_holy_war_won_command = oumma_cat_holy_war_won_command_to_caliphate
+						oumma_catalyst_holy_war_won_accord = oumma_cat_holy_war_won_accord_to_caliphate
+						oumma_catalyst_cond_caliphate = oumma_cat_cond_caliphate_to_caliphate
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_caliphate
 						oumma_catalyst_unity_high = oumma_cat_unity_high_to_caliphate
 						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_caliphate
@@ -512,6 +766,7 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_cond_coexistence = oumma_cat_cond_coexistence_to_coexistence
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_coexistence
 						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_coexistence
 						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_coexistence
@@ -526,6 +781,9 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_holy_war_won_command = oumma_cat_holy_war_won_command_to_sultans
+						oumma_catalyst_holy_war_won_accord = oumma_cat_holy_war_won_accord_to_sultans
+						oumma_catalyst_cond_sultans = oumma_cat_cond_sultans_to_sultans
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_sultans
 						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_sultans
 						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_sultans
@@ -542,6 +800,8 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_muslim_civil_war_accord = oumma_cat_muslim_civil_war_accord_to_crisis
+						oumma_catalyst_cond_crisis = oumma_cat_cond_crisis_to_crisis
 						oumma_catalyst_front_divided = oumma_cat_front_divided_to_crisis
 						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_crisis
 						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_crisis
@@ -558,6 +818,7 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_cond_renewal = oumma_cat_cond_renewal_to_renewal
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_renewal
 						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_renewal
 						oumma_catalyst_unity_high = oumma_cat_unity_high_to_renewal
@@ -668,7 +929,8 @@ oumma_situation = {
 			}
 		}
 		oumma_phase_sultans = {
-			icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+			icon = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/ep3_military_tent.dds"
 			parameters = { oumma_param_sultans = yes }
 			max_duration = { days = 10950 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
 			max_duration_next_phase = highest_points
@@ -678,6 +940,9 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_holy_war_won_command = oumma_cat_holy_war_won_command_to_caliphate
+						oumma_catalyst_holy_war_won_accord = oumma_cat_holy_war_won_accord_to_caliphate
+						oumma_catalyst_cond_caliphate = oumma_cat_cond_caliphate_to_caliphate
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_caliphate
 						oumma_catalyst_unity_high = oumma_cat_unity_high_to_caliphate
 						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_caliphate
@@ -692,6 +957,7 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_cond_coexistence = oumma_cat_cond_coexistence_to_coexistence
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_coexistence
 						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_coexistence
 						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_coexistence
@@ -706,6 +972,8 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_muslim_civil_war_accord = oumma_cat_muslim_civil_war_accord_to_fragmentation
+						oumma_catalyst_cond_fragmentation = oumma_cat_cond_fragmentation_to_fragmentation
 						oumma_catalyst_front_divided = oumma_cat_front_divided_to_fragmentation
 						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_fragmentation
 						oumma_catalyst_unity_low = oumma_cat_unity_low_to_fragmentation
@@ -719,6 +987,8 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_muslim_civil_war_accord = oumma_cat_muslim_civil_war_accord_to_crisis
+						oumma_catalyst_cond_crisis = oumma_cat_cond_crisis_to_crisis
 						oumma_catalyst_front_divided = oumma_cat_front_divided_to_crisis
 						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_crisis
 						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_crisis
@@ -736,6 +1006,7 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_cond_renewal = oumma_cat_cond_renewal_to_renewal
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_renewal
 						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_renewal
 						oumma_catalyst_unity_high = oumma_cat_unity_high_to_renewal
@@ -834,7 +1105,8 @@ oumma_situation = {
 			}
 		}
 		oumma_phase_crisis = {
-			icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+			icon = "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/raid_burning.dds"
 			parameters = { oumma_param_crisis = yes }
 			max_duration = { days = 5475 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
 			max_duration_next_phase = highest_points
@@ -844,6 +1116,9 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_holy_war_won_command = oumma_cat_holy_war_won_command_to_caliphate
+						oumma_catalyst_holy_war_won_accord = oumma_cat_holy_war_won_accord_to_caliphate
+						oumma_catalyst_cond_caliphate = oumma_cat_cond_caliphate_to_caliphate
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_caliphate
 						oumma_catalyst_unity_high = oumma_cat_unity_high_to_caliphate
 						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_caliphate
@@ -858,6 +1133,7 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_cond_coexistence = oumma_cat_cond_coexistence_to_coexistence
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_coexistence
 						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_coexistence
 						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_coexistence
@@ -872,6 +1148,8 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_muslim_civil_war_accord = oumma_cat_muslim_civil_war_accord_to_fragmentation
+						oumma_catalyst_cond_fragmentation = oumma_cat_cond_fragmentation_to_fragmentation
 						oumma_catalyst_front_divided = oumma_cat_front_divided_to_fragmentation
 						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_fragmentation
 						oumma_catalyst_unity_low = oumma_cat_unity_low_to_fragmentation
@@ -885,6 +1163,9 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_holy_war_won_command = oumma_cat_holy_war_won_command_to_sultans
+						oumma_catalyst_holy_war_won_accord = oumma_cat_holy_war_won_accord_to_sultans
+						oumma_catalyst_cond_sultans = oumma_cat_cond_sultans_to_sultans
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_sultans
 						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_sultans
 						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_sultans
@@ -900,6 +1181,7 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_cond_renewal = oumma_cat_cond_renewal_to_renewal
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_renewal
 						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_renewal
 						oumma_catalyst_unity_high = oumma_cat_unity_high_to_renewal
@@ -1021,7 +1303,8 @@ oumma_situation = {
 			}
 		}
 		oumma_phase_renewal = {
-			icon = "gfx/interface/icons/situations/situation_modifier_fertility.dds"
+			icon = "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/fp4_study_physician_mena.dds"
 			parameters = { oumma_param_renewal = yes }
 			max_duration = { days = 9125 }  # littéral : valeur scriptée non prouvée ici (vitesse = points)
 			max_duration_next_phase = highest_points
@@ -1031,6 +1314,9 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_holy_war_won_command = oumma_cat_holy_war_won_command_to_caliphate
+						oumma_catalyst_holy_war_won_accord = oumma_cat_holy_war_won_accord_to_caliphate
+						oumma_catalyst_cond_caliphate = oumma_cat_cond_caliphate_to_caliphate
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_caliphate
 						oumma_catalyst_unity_high = oumma_cat_unity_high_to_caliphate
 						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_caliphate
@@ -1046,6 +1332,7 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_cond_coexistence = oumma_cat_cond_coexistence_to_coexistence
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_coexistence
 						oumma_catalyst_peaceful_exchange = oumma_cat_peaceful_exchange_to_coexistence
 						oumma_catalyst_caliph_strong = oumma_cat_caliph_strong_to_coexistence
@@ -1060,6 +1347,8 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_muslim_civil_war_accord = oumma_cat_muslim_civil_war_accord_to_fragmentation
+						oumma_catalyst_cond_fragmentation = oumma_cat_cond_fragmentation_to_fragmentation
 						oumma_catalyst_front_divided = oumma_cat_front_divided_to_fragmentation
 						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_fragmentation
 						oumma_catalyst_unity_low = oumma_cat_unity_low_to_fragmentation
@@ -1073,6 +1362,9 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_holy_war_won_command = oumma_cat_holy_war_won_command_to_sultans
+						oumma_catalyst_holy_war_won_accord = oumma_cat_holy_war_won_accord_to_sultans
+						oumma_catalyst_cond_sultans = oumma_cat_cond_sultans_to_sultans
 						oumma_catalyst_front_consolidated = oumma_cat_front_consolidated_to_sultans
 						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_sultans
 						oumma_catalyst_holy_war_won = oumma_cat_holy_war_won_to_sultans
@@ -1088,6 +1380,8 @@ oumma_situation = {
 					takeover_type = points
 					takeover_points = 100
 					catalysts = {
+						oumma_catalyst_muslim_civil_war_accord = oumma_cat_muslim_civil_war_accord_to_crisis
+						oumma_catalyst_cond_crisis = oumma_cat_cond_crisis_to_crisis
 						oumma_catalyst_front_divided = oumma_cat_front_divided_to_crisis
 						oumma_catalyst_infidel_pressure = oumma_cat_infidel_pressure_to_crisis
 						oumma_catalyst_front_collapse = oumma_cat_front_collapse_to_crisis
@@ -1205,5 +1499,12 @@ oumma_situation = {
 		oumma_become_patron_decision
 		oumma_arbitrate_front_decision
 		oumma_found_dar_al_islam_unity_decision
+		oumma_join_movement_decision
+		oumma_proclaim_obedience_decision
+		oumma_hold_fair_decision
+		oumma_unite_front_decision
+		oumma_call_jihad_decision
+		oumma_call_for_help_decision
+		oumma_found_madrasa_decision
 	}
 }

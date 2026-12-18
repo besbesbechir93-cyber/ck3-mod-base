@@ -1,0 +1,118 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
+
+############################
+# Oulémas (ULE-02), scope : personnage
+############################
+
+oumma_v07_ulema_waqf_part = {
+	value = 0
+	every_held_title = {
+		limit = { tier = tier_county has_county_modifier = oumma_waqf_modifier }
+		add = 5
+	}
+	max = 20
+}
+
+oumma_v07_ulema_target = {
+	value = 50
+	if = { limit = { employs_court_position = oumma_cadi_court_position } add = 10 }
+	if = { limit = { employs_court_position = oumma_mufti_court_position } add = 10 }
+	add = oumma_v07_ulema_waqf_part
+	if = { limit = { has_variable = oumma_madhhab } add = 5 }
+	if = { limit = { OR = { has_trait = oumma_hafiz has_trait = oumma_talib has_trait = oumma_faqih has_trait = oumma_mujtahid } } add = 5 }
+	if = { limit = { has_trait = hajjaj } add = 10 }
+	if = { limit = { var:oumma_dhimma_policy ?= flag:strict } add = 10 }
+	add = { value = piety_level multiply = 3 }
+	if = { limit = { oumma_v07_muslim_war_trigger = yes } add = -15 }
+	if = { limit = { has_character_modifier = oumma_v07_waqf_confiscated_modifier } add = -25 }
+	if = { limit = { has_variable = oumma_v07_anticaliph } add = -15 }
+	min = 0
+	max = 100
+}
+
+oumma_v07_ulema_approval = {
+	value = 50
+	if = { limit = { has_variable = oumma_ulema_approval } value = var:oumma_ulema_approval }
+}
+
+# Chaque année la jauge parcourt un quart de l'écart avec sa cible.
+oumma_v07_ulema_step = {
+	value = oumma_v07_ulema_target
+	subtract = oumma_v07_ulema_approval
+	divide = 4
+}
+
+############################
+# Califat (CAL-02)
+############################
+
+oumma_v07_investiture_gold = 100
+oumma_v07_protector_prestige = 500
+oumma_v07_anticaliph_piety = 1000
+
+############################
+# Mamelouks (MAM-02)
+############################
+
+oumma_v07_mamluk_boys_cost = {
+	value = 75
+	multiply = oumma_link_mamluk_cost_mult
+}
+
+oumma_v07_mamluk_count = {
+	value = 0
+	every_courtier = {
+		limit = { oumma_v07_coup_candidate_trigger = yes }
+		add = 1
+	}
+}
+
+oumma_v07_mamluk_power = {
+	value = martial
+	add = prowess
+}
+
+# Risque de coup en pourcentage (scope : héritier devenu souverain)
+oumma_v07_coup_chance = {
+	value = oumma_v07_mamluk_count
+	multiply = 5
+	if = { limit = { OR = { age < 16 martial < 8 } } add = 20 }
+	if = { limit = { has_trait = oumma_mamluk_origin } add = -20 }
+	min = 0
+	max = 60
+}
+
+############################
+# Communautés protégées (DHI-02), scope : comté
+############################
+
+# Recul de la part depuis 867 : environ 2/3 en 1066, 1/2 en 1178.
+oumma_v07_dhimmi_date_factor = {
+	value = 1
+	if = { limit = { current_year >= 1178 } value = 0.5 }
+	else_if = { limit = { current_year >= 1066 } value = 0.67 }
+}
+
+oumma_v07_dhimmi_decay = {
+	value = -1
+	if = { limit = { holder ?= { var:oumma_dhimma_policy ?= flag:charter } } value = -0.5 }
+	else_if = { limit = { holder ?= { var:oumma_dhimma_policy ?= flag:strict } } value = -3 }
+	else_if = { limit = { holder.top_liege ?= { var:oumma_dhimma_policy ?= flag:charter } } value = -0.5 }
+	else_if = { limit = { holder.top_liege ?= { var:oumma_dhimma_policy ?= flag:strict } } value = -3 }
+}
+
+############################
+# Waqfs et liens (WAQ-02, LIEN-01)
+############################
+
+oumma_v07_waqf_confiscation_gold = {
+	value = oumma_waqf_gold_cost
+	multiply = 0.5
+}
+
+# Coût en piété du choix d'école juridique : plus bas quand les écoles fleurissent (Coexistence, Renouveau).
+oumma_v07_madhhab_cost = {
+	value = 50
+	divide = oumma_link_school_speed_mult
+	round = yes
+}

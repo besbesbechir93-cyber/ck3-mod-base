@@ -4,6 +4,11 @@ Relancer après toute modification des tableaux ci-dessous :
     python3 tools/gen/gen_situation.py
 """
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from fronts import FRONTS  # noqa: E402
+from movements import ACTIONS  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PHASES = ["oumma_phase_caliphate", "oumma_phase_coexistence", "oumma_phase_fragmentation",
@@ -12,6 +17,13 @@ SHORT = {p: p.replace("oumma_phase_", "") for p in PHASES}
 
 # Points de bascule apportés par chaque catalyseur, par phase visée (avant le réglage de vitesse).
 CAT = {
+    # Conditions de phase tenues (indicateurs, tools/gen/movements.py) : le moteur principal des passages
+    "oumma_catalyst_cond_caliphate": {"caliphate": 35},
+    "oumma_catalyst_cond_coexistence": {"coexistence": 35},
+    "oumma_catalyst_cond_fragmentation": {"fragmentation": 35},
+    "oumma_catalyst_cond_sultans": {"sultans": 35},
+    "oumma_catalyst_cond_crisis": {"crisis": 35},
+    "oumma_catalyst_cond_renewal": {"renewal": 35},
     "oumma_catalyst_front_consolidated": {"caliphate": 20, "renewal": 20, "coexistence": 10, "sultans": 5},
     "oumma_catalyst_front_divided": {"fragmentation": 25, "crisis": 10},
     "oumma_catalyst_infidel_pressure": {"sultans": 25, "crisis": 10},
@@ -45,13 +57,22 @@ MAX_DAYS = {"caliphate": 14600, "coexistence": 12775, "fragmentation": 10950,
 # Suite naturelle du cycle quand une phase arrive au bout de sa durée sans bascule.
 NATURAL = {"caliphate": "coexistence", "coexistence": "fragmentation", "fragmentation": "sultans",
            "sultans": "crisis", "crisis": "renewal", "renewal": "caliphate"}
-ICON = {
-    "caliphate": "gfx/interface/icons/situations/situation_modifier_character.dds",
-    "coexistence": "gfx/interface/icons/situations/situation_modifier_subject.dds",
-    "fragmentation": "gfx/interface/icons/situations/situation_modifier_subject.dds",
-    "sultans": "gfx/interface/icons/situations/situation_modifier_military.dds",
-    "crisis": "gfx/interface/icons/situations/situation_modifier_military.dds",
-    "renewal": "gfx/interface/icons/situations/situation_modifier_fertility.dds",
+ICON = {  # icônes peintes des luttes ibérique et perse (jeu de base), une par phase
+    "caliphate": "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds",
+    "coexistence": "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds",
+    "fragmentation": "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_sunder_caliphate.dds",
+    "sultans": "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds",
+    "crisis": "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds",
+    "renewal": "gfx/interface/icons/struggle_types/struggle_persia_phase_ending_foundation.dds",
+}
+# Illustration de chaque phase (scènes du jeu de base, sans DLC) : fond de la fenêtre.
+ILLU = {
+    "caliphate": "gfx/interface/illustrations/event_scenes/throneroom_east.dds",
+    "coexistence": "gfx/interface/illustrations/event_scenes/market_east.dds",
+    "fragmentation": "gfx/interface/illustrations/event_scenes/councilchamber.dds",
+    "sultans": "gfx/interface/illustrations/event_scenes/battlefield.dds",
+    "crisis": "gfx/interface/illustrations/event_scenes/raid_burning.dds",
+    "renewal": "gfx/interface/illustrations/event_scenes/mosque.dds",
 }
 
 # Effets de chaque phase : (groupe, type, {modificateur: valeur})
@@ -103,15 +124,18 @@ EFFECTS = {
 GROUPS = """
 	participant_groups = {
 		oumma_group_hegemon = {
-			map_color = { 0.95 0.80 0.25 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			map_color = { 242 204 64 }
 			is_character_valid = { has_title = title:h_dar_al_islam }
 		}
 		oumma_group_caliph = {
-			map_color = { 0.10 0.55 0.30 }
+			icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+			map_color = { 26 140 76 }
 			is_character_valid = { oumma_is_caliph_trigger = yes }
 		}
 		oumma_group_sultans = {
-			map_color = { 0.20 0.70 0.40 }
+			icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+			map_color = { 51 178 102 }
 			is_character_valid = {
 				oumma_is_muslim_trigger = yes
 				is_independent_ruler = yes
@@ -119,14 +143,16 @@ GROUPS = """
 			}
 		}
 		oumma_group_emirs = {
-			map_color = { 0.45 0.80 0.50 }
+			icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+			map_color = { 115 204 128 }
 			is_character_valid = {
 				oumma_is_muslim_trigger = yes
 				highest_held_title_tier >= tier_county
 			}
 		}
 		oumma_group_patrons = {
-			map_color = { 0.55 0.90 0.75 }
+			icon = "gfx/interface/icons/situations/situation_modifier_diplomacy.dds"
+			map_color = { 140 230 191 }
 			auto_add_rulers = no
 			auto_add_landless_rulers = no
 			require_realm_in_sub_region = no
@@ -136,7 +162,8 @@ GROUPS = """
 			}
 		}
 		oumma_group_protected = {
-			map_color = { 0.70 0.60 0.85 }
+			icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+			map_color = { 178 153 217 }
 			is_character_valid = {
 				oumma_is_muslim_trigger = no
 				highest_held_title_tier >= tier_county
@@ -144,34 +171,30 @@ GROUPS = """
 			}
 		}
 		oumma_group_byzantium = {
-			map_color = { 0.55 0.15 0.55 }
+			icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+			map_color = { 140 38 140 }
 			is_character_valid = {
 				highest_held_title_tier >= tier_county
 				top_liege = { has_title = title:e_byzantium }
 			}
 		}
 		oumma_group_christians = {
-			map_color = { 0.20 0.35 0.80 }
+			icon = "gfx/interface/icons/situations/situation_modifier_character.dds"
+			map_color = { 51 89 204 }
 			is_character_valid = {
 				highest_held_title_tier >= tier_county
 				has_religion = religion:christianity_religion
 			}
 		}
 		oumma_group_interlopers = {
-			map_color = { 0.55 0.55 0.55 }
+			icon = "gfx/interface/icons/situations/situation_modifier_herd.dds"
+			map_color = { 140 140 140 }
 			is_character_valid = { highest_held_title_tier >= tier_county }
 		}
 	}
 """
 
-FRONTS = [
-    ("oumma_front_iberia", "oumma_region_iberia", "{ 0.80 0.55 0.20 }"),
-    ("oumma_front_maghreb", "oumma_region_maghreb", "{ 0.85 0.75 0.35 }"),
-    ("oumma_front_levant", "oumma_region_levant", "{ 0.30 0.65 0.35 }"),
-    ("oumma_front_anatolia", "oumma_region_anatolia", "{ 0.55 0.25 0.55 }"),
-    ("oumma_front_iraq", "oumma_region_iraq", "{ 0.15 0.45 0.30 }"),
-    ("oumma_front_iran", "oumma_region_iran", "{ 0.20 0.50 0.65 }"),
-]
+# Fronts : table unique tools/gen/fronts.py
 
 
 def fmt_mods(d, ind):
@@ -182,6 +205,7 @@ def phase_block(p):
     s = SHORT[p]
     out = [f"\t\t{p} = {{\n"]
     out.append(f"\t\t\ticon = \"{ICON[s]}\"\n")
+    out.append(f"\t\t\tillustration = \"{ILLU[s]}\"\n")
     out.append(f"\t\t\tparameters = {{ oumma_param_{s} = yes }}\n")
     out.append(f"\t\t\tmax_duration = {{ days = {MAX_DAYS[s]} }}  # littéral : valeur scriptée non prouvée ici (vitesse = points)\n")
     out.append("\t\t\tmax_duration_next_phase = highest_points\n")
@@ -224,23 +248,28 @@ def phase_block(p):
 
 def main():
     subs = "".join(
-        f"\t\t{k} = {{\n\t\t\tmap_color = {col}\n\t\t\tgeographical_regions = {{ {reg} }}\n\t\t}}\n" for k, reg, col in FRONTS)
+        f"\t\toumma_front_{f['key']} = {{\n\t\t\tmap_color = {{ {' '.join(map(str, f['color']))} }}\n"
+        f"\t\t\ticon = \"gfx/interface/icons/situations/situation_modifier_{'faith' if f['core'] else 'subject'}.dds\"\n"
+        f"\t\t\tgeographical_regions = {{ oumma_region_{f['key']} }}\n\t\t}}\n" for f in FRONTS)
     txt = "﻿# FICHIER GÉNÉRÉ par tools/gen/gen_situation.py : ne pas modifier à la main.\n"
-    txt += "# Le Destin de l'Oumma : situation cyclique à six fronts (fiches SIT-01 à SIT-06).\n\n"
+    txt += "# Le Destin de l'Oumma : situation cyclique ; fronts de base et fronts en sommeil (table tools/gen/fronts.py).\n\n"
     txt += "oumma_situation = {\n"
-    txt += "\twindow = situation\n\tgui_window_name = window_situation\n"
+    txt += "\twindow = situation\n\tgui_window_name = window_oumma\n"
     txt += "\tillustration = \"gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds\"\n"
     txt += "\tsituation_group_type = major\n\tsort_order = 50\n\treligion = islam_religion\n"
-    txt += "\tmap_mode = sub_regions\n\tis_unique = yes\n\tkeep_full_history = no\n"
+    txt += "\tmap_mode = sub_regions\n\tis_unique = yes\n\tkeep_full_history = yes\n"
     txt += "\tstart_phase = oumma_phase_fragmentation\n\n"
     txt += "\tsub_regions = {\n" + subs + "\t}\n"
-    txt += GROUPS
+    # Fronts en sommeil : aucun participant tant que le front n'est pas réveillé
+    txt += GROUPS.replace("is_character_valid = {",
+                          "is_character_valid = {\n\t\t\t\tscope:situation_sub_region ?= { has_variable = oumma_awake }\n\t\t\t\t")
     txt += "\n\ton_start = { oumma_on_situation_start_effect = yes }\n"
     txt += "\ton_yearly = { oumma_situation_yearly_effect = yes }\n"
     txt += "\n\tphases = {\n" + "".join(phase_block(p) for p in PHASES) + "\t}\n"
     txt += "\n\tsituation_decisions = {\n"
-    for d in ["oumma_aid_front_decision", "oumma_become_patron_decision", "oumma_arbitrate_front_decision",
-              "oumma_found_dar_al_islam_unity_decision"]:
+    for d in (["oumma_aid_front_decision", "oumma_become_patron_decision", "oumma_arbitrate_front_decision",
+               "oumma_found_dar_al_islam_unity_decision", "oumma_join_movement_decision"]
+              + [f"oumma_{a['key']}_decision" for a in ACTIONS]):
         txt += f"\t\t{d}\n"
     txt += "\t}\n}\n"
     (ROOT / "mod/common/situation/situations/oumma_situation.txt").write_text(txt, encoding="utf-8")

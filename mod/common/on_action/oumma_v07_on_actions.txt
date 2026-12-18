@@ -1,0 +1,107 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
+
+oumma_v07_on_death = {
+	trigger = {
+		is_ruler = yes
+		oumma_is_muslim_trigger = yes
+		exists = primary_heir
+		any_courtier = { oumma_v07_coup_candidate_trigger = yes }
+	}
+	effect = {
+		primary_heir = { trigger_event = { id = oumma_mam.0001 days = 1 } }
+	}
+}
+
+oumma_v07_hajj_journey = {
+	trigger = {
+		is_on_a_hajj_trigger = yes
+		oumma_is_muslim_trigger = yes
+	}
+	first_valid = {
+		oumma_hajj.0001
+	}
+	random_events = {
+		chance_of_no_event = { value = 50 }
+		100 = oumma_hajj.0101
+		100 = oumma_hajj.0102
+		100 = oumma_hajj.0103
+		100 = oumma_hajj.0104
+		100 = oumma_hajj.0105
+		100 = oumma_hajj.0106
+		100 = oumma_hajj.0107
+		100 = oumma_hajj.0108
+	}
+}
+
+oumma_v07_hajj_arrival = {
+	effect = {
+		if = {
+			limit = { has_variable = oumma_v07_hajj_route }
+			set_variable = { name = oumma_v07_hajj_done value = yes }
+		}
+	}
+}
+
+oumma_v07_travel_complete = {
+	trigger = { has_variable = oumma_v07_hajj_route }
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					has_variable = oumma_v07_hajj_done
+					var:has_completed_pilgrimage ?= flag:hajj
+				}
+				is_on_a_hajj_trigger = no
+			}
+			trigger_event = oumma_hajj.0010
+		}
+		else_if = {
+			limit = { is_on_a_hajj_trigger = no NOT = { exists = involved_activity } }
+			oumma_v07_hajj_cleanup_effect = yes
+		}
+	}
+}
+
+oumma_v07_travel_abort = {
+	trigger = { has_variable = oumma_v07_hajj_route }
+	effect = { oumma_v07_hajj_cleanup_effect = yes }
+}
+
+on_game_start_after_lobby = { on_actions = { oumma_v07_on_game_start } }
+yearly_global_pulse = { on_actions = { oumma_v07_yearly_global } }
+yearly_playable_pulse = { on_actions = { oumma_v07_yearly_playable } }
+on_death = { on_actions = { oumma_v07_on_death } }
+pilgrimage_journey_events = { on_actions = { oumma_v07_hajj_journey } }
+hajj_arrival_events = { on_actions = { oumma_v07_hajj_arrival } }
+on_travel_plan_complete = { on_actions = { oumma_v07_travel_complete } }
+on_travel_plan_abort = { on_actions = { oumma_v07_travel_abort } }
+
+oumma_v07_on_game_start = {
+	effect = {
+		oumma_v07_dhimmi_init_effect = yes
+	}
+}
+
+oumma_v07_yearly_global = {
+	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = oumma_v07_dhimmi_init } }
+			oumma_v07_dhimmi_init_effect = yes
+		}
+		else = {
+			every_county = {
+				limit = { has_variable = oumma_dhimmi_share }
+				oumma_v07_dhimmi_yearly_effect = yes
+			}
+		}
+		oumma_v07_caliphate_yearly_effect = yes
+	}
+}
+
+oumma_v07_yearly_playable = {
+	trigger = { oumma_muslim_ruler_trigger = yes }
+	effect = {
+		oumma_v07_ulema_yearly_effect = yes
+		oumma_v07_mamluk_training_effect = yes
+	}
+}

@@ -1,0 +1,37 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
+
+# En guerre contre un autre musulman (les deux chefs de guerre sont musulmans).
+oumma_v07_muslim_war_trigger = {
+	is_at_war = yes
+	any_character_war = {
+		primary_attacker = { oumma_is_muslim_trigger = yes }
+		primary_defender = { oumma_is_muslim_trigger = yes }
+	}
+}
+
+oumma_v07_caliph_exists_trigger = {
+	has_global_variable = oumma_main_caliph
+	global_var:oumma_main_caliph ?= { is_alive = yes }
+}
+
+oumma_v07_is_protector_trigger = {
+	has_global_variable = oumma_v07_protector
+	global_var:oumma_v07_protector ?= { this = root }
+}
+
+oumma_v07_coup_candidate_trigger = {
+	has_trait = oumma_mamluk_origin
+	is_adult = yes
+	is_ruler = no
+	is_imprisoned = no
+	is_alive = yes
+}
+
+oumma_v07_hajj_event_ok_trigger = {
+	is_on_a_hajj_trigger = yes
+	has_variable = oumma_v07_hajj_route
+	OR = {
+		NOT = { has_variable = oumma_v07_hajj_events }
+		var:oumma_v07_hajj_events < 3
+	}
+}

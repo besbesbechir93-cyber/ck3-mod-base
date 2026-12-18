@@ -1,0 +1,80 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
+
+# Guerre de légitimité : entre le calife principal et un anti-calife, dans les deux sens. Aucun titre visé.
+oumma_v07_legitimacy_war = {
+	icon = excommunication
+	group = religious
+	allow_hostages = no
+	target_titles = none
+	ignore_effect = change_title_holder
+
+	allowed_for_character = {
+		OR = {
+			has_variable = oumma_v07_anticaliph
+			oumma_is_caliph_trigger = yes
+		}
+	}
+	allowed_against_character = {
+		has_global_variable = oumma_main_caliph
+		OR = {
+			AND = {
+				scope:attacker = { has_variable = oumma_v07_anticaliph }
+				scope:defender = global_var:oumma_main_caliph
+			}
+			AND = {
+				scope:attacker = global_var:oumma_main_caliph
+				scope:defender = { has_variable = oumma_v07_anticaliph }
+			}
+		}
+	}
+	valid_to_start = { always = yes }
+	should_invalidate = {
+		NOR = {
+			scope:attacker = { has_variable = oumma_v07_anticaliph }
+			scope:defender = { has_variable = oumma_v07_anticaliph }
+		}
+	}
+	on_invalidated_desc = oumma_v07_legitimacy_war_invalidated
+
+	cost = {
+		piety = {
+			add = {
+				value = 200
+				desc = CB_BASE_COST
+			}
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = oumma_v07_legitimacy_war_victory_desc
+	on_victory = {
+		on_victory_effect = yes
+		oumma_v07_legitimacy_war_end_effect = { WINNER = scope:attacker LOSER = scope:defender }
+	}
+
+	on_white_peace_desc = oumma_v07_legitimacy_war_white_peace_desc
+	on_white_peace = {
+		on_white_peace_effect = yes
+	}
+
+	on_defeat_desc = oumma_v07_legitimacy_war_defeat_desc
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+		oumma_v07_legitimacy_war_end_effect = { WINNER = scope:defender LOSER = scope:attacker }
+	}
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = invalidate
+	on_primary_defender_death = invalidate
+	attacker_allies_inherit = no
+	defender_allies_inherit = no
+
+	war_name = "OUMMA_V07_LEGITIMACY_WAR_NAME"
+	war_name_base = "OUMMA_V07_LEGITIMACY_WAR_NAME_BASE"
+	cb_name = "OUMMA_V07_LEGITIMACY_WAR_NAME"
+	interface_priority = 80
+	attacker_wargoal_percentage = 0.8
+}

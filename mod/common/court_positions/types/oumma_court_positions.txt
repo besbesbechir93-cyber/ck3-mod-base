@@ -27,6 +27,18 @@ oumma_cadi_court_position = {
 			desc = court_position_skill_learning
 		}
 		if = {
+			limit = { has_trait = oumma_mujtahid }
+			add = { value = 30 desc = oumma_v06_court_ijaza_bonus }
+		}
+		else_if = {
+			limit = { has_trait = oumma_faqih }
+			add = { value = 20 desc = oumma_v06_court_ijaza_bonus }
+		}
+		else_if = {
+			limit = { has_trait = oumma_talib }
+			add = { value = 10 desc = oumma_v06_court_ijaza_bonus }
+		}
+		if = {
 			limit = { has_trait = just }
 			add = { value = 15 desc = court_position_just_trait }
 		}
@@ -156,6 +168,18 @@ oumma_mufti_court_position = {
 			multiply = 2.5
 			max = 50
 			desc = court_position_skill_learning
+		}
+		if = {
+			limit = { has_trait = oumma_mujtahid }
+			add = { value = 30 desc = oumma_v06_court_ijaza_bonus }
+		}
+		else_if = {
+			limit = { has_trait = oumma_faqih }
+			add = { value = 20 desc = oumma_v06_court_ijaza_bonus }
+		}
+		else_if = {
+			limit = { has_trait = oumma_talib }
+			add = { value = 10 desc = oumma_v06_court_ijaza_bonus }
 		}
 		if = {
 			limit = { has_trait = zealous }

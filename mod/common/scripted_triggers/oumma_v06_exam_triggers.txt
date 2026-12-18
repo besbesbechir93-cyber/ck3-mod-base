@@ -1,0 +1,33 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_b.py : ne pas modifier à la main.
+
+# scope = personnage
+oumma_v06_has_ijaza_trigger = {
+	OR = { has_trait = oumma_talib has_trait = oumma_faqih has_trait = oumma_mujtahid }
+}
+
+oumma_v06_exam_base_candidate_trigger = {
+	is_alive = yes
+	age >= 14
+	is_imprisoned = no
+	is_ruler = no
+	oumma_is_muslim_trigger = yes
+	NOT = { has_character_flag = oumma_exam_recent }
+}
+
+# Candidat au majlis : pas encore Mujtahid
+oumma_v06_ilm_candidate_trigger = {
+	oumma_v06_exam_base_candidate_trigger = yes
+	NOT = { has_trait = oumma_mujtahid }
+}
+
+# Candidat à la furusiyya : peut combattre, pas encore Muʿallim. $OWNER$ = l'organisateur
+oumma_v06_furu_candidate_trigger = {
+	oumma_v06_exam_base_candidate_trigger = yes
+	can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = $OWNER$ }
+	NOT = { has_trait = oumma_muallim }
+}
+
+# L'organisateur tient le quartier demandé dans son domaine
+oumma_v06_has_district_trigger = {
+	any_directly_owned_province = { province_has_district = $DISTRICT$ }
+}

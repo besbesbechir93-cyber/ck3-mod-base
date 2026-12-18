@@ -1,0 +1,24 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v08/gen_v08.py : ne pas modifier à la main.
+
+# Chance de paix au conseil de réconciliation (scope = hôte, scope:activity)
+oumma_v08_sulh_chance = {
+	value = 30
+	add = { value = diplomacy multiply = 2 max = 40 }
+	add = { value = piety_level multiply = 5 }
+	if = {
+		limit = { scope:activity = { has_activity_option = { category = oumma_sulh_tone option = oumma_sulh_solemn } } }
+		add = 15
+	}
+	scope:activity = {
+		every_attending_character = {
+			limit = { has_activity_intent = oumma_seek_peace_intent }
+			add = 5
+		}
+		every_attending_character = {
+			limit = { has_activity_intent = oumma_demand_terms_intent }
+			add = -10
+		}
+	}
+	min = 10
+	max = 90
+}

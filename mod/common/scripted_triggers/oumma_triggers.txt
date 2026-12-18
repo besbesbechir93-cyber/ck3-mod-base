@@ -33,6 +33,7 @@ oumma_character_front_in_phase_trigger = {
 	save_temporary_scope_as = oumma_phase_char
 	situation:oumma_situation ?= {
 		any_situation_sub_region = {
+			has_variable = oumma_awake
 			situation_sub_region_has_county = scope:oumma_phase_char.capital_county
 			sub_region_current_phase = $PHASE$
 		}
@@ -45,6 +46,18 @@ oumma_character_in_any_front_trigger = {
 	situation:oumma_situation ?= {
 		any_situation_sub_region = {
 			situation_sub_region_has_county = scope:oumma_front_char.capital_county
+		}
+	}
+}
+
+# La capitale du personnage est dans un front éveillé.
+oumma_character_in_awake_front_trigger = {
+	exists = capital_county
+	save_temporary_scope_as = oumma_awake_char
+	situation:oumma_situation ?= {
+		any_situation_sub_region = {
+			has_variable = oumma_awake
+			situation_sub_region_has_county = scope:oumma_awake_char.capital_county
 		}
 	}
 }

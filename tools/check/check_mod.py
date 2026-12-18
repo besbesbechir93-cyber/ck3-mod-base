@@ -16,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MOD = os.path.join(ROOT, "mod")
-BASE = os.path.join(ROOT, "base", "game")
+BASE = os.environ.get("CHECK_GAME", os.path.join(ROOT, "base", "game"))
 
 errors, warnings = [], []
 
@@ -64,7 +64,7 @@ def toplevel_names(files):
                 depth += 1
             elif s == "}":
                 depth -= 1
-            elif depth == 0 and m.group(1):
+            elif depth == 0 and m.group(1) and not m.group(1).startswith("@"):
                 names.add(m.group(1))
     return names
 
@@ -101,6 +101,17 @@ def main():
                     break
         if d > 0:
             errors.append(f"accolade non fermée : {os.path.relpath(p, ROOT)} ({d})")
+        # Erreurs vues en jeu (error.log du 2026-12-16)
+        for ln, line in enumerate(t.split("\n"), 1):
+            mm = re.search(r"= \{\s*([A-Z][A-Z_0-9]*) = \{", line)
+            if mm and mm.group(1) not in ("AND", "OR", "NOT", "NOR", "NAND"):
+                errors.append(f"argument de macro avec accolades (illisible par le moteur) : {os.path.relpath(p, ROOT)} ligne {ln}")
+            if re.match(r"\s*location = ", line) and re.match(r"\s*employer = ", t.split("\n")[ln] if ln < len(t.split("\n")) else ""):
+                errors.append(f"create_character : location et employer ensemble sont refusés : {os.path.relpath(p, ROOT)} ligne {ln}")
+            m = re.search(r"buy_cost = \{ gold = ([A-Za-z_]\w*)", line)
+            consts = set(re.findall(r"^(\w+) = -?[\d.]+\s*$", read(os.path.join(MOD, "common", "script_values", "oumma_values.txt")), re.M))
+            if m and "men_at_arms_types" in p and m.group(1) not in consts:
+                errors.append(f"buy_cost doit être une constante, vérifier {m.group(1)} : {os.path.relpath(p, ROOT)} ligne {ln}")
 
     # 2. définitions
     def files(folder, root=MOD):
@@ -108,13 +119,26 @@ def main():
 
     vanilla_defs = set()
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
-                   "common/opinion_modifiers", "common/traits", "common/court_positions/types"]:
+                   "common/opinion_modifiers", "common/traits", "common/court_positions/types",
+                   "common/scripted_modifiers", "common/buildings", "common/districts"]:
         vanilla_defs |= toplevel_names(files(folder, BASE))
     mod_defs = set()
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
-                   "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data"]:
+                   "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
+                   "common/buildings", "common/districts", "common/traits",
+                   "common/lifestyles", "common/focuses", "common/lifestyle_perks", "common/secret_types",
+                   "common/opinion_modifiers", "common/casus_belli_types"]:
         mod_defs |= toplevel_names(files(folder))
+    for p in files("common/lifestyle_perks"):
+        mod_defs |= set(re.findall(r"tree = (\w+)", read(p)))
+    # 0.8.0 : activités (types, intentions, règles d'invitation, actions ; phases et options imbriquées)
+    mod_defs |= toplevel_names(files("common/activities"))
+    for p in files("common/activities/activity_types"):
+        mod_defs |= set(re.findall(r"^\t+(oumma_\w+) = \{", strip_comments(read(p)), re.M))
+    # drapeaux de personnage posés par le mod
+    for p in files("common") + files("events"):
+        mod_defs |= set(re.findall(r"add_character_flag = (?:\{ flag = )?(\w+)", read(p)))
 
     # événements définis
     ev_defs = set()
@@ -133,22 +157,33 @@ def main():
         participant_groups is_character_valid auto_add_rulers auto_add_landless_rulers require_realm_in_sub_region on_start on_end
         on_yearly on_monthly phases parameters max_duration max_duration_next_phase future_phases takeover_type takeover_points
         catalysts modifier_sets character_modifier county_modifier all situation_decisions duchies regions location employer age
-        gender_female_chance faith culture learning random_traits_list save_scope_as target opinion modifier operation key phase
+        gender_female_chance faith culture learning random_traits_list save_scope_as target opinion modifier operation key phase ai_accept ai_frequency ai_maybe ai_recipients ai_targets auto_accept common_interaction greeting localization multiplier notification_text object on_accept on_decline opinion_modifier opinion_target saved_scopes send_option send_options_exclusive subject who add_claim_on_loss allow_hostages allowed_against_character allowed_for_character attacker_allies_inherit attacker_wargoal_percentage cb_name change defender_allies_inherit group ignore_effect interface_priority monthly_learning_lifestyle_xp_gain_mult on_declaration on_defeat on_defeat_desc on_invalidated_desc on_primary_attacker_death on_primary_defender_death on_victory on_victory_desc on_white_peace on_white_peace_desc random_traits region should_invalidate spread_to_descendants take_baronies target_titles transfer_behavior valid_to_start war_name war_name_base
         sort_order max_available_positions minimum_rank skill court_position_asset background aptitude_level_breakpoints aptitude
         valid_position is_shown_character valid_character revoke_cost prestige gold piety salary received_salary base_employer_modifier
         scaling_employer_modifiers terrible poor average good excellent on_court_position_received on_court_position_revoked
         on_court_position_invalidated on_court_position_vacated ai_position_score ai_candidate_score damage toughness pursuit screen
         control_value terrain_bonus counters winter_bonus can_recruit should_show_when_unavailable buy_cost low_maintenance_cost
         high_maintenance_cost provision_cost stack ai_quality normal_winter harsh_winter archers skirmishers selection_tooltip
-        order_by position check_range_bounds save_temporary_scope_as limit_to
+        order_by position check_range_bounds save_temporary_scope_as limit_to kingdoms left_icon
+        primary_building district_track can_be_replaced buildings can_construct_potential can_construct
+        can_construct_showing_failures_only show_disabled unlocked_by construction_time cost_gold type_icon next_building
+        district_level_requirement province_modifier ai_value LEVEL minimum_age shown_in_ruler_designer variable
+        integer_range lifestyle tree parent is_highlighted xp_per_level base_xp_gain auto_selection_weight
+        character_modifier_desc
+        ai_province_filter ai_will_select_province ambience auto_complete camera can_be_activity_guest
+        can_start_showing_failures_only defaults entries environment guest guest_intents guest_invite_rules guest_join_chance
+        header_background host_intents intents is_location_valid is_predefined map_entity max_guest_arrival_delay_time
+        max_guests max_province_icons on_complete on_host_death on_invalidated on_phase_active options province_description
+        province_filter province_filter_target pulse_actions rules scripted_animation tags texture travel_host
+        ui_predicted_cost wait_time_before_start weight window_characters decaying
     """.split())
     known = eng | vanilla_defs | mod_defs | structural
     # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement
-    ignore_re = re.compile(r"^(oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|struggle:|\$|\d)")
+    ignore_re = re.compile(r"^([A-Z][A-Z0-9_]*$|oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|situation_sub_region:|struggle:|\$|\d)")
     unknown = {}
     for p in txt:
-        if "/localization/" in p:
-            continue
+        if "/localization/" in p or "zz_oumma_v06_bridge" in p or "oumma_v06_bridge_on_actions" in p:
+            continue  # copies d'objets vanilla : leurs clés sont celles du jeu
         t = re.sub(r'"[^"\n]*"', '""', strip_comments(read(p)))
         for m in re.finditer(r"([\w\.:\$@-]+)\s*(\?=|<=|>=|=|<|>)", t):
             k = m.group(1)
@@ -158,7 +193,7 @@ def main():
             if head in known or ignore_re.match(head):
                 continue
             unknown.setdefault(k, set()).add(os.path.relpath(p, ROOT))
-    terrain = set("plains desert drylands hills mountains desert_mountains wetlands steppe CATALYST COUNTY COURT_POSITION_TYPE FRONT LOSER WINNER PHASE SUB_REGION VALUE".split())
+    terrain = set("plains desert drylands hills mountains desert_mountains wetlands steppe CATALYST COUNTY COURT_POSITION_TYPE FRONT IND LOSER WINNER PHASE SUB_REGION VALUE".split())
     for k, ps in sorted(unknown.items()):
         if k in terrain:
             continue
@@ -167,6 +202,7 @@ def main():
     # 3. références
     all_mod = "\n".join(strip_comments(read(p)) for p in txt)
     mod_defs |= set(re.findall(r"save_(?:temporary_)?scope_as\s*=\s*(\w+)", all_mod))
+    mod_defs |= set(re.findall(r"add_to_(?:temporary_)?list\s*=\s*(\w+)", all_mod))
     mod_defs |= set(re.findall(r"^\t(oumma_\w+) = \{", read(os.path.join(MOD, "common/game_rules/oumma_rules.txt")), re.M))
     for ev in set(re.findall(r"trigger_event\s*=\s*(?:\{\s*id\s*=\s*)?([\w]+\.\d+)", all_mod)) | set(re.findall(r"^\s+(oumma_\w+\.\d+)\s*(?:#.*)?$", all_mod, re.M)):
         if ev not in ev_defs:
@@ -180,7 +216,7 @@ def main():
             continue
         if ref in ("oumma_situation", "oumma_debug"):
             continue
-        if re.search(r"(text|tooltip|custom_tooltip|key|desc|name)\s*=\s*" + ref, all_mod):
+        if re.search(r"(text|tooltip|custom_tooltip|key|desc|name|title)\s*=\s*" + ref, all_mod):
             continue
         errors.append(f"identifiant oumma_ utilisé mais non défini : {ref}")
 
@@ -195,7 +231,8 @@ def main():
             keys |= set(re.findall(r"^\s+([\w\.\-]+):\d*\s", t, re.M))
         loc[lang] = keys
     needed = set()
-    defs_by_folder = lambda folder: toplevel_names(files(folder))
+    # Les copies d'objets vanilla (pont des luttes, zz_oumma_v06_bridge) gardent les textes du jeu
+    defs_by_folder = lambda folder: toplevel_names([f for f in files(folder) if "zz_oumma_v06_bridge" not in f])
     for d in defs_by_folder("common/decisions"):
         needed |= {d, d + "_desc", d + "_tooltip", d + "_confirm"}
     for m in defs_by_folder("common/modifiers"):

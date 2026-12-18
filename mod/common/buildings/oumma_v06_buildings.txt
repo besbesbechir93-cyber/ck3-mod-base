@@ -1,0 +1,920 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_c.py : ne pas modifier à la main.
+
+### Quartier des madrasas ###
+
+pb_oumma_madrasa_01 = {
+	construction_time = district_tier_1_construction_time
+	cost_gold = district_tier_1_cost
+	type_icon = "special_buildings/al-azhar_university.dds"
+	can_construct_potential = {
+		scope:holder ?= { oumma_is_muslim_trigger = yes }
+	}
+	character_modifier = {
+		monthly_piety = 0.1
+	}
+	province_modifier = {
+		control_baseline_add = 2
+		building_slots_for_host_district = 1
+	}
+	next_building = pb_oumma_madrasa_02
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_district_modifier = yes
+	}
+}
+
+pb_oumma_madrasa_02 = {
+	construction_time = district_tier_2_construction_time
+	cost_gold = district_tier_2_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_2_trigger = yes
+	}
+	character_modifier = {
+		monthly_piety = 0.2
+	}
+	province_modifier = {
+		control_baseline_add = 4
+		building_slots_for_host_district = 2
+	}
+	next_building = pb_oumma_madrasa_03
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+pb_oumma_madrasa_03 = {
+	construction_time = district_tier_3_construction_time
+	cost_gold = district_tier_3_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_3_trigger = yes
+	}
+	character_modifier = {
+		monthly_piety = 0.3
+	}
+	province_modifier = {
+		control_baseline_add = 6
+		building_slots_for_host_district = 3
+	}
+	next_building = pb_oumma_madrasa_04
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+pb_oumma_madrasa_04 = {
+	construction_time = district_tier_4_construction_time
+	cost_gold = district_tier_4_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_4_trigger = yes
+	}
+	character_modifier = {
+		monthly_piety = 0.4
+	}
+	province_modifier = {
+		control_baseline_add = 8
+		building_slots_for_host_district = 4
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+oumma_madrasa_hall_1 = {
+	type_icon = "special_buildings/al_qarawiyyin_university.dds"
+	next_building = oumma_madrasa_hall_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	character_modifier = {
+		monthly_piety = 0.1
+	}
+	province_modifier = {
+		control_baseline_add = 1
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_madrasa_hall_2 = {
+	next_building = oumma_madrasa_hall_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	character_modifier = {
+		monthly_piety = 0.2
+	}
+	province_modifier = {
+		control_baseline_add = 2
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_madrasa_hall_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	character_modifier = {
+		monthly_piety = 0.3
+	}
+	province_modifier = {
+		control_baseline_add = 3
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_library_1 = {
+	type_icon = "regular_buildings/library.dds"
+	next_building = oumma_library_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	character_modifier = {
+		monthly_lifestyle_xp_gain_mult = 0.03
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_library_2 = {
+	next_building = oumma_library_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	character_modifier = {
+		monthly_lifestyle_xp_gain_mult = 0.06
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_library_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	character_modifier = {
+		monthly_lifestyle_xp_gain_mult = 0.09
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_observatory_1 = {
+	type_icon = "special_buildings/dengfeng_observatory.dds"
+	next_building = oumma_observatory_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	character_modifier = {
+		monthly_prestige = 0.1
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_observatory_2 = {
+	next_building = oumma_observatory_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	character_modifier = {
+		monthly_prestige = 0.2
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_observatory_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	character_modifier = {
+		monthly_prestige = 0.3
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+
+### Quartier du souk ###
+
+pb_oumma_souk_01 = {
+	construction_time = district_tier_1_construction_time
+	cost_gold = district_tier_1_cost
+	type_icon = "district_buildings/market_district.dds"
+	can_construct_potential = {
+		scope:holder ?= { oumma_is_muslim_trigger = yes }
+	}
+	province_modifier = {
+		monthly_commerce_tax = 0.4
+		commerce_tax_mult = 0.02
+		prosperity_per_province_size_level = 0.01
+		building_slots_for_host_district = 1
+	}
+	next_building = pb_oumma_souk_02
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_district_modifier = yes
+	}
+}
+
+pb_oumma_souk_02 = {
+	construction_time = district_tier_2_construction_time
+	cost_gold = district_tier_2_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_2_trigger = yes
+	}
+	province_modifier = {
+		monthly_commerce_tax = 0.8
+		commerce_tax_mult = 0.04
+		prosperity_per_province_size_level = 0.02
+		building_slots_for_host_district = 2
+	}
+	next_building = pb_oumma_souk_03
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+pb_oumma_souk_03 = {
+	construction_time = district_tier_3_construction_time
+	cost_gold = district_tier_3_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_3_trigger = yes
+	}
+	province_modifier = {
+		monthly_commerce_tax = 1.2
+		commerce_tax_mult = 0.06
+		prosperity_per_province_size_level = 0.03
+		building_slots_for_host_district = 3
+	}
+	next_building = pb_oumma_souk_04
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+pb_oumma_souk_04 = {
+	construction_time = district_tier_4_construction_time
+	cost_gold = district_tier_4_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_4_trigger = yes
+	}
+	province_modifier = {
+		monthly_commerce_tax = 1.6
+		commerce_tax_mult = 0.08
+		prosperity_per_province_size_level = 0.04
+		building_slots_for_host_district = 4
+	}
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+oumma_qaysariyya_1 = {
+	type_icon = "regular_buildings/wholesale_market.dds"
+	next_building = oumma_qaysariyya_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	province_modifier = {
+		monthly_artisan_tax = 0.3
+		artisan_tax_mult = 0.02
+	}
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_qaysariyya_2 = {
+	next_building = oumma_qaysariyya_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	province_modifier = {
+		monthly_artisan_tax = 0.6
+		artisan_tax_mult = 0.04
+	}
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_qaysariyya_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	province_modifier = {
+		monthly_artisan_tax = 0.9
+		artisan_tax_mult = 0.06
+	}
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_caravanserai_1 = {
+	type_icon = "regular_buildings/caravanserai.dds"
+	next_building = oumma_caravanserai_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	province_modifier = {
+		prosperity_growth = 0.01
+	}
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_caravanserai_2 = {
+	next_building = oumma_caravanserai_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	province_modifier = {
+		prosperity_growth = 0.02
+	}
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_caravanserai_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	province_modifier = {
+		prosperity_growth = 0.03
+	}
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_dar_al_darb_1 = {
+	type_icon = "resource_buildings/mint.dds"
+	next_building = oumma_dar_al_darb_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	province_modifier = {
+		monthly_commerce_tax = 0.3
+	}
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_dar_al_darb_2 = {
+	next_building = oumma_dar_al_darb_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	province_modifier = {
+		monthly_commerce_tax = 0.6
+	}
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_dar_al_darb_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	province_modifier = {
+		monthly_commerce_tax = 0.9
+	}
+	ai_value = {
+		base = 10
+		ai_economical_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+
+### Quartier de la mosquée et des waqfs ###
+
+pb_oumma_waqf_01 = {
+	construction_time = district_tier_1_construction_time
+	cost_gold = district_tier_1_cost
+	type_icon = "special_buildings/the_friday_mosque.dds"
+	can_construct_potential = {
+		scope:holder ?= { oumma_is_muslim_trigger = yes }
+	}
+	character_modifier = {
+		monthly_piety = 0.1
+	}
+	province_modifier = {
+		popular_opinion_add = 3
+		building_slots_for_host_district = 1
+	}
+	next_building = pb_oumma_waqf_02
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_district_modifier = yes
+	}
+}
+
+pb_oumma_waqf_02 = {
+	construction_time = district_tier_2_construction_time
+	cost_gold = district_tier_2_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_2_trigger = yes
+	}
+	character_modifier = {
+		monthly_piety = 0.2
+	}
+	province_modifier = {
+		popular_opinion_add = 6
+		building_slots_for_host_district = 2
+	}
+	next_building = pb_oumma_waqf_03
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+pb_oumma_waqf_03 = {
+	construction_time = district_tier_3_construction_time
+	cost_gold = district_tier_3_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_3_trigger = yes
+	}
+	character_modifier = {
+		monthly_piety = 0.3
+	}
+	province_modifier = {
+		popular_opinion_add = 9
+		building_slots_for_host_district = 3
+	}
+	next_building = pb_oumma_waqf_04
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+pb_oumma_waqf_04 = {
+	construction_time = district_tier_4_construction_time
+	cost_gold = district_tier_4_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_4_trigger = yes
+	}
+	character_modifier = {
+		monthly_piety = 0.4
+	}
+	province_modifier = {
+		popular_opinion_add = 12
+		building_slots_for_host_district = 4
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+oumma_bimaristan_1 = {
+	type_icon = "resource_buildings/local_hospital.dds"
+	next_building = oumma_bimaristan_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	county_modifier = {
+		epidemic_resistance = 2.5
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_bimaristan_2 = {
+	next_building = oumma_bimaristan_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	county_modifier = {
+		epidemic_resistance = 5
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_bimaristan_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	county_modifier = {
+		epidemic_resistance = 7.5
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_waqf_foundation_1 = {
+	type_icon = "regular_buildings/guild_charities.dds"
+	next_building = oumma_waqf_foundation_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	character_modifier = {
+		monthly_piety = 0.05
+	}
+	province_modifier = {
+		popular_opinion_add = 2
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_waqf_foundation_2 = {
+	next_building = oumma_waqf_foundation_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	character_modifier = {
+		monthly_piety = 0.1
+	}
+	province_modifier = {
+		popular_opinion_add = 4
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_waqf_foundation_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	character_modifier = {
+		monthly_piety = 0.15
+	}
+	province_modifier = {
+		popular_opinion_add = 6
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_sabil_1 = {
+	type_icon = "special_buildings/bath_house.dds"
+	next_building = oumma_sabil_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	province_modifier = {
+		popular_opinion_add = 2
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_sabil_2 = {
+	next_building = oumma_sabil_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	province_modifier = {
+		popular_opinion_add = 4
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_sabil_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	province_modifier = {
+		popular_opinion_add = 6
+	}
+	ai_value = {
+		base = 10
+		ai_pious_building_preference_modifier = yes
+		ai_general_building_modifier = yes
+	}
+}
+
+
+### Quartier du ribat et des casernes ###
+
+pb_oumma_ribat_01 = {
+	construction_time = district_tier_1_construction_time
+	cost_gold = district_tier_1_cost
+	type_icon = "district_buildings/barracks_district.dds"
+	can_construct_potential = {
+		scope:holder ?= { oumma_is_muslim_trigger = yes }
+	}
+	province_modifier = {
+		levy_size = 0.05
+		garrison_size = 0.05
+		building_slots_for_host_district = 1
+	}
+	next_building = pb_oumma_ribat_02
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_district_modifier = yes
+	}
+}
+
+pb_oumma_ribat_02 = {
+	construction_time = district_tier_2_construction_time
+	cost_gold = district_tier_2_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_2_trigger = yes
+	}
+	province_modifier = {
+		levy_size = 0.1
+		garrison_size = 0.1
+		building_slots_for_host_district = 2
+	}
+	next_building = pb_oumma_ribat_03
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+pb_oumma_ribat_03 = {
+	construction_time = district_tier_3_construction_time
+	cost_gold = district_tier_3_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_3_trigger = yes
+	}
+	province_modifier = {
+		levy_size = 0.15
+		garrison_size = 0.15
+		building_slots_for_host_district = 3
+	}
+	next_building = pb_oumma_ribat_04
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+pb_oumma_ribat_04 = {
+	construction_time = district_tier_4_construction_time
+	cost_gold = district_tier_4_cost
+	can_construct_showing_failures_only = {
+		holding_district_level_4_trigger = yes
+	}
+	province_modifier = {
+		levy_size = 0.2
+		garrison_size = 0.2
+		building_slots_for_host_district = 4
+	}
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_district_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+oumma_barracks_1 = {
+	type_icon = "regular_buildings/barracks.dds"
+	next_building = oumma_barracks_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	province_modifier = {
+		levy_size = 0.05
+	}
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_barracks_2 = {
+	next_building = oumma_barracks_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	province_modifier = {
+		levy_size = 0.1
+	}
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_barracks_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	province_modifier = {
+		levy_size = 0.15
+	}
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_maydan_1 = {
+	type_icon = "regular_buildings/cavalry_stables.dds"
+	next_building = oumma_maydan_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	character_modifier = {
+		knight_effectiveness_mult = 0.05
+	}
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_maydan_2 = {
+	next_building = oumma_maydan_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	character_modifier = {
+		knight_effectiveness_mult = 0.1
+	}
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_maydan_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	character_modifier = {
+		knight_effectiveness_mult = 0.15
+	}
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_manar_1 = {
+	type_icon = "regular_buildings/watchtowers.dds"
+	next_building = oumma_manar_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	province_modifier = {
+		hostile_raid_time = 0.25
+		defender_holding_advantage = 2
+	}
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+oumma_manar_2 = {
+	next_building = oumma_manar_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	province_modifier = {
+		hostile_raid_time = 0.5
+		defender_holding_advantage = 4
+	}
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+	}
+}
+
+oumma_manar_3 = {
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_12_months
+	district_level_requirement = 3
+	province_modifier = {
+		hostile_raid_time = 0.75
+		defender_holding_advantage = 6
+	}
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+	}
+}
+

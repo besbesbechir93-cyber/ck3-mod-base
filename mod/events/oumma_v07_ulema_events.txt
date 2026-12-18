@@ -1,0 +1,26 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
+namespace = oumma_ulema
+
+# Fatwa hostile : l'approbation des oulémas est tombée sous 10.
+oumma_ulema.0001 = {
+	type = character_event
+	title = oumma_ulema.0001.t
+	desc = oumma_ulema.0001.desc
+	theme = faith
+	left_portrait = { character = root animation = worry }
+	immediate = {
+		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=hostile_fatwa" debug_log_scopes = yes }
+	}
+	option = {
+		name = oumma_ulema.0001.a
+		add_piety = -200
+		oumma_v07_change_ulema_effect = { VALUE = 15 }
+		ai_chance = { base = 60 modifier = { add = 30 ai_zeal >= 25 } }
+	}
+	option = {
+		name = oumma_ulema.0001.b
+		add_character_modifier = { modifier = oumma_v07_hostile_fatwa_modifier years = 10 }
+		ai_chance = { base = 40 modifier = { add = 30 ai_boldness >= 25 } }
+	}
+}
+

@@ -1,0 +1,162 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_b.py : ne pas modifier à la main.
+
+# Une épreuve pour tous les candidats de la liste (scope = organisateur).
+# Note = compétence principale / 3 (+ compétence secondaire / 6) + dé 0 à 6 + bonus de l'organisateur.
+oumma_v06_exam_test_effect = {
+	every_in_list = {
+		variable = oumma_exam_cands
+		limit = { is_alive = yes }
+		save_temporary_scope_as = oumma_exam_c
+		set_variable = {
+			name = oumma_exam_t$N$
+			value = {
+				value = $SKILL$
+				divide = 3
+				add = { value = $SKILL2$ divide = 6 }
+				add = { integer_range = { min = 0 max = 6 } }
+				add = root.var:oumma_exam_bonus
+				add = $EXTRA$
+				round = yes
+			}
+		}
+		change_variable = { name = oumma_exam_score add = var:oumma_exam_t$N$ }
+	}
+	ordered_in_list = {
+		variable = oumma_exam_cands
+		limit = { is_alive = yes }
+		order_by = var:oumma_exam_score
+		save_scope_as = oumma_exam_star
+	}
+}
+
+# Mention d'un candidat (scope = candidat) : 0 échec, 1 passable, 2 bien, 3 excellent
+oumma_v06_exam_grade_effect = {
+	set_variable = { name = oumma_exam_grade value = 0 }
+	if = { limit = { var:oumma_exam_score >= 15 } set_variable = { name = oumma_exam_grade value = 1 } }
+	if = { limit = { var:oumma_exam_score >= 21 } set_variable = { name = oumma_exam_grade value = 2 } }
+	if = { limit = { var:oumma_exam_score >= 27 } set_variable = { name = oumma_exam_grade value = 3 } }
+	if = { limit = { has_variable = oumma_exam_cheat var:oumma_exam_grade < 2 } set_variable = { name = oumma_exam_grade value = 2 } }
+}
+
+# Récompenses du majlis (scope = candidat ; scope:oumma_exam_host = organisateur)
+oumma_v06_ilm_reward_effect = {
+	oumma_v06_exam_grade_effect = yes
+	if = {
+		limit = { var:oumma_exam_grade >= 1 NOT = { oumma_v06_has_ijaza_trigger = yes } }
+		add_trait = oumma_talib
+	}
+	else_if = {
+		limit = { var:oumma_exam_grade >= 2 has_trait = oumma_talib }
+		remove_trait = oumma_talib
+		add_trait = oumma_faqih
+	}
+	else_if = {
+		limit = { var:oumma_exam_grade >= 3 has_trait = oumma_faqih }
+		remove_trait = oumma_faqih
+		add_trait = oumma_mujtahid
+	}
+	if = {
+		limit = { var:oumma_exam_t1 >= 10 NOT = { has_trait = oumma_hafiz } }
+		add_trait = oumma_hafiz
+	}
+	if = {
+		limit = { has_variable = oumma_exam_cheat }
+		oumma_v06_false_ijaza_effect = yes
+	}
+	if = {
+		limit = { var:oumma_exam_grade >= 2 }
+		hidden_effect = {
+			scope:oumma_exam_host = { oumma_front_bonus_effect = { IND = authority VALUE = oumma_v06_exam_front_points } }
+		}
+	}
+	oumma_v06_exam_host_reward_effect = yes
+}
+
+# Récompenses de la furusiyya (scope = candidat)
+oumma_v06_furu_reward_effect = {
+	oumma_v06_exam_grade_effect = yes
+	if = {
+		limit = { var:oumma_exam_grade >= 1 NOR = { has_trait = oumma_faris has_trait = oumma_muallim } }
+		add_trait = oumma_faris
+	}
+	else_if = {
+		limit = { var:oumma_exam_grade >= 3 has_trait = oumma_faris }
+		remove_trait = oumma_faris
+		add_trait = oumma_muallim
+	}
+	if = {
+		limit = { var:oumma_exam_grade >= 2 }
+		oumma_v06_commander_trait_effect = yes
+		hidden_effect = {
+			scope:oumma_exam_host = { oumma_front_bonus_effect = { IND = pressure VALUE = oumma_v06_exam_front_points_negative } }
+		}
+	}
+	if = {
+		limit = { has_variable = oumma_exam_cheat }
+		oumma_v06_false_ijaza_effect = yes
+	}
+	oumma_v06_exam_host_reward_effect = yes
+}
+
+# Trait de commandant de la meilleure épreuve ; s'il l'a déjà, +1 martial
+oumma_v06_commander_trait_effect = {
+	if = {
+		limit = { var:oumma_exam_t1 >= var:oumma_exam_t2 var:oumma_exam_t1 >= var:oumma_exam_t3 }
+		oumma_v06_give_commander_effect = { TRAIT = open_terrain_expert }
+	}
+	else_if = {
+		limit = { var:oumma_exam_t2 >= var:oumma_exam_t3 }
+		oumma_v06_give_commander_effect = { TRAIT = aggressive_attacker }
+	}
+	else = {
+		oumma_v06_give_commander_effect = { TRAIT = organizer }
+	}
+}
+
+oumma_v06_give_commander_effect = {
+	if = {
+		limit = { has_trait = $TRAIT$ }
+		add_martial_skill = 1
+	}
+	else = {
+		add_trait = $TRAIT$
+	}
+}
+
+# L'organisateur gagne du prestige pour chaque diplômé
+oumma_v06_exam_host_reward_effect = {
+	if = {
+		limit = { var:oumma_exam_grade >= 1 }
+		scope:oumma_exam_host = { add_prestige = oumma_v06_exam_host_prestige }
+	}
+}
+
+# Fausse ijâza : un vrai secret du jeu (oumma_secret_false_ijaza). Le diplômé en est le propriétaire,
+# l'organisateur qui a soudoyé les examinateurs en est la cible et le connaît dès le départ. Les maîtres
+# espions peuvent le découvrir, s'en servir comme moyen de pression ou le révéler.
+oumma_v06_false_ijaza_effect = {
+	add_secret = { type = oumma_secret_false_ijaza target = scope:oumma_exam_host }
+	random_secret = {
+		limit = { secret_type = oumma_secret_false_ijaza }
+		reveal_to = scope:oumma_exam_host
+	}
+	remove_variable = oumma_exam_cheat
+}
+
+# Nettoyage après les résultats (scope = organisateur)
+oumma_v06_exam_cleanup_effect = {
+	every_in_list = {
+		variable = oumma_exam_cands
+		add_character_flag = { flag = oumma_exam_recent years = 3 }
+		remove_variable = oumma_exam_score
+		remove_variable = oumma_exam_t1
+		remove_variable = oumma_exam_t2
+		remove_variable = oumma_exam_t3
+		remove_variable = oumma_exam_grade
+		if = { limit = { has_variable = oumma_exam_cheat } remove_variable = oumma_exam_cheat }
+	}
+	clear_variable_list = oumma_exam_cands
+	remove_variable = oumma_exam_bonus
+	if = { limit = { has_variable = oumma_exam_grand } remove_variable = oumma_exam_grand }
+}
+

@@ -6,10 +6,15 @@ debug_log écrit des chaînes fixes dans logs/debug.log : les valeurs sont donc 
 (une branche par valeur possible). Format d'une ligne : OUMMA|v=<version>|<clé>=<valeur>|...
 """
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from fronts import FRONTS as FRONT_TABLE  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-V = "0.2.0"
-FRONTS = ["iberia", "maghreb", "levant", "anatolia", "iraq", "iran"]
+V = "0.4.10"
+FRONTS = [f["key"] for f in FRONT_TABLE]
+CORE = [f["key"] for f in FRONT_TABLE if f["core"]]
 PHASES = ["caliphate", "coexistence", "fragmentation", "sultans", "crisis", "renewal"]
 
 
@@ -52,7 +57,7 @@ def main():
 		else_if = {{ limit = {{ has_game_rule = oumma_situation_off }} debug_log = "OUMMA|v={V}|check=situation_started|status=SKIP_RULE_OFF" }}
 		else = {{ debug_log = "OUMMA|v={V}|check=situation_started|status=FAIL" }}
 		if = {{
-			limit = {{ has_game_rule = oumma_struggles_merged }}
+			limit = {{ has_global_variable = oumma_struggles_merged }}
 			if = {{
 				limit = {{ OR = {{ exists = struggle:iberian_struggle exists = struggle:persian_struggle }} }}
 				debug_log = "OUMMA|v={V}|check=struggles_stopped|status=FAIL"
@@ -63,6 +68,12 @@ def main():
     for f in FRONTS:
         e.append(f"\t\tif = {{ limit = {{ exists = situation:oumma_situation.situation_sub_region:oumma_front_{f} }} debug_log = \"OUMMA|v={V}|check=front_{f}_exists|status=PASS\" }}\n")
         e.append(f"\t\telse = {{ debug_log = \"OUMMA|v={V}|check=front_{f}_exists|status=FAIL\" }}\n")
+    for f in CORE:
+        e.append(f"\t\tif = {{ limit = {{ has_global_variable = oumma_awake_{f} }} debug_log = \"OUMMA|v={V}|check=front_{f}_awake|status=PASS\" }}\n")
+        e.append(f"\t\telse = {{ debug_log = \"OUMMA|v={V}|check=front_{f}_awake|status=FAIL\" }}\n")
+    for f in FRONTS:
+        if f not in CORE:
+            e.append(f"\t\tif = {{ limit = {{ has_global_variable = oumma_awake_{f} }} debug_log = \"OUMMA|v={V}|front={f}|awake_at_start=yes\" }}\n")
     e.append("\t}\n}\n\n")
 
     # 0002 : journal annuel
@@ -78,6 +89,8 @@ def main():
 		debug_log_date = yes
 """)
     for f in FRONTS:
+        e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_awake_%s }\n" % f)
+        e.append(f"\t\t\tdebug_log = \"OUMMA|v={V}|front={f}|awake=yes\"\n")
         e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_phase_%s }\n" % f)
         first = True
         for i, p in enumerate(PHASES, 1):
@@ -88,6 +101,11 @@ def main():
         e.append(f"\t\telse = {{ debug_log = \"OUMMA|v={V}|front={f}|phase=FAIL_MISSING\" }}\n")
         e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_stab_%s }\n" % f)
         e.append(bucket(f"oumma_stab_{f}", f"front={f}|stability"))
+        e.append("\t\t}\n")
+        for ind in ("cohesion", "authority", "prosperity", "pressure"):
+            e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_%s_%s }\n" % (ind, f))
+            e.append(bucket(f"oumma_{ind}_{f}", f"front={f}|{ind}", step=20))
+            e.append("\t\t}\n")
         e.append("\t\t}\n")
     e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_unity }\n")
     e.append(bucket("oumma_unity", "unity"))
@@ -102,6 +120,8 @@ def main():
     e.append(f"\t\telse = {{ debug_log = \"OUMMA|v={V}|dar_al_islam=none\" }}\n")
     e.append(counter("oumma_phase_changes", "phase_changes_total", (0, 1, 5, 10, 20, 40, 80, 160)))
     e.append(counter("oumma_invasions_count", "invasions_total"))
+    e.append(counter("oumma_fronts_woken", "fronts_woken_total", (0, 1, 2, 3, 5, 8, 12, 20)))
+    e.append(counter("oumma_fronts_slept", "fronts_slept_total", (0, 1, 2, 3, 5, 8, 12, 20)))
     e.append(counter("oumma_waqfs_total", "waqfs_total"))
     e.append(counter("oumma_mamluk_revolts", "mamluk_revolts_total"))
     e.append(counter("oumma_dhimmi_unrests", "dhimmi_unrests_total"))
@@ -113,6 +133,11 @@ def main():
         ("rulers_with_madhhab", "has_variable = oumma_madhhab"),
         ("rulers_with_waqf", "has_variable = oumma_waqf_count"),
         ("patrons", "has_variable = oumma_patron_front"),
+        ("mv_legitimists", "var:oumma_movement ?= flag:legitimists"),
+        ("mv_emirs", "var:oumma_movement ?= flag:emirs"),
+        ("mv_ghazis", "var:oumma_movement ?= flag:ghazis"),
+        ("mv_ulema", "var:oumma_movement ?= flag:ulema"),
+        ("mv_protected", "var:oumma_movement ?= flag:protected"),
         ("rulers_with_charter", "var:oumma_dhimma_policy ?= flag:charter"),
         ("rulers_strict_dhimma", "var:oumma_dhimma_policy ?= flag:strict"),
     ]:
@@ -192,17 +217,53 @@ oumma_test.0110 = {
 	}
 }
 
-# Tableau de bord : état complet
-oumma_test.0120 = {
+# Réveiller ou endormir le front de sa capitale
+oumma_test.0130 = {
 	type = character_event
-	title = oumma_test.0120.t
-	desc = oumma_test.0120.desc
+	title = oumma_test.0130.t
+	desc = oumma_test.0130.desc
 	theme = realm
-	left_portrait = { character = root animation = personality_rational }
+	left_portrait = { character = root animation = thinking }
 	immediate = {
-		situation:oumma_situation ?= { oumma_mirror_globals_effect = yes }
+		save_scope_as = oumma_tester
 	}
-	option = { name = oumma_test.0120.a }
+	option = {
+		name = oumma_test.0130.a
+		situation:oumma_situation ?= {
+			every_situation_sub_region = {
+				limit = {
+					situation_sub_region_has_county = scope:oumma_tester.capital_county
+					NOT = { has_variable = oumma_awake }
+				}
+				oumma_front_wake_effect = yes
+			}
+			oumma_mirror_globals_effect = yes
+		}
+	}
+	option = {
+		name = oumma_test.0130.b
+		situation:oumma_situation ?= {
+			every_situation_sub_region = {
+				limit = {
+					situation_sub_region_has_county = scope:oumma_tester.capital_county
+					has_variable = oumma_awake
+					NOT = { has_variable = oumma_core }
+				}
+				oumma_front_sleep_effect = yes
+			}
+			oumma_mirror_globals_effect = yes
+		}
+	}
+	option = {
+		name = oumma_test.0130.c
+		situation:oumma_situation ?= {
+			every_situation_sub_region = {
+				limit = { NOT = { has_variable = oumma_core } }
+				oumma_front_banner_check_effect = yes
+			}
+			oumma_mirror_globals_effect = yes
+		}
+	}
 }
 """)
     (ROOT / "mod/events/oumma_test_events.txt").write_text("".join(e), encoding="utf-8")
@@ -214,7 +275,8 @@ oumma_test.0120 = {
     decs = [
         ("oumma_debug_force_phase_decision", "trigger_event = oumma_test.0100"),
         ("oumma_debug_set_unity_decision", "trigger_event = oumma_test.0110"),
-        ("oumma_debug_dashboard_decision", "trigger_event = oumma_test.0120"),
+        ("oumma_debug_dashboard_decision", "trigger_event = oumma_sit.0200"),
+        ("oumma_debug_wake_front_decision", "trigger_event = oumma_test.0130"),
         ("oumma_debug_rayonnement_decision", "oumma_change_rayonnement_effect = { VALUE = 50 }"),
         ("oumma_debug_yearly_tick_decision", "situation:oumma_situation ?= { oumma_situation_yearly_effect = yes }\n\t\toumma_caliph_yearly_effect = yes"),
         ("oumma_debug_invasion_decision",

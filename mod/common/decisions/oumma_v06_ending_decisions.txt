@@ -1,0 +1,289 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_a.py : ne pas modifier à la main.
+
+# Les 6 fins des luttes ibérique et perse, devenues fins de front (une fin tous les 50 ans par front).
+
+oumma_v06_ending_foundation_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 80
+	ai_check_interval = 120
+	is_shown = {
+		has_game_rule = oumma_struggles_merged
+		highest_held_title_tier >= tier_kingdom
+		exists = liege
+		liege = { oumma_is_caliph_trigger = yes }
+		OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_v06_ending_cooldown_tt
+			save_temporary_scope_as = oumma_ending_char
+			situation:oumma_situation ?= {
+				NOT = {
+					any_situation_sub_region = {
+						has_variable = oumma_v06_ending_done
+						situation_sub_region_has_county = scope:oumma_ending_char.capital_county
+					}
+				}
+			}
+		}
+		prestige >= 500
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+		is_at_war = no
+	}
+	cost = { prestige = 500 }
+	effect = {
+		custom_tooltip = oumma_v06_ending_foundation_decision_effect_tt
+		hidden_effect = {
+		oumma_v06_front_ending_effect = { PHASE = oumma_phase_coexistence }
+		add_prestige = 300
+		oumma_v06_change_legitimacy_effect = { VALUE = 5 }
+		oumma_front_bonus_effect = { IND = cohesion VALUE = 15 }
+		}
+	}
+	ai_potential = { highest_held_title_tier >= tier_kingdom }
+	ai_will_do = {
+		base = 5
+		modifier = { add = 10 highest_held_title_tier >= tier_empire }
+	}
+}
+
+oumma_v06_ending_assertion_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 80
+	ai_check_interval = 120
+	is_shown = {
+		has_game_rule = oumma_struggles_merged
+		oumma_is_caliph_trigger = yes
+		OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_v06_ending_cooldown_tt
+			save_temporary_scope_as = oumma_ending_char
+			situation:oumma_situation ?= {
+				NOT = {
+					any_situation_sub_region = {
+						has_variable = oumma_v06_ending_done
+						situation_sub_region_has_county = scope:oumma_ending_char.capital_county
+					}
+				}
+			}
+		}
+		prestige >= 500
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+		is_at_war = no
+	}
+	cost = { prestige = 500 }
+	effect = {
+		custom_tooltip = oumma_v06_ending_assertion_decision_effect_tt
+		hidden_effect = {
+		oumma_v06_front_ending_effect = { PHASE = oumma_phase_caliphate }
+		add_piety = 300
+		oumma_v06_change_legitimacy_effect = { VALUE = 20 }
+		oumma_front_bonus_effect = { IND = authority VALUE = 20 }
+		}
+	}
+	ai_potential = { highest_held_title_tier >= tier_kingdom }
+	ai_will_do = {
+		base = 5
+		modifier = { add = 10 highest_held_title_tier >= tier_empire }
+	}
+}
+
+oumma_v06_ending_rekindle_iran_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 80
+	ai_check_interval = 120
+	is_shown = {
+		has_game_rule = oumma_struggles_merged
+		highest_held_title_tier >= tier_kingdom
+		culture = { has_cultural_pillar = heritage_iranian }
+		OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_v06_ending_cooldown_tt
+			save_temporary_scope_as = oumma_ending_char
+			situation:oumma_situation ?= {
+				NOT = {
+					any_situation_sub_region = {
+						has_variable = oumma_v06_ending_done
+						situation_sub_region_has_county = scope:oumma_ending_char.capital_county
+					}
+				}
+			}
+		}
+		prestige >= 500
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+		is_at_war = no
+	}
+	cost = { prestige = 500 }
+	effect = {
+		custom_tooltip = oumma_v06_ending_rekindle_iran_decision_effect_tt
+		hidden_effect = {
+		oumma_v06_front_ending_effect = { PHASE = oumma_phase_renewal }
+		add_prestige = 500
+		oumma_v06_change_legitimacy_effect = { VALUE = -15 }
+		oumma_front_bonus_effect = { IND = prosperity VALUE = 15 }
+		}
+	}
+	ai_potential = { highest_held_title_tier >= tier_kingdom }
+	ai_will_do = {
+		base = 5
+		modifier = { add = 10 highest_held_title_tier >= tier_empire }
+	}
+}
+
+oumma_v06_ending_hostility_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 80
+	ai_check_interval = 120
+	is_shown = {
+		has_game_rule = oumma_struggles_merged
+		highest_held_title_tier >= tier_kingdom
+		OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_v06_ending_cooldown_tt
+			save_temporary_scope_as = oumma_ending_char
+			situation:oumma_situation ?= {
+				NOT = {
+					any_situation_sub_region = {
+						has_variable = oumma_v06_ending_done
+						situation_sub_region_has_county = scope:oumma_ending_char.capital_county
+					}
+				}
+			}
+		}
+		prestige >= 500
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+		is_at_war = no
+	}
+	cost = { prestige = 500 }
+	effect = {
+		custom_tooltip = oumma_v06_ending_hostility_decision_effect_tt
+		hidden_effect = {
+		oumma_v06_front_ending_effect = { PHASE = oumma_phase_sultans }
+		add_prestige = 400
+		oumma_front_bonus_effect = { IND = pressure VALUE = 15 }
+		add_character_modifier = { modifier = oumma_v06_ending_hostility_modifier years = 25 }
+		}
+	}
+	ai_potential = { highest_held_title_tier >= tier_kingdom }
+	ai_will_do = {
+		base = 5
+		modifier = { add = 10 highest_held_title_tier >= tier_empire }
+	}
+}
+
+oumma_v06_ending_compromise_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 80
+	ai_check_interval = 120
+	is_shown = {
+		has_game_rule = oumma_struggles_merged
+		highest_held_title_tier >= tier_kingdom
+		OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_v06_ending_cooldown_tt
+			save_temporary_scope_as = oumma_ending_char
+			situation:oumma_situation ?= {
+				NOT = {
+					any_situation_sub_region = {
+						has_variable = oumma_v06_ending_done
+						situation_sub_region_has_county = scope:oumma_ending_char.capital_county
+					}
+				}
+			}
+		}
+		prestige >= 500
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+		is_at_war = no
+	}
+	cost = { prestige = 500 }
+	effect = {
+		custom_tooltip = oumma_v06_ending_compromise_decision_effect_tt
+		hidden_effect = {
+		oumma_v06_front_ending_effect = { PHASE = oumma_phase_coexistence }
+		add_prestige = 300
+		oumma_front_bonus_effect = { IND = pressure VALUE = -15 }
+		oumma_front_bonus_effect = { IND = prosperity VALUE = 10 }
+		}
+	}
+	ai_potential = { highest_held_title_tier >= tier_kingdom }
+	ai_will_do = {
+		base = 5
+		modifier = { add = 10 highest_held_title_tier >= tier_empire }
+	}
+}
+
+oumma_v06_ending_conciliation_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 80
+	ai_check_interval = 120
+	is_shown = {
+		has_game_rule = oumma_struggles_merged
+		highest_held_title_tier >= tier_kingdom
+		OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_v06_ending_cooldown_tt
+			save_temporary_scope_as = oumma_ending_char
+			situation:oumma_situation ?= {
+				NOT = {
+					any_situation_sub_region = {
+						has_variable = oumma_v06_ending_done
+						situation_sub_region_has_county = scope:oumma_ending_char.capital_county
+					}
+				}
+			}
+		}
+		prestige >= 500
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_capable_adult = yes
+		is_at_war = no
+	}
+	cost = { prestige = 500 }
+	effect = {
+		custom_tooltip = oumma_v06_ending_conciliation_decision_effect_tt
+		hidden_effect = {
+		oumma_v06_front_ending_effect = { PHASE = oumma_phase_coexistence }
+		add_piety = 200
+		oumma_front_bonus_effect = { IND = cohesion VALUE = 20 }
+		add_character_modifier = { modifier = oumma_v06_ending_conciliation_modifier years = 25 }
+		}
+	}
+	ai_potential = { highest_held_title_tier >= tier_kingdom }
+	ai_will_do = {
+		base = 5
+		modifier = { add = 10 highest_held_title_tier >= tier_empire }
+	}
+}
+

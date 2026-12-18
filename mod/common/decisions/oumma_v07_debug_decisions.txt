@@ -1,0 +1,91 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
+oumma_v07_debug_ulema_low_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 80
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		set_variable = { name = oumma_ulema_approval value = 5 }
+		remove_character_flag = oumma_v07_hostile_fatwa_cd
+		oumma_v07_ulema_tier_effect = yes
+		oumma_v07_ulema_yearly_effect = yes
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_v07_debug_adult_mamluks_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 80
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		create_character = {
+			employer = root
+			age = 16
+			gender_female_chance = 0
+			faith = root.faith
+			culture = culture:kipchak
+			dynasty = none
+			martial = 12
+			prowess = 14
+			trait = oumma_mamluk_origin
+		}
+		create_character = {
+			employer = root
+			age = 17
+			gender_female_chance = 0
+			faith = root.faith
+			culture = culture:turkish
+			dynasty = none
+			martial = 8
+			prowess = 10
+			trait = oumma_mamluk_origin
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_v07_debug_force_coup_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 80
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		primary_heir ?= { add_character_flag = { flag = oumma_v07_debug_force_coup days = 30 } }
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_v07_debug_piety_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 80
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		add_piety = 1000
+		add_prestige = 1000
+		add_gold = 500
+	}
+	ai_will_do = { base = 0 }
+}
+

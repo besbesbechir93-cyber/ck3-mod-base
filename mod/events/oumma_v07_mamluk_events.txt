@@ -1,0 +1,45 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
+namespace = oumma_mam
+
+# Un jour après la mort d'un souverain musulman : ses mamelouks tentent-ils un coup ? (root = héritier)
+oumma_mam.0001 = {
+	hidden = yes
+	trigger = {
+		is_ruler = yes
+		exists = capital_county
+		oumma_v07_mamluk_count >= 1
+	}
+	immediate = {
+		if = {
+			limit = { has_character_flag = oumma_v07_debug_force_coup }
+			remove_character_flag = oumma_v07_debug_force_coup
+			oumma_v07_try_coup_effect = yes
+		}
+		else = {
+			random = {
+				chance = oumma_v07_coup_chance
+				oumma_v07_try_coup_effect = yes
+			}
+		}
+	}
+}
+
+oumma_mam.0002 = {
+	type = character_event
+	title = oumma_mam.0002.t
+	desc = oumma_mam.0002.desc
+	theme = war
+	left_portrait = { character = root animation = personality_bold }
+	right_portrait = { character = scope:oumma_v07_deposed animation = fear }
+	option = { name = oumma_mam.0002.a }
+}
+
+oumma_mam.0003 = {
+	type = character_event
+	title = oumma_mam.0003.t
+	desc = oumma_mam.0003.desc
+	theme = war
+	left_portrait = { character = root animation = anger }
+	right_portrait = { character = scope:oumma_v07_usurper animation = personality_bold }
+	option = { name = oumma_mam.0003.a }
+}

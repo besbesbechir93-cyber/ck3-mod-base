@@ -1,0 +1,712 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
+
+############################
+# Oulémas (ULE-02)
+############################
+
+oumma_v07_ulema_init_effect = {
+	if = {
+		limit = { NOT = { has_variable = oumma_ulema_approval } }
+		set_variable = { name = oumma_ulema_approval value = 50 }
+	}
+}
+
+oumma_v07_ulema_tier_effect = {
+	hidden_effect = { oumma_v07_ulema_tier_inner_effect = yes }
+}
+
+oumma_v07_ulema_tier_inner_effect = {
+	remove_character_modifier = oumma_v07_ulema_supported_modifier
+	remove_character_modifier = oumma_v07_ulema_contested_modifier
+	if = {
+		limit = { var:oumma_ulema_approval >= 80 }
+		add_character_modifier = { modifier = oumma_v07_ulema_supported_modifier }
+	}
+	else_if = {
+		limit = { var:oumma_ulema_approval < 30 }
+		add_character_modifier = { modifier = oumma_v07_ulema_contested_modifier }
+	}
+}
+
+# VALUE = un nombre ou le nom d'une valeur (jamais d'accolades)
+oumma_v07_change_ulema_effect = {
+	oumma_v07_ulema_init_effect = yes
+	change_variable = { name = oumma_ulema_approval add = $VALUE$ }
+	clamp_variable = { name = oumma_ulema_approval min = 0 max = 100 }
+	oumma_v07_ulema_tier_effect = yes
+}
+
+# Une fois par an, chaque souverain musulman.
+oumma_v07_ulema_yearly_effect = {
+	oumma_v07_ulema_init_effect = yes
+	# La fatwa juge l'année écoulée : on regarde la jauge AVANT qu'elle remonte vers sa cible.
+	if = {
+		limit = {
+			var:oumma_ulema_approval < 10
+			NOT = { has_character_flag = oumma_v07_hostile_fatwa_cd }
+		}
+		add_character_flag = { flag = oumma_v07_hostile_fatwa_cd years = 5 }
+		trigger_event = oumma_ulema.0001
+	}
+	change_variable = { name = oumma_ulema_approval add = oumma_v07_ulema_step }
+	clamp_variable = { name = oumma_ulema_approval min = 0 max = 100 }
+	oumma_v07_ulema_tier_effect = yes
+}
+
+############################
+# Califat (CAL-02)
+############################
+
+# Change la légitimité du calife principal : sa variable de personnage (celle que lit l'effet annuel) et la variable globale.
+oumma_v07_change_legitimacy_effect = {
+	if = {
+		limit = {
+			has_global_variable = oumma_main_caliph
+			global_var:oumma_main_caliph ?= { has_variable = oumma_caliph_legitimacy }
+		}
+		global_var:oumma_main_caliph = {
+			change_variable = { name = oumma_caliph_legitimacy add = $VALUE$ }
+			clamp_variable = { name = oumma_caliph_legitimacy min = 0 max = 100 }
+			set_global_variable = { name = oumma_caliph_legitimacy value = var:oumma_caliph_legitimacy }
+		}
+	}
+	else_if = {
+		limit = { has_global_variable = oumma_caliph_legitimacy }
+		change_global_variable = { name = oumma_caliph_legitimacy add = $VALUE$ }
+		clamp_global_variable = { name = oumma_caliph_legitimacy min = 0 max = 100 }
+	}
+}
+
+oumma_v07_end_anticaliph_effect = {
+	remove_variable = oumma_v07_anticaliph
+	remove_character_modifier = oumma_v07_anticaliph_modifier
+}
+
+# Une fois par an : contrôle du protecteur et des anti-califes devenus califes.
+oumma_v07_caliphate_yearly_effect = {
+	if = {
+		limit = {
+			has_global_variable = oumma_v07_protector
+			NOT = { global_var:oumma_v07_protector ?= { is_alive = yes } }
+		}
+		remove_global_variable = oumma_v07_protector
+	}
+	else_if = {
+		limit = {
+			has_global_variable = oumma_v07_protector
+			oumma_v07_caliph_exists_trigger = yes
+			global_var:oumma_v07_protector = {
+				OR = {
+					is_at_war_with = global_var:oumma_main_caliph
+					NOT = { faith = global_var:oumma_main_caliph.faith }
+					is_independent_ruler = no
+				}
+			}
+		}
+		global_var:oumma_v07_protector = {
+			remove_character_modifier = oumma_v07_caliph_protector_modifier
+			oumma_v07_change_ulema_effect = { VALUE = -30 }
+			trigger_event = oumma_cal.0001
+		}
+		remove_global_variable = oumma_v07_protector
+	}
+	every_living_character = {
+		limit = { has_variable = oumma_v07_anticaliph oumma_is_caliph_trigger = yes }
+		oumma_v07_end_anticaliph_effect = yes
+	}
+}
+
+# Fin d'une guerre de légitimité. WINNER et LOSER = scope:attacker / scope:defender.
+oumma_v07_legitimacy_war_end_effect = {
+	if = {
+		limit = { $WINNER$ = { has_variable = oumma_v07_anticaliph } }
+		if = {
+			limit = {
+				$WINNER$ = { faith = $LOSER$.faith }
+				$LOSER$ = { OR = { has_title = title:d_sunni has_title = title:d_shiite } }
+			}
+			if = {
+				limit = { $LOSER$ = { has_title = title:d_sunni } }
+				title:d_sunni = { save_scope_as = oumma_v07_caliph_title }
+			}
+			else = {
+				title:d_shiite = { save_scope_as = oumma_v07_caliph_title }
+			}
+			create_title_and_vassal_change = {
+				type = usurped
+				save_scope_as = change
+				add_claim_on_loss = yes
+			}
+			scope:oumma_v07_caliph_title = {
+				change_title_holder = { holder = $WINNER$ change = scope:change }
+			}
+			resolve_title_and_vassal_change = scope:change
+			$WINNER$ = {
+				oumma_v07_end_anticaliph_effect = yes
+				add_prestige = 500
+			}
+		}
+		else = {
+			oumma_v07_change_legitimacy_effect = { VALUE = -40 }
+			$WINNER$ = { add_prestige = 300 add_piety = 300 }
+		}
+		$LOSER$ = { add_prestige = -300 }
+	}
+	else_if = {
+		limit = { $LOSER$ = { has_variable = oumma_v07_anticaliph } }
+		$LOSER$ = {
+			oumma_v07_end_anticaliph_effect = yes
+			add_piety = -500
+		}
+		$WINNER$ = { add_piety = 300 }
+		oumma_v07_change_legitimacy_effect = { VALUE = 10 }
+	}
+	if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=legitimacy_war_end" debug_log_scopes = yes }
+}
+
+############################
+# Mamelouks (MAM-02)
+############################
+
+oumma_v07_buy_mamluk_boy_effect = {
+	random_list = {
+		30 = { oumma_v07_create_mamluk_boy_effect = { CULTURE = turkish } }
+		25 = { oumma_v07_create_mamluk_boy_effect = { CULTURE = kipchak } }
+		15 = { oumma_v07_create_mamluk_boy_effect = { CULTURE = cuman } }
+		15 = { oumma_v07_create_mamluk_boy_effect = { CULTURE = alan } }
+		15 = { oumma_v07_create_mamluk_boy_effect = { CULTURE = georgian } }
+	}
+}
+
+oumma_v07_create_mamluk_boy_effect = {
+	create_character = {
+		employer = root
+		age = { 10 12 }
+		gender_female_chance = 0
+		faith = root.faith
+		culture = culture:$CULTURE$
+		dynasty = none
+		martial = { 4 8 }
+		prowess = { 4 8 }
+		random_traits = yes
+		save_scope_as = oumma_v07_new_mamluk
+	}
+	scope:oumma_v07_new_mamluk = {
+		add_character_flag = oumma_v07_mamluk_trainee
+	}
+	add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_v07_new_mamluk }
+}
+
+# Une fois par an, sur le maître : +1 prouesse ou martial, et à 16 ans le trait Mamelouk d'origine.
+oumma_v07_mamluk_training_effect = {
+	if = {
+		limit = { has_variable_list = oumma_v07_mamluk_trainees }
+		every_in_list = {
+			variable = oumma_v07_mamluk_trainees
+			if = {
+				limit = {
+					OR = {
+						is_alive = no
+						NOT = { employer ?= root }
+					}
+				}
+				add_to_temporary_list = oumma_v07_mam_done
+			}
+			else = {
+				random_list = {
+					50 = { add_prowess_skill = 1 }
+					50 = { add_martial_skill = 1 }
+				}
+				if = {
+					limit = { age >= 16 }
+					if = {
+						limit = { NOT = { has_trait = oumma_mamluk_origin } }
+						add_trait = oumma_mamluk_origin
+					}
+					remove_character_flag = oumma_v07_mamluk_trainee
+					add_opinion = { target = root modifier = oumma_v07_mamluk_bond_opinion }
+					add_to_temporary_list = oumma_v07_mam_done
+				}
+			}
+		}
+		every_in_list = {
+			list = oumma_v07_mam_done
+			root = { remove_list_variable = { name = oumma_v07_mamluk_trainees target = prev } }
+		}
+	}
+}
+
+oumma_v07_try_coup_effect = {
+	ordered_courtier = {
+		limit = { oumma_v07_coup_candidate_trigger = yes }
+		order_by = oumma_v07_mamluk_power
+		save_scope_as = oumma_v07_usurper
+	}
+	if = {
+		limit = { exists = scope:oumma_v07_usurper }
+		oumma_v07_mamluk_coup_effect = yes
+	}
+}
+
+# root = héritier devenu souverain, scope:oumma_v07_usurper = le mamelouk le plus fort.
+oumma_v07_mamluk_coup_effect = {
+	save_scope_as = oumma_v07_deposed
+	capital_county = { save_scope_as = oumma_v07_coup_county }
+	primary_title = { save_scope_as = oumma_v07_coup_title }
+	scope:oumma_v07_usurper = {
+		if = {
+			limit = { is_lowborn = yes }
+			create_dynasty = { spread_to_descendants = yes }
+		}
+	}
+	create_title_and_vassal_change = {
+		type = usurped
+		save_scope_as = change
+		add_claim_on_loss = yes
+	}
+	scope:oumma_v07_coup_county = {
+		change_title_holder = { holder = scope:oumma_v07_usurper change = scope:change take_baronies = yes }
+	}
+	if = {
+		limit = { scope:oumma_v07_coup_title.tier > tier_county }
+		scope:oumma_v07_coup_title = {
+			change_title_holder_include_vassals = { holder = scope:oumma_v07_usurper change = scope:change }
+		}
+	}
+	resolve_title_and_vassal_change = scope:change
+	scope:oumma_v07_usurper = {
+		add_gold = 100
+		add_prestige = 200
+		add_character_modifier = { modifier = oumma_v07_mamluk_sultan_modifier years = 10 }
+		trigger_event = oumma_mam.0002
+	}
+	trigger_event = oumma_mam.0003
+	if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=mamluk_coup" debug_log_scopes = yes }
+}
+
+############################
+# Hajj (HAJ-02)
+############################
+
+oumma_v07_hajj_count_effect = {
+	if = {
+		limit = { NOT = { has_variable = oumma_v07_hajj_events } }
+		set_variable = { name = oumma_v07_hajj_events value = 0 }
+	}
+	change_variable = { name = oumma_v07_hajj_events add = 1 }
+}
+
+oumma_v07_hajj_cleanup_effect = {
+	remove_variable = oumma_v07_hajj_route
+	remove_variable = oumma_v07_hajj_events
+	remove_variable = oumma_v07_hajj_done
+}
+
+oumma_v07_hajj_scholar_effect = {
+	create_character = {
+		employer = root
+		age = { 30 55 }
+		gender_female_chance = 10
+		faith = root.faith
+		culture = root.culture
+		learning = { 12 18 }
+		random_traits_list = {
+			count = 1
+			education_learning_3 = {}
+			education_learning_4 = {}
+		}
+		save_scope_as = oumma_v07_hajj_scholar
+	}
+}
+
+############################
+# Communautés protégées (DHI-02), scope : comté
+############################
+
+oumma_v07_dhimmi_set_effect = {
+	set_variable = { name = oumma_dhimmi_share value = $SHARE$ }
+	change_variable = { name = oumma_dhimmi_share multiply = oumma_v07_dhimmi_date_factor }
+	set_variable = { name = oumma_dhimmi_faith value = flag:$FAITH$ }
+	oumma_v07_dhimmi_refresh_effect = yes
+}
+
+oumma_v07_dhimmi_clear_effect = {
+	remove_variable = oumma_dhimmi_share
+	remove_variable = oumma_dhimmi_faith
+	remove_county_modifier = oumma_v07_dhimmi_large_copt_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_copt_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_copt_modifier
+	remove_county_modifier = oumma_v07_dhimmi_large_christian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_christian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_christian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_large_syriac_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_syriac_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_syriac_modifier
+	remove_county_modifier = oumma_v07_dhimmi_large_zoroastrian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_zoroastrian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_zoroastrian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_large_mozarab_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_mozarab_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_mozarab_modifier
+	remove_county_modifier = oumma_v07_dhimmi_large_jewish_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_jewish_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_jewish_modifier
+	remove_county_modifier = oumma_v07_dhimmi_strict_modifier
+}
+
+oumma_v07_dhimmi_refresh_effect = {
+	remove_county_modifier = oumma_v07_dhimmi_large_copt_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_copt_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_copt_modifier
+	remove_county_modifier = oumma_v07_dhimmi_large_christian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_christian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_christian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_large_syriac_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_syriac_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_syriac_modifier
+	remove_county_modifier = oumma_v07_dhimmi_large_zoroastrian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_zoroastrian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_zoroastrian_modifier
+	remove_county_modifier = oumma_v07_dhimmi_large_mozarab_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_mozarab_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_mozarab_modifier
+	remove_county_modifier = oumma_v07_dhimmi_large_jewish_modifier
+	remove_county_modifier = oumma_v07_dhimmi_medium_jewish_modifier
+	remove_county_modifier = oumma_v07_dhimmi_small_jewish_modifier
+	remove_county_modifier = oumma_v07_dhimmi_strict_modifier
+	if = {
+		limit = { var:oumma_dhimmi_faith = flag:copt }
+		if = {
+			limit = { var:oumma_dhimmi_share >= 40 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_large_copt_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 20 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_medium_copt_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 5 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_small_copt_modifier }
+		}
+	}
+	if = {
+		limit = { var:oumma_dhimmi_faith = flag:christian }
+		if = {
+			limit = { var:oumma_dhimmi_share >= 40 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_large_christian_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 20 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_medium_christian_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 5 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_small_christian_modifier }
+		}
+	}
+	if = {
+		limit = { var:oumma_dhimmi_faith = flag:syriac }
+		if = {
+			limit = { var:oumma_dhimmi_share >= 40 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_large_syriac_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 20 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_medium_syriac_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 5 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_small_syriac_modifier }
+		}
+	}
+	if = {
+		limit = { var:oumma_dhimmi_faith = flag:zoroastrian }
+		if = {
+			limit = { var:oumma_dhimmi_share >= 40 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_large_zoroastrian_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 20 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_medium_zoroastrian_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 5 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_small_zoroastrian_modifier }
+		}
+	}
+	if = {
+		limit = { var:oumma_dhimmi_faith = flag:mozarab }
+		if = {
+			limit = { var:oumma_dhimmi_share >= 40 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_large_mozarab_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 20 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_medium_mozarab_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 5 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_small_mozarab_modifier }
+		}
+	}
+	if = {
+		limit = { var:oumma_dhimmi_faith = flag:jewish }
+		if = {
+			limit = { var:oumma_dhimmi_share >= 40 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_large_jewish_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 20 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_medium_jewish_modifier }
+		}
+		else_if = {
+			limit = { var:oumma_dhimmi_share >= 5 }
+			add_county_modifier = { modifier = oumma_v07_dhimmi_small_jewish_modifier }
+		}
+	}
+	if = {
+		limit = {
+			var:oumma_dhimmi_share >= 40
+			holder ?= { var:oumma_dhimma_policy ?= flag:strict }
+		}
+		add_county_modifier = { modifier = oumma_v07_dhimmi_strict_modifier }
+	}
+}
+
+# Une fois, au début de la partie (ou à la première année d'une ancienne sauvegarde).
+oumma_v07_dhimmi_init_effect = {
+	set_global_variable = { name = oumma_v07_dhimmi_init value = yes }
+	title:k_egypt = {
+		every_de_jure_county = {
+			limit = { faith.religion = religion:islam_religion NOT = { has_variable = oumma_dhimmi_share } }
+			oumma_v07_dhimmi_set_effect = { SHARE = 60 FAITH = copt }
+		}
+	}
+	title:k_armenia = {
+		every_de_jure_county = {
+			limit = { faith.religion = religion:islam_religion NOT = { has_variable = oumma_dhimmi_share } }
+			oumma_v07_dhimmi_set_effect = { SHARE = 50 FAITH = christian }
+		}
+	}
+	title:k_anatolia = {
+		every_de_jure_county = {
+			limit = { faith.religion = religion:islam_religion NOT = { has_variable = oumma_dhimmi_share } }
+			oumma_v07_dhimmi_set_effect = { SHARE = 50 FAITH = christian }
+		}
+	}
+	title:k_syria = {
+		every_de_jure_county = {
+			limit = { faith.religion = religion:islam_religion NOT = { has_variable = oumma_dhimmi_share } }
+			oumma_v07_dhimmi_set_effect = { SHARE = 50 FAITH = christian }
+		}
+	}
+	title:k_jazira = {
+		every_de_jure_county = {
+			limit = { faith.religion = religion:islam_religion NOT = { has_variable = oumma_dhimmi_share } }
+			oumma_v07_dhimmi_set_effect = { SHARE = 45 FAITH = syriac }
+		}
+	}
+	title:k_mesopotamia = {
+		every_de_jure_county = {
+			limit = { faith.religion = religion:islam_religion NOT = { has_variable = oumma_dhimmi_share } }
+			oumma_v07_dhimmi_set_effect = { SHARE = 40 FAITH = christian }
+		}
+	}
+	title:k_persia = {
+		every_de_jure_county = {
+			limit = { faith.religion = religion:islam_religion NOT = { has_variable = oumma_dhimmi_share } }
+			oumma_v07_dhimmi_set_effect = { SHARE = 40 FAITH = zoroastrian }
+		}
+	}
+	every_county_in_region = {
+		region = world_middle_east_persia
+		limit = { faith.religion = religion:islam_religion NOT = { has_variable = oumma_dhimmi_share } }
+		oumma_v07_dhimmi_set_effect = { SHARE = 35 FAITH = zoroastrian }
+	}
+	every_county_in_region = {
+		region = world_europe_west_iberia
+		limit = { faith.religion = religion:islam_religion NOT = { has_variable = oumma_dhimmi_share } }
+		oumma_v07_dhimmi_set_effect = { SHARE = 40 FAITH = mozarab }
+	}
+	every_county_in_region = {
+		region = world_africa_north_west
+		limit = { faith.religion = religion:islam_religion NOT = { has_variable = oumma_dhimmi_share } }
+		oumma_v07_dhimmi_set_effect = { SHARE = 15 FAITH = christian }
+	}
+	every_county_in_region = {
+		region = world_middle_east_arabia
+		limit = { faith.religion = religion:islam_religion NOT = { has_variable = oumma_dhimmi_share } }
+		oumma_v07_dhimmi_set_effect = { SHARE = 5 FAITH = jewish }
+	}
+}
+
+# Une fois par an, pour chaque comté qui a une communauté.
+oumma_v07_dhimmi_yearly_effect = {
+	if = {
+		limit = { NOT = { faith.religion = religion:islam_religion } }
+		oumma_v07_dhimmi_clear_effect = yes
+	}
+	else = {
+		change_variable = { name = oumma_dhimmi_share add = oumma_v07_dhimmi_decay }
+		if = {
+			limit = { var:oumma_dhimmi_share < 5 }
+			oumma_v07_dhimmi_clear_effect = yes
+		}
+		else = {
+			oumma_v07_dhimmi_refresh_effect = yes
+		}
+	}
+}
+
+############################
+# Mouvements : membres et chefs (0.7.1)
+############################
+
+# scope = front. Liste des membres de chaque mouvement et chef (le plus grand royaume), sans toucher à l'IA.
+oumma_v07_mv_refresh_effect = {
+	save_scope_as = oumma_v07_mv_front
+	clear_variable_list = oumma_mv_members_legitimists
+	every_situation_sub_region_participant = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			var:oumma_movement ?= flag:legitimists
+			exists = capital_county
+			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_legitimists target = prev } }
+	}
+	if = {
+		limit = { has_variable_list = oumma_mv_members_legitimists }
+		ordered_in_list = {
+			variable = oumma_mv_members_legitimists
+			order_by = realm_size
+			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_legitimists value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_legitimists }
+		remove_variable = oumma_leader_legitimists
+	}
+	clear_variable_list = oumma_mv_members_emirs
+	every_situation_sub_region_participant = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			var:oumma_movement ?= flag:emirs
+			exists = capital_county
+			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_emirs target = prev } }
+	}
+	if = {
+		limit = { has_variable_list = oumma_mv_members_emirs }
+		ordered_in_list = {
+			variable = oumma_mv_members_emirs
+			order_by = realm_size
+			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_emirs value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_emirs }
+		remove_variable = oumma_leader_emirs
+	}
+	clear_variable_list = oumma_mv_members_ghazis
+	every_situation_sub_region_participant = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			var:oumma_movement ?= flag:ghazis
+			exists = capital_county
+			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_ghazis target = prev } }
+	}
+	if = {
+		limit = { has_variable_list = oumma_mv_members_ghazis }
+		ordered_in_list = {
+			variable = oumma_mv_members_ghazis
+			order_by = realm_size
+			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_ghazis value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_ghazis }
+		remove_variable = oumma_leader_ghazis
+	}
+	clear_variable_list = oumma_mv_members_ulema
+	every_situation_sub_region_participant = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			var:oumma_movement ?= flag:ulema
+			exists = capital_county
+			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_ulema target = prev } }
+	}
+	if = {
+		limit = { has_variable_list = oumma_mv_members_ulema }
+		ordered_in_list = {
+			variable = oumma_mv_members_ulema
+			order_by = realm_size
+			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_ulema value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_ulema }
+		remove_variable = oumma_leader_ulema
+	}
+	clear_variable_list = oumma_mv_members_protected
+	every_situation_sub_region_participant = {
+		limit = {
+			highest_held_title_tier >= tier_county
+			var:oumma_movement ?= flag:protected
+			exists = capital_county
+			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
+		}
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_protected target = prev } }
+	}
+	if = {
+		limit = { has_variable_list = oumma_mv_members_protected }
+		ordered_in_list = {
+			variable = oumma_mv_members_protected
+			order_by = realm_size
+			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_protected value = prev } }
+		}
+	}
+	else_if = {
+		limit = { exists = var:oumma_leader_protected }
+		remove_variable = oumma_leader_protected
+	}
+}
+
+# scope = personnage : rafraîchit le front de sa capitale (appelé quand on rejoint ou quitte un mouvement).
+oumma_v07_mv_refresh_player_effect = {
+	if = {
+		limit = { exists = capital_county }
+		capital_county = { save_scope_as = oumma_v07_mv_county }
+		situation:oumma_situation ?= {
+			every_situation_sub_region = {
+				limit = { has_variable = oumma_awake situation_sub_region_has_county = scope:oumma_v07_mv_county }
+				oumma_v07_mv_refresh_effect = yes
+			}
+		}
+	}
+}
+
+############################
+# Allégeance au calife (0.7.1), sans DLC : traits partisan et détracteur du jeu
+############################
+
+oumma_v07_become_supporter_effect = {
+	if = {
+		limit = { has_trait = fp3_struggle_detractor }
+		remove_trait = fp3_struggle_detractor
+	}
+	add_trait_force_tooltip = fp3_struggle_supporter
+}
+
+oumma_v07_become_detractor_effect = {
+	if = {
+		limit = { has_trait = fp3_struggle_supporter }
+		remove_trait = fp3_struggle_supporter
+	}
+	add_trait_force_tooltip = fp3_struggle_detractor
+}

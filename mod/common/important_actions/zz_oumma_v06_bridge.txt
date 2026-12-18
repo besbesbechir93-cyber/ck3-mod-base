@@ -1,0 +1,77 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_struggle_bridge.py : ne pas modifier à la main.
+# Copies des objets vanilla qui testent un effet de lutte, avec le pont vers le cycle de l'Oumma.
+
+
+# Depuis important_actions/03_fp2_actions.txt
+action_can_offer_assistance = {
+	priority = 1000
+	combine_into_one = yes
+	check_create_action = {
+		if = {
+			limit = {
+				has_fp2_dlc_trigger = yes
+				OR = { any_character_struggle = {
+					involvement = involved
+					has_struggle_phase_parameter = unlocks_contract_assistance_interaction
+					any_involved_ruler = {
+						is_at_war = yes
+						primary_title = { is_mercenary_company = no }
+						NOR = {
+							this = root 
+							this = root.liege
+							is_at_war_with = root
+							is_at_war_with = root.liege
+							is_at_war_with = root.top_liege
+						}
+					}
+				} AND = { oumma_sp_char_unlocks_contract_assistance_interaction = yes } }
+			}
+			every_character_struggle = {
+				involvement = involved
+				limit = { has_struggle_phase_parameter = unlocks_contract_assistance_interaction }
+				every_involved_ruler = {
+					limit = {
+						is_at_war = yes
+						primary_title = { is_mercenary_company = no }
+						NOR = {
+							this = root
+							this = root.liege
+							is_at_war_with = root
+							is_at_war_with = root.liege
+							is_at_war_with = root.top_liege
+						}
+					}
+					save_temporary_scope_as = contractee
+					if = {
+						limit = {
+							root = {
+								is_character_interaction_potentially_accepted = {
+									recipient = scope:contractee
+									interaction = contract_assistance_interaction
+								}
+							}
+						}
+						try_create_important_action = {
+							important_action_type = action_can_offer_assistance
+							actor = root
+							recipient = this
+						}
+					}
+				}
+			}
+		}
+	}
+
+	unimportant = {
+		is_at_war = yes
+	}
+	
+	effect = {
+		open_interaction_window = {
+			interaction = contract_assistance_interaction
+			actor = scope:actor
+			recipient = scope:recipient
+		}
+	}
+}
+
