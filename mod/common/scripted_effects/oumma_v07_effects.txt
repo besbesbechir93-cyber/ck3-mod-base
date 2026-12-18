@@ -161,7 +161,7 @@ oumma_v07_legitimacy_war_end_effect = {
 		$WINNER$ = { add_piety = 300 }
 		oumma_v07_change_legitimacy_effect = { VALUE = 10 }
 	}
-	if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.3|event=legitimacy_war_end" debug_log_scopes = yes }
+	if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=legitimacy_war_end" debug_log_scopes = yes }
 }
 
 ############################
@@ -281,7 +281,7 @@ oumma_v07_mamluk_coup_effect = {
 		trigger_event = oumma_mam.0002
 	}
 	trigger_event = oumma_mam.0003
-	if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.3|event=mamluk_coup" debug_log_scopes = yes }
+	if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=mamluk_coup" debug_log_scopes = yes }
 }
 
 ############################

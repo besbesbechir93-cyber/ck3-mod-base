@@ -112,7 +112,7 @@ oumma_v06_bridge_on_building_completed = {
 root = { if = {
 				limit = {
 					has_holding_type = castle_holding
-					scope:character = {
+					scope:character ?= {
 						oumma_sp_char_completing_building_in_castle_gives_prosperity = yes
 					}
 				}
@@ -121,11 +121,11 @@ root = { if = {
 root = { if = {
 				limit = {
 					has_holding_type = church_holding
-					scope:character = {
+					scope:character ?= {
 						oumma_sp_char_completing_building_in_temple_gives_piety = yes
 					}
 				}
-				scope:character = { add_piety = medium_piety_gain }
+				scope:character ?= { add_piety = medium_piety_gain }
 			} }
 	}
 }

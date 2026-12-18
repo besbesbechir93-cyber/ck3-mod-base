@@ -23,7 +23,7 @@ from loc import Loc, write_loc  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MOD = ROOT / "mod"
-V = "0.8.3"
+V = "0.8.4"
 HEAD = "# FICHIER GÉNÉRÉ par tools/gen/v08/gen_v08.py : ne pas modifier à la main.\n"
 NS = "oumma_act"
 L = Loc()

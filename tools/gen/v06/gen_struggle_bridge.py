@@ -278,6 +278,8 @@ def onaction_bridge(report):
                     report["used"][(kind, mm.group(1))] += 1
                     ss, ee = opener_start(blk, tgt[1]), close_of(blk, tgt[1])
                     blk = blk[:ss] + f"oumma_sp_{kind}_{mm.group(1)} = yes" + blk[ee:]
+                # 0.8.4 : scope:character peut manquer (bâtiment sans payeur) -> ?= évite « Failed context switch »
+                blk = re.sub(r"scope:character\s*=\s*\{", "scope:character ?= {", blk)
                 for w in reversed(wrappers):
                     blk = f"{w} = {{ {blk} }}"
                 pieces.append(blk)
