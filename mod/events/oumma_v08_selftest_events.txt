@@ -6,14 +6,11 @@ oumma_selftest.0001 = {
 	immediate = {
 		debug_log = "OUMMA_TEST|start|INFO|selftest 0.8.4 begins"
 		add_gold = 5000 add_piety = 3000 add_prestige = 3000
-		if = { limit = { can_execute_decision = oumma_found_waqf_decision } debug_log = "OUMMA_TEST|A5.4a|INFO|valid found waqf 1" } else = { debug_log = "OUMMA_TEST|A5.4a|INFO|NOT valid (forced) found waqf 1" }
-		execute_decision = oumma_found_waqf_decision
-		if = { limit = { can_execute_decision = oumma_found_waqf_decision } debug_log = "OUMMA_TEST|A5.4b|INFO|valid found waqf 2" } else = { debug_log = "OUMMA_TEST|A5.4b|INFO|NOT valid (forced) found waqf 2" }
-		execute_decision = oumma_found_waqf_decision
-		if = { limit = { can_execute_decision = oumma_found_waqf_decision } debug_log = "OUMMA_TEST|A5.4c|INFO|valid found waqf 3" } else = { debug_log = "OUMMA_TEST|A5.4c|INFO|NOT valid (forced) found waqf 3" }
+		set_variable = { name = oumma_waqf_count value = 2 }
+		if = { limit = { can_execute_decision = oumma_found_waqf_decision } debug_log = "OUMMA_TEST|A5.4a|INFO|valid found waqf 3" } else = { debug_log = "OUMMA_TEST|A5.4a|INFO|NOT valid (forced) found waqf 3" }
 		execute_decision = oumma_found_waqf_decision
 		if = { limit = { has_variable = oumma_waqf_count var:oumma_waqf_count >= 3 } debug_log = "OUMMA_TEST|A5.4|OK|waqf count >= 3" } else = { debug_log = "OUMMA_TEST|A5.4|KO|waqf count >= 3" }
-		if = { limit = { has_trait = oumma_waqf_patron } debug_log = "OUMMA_TEST|A5.4t|OK|trait Waqf Patron" } else = { debug_log = "OUMMA_TEST|A5.4t|KO|trait Waqf Patron" }
+		if = { limit = { has_trait = oumma_waqf_patron } debug_log = "OUMMA_TEST|A5.4t|OK|trait Waqf Patron at the 3rd waqf" } else = { debug_log = "OUMMA_TEST|A5.4t|KO|trait Waqf Patron at the 3rd waqf" }
 		if = { limit = { any_held_title = { tier = tier_county has_county_modifier = oumma_waqf_modifier } } debug_log = "OUMMA_TEST|A5.4m|OK|a county has the waqf modifier" } else = { debug_log = "OUMMA_TEST|A5.4m|KO|a county has the waqf modifier" }
 		if = { limit = { can_execute_decision = oumma_v07_confiscate_waqf_decision } debug_log = "OUMMA_TEST|A6.3|INFO|valid confiscate waqf" } else = { debug_log = "OUMMA_TEST|A6.3|INFO|NOT valid (forced) confiscate waqf" }
 		execute_decision = oumma_v07_confiscate_waqf_decision
@@ -26,11 +23,12 @@ oumma_selftest.0001 = {
 		if = { limit = { can_execute_decision = oumma_v07_buy_mamluk_boys_decision } debug_log = "OUMMA_TEST|A7.1|INFO|valid buy young mamluks" } else = { debug_log = "OUMMA_TEST|A7.1|INFO|NOT valid (forced) buy young mamluks" }
 		execute_decision = oumma_v07_buy_mamluk_boys_decision
 		if = { limit = { variable_list_size = { name = oumma_v07_mamluk_trainees value >= 3 } } debug_log = "OUMMA_TEST|A7.1|OK|3 trainees in list" } else = { debug_log = "OUMMA_TEST|A7.1|KO|3 trainees in list" }
-		random_in_list = { variable = oumma_v07_mamluk_trainees save_scope_as = oumma_st_trainee }
+		create_character = { employer = root age = 20 gender_female_chance = 0 faith = root.faith culture = root.culture dynasty = none martial = 5 prowess = 5 save_scope_as = oumma_st_trainee }
+		add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee }
 		if = { limit = { exists = scope:oumma_st_trainee } set_variable = { name = oumma_st_skill value = scope:oumma_st_trainee.martial } change_variable = { name = oumma_st_skill add = scope:oumma_st_trainee.prowess } }
 		oumma_v07_mamluk_training_effect = yes
 		if = { limit = { exists = scope:oumma_st_trainee } set_variable = { name = oumma_st_skill2 value = scope:oumma_st_trainee.martial } change_variable = { name = oumma_st_skill2 add = scope:oumma_st_trainee.prowess } }
-		if = { limit = { exists = scope:oumma_st_trainee var:oumma_st_skill2 > var:oumma_st_skill } debug_log = "OUMMA_TEST|A7.2|OK|trainee gains +1 skill per year" } else = { debug_log = "OUMMA_TEST|A7.2|KO|trainee gains +1 skill per year" }
+		if = { limit = { exists = scope:oumma_st_trainee var:oumma_st_skill2 > var:oumma_st_skill scope:oumma_st_trainee = { has_trait = oumma_mamluk_origin } } debug_log = "OUMMA_TEST|A7.2|OK|adult trainee gains +1 skill, then graduates" } else = { debug_log = "OUMMA_TEST|A7.2|KO|adult trainee gains +1 skill, then graduates" }
 		set_variable = { name = oumma_st_mam value = 0 } every_courtier = { limit = { has_trait = oumma_mamluk_origin } root = { change_variable = { name = oumma_st_mam add = 1 } } }
 		if = { limit = { can_execute_decision = oumma_v06_free_mamluk_decision } debug_log = "OUMMA_TEST|A7.3|INFO|valid free a mamluk" } else = { debug_log = "OUMMA_TEST|A7.3|INFO|NOT valid (forced) free a mamluk" }
 		execute_decision = oumma_v06_free_mamluk_decision

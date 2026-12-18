@@ -42,11 +42,11 @@ STEP1 = "\n\t\t".join([
     # Préparation
     "add_gold = 5000 add_piety = 3000 add_prestige = 3000",
     # A5.4 / waqf : trois fondations -> compteur, modificateur, trait
-    run("A5.4a", "oumma_found_waqf_decision", "found waqf 1"),
-    run("A5.4b", "oumma_found_waqf_decision", "found waqf 2"),
-    run("A5.4c", "oumma_found_waqf_decision", "found waqf 3"),
+    "set_variable = { name = oumma_waqf_count value = 2 }",  # comme si 2 waqfs existaient déjà
+    run("A5.4a", "oumma_found_waqf_decision", "found waqf 3"),
+    # La décision a 5 ans d'attente : un seul waqf par essai.
     check("A5.4", "has_variable = oumma_waqf_count var:oumma_waqf_count >= 3", "waqf count >= 3"),
-    check("A5.4t", "has_trait = oumma_waqf_patron", "trait Waqf Patron"),
+    check("A5.4t", "has_trait = oumma_waqf_patron", "trait Waqf Patron at the 3rd waqf"),
     check("A5.4m", "any_held_title = { tier = tier_county has_county_modifier = oumma_waqf_modifier }", "a county has the waqf modifier"),
     # A6.3 confiscation
     run("A6.3", "oumma_v07_confiscate_waqf_decision", "confiscate waqf"),
@@ -60,11 +60,12 @@ STEP1 = "\n\t\t".join([
     run("A7.1", "oumma_v07_buy_mamluk_boys_decision", "buy young mamluks"),
     check("A7.1", "variable_list_size = { name = oumma_v07_mamluk_trainees value >= 3 }", "3 trainees in list"),
     # A7.2 formation : on mémorise martial + prouesse d'un élève puis on lance le bilan annuel
-    "random_in_list = { variable = oumma_v07_mamluk_trainees save_scope_as = oumma_st_trainee }",
+    "create_character = { employer = root age = 20 gender_female_chance = 0 faith = root.faith culture = root.culture dynasty = none martial = 5 prowess = 5 save_scope_as = oumma_st_trainee }",
+    "add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee }",
     "if = { limit = { exists = scope:oumma_st_trainee } set_variable = { name = oumma_st_skill value = scope:oumma_st_trainee.martial } change_variable = { name = oumma_st_skill add = scope:oumma_st_trainee.prowess } }",
     "oumma_v07_mamluk_training_effect = yes",
     "if = { limit = { exists = scope:oumma_st_trainee } set_variable = { name = oumma_st_skill2 value = scope:oumma_st_trainee.martial } change_variable = { name = oumma_st_skill2 add = scope:oumma_st_trainee.prowess } }",
-    check("A7.2", "exists = scope:oumma_st_trainee var:oumma_st_skill2 > var:oumma_st_skill", "trainee gains +1 skill per year"),
+    check("A7.2", "exists = scope:oumma_st_trainee var:oumma_st_skill2 > var:oumma_st_skill scope:oumma_st_trainee = { has_trait = oumma_mamluk_origin }", "adult trainee gains +1 skill, then graduates"),
     # A7.3 affranchir
     "set_variable = { name = oumma_st_mam value = 0 } every_courtier = { limit = { has_trait = oumma_mamluk_origin } root = { change_variable = { name = oumma_st_mam add = 1 } } }",
     run("A7.3", "oumma_v06_free_mamluk_decision", "free a mamluk"),
