@@ -132,6 +132,10 @@ def main():
         mod_defs |= toplevel_names(files(folder))
     for p in files("common/lifestyle_perks"):
         mod_defs |= set(re.findall(r"tree = (\w+)", read(p)))
+    # 0.8.0 : activités (types, intentions, règles d'invitation, actions ; phases et options imbriquées)
+    mod_defs |= toplevel_names(files("common/activities"))
+    for p in files("common/activities/activity_types"):
+        mod_defs |= set(re.findall(r"^\t+(oumma_\w+) = \{", strip_comments(read(p)), re.M))
     # drapeaux de personnage posés par le mod
     for p in files("common") + files("events"):
         mod_defs |= set(re.findall(r"add_character_flag = (?:\{ flag = )?(\w+)", read(p)))
@@ -166,6 +170,12 @@ def main():
         district_level_requirement province_modifier ai_value LEVEL minimum_age shown_in_ruler_designer variable
         integer_range lifestyle tree parent is_highlighted xp_per_level base_xp_gain auto_selection_weight
         character_modifier_desc
+        ai_province_filter ai_will_select_province ambience auto_complete camera can_be_activity_guest
+        can_start_showing_failures_only defaults entries environment guest guest_intents guest_invite_rules guest_join_chance
+        header_background host_intents intents is_location_valid is_predefined map_entity max_guest_arrival_delay_time
+        max_guests max_province_icons on_complete on_host_death on_invalidated on_phase_active options province_description
+        province_filter province_filter_target pulse_actions rules scripted_animation tags texture travel_host
+        ui_predicted_cost wait_time_before_start weight window_characters decaying
     """.split())
     known = eng | vanilla_defs | mod_defs | structural
     # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement

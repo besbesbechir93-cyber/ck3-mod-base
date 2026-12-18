@@ -1,0 +1,75 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v08/gen_v08.py : ne pas modifier à la main.
+oumma_examiner_intent = {
+	icon = intent_knowledge
+	auto_complete = yes
+	ai_will_do = { value = 60 }
+	scripted_animation = { animation = personality_rational }
+}
+
+oumma_exam_candidate_intent = {
+	icon = intent_study_hard
+	auto_complete = yes
+	is_valid = {
+		oumma_v06_exam_base_candidate_trigger = yes
+	}
+	ai_will_do = { value = 100 }
+	scripted_animation = { animation = thinking }
+}
+
+oumma_exam_audience_intent = {
+	icon = intent_curiosity
+	auto_complete = yes
+	ai_will_do = { value = 30 }
+	scripted_animation = { animation = admiration }
+}
+
+oumma_seek_peace_intent = {
+	icon = intent_diplomacy
+	auto_complete = yes
+	ai_will_do = {
+		value = 50
+		if = { limit = { has_trait = calm } add = 30 }
+		if = { limit = { has_trait = forgiving } add = 30 }
+	}
+	scripted_animation = { animation = personality_honorable }
+}
+
+oumma_demand_terms_intent = {
+	icon = intent_influence
+	auto_complete = yes
+	ai_will_do = {
+		value = 30
+		if = { limit = { has_trait = arrogant } add = 40 }
+		if = { limit = { has_trait = wrathful } add = 30 }
+	}
+	scripted_animation = { animation = anger }
+}
+
+oumma_listen_khutba_intent = {
+	icon = pious_intent
+	auto_complete = yes
+	ai_will_do = { value = 50 }
+	scripted_animation = { animation = admiration }
+}
+
+oumma_preach_intent = {
+	icon = spiritual_intent
+	auto_complete = yes
+	ai_will_do = { value = 50 }
+	scripted_animation = { animation = personality_zealous }
+}
+
+oumma_pilgrim_intent = {
+	icon = pious_intent
+	auto_complete = yes
+	ai_will_do = { value = 50 }
+	scripted_animation = { animation = admiration }
+}
+
+oumma_caravan_leader_intent = {
+	icon = overseer_intent
+	auto_complete = yes
+	ai_will_do = { value = 50 }
+	scripted_animation = { animation = personality_honorable }
+}
+

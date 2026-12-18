@@ -9,6 +9,7 @@ oumma_v06_hold_majlis_decision = {
 	ai_check_interval = 60
 	cooldown = { years = 5 }
 	is_shown = {
+		always = no # 0.8.0 : remplacée par une activité (menu Activités)
 		is_ruler = yes
 		oumma_is_muslim_trigger = yes
 		oumma_v06_has_district_trigger = { DISTRICT = oumma_madrasa_district }
@@ -44,6 +45,7 @@ oumma_v06_hold_furusiyya_decision = {
 	ai_check_interval = 60
 	cooldown = { years = 5 }
 	is_shown = {
+		always = no # 0.8.0 : remplacée par une activité (menu Activités)
 		is_ruler = yes
 		oumma_is_muslim_trigger = yes
 		oumma_v06_has_district_trigger = { DISTRICT = oumma_ribat_district }
@@ -79,6 +81,7 @@ oumma_v06_grand_majlis_decision = {
 	ai_check_interval = 60
 	cooldown = { years = 10 }
 	is_shown = {
+		always = no # 0.8.0 : remplacée par une activité (menu Activités)
 		is_ruler = yes
 		oumma_is_muslim_trigger = yes
 		oumma_is_caliph_trigger = yes

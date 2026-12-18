@@ -135,6 +135,13 @@ PATCHES.append(("events/oumma_mechanics_events.txt",
                 "\t\t\t\tsave_scope_value_as = { name = oumma_cadi_auth value = oumma_cadi_yearly_authority }\n"
                 "\t\t\t\tcapital_county = { change_county_control = scope:oumma_cadi_auth }\n"))
 
+# 0.8.0 : l'arbitrage et la caravane du hajj deviennent des activités (tools/gen/v08/gen_v08.py)
+for _so, _act in (("87", "Conseil de réconciliation"), ("50", "Caravane du hajj")):
+    PATCHES.append(("common/decisions/oumma_decisions.txt",
+                    "\tsort_order = %s\n\tai_check_interval = 60\n\tcooldown = { years = 5 }\n\n\tis_shown = {\n" % _so,
+                    "\tsort_order = %s\n\tai_check_interval = 60\n\tcooldown = { years = 5 }\n\n\tis_shown = {\n"
+                    "\t\talways = no # 0.8.0 : remplacée par l'activité %s\n" % (_so, _act)))
+
 
 def main():
     for rel, old, new in PATCHES:

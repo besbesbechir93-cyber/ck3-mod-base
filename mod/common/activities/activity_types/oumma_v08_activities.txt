@@ -1,0 +1,1146 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v08/gen_v08.py : ne pas modifier à la main.
+activity_oumma_majlis = {
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_playable_character = yes
+		oumma_is_muslim_trigger = yes
+		ai_activity_war_check = yes
+	}
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_oumma_majlis }
+		is_physically_able_adult = yes
+	}
+	is_valid = {
+		scope:host = {
+			is_playable_character = yes
+			is_physically_able_adult = yes
+		}
+	}
+	on_invalidated = {
+		invalidation_incapable_effect = yes
+		invalidation_unlanded_effect = yes
+		invalidation_imprisoned_effect = yes
+		invalidation_host_isolated_effect = yes
+	}
+	on_host_death = {
+		invalidation_host_death_effect = yes
+	}
+	wait_time_before_start = { months = 2 }
+	max_guest_arrival_delay_time = { months = 4 }
+
+	options = {
+		oumma_majlis_scale = {
+			oumma_majlis_modest = {
+				default = yes
+			}
+			oumma_majlis_grand = {
+				is_shown = { oumma_is_caliph_trigger = yes }
+				is_valid = {
+					custom_tooltip = {
+						text = oumma_majlis_grand_needs_madrasa_tt
+						any_directly_owned_province = {
+							province_has_district = oumma_madrasa_district
+							has_building_or_higher = pb_oumma_madrasa_03
+						}
+					}
+				}
+				cost = {
+					gold = {
+						add = { value = 100 desc = oumma_majlis_grand }
+					}
+				}
+				on_start = {
+					scope:host = { set_variable = { name = oumma_exam_grand value = yes } }
+				}
+				ai_will_do = { value = 50 }
+			}
+		}
+	}
+
+	phases = {
+		oumma_majlis_phase = {
+			is_predefined = yes
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
+					trigger_event = { id = oumma_exam.0001 days = 1 }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=majlis_start" debug_log_scopes = yes }
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 20
+		if = { limit = { any_courtier = { oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
+		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 50 } } } add = -50 }
+		add = activity_general_ai_will_do_value
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 96
+		kingdom = 72
+		empire = 60
+		hegemony = 60
+	}
+
+	ai_will_select_province = {
+		value = 10
+		if = {
+			limit = { province_has_district = oumma_madrasa_district }
+			add = { value = 40 desc = activity_oumma_majlis_province_district_desc }
+		}
+	}
+	is_location_valid = {
+		OR = {
+			this = scope:host.capital_province
+			oumma_v08_host_district_province_trigger = { DISTRICT = oumma_madrasa_district }
+		}
+	}
+	province_description = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { province_has_district = oumma_madrasa_district }
+				desc = activity_oumma_majlis_province_district_desc
+			}
+			triggered_desc = {
+				trigger = { this = scope:host.capital_province }
+				desc = activity_oumma_majlis_province_capital_desc
+			}
+		}
+	}
+	province_filter = domain
+	ai_province_filter = capital
+	max_province_icons = 5
+	cost = {
+		gold = {
+			add = {
+				value = 50
+				desc = hunt_base_cost
+			}
+		}
+	}
+	ui_predicted_cost = {
+		gold = 50
+	}
+	cooldown = { years = 3 }
+
+	pulse_actions = {
+		entries = { oumma_apa_recitation oumma_apa_dispute }
+		chance_of_no_event = 40
+	}
+
+	max_guests = 25
+	guest_invite_rules = {
+		defaults = {
+			1 = activity_invite_rule_oumma_students
+			2 = activity_invite_rule_oumma_scholars
+		}
+		rules = {
+			3 = activity_invite_rule_oumma_muslim_vassals
+			4 = activity_invite_rule_friends
+			5 = activity_invite_rule_close_family
+		}
+	}
+	can_be_activity_guest = {
+		oumma_is_muslim_trigger = yes
+		age >= 14
+		is_available = yes
+		in_diplomatic_range = scope:host
+	}
+
+	host_intents = {
+		intents = { oumma_examiner_intent reduce_stress_intent }
+		default = oumma_examiner_intent
+	}
+	guest_intents = {
+		intents = { oumma_exam_candidate_intent oumma_exam_audience_intent reduce_stress_intent }
+		default = oumma_exam_audience_intent
+	}
+	guest_join_chance = {
+		base = 15
+		base_activity_modifier = yes
+		activity_guest_shared_ai_accept_modifier = yes
+		modifier = { add = 40 is_courtier_of = scope:host }
+	}
+
+	on_complete = {
+		if = {
+			limit = { this = scope:host }
+			add_prestige = 25
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=majlis_done" debug_log_scopes = yes }
+		}
+		else_if = {
+			limit = { has_activity_intent = oumma_exam_audience_intent }
+			add_piety = 25
+			add_learning_lifestyle_xp = 100
+			add_opinion = { target = scope:host modifier = oumma_v08_attended_majlis_opinion }
+		}
+	}
+
+	map_entity = {
+		trigger = {
+			activity_location.culture = {
+				has_graphical_india_culture_group_trigger = yes
+			}
+		}
+		reference = "building_indian_feast_01_entity"
+	}
+	map_entity = "building_mena_feast_01_entity"
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_local_examination.dds"
+	background = {
+		texture = "gfx/interface/illustrations/event_scenes/bp2_university_mena.dds"
+		environment = "environment_bp2_university_mena"
+		ambience = "event:/SFX/Events/Backgrounds/meetingchamber_western"
+	}
+	window_characters = {
+		host = {
+			camera = camera_event_center
+			effect = {
+				if = {
+					limit = { scope:host.location = scope:activity.activity_location }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = {
+				animation = { personality_rational thinking }
+			}
+		}
+		travel_host = {
+			camera = camera_event_center
+			effect = {
+				if = {
+					limit = { NOT = { scope:host.location = scope:activity.activity_location } }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = horse_camel_activity_travel_animation
+		}
+		guest = {
+			camera = camera_event_center
+			effect = {
+				every_attending_character = {
+					limit = {
+						this != scope:host
+						location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+			scripted_animation = {
+				animation = { thinking admiration boredom }
+			}
+		}
+	}
+}
+
+activity_oumma_furusiyya = {
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_playable_character = yes
+		oumma_is_muslim_trigger = yes
+		ai_activity_war_check = yes
+	}
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_oumma_furusiyya }
+		is_physically_able_adult = yes
+	}
+	is_valid = {
+		scope:host = {
+			is_playable_character = yes
+			is_physically_able_adult = yes
+		}
+	}
+	on_invalidated = {
+		invalidation_incapable_effect = yes
+		invalidation_unlanded_effect = yes
+		invalidation_imprisoned_effect = yes
+		invalidation_host_isolated_effect = yes
+	}
+	on_host_death = {
+		invalidation_host_death_effect = yes
+	}
+	wait_time_before_start = { months = 2 }
+	max_guest_arrival_delay_time = { months = 4 }
+
+	options = {
+		oumma_furusiyya_scale = {
+			oumma_furusiyya_modest = {
+				default = yes
+			}
+			oumma_furusiyya_grand = {
+				cost = {
+					gold = {
+						add = { value = 75 desc = oumma_furusiyya_grand }
+					}
+				}
+				on_start = {
+					scope:host = { set_variable = { name = oumma_exam_grand value = yes } }
+				}
+				ai_will_do = { value = 20 }
+			}
+		}
+	}
+
+	phases = {
+		oumma_furusiyya_phase = {
+			is_predefined = yes
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
+					trigger_event = { id = oumma_exam.0101 days = 1 }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=furusiyya_start" debug_log_scopes = yes }
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 20
+		if = { limit = { any_courtier = { oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
+		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 50 } } } add = -50 }
+		add = activity_general_ai_will_do_value
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 96
+		kingdom = 72
+		empire = 60
+		hegemony = 60
+	}
+
+	ai_will_select_province = {
+		value = 10
+		if = {
+			limit = { province_has_district = oumma_ribat_district }
+			add = { value = 40 desc = activity_oumma_furusiyya_province_district_desc }
+		}
+	}
+	is_location_valid = {
+		OR = {
+			this = scope:host.capital_province
+			oumma_v08_host_district_province_trigger = { DISTRICT = oumma_ribat_district }
+		}
+	}
+	province_description = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { province_has_district = oumma_ribat_district }
+				desc = activity_oumma_furusiyya_province_district_desc
+			}
+			triggered_desc = {
+				trigger = { this = scope:host.capital_province }
+				desc = activity_oumma_furusiyya_province_capital_desc
+			}
+		}
+	}
+	province_filter = domain
+	ai_province_filter = capital
+	max_province_icons = 5
+	cost = {
+		gold = {
+			add = {
+				value = 50
+				desc = hunt_base_cost
+			}
+		}
+	}
+	ui_predicted_cost = {
+		gold = 50
+	}
+	cooldown = { years = 3 }
+
+	pulse_actions = {
+		entries = { oumma_apa_horse_bolts oumma_apa_archery }
+		chance_of_no_event = 40
+	}
+
+	max_guests = 25
+	guest_invite_rules = {
+		defaults = {
+			1 = activity_invite_rule_oumma_students
+			2 = activity_invite_rule_knights
+		}
+		rules = {
+			3 = activity_invite_rule_oumma_muslim_vassals
+			4 = activity_invite_rule_friends
+			5 = activity_invite_rule_close_family
+		}
+	}
+	can_be_activity_guest = {
+		oumma_is_muslim_trigger = yes
+		age >= 14
+		is_available = yes
+		in_diplomatic_range = scope:host
+	}
+
+	host_intents = {
+		intents = { oumma_examiner_intent reduce_stress_intent }
+		default = oumma_examiner_intent
+	}
+	guest_intents = {
+		intents = { oumma_exam_candidate_intent oumma_exam_audience_intent reduce_stress_intent }
+		default = oumma_exam_audience_intent
+	}
+	guest_join_chance = {
+		base = 15
+		base_activity_modifier = yes
+		activity_guest_shared_ai_accept_modifier = yes
+		modifier = { add = 40 is_courtier_of = scope:host }
+	}
+
+	on_complete = {
+		if = {
+			limit = { this = scope:host }
+			add_prestige = 25
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=furusiyya_done" debug_log_scopes = yes }
+		}
+		else_if = {
+			limit = { has_activity_intent = oumma_exam_audience_intent }
+			add_prestige = 25
+			add_martial_lifestyle_xp = 100
+			add_opinion = { target = scope:host modifier = oumma_v08_attended_furusiyya_opinion }
+		}
+	}
+
+	map_entity = {
+		trigger = {
+			activity_location.culture = {
+				has_graphical_india_culture_group_trigger = yes
+			}
+		}
+		reference = "building_indian_feast_01_entity"
+	}
+	map_entity = "building_mena_feast_01_entity"
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_tournament.dds"
+	background = {
+		texture = "gfx/interface/illustrations/event_scenes/ep2_tournament_mena.dds"
+		environment = "environment_event_bp1_desert"
+		ambience = "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_feast_mena"
+	}
+	window_characters = {
+		host = {
+			camera = camera_event_center
+			effect = {
+				if = {
+					limit = { scope:host.location = scope:activity.activity_location }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = {
+				animation = { personality_bold marshal }
+			}
+		}
+		travel_host = {
+			camera = camera_event_center
+			effect = {
+				if = {
+					limit = { NOT = { scope:host.location = scope:activity.activity_location } }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = horse_camel_activity_travel_animation
+		}
+		guest = {
+			camera = camera_event_center
+			effect = {
+				every_attending_character = {
+					limit = {
+						this != scope:host
+						location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+			scripted_animation = {
+				animation = { admiration ecstasy boredom }
+			}
+		}
+	}
+}
+
+activity_oumma_sulh = {
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_playable_character = yes
+		oumma_is_muslim_trigger = yes
+		ai_activity_war_check = yes
+		oumma_situation_active_trigger = yes
+		highest_held_title_tier >= tier_duchy
+	}
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_oumma_sulh }
+		is_physically_able_adult = yes
+		piety >= 100
+		custom_tooltip = {
+			text = oumma_rayonnement_needed_arbitration_tt
+			oumma_rayonnement >= oumma_arbitration_cost
+		}
+		custom_tooltip = {
+			text = oumma_sulh_needs_war_tt
+			save_temporary_scope_as = oumma_arbiter
+			any_ruler = {
+				this != scope:oumma_arbiter
+				oumma_v08_muslim_war_leader_trigger = yes
+				in_diplomatic_range = scope:oumma_arbiter
+			}
+		}
+	}
+	is_valid = {
+		scope:host = {
+			is_playable_character = yes
+			is_physically_able_adult = yes
+		}
+	}
+	on_invalidated = {
+		invalidation_incapable_effect = yes
+		invalidation_unlanded_effect = yes
+		invalidation_imprisoned_effect = yes
+		invalidation_host_isolated_effect = yes
+	}
+	on_host_death = {
+		invalidation_host_death_effect = yes
+	}
+	wait_time_before_start = { months = 2 }
+	max_guest_arrival_delay_time = { months = 5 }
+
+	options = {
+		oumma_sulh_tone = {
+			oumma_sulh_discreet = {
+				default = yes
+			}
+			oumma_sulh_solemn = {
+				cost = {
+					gold = {
+						add = { value = 100 desc = oumma_sulh_solemn }
+					}
+				}
+				ai_will_do = { value = 20 }
+			}
+		}
+	}
+
+	phases = {
+		oumma_sulh_phase = {
+			is_predefined = yes
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
+					trigger_event = { id = oumma_act.0101 days = 10 }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=sulh_start" debug_log_scopes = yes }
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 30
+		if = { limit = { has_trait = diplomat } add = 30 }
+		if = { limit = { is_at_war = yes } add = -100 }
+		add = activity_general_ai_will_do_value
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 120
+		kingdom = 96
+		empire = 72
+		hegemony = 72
+	}
+
+	ai_will_select_province = { value = 10 }
+	is_location_valid = {
+		this = scope:host.capital_province
+	}
+	province_description = {
+		desc = activity_oumma_sulh_province_capital_desc
+	}
+	province_filter = capital
+	ai_province_filter = capital
+	cost = {
+		piety = {
+			add = {
+				value = 100
+				desc = hunt_base_cost
+			}
+		}
+	}
+	ui_predicted_cost = {
+		piety = 100
+	}
+	cooldown = { years = 5 }
+
+	pulse_actions = {
+		entries = { oumma_apa_insult oumma_apa_shared_meal }
+		chance_of_no_event = 40
+	}
+
+	max_guests = 12
+	guest_invite_rules = {
+		defaults = {
+			1 = activity_invite_rule_oumma_belligerents
+		}
+		rules = {
+			2 = activity_invite_rule_oumma_scholars
+			3 = activity_invite_rule_oumma_muslim_vassals
+		}
+	}
+	can_be_activity_guest = {
+		oumma_is_muslim_trigger = yes
+		is_adult = yes
+		is_available = yes
+		in_diplomatic_range = scope:host
+	}
+
+	host_intents = {
+		intents = { oumma_seek_peace_intent reduce_stress_intent }
+		default = oumma_seek_peace_intent
+	}
+	guest_intents = {
+		intents = { oumma_seek_peace_intent oumma_demand_terms_intent }
+		default = oumma_seek_peace_intent
+	}
+	guest_join_chance = {
+		base = 25
+		base_activity_modifier = yes
+		activity_guest_shared_ai_accept_modifier = yes
+		modifier = { add = 25 oumma_v08_muslim_war_leader_trigger = yes }
+		modifier = { add = 15 has_trait = calm }
+		modifier = { add = -20 has_trait = wrathful }
+	}
+
+	map_entity = {
+		trigger = {
+			activity_location.culture = {
+				has_graphical_india_culture_group_trigger = yes
+			}
+		}
+		reference = "building_indian_feast_01_entity"
+	}
+	map_entity = "building_mena_feast_01_entity"
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_debate.dds"
+	background = {
+		texture = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+		environment = "environment_council"
+		ambience = "event:/SFX/Events/Backgrounds/meetingchamber_western"
+	}
+	window_characters = {
+		host = {
+			camera = camera_event_center
+			effect = {
+				if = {
+					limit = { scope:host.location = scope:activity.activity_location }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = {
+				animation = { personality_honorable }
+			}
+		}
+		travel_host = {
+			camera = camera_event_center
+			effect = {
+				if = {
+					limit = { NOT = { scope:host.location = scope:activity.activity_location } }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = horse_camel_activity_travel_animation
+		}
+		guest = {
+			camera = camera_event_center
+			effect = {
+				every_attending_character = {
+					limit = {
+						this != scope:host
+						location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+			scripted_animation = {
+				animation = { anger worry personality_honorable }
+			}
+		}
+	}
+}
+
+activity_oumma_khutba = {
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_playable_character = yes
+		oumma_is_muslim_trigger = yes
+		ai_activity_war_check = yes
+	}
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_oumma_khutba }
+		is_physically_able_adult = yes
+	}
+	is_valid = {
+		scope:host = {
+			is_playable_character = yes
+			is_physically_able_adult = yes
+		}
+	}
+	on_invalidated = {
+		invalidation_incapable_effect = yes
+		invalidation_unlanded_effect = yes
+		invalidation_imprisoned_effect = yes
+		invalidation_host_isolated_effect = yes
+	}
+	on_host_death = {
+		invalidation_host_death_effect = yes
+	}
+	wait_time_before_start = { days = 14 }
+	max_guest_arrival_delay_time = { months = 2 }
+
+	options = {
+		oumma_khutba_name = {
+			oumma_khutba_caliph = {
+				is_shown = { exists = global_var:oumma_main_caliph }
+				default = { exists = global_var:oumma_main_caliph }
+				ai_will_do = {
+					value = 50
+					if = { limit = { has_trait = fp3_struggle_supporter } add = 50 }
+				}
+			}
+			oumma_khutba_protector = {
+				is_shown = { exists = global_var:oumma_v07_protector }
+				ai_will_do = {
+					value = 10
+					if = { limit = { global_var:oumma_v07_protector ?= this } add = 80 }
+				}
+			}
+			oumma_khutba_self = {
+				is_shown = { has_variable = oumma_v07_anticaliph }
+				ai_will_do = { value = 100 }
+			}
+			oumma_khutba_none = {
+				default = yes
+				ai_will_do = {
+					value = 10
+					if = { limit = { has_trait = fp3_struggle_detractor } add = 40 }
+				}
+			}
+		}
+	}
+
+	phases = {
+		oumma_khutba_phase = {
+			is_predefined = yes
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { days = 7 } }
+					trigger_event = { id = oumma_act.0001 days = 2 }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=khutba_start" debug_log_scopes = yes }
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 25
+		if = { limit = { ai_zeal >= 25 } add = 25 }
+		add = activity_general_ai_will_do_value
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 60
+		kingdom = 48
+		empire = 48
+		hegemony = 48
+	}
+
+	ai_will_select_province = {
+		value = 10
+		if = { limit = { province_has_district = oumma_waqf_district } add = 30 }
+	}
+	is_location_valid = {
+		OR = {
+			this = scope:host.capital_province
+			oumma_v08_host_district_province_trigger = { DISTRICT = oumma_waqf_district }
+		}
+	}
+	province_description = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { province_has_district = oumma_waqf_district }
+				desc = activity_oumma_khutba_province_district_desc
+			}
+			desc = activity_oumma_khutba_province_capital_desc
+		}
+	}
+	province_filter = domain
+	ai_province_filter = capital
+	max_province_icons = 5
+	cost = {
+		gold = {
+			add = {
+				value = 15
+				desc = hunt_base_cost
+			}
+		}
+	}
+	ui_predicted_cost = {
+		gold = 15
+	}
+	cooldown = { years = 1 }
+
+	pulse_actions = {
+		entries = { oumma_apa_tears oumma_apa_beggar }
+		chance_of_no_event = 50
+	}
+
+	max_guests = 20
+	guest_invite_rules = {
+		defaults = {
+			1 = activity_invite_rule_oumma_muslim_vassals
+			2 = activity_invite_rule_courtiers
+		}
+		rules = {
+			3 = activity_invite_rule_oumma_scholars
+			4 = activity_invite_rule_close_family
+		}
+	}
+	can_be_activity_guest = {
+		oumma_is_muslim_trigger = yes
+		is_adult = yes
+		is_available = yes
+		in_diplomatic_range = scope:host
+	}
+
+	host_intents = {
+		intents = { oumma_preach_intent reduce_stress_intent }
+		default = oumma_preach_intent
+	}
+	guest_intents = {
+		intents = { oumma_listen_khutba_intent reduce_stress_intent }
+		default = oumma_listen_khutba_intent
+	}
+	guest_join_chance = {
+		base = 20
+		base_activity_modifier = yes
+		activity_guest_shared_ai_accept_modifier = yes
+		modifier = { add = 30 is_vassal_of = scope:host }
+		modifier = { add = 20 has_trait = zealous }
+	}
+
+	on_complete = {
+		if = {
+			limit = { this != scope:host }
+			if = {
+				limit = { has_activity_intent = oumma_listen_khutba_intent }
+				add_piety = 20
+				add_stress = -15
+			}
+			add_opinion = { target = scope:host modifier = oumma_v08_heard_khutba_opinion }
+		}
+	}
+
+	map_entity = {
+		trigger = {
+			activity_location.culture = {
+				has_graphical_india_culture_group_trigger = yes
+			}
+		}
+		reference = "building_indian_feast_01_entity"
+	}
+	map_entity = "building_mena_feast_01_entity"
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_pilgrimage.dds"
+	background = {
+		texture = "gfx/interface/illustrations/event_scenes/ep2_holysite_mena.dds"
+		environment = "environment_generic_holy_site_mena"
+		ambience = "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_holysite_mena"
+	}
+	window_characters = {
+		host = {
+			camera = camera_event_center
+			effect = {
+				if = {
+					limit = { scope:host.location = scope:activity.activity_location }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = {
+				animation = { personality_zealous }
+			}
+		}
+		travel_host = {
+			camera = camera_event_center
+			effect = {
+				if = {
+					limit = { NOT = { scope:host.location = scope:activity.activity_location } }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = horse_camel_activity_travel_animation
+		}
+		guest = {
+			camera = camera_event_center
+			effect = {
+				every_attending_character = {
+					limit = {
+						this != scope:host
+						location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+			scripted_animation = {
+				animation = { admiration happiness boredom }
+			}
+		}
+	}
+}
+
+activity_oumma_hajj_caravan = {
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_playable_character = yes
+		oumma_is_muslim_trigger = yes
+		ai_activity_war_check = yes
+		exists = title:c_mecca.holder
+	}
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_oumma_hajj_caravan }
+		is_physically_able_adult = yes
+		is_at_war = no
+	}
+	is_valid = {
+		scope:host = {
+			is_playable_character = yes
+			is_physically_able_adult = yes
+		}
+	}
+	on_invalidated = {
+		invalidation_incapable_effect = yes
+		invalidation_unlanded_effect = yes
+		invalidation_imprisoned_effect = yes
+		invalidation_host_isolated_effect = yes
+	}
+	on_host_death = {
+		invalidation_host_death_effect = yes
+	}
+	wait_time_before_start = { months = 3 }
+	max_guest_arrival_delay_time = { months = 8 }
+
+	options = {
+		oumma_caravan_style = {
+			oumma_caravan_simple = {
+				default = yes
+			}
+			oumma_caravan_lavish = {
+				cost = {
+					gold = {
+						add = { value = 150 desc = oumma_caravan_lavish }
+					}
+				}
+				ai_will_do = {
+					value = 10
+					if = { limit = { gold >= 600 } add = 40 }
+				}
+			}
+		}
+	}
+
+	phases = {
+		oumma_caravan_phase = {
+			is_predefined = yes
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+					scope:activity = { progress_activity_phase_after = { weeks = 2 } }
+					trigger_event = { id = oumma_act.0201 days = 3 }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=caravan_arrival" debug_log_scopes = yes }
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 15
+		if = { limit = { ai_zeal >= 25 } add = 25 }
+		if = { limit = { NOT = { has_trait = hajjaj } } add = 25 }
+		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = oumma_hajj_caravan_cost } } } add = -100 }
+		add = activity_general_ai_will_do_value
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 120
+		kingdom = 96
+		empire = 72
+		hegemony = 72
+	}
+
+	ai_will_select_province = { value = 10 }
+	is_location_valid = {
+		this = title:c_mecca.title_province
+	}
+	province_description = {
+		desc = activity_oumma_hajj_caravan_province_desc
+	}
+	province_filter = landed_title
+	ai_province_filter = landed_title
+	province_filter_target = c_mecca
+	max_province_icons = 1
+	cost = {
+		gold = {
+			add = {
+				value = oumma_hajj_caravan_cost
+				desc = hunt_base_cost
+			}
+		}
+	}
+	ui_predicted_cost = {
+		gold = oumma_hajj_caravan_cost
+	}
+	cooldown = { years = 5 }
+
+	pulse_actions = {
+		entries = { oumma_apa_tawaf oumma_apa_zamzam }
+		chance_of_no_event = 40
+	}
+
+	max_guests = 30
+	guest_invite_rules = {
+		defaults = {
+			1 = activity_invite_rule_oumma_pilgrims
+		}
+		rules = {
+			2 = activity_invite_rule_oumma_scholars
+			3 = activity_invite_rule_close_family
+			4 = activity_invite_rule_friends
+		}
+	}
+	can_be_activity_guest = {
+		oumma_is_muslim_trigger = yes
+		is_adult = yes
+		is_available = yes
+		in_diplomatic_range = scope:host
+	}
+
+	host_intents = {
+		intents = { oumma_caravan_leader_intent oumma_pilgrim_intent reduce_stress_intent }
+		default = oumma_caravan_leader_intent
+	}
+	guest_intents = {
+		intents = { oumma_pilgrim_intent reduce_stress_intent }
+		default = oumma_pilgrim_intent
+	}
+	guest_join_chance = {
+		base = 20
+		base_activity_modifier = yes
+		activity_guest_shared_ai_accept_modifier = yes
+		modifier = { add = 30 NOT = { has_trait = hajjaj } }
+		modifier = { add = 20 has_trait = zealous }
+		modifier = { add = -30 is_at_war = yes }
+	}
+
+	on_complete = {
+		if = {
+			limit = {
+				oumma_is_muslim_trigger = yes
+				location = title:c_mecca.title_province
+			}
+			if = {
+				limit = { NOT = { has_trait = hajjaj } }
+				add_trait = hajjaj
+			}
+			add_piety = 100
+			if = {
+				limit = { has_activity_intent = oumma_pilgrim_intent }
+				add_piety = 50
+				add_stress = -20
+			}
+		}
+		if = {
+			limit = { this = scope:host }
+			add_prestige = oumma_hajj_prestige_gain
+			add_character_modifier = { modifier = oumma_hajj_patron_modifier years = 5 }
+			oumma_v07_change_ulema_effect = { VALUE = 5 }
+			if = {
+				limit = { has_activity_intent = oumma_caravan_leader_intent }
+				add_prestige = 100
+			}
+			# Retour du hajj (0.7) : l'événement de retour se déclenche à l'arrivée à la maison
+			set_variable = { name = oumma_v07_hajj_route value = flag:caravan }
+			set_variable = { name = oumma_v07_hajj_done value = yes }
+			hidden_effect = {
+				oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_hajj_caravan }
+				title:c_mecca.holder ?= {
+					if = {
+						limit = { this != root }
+						add_gold = 25
+						if = {
+							limit = { scope:activity = { has_activity_option = { category = oumma_caravan_style option = oumma_caravan_lavish } } }
+							add_gold = 75
+						}
+						add_opinion = { target = root modifier = grateful_opinion opinion = 10 }
+					}
+				}
+			}
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=caravan_done" debug_log_scopes = yes }
+		}
+		else_if = {
+			limit = { location = title:c_mecca.title_province }
+			add_opinion = { target = scope:host modifier = oumma_v08_hajj_companion_opinion }
+			scope:host = { add_opinion = { target = prev modifier = oumma_v08_hajj_companion_opinion } }
+		}
+	}
+
+	map_entity = "building_mena_feast_01_entity"
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_pilgrimage.dds"
+	background = {
+		texture = "gfx/interface/illustrations/event_scenes/ep2_holysite_mecca.dds"
+		environment = "environment_mecca"
+		ambience = "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_holysite_mena"
+	}
+	window_characters = {
+		host = {
+			camera = camera_event_center
+			effect = {
+				if = {
+					limit = { scope:host.location = scope:activity.activity_location }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = {
+				animation = { personality_honorable admiration }
+			}
+		}
+		travel_host = {
+			camera = camera_event_center
+			effect = {
+				if = {
+					limit = { NOT = { scope:host.location = scope:activity.activity_location } }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = horse_camel_activity_travel_animation
+		}
+		guest = {
+			camera = camera_event_center
+			effect = {
+				every_attending_character = {
+					limit = {
+						this != scope:host
+						location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+			scripted_animation = {
+				animation = { admiration happiness ecstasy }
+			}
+		}
+	}
+}
+

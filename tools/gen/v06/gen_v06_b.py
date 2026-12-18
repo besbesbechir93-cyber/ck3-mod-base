@@ -339,6 +339,7 @@ def decisions():
 	ai_check_interval = 60
 	cooldown = {{ years = {cd} }}
 	is_shown = {{
+		always = no # 0.8.0 : remplacée par une activité (menu Activités)
 		is_ruler = yes
 		oumma_is_muslim_trigger = yes
 {shown_extra}		oumma_v06_has_district_trigger = {{ DISTRICT = {t['district']} }}
@@ -377,6 +378,13 @@ def events():
         b = t["first"]
         cand = cand_trigger(track)
         theme = "learning" if track == "ilm" else "martial"
+        def pick(it, n, intent):
+            lim = cand + (" has_activity_intent = oumma_exam_candidate_intent" if intent else "")
+            return ("%s = { limit = { %s } order_by = %s max = %d check_range_bounds = no "
+                    "root = { add_to_variable_list = { name = oumma_exam_cands target = prev } } "
+                    "set_variable = { name = oumma_exam_score value = 0 } }" % (it, lim, t["order"], n))
+        pick_act10, pick_act5 = pick("ordered_attending_character", 10, True), pick("ordered_attending_character", 5, True)
+        pick_court10, pick_court5 = pick("ordered_courtier", 10, False), pick("ordered_courtier", 5, False)
         # Ouverture
         o.append(f"""{NS}.{b:04d} = {{
 	type = character_event
@@ -389,13 +397,29 @@ def events():
 		save_scope_as = oumma_exam_host
 		clear_variable_list = oumma_exam_cands
 		set_variable = {{ name = oumma_exam_bonus value = 0 }}
-		ordered_courtier = {{
-			limit = {{ {cand} }}
-			order_by = {t['order']}
-			max = 5
-			check_range_bounds = no
-			root = {{ add_to_variable_list = {{ name = oumma_exam_cands target = prev }} }}
-			set_variable = {{ name = oumma_exam_score value = 0 }}
+		# 0.8.0 : dans l'activité, l'hôte qui examine lui-même donne 1 point de plus par épreuve
+		if = {{
+			limit = {{ has_activity_intent = oumma_examiner_intent }}
+			set_variable = {{ name = oumma_exam_bonus value = 1 }}
+		}}
+		# 0.8.0 : les candidats sont les invités de l'activité qui ont choisi « Passer l'examen »
+		# (5 candidats, 10 au grand majlis ou à la grande furusiyya)
+		if = {{
+			limit = {{ exists = scope:activity has_variable = oumma_exam_grand }}
+			scope:activity = {{ {pick_act10} }}
+		}}
+		else_if = {{
+			limit = {{ exists = scope:activity }}
+			scope:activity = {{ {pick_act5} }}
+		}}
+		# Sans candidat invité : les meilleurs courtisans, comme avant
+		if = {{
+			limit = {{ NOT = {{ has_variable_list = oumma_exam_cands }} has_variable = oumma_exam_grand }}
+			{pick_court10}
+		}}
+		else_if = {{
+			limit = {{ NOT = {{ has_variable_list = oumma_exam_cands }} }}
+			{pick_court5}
 		}}
 		ordered_in_list = {{
 			variable = oumma_exam_cands

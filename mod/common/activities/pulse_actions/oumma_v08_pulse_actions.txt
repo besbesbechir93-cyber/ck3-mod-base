@@ -1,0 +1,262 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v08/gen_v08.py : ne pas modifier à la main.
+oumma_apa_recitation = {
+	icon = learning
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = {
+			location = scope:province
+			has_activity_intent = oumma_exam_candidate_intent
+		}
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = {
+				location = scope:province
+				has_activity_intent = oumma_exam_candidate_intent
+			}
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_recitation
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_piety = 10 }
+		}
+	}
+}
+
+oumma_apa_dispute = {
+	icon = learning
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = {
+			location = scope:province
+			count >= 2
+			is_adult = yes
+		}
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { location = scope:province is_adult = yes }
+			save_scope_as = first
+		}
+		random_attending_character = {
+			limit = { location = scope:province is_adult = yes this != scope:first }
+			save_scope_as = second
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_dispute
+			tags = { pulse_action }
+			character = scope:first
+			target = scope:second
+			scope:first = { add_learning_lifestyle_xp = 50 }
+			scope:second = { add_learning_lifestyle_xp = 50 }
+		}
+	}
+}
+
+oumma_apa_horse_bolts = {
+	icon = martial
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = {
+			location = scope:province
+			has_activity_intent = oumma_exam_candidate_intent
+		}
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = {
+				location = scope:province
+				has_activity_intent = oumma_exam_candidate_intent
+			}
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_horse_bolts
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_prestige = -10 add_martial_lifestyle_xp = 50 }
+		}
+	}
+}
+
+oumma_apa_archery = {
+	icon = martial
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = {
+			location = scope:province
+			is_adult = yes
+		}
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { location = scope:province is_adult = yes }
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_archery
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_prestige = 15 }
+		}
+	}
+}
+
+oumma_apa_insult = {
+	icon = stress_gain
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = {
+			location = scope:province
+			has_activity_intent = oumma_demand_terms_intent
+		}
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = {
+				location = scope:province
+				has_activity_intent = oumma_demand_terms_intent
+			}
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_insult
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_prestige = 10 add_stress = 10 }
+		}
+	}
+}
+
+oumma_apa_shared_meal = {
+	icon = stress_loss
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = {
+			location = scope:province
+			count >= 2
+			is_adult = yes
+		}
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { location = scope:province is_adult = yes }
+			save_scope_as = first
+		}
+		random_attending_character = {
+			limit = { location = scope:province is_adult = yes this != scope:first }
+			save_scope_as = second
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_shared_meal
+			tags = { pulse_action }
+			character = scope:first
+			target = scope:second
+			scope:first = { add_stress = -10 }
+			scope:second = { add_stress = -10 }
+		}
+	}
+}
+
+oumma_apa_tears = {
+	icon = stress_loss
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = {
+			location = scope:province
+			is_adult = yes
+			has_activity_intent = oumma_listen_khutba_intent
+		}
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = {
+				location = scope:province
+				is_adult = yes
+				has_activity_intent = oumma_listen_khutba_intent
+			}
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_tears
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_piety = 15 add_stress = -10 }
+		}
+	}
+}
+
+oumma_apa_beggar = {
+	icon = money
+	is_valid = {
+		is_current_phase_active = yes
+	}
+	weight = { value = 1 }
+	effect = {
+		scope:host = { save_scope_as = first }
+		add_activity_log_entry = {
+			key = oumma_apa_beggar
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_piety = 10 }
+		}
+	}
+}
+
+oumma_apa_tawaf = {
+	icon = public
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = {
+			location = scope:province
+			is_adult = yes
+		}
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { location = scope:province is_adult = yes }
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_tawaf
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_piety = 20 }
+		}
+	}
+}
+
+oumma_apa_zamzam = {
+	icon = stress_loss
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = {
+			location = scope:province
+			is_adult = yes
+		}
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { location = scope:province is_adult = yes }
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_zamzam
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_stress = -15 }
+		}
+	}
+}
+

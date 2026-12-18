@@ -121,6 +121,7 @@ oumma_arbitrate_front_decision = {
 	cooldown = { years = 5 }
 
 	is_shown = {
+		always = no # 0.8.0 : remplacée par l'activité Conseil de réconciliation
 		oumma_situation_active_trigger = yes
 		oumma_muslim_ruler_trigger = yes
 		highest_held_title_tier >= tier_duchy
@@ -473,6 +474,7 @@ oumma_sponsor_hajj_caravan_decision = {
 	cooldown = { years = 5 }
 
 	is_shown = {
+		always = no # 0.8.0 : remplacée par l'activité Caravane du hajj
 		oumma_muslim_ruler_trigger = yes
 		highest_held_title_tier >= tier_duchy
 	}
