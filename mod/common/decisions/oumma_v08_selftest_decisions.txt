@@ -1,0 +1,17 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v08/gen_selftest.py : ne pas modifier à la main.
+oumma_v08_debug_run_checks_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 81
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		custom_tooltip = oumma_v08_debug_run_checks_decision_tooltip
+		hidden_effect = { trigger_event = oumma_selftest.0001 }
+	}
+	ai_will_do = { base = 0 }
+}
