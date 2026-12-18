@@ -733,6 +733,47 @@ oumma_v07_coup_chance = {
 	min = 0
 	max = 60
 }
+
+# 0.8.4 : prix de la loyauté des mamelouks (scope : héritier)
+oumma_v07_coup_bribe_cost = {
+	value = oumma_v07_mamluk_count
+	multiply = 50
+	min = 100
+}
+
+# 0.8.4 : chance de réussir la purge (scope : héritier)
+oumma_v07_purge_chance = {
+	value = 50
+	add = martial
+	add = intrigue
+	subtract = scope:oumma_v07_usurper.martial
+	min = 20
+	max = 85
+}
+oumma_v07_purge_fail_chance = {
+	value = oumma_v07_purge_chance
+	multiply = -1
+}
+
+# 0.8.4 : armée de la révolte (scope : héritier, avant le départ des mamelouks)
+oumma_v07_revolt_levies = {
+	value = oumma_v07_mamluk_count
+	multiply = 150
+	add = 300
+	max = 2000
+}
+oumma_v07_revolt_heavy = {
+	value = oumma_v07_mamluk_count
+	multiply = 20
+	min = 20
+	max = 200
+}
+oumma_v07_revolt_light = {
+	value = oumma_v07_mamluk_count
+	multiply = 30
+	min = 30
+	max = 300
+}
 """)
     put("common/scripted_triggers/oumma_v07_triggers.txt", """
 oumma_v07_coup_candidate_trigger = {
@@ -820,7 +861,8 @@ oumma_v07_try_coup_effect = {
 	}
 	if = {
 		limit = { exists = scope:oumma_v07_usurper }
-		oumma_v07_mamluk_coup_effect = yes
+		# 0.8.4 : l'héritier est d'abord prévenu et choisit (oumma_mam.0004)
+		trigger_event = oumma_mam.0004
 	}
 }
 
@@ -859,18 +901,103 @@ oumma_v07_mamluk_coup_effect = {
 	trigger_event = oumma_mam.0003
 	%s
 }
-""" % (branches, log("mamluk_coup")))
+
+# 0.8.4 : révolte armée. root = héritier, scope:oumma_v07_usurper = chef des mamelouks.
+# Un seul comté : l'ancien coup immédiat (pas de guerre possible sans terre).
+oumma_v07_mamluk_revolt_effect = {
+	if = {
+		limit = {
+			NOT = { any_held_title = { tier = tier_county count >= 2 } }
+		}
+		oumma_v07_mamluk_coup_effect = yes
+	}
+	else = {
+		save_scope_as = oumma_v07_deposed
+		capital_county = { save_scope_as = oumma_v07_coup_county }
+		primary_title = { save_scope_as = oumma_v07_coup_title }
+		save_scope_value_as = { name = oumma_v07_revolt_levies value = oumma_v07_revolt_levies }
+		save_scope_value_as = { name = oumma_v07_revolt_heavy value = oumma_v07_revolt_heavy }
+		save_scope_value_as = { name = oumma_v07_revolt_light value = oumma_v07_revolt_light }
+		scope:oumma_v07_usurper = {
+			if = {
+				limit = { is_lowborn = yes }
+				create_dynasty = { spread_to_descendants = yes }
+			}
+		}
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		scope:oumma_v07_coup_county = {
+			change_title_holder = { holder = scope:oumma_v07_usurper change = scope:change take_baronies = yes }
+		}
+		resolve_title_and_vassal_change = scope:change
+		if = {
+			limit = { scope:oumma_v07_usurper = { is_independent_ruler = no } }
+			create_title_and_vassal_change = {
+				type = independency
+				save_scope_as = change
+			}
+			scope:oumma_v07_usurper = {
+				becomes_independent = { change = scope:change }
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+		scope:oumma_v07_usurper = {
+			set_variable = { name = oumma_v07_revolt_title value = scope:oumma_v07_coup_title }
+			set_variable = { name = oumma_v07_revolt_county value = scope:oumma_v07_coup_county }
+			add_gold = 100
+			add_character_modifier = { modifier = oumma_v07_mamluk_sultan_modifier years = 10 }
+			spawn_army = {
+				levies = scope:oumma_v07_revolt_levies
+				men_at_arms = { type = armored_horsemen men = scope:oumma_v07_revolt_heavy }
+				men_at_arms = { type = light_horsemen men = scope:oumma_v07_revolt_light }
+				location = scope:oumma_v07_coup_county.title_province
+				name = oumma_v07_mamluk_army
+			}
+			start_war = {
+				casus_belli = oumma_v07_mamluk_revolt_war
+				target = root
+			}
+			trigger_event = oumma_mam.0005
+		}
+		trigger_event = oumma_mam.0006
+		%s
+	}
+}
+""" % (branches, log("mamluk_coup"), log("mamluk_revolt")))
 
     put("common/opinion_modifiers/oumma_v07_opinions.txt", HEAD + """
 oumma_v07_mamluk_bond_opinion = {
 	opinion = 40
 }
+
+oumma_v07_mamluk_paid_opinion = {
+	opinion = 25
+	decaying = yes
+	years = 10
+}
+
+oumma_v07_mamluk_purge_opinion = {
+	opinion = -30
+	decaying = yes
+	years = 10
+}
 """)
     L.add("oumma_v07_mamluk_bond_opinion", "A formé ce mamelouk", "Trained this mamluk")
+    L.add("oumma_v07_mamluk_paid_opinion", "A payé notre loyauté", "Paid for our loyalty")
+    L.add("oumma_v07_mamluk_purge_opinion", "A purgé nos frères mamelouks", "Purged our mamluk brothers")
 
     modifier("oumma_v07_mamluk_sultan_modifier", "\ticon = martial_positive\n\tmartial = 2\n\tlevy_size = 0.1\n\tgeneral_opinion = -10\n",
              ("Sultan mamelouk", "Esclave hier, maître aujourd'hui : l'armée vous a porté au pouvoir, la noblesse ne vous le pardonne pas."),
              ("Mamluk Sultan", "A slave yesterday, a master today: the army raised you to power, and the nobility will not forgive it."))
+    modifier("oumma_v07_atabeg_ward_modifier", "\ticon = prestige_negative\n\tdomain_tax_mult = -0.2\n\tmonthly_prestige_gain_mult = -0.2\n\tlevy_size = -0.1\n",
+             ("Sous la tutelle d'un atabeg", "Un régent mamelouk gouverne en votre nom : une part de vos revenus et de vos troupes passe par ses mains."),
+             ("Under an Atabeg's Tutelage", "A mamluk regent governs in your name: part of your income and your troops pass through his hands."))
+    modifier("oumma_v07_atabeg_modifier", "\ticon = martial_positive\n\tmartial = 2\n\tprowess = 2\n\tmonthly_prestige = 1\n",
+             ("Atabeg", "Régent mamelouk du jeune souverain, maître de l'armée et de la citadelle."),
+             ("Atabeg", "Mamluk regent of the young ruler, master of the army and the citadel."))
 
     decision("oumma_v07_buy_mamluk_boys_decision", """	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
 	decision_group_type = oumma
@@ -911,8 +1038,8 @@ oumma_v07_mamluk_bond_opinion = {
         ("Duc ou plus, marché aux mamelouks ouvert.", "Duke or above, with the mamluk market open."),
         ("Les acheter", "Buy them"))
     L.add("oumma_v07_buy_mamluk_boys_decision_effect_tt",
-          "#V 3#! garçons turcs, kiptchaks, coumans, alains ou géorgiens rejoignent votre cour. Chaque année ils gagnent #V +1#! en prouesse ou en martial. À 16 ans ils deviennent #V Mamelouk d'origine#! et vous sont très attachés. Attention : à votre mort, des mamelouks puissants peuvent renverser votre héritier.",
-          "#V 3#! Turkic, Kipchak, Cuman, Alan or Georgian boys join your court. Each year they gain #V +1#! prowess or martial. At 16 they become #V Mamluk Born#! and are deeply attached to you. Beware: at your death, powerful mamluks may overthrow your heir.")
+          "#V 3#! garçons turcs, kiptchaks, coumans, alains ou géorgiens rejoignent votre cour. Chaque année ils gagnent #V +1#! en prouesse ou en martial. À 16 ans ils deviennent #V Mamelouk d'origine#! et vous sont très attachés. Attention : à votre mort, des mamelouks puissants peuvent se soulever contre votre héritier, qui pourra les acheter, les purger, accepter un régent ou les combattre.",
+          "#V 3#! Turkic, Kipchak, Cuman, Alan or Georgian boys join your court. Each year they gain #V +1#! prowess or martial. At 16 they become #V Mamluk Born#! and are deeply attached to you. Beware: at your death, powerful mamluks may rise against your heir, who can buy them, purge them, accept a regent or fight them.")
 
     put("events/oumma_v07_mamluk_events.txt", """namespace = oumma_mam
 
@@ -958,7 +1085,127 @@ oumma_mam.0003 = {
 	right_portrait = { character = scope:oumma_v07_usurper animation = personality_bold }
 	option = { name = oumma_mam.0003.a }
 }
-""")
+
+# 0.8.4 : l'héritier est prévenu et choisit. root = héritier, scope:oumma_v07_usurper = chef des mamelouks.
+oumma_mam.0004 = {
+	type = character_event
+	title = oumma_mam.0004.t
+	desc = oumma_mam.0004.desc
+	theme = war
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:oumma_v07_usurper animation = scheme }
+	trigger = {
+		exists = scope:oumma_v07_usurper
+		scope:oumma_v07_usurper = {
+			is_alive = yes
+			is_imprisoned = no
+			employer ?= root
+		}
+	}
+
+	# Acheter leur loyauté
+	option = {
+		name = oumma_mam.0004.a
+		trigger = { gold >= oumma_v07_coup_bribe_cost }
+		remove_short_term_gold = oumma_v07_coup_bribe_cost
+		every_courtier = {
+			limit = { oumma_v07_coup_candidate_trigger = yes }
+			add_opinion = { target = root modifier = oumma_v07_mamluk_paid_opinion }
+		}
+		scope:oumma_v07_usurper = { add_gold = 50 }
+		custom_tooltip = oumma_mam.0004.a.tt
+		hidden_effect = { %s }
+		ai_chance = {
+			base = 50
+			modifier = { add = 20 ai_greed < 0 }
+		}
+	}
+
+	# Les purger
+	option = {
+		name = oumma_mam.0004.b
+		custom_tooltip = oumma_mam.0004.b.tt
+		random_list = {
+			0 = {
+				modifier = { add = oumma_v07_purge_chance }
+				desc = oumma_mam.0004.b.success
+				show_chance = yes
+				imprison = { target = scope:oumma_v07_usurper type = dungeon }
+				add_dread = 15
+				every_courtier = {
+					limit = {
+						oumma_v07_coup_candidate_trigger = yes
+						NOT = { this = scope:oumma_v07_usurper }
+					}
+					add_opinion = { target = root modifier = oumma_v07_mamluk_purge_opinion }
+				}
+			}
+			100 = {
+				modifier = { add = oumma_v07_purge_fail_chance }
+				desc = oumma_mam.0004.b.failure
+				show_chance = yes
+				oumma_v07_mamluk_revolt_effect = yes
+			}
+		}
+		hidden_effect = { %s }
+		ai_chance = {
+			base = 20
+			modifier = { add = 30 ai_boldness >= 25 }
+			modifier = { add = 20 ai_vengefulness >= 25 }
+		}
+	}
+
+	# Accepter un atabeg
+	option = {
+		name = oumma_mam.0004.c
+		add_character_modifier = { modifier = oumma_v07_atabeg_ward_modifier years = 10 }
+		scope:oumma_v07_usurper = {
+			add_gold = 100
+			add_prestige = 150
+			add_character_modifier = { modifier = oumma_v07_atabeg_modifier years = 10 }
+			add_opinion = { target = root modifier = oumma_v07_mamluk_paid_opinion }
+		}
+		hidden_effect = { %s }
+		ai_chance = {
+			base = 20
+			modifier = { add = 40 age < 16 }
+			modifier = { add = 20 martial < 8 }
+			modifier = { add = 20 ai_boldness < 0 }
+		}
+	}
+
+	# Refuser
+	option = {
+		name = oumma_mam.0004.d
+		custom_tooltip = oumma_mam.0004.d.tt
+		oumma_v07_mamluk_revolt_effect = yes
+		ai_chance = {
+			base = 5
+			modifier = { add = 20 ai_boldness >= 50 }
+		}
+	}
+}
+
+oumma_mam.0005 = {
+	type = character_event
+	title = oumma_mam.0005.t
+	desc = oumma_mam.0005.desc
+	theme = war
+	left_portrait = { character = root animation = personality_bold }
+	right_portrait = { character = scope:oumma_v07_deposed animation = anger }
+	option = { name = oumma_mam.0005.a }
+}
+
+oumma_mam.0006 = {
+	type = character_event
+	title = oumma_mam.0006.t
+	desc = oumma_mam.0006.desc
+	theme = war
+	left_portrait = { character = root animation = anger }
+	right_portrait = { character = scope:oumma_v07_usurper animation = personality_bold }
+	option = { name = oumma_mam.0006.a }
+}
+""" % (log("mamluk_bribe"), log("mamluk_purge"), log("mamluk_atabeg")))
     for k, fr, en in [
         ("oumma_mam.0002.t", "Le coup des mamelouks", "The Mamluk Coup"),
         ("oumma_mam.0002.desc", "Le vieux maître est mort. Ses mamelouks se sont tournés vers vous : vous êtes le plus fort d'entre eux. Avant l'aube, la citadelle était à vous, et [oumma_v07_deposed.GetTitledFirstName] fuyait.",
@@ -968,6 +1215,140 @@ oumma_mam.0003 = {
         ("oumma_mam.0003.desc", "Le corps de votre prédécesseur était à peine froid que ses mamelouks ont pris la citadelle. [oumma_v07_usurper.GetTitledFirstName] tient votre capitale et votre titre principal. Il vous reste vos prétentions.",
          "Your predecessor's body was barely cold when his mamluks seized the citadel. [oumma_v07_usurper.GetTitledFirstName] holds your capital and your primary title. You still have your claims."),
         ("oumma_mam.0003.a", "Je reprendrai ce qui est à moi.", "I will take back what is mine."),
+        ("oumma_mam.0004.t", "Les mamelouks s'agitent", "The Mamluks Stir"),
+        ("oumma_mam.0004.desc", "Votre prédécesseur est mort, et ses mamelouks ne vous doivent rien. Un fidèle vous prévient : [oumma_v07_usurper.GetTitledFirstName], le plus fort d'entre eux, rassemble ses frères d'armes et parle de prendre la citadelle. Il faut agir avant qu'ils ne le fassent.",
+         "Your predecessor is dead, and his mamluks owe you nothing. A loyal servant warns you: [oumma_v07_usurper.GetTitledFirstName], the strongest of them, is gathering his brothers in arms and talks of seizing the citadel. You must act before they do."),
+        ("oumma_mam.0004.a", "Acheter leur loyauté.", "Buy their loyalty."),
+        ("oumma_mam.0004.a.tt", "Les mamelouks restent à votre service et vous en sont reconnaissants.", "The mamluks stay in your service and are grateful to you."),
+        ("oumma_mam.0004.b", "Les faire arrêter avant qu'ils ne frappent.", "Arrest them before they strike."),
+        ("oumma_mam.0004.b.tt", "Vos chances dépendent de votre #V martial#! et de votre #V intrigue#!, face au martial de leur chef.", "Your odds depend on your #V martial#! and #V intrigue#!, against their leader's martial."),
+        ("oumma_mam.0004.b.success", "Le chef est jeté au cachot, les autres mamelouks vous craignent et vous en veulent.", "Their leader is thrown in the dungeon; the other mamluks fear and resent you."),
+        ("oumma_mam.0004.b.failure", "Prévenus, les mamelouks se soulèvent : ils prennent votre capitale et vous font la guerre.", "Forewarned, the mamluks rise: they seize your capital and wage war on you."),
+        ("oumma_mam.0004.c", "Le nommer atabeg, régent à mes côtés.", "Name him atabeg, regent at my side."),
+        ("oumma_mam.0004.d", "Qu'ils viennent, s'ils l'osent !", "Let them come, if they dare!"),
+        ("oumma_mam.0004.d.tt", "Les mamelouks se soulèvent : ils prennent votre capitale et vous font la guerre. Vainquez-les pour la reprendre ; s'ils gagnent, ils prennent votre titre principal.",
+         "The mamluks rise: they seize your capital and wage war on you. Defeat them to take it back; if they win, they take your primary title."),
+        ("oumma_mam.0005.t", "La révolte des mamelouks", "The Mamluk Revolt"),
+        ("oumma_mam.0005.desc", "[oumma_v07_deposed.GetTitledFirstName] a refusé de nous entendre. Vos frères mamelouks vous ont suivi : la citadelle est à vous, l'armée aussi. Il reste à gagner la guerre pour prendre le reste.",
+         "[oumma_v07_deposed.GetTitledFirstName] would not listen. Your mamluk brothers followed you: the citadel is yours, and so is the army. Now win the war to take the rest."),
+        ("oumma_mam.0005.a", "L'épée ne connaît pas de naissance.", "The sword knows no birth."),
+        ("oumma_mam.0006.t", "Les mamelouks se soulèvent", "The Mamluks Rise"),
+        ("oumma_mam.0006.desc", "[oumma_v07_usurper.GetTitledFirstName] et ses mamelouks ont pris la citadelle et votre capitale. Leur armée marche contre vous. Battez-les et la capitale vous reviendra, avec leur chef dans vos cachots ; perdez, et ils prendront votre titre principal.",
+         "[oumma_v07_usurper.GetTitledFirstName] and his mamluks have seized the citadel and your capital. Their army marches against you. Defeat them and the capital returns to you, with their leader in your dungeon; lose, and they take your primary title."),
+        ("oumma_mam.0006.a", "Aux armes !", "To arms!"),
+        ("oumma_v07_mamluk_army", "Armée mamelouke", "Mamluk Army"),
+    ]:
+        L.add(k, fr, en)
+
+    # 0.8.4 : guerre de la révolte mamelouke (lancée par script, jamais déclarable)
+    put("common/casus_belli_types/oumma_v07_mamluk_casus_belli.txt", """
+# Attaquant = chef mamelouk devenu indépendant avec la capitale ; défenseur = l'héritier.
+# Variables sur l'attaquant : oumma_v07_revolt_title (titre principal visé), oumma_v07_revolt_county (capitale prise).
+oumma_v07_mamluk_revolt_war = {
+	icon = independence_faction_war
+	group = event
+	allow_hostages = no
+	target_titles = none
+	ignore_effect = change_title_holder
+	allowed_for_character = { always = yes }
+	allowed_against_character = { always = yes }
+	valid_to_start = { always = no }
+	should_invalidate = {
+		scope:attacker = { NOT = { has_variable = oumma_v07_revolt_county } }
+	}
+	on_invalidated_desc = oumma_v07_mamluk_revolt_war_invalidated
+
+	cost = {}
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = oumma_v07_mamluk_revolt_war_victory_desc
+	on_victory = {
+		on_victory_effect = yes
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		scope:attacker.var:oumma_v07_revolt_title = {
+			if = {
+				limit = {
+					tier > tier_county
+					holder ?= scope:defender
+				}
+				change_title_holder_include_vassals = { holder = scope:attacker change = scope:change }
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		scope:attacker = {
+			add_prestige = 300
+			remove_variable = oumma_v07_revolt_title
+			remove_variable = oumma_v07_revolt_county
+		}
+		%s
+	}
+
+	on_white_peace_desc = oumma_v07_mamluk_revolt_war_white_peace_desc
+	on_white_peace = {
+		on_white_peace_effect = yes
+		scope:attacker = {
+			remove_variable = oumma_v07_revolt_title
+			remove_variable = oumma_v07_revolt_county
+		}
+	}
+
+	on_defeat_desc = oumma_v07_mamluk_revolt_war_defeat_desc
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+		scope:attacker.var:oumma_v07_revolt_county = { save_scope_as = oumma_v07_revolt_county }
+		scope:attacker = {
+			remove_variable = oumma_v07_revolt_title
+			remove_variable = oumma_v07_revolt_county
+			hard_imprison_character_effect = {
+				TARGET = this
+				IMPRISONER = scope:defender
+			}
+		}
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+		}
+		scope:oumma_v07_revolt_county = {
+			if = {
+				limit = { holder ?= scope:attacker }
+				change_title_holder = { holder = scope:defender change = scope:change take_baronies = yes }
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		%s
+	}
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = invalidate
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = no
+	defender_allies_inherit = yes
+
+	war_name = "OUMMA_V07_MAMLUK_REVOLT_WAR_NAME"
+	war_name_base = "OUMMA_V07_MAMLUK_REVOLT_WAR_NAME_BASE"
+	cb_name = "OUMMA_V07_MAMLUK_REVOLT_WAR_NAME"
+	interface_priority = 80
+	attacker_wargoal_percentage = 0.8
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+}
+""" % (log("mamluk_revolt_won"), log("mamluk_revolt_lost")))
+    for k, fr, en in [
+        ("oumma_v07_mamluk_revolt_war", "Révolte des mamelouks", "Mamluk Revolt"),
+        ("oumma_v07_mamluk_revolt_war_desc", "Les mamelouks du défunt souverain se sont soulevés contre son héritier.", "The late ruler's mamluks have risen against his heir."),
+        ("OUMMA_V07_MAMLUK_REVOLT_WAR_NAME", "$oumma_v07_mamluk_revolt_war$", "$oumma_v07_mamluk_revolt_war$"),
+        ("OUMMA_V07_MAMLUK_REVOLT_WAR_NAME_BASE", "$oumma_v07_mamluk_revolt_war$", "$oumma_v07_mamluk_revolt_war$"),
+        ("oumma_v07_mamluk_revolt_war_invalidated", "La révolte des mamelouks a pris fin.", "The mamluk revolt has ended."),
+        ("oumma_v07_mamluk_revolt_war_victory_desc", "Les mamelouks prennent le titre principal de l'héritier et ses vassaux.", "The mamluks take the heir's primary title and its vassals."),
+        ("oumma_v07_mamluk_revolt_war_white_peace_desc", "Le chef mamelouk garde la capitale qu'il a prise.", "The mamluk leader keeps the capital he seized."),
+        ("oumma_v07_mamluk_revolt_war_defeat_desc", "La capitale revient à l'héritier et le chef mamelouk est jeté en prison.", "The capital returns to the heir and the mamluk leader is imprisoned."),
     ]:
         L.add(k, fr, en)
 

@@ -244,7 +244,8 @@ oumma_v07_try_coup_effect = {
 	}
 	if = {
 		limit = { exists = scope:oumma_v07_usurper }
-		oumma_v07_mamluk_coup_effect = yes
+		# 0.8.4 : l'héritier est d'abord prévenu et choisit (oumma_mam.0004)
+		trigger_event = oumma_mam.0004
 	}
 }
 
@@ -282,6 +283,71 @@ oumma_v07_mamluk_coup_effect = {
 	}
 	trigger_event = oumma_mam.0003
 	if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=mamluk_coup" debug_log_scopes = yes }
+}
+
+# 0.8.4 : révolte armée. root = héritier, scope:oumma_v07_usurper = chef des mamelouks.
+# Un seul comté : l'ancien coup immédiat (pas de guerre possible sans terre).
+oumma_v07_mamluk_revolt_effect = {
+	if = {
+		limit = {
+			NOT = { any_held_title = { tier = tier_county count >= 2 } }
+		}
+		oumma_v07_mamluk_coup_effect = yes
+	}
+	else = {
+		save_scope_as = oumma_v07_deposed
+		capital_county = { save_scope_as = oumma_v07_coup_county }
+		primary_title = { save_scope_as = oumma_v07_coup_title }
+		save_scope_value_as = { name = oumma_v07_revolt_levies value = oumma_v07_revolt_levies }
+		save_scope_value_as = { name = oumma_v07_revolt_heavy value = oumma_v07_revolt_heavy }
+		save_scope_value_as = { name = oumma_v07_revolt_light value = oumma_v07_revolt_light }
+		scope:oumma_v07_usurper = {
+			if = {
+				limit = { is_lowborn = yes }
+				create_dynasty = { spread_to_descendants = yes }
+			}
+		}
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		scope:oumma_v07_coup_county = {
+			change_title_holder = { holder = scope:oumma_v07_usurper change = scope:change take_baronies = yes }
+		}
+		resolve_title_and_vassal_change = scope:change
+		if = {
+			limit = { scope:oumma_v07_usurper = { is_independent_ruler = no } }
+			create_title_and_vassal_change = {
+				type = independency
+				save_scope_as = change
+			}
+			scope:oumma_v07_usurper = {
+				becomes_independent = { change = scope:change }
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+		scope:oumma_v07_usurper = {
+			set_variable = { name = oumma_v07_revolt_title value = scope:oumma_v07_coup_title }
+			set_variable = { name = oumma_v07_revolt_county value = scope:oumma_v07_coup_county }
+			add_gold = 100
+			add_character_modifier = { modifier = oumma_v07_mamluk_sultan_modifier years = 10 }
+			spawn_army = {
+				levies = scope:oumma_v07_revolt_levies
+				men_at_arms = { type = armored_horsemen men = scope:oumma_v07_revolt_heavy }
+				men_at_arms = { type = light_horsemen men = scope:oumma_v07_revolt_light }
+				location = scope:oumma_v07_coup_county.title_province
+				name = oumma_v07_mamluk_army
+			}
+			start_war = {
+				casus_belli = oumma_v07_mamluk_revolt_war
+				target = root
+			}
+			trigger_event = oumma_mam.0005
+		}
+		trigger_event = oumma_mam.0006
+		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=mamluk_revolt" debug_log_scopes = yes }
+	}
 }
 
 ############################
