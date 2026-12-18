@@ -89,3 +89,127 @@ oumma_v07_debug_piety_decision = {
 	ai_will_do = { base = 0 }
 }
 
+oumma_v08_debug_prepare_all_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 80
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		add_gold = 5000
+		add_piety = 2000
+		add_prestige = 2000
+		oumma_change_rayonnement_effect = { VALUE = 60 }
+		set_variable = { name = oumma_mamluk_market value = yes }
+		add_oumma_din_lifestyle_perk_points = 9
+		culture = { join_era = culture_era_early_medieval join_era = culture_era_high_medieval }
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_v08_debug_yearly_now_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 80
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		oumma_v07_ulema_yearly_effect = yes
+		oumma_v07_mamluk_training_effect = yes
+		oumma_v07_caliphate_yearly_effect = yes
+		every_county = {
+			limit = { has_variable = oumma_dhimmi_share }
+			oumma_v07_dhimmi_yearly_effect = yes
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_v08_debug_win_war_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 80
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		every_character_war = {
+			if = {
+				limit = { primary_attacker = root }
+				end_war = attacker
+			}
+			else_if = {
+				limit = { primary_defender = root }
+				end_war = defender
+			}
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_v08_debug_lose_war_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 80
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		every_character_war = {
+			if = {
+				limit = { primary_attacker = root }
+				end_war = defender
+			}
+			else_if = {
+				limit = { primary_defender = root }
+				end_war = attacker
+			}
+		}
+	}
+	ai_will_do = { base = 0 }
+}
+
+oumma_v08_debug_mamluk_revolt_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma_debug
+	sort_order = 80
+	ai_check_interval = 0
+	is_shown = {
+		debug_only = yes
+		is_ai = no
+	}
+	is_valid = { always = yes }
+	effect = {
+		if = {
+			limit = { NOT = { any_courtier = { oumma_v07_coup_candidate_trigger = yes } } }
+			create_character = {
+				employer = root
+				age = 25
+				gender_female_chance = 0
+				faith = root.faith
+				culture = culture:kipchak
+				dynasty = none
+				martial = 14
+				prowess = 14
+				trait = oumma_mamluk_origin
+			}
+		}
+		oumma_v07_try_coup_effect = yes
+	}
+	ai_will_do = { base = 0 }
+}
+

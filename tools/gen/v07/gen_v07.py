@@ -2319,6 +2319,27 @@ oumma_v07_yearly_playable = {
          "add_piety = 1000\n\t\tadd_prestige = 1000\n\t\tadd_gold = 500",
          ("Test : 1000 piété, 1000 prestige, 500 or", "Pour tester l'investiture, le protecteur et l'anti-calife."),
          ("Test: 1000 piety, 1000 prestige, 500 gold", "To test investiture, protector and anti-caliph.")),
+        # 0.8.4 : préparation des tests (demande de Malek)
+        ("oumma_v08_debug_prepare_all_decision",
+         "add_gold = 5000\n\t\tadd_piety = 2000\n\t\tadd_prestige = 2000\n\t\toumma_change_rayonnement_effect = { VALUE = 60 }\n\t\tset_variable = { name = oumma_mamluk_market value = yes }\n\t\tadd_oumma_din_lifestyle_perk_points = 9\n\t\tculture = { join_era = culture_era_early_medieval join_era = culture_era_high_medieval }",
+         ("Test : tout préparer", "5000 or, 2000 piété, 2000 prestige, 60 de rayonnement, marché aux mamelouks ouvert, 9 points Dîn, et votre culture passe au Haut Moyen Âge (château III et madrasa III constructibles)."),
+         ("Test: prepare everything", "5000 gold, 2000 piety, 2000 prestige, 60 influence, mamluk market open, 9 Din perk points, and your culture enters the High Medieval era (castle III and madrasa III can be built).")),
+        ("oumma_v08_debug_yearly_now_decision",
+         "oumma_v07_ulema_yearly_effect = yes\n\t\toumma_v07_mamluk_training_effect = yes\n\t\toumma_v07_caliphate_yearly_effect = yes\n\t\tevery_county = {\n\t\t\tlimit = { has_variable = oumma_dhimmi_share }\n\t\t\toumma_v07_dhimmi_yearly_effect = yes\n\t\t}",
+         ("Test : bilan annuel maintenant", "Lance tout de suite le bilan annuel : oulémas, formation des mamelouks, califat et communautés protégées."),
+         ("Test: yearly review now", "Runs the yearly review at once: ulema, mamluk training, caliphate and protected communities.")),
+        ("oumma_v08_debug_win_war_decision",
+         "every_character_war = {\n\t\t\tif = {\n\t\t\t\tlimit = { primary_attacker = root }\n\t\t\t\tend_war = attacker\n\t\t\t}\n\t\t\telse_if = {\n\t\t\t\tlimit = { primary_defender = root }\n\t\t\t\tend_war = defender\n\t\t\t}\n\t\t}",
+         ("Test : gagner mes guerres", "Toutes les guerres que vous menez s'achèvent sur votre victoire."),
+         ("Test: win my wars", "Every war you lead ends in your victory.")),
+        ("oumma_v08_debug_lose_war_decision",
+         "every_character_war = {\n\t\t\tif = {\n\t\t\t\tlimit = { primary_attacker = root }\n\t\t\t\tend_war = defender\n\t\t\t}\n\t\t\telse_if = {\n\t\t\t\tlimit = { primary_defender = root }\n\t\t\t\tend_war = attacker\n\t\t\t}\n\t\t}",
+         ("Test : perdre mes guerres", "Toutes les guerres que vous menez s'achèvent sur votre défaite."),
+         ("Test: lose my wars", "Every war you lead ends in your defeat.")),
+        ("oumma_v08_debug_mamluk_revolt_decision",
+         "if = {\n\t\t\tlimit = { NOT = { any_courtier = { oumma_v07_coup_candidate_trigger = yes } } }\n\t\t\tcreate_character = {\n\t\t\t\temployer = root\n\t\t\t\tage = 25\n\t\t\t\tgender_female_chance = 0\n\t\t\t\tfaith = root.faith\n\t\t\t\tculture = culture:kipchak\n\t\t\t\tdynasty = none\n\t\t\t\tmartial = 14\n\t\t\t\tprowess = 14\n\t\t\t\ttrait = oumma_mamluk_origin\n\t\t\t}\n\t\t}\n\t\toumma_v07_try_coup_effect = yes",
+         ("Test : les mamelouks s'agitent", "Crée un mamelouk adulte si besoin, puis vous envoie l'avertissement du coup (acheter, purger, atabeg, refuser)."),
+         ("Test: the mamluks stir", "Creates an adult mamluk if needed, then sends you the coup warning (buy, purge, atabeg, refuse).")),
     ]:
         dbg.append("""%s = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
