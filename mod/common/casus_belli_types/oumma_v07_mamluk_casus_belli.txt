@@ -10,6 +10,7 @@ oumma_v07_mamluk_revolt_war = {
 	ignore_effect = change_title_holder
 	allowed_for_character = { always = yes }
 	allowed_against_character = { always = yes }
+	target_top_liege_if_outside_realm = no
 	valid_to_start = { always = no }
 	should_invalidate = {
 		scope:attacker = { NOT = { has_variable = oumma_v07_revolt_county } }
