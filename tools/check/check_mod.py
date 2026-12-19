@@ -128,7 +128,8 @@ def main():
                    "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
                    "common/buildings", "common/districts", "common/traits",
                    "common/lifestyles", "common/focuses", "common/lifestyle_perks", "common/secret_types",
-                   "common/opinion_modifiers", "common/casus_belli_types"]:
+                   "common/opinion_modifiers", "common/casus_belli_types",
+                   "common/character_interactions", "common/scripted_relations"]:
         mod_defs |= toplevel_names(files(folder))
     for p in files("common/lifestyle_perks"):
         mod_defs |= set(re.findall(r"tree = (\w+)", read(p)))
@@ -177,7 +178,13 @@ def main():
         province_filter province_filter_target pulse_actions rules scripted_animation tags texture travel_host
         ui_predicted_cost wait_time_before_start weight window_characters decaying
     """.split())
-    known = eng | vanilla_defs | mod_defs | structural
+    # Noms engendrés par le moteur pour les définitions du mod (comme add_wanderer_lifestyle_perk_points, has_relation_friend)
+    generated = set()
+    for ls in toplevel_names(files("common/lifestyles")):
+        generated |= {f"add_{ls}_perk_points", f"add_{ls}_xp"}
+    for rel in toplevel_names(files("common/scripted_relations")):
+        generated |= {f"has_relation_{rel}", f"set_relation_{rel}", f"remove_relation_{rel}"}
+    known = eng | vanilla_defs | mod_defs | structural | generated
     # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement
     ignore_re = re.compile(r"^([A-Z][A-Z0-9_]*$|oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|situation_sub_region:|struggle:|\$|\d)")
     unknown = {}
@@ -203,16 +210,32 @@ def main():
     all_mod = "\n".join(strip_comments(read(p)) for p in txt)
     mod_defs |= set(re.findall(r"save_(?:temporary_)?scope_as\s*=\s*(\w+)", all_mod))
     mod_defs |= set(re.findall(r"add_to_(?:temporary_)?list\s*=\s*(\w+)", all_mod))
-    mod_defs |= set(re.findall(r"^\t(oumma_\w+) = \{", read(os.path.join(MOD, "common/game_rules/oumma_rules.txt")), re.M))
+    # L06 : options de toutes les règles du mod, listes de variables, portées sauvegardées par paramètre de macro
+    # (SAVE = …) ou par scripted_gui (saved_scopes = { … })
+    rule_files = [f for f in files("common/game_rules") if not f.endswith("00_game_rules.txt")]
+    for f in rule_files:
+        mod_defs |= set(re.findall(r"^\t(oumma_\w+) = \{", read(f), re.M))
+    mod_defs |= set(re.findall(r"\bSAVE\s*=\s*(oumma_\w+)", all_mod))
+    for grp in re.findall(r"saved_scopes\s*=\s*\{([^}]*)\}", all_mod):
+        mod_defs |= set(grp.split())
+    # Textes passés par paramètre (TITLE = clé de toast) : définis par la localisation, contrôlés en 4.
+    title_params = set(re.findall(r"\bTITLE\s*=\s*(oumma_\w+)", all_mod))
+    mod_defs |= title_params
     for ev in set(re.findall(r"trigger_event\s*=\s*(?:\{\s*id\s*=\s*)?([\w]+\.\d+)", all_mod)) | set(re.findall(r"^\s+(oumma_\w+\.\d+)\s*(?:#.*)?$", all_mod, re.M)):
         if ev not in ev_defs:
             errors.append(f"événement appelé mais non défini : {ev}")
-    for ref in set(re.findall(r"\b(oumma_[a-z0-9_]+)\b", all_mod)):
+    # Noms composés par paramètre (oumma_l03_mv_service_$CATALYST$_effect) : au moins une définition doit correspondre
+    # (les variables composées, oumma_l05_otr_$K$, n'ont pas de définition et ne sont pas contrôlées ici)
+    for comp in set(re.findall(r"\b(oumma_\w*?\$[\w$]+_(?:effect|trigger|modifier|value))\b", all_mod)):
+        pat = re.compile("^" + re.sub(r"\\\$\w+\\\$", r"\\w+", re.escape(comp)) + "$")
+        if not any(pat.match(d) for d in mod_defs):
+            errors.append(f"nom composé sans définition correspondante : {comp}")
+    for ref in set(re.findall(r"\b(oumma_[a-z0-9_]+)\b(?!\$)", all_mod)):
         if ref in mod_defs or ref.startswith(("oumma_phase_", "oumma_front_", "oumma_group_", "oumma_set_", "oumma_param_",
                                               "oumma_region_", "oumma_catalyst_", "oumma_rule_", "oumma_chronicle_")):
             continue
         # variables et listes
-        if re.search(r"(name\s*=\s*|var:|global_var:|has_variable\s*=\s*|has_global_variable\s*=\s*|remove_variable\s*=\s*|remove_global_variable\s*=\s*)" + ref + r"\b", all_mod):
+        if re.search(r"(name\s*=\s*|variable\s*=\s*|has_variable_list\s*=\s*|var:|global_var:|has_variable\s*=\s*|has_global_variable\s*=\s*|remove_variable\s*=\s*|remove_global_variable\s*=\s*)" + ref + r"\b", all_mod):
             continue
         if ref in ("oumma_situation", "oumma_debug"):
             continue
@@ -241,9 +264,12 @@ def main():
         needed |= {c, c + "_desc"}
     for r in defs_by_folder("common/game_rules"):
         needed.add("rule_" + r)
-    rules_txt = read(os.path.join(MOD, "common/game_rules/oumma_rules.txt"))
-    for s in re.findall(r"^\t(oumma_\w+) = \{", rules_txt, re.M):
-        needed |= {"setting_" + s, "setting_" + s + "_desc"}
+    for f in rule_files:
+        for s in re.findall(r"^\t(oumma_\w+) = \{", read(f), re.M):
+            needed |= {"setting_" + s, "setting_" + s + "_desc"}
+    for ci in defs_by_folder("common/character_interactions"):
+        needed |= {ci}
+    needed |= title_params
     for cp in defs_by_folder("common/court_positions/types"):
         needed |= {cp, cp + "_desc"}
     for maa in defs_by_folder("common/men_at_arms_types"):

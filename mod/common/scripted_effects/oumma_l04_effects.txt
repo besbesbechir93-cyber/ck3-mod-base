@@ -478,6 +478,9 @@ oumma_l04_front_consequences_effect = {
 	}
 	# Risque : administration en déficit chronique, un comté déjà mal tenu tombe
 	# dans la corruption Vanilla (effet et garde de 00_county_corruption_*).
+	# L06 : même chemin que realm_maintenance.0003 (effet « faible contrôle »,
+	# seul appelé par Vanilla 1.21.2 ; add_random_county_corruption_modifier_effect
+	# n'a aucun appelant Vanilla).
 	if = {
 		limit = {
 			oumma_l04_tier_is_trigger = { D = adm N = -2 }
@@ -495,7 +498,8 @@ oumma_l04_front_consequences_effect = {
 				holder.top_liege = { oumma_is_muslim_trigger = yes }
 				is_valid_for_county_corruption_trigger = yes
 			}
-			add_random_county_corruption_modifier_effect = yes
+			set_variable = { name = corruption_event_happening days = 1 }
+			add_random_county_corruption_low_control_effect = yes
 		}
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
