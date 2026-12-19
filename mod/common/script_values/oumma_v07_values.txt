@@ -82,6 +82,47 @@ oumma_v07_coup_chance = {
 	max = 60
 }
 
+# 0.8.4 : prix de la loyauté des mamelouks (scope : héritier)
+oumma_v07_coup_bribe_cost = {
+	value = oumma_v07_mamluk_count
+	multiply = 50
+	min = 100
+}
+
+# 0.8.4 : chance de réussir la purge (scope : héritier)
+oumma_v07_purge_chance = {
+	value = 50
+	add = martial
+	add = intrigue
+	subtract = scope:oumma_v07_usurper.martial
+	min = 20
+	max = 85
+}
+oumma_v07_purge_fail_chance = {
+	value = oumma_v07_purge_chance
+	multiply = -1
+}
+
+# 0.8.4 : armée de la révolte (scope : héritier, avant le départ des mamelouks)
+oumma_v07_revolt_levies = {
+	value = oumma_v07_mamluk_count
+	multiply = 150
+	add = 300
+	max = 2000
+}
+oumma_v07_revolt_heavy = {
+	value = oumma_v07_mamluk_count
+	multiply = 20
+	min = 20
+	max = 200
+}
+oumma_v07_revolt_light = {
+	value = oumma_v07_mamluk_count
+	multiply = 30
+	min = 30
+	max = 300
+}
+
 ############################
 # Communautés protégées (DHI-02), scope : comté
 ############################
@@ -115,4 +156,28 @@ oumma_v07_madhhab_cost = {
 	value = 50
 	divide = oumma_link_school_speed_mult
 	round = yes
+}
+
+# 0.8.5 : puissance d'un membre dans son mouvement (tri, chef, affichage)
+oumma_v08_mv_power = {
+	value = 0
+	add = {
+		value = realm_size
+		desc = OUMMA_V08_POWER_REALM
+	}
+	add = {
+		value = highest_held_title_tier
+		multiply = 10
+		desc = OUMMA_V08_POWER_TIER
+	}
+	add = {
+		value = prestige_level
+		multiply = 5
+		desc = OUMMA_V08_POWER_PRESTIGE
+	}
+	add = {
+		value = piety_level
+		multiply = 5
+		desc = OUMMA_V08_POWER_PIETY
+	}
 }

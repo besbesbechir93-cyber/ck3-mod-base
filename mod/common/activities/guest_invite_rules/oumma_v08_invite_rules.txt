@@ -60,6 +60,22 @@ activity_invite_rule_oumma_belligerents = {
 				in_diplomatic_range = root
 			}
 			add_to_list = characters
+			# 0.8.4 : son envoyé (chancelier, sinon héritier, sinon conjoint) est invité aussi
+			if = {
+				limit = { cp:councillor_chancellor ?= { oumma_v08_sulh_envoy_ok_trigger = yes } }
+				cp:councillor_chancellor = { add_to_list = characters }
+			}
+			else_if = {
+				limit = { primary_heir ?= { oumma_v08_sulh_envoy_ok_trigger = yes } }
+				primary_heir = { add_to_list = characters }
+			}
+			else_if = {
+				limit = { any_spouse = { oumma_v08_sulh_envoy_ok_trigger = yes } }
+				random_spouse = {
+					limit = { oumma_v08_sulh_envoy_ok_trigger = yes }
+					add_to_list = characters
+				}
+			}
 		}
 	}
 }

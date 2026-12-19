@@ -23,7 +23,7 @@ from loc import Loc, write_loc  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MOD = ROOT / "mod"
-V = "0.8.0"
+V = "0.8.4"
 HEAD = "# FICHIER GÉNÉRÉ par tools/gen/v08/gen_v08.py : ne pas modifier à la main.\n"
 NS = "oumma_act"
 L = Loc()
@@ -94,7 +94,7 @@ WINDOW_CHARACTERS = """	window_characters = {
 				}
 			}
 			scripted_animation = {
-				animation = { %(host_anim)s }
+				animation = %(host_anim)s
 			}
 		}
 		travel_host = {
@@ -119,7 +119,7 @@ WINDOW_CHARACTERS = """	window_characters = {
 				}
 			}
 			scripted_animation = {
-				animation = { %(guest_anim)s }
+				animation = %(guest_anim)s
 			}
 		}
 	}
@@ -282,8 +282,24 @@ def shared():
 				in_diplomatic_range = root
 			}
 			add_to_list = characters
+			# 0.8.4 : son envoyé (chancelier, sinon héritier, sinon conjoint) est invité aussi
+			if = {
+				limit = { cp:councillor_chancellor ?= { oumma_v08_sulh_envoy_ok_trigger = yes } }
+				cp:councillor_chancellor = { add_to_list = characters }
+			}
+			else_if = {
+				limit = { primary_heir ?= { oumma_v08_sulh_envoy_ok_trigger = yes } }
+				primary_heir = { add_to_list = characters }
+			}
+			else_if = {
+				limit = { any_spouse = { oumma_v08_sulh_envoy_ok_trigger = yes } }
+				random_spouse = {
+					limit = { oumma_v08_sulh_envoy_ok_trigger = yes }
+					add_to_list = characters
+				}
+			}
 		}
-""", "Chefs des guerres entre musulmans", "Leaders of Wars between Muslims")
+""", "Chefs des guerres entre musulmans et leurs envoyés", "Leaders of Wars between Muslims and Their Envoys")
     rule("activity_invite_rule_oumma_pilgrims", """		every_courtier = {
 			limit = {
 				oumma_is_muslim_trigger = yes
@@ -322,15 +338,45 @@ oumma_v08_muslim_war_leader_trigger = {
 	}
 }
 
-# Guerre entre deux musulmans dont les deux chefs assistent à l'activité (scope = guerre)
+# 0.8.4 : personnage qui peut servir d'envoyé au conseil (scope = personnage)
+oumma_v08_sulh_envoy_ok_trigger = {
+	is_adult = yes
+	oumma_is_muslim_trigger = yes
+	is_available_adult = yes
+}
+
+# 0.8.4 : chef de guerre présent au conseil, en personne ou par son envoyé (scope = chef ; scope:activity)
+oumma_v08_sulh_represented_trigger = {
+	OR = {
+		is_participant_in_activity = scope:activity
+		cp:councillor_chancellor ?= { is_participant_in_activity = scope:activity }
+		primary_heir ?= { is_participant_in_activity = scope:activity }
+		any_spouse = { is_participant_in_activity = scope:activity }
+	}
+}
+
+# Envoyé d'un chef de guerre musulman (scope = personnage)
+oumma_v08_sulh_envoy_trigger = {
+	OR = {
+		AND = {
+			exists = liege
+			liege = { oumma_v08_muslim_war_leader_trigger = yes }
+			liege.cp:councillor_chancellor ?= this
+		}
+		any_parent = { oumma_v08_muslim_war_leader_trigger = yes primary_heir ?= prev }
+		any_spouse = { oumma_v08_muslim_war_leader_trigger = yes }
+	}
+}
+
+# Guerre entre deux musulmans dont les deux camps sont représentés au conseil (scope = guerre)
 oumma_v08_war_both_present_trigger = {
 	primary_attacker = {
 		oumma_is_muslim_trigger = yes
-		is_participant_in_activity = scope:activity
+		oumma_v08_sulh_represented_trigger = yes
 	}
 	primary_defender = {
 		oumma_is_muslim_trigger = yes
-		is_participant_in_activity = scope:activity
+		oumma_v08_sulh_represented_trigger = yes
 	}
 }
 
@@ -417,7 +463,7 @@ def exam_activity(key, track, district, first_event, scale_cat, opts, phase, ani
 %(shown)s	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_%(key)s }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 	}
 %(valid)s%(inval)s	wait_time_before_start = { months = 2 }
 	max_guest_arrival_delay_time = { months = 4 }
@@ -456,9 +502,12 @@ def exam_activity(key, track, district, first_event, scale_cat, opts, phase, ani
 		}
 	}
 	is_location_valid = {
-		OR = {
-			this = scope:host.capital_province
-			oumma_v08_host_district_province_trigger = { DISTRICT = %(district)s }
+		custom_tooltip = {
+			text = oumma_v08_location_capital_or_district_tt
+			OR = {
+				this = scope:host.capital_province
+				oumma_v08_host_district_province_trigger = { DISTRICT = %(district)s }
+			}
 		}
 	}
 	province_description = {
@@ -576,7 +625,7 @@ def exams():
 """
     exam_activity(
         "oumma_majlis", "ilm", "oumma_madrasa_district", 1, "oumma_majlis_scale", madrasa_opts, "oumma_majlis_phase",
-        ("personality_rational thinking", "thinking admiration boredom"),
+        ("happy_teacher", "reading"),
         background("bp2_university_mena", "environment_bp2_university_mena", "event:/SFX/Events/Backgrounds/meetingchamber_western"),
         3, 50,
         dict(header="activity_local_examination", pulses=["oumma_apa_recitation", "oumma_apa_dispute"],
@@ -627,7 +676,7 @@ def exams():
 """
     exam_activity(
         "oumma_furusiyya", "furu", "oumma_ribat_district", 101, "oumma_furusiyya_scale", furu_opts, "oumma_furusiyya_phase",
-        ("personality_bold marshal", "admiration ecstasy boredom"),
+        ("marshal", "personality_content"),
         background("ep2_tournament_mena", "environment_event_bp1_desert", "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_feast_mena"),
         3, 50,
         dict(header="activity_tournament", pulses=["oumma_apa_horse_bolts", "oumma_apa_archery"],
@@ -745,7 +794,7 @@ def sulh():
 	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_sulh }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 		piety >= 100
 		custom_tooltip = {
 			text = oumma_rayonnement_needed_arbitration_tt
@@ -803,7 +852,10 @@ def sulh():
 %(tiers)s
 	ai_will_select_province = { value = 10 }
 	is_location_valid = {
-		this = scope:host.capital_province
+		custom_tooltip = {
+			text = oumma_v08_location_capital_tt
+			this = scope:host.capital_province
+		}
 	}
 	province_description = {
 		desc = activity_oumma_sulh_province_capital_desc
@@ -847,6 +899,7 @@ def sulh():
 		base_activity_modifier = yes
 		activity_guest_shared_ai_accept_modifier = yes
 		modifier = { add = 25 oumma_v08_muslim_war_leader_trigger = yes }
+		modifier = { add = 40 oumma_v08_sulh_envoy_trigger = yes } # 0.8.4
 		modifier = { add = 15 has_trait = calm }
 		modifier = { add = -20 has_trait = wrathful }
 	}
@@ -857,7 +910,7 @@ def sulh():
 """ % dict(shown=IS_SHOWN, valid=IS_VALID, inval=INVALIDATED, ns=NS, log=log("sulh_start"),
            tiers=AI_TIERS % (0, 120, 96, 72, 72), cost=cost_block("piety", 100), map=MAP_ENTITY,
            bg=background("councilchamber", "environment_council", "event:/SFX/Events/Backgrounds/meetingchamber_western"),
-           window=WINDOW_CHARACTERS % dict(host_anim="personality_honorable", guest_anim="anger worry personality_honorable")))
+           window=WINDOW_CHARACTERS % dict(host_anim="chancellor", guest_anim="pondering")))
     L.add("activity_oumma_sulh_province_capital_desc", "C'est votre [capital|E]", "This is your [capital|E]")
     L.add("oumma_sulh_needs_war_tt", "Une guerre entre souverains musulmans à portée diplomatique",
           "A war between Muslim rulers within diplomatic range")
@@ -866,7 +919,7 @@ def sulh():
                  desc="Vous invitez les souverains musulmans en guerre à votre cour pour les réconcilier, au nom de la paix entre croyants.",
                  dest="Le conseil se tient dans votre [capital|E].",
                  sel="Réconcilier les musulmans en guerre\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Paix blanche entre les camps présents\n$BULLET_WITH_TAB$Stabilité du front et rayonnement",
-                 host="$BULLET_WITH_TAB$Si les deux chefs d'une guerre viennent, vous tentez une paix blanche\n$BULLET_WITH_TAB$Chances selon votre [diplomacy|E], votre niveau de [piety|E] et les intentions des invités\n$BULLET_WITH_TAB$Un échec vous coûte du [prestige|E]",
+                 host="$BULLET_WITH_TAB$Si les deux camps d'une guerre viennent (le chef ou son envoyé : chancelier, héritier ou conjoint), vous tentez une paix blanche\n$BULLET_WITH_TAB$Chances selon votre [diplomacy|E], votre niveau de [piety|E] et les intentions des invités\n$BULLET_WITH_TAB$Un échec vous coûte du [prestige|E]",
                  guest="$BULLET_WITH_TAB$« Chercher la paix » augmente les chances\n$BULLET_WITH_TAB$« Exiger des conditions » les baisse, mais une paix vous rapporte du [prestige|E]",
                  cost="Le conseil coûte de la [piety|E] ; la version solennelle coûte aussi de l'or.",
                  travel="Voyage vers le conseil"),
@@ -874,7 +927,7 @@ def sulh():
                  desc="You invite the Muslim rulers at war to your court to reconcile them, in the name of peace between believers.",
                  dest="The council is held in your [capital|E].",
                  sel="Reconcile the Muslims at war\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$White peace between the sides present\n$BULLET_WITH_TAB$Front stability and influence",
-                 host="$BULLET_WITH_TAB$If both leaders of a war attend, you attempt a white peace\n$BULLET_WITH_TAB$Chances depend on your [diplomacy|E], your [piety|E] level and the guests' intents\n$BULLET_WITH_TAB$Failure costs you [prestige|E]",
+                 host="$BULLET_WITH_TAB$If both sides of a war attend (the leader or their envoy: chancellor, heir or spouse), you attempt a white peace\n$BULLET_WITH_TAB$Chances depend on your [diplomacy|E], your [piety|E] level and the guests' intents\n$BULLET_WITH_TAB$Failure costs you [prestige|E]",
                  guest="$BULLET_WITH_TAB$\"Seek Peace\" raises the chances\n$BULLET_WITH_TAB$\"Demand Terms\" lowers them, but a peace earns you [prestige|E]",
                  cost="The council costs [piety|E]; the solemn version also costs gold.",
                  travel="Travel to the Council"))
@@ -976,14 +1029,22 @@ oumma_v08_sulh_chance = {
 		set_variable = { name = oumma_sulh_wars value = 0 }
 		set_variable = { name = oumma_sulh_chance value = oumma_v08_sulh_chance }
 		set_variable = { name = oumma_sulh_roll value = { integer_range = { min = 1 max = 100 } } }
-		scope:activity = {
-			every_attending_character = {
-				limit = { this != root }
-				every_character_war = {
-					limit = { oumma_v08_war_both_present_trigger = yes }
-					root = { change_variable = { name = oumma_sulh_wars add = 1 } }
-				}
+		# 0.8.4 : un camp peut être représenté par un envoyé ; on part des chefs attaquants pour compter chaque guerre une fois
+		every_ruler = {
+			limit = {
+				this != root
+				oumma_v08_muslim_war_leader_trigger = yes
+				in_diplomatic_range = root
 			}
+			every_character_war = {
+				limit = {
+					primary_attacker = prev
+					oumma_v08_war_both_present_trigger = yes
+				}
+				root = { change_variable = { name = oumma_sulh_wars add = 1 } }
+			}
+		}
+		scope:activity = {
 			random_attending_character = {
 				limit = { this != root }
 				save_scope_as = oumma_sulh_guest
@@ -1002,13 +1063,23 @@ oumma_v08_sulh_chance = {
 			var:oumma_sulh_wars > 0
 			var:oumma_sulh_roll <= var:oumma_sulh_chance
 		}
+		every_ruler = {
+			limit = {
+				this != root
+				oumma_v08_muslim_war_leader_trigger = yes
+				in_diplomatic_range = root
+			}
+			every_character_war = {
+				limit = {
+					primary_attacker = prev
+					oumma_v08_war_both_present_trigger = yes
+				}
+				end_war = white_peace
+			}
+		}
 		scope:activity = {
 			every_attending_character = {
 				limit = { this != root }
-				every_character_war = {
-					limit = { oumma_v08_war_both_present_trigger = yes }
-					end_war = white_peace
-				}
 				if = {
 					limit = { has_activity_intent = oumma_demand_terms_intent }
 					add_prestige = 100
@@ -1087,7 +1158,7 @@ def khutba():
 %(shown)s	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_khutba }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 	}
 %(valid)s%(inval)s	wait_time_before_start = { days = 14 }
 	max_guest_arrival_delay_time = { months = 2 }
@@ -1148,9 +1219,12 @@ def khutba():
 		if = { limit = { province_has_district = oumma_waqf_district } add = 30 }
 	}
 	is_location_valid = {
-		OR = {
-			this = scope:host.capital_province
-			oumma_v08_host_district_province_trigger = { DISTRICT = oumma_waqf_district }
+		custom_tooltip = {
+			text = oumma_v08_location_capital_or_district_tt
+			OR = {
+				this = scope:host.capital_province
+				oumma_v08_host_district_province_trigger = { DISTRICT = oumma_waqf_district }
+			}
 		}
 	}
 	province_description = {
@@ -1224,7 +1298,7 @@ def khutba():
 """ % dict(shown=IS_SHOWN, valid=IS_VALID, inval=INVALIDATED, ns=NS, log=log("khutba_start"),
            tiers=AI_TIERS % (120, 60, 48, 48, 48), cost=cost_block("gold", 15), map=MAP_ENTITY,
            bg=background("ep2_holysite_mena", "environment_generic_holy_site_mena", "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_holysite_mena"),
-           window=WINDOW_CHARACTERS % dict(host_anim="personality_zealous", guest_anim="admiration happiness boredom")))
+           window=WINDOW_CHARACTERS % dict(host_anim="personality_zealous", guest_anim="prayer_standing")))
     L.add("activity_oumma_khutba_province_capital_desc", "C'est votre [capital|E]", "This is your [capital|E]")
     L.add("activity_oumma_khutba_province_district_desc", "Une grande mosquée financée par un waqf s'élève ici : la khutba y touche toute la ville",
           "A great mosque funded by a waqf stands here: the khutba reaches the whole city")
@@ -1286,10 +1360,12 @@ def khutba():
 		if = {
 			limit = { has_activity_intent = oumma_preach_intent }
 			add_piety = 50
+			custom_tooltip = %(ns)s.0001.tt_ulema_2
 			oumma_v07_change_ulema_effect = { VALUE = 2 }
 		}
 		if = {
 			limit = { %(caliph)s }
+			custom_tooltip = %(ns)s.0001.tt_caliph
 			oumma_v07_change_legitimacy_effect = { VALUE = 3 }
 			oumma_v07_change_ulema_effect = { VALUE = 5 }
 			global_var:oumma_main_caliph ?= {
@@ -1301,16 +1377,19 @@ def khutba():
 		}
 		else_if = {
 			limit = { %(protector)s }
+			custom_tooltip = %(ns)s.0001.tt_ulema_2
 			oumma_v07_change_ulema_effect = { VALUE = 2 }
 			global_var:oumma_v07_protector ?= { add_prestige = 50 }
 		}
 		else_if = {
 			limit = { %(self)s }
 			add_prestige = 100
+			custom_tooltip = %(ns)s.0001.tt_self
 			oumma_v07_change_legitimacy_effect = { VALUE = -3 }
 			oumma_v07_change_ulema_effect = { VALUE = -5 }
 		}
 		else = {
+			custom_tooltip = %(ns)s.0001.tt_none
 			oumma_v07_change_ulema_effect = { VALUE = -3 }
 		}
 		scope:oumma_khutba_province ?= {
@@ -1340,6 +1419,11 @@ def khutba():
     L.add(NS + ".0001.desc_none", "Le khatib passe directement à la prière, sans citer aucun souverain. Ce silence fera parler les oulémas pendant des semaines.",
           "The khatib goes straight to the prayer without naming any sovereign. That silence will keep the ulema talking for weeks.")
     L.add(NS + ".0001.a", "Amîn.", "Amin.")
+    # 0.8.2 : ces changements sont des variables, invisibles sans ces lignes d'infobulle
+    L.add(NS + ".0001.tt_ulema_2", "Faveur des oulémas : #P +2#!", "Ulema approval: #P +2#!")
+    L.add(NS + ".0001.tt_caliph", "Légitimité du calife : #P +3#!, faveur des oulémas : #P +5#!", "Caliph's legitimacy: #P +3#!, ulema approval: #P +5#!")
+    L.add(NS + ".0001.tt_self", "Légitimité du calife : #N -3#!, faveur des oulémas : #N -5#!", "Caliph's legitimacy: #N -3#!, ulema approval: #N -5#!")
+    L.add(NS + ".0001.tt_none", "Faveur des oulémas : #N -3#!", "Ulema approval: #N -3#!")
 
     pulse("oumma_apa_tears", """		any_attending_character = {
 			location = scope:province
@@ -1382,7 +1466,7 @@ def hajj_caravan():
 	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_hajj_caravan }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 		is_at_war = no
 	}
 %(valid)s%(inval)s	wait_time_before_start = { months = 3 }
@@ -1431,7 +1515,10 @@ def hajj_caravan():
 %(tiers)s
 	ai_will_select_province = { value = 10 }
 	is_location_valid = {
-		this = title:c_mecca.title_province
+		custom_tooltip = {
+			text = oumma_v08_location_mecca_tt
+			this = title:c_mecca.title_province
+		}
 	}
 	province_description = {
 		desc = activity_oumma_hajj_caravan_province_desc
@@ -1552,8 +1639,15 @@ def hajj_caravan():
 """ % dict(shown=IS_SHOWN, valid=IS_VALID, inval=INVALIDATED, ns=NS, log=log("caravan_arrival"),
            log_done=log("caravan_done"), tiers=AI_TIERS % (0, 120, 96, 72, 72),
            bg=background("ep2_holysite_mecca", "environment_mecca", "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_holysite_mena"),
-           window=WINDOW_CHARACTERS % dict(host_anim="personality_honorable admiration", guest_anim="admiration happiness ecstasy")))
+           window=WINDOW_CHARACTERS % dict(host_anim="personality_honorable", guest_anim="prayer")))
     L.add("activity_oumma_hajj_caravan_province_desc", "La Mecque, la ville sainte", "Mecca, the holy city")
+    # 0.8.2 : le jeu affiche cette clé quand une province n'est pas le titre visé (le Vanilla ne la traduit pas)
+    L.add("oumma_v08_location_capital_or_district_tt", "Dans votre capitale ou une province de votre domaine qui a le quartier requis", "In your capital or a province of your domain with the required quarter")
+    L.add("oumma_v08_location_capital_tt", "Dans votre capitale", "In your capital")
+    L.add("oumma_v08_location_mecca_tt", "À La Mecque", "In Mecca")
+    L.add("activity_filter_landed_title_blocker",
+          "@warning_icon! #X [Province.GetBaronyNameExplicitlyNoTooltip] n'est #bold pas#! le lieu de cette activité#!",
+          "@warning_icon! #X [Province.GetBaronyNameExplicitlyNoTooltip] is #bold not#! the place of this activity#!")
     act_loc("oumma_hajj_caravan",
             dict(name="Caravane du hajj",
                  desc="Vous conduisez une grande caravane jusqu'à La Mecque. Vos courtisans, vos vassaux et leurs gens font le pèlerinage sous votre protection.",

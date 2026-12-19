@@ -1159,7 +1159,7 @@ fp2_border_raid = {
 		OR = { any_character_struggle = {
 			involvement = involved
 			has_struggle_phase_parameter = unlocks_border_raid_casus_belli
-		} AND = { oumma_sp_char_unlocks_border_raid_casus_belli = yes } }
+		} AND = { scope:attacker = { oumma_sp_char_unlocks_border_raid_casus_belli = yes } } }
 		
 		OR = {
 			character_is_land_realm_neighbor = scope:attacker

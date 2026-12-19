@@ -8,7 +8,7 @@ activity_oumma_majlis = {
 	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_majlis }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 	}
 	is_valid = {
 		scope:host = {
@@ -65,7 +65,7 @@ activity_oumma_majlis = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
 					trigger_event = { id = oumma_exam.0001 days = 1 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=majlis_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=majlis_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -94,9 +94,12 @@ activity_oumma_majlis = {
 		}
 	}
 	is_location_valid = {
-		OR = {
-			this = scope:host.capital_province
-			oumma_v08_host_district_province_trigger = { DISTRICT = oumma_madrasa_district }
+		custom_tooltip = {
+			text = oumma_v08_location_capital_or_district_tt
+			OR = {
+				this = scope:host.capital_province
+				oumma_v08_host_district_province_trigger = { DISTRICT = oumma_madrasa_district }
+			}
 		}
 	}
 	province_description = {
@@ -170,7 +173,7 @@ activity_oumma_majlis = {
 		if = {
 			limit = { this = scope:host }
 			add_prestige = 25
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=majlis_done" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=majlis_done" debug_log_scopes = yes }
 		}
 		else_if = {
 			limit = { has_activity_intent = oumma_exam_audience_intent }
@@ -205,7 +208,7 @@ activity_oumma_majlis = {
 				}
 			}
 			scripted_animation = {
-				animation = { personality_rational thinking }
+				animation = happy_teacher
 			}
 		}
 		travel_host = {
@@ -230,7 +233,7 @@ activity_oumma_majlis = {
 				}
 			}
 			scripted_animation = {
-				animation = { thinking admiration boredom }
+				animation = reading
 			}
 		}
 	}
@@ -245,7 +248,7 @@ activity_oumma_furusiyya = {
 	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_furusiyya }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 	}
 	is_valid = {
 		scope:host = {
@@ -292,7 +295,7 @@ activity_oumma_furusiyya = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
 					trigger_event = { id = oumma_exam.0101 days = 1 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=furusiyya_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=furusiyya_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -321,9 +324,12 @@ activity_oumma_furusiyya = {
 		}
 	}
 	is_location_valid = {
-		OR = {
-			this = scope:host.capital_province
-			oumma_v08_host_district_province_trigger = { DISTRICT = oumma_ribat_district }
+		custom_tooltip = {
+			text = oumma_v08_location_capital_or_district_tt
+			OR = {
+				this = scope:host.capital_province
+				oumma_v08_host_district_province_trigger = { DISTRICT = oumma_ribat_district }
+			}
 		}
 	}
 	province_description = {
@@ -397,7 +403,7 @@ activity_oumma_furusiyya = {
 		if = {
 			limit = { this = scope:host }
 			add_prestige = 25
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=furusiyya_done" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=furusiyya_done" debug_log_scopes = yes }
 		}
 		else_if = {
 			limit = { has_activity_intent = oumma_exam_audience_intent }
@@ -432,7 +438,7 @@ activity_oumma_furusiyya = {
 				}
 			}
 			scripted_animation = {
-				animation = { personality_bold marshal }
+				animation = marshal
 			}
 		}
 		travel_host = {
@@ -457,7 +463,7 @@ activity_oumma_furusiyya = {
 				}
 			}
 			scripted_animation = {
-				animation = { admiration ecstasy boredom }
+				animation = personality_content
 			}
 		}
 	}
@@ -474,7 +480,7 @@ activity_oumma_sulh = {
 	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_sulh }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 		piety >= 100
 		custom_tooltip = {
 			text = oumma_rayonnement_needed_arbitration_tt
@@ -532,7 +538,7 @@ activity_oumma_sulh = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
 					trigger_event = { id = oumma_act.0101 days = 10 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=sulh_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=sulh_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -555,7 +561,10 @@ activity_oumma_sulh = {
 
 	ai_will_select_province = { value = 10 }
 	is_location_valid = {
-		this = scope:host.capital_province
+		custom_tooltip = {
+			text = oumma_v08_location_capital_tt
+			this = scope:host.capital_province
+		}
 	}
 	province_description = {
 		desc = activity_oumma_sulh_province_capital_desc
@@ -610,6 +619,7 @@ activity_oumma_sulh = {
 		base_activity_modifier = yes
 		activity_guest_shared_ai_accept_modifier = yes
 		modifier = { add = 25 oumma_v08_muslim_war_leader_trigger = yes }
+		modifier = { add = 40 oumma_v08_sulh_envoy_trigger = yes } # 0.8.4
 		modifier = { add = 15 has_trait = calm }
 		modifier = { add = -20 has_trait = wrathful }
 	}
@@ -639,7 +649,7 @@ activity_oumma_sulh = {
 				}
 			}
 			scripted_animation = {
-				animation = { personality_honorable }
+				animation = chancellor
 			}
 		}
 		travel_host = {
@@ -664,7 +674,7 @@ activity_oumma_sulh = {
 				}
 			}
 			scripted_animation = {
-				animation = { anger worry personality_honorable }
+				animation = pondering
 			}
 		}
 	}
@@ -679,7 +689,7 @@ activity_oumma_khutba = {
 	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_khutba }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 	}
 	is_valid = {
 		scope:host = {
@@ -738,7 +748,7 @@ activity_oumma_khutba = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { days = 7 } }
 					trigger_event = { id = oumma_act.0001 days = 2 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=khutba_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=khutba_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -763,9 +773,12 @@ activity_oumma_khutba = {
 		if = { limit = { province_has_district = oumma_waqf_district } add = 30 }
 	}
 	is_location_valid = {
-		OR = {
-			this = scope:host.capital_province
-			oumma_v08_host_district_province_trigger = { DISTRICT = oumma_waqf_district }
+		custom_tooltip = {
+			text = oumma_v08_location_capital_or_district_tt
+			OR = {
+				this = scope:host.capital_province
+				oumma_v08_host_district_province_trigger = { DISTRICT = oumma_waqf_district }
+			}
 		}
 	}
 	province_description = {
@@ -869,7 +882,7 @@ activity_oumma_khutba = {
 				}
 			}
 			scripted_animation = {
-				animation = { personality_zealous }
+				animation = personality_zealous
 			}
 		}
 		travel_host = {
@@ -894,7 +907,7 @@ activity_oumma_khutba = {
 				}
 			}
 			scripted_animation = {
-				animation = { admiration happiness boredom }
+				animation = prayer_standing
 			}
 		}
 	}
@@ -910,7 +923,7 @@ activity_oumma_hajj_caravan = {
 	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_hajj_caravan }
-		is_physically_able_adult = yes
+		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 		is_at_war = no
 	}
 	is_valid = {
@@ -958,7 +971,7 @@ activity_oumma_hajj_caravan = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 2 } }
 					trigger_event = { id = oumma_act.0201 days = 3 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=caravan_arrival" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=caravan_arrival" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -982,7 +995,10 @@ activity_oumma_hajj_caravan = {
 
 	ai_will_select_province = { value = 10 }
 	is_location_valid = {
-		this = title:c_mecca.title_province
+		custom_tooltip = {
+			text = oumma_v08_location_mecca_tt
+			this = title:c_mecca.title_province
+		}
 	}
 	province_description = {
 		desc = activity_oumma_hajj_caravan_province_desc
@@ -1087,7 +1103,7 @@ activity_oumma_hajj_caravan = {
 					}
 				}
 			}
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.0|event=caravan_done" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=caravan_done" debug_log_scopes = yes }
 		}
 		else_if = {
 			limit = { location = title:c_mecca.title_province }
@@ -1113,7 +1129,7 @@ activity_oumma_hajj_caravan = {
 				}
 			}
 			scripted_animation = {
-				animation = { personality_honorable admiration }
+				animation = personality_honorable
 			}
 		}
 		travel_host = {
@@ -1138,7 +1154,7 @@ activity_oumma_hajj_caravan = {
 				}
 			}
 			scripted_animation = {
-				animation = { admiration happiness ecstasy }
+				animation = prayer
 			}
 		}
 	}

@@ -23,6 +23,8 @@ window = {
 		using = Window_Position_MainTab
 		on_start = "[SetMapMode( 'situation' )]"
 		on_start = "[GetScriptedGui( 'oumma_refresh_coa_sgui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		on_start = "[GetScriptedGui( 'oumma_v08_my_front_sgui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		on_start = "[SituationWindow.SetSelectedSubRegion( GetPlayer.MakeScope.Var('oumma_my_front').SituationSubRegion )]"
 	}
 	state = {
 		name = _hide
@@ -1944,32 +1946,14 @@ window = {
 										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'legitimists' )]" }
 										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'legitimists' ) )]" }
 										expand = {}
-										button_standard = {
-											size = { 150 30 }
-											text = "OUMMA_V07_MEMBERS_BUTTON"
+										button_round = {
+											size = { 48 48 }
 											tooltip = "OUMMA_V07_MEMBERS_TT"
 											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
-											onclick = "[GetVariableSystem.Toggle( 'oumma_members_legitimists' )]"
-										}
-										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
-									}
-									vbox = {
-										visible = "[GetVariableSystem.Exists( 'oumma_members_legitimists' )]"
-										layoutpolicy_horizontal = expanding
-										margin = { 8 6 }
-										background = { using = Background_Area }
-										text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists') )]" }
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 66
-											addrow = 70
-											setitemsizefromcell = yes
-											datamodel_wrap = 7
-											maxhorizontalslots = 7
-											flipdirection = yes
-											layoutanchor = topleft
-											datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists')]"
-											item = { widget = { size = { 64 64 } portrait_head_tiny = { parentanchor = center datacontext = "[Scope.Char]" } } }
+											onclick = "[GetVariableSystem.Set( 'oumma_members', 'legitimists' )]"
+											icon_round_button_base = {}
+											icon_flat_standard_gold = { size = { 46 46 } position = { 1 0 } parentanchor = center widgetanchor = center alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/three_people.dds" }
+											text_single = { position = { 0 2 } parentanchor = bottom|hcenter default_format = "#glow_color:{0.1,0.1,0.1,1.0}" text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists') )|V]" background = { margin = { 6 4 } margin_top = -2 using = Background_Area_Dark } }
 										}
 									}
 								}
@@ -2092,32 +2076,14 @@ window = {
 										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'emirs' )]" }
 										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'emirs' ) )]" }
 										expand = {}
-										button_standard = {
-											size = { 150 30 }
-											text = "OUMMA_V07_MEMBERS_BUTTON"
+										button_round = {
+											size = { 48 48 }
 											tooltip = "OUMMA_V07_MEMBERS_TT"
 											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
-											onclick = "[GetVariableSystem.Toggle( 'oumma_members_emirs' )]"
-										}
-										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
-									}
-									vbox = {
-										visible = "[GetVariableSystem.Exists( 'oumma_members_emirs' )]"
-										layoutpolicy_horizontal = expanding
-										margin = { 8 6 }
-										background = { using = Background_Area }
-										text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs') )]" }
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 66
-											addrow = 70
-											setitemsizefromcell = yes
-											datamodel_wrap = 7
-											maxhorizontalslots = 7
-											flipdirection = yes
-											layoutanchor = topleft
-											datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs')]"
-											item = { widget = { size = { 64 64 } portrait_head_tiny = { parentanchor = center datacontext = "[Scope.Char]" } } }
+											onclick = "[GetVariableSystem.Set( 'oumma_members', 'emirs' )]"
+											icon_round_button_base = {}
+											icon_flat_standard_gold = { size = { 46 46 } position = { 1 0 } parentanchor = center widgetanchor = center alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/three_people.dds" }
+											text_single = { position = { 0 2 } parentanchor = bottom|hcenter default_format = "#glow_color:{0.1,0.1,0.1,1.0}" text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs') )|V]" background = { margin = { 6 4 } margin_top = -2 using = Background_Area_Dark } }
 										}
 									}
 								}
@@ -2240,32 +2206,14 @@ window = {
 										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ghazis' )]" }
 										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ghazis' ) )]" }
 										expand = {}
-										button_standard = {
-											size = { 150 30 }
-											text = "OUMMA_V07_MEMBERS_BUTTON"
+										button_round = {
+											size = { 48 48 }
 											tooltip = "OUMMA_V07_MEMBERS_TT"
 											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
-											onclick = "[GetVariableSystem.Toggle( 'oumma_members_ghazis' )]"
-										}
-										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
-									}
-									vbox = {
-										visible = "[GetVariableSystem.Exists( 'oumma_members_ghazis' )]"
-										layoutpolicy_horizontal = expanding
-										margin = { 8 6 }
-										background = { using = Background_Area }
-										text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis') )]" }
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 66
-											addrow = 70
-											setitemsizefromcell = yes
-											datamodel_wrap = 7
-											maxhorizontalslots = 7
-											flipdirection = yes
-											layoutanchor = topleft
-											datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis')]"
-											item = { widget = { size = { 64 64 } portrait_head_tiny = { parentanchor = center datacontext = "[Scope.Char]" } } }
+											onclick = "[GetVariableSystem.Set( 'oumma_members', 'ghazis' )]"
+											icon_round_button_base = {}
+											icon_flat_standard_gold = { size = { 46 46 } position = { 1 0 } parentanchor = center widgetanchor = center alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/three_people.dds" }
+											text_single = { position = { 0 2 } parentanchor = bottom|hcenter default_format = "#glow_color:{0.1,0.1,0.1,1.0}" text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis') )|V]" background = { margin = { 6 4 } margin_top = -2 using = Background_Area_Dark } }
 										}
 									}
 								}
@@ -2397,32 +2345,14 @@ window = {
 										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ulema' )]" }
 										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ulema' ) )]" }
 										expand = {}
-										button_standard = {
-											size = { 150 30 }
-											text = "OUMMA_V07_MEMBERS_BUTTON"
+										button_round = {
+											size = { 48 48 }
 											tooltip = "OUMMA_V07_MEMBERS_TT"
 											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
-											onclick = "[GetVariableSystem.Toggle( 'oumma_members_ulema' )]"
-										}
-										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
-									}
-									vbox = {
-										visible = "[GetVariableSystem.Exists( 'oumma_members_ulema' )]"
-										layoutpolicy_horizontal = expanding
-										margin = { 8 6 }
-										background = { using = Background_Area }
-										text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema') )]" }
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 66
-											addrow = 70
-											setitemsizefromcell = yes
-											datamodel_wrap = 7
-											maxhorizontalslots = 7
-											flipdirection = yes
-											layoutanchor = topleft
-											datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema')]"
-											item = { widget = { size = { 64 64 } portrait_head_tiny = { parentanchor = center datacontext = "[Scope.Char]" } } }
+											onclick = "[GetVariableSystem.Set( 'oumma_members', 'ulema' )]"
+											icon_round_button_base = {}
+											icon_flat_standard_gold = { size = { 46 46 } position = { 1 0 } parentanchor = center widgetanchor = center alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/three_people.dds" }
+											text_single = { position = { 0 2 } parentanchor = bottom|hcenter default_format = "#glow_color:{0.1,0.1,0.1,1.0}" text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema') )|V]" background = { margin = { 6 4 } margin_top = -2 using = Background_Area_Dark } }
 										}
 									}
 								}
@@ -2545,32 +2475,14 @@ window = {
 										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'protected' )]" }
 										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'protected' ) )]" }
 										expand = {}
-										button_standard = {
-											size = { 150 30 }
-											text = "OUMMA_V07_MEMBERS_BUTTON"
+										button_round = {
+											size = { 48 48 }
 											tooltip = "OUMMA_V07_MEMBERS_TT"
 											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
-											onclick = "[GetVariableSystem.Toggle( 'oumma_members_protected' )]"
-										}
-										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
-									}
-									vbox = {
-										visible = "[GetVariableSystem.Exists( 'oumma_members_protected' )]"
-										layoutpolicy_horizontal = expanding
-										margin = { 8 6 }
-										background = { using = Background_Area }
-										text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected') )]" }
-										fixedgridbox = {
-											layoutpolicy_horizontal = expanding
-											addcolumn = 66
-											addrow = 70
-											setitemsizefromcell = yes
-											datamodel_wrap = 7
-											maxhorizontalslots = 7
-											flipdirection = yes
-											layoutanchor = topleft
-											datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected')]"
-											item = { widget = { size = { 64 64 } portrait_head_tiny = { parentanchor = center datacontext = "[Scope.Char]" } } }
+											onclick = "[GetVariableSystem.Set( 'oumma_members', 'protected' )]"
+											icon_round_button_base = {}
+											icon_flat_standard_gold = { size = { 46 46 } position = { 1 0 } parentanchor = center widgetanchor = center alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/three_people.dds" }
+											text_single = { position = { 0 2 } parentanchor = bottom|hcenter default_format = "#glow_color:{0.1,0.1,0.1,1.0}" text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected') )|V]" background = { margin = { 6 4 } margin_top = -2 using = Background_Area_Dark } }
 										}
 									}
 								}
@@ -3062,6 +2974,772 @@ window = {
 		blockoverride "header_text"
 		{
 			text = "[SituationWindow.GetParticipationWindowHeader]"
+		}
+	}
+	# 0.8.5 : fenêtre des membres d'un mouvement, façon « Mouvements politiques » du cycle dynastique
+	# Même cadre que dynastic_cycle_participant_groups (base/game/gui/window_tgp_dynastic_cycle.gui)
+	window = {
+		name = "oumma_members_window"
+		datacontext = "[SituationWindow.GetSelectedSubRegion]"
+		visible = "[GetVariableSystem.Exists( 'oumma_members' )]"
+		widgetanchor = right
+		position = { 30 100 }
+		size = { 740 82% }
+		layer = middle
+		movable = yes
+		using = Window_Background
+		using = Window_Decoration_Spike
+		using = Window_Size_CharacterList
+		state = {
+			name = _show
+			using = Animation_FadeIn_Quick
+		}
+		state = {
+			name = _hide
+			using = Animation_FadeOut_Quick
+		}
+		vbox = {
+			using = Window_Margins
+		vbox = {
+			visible = "[GetVariableSystem.HasValue( 'oumma_members', 'legitimists' )]"
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			header_pattern = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "header_text" { text = "OUMMA_UI_NAME_legitimists" }
+				blockoverride "button_close" { onclick = "[GetVariableSystem.Clear( 'oumma_members' )]" }
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 20
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_legitimists').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_legitimists').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { text = "OUMMA_V08_MOVEMENT_LEADER" parentanchor = bottom|hcenter position = { 0 -34 } default_format = "#high" }
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_top2_legitimists').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_top2_legitimists').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_top3_legitimists').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_top3_legitimists').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 15 5 }
+				text_single = { text = "OUMMA_V08_MEMBERS_SORT" }
+				expand = {}
+			}
+			scrollbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				blockoverride "scrollbox_content" {
+					text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists') )]" }
+					fixedgridbox = {
+						addcolumn = 640
+						addrow = 94
+						datamodel_reuse_widgets = yes
+						datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists')]"
+						item = {
+							widget = {
+								size = { 640 94 }
+								datacontext = "[Scope.Char]"
+								hbox = {
+									spacing = 6
+									vbox = {
+										layoutpolicy_vertical = expanding
+										margin_top = 4
+										portrait_head_small = {}
+										expand = {}
+									}
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										layoutpolicy_vertical = expanding
+										margin_top = 5
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											margin = { 5 3 }
+											background = { using = Background_Area_Dark }
+											text_single = {
+												using = Font_Size_Medium
+												align = nobaseline
+												text = "[Character.GetUINameNoTooltip|U]"
+												fontsize_min = 14
+												max_width = 300
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 8
+												text = "[Character.GetOpinionOf( GetPlayer )|=]"
+												tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
+												visible = "[Not( Character.IsPlayer )]"
+											}
+											hbox_skills_grid_character_model = {}
+										}
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											layoutpolicy_vertical = expanding
+											widget = {
+												size = { 45 40 }
+												coa_house_small = { datacontext = "[Character.GetHouse]" parentanchor = center scale = 0.7 }
+											}
+											text_multi = {
+												max_width = 260
+												autoresize = yes
+												default_format = "#weak"
+												text = "[Character.GetRelationToString( GetPlayer )]"
+												visible = "[Character.HasRelationTo( GetPlayer )]"
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 10
+												text = "OUMMA_V08_MEMBER_POWER"
+												tooltip = "[Character.MakeScope.GetScriptValueDesc( 'oumma_v08_mv_power' )]"
+											}
+											button_round = {
+												size = { 36 36 }
+												tooltip = "DYNASTIC_CYCLE_WINDOW_PARTICIPANT_INTERACTIONS_BUTTON_TOOLTIP"
+												onclick = "[DefaultOnCharacterClick( Character.GetID )]"
+												button_icon = { alwaystransparent = yes parentanchor = center size = { 26 26 } texture = "gfx/interface/icons/flat_icons/character_interactions.dds" }
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 15 8 }
+				expand = {}
+				text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists') )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }
+			}
+		}
+		vbox = {
+			visible = "[GetVariableSystem.HasValue( 'oumma_members', 'emirs' )]"
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			header_pattern = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "header_text" { text = "OUMMA_UI_NAME_emirs" }
+				blockoverride "button_close" { onclick = "[GetVariableSystem.Clear( 'oumma_members' )]" }
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 20
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_emirs').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_emirs').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { text = "OUMMA_V08_MOVEMENT_LEADER" parentanchor = bottom|hcenter position = { 0 -34 } default_format = "#high" }
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_top2_emirs').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_top2_emirs').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_top3_emirs').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_top3_emirs').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 15 5 }
+				text_single = { text = "OUMMA_V08_MEMBERS_SORT" }
+				expand = {}
+			}
+			scrollbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				blockoverride "scrollbox_content" {
+					text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs') )]" }
+					fixedgridbox = {
+						addcolumn = 640
+						addrow = 94
+						datamodel_reuse_widgets = yes
+						datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs')]"
+						item = {
+							widget = {
+								size = { 640 94 }
+								datacontext = "[Scope.Char]"
+								hbox = {
+									spacing = 6
+									vbox = {
+										layoutpolicy_vertical = expanding
+										margin_top = 4
+										portrait_head_small = {}
+										expand = {}
+									}
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										layoutpolicy_vertical = expanding
+										margin_top = 5
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											margin = { 5 3 }
+											background = { using = Background_Area_Dark }
+											text_single = {
+												using = Font_Size_Medium
+												align = nobaseline
+												text = "[Character.GetUINameNoTooltip|U]"
+												fontsize_min = 14
+												max_width = 300
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 8
+												text = "[Character.GetOpinionOf( GetPlayer )|=]"
+												tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
+												visible = "[Not( Character.IsPlayer )]"
+											}
+											hbox_skills_grid_character_model = {}
+										}
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											layoutpolicy_vertical = expanding
+											widget = {
+												size = { 45 40 }
+												coa_house_small = { datacontext = "[Character.GetHouse]" parentanchor = center scale = 0.7 }
+											}
+											text_multi = {
+												max_width = 260
+												autoresize = yes
+												default_format = "#weak"
+												text = "[Character.GetRelationToString( GetPlayer )]"
+												visible = "[Character.HasRelationTo( GetPlayer )]"
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 10
+												text = "OUMMA_V08_MEMBER_POWER"
+												tooltip = "[Character.MakeScope.GetScriptValueDesc( 'oumma_v08_mv_power' )]"
+											}
+											button_round = {
+												size = { 36 36 }
+												tooltip = "DYNASTIC_CYCLE_WINDOW_PARTICIPANT_INTERACTIONS_BUTTON_TOOLTIP"
+												onclick = "[DefaultOnCharacterClick( Character.GetID )]"
+												button_icon = { alwaystransparent = yes parentanchor = center size = { 26 26 } texture = "gfx/interface/icons/flat_icons/character_interactions.dds" }
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 15 8 }
+				expand = {}
+				text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs') )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }
+			}
+		}
+		vbox = {
+			visible = "[GetVariableSystem.HasValue( 'oumma_members', 'ghazis' )]"
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			header_pattern = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "header_text" { text = "OUMMA_UI_NAME_ghazis" }
+				blockoverride "button_close" { onclick = "[GetVariableSystem.Clear( 'oumma_members' )]" }
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 20
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_ghazis').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_ghazis').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { text = "OUMMA_V08_MOVEMENT_LEADER" parentanchor = bottom|hcenter position = { 0 -34 } default_format = "#high" }
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_top2_ghazis').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_top2_ghazis').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_top3_ghazis').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_top3_ghazis').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 15 5 }
+				text_single = { text = "OUMMA_V08_MEMBERS_SORT" }
+				expand = {}
+			}
+			scrollbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				blockoverride "scrollbox_content" {
+					text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis') )]" }
+					fixedgridbox = {
+						addcolumn = 640
+						addrow = 94
+						datamodel_reuse_widgets = yes
+						datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis')]"
+						item = {
+							widget = {
+								size = { 640 94 }
+								datacontext = "[Scope.Char]"
+								hbox = {
+									spacing = 6
+									vbox = {
+										layoutpolicy_vertical = expanding
+										margin_top = 4
+										portrait_head_small = {}
+										expand = {}
+									}
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										layoutpolicy_vertical = expanding
+										margin_top = 5
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											margin = { 5 3 }
+											background = { using = Background_Area_Dark }
+											text_single = {
+												using = Font_Size_Medium
+												align = nobaseline
+												text = "[Character.GetUINameNoTooltip|U]"
+												fontsize_min = 14
+												max_width = 300
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 8
+												text = "[Character.GetOpinionOf( GetPlayer )|=]"
+												tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
+												visible = "[Not( Character.IsPlayer )]"
+											}
+											hbox_skills_grid_character_model = {}
+										}
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											layoutpolicy_vertical = expanding
+											widget = {
+												size = { 45 40 }
+												coa_house_small = { datacontext = "[Character.GetHouse]" parentanchor = center scale = 0.7 }
+											}
+											text_multi = {
+												max_width = 260
+												autoresize = yes
+												default_format = "#weak"
+												text = "[Character.GetRelationToString( GetPlayer )]"
+												visible = "[Character.HasRelationTo( GetPlayer )]"
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 10
+												text = "OUMMA_V08_MEMBER_POWER"
+												tooltip = "[Character.MakeScope.GetScriptValueDesc( 'oumma_v08_mv_power' )]"
+											}
+											button_round = {
+												size = { 36 36 }
+												tooltip = "DYNASTIC_CYCLE_WINDOW_PARTICIPANT_INTERACTIONS_BUTTON_TOOLTIP"
+												onclick = "[DefaultOnCharacterClick( Character.GetID )]"
+												button_icon = { alwaystransparent = yes parentanchor = center size = { 26 26 } texture = "gfx/interface/icons/flat_icons/character_interactions.dds" }
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 15 8 }
+				expand = {}
+				text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis') )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }
+			}
+		}
+		vbox = {
+			visible = "[GetVariableSystem.HasValue( 'oumma_members', 'ulema' )]"
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			header_pattern = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "header_text" { text = "OUMMA_UI_NAME_ulema" }
+				blockoverride "button_close" { onclick = "[GetVariableSystem.Clear( 'oumma_members' )]" }
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 20
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_ulema').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_ulema').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { text = "OUMMA_V08_MOVEMENT_LEADER" parentanchor = bottom|hcenter position = { 0 -34 } default_format = "#high" }
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_top2_ulema').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_top2_ulema').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_top3_ulema').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_top3_ulema').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 15 5 }
+				text_single = { text = "OUMMA_V08_MEMBERS_SORT" }
+				expand = {}
+			}
+			scrollbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				blockoverride "scrollbox_content" {
+					text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema') )]" }
+					fixedgridbox = {
+						addcolumn = 640
+						addrow = 94
+						datamodel_reuse_widgets = yes
+						datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema')]"
+						item = {
+							widget = {
+								size = { 640 94 }
+								datacontext = "[Scope.Char]"
+								hbox = {
+									spacing = 6
+									vbox = {
+										layoutpolicy_vertical = expanding
+										margin_top = 4
+										portrait_head_small = {}
+										expand = {}
+									}
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										layoutpolicy_vertical = expanding
+										margin_top = 5
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											margin = { 5 3 }
+											background = { using = Background_Area_Dark }
+											text_single = {
+												using = Font_Size_Medium
+												align = nobaseline
+												text = "[Character.GetUINameNoTooltip|U]"
+												fontsize_min = 14
+												max_width = 300
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 8
+												text = "[Character.GetOpinionOf( GetPlayer )|=]"
+												tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
+												visible = "[Not( Character.IsPlayer )]"
+											}
+											hbox_skills_grid_character_model = {}
+										}
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											layoutpolicy_vertical = expanding
+											widget = {
+												size = { 45 40 }
+												coa_house_small = { datacontext = "[Character.GetHouse]" parentanchor = center scale = 0.7 }
+											}
+											text_multi = {
+												max_width = 260
+												autoresize = yes
+												default_format = "#weak"
+												text = "[Character.GetRelationToString( GetPlayer )]"
+												visible = "[Character.HasRelationTo( GetPlayer )]"
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 10
+												text = "OUMMA_V08_MEMBER_POWER"
+												tooltip = "[Character.MakeScope.GetScriptValueDesc( 'oumma_v08_mv_power' )]"
+											}
+											button_round = {
+												size = { 36 36 }
+												tooltip = "DYNASTIC_CYCLE_WINDOW_PARTICIPANT_INTERACTIONS_BUTTON_TOOLTIP"
+												onclick = "[DefaultOnCharacterClick( Character.GetID )]"
+												button_icon = { alwaystransparent = yes parentanchor = center size = { 26 26 } texture = "gfx/interface/icons/flat_icons/character_interactions.dds" }
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 15 8 }
+				expand = {}
+				text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema') )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }
+			}
+		}
+		vbox = {
+			visible = "[GetVariableSystem.HasValue( 'oumma_members', 'protected' )]"
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			header_pattern = {
+				layoutpolicy_horizontal = expanding
+				blockoverride "header_text" { text = "OUMMA_UI_NAME_protected" }
+				blockoverride "button_close" { onclick = "[GetVariableSystem.Clear( 'oumma_members' )]" }
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 20
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_leader_protected').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_leader_protected').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { text = "OUMMA_V08_MOVEMENT_LEADER" parentanchor = bottom|hcenter position = { 0 -34 } default_format = "#high" }
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_top2_protected').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_top2_protected').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+				widget = {
+					size = { 150 150 }
+					visible = "[SituationSubRegion.MakeScope.Var('oumma_top3_protected').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('oumma_top3_protected').Char]"
+					portrait_button = {
+						size = { 150 150 }
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}
+					text_single = { parentanchor = bottom|hcenter position = { 0 -6 } text = "OUMMA_V08_TOP_POWER" background = { using = Background_Area_Dark margin = { 6 0 } } }
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 15 5 }
+				text_single = { text = "OUMMA_V08_MEMBERS_SORT" }
+				expand = {}
+			}
+			scrollbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				blockoverride "scrollbox_content" {
+					text_single = { text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected') )]" }
+					fixedgridbox = {
+						addcolumn = 640
+						addrow = 94
+						datamodel_reuse_widgets = yes
+						datamodel = "[SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected')]"
+						item = {
+							widget = {
+								size = { 640 94 }
+								datacontext = "[Scope.Char]"
+								hbox = {
+									spacing = 6
+									vbox = {
+										layoutpolicy_vertical = expanding
+										margin_top = 4
+										portrait_head_small = {}
+										expand = {}
+									}
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										layoutpolicy_vertical = expanding
+										margin_top = 5
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											margin = { 5 3 }
+											background = { using = Background_Area_Dark }
+											text_single = {
+												using = Font_Size_Medium
+												align = nobaseline
+												text = "[Character.GetUINameNoTooltip|U]"
+												fontsize_min = 14
+												max_width = 300
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 8
+												text = "[Character.GetOpinionOf( GetPlayer )|=]"
+												tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
+												visible = "[Not( Character.IsPlayer )]"
+											}
+											hbox_skills_grid_character_model = {}
+										}
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											layoutpolicy_vertical = expanding
+											widget = {
+												size = { 45 40 }
+												coa_house_small = { datacontext = "[Character.GetHouse]" parentanchor = center scale = 0.7 }
+											}
+											text_multi = {
+												max_width = 260
+												autoresize = yes
+												default_format = "#weak"
+												text = "[Character.GetRelationToString( GetPlayer )]"
+												visible = "[Character.HasRelationTo( GetPlayer )]"
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 10
+												text = "OUMMA_V08_MEMBER_POWER"
+												tooltip = "[Character.MakeScope.GetScriptValueDesc( 'oumma_v08_mv_power' )]"
+											}
+											button_round = {
+												size = { 36 36 }
+												tooltip = "DYNASTIC_CYCLE_WINDOW_PARTICIPANT_INTERACTIONS_BUTTON_TOOLTIP"
+												onclick = "[DefaultOnCharacterClick( Character.GetID )]"
+												button_icon = { alwaystransparent = yes parentanchor = center size = { 26 26 } texture = "gfx/interface/icons/flat_icons/character_interactions.dds" }
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				margin = { 15 8 }
+				expand = {}
+				text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected') )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }
+			}
+		}
 		}
 	}
 }

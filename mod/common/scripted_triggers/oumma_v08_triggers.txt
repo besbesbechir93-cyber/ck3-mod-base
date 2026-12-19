@@ -18,15 +18,45 @@ oumma_v08_muslim_war_leader_trigger = {
 	}
 }
 
-# Guerre entre deux musulmans dont les deux chefs assistent à l'activité (scope = guerre)
+# 0.8.4 : personnage qui peut servir d'envoyé au conseil (scope = personnage)
+oumma_v08_sulh_envoy_ok_trigger = {
+	is_adult = yes
+	oumma_is_muslim_trigger = yes
+	is_available_adult = yes
+}
+
+# 0.8.4 : chef de guerre présent au conseil, en personne ou par son envoyé (scope = chef ; scope:activity)
+oumma_v08_sulh_represented_trigger = {
+	OR = {
+		is_participant_in_activity = scope:activity
+		cp:councillor_chancellor ?= { is_participant_in_activity = scope:activity }
+		primary_heir ?= { is_participant_in_activity = scope:activity }
+		any_spouse = { is_participant_in_activity = scope:activity }
+	}
+}
+
+# Envoyé d'un chef de guerre musulman (scope = personnage)
+oumma_v08_sulh_envoy_trigger = {
+	OR = {
+		AND = {
+			exists = liege
+			liege = { oumma_v08_muslim_war_leader_trigger = yes }
+			liege.cp:councillor_chancellor ?= this
+		}
+		any_parent = { oumma_v08_muslim_war_leader_trigger = yes primary_heir ?= prev }
+		any_spouse = { oumma_v08_muslim_war_leader_trigger = yes }
+	}
+}
+
+# Guerre entre deux musulmans dont les deux camps sont représentés au conseil (scope = guerre)
 oumma_v08_war_both_present_trigger = {
 	primary_attacker = {
 		oumma_is_muslim_trigger = yes
-		is_participant_in_activity = scope:activity
+		oumma_v08_sulh_represented_trigger = yes
 	}
 	primary_defender = {
 		oumma_is_muslim_trigger = yes
-		is_participant_in_activity = scope:activity
+		oumma_v08_sulh_represented_trigger = yes
 	}
 }
 

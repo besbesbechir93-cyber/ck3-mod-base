@@ -6,11 +6,28 @@
 
 # Appelé depuis on_game_start_after_lobby.
 oumma_game_start_effect = {
+	# 0.8.6 : le cycle existe déjà (on_game_start, oumma_v08_start_on_actions) ; on l'arrête si la règle le désactive
+	if = {
+		limit = { has_game_rule = oumma_situation_off }
+		situation:oumma_situation ?= { end_situation = yes }
+	}
 	if = {
 		limit = { has_game_rule = oumma_situation_on }
-		start_situation = {
-			type = oumma_situation
-			start_phase = oumma_phase_fragmentation
+		if = {
+			limit = { NOT = { exists = situation:oumma_situation } }
+			start_situation = {
+				type = oumma_situation
+				start_phase = oumma_phase_fragmentation
+			}
+		}
+		else = {
+			remove_global_variable = oumma_setup_done # pas d'annonce de phase pendant le recalcul
+			situation:oumma_situation = { oumma_on_situation_start_effect = yes }
+		}
+		# 0.8.6 : luttes vanilla gardées par la règle : on les lance ici (elles ne démarrent plus dans l'histoire)
+		if = {
+			limit = { has_game_rule = oumma_struggles_kept }
+			situation:oumma_situation = { oumma_v06_struggle_rule_effect = yes }
 		}
 		# Fusion des luttes ibérique et perse dans la situation (SIT-06)
 		if = {
@@ -27,6 +44,45 @@ oumma_game_start_effect = {
 		set_global_variable = { name = oumma_mamluk_revolts value = 0 }
 		set_global_variable = { name = oumma_dhimmi_unrests value = 0 }
 		set_global_variable = { name = oumma_invasions_count value = 0 }
+	}
+	# 0.8.6b : les luttes vanilla ne démarrent plus dans l'histoire ; on les lance si on les garde ou si le cycle est désactivé,
+	# selon leurs règles vanilla (par défaut activées)
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = oumma_struggles_kept
+				has_game_rule = oumma_situation_off
+			}
+		}
+		if = {
+			limit = {
+				has_game_rule = struggle_iberia_toggle_on
+				has_dlc_feature = the_fate_of_iberia
+				current_year >= 718
+				NOT = { exists = struggle:iberian_struggle }
+			}
+			start_struggle = { struggle_type = iberian_struggle start_phase = struggle_iberia_phase_opportunity }
+			struggle:iberian_struggle ?= {
+				set_culture_as_uninvolved = culture:aragonese
+				set_faith_as_involved = rite:mozarabic_church.faith
+				set_faith_as_uninvolved = faith:catholic
+			}
+		}
+		if = {
+			limit = {
+				has_game_rule = struggle_persia_toggle_on
+				has_fp3_dlc_trigger = yes
+				current_year >= 865
+				current_year < 970
+				NOT = { exists = struggle:persian_struggle }
+			}
+			start_struggle = { struggle_type = persian_struggle start_phase = struggle_persia_phase_unrest }
+			struggle:persian_struggle ?= {
+				fp3_remove_vassal_contract_cooldown_for_tension_effect = yes
+				title:e_arabia = { set_variable = struggle_block_dissolution_faction }
+				title:d_sunni = { set_variable = struggle_block_dissolution_faction }
+			}
+		}
 	}
 }
 
@@ -125,7 +181,7 @@ oumma_front_wake_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.8.0|event=front_awake"
+		debug_log = "OUMMA|v=0.8.6|event=front_awake"
 		debug_log_scopes = yes
 	}
 }
@@ -151,7 +207,7 @@ oumma_front_sleep_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.8.0|event=front_asleep"
+		debug_log = "OUMMA|v=0.8.6|event=front_asleep"
 		debug_log_scopes = yes
 	}
 }
@@ -369,6 +425,10 @@ oumma_on_phase_start_effect = {
 			}
 			oumma_soc_archive_effect = { NEXT = $PHASE$ }
 		}
+		if = {
+			limit = { has_variable = oumma_last_phase NOT = { var:oumma_last_phase = $PHASE$ } }
+			set_variable = { name = oumma_phase_really_changed value = yes days = 1 }
+		}
 		set_variable = { name = oumma_last_phase value = $PHASE$ }
 		if = {
 			limit = { has_variable = oumma_awake has_global_variable = oumma_setup_done NOT = { has_variable = oumma_soc_waking } }
@@ -377,7 +437,7 @@ oumma_on_phase_start_effect = {
 		every_situation_sub_region_participant = {
 			limit = {
 				has_global_variable = oumma_setup_done
-				scope:oumma_changed_front = { has_variable = oumma_awake }
+				scope:oumma_changed_front = { has_variable = oumma_awake has_variable = oumma_phase_really_changed }
 				is_ai = no
 				exists = capital_county
 				scope:oumma_changed_front = { situation_sub_region_has_county = prev.capital_county }
@@ -386,11 +446,12 @@ oumma_on_phase_start_effect = {
 			set_variable = { name = oumma_notify_front value = scope:oumma_changed_front.var:oumma_front days = 30 }
 			trigger_event = oumma_sit.0001
 		}
+		if = { limit = { has_variable = oumma_phase_really_changed } remove_variable = oumma_phase_really_changed }
 	}
 	oumma_mirror_globals_effect = yes
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.8.0|event=phase_change"
+		debug_log = "OUMMA|v=0.8.6|event=phase_change"
 		debug_log_scopes = yes
 	}
 }
@@ -638,7 +699,7 @@ oumma_steppe_invasion_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.8.0|event=invasion"
+		debug_log = "OUMMA|v=0.8.6|event=invasion"
 		debug_log_scopes = yes
 	}
 }

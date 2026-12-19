@@ -1,0 +1,93 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v08/gen_selftest.py : ne pas modifier à la main.
+namespace = oumma_selftest
+
+oumma_selftest.0001 = {
+	hidden = yes
+	immediate = {
+		debug_log = "OUMMA_TEST|start|INFO|selftest 0.8.4 begins"
+		add_gold = 5000 add_piety = 3000 add_prestige = 3000
+		set_variable = { name = oumma_waqf_count value = 2 }
+		if = { limit = { can_execute_decision = oumma_found_waqf_decision } debug_log = "OUMMA_TEST|A5.4a|INFO|valid found waqf 3" } else = { debug_log = "OUMMA_TEST|A5.4a|INFO|NOT valid (forced) found waqf 3" }
+		execute_decision = oumma_found_waqf_decision
+		if = { limit = { has_variable = oumma_waqf_count var:oumma_waqf_count >= 3 } debug_log = "OUMMA_TEST|A5.4|OK|waqf count >= 3" } else = { debug_log = "OUMMA_TEST|A5.4|KO|waqf count >= 3" }
+		if = { limit = { has_trait = oumma_waqf_patron } debug_log = "OUMMA_TEST|A5.4t|OK|trait Waqf Patron at the 3rd waqf" } else = { debug_log = "OUMMA_TEST|A5.4t|KO|trait Waqf Patron at the 3rd waqf" }
+		if = { limit = { any_held_title = { tier = tier_county has_county_modifier = oumma_waqf_modifier } } debug_log = "OUMMA_TEST|A5.4m|OK|a county has the waqf modifier" } else = { debug_log = "OUMMA_TEST|A5.4m|KO|a county has the waqf modifier" }
+		if = { limit = { can_execute_decision = oumma_v07_confiscate_waqf_decision } debug_log = "OUMMA_TEST|A6.3|INFO|valid confiscate waqf" } else = { debug_log = "OUMMA_TEST|A6.3|INFO|NOT valid (forced) confiscate waqf" }
+		execute_decision = oumma_v07_confiscate_waqf_decision
+		if = { limit = { has_character_modifier = oumma_v07_waqf_confiscated_modifier } debug_log = "OUMMA_TEST|A6.3|OK|confiscation modifier" } else = { debug_log = "OUMMA_TEST|A6.3|KO|confiscation modifier" }
+		if = { limit = { var:oumma_waqf_count = 2 } debug_log = "OUMMA_TEST|A6.3c|OK|waqf count back to 2" } else = { debug_log = "OUMMA_TEST|A6.3c|KO|waqf count back to 2" }
+		if = { limit = { can_execute_decision = oumma_choose_madhhab_decision } debug_log = "OUMMA_TEST|A6.4|OK|school of law decision valid" } else = { debug_log = "OUMMA_TEST|A6.4|KO|school of law decision valid" }
+		if = { limit = { NOT = { has_variable = oumma_mamluk_market } } if = { limit = { can_execute_decision = oumma_open_mamluk_market_decision } debug_log = "OUMMA_TEST|A7.0|INFO|valid open mamluk market" } else = { debug_log = "OUMMA_TEST|A7.0|INFO|NOT valid (forced) open mamluk market" }
+		execute_decision = oumma_open_mamluk_market_decision }
+		if = { limit = { has_variable = oumma_mamluk_market } debug_log = "OUMMA_TEST|A7.0|OK|mamluk market open" } else = { debug_log = "OUMMA_TEST|A7.0|KO|mamluk market open" }
+		if = { limit = { can_execute_decision = oumma_v07_buy_mamluk_boys_decision } debug_log = "OUMMA_TEST|A7.1|INFO|valid buy young mamluks" } else = { debug_log = "OUMMA_TEST|A7.1|INFO|NOT valid (forced) buy young mamluks" }
+		execute_decision = oumma_v07_buy_mamluk_boys_decision
+		if = { limit = { variable_list_size = { name = oumma_v07_mamluk_trainees value >= 3 } } debug_log = "OUMMA_TEST|A7.1|OK|3 trainees in list" } else = { debug_log = "OUMMA_TEST|A7.1|KO|3 trainees in list" }
+		create_character = { employer = root age = 20 gender_female_chance = 0 faith = root.faith culture = root.culture dynasty = none martial = 5 prowess = 5 save_scope_as = oumma_st_trainee }
+		add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee }
+		if = { limit = { exists = scope:oumma_st_trainee } set_variable = { name = oumma_st_skill value = scope:oumma_st_trainee.martial } change_variable = { name = oumma_st_skill add = scope:oumma_st_trainee.prowess } }
+		oumma_v07_mamluk_training_effect = yes
+		if = { limit = { exists = scope:oumma_st_trainee } set_variable = { name = oumma_st_skill2 value = scope:oumma_st_trainee.martial } change_variable = { name = oumma_st_skill2 add = scope:oumma_st_trainee.prowess } }
+		if = { limit = { scope:oumma_st_trainee = { employer ?= root } } debug_log = "OUMMA_TEST|A7.2e|OK|trainee employed by me" } else = { debug_log = "OUMMA_TEST|A7.2e|KO|trainee employed by me" }
+		if = { limit = { NOT = { is_target_in_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee } } } debug_log = "OUMMA_TEST|A7.2l|OK|graduated trainee removed from list" } else = { debug_log = "OUMMA_TEST|A7.2l|KO|graduated trainee removed from list" }
+		if = { limit = { var:oumma_st_skill2 > var:oumma_st_skill } debug_log = "OUMMA_TEST|A7.2s|OK|trainee gains +1 skill" } else = { debug_log = "OUMMA_TEST|A7.2s|KO|trainee gains +1 skill" }
+		if = { limit = { scope:oumma_st_trainee = { has_trait = oumma_mamluk_origin } } debug_log = "OUMMA_TEST|A7.2t|OK|trainee graduates with Mamluk Born" } else = { debug_log = "OUMMA_TEST|A7.2t|KO|trainee graduates with Mamluk Born" }
+		set_variable = { name = oumma_st_mam value = 0 } every_courtier = { limit = { has_trait = oumma_mamluk_origin } root = { change_variable = { name = oumma_st_mam add = 1 } } }
+		if = { limit = { can_execute_decision = oumma_v06_free_mamluk_decision } debug_log = "OUMMA_TEST|A7.3|INFO|valid free a mamluk" } else = { debug_log = "OUMMA_TEST|A7.3|INFO|NOT valid (forced) free a mamluk" }
+		execute_decision = oumma_v06_free_mamluk_decision
+		set_variable = { name = oumma_st_mam2 value = 0 } every_courtier = { limit = { has_trait = oumma_mamluk_origin } root = { change_variable = { name = oumma_st_mam2 add = 1 } } }
+		if = { limit = { var:oumma_st_mam2 > var:oumma_st_mam } debug_log = "OUMMA_TEST|A7.3|OK|new courtier with Mamluk Born" } else = { debug_log = "OUMMA_TEST|A7.3|KO|new courtier with Mamluk Born" }
+		if = { limit = { any_county = { has_variable = oumma_dhimmi_share } } debug_log = "OUMMA_TEST|A8.0|OK|counties have a dhimmi share" } else = { debug_log = "OUMMA_TEST|A8.0|KO|counties have a dhimmi share" }
+		if = { limit = { title:c_alexandria = { has_variable = oumma_dhimmi_share } } debug_log = "OUMMA_TEST|A8.1|OK|Alexandria has a community" } else = { debug_log = "OUMMA_TEST|A8.1|KO|Alexandria has a community" }
+		if = { limit = { any_county = { has_variable = oumma_dhimmi_share var:oumma_dhimmi_share >= 20 } } debug_log = "OUMMA_TEST|A8.2|OK|a large community exists (>= 20%)" } else = { debug_log = "OUMMA_TEST|A8.2|KO|a large community exists (>= 20%)" }
+		if = { limit = { can_execute_decision = oumma_dhimma_strict_decision } debug_log = "OUMMA_TEST|A8.3|INFO|valid strict dhimma policy" } else = { debug_log = "OUMMA_TEST|A8.3|INFO|NOT valid (forced) strict dhimma policy" }
+		execute_decision = oumma_dhimma_strict_decision
+		if = { limit = { has_character_modifier = oumma_dhimma_strict_modifier } debug_log = "OUMMA_TEST|A8.3|OK|strict policy modifier" } else = { debug_log = "OUMMA_TEST|A8.3|KO|strict policy modifier" }
+		if = { limit = { can_execute_decision = oumma_v07_islamic_quarter_slot_decision } debug_log = "OUMMA_TEST|A3.1|INFO|valid grant land for an Islamic quarter" } else = { debug_log = "OUMMA_TEST|A3.1|INFO|NOT valid (forced) grant land for an Islamic quarter" }
+		execute_decision = oumma_v07_islamic_quarter_slot_decision
+		if = { limit = { can_execute_decision = oumma_v07_change_own_allegiance_decision } debug_log = "OUMMA_TEST|A2.1|INFO|valid change own allegiance" } else = { debug_log = "OUMMA_TEST|A2.1|INFO|NOT valid (forced) change own allegiance" }
+		execute_decision = oumma_v07_change_own_allegiance_decision
+		
+		if = { limit = { NOT = { has_global_variable = oumma_main_caliph } } debug_log = "OUMMA_TEST|B0|INFO|no main caliph global var yet" }
+		if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } if = { limit = { can_execute_decision = oumma_v07_seek_investiture_decision } debug_log = "OUMMA_TEST|B2|INFO|valid seek investiture" } else = { debug_log = "OUMMA_TEST|B2|INFO|NOT valid (forced) seek investiture" }
+		execute_decision = oumma_v07_seek_investiture_decision if = { limit = { has_character_modifier = oumma_v07_invested_modifier } debug_log = "OUMMA_TEST|B2|OK|invested modifier" } else = { debug_log = "OUMMA_TEST|B2|KO|invested modifier" } }
+		if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } if = { limit = { can_execute_decision = oumma_v07_become_protector_decision } debug_log = "OUMMA_TEST|B3|INFO|valid become protector" } else = { debug_log = "OUMMA_TEST|B3|INFO|NOT valid (forced) become protector" }
+		execute_decision = oumma_v07_become_protector_decision if = { limit = { has_global_variable = oumma_v07_protector global_var:oumma_v07_protector = root } debug_log = "OUMMA_TEST|B3|OK|global protector = me" } else = { debug_log = "OUMMA_TEST|B3|KO|global protector = me" } if = { limit = { can_execute_decision = oumma_v07_renounce_protector_decision } debug_log = "OUMMA_TEST|B4|INFO|valid renounce protector" } else = { debug_log = "OUMMA_TEST|B4|INFO|NOT valid (forced) renounce protector" }
+		execute_decision = oumma_v07_renounce_protector_decision if = { limit = { NOT = { has_character_modifier = oumma_v07_caliph_protector_modifier } } debug_log = "OUMMA_TEST|B4|OK|protector modifier removed" } else = { debug_log = "OUMMA_TEST|B4|KO|protector modifier removed" } }
+		trigger_event = { id = oumma_selftest.0002 days = 1 }
+	}
+}
+
+oumma_selftest.0002 = {
+	hidden = yes
+	immediate = {
+		if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } if = { limit = { can_execute_decision = oumma_v07_proclaim_anticaliph_decision } debug_log = "OUMMA_TEST|B5|INFO|valid proclaim anti-caliph" } else = { debug_log = "OUMMA_TEST|B5|INFO|NOT valid (forced) proclaim anti-caliph" }
+		execute_decision = oumma_v07_proclaim_anticaliph_decision if = { limit = { has_variable = oumma_v07_anticaliph has_character_modifier = oumma_v07_anticaliph_modifier } debug_log = "OUMMA_TEST|B5|OK|anti-caliph var and modifier" } else = { debug_log = "OUMMA_TEST|B5|KO|anti-caliph var and modifier" } }
+		if = { limit = { has_variable = oumma_v07_anticaliph } start_war = { casus_belli = oumma_v07_legitimacy_war target = global_var:oumma_main_caliph } if = { limit = { any_character_war = { using_cb = oumma_v07_legitimacy_war } } debug_log = "OUMMA_TEST|B6a|OK|legitimacy war started" } else = { debug_log = "OUMMA_TEST|B6a|KO|legitimacy war started" } }
+		set_variable = { name = oumma_st_legit value = global_var:oumma_main_caliph.var:oumma_caliph_legitimacy }
+		trigger_event = { id = oumma_selftest.0003 days = 1 }
+	}
+}
+
+oumma_selftest.0003 = {
+	hidden = yes
+	immediate = {
+		every_character_war = { limit = { using_cb = oumma_v07_legitimacy_war primary_attacker = root } end_war = attacker }
+		if = { limit = { OR = { oumma_is_caliph_trigger = yes NOT = { global_var:oumma_main_caliph.var:oumma_caliph_legitimacy >= var:oumma_st_legit } } } debug_log = "OUMMA_TEST|B6|OK|legitimacy war won: I am caliph or caliph lost legitimacy" } else = { debug_log = "OUMMA_TEST|B6|KO|legitimacy war won: I am caliph or caliph lost legitimacy" }
+		set_variable = { name = oumma_ulema_approval value = 5 } remove_character_flag = oumma_v07_hostile_fatwa_cd oumma_v07_ulema_tier_effect = yes
+		if = { limit = { has_character_modifier = oumma_v07_ulema_contested_modifier } debug_log = "OUMMA_TEST|A6.0|OK|ulema contested modifier under 30" } else = { debug_log = "OUMMA_TEST|A6.0|KO|ulema contested modifier under 30" }
+		set_variable = { name = oumma_ulema_approval value = 50 } oumma_v07_ulema_tier_effect = yes
+		remove_variable = oumma_st_skill remove_variable = oumma_st_skill2 remove_variable = oumma_st_mam remove_variable = oumma_st_mam2 remove_variable = oumma_st_legit
+		debug_log = "OUMMA_TEST|end|INFO|selftest 0.8.4 finished"
+		trigger_event = oumma_selftest.0004
+	}
+}
+
+oumma_selftest.0004 = {
+	type = character_event
+	title = oumma_selftest.0004.t
+	desc = oumma_selftest.0004.desc
+	theme = learning
+	left_portrait = { character = root animation = personality_rational }
+	option = { name = oumma_selftest.0004.a }
+}
