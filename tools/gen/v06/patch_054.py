@@ -472,6 +472,28 @@ PATCHES.append(("common/scripted_effects/oumma_effects.txt",
 
 
 PATCHES.append(("common/scripted_effects/oumma_effects.txt", '\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tOR = {\n\t\t\t\thas_game_rule = oumma_struggles_kept\n\t\t\t\thas_game_rule = oumma_situation_off\n\t\t\t}\n\t\t}\n\t\tif = {\n\t\t\tlimit = { always = yes }\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\thas_dlc_feature = the_fate_of_iberia\n\t\t\t\t\tcurrent_year >= 718\n\t\t\t\t\tNOT = { exists = struggle:iberian_struggle }\n\t\t\t\t}\n\t\t\t\tstart_struggle = { struggle_type = iberian_struggle start_phase = struggle_iberia_phase_opportunity }\n\t\t\t}\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\thas_fp3_dlc_trigger = yes\n\t\t\t\t\tcurrent_year >= 865\n\t\t\t\t\tcurrent_year < 970\n\t\t\t\t\tNOT = { exists = struggle:persian_struggle }\n\t\t\t\t}\n\t\t\t\tstart_struggle = { struggle_type = persian_struggle start_phase = struggle_persia_phase_unrest }\n\t\t\t}\n\t\t}\n\t\t# Fusion des luttes ibérique et perse dans la situation (SIT-06)\n\t\tif = {\n\t\t\tlimit = { has_game_rule = oumma_struggles_merged }\n\t\t\tstruggle:iberian_struggle ?= { end_struggle = yes }\n\t\t\tstruggle:persian_struggle ?= { end_struggle = yes }\n\t\t\tset_global_variable = { name = oumma_struggles_merged value = yes }\n\t\t}\n\t}\n\telse = {\n\t\t# Situation désactivée : les mécaniques indépendantes (calife vivant, waqfs, mamelouks, dhimmis) tournent quand même.\n\t\tset_global_variable = { name = oumma_caliph_legitimacy value = 50 }\n\t\tset_global_variable = { name = oumma_waqfs_total value = 0 }\n\t\tset_global_variable = { name = oumma_mamluk_revolts value = 0 }\n\t\tset_global_variable = { name = oumma_dhimmi_unrests value = 0 }\n\t\tset_global_variable = { name = oumma_invasions_count value = 0 }\n\t}\n', "\t\t}\n\t\t# Fusion des luttes ibérique et perse dans la situation (SIT-06)\n\t\tif = {\n\t\t\tlimit = { has_game_rule = oumma_struggles_merged }\n\t\t\tstruggle:iberian_struggle ?= { end_struggle = yes }\n\t\t\tstruggle:persian_struggle ?= { end_struggle = yes }\n\t\t\tset_global_variable = { name = oumma_struggles_merged value = yes }\n\t\t}\n\t}\n\telse = {\n\t\t# Situation désactivée : les mécaniques indépendantes (calife vivant, waqfs, mamelouks, dhimmis) tournent quand même.\n\t\tset_global_variable = { name = oumma_caliph_legitimacy value = 50 }\n\t\tset_global_variable = { name = oumma_waqfs_total value = 0 }\n\t\tset_global_variable = { name = oumma_mamluk_revolts value = 0 }\n\t\tset_global_variable = { name = oumma_dhimmi_unrests value = 0 }\n\t\tset_global_variable = { name = oumma_invasions_count value = 0 }\n\t}\n\t# 0.8.6b : les luttes vanilla ne démarrent plus dans l'histoire ; on les lance si on les garde ou si le cycle est désactivé,\n\t# selon leurs règles vanilla (par défaut activées)\n\tif = {\n\t\tlimit = {\n\t\t\tOR = {\n\t\t\t\thas_game_rule = oumma_struggles_kept\n\t\t\t\thas_game_rule = oumma_situation_off\n\t\t\t}\n\t\t}\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\thas_game_rule = struggle_iberia_toggle_on\n\t\t\t\thas_dlc_feature = the_fate_of_iberia\n\t\t\t\tcurrent_year >= 718\n\t\t\t\tNOT = { exists = struggle:iberian_struggle }\n\t\t\t}\n\t\t\tstart_struggle = { struggle_type = iberian_struggle start_phase = struggle_iberia_phase_opportunity }\n\t\t}\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\thas_game_rule = struggle_persia_toggle_on\n\t\t\t\thas_fp3_dlc_trigger = yes\n\t\t\t\tcurrent_year >= 865\n\t\t\t\tcurrent_year < 970\n\t\t\t\tNOT = { exists = struggle:persian_struggle }\n\t\t\t}\n\t\t\tstart_struggle = { struggle_type = persian_struggle start_phase = struggle_persia_phase_unrest }\n\t\t}\n\t}\n"))
+# 0.8.6c (Codex) : rejouer l'initialisation vanilla des luttes lancées après le lobby (game_start.txt)
+PATCHES.append(("common/scripted_effects/oumma_effects.txt",
+"""			start_struggle = { struggle_type = iberian_struggle start_phase = struggle_iberia_phase_opportunity }
+""",
+"""			start_struggle = { struggle_type = iberian_struggle start_phase = struggle_iberia_phase_opportunity }
+			struggle:iberian_struggle ?= {
+				set_culture_as_uninvolved = culture:aragonese
+				set_faith_as_involved = rite:mozarabic_church.faith
+				set_faith_as_uninvolved = faith:catholic
+			}
+"""))
+PATCHES.append(("common/scripted_effects/oumma_effects.txt",
+"""			start_struggle = { struggle_type = persian_struggle start_phase = struggle_persia_phase_unrest }
+""",
+"""			start_struggle = { struggle_type = persian_struggle start_phase = struggle_persia_phase_unrest }
+			struggle:persian_struggle ?= {
+				fp3_remove_vassal_contract_cooldown_for_tension_effect = yes
+				title:e_arabia = { set_variable = struggle_block_dissolution_faction }
+				title:d_sunni = { set_variable = struggle_block_dissolution_faction }
+			}
+"""))
+
 
 def _migrate():
     for rel, old, new in MIGRATIONS:

@@ -58,6 +58,11 @@ oumma_game_start_effect = {
 				NOT = { exists = struggle:iberian_struggle }
 			}
 			start_struggle = { struggle_type = iberian_struggle start_phase = struggle_iberia_phase_opportunity }
+			struggle:iberian_struggle ?= {
+				set_culture_as_uninvolved = culture:aragonese
+				set_faith_as_involved = rite:mozarabic_church.faith
+				set_faith_as_uninvolved = faith:catholic
+			}
 		}
 		if = {
 			limit = {
@@ -68,6 +73,11 @@ oumma_game_start_effect = {
 				NOT = { exists = struggle:persian_struggle }
 			}
 			start_struggle = { struggle_type = persian_struggle start_phase = struggle_persia_phase_unrest }
+			struggle:persian_struggle ?= {
+				fp3_remove_vassal_contract_cooldown_for_tension_effect = yes
+				title:e_arabia = { set_variable = struggle_block_dissolution_faction }
+				title:d_sunni = { set_variable = struggle_block_dissolution_faction }
+			}
 		}
 	}
 }
