@@ -29,6 +29,7 @@ DATE = re.compile(r"\b(\d{3,4})\.(\d{1,2})\.(\d{1,2})\b")
 # Cibles (plan, EQU-01)
 MIN_PHASES_PER_FRONT = 3
 MAX_PHASE_YEARS = 80
+MIN_AVG_PHASE_YEARS = 8  # 0.8.8 : une phase doit durer, pas basculer chaque année
 UNITED_MIN, UNITED_MAX = 0, 2
 
 
@@ -53,8 +54,10 @@ def parse(path):
             kv = dict(p.split("=", 1) for p in m.group(2).split("|") if "=" in p)
             ev = kv.get("event")
             if ev == "RUN_START":
-                cur = {"checks": [], "years": [], "events": Counter(), "start_date": None, "fails": []}
-                runs.append(cur)
+                # 0.8.8 : des événements (phases, réveils) s'écrivent avant RUN_START ; on garde la même partie.
+                if cur is None or cur["checks"] or cur["years"]:
+                    cur = {"checks": [], "years": [], "events": Counter(), "start_date": None, "fails": []}
+                    runs.append(cur)
                 last_event = ev
                 continue
             if cur is None:
@@ -149,6 +152,11 @@ def analyse(run, start):
         # La dernière période peut être tronquée par la fin du test : on ne la compte que si elle dépasse déjà la limite.
         out("PASS" if dur <= MAX_PHASE_YEARS else "FAIL",
             f"front {fr} : phase la plus longue {longest[0]} = {dur} ans (cible ≤ {MAX_PHASE_YEARS})")
+        done = spans[:-1]  # la dernière phase est encore en cours
+        if done:
+            avg = sum(b - a for _, a, b in done) / len(done)
+            out("PASS" if avg >= MIN_AVG_PHASE_YEARS else "FAIL",
+                f"front {fr} : durée moyenne d'une phase terminée = {avg:.1f} ans (cible ≥ {MIN_AVG_PHASE_YEARS})")
         bad = [p for _, p in seq if p not in PHASES]
         if bad:
             out("FAIL", f"front {fr} : phases inconnues {sorted(set(bad))}")

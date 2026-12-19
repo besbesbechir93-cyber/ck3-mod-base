@@ -436,7 +436,9 @@ oumma_open_mamluk_market_decision = {
 		base = 30
 		modifier = { add = 30 oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 		modifier = { add = 20 oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans } }
-		modifier = { factor = 0 gold < { value = oumma_mamluk_regiment_cost multiply = 1.5 } }
+		# 0.8.8 : l'IA gardait rarement 1,5 fois le coût (aucun marché ouvert en 32 ans d'observation)
+		modifier = { add = 20 gold >= { value = oumma_mamluk_regiment_cost multiply = 1.5 } }
+		modifier = { factor = 0 gold < oumma_mamluk_regiment_cost }
 	}
 }
 

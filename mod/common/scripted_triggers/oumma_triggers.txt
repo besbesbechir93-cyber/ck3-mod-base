@@ -20,6 +20,7 @@ oumma_situation_active_trigger = {
 
 # Le personnage est Protecteur du front donné (scope de sous-région).
 oumma_is_patron_of_sub_region_trigger = {
+	is_alive = yes  # 0.8.8 : les participants peuvent être morts
 	has_variable = oumma_patron_front
 	$SUB_REGION$ = {
 		exists = var:oumma_front

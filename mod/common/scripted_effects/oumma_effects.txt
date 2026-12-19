@@ -181,7 +181,7 @@ oumma_front_wake_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.8.7|event=front_awake"
+		debug_log = "OUMMA|v=0.8.8|event=front_awake"
 		debug_log_scopes = yes
 	}
 }
@@ -207,7 +207,7 @@ oumma_front_sleep_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.8.7|event=front_asleep"
+		debug_log = "OUMMA|v=0.8.8|event=front_asleep"
 		debug_log_scopes = yes
 	}
 }
@@ -248,7 +248,16 @@ oumma_front_yearly_effect = {
 	oumma_soc_bilan_effect = yes
 	oumma_front_indicators_update_effect = yes
 	oumma_soc_delta_effect = yes
-	oumma_front_phase_conditions_effect = yes
+	# 0.8.8 : âge de la phase ; pas de points annuels avant oumma_phase_min_years (les phases changeaient chaque année)
+	if = {
+		limit = { NOT = { has_variable = oumma_phase_years } }
+		set_variable = { name = oumma_phase_years value = 0 }
+	}
+	change_variable = { name = oumma_phase_years add = 1 }
+	if = {
+		limit = { var:oumma_phase_years >= oumma_phase_min_years }
+		oumma_front_phase_conditions_effect = yes
+	}
 	if = {
 		limit = { has_variable = oumma_core }
 		set_variable = { name = oumma_banner_share value = oumma_front_banner_share }
@@ -270,44 +279,47 @@ oumma_front_yearly_effect = {
 			remove_variable = oumma_invasion_malus
 		}
 	}
-	# Catalyseurs du bilan
-	# Usure de phase : chaque année, des points vers la phase suivante naturelle (seule cible de ce catalyseur).
-	trigger_sub_region_catalyst = oumma_catalyst_phase_fatigue
+	# Catalyseurs du bilan (0.8.8 : seulement quand la phase a l'âge minimal)
 	if = {
-		limit = { oumma_front_stability <= 15 }
-		trigger_sub_region_catalyst = oumma_catalyst_front_collapse
-	}
-	if = {
-		limit = { oumma_front_stability <= 35 }
-		trigger_sub_region_catalyst = oumma_catalyst_front_divided
-	}
-	else_if = {
-		limit = { oumma_front_stability >= 65 }
-		trigger_sub_region_catalyst = oumma_catalyst_front_consolidated
-	}
-	if = {
-		limit = { oumma_front_muslim_held_share <= 0.65 }
-		trigger_sub_region_catalyst = oumma_catalyst_infidel_pressure
-	}
-	if = {
-		limit = { oumma_front_muslim_civil_wars >= 1 }
-		oumma_soc_muslim_civil_war_effect = yes
-	}
-	else_if = {
-		limit = {
-			oumma_front_stability >= 45
-			oumma_front_muslim_share >= 0.3
-			oumma_front_muslim_share <= 0.9
+		limit = { var:oumma_phase_years >= oumma_phase_min_years }
+		# Usure de phase : chaque année, des points vers la phase suivante naturelle (seule cible de ce catalyseur).
+		trigger_sub_region_catalyst = oumma_catalyst_phase_fatigue
+		if = {
+			limit = { oumma_front_stability <= 15 }
+			trigger_sub_region_catalyst = oumma_catalyst_front_collapse
 		}
-		trigger_sub_region_catalyst = oumma_catalyst_peaceful_exchange
-	}
-	if = {
-		limit = { global_var:oumma_unity >= 70 }
-		trigger_sub_region_catalyst = oumma_catalyst_unity_high
-	}
-	else_if = {
-		limit = { global_var:oumma_unity <= 30 }
-		trigger_sub_region_catalyst = oumma_catalyst_unity_low
+		if = {
+			limit = { oumma_front_stability <= 35 }
+			trigger_sub_region_catalyst = oumma_catalyst_front_divided
+		}
+		else_if = {
+			limit = { oumma_front_stability >= 65 }
+			trigger_sub_region_catalyst = oumma_catalyst_front_consolidated
+		}
+		if = {
+			limit = { oumma_front_muslim_held_share <= 0.65 }
+			trigger_sub_region_catalyst = oumma_catalyst_infidel_pressure
+		}
+		if = {
+			limit = { oumma_front_muslim_civil_wars >= 1 }
+			oumma_soc_muslim_civil_war_effect = yes
+		}
+		else_if = {
+			limit = {
+				oumma_front_stability >= 45
+				oumma_front_muslim_share >= 0.3
+				oumma_front_muslim_share <= 0.9
+			}
+			trigger_sub_region_catalyst = oumma_catalyst_peaceful_exchange
+		}
+		if = {
+			limit = { global_var:oumma_unity >= 70 }
+			trigger_sub_region_catalyst = oumma_catalyst_unity_high
+		}
+		else_if = {
+			limit = { global_var:oumma_unity <= 30 }
+			trigger_sub_region_catalyst = oumma_catalyst_unity_low
+		}
 	}
 	# Le front pèse sur le Rayonnement de ses grands souverains musulmans
 	save_temporary_scope_as = oumma_front_scope
@@ -430,6 +442,11 @@ oumma_on_phase_start_effect = {
 			set_variable = { name = oumma_phase_really_changed value = yes days = 1 }
 		}
 		set_variable = { name = oumma_last_phase value = $PHASE$ }
+		# 0.8.8 : la nouvelle phase repart de zéro an
+		if = {
+			limit = { has_variable = oumma_phase_really_changed }
+			set_variable = { name = oumma_phase_years value = 0 }
+		}
 		if = {
 			limit = { has_variable = oumma_awake has_global_variable = oumma_setup_done NOT = { has_variable = oumma_soc_waking } }
 			oumma_mv_phase_rewards_effect = yes
@@ -451,7 +468,7 @@ oumma_on_phase_start_effect = {
 	oumma_mirror_globals_effect = yes
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.8.7|event=phase_change"
+		debug_log = "OUMMA|v=0.8.8|event=phase_change"
 		debug_log_scopes = yes
 	}
 }
@@ -699,7 +716,7 @@ oumma_steppe_invasion_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.8.7|event=invasion"
+		debug_log = "OUMMA|v=0.8.8|event=invasion"
 		debug_log_scopes = yes
 	}
 }

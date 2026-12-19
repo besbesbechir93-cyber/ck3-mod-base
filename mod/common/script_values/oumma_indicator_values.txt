@@ -45,7 +45,7 @@ oumma_front_jurists = {
 oumma_front_waqf_founders = {
 	value = 0
 	every_situation_sub_region_participant = {
-		limit = { has_variable = oumma_waqf_count }
+		limit = { is_alive = yes has_variable = oumma_waqf_count }
 		add = 1
 	}
 }
