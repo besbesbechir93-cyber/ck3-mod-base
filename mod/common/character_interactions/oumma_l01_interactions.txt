@@ -336,6 +336,7 @@ oumma_l01_call_defender_interaction = {
 					add_to_variable_list = { name = oumma_l01_answered_by target = scope:recipient }
 				}
 				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l01_call_defender_accepted }
+				oumma_l03_front_catalyst_effect = { CHAR = scope:recipient CATALYST = oumma_catalyst_l03_pact_defended }
 			}
 			else = {
 				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_call_defender_failed }
@@ -352,6 +353,7 @@ oumma_l01_call_defender_interaction = {
 				add_to_variable_list = { name = oumma_l01_answered_by target = scope:recipient }
 			}
 			oumma_l01_end_protection_effect = { TITLE = scope:oumma_l01_owner SUSPEND = no }
+			oumma_l03_front_catalyst_effect = { CHAR = scope:recipient CATALYST = oumma_catalyst_l03_pact_broken }
 			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_bad TITLE = oumma_l01_call_defender_refused }
 			scope:recipient = {
 				send_interface_toast = {

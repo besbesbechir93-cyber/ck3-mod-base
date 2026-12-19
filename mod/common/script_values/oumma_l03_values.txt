@@ -1,0 +1,39 @@
+﻿# L03 — paramètres de prototype de l'ordre politique.
+oumma_l03_order_share_needed = 0.4
+oumma_l03_emiral_share_needed = 0.5
+
+# Points vers les phases (même échelle que oumma_catalyst_values.txt).
+oumma_cat_l03_order_caliphal_to_caliphate = { value = 35 multiply = oumma_speed_mult }
+oumma_cat_l03_order_sultanal_to_sultans = { value = 35 multiply = oumma_speed_mult }
+oumma_cat_l03_order_emiral_to_fragmentation = { value = 35 multiply = oumma_speed_mult }
+oumma_cat_l03_pact_sealed_to_caliphate = { value = 15 multiply = oumma_speed_mult }
+oumma_cat_l03_pact_sealed_to_coexistence = { value = 5 multiply = oumma_speed_mult }
+oumma_cat_l03_pact_defended_to_sultans = { value = 15 multiply = oumma_speed_mult }
+oumma_cat_l03_pact_broken_to_fragmentation = { value = 20 multiply = oumma_speed_mult }
+oumma_cat_l03_pact_broken_to_crisis = { value = 10 multiply = oumma_speed_mult }
+
+# Front scope : parts calculées par oumma_l03_front_order_effect.
+oumma_l03_caliphal_share = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_l03_caliphal_count }
+		add = var:oumma_l03_caliphal_count
+		divide = { value = var:oumma_l03_muslim_count min = 1 }
+	}
+}
+oumma_l03_sultanal_share = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_l03_sultanal_count }
+		add = var:oumma_l03_sultanal_count
+		divide = { value = var:oumma_l03_muslim_count min = 1 }
+	}
+}
+oumma_l03_emiral_share = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_l03_emiral_count }
+		add = var:oumma_l03_emiral_count
+		divide = { value = var:oumma_l03_muslim_count min = 1 }
+	}
+}

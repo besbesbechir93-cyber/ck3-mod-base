@@ -1,5 +1,6 @@
 # État de développement — Le Destin de l’Oumma
-Mis à jour : 2026-12-19, implémentation L02-1 (Dar al-Islam politique) depuis `9a6b3d4e`.
+Mis à jour : 2026-12-19, implémentation L03-1 (ordre politique) après L02-1.
+- **L03-1 implémenté** sur `claude/project-thread-ndqj8q` (PR #7), sans essai en jeu. Sous « Accords négociés » : ordre politique par front calculé depuis les accords (califal, sultanal, sans allégeance, hystérésis 2 bilans), catalyseurs d’accords conclus/honorés/rompus, conditions statistiques califat/sultans/fragmentation et usure de phase désactivées. [Conception et scénarios P01–P05](docs/dev/L03_CONCEPTION.md). `check_mod`/`check_refs` sans nouvelle entrée par rapport à L02-1.
 - **L02-1 implémenté sur `claude/project-thread-ndqj8q`** (base `feat/oumma-l01-politique`), essais en jeu différés à la demande de Bechir. Arbitrage Bechir : hégémonie politique seule (aucun changement de foi, doctrine, titre religieux ni de jure). Fondation par décision (projet, 3 soutiens, appui califal, couverture de la moitié des fronts musulmans éveillés), membres engagés 20 ans, appels défensifs réciproques, tension et dissolution sous 2 membres, renouvellement à la succession, refondation. [Conception et scénarios D01–D10](docs/dev/L02_CONCEPTION.md). BOM UTF-8 ajouté aux fichiers L01 (11 erreurs `check_mod` corrigées).
 - Contrôles L02-1 : `check_mod.py` 29 erreurs/42 avertissements contre 31/39 avant ; les nouvelles entrées sont de la même famille que L01 (clés d’interaction, toasts et listes de variables inconnues du vérificateur). `check_refs.py` inchangé (1 erreur historique `catholic`). PMT, Tiger, moteur, GUI et observateur non exécutés.
 - **0.8.8** intégrée à `master` par la [PR #5](https://github.com/besbesbechir93-cyber/ck3-mod-base/pull/5), fusion `07ccddbf`, arbre mod `e30b70c4d9b4e9647820c87e31d11dcf55a91031`. Le relevé historique L00 et les preuves L01-1 restent rattachés à leurs propres révisions. La source Vanilla demeure Florin 1.21.2.
@@ -18,7 +19,7 @@ Mis à jour : 2026-12-19, implémentation L02-1 (Dar al-Islam politique) depuis 
 - La préparation précédente n’a pas exécuté le synchroniseur sous Windows. L01-1 a contrôlé l’environnement local et constaté l’écart de version. Le test de chargement et les campagnes graphique/observateur du candidat L01 restent à exécuter sur le client cible. Les selftests historiques forcent des décisions ; le parcours natif des interactions a ses propres scénarios.
 
 ## Reprise courte
-« Reprends Le Destin de l’Oumma sur GitHub, branche `claude/project-thread-ndqj8q` (L01 + L02). Lis AGENTS.md, DEV_STATE.md, docs/dev/L02_CONCEPTION.md et la fiche L01. À la reprise des essais, jouer T01–T12 puis D01–D10 sur une nouvelle partie avec « Accords négociés », corriger les régressions, puis ouvrir L03 (cycle politique et mouvements). »
+« Reprends Le Destin de l’Oumma sur GitHub, branche `claude/project-thread-ndqj8q` (L01 + L02). Lis AGENTS.md, DEV_STATE.md, docs/dev/L02_CONCEPTION.md et la fiche L01. À la reprise des essais, jouer T01–T12 puis D01–D10 sur une nouvelle partie avec « Accords négociés », corriger les régressions, puis P01–P05 (L03-1), corriger, et poursuivre L03-2 (mouvements, décisions de phase). »
 
 ## Journal compact
 | Run | Lot | Commit | Résultat | Prochain |
@@ -29,4 +30,5 @@ Mis à jour : 2026-12-19, implémentation L02-1 (Dar al-Islam politique) depuis 
 | 0.8.8 | Équilibrage et observer | `07ccddbf` | PR #5 intégrée, contrôles différentiels, infobulles FR/EN corrigées | observer 0.8.8 sur 1.21.2, puis reprise du contrat L01 |
 | L01-2 | Contrat et environnement | Commit contenant ce fichier (parent `8d04688f`) | Proposition 0.2, export 1.21.2, option militaire sourcée | Arbitrage et implémentation L01 |
 | L01-3 | Tranche politique | `9a6b3d4e` (parent `78ecaf71`) | Mandat défensif, succession, accords califaux et projet Dar implémentés sous règle | Contrôles et scénarios à la reprise des essais |
-| L02-1 | Fondation et maintien Dar | Commit contenant ce fichier (parent `9a6b3d4e`) | Dar politique : fondation, membres, appels, tension, dissolution, succession | Campagne T01–T12 (L01) et D01–D10 (L02), puis L03 |
+| L02-1 | Fondation et maintien Dar | Commit contenant ce fichier (parent `9a6b3d4e`) | Dar politique : fondation, membres, appels, tension, dissolution, succession | Campagne T01–T12 (L01) et D01–D10 (L02) |
+| L03-1 | Ordre politique | Commit contenant ce fichier | Ordre par front depuis les accords, catalyseurs d’accords, usure supprimée sous règle | P01–P05, puis L03-2 mouvements et décisions de phase |

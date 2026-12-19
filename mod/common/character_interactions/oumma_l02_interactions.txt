@@ -158,6 +158,7 @@ oumma_l02_call_member_interaction = {
 					add_to_variable_list = { name = oumma_l01_answered_by target = scope:recipient }
 				}
 				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l02_call_accepted }
+				oumma_l03_front_catalyst_effect = { CHAR = scope:recipient CATALYST = oumma_catalyst_l03_pact_defended }
 			}
 			else = {
 				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_call_defender_failed }
@@ -178,6 +179,7 @@ oumma_l02_call_member_interaction = {
 			}
 			oumma_l02_end_membership_effect = { TITLE = scope:oumma_l01_owner SUSPEND = no }
 			scope:recipient = { add_prestige = { value = oumma_l02_refusal_prestige multiply = -1 } }
+			oumma_l03_front_catalyst_effect = { CHAR = scope:recipient CATALYST = oumma_catalyst_l03_pact_broken }
 			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_bad TITLE = oumma_l02_call_member_refused }
 		}
 	}
@@ -259,6 +261,7 @@ oumma_l02_call_hegemon_interaction = {
 					add_to_variable_list = { name = oumma_l01_answered_by target = scope:recipient }
 				}
 				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l02_call_accepted }
+				oumma_l03_front_catalyst_effect = { CHAR = scope:recipient CATALYST = oumma_catalyst_l03_pact_defended }
 			}
 			else = {
 				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_call_defender_failed }
@@ -285,6 +288,7 @@ oumma_l02_call_hegemon_interaction = {
 				}
 				else = { set_variable = { name = oumma_l02_strain value = 1 } }
 			}
+			oumma_l03_front_catalyst_effect = { CHAR = scope:recipient CATALYST = oumma_catalyst_l03_pact_broken }
 			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_bad TITLE = oumma_l02_call_hegemon_refused }
 		}
 	}

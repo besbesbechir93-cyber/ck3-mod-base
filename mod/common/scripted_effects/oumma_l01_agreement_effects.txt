@@ -215,6 +215,7 @@ oumma_l01_apply_recognition_effect = {
 		trigger_event = { id = oumma_l01.0001 years = 10 }
 	}
 	scope:recipient = { add_opinion = { target = scope:actor modifier = respect_opinion opinion = 15 } }
+	oumma_l03_front_catalyst_effect = { CHAR = scope:actor CATALYST = oumma_catalyst_l03_pact_sealed }
 }
 
 oumma_l01_apply_investiture_effect = {
@@ -232,6 +233,7 @@ oumma_l01_apply_investiture_effect = {
 		add_prestige = 100
 		add_opinion = { target = scope:actor modifier = respect_opinion opinion = 20 }
 	}
+	oumma_l03_front_catalyst_effect = { CHAR = scope:actor CATALYST = oumma_catalyst_l03_pact_sealed }
 }
 
 oumma_l01_apply_protection_effect = {
@@ -255,6 +257,7 @@ oumma_l01_apply_protection_effect = {
 		remove_character_modifier = oumma_l01_protector_modifier
 		add_character_modifier = { modifier = oumma_l01_protector_modifier years = 10 }
 	}
+	oumma_l03_front_catalyst_effect = { CHAR = $PROTECTOR$ CATALYST = oumma_catalyst_l03_pact_defended }
 }
 
 oumma_l01_apply_support_effect = {
