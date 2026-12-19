@@ -20,6 +20,10 @@ oumma_game_start_effect = {
 				start_phase = oumma_phase_fragmentation
 			}
 		}
+		else = {
+			remove_global_variable = oumma_setup_done # pas d'annonce de phase pendant le recalcul
+			situation:oumma_situation = { oumma_on_situation_start_effect = yes }
+		}
 		# 0.8.6 : luttes vanilla gardées par la règle : on les lance ici (elles ne démarrent plus dans l'histoire)
 		if = {
 			limit = { has_game_rule = oumma_struggles_kept }

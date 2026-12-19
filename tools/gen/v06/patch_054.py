@@ -494,6 +494,21 @@ PATCHES.append(("common/scripted_effects/oumma_effects.txt",
 			}
 """))
 
+# 0.8.6d : le cycle démarre dans l'histoire (1.1.1) ; après le lobby on recalcule les fronts avec les vrais souverains
+PATCHES.append(("common/scripted_effects/oumma_effects.txt",
+"""				start_phase = oumma_phase_fragmentation
+			}
+		}
+		# 0.8.6 : luttes vanilla gardées""",
+"""				start_phase = oumma_phase_fragmentation
+			}
+		}
+		else = {
+			remove_global_variable = oumma_setup_done # pas d'annonce de phase pendant le recalcul
+			situation:oumma_situation = { oumma_on_situation_start_effect = yes }
+		}
+		# 0.8.6 : luttes vanilla gardées"""))
+
 
 def _migrate():
     for rel, old, new in MIGRATIONS:

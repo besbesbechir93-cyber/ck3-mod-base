@@ -1,0 +1,13 @@
+﻿# Le Destin de l'Oumma 0.8.6 : le cycle démarre pendant le chargement, avant le choix du personnage
+# (comme la Grande Steppe vanilla). Les règles sont appliquées après le lobby (oumma_game_start_effect).
+1.1.1 = {
+	effect = {
+		if = {
+			limit = { NOT = { exists = situation:oumma_situation } }
+			start_situation = {
+				type = oumma_situation
+				start_phase = oumma_phase_fragmentation
+			}
+		}
+	}
+}
