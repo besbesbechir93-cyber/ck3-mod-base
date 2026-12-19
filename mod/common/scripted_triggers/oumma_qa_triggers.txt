@@ -1,0 +1,25 @@
+﻿# Portée personnage. Le banc est opt-in et réservé au joueur humain.
+oumma_qa_manual_enabled_trigger = {
+	debug_only = yes
+	is_ai = no
+	has_game_rule = oumma_qa_setup_on
+	oumma_l01_enabled_trigger = yes
+}
+
+oumma_qa_prepared_dar_trigger = {
+	oumma_qa_manual_enabled_trigger = yes
+	has_character_flag = oumma_qa_prepared_dar
+}
+
+# Portée personnage indépendant, root = joueur qui utilise la décision.
+oumma_qa_donor_trigger = {
+	is_ai = yes
+	this != root
+	oumma_l01_sovereign_trigger = yes
+	oumma_l01_signing_trigger = yes
+	NOT = { is_at_war_with = root }
+	primary_title ?= {
+		oumma_l01_project_active_trigger = no
+		oumma_l01_support_active_trigger = no
+	}
+}

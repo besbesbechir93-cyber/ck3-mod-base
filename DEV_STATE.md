@@ -1,4 +1,10 @@
 # État de développement — Le Destin de l’Oumma
+Mis à jour — kit de campagnes de la 0.9.0 corrigée.
+
+- La correction Dar et analyseur est sur GitHub au commit `b90254d25`. Le commit suivant ajoute un banc manuel opt-in, visible uniquement au joueur en mode débogage avec Accords négociés et « Préparation des tests du Dar ». Quatre décisions préparent la fondation, déclenchent la succession, préparent le prochain bilan de dissolution et testent la destruction du titre. Le parcours de fondation passe par la décision normale. Le joueur confirme séparément les conditions sans assistance et le cas d'héritier invalide.
+- Audit statique du mod complet sur Florin 1.21.2. `check_mod` et `check_refs` 0 erreur, 10 tests Python passent, px-lsp 0 diagnostic, PMT 0 erreur et 200 avertissements. L'aperçu GUI statique a été produit. Tiger 1.19.0 ne signale rien dans les nouvelles décisions et gardes QA, avec des diagnostics résiduels sur Florin. Le précontrôle de script conserve l'alerte historique sur les points Dîn. Régénération Windows 11/12 identiques, pont des luttes en écart de format déjà caractérisé. Les résultats moteur de la 0.9.0 restent à renseigner par Bechir.
+- Les deux observateurs gardent le banc désactivé et Journal de test activé, en comparant Accords négociés à Décisions historiques de 867 à 967. Voir [les campagnes Dar et observateur](tests/campagne-0.9.0-dar.md).
+
 Mis à jour le 2026-12-19 UTC — correctifs de la 0.9.0.
 
 - **Candidat 0.9.0 corrigé** sur la branche locale `fix/oumma-0.9.0-observer-dar`, depuis `master@f9e7d1b3847f154e822dc422f61a0a39585f6976`. Arbre mod `ac8620491eb54504bc8c5d9a88df893ec21a80e0`. Le correctif L02 garde la voie religieuse Vanilla hors « Accords négociés » et centralise le nettoyage du Dar après destruction, avec rattrapage annuel des sauvegardes. L'analyseur refuse les journaux incomplets et suit les transitions du Dar dans l'ordre, y compris à partir d'un Dar préexistant. Voir E-022, E-024 et E-031.

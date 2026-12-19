@@ -60,6 +60,10 @@ oumma_l02_found_dar_effect = {
 	add_prestige = oumma_l02_found_prestige_reward
 	dynasty ?= { add_dynasty_prestige = oumma_l02_found_prestige_reward }
 	set_global_variable = { name = oumma_l02_political_dar value = yes }
+	if = {
+		limit = { has_character_flag = oumma_qa_prepared_dar }
+		remove_character_flag = oumma_qa_prepared_dar
+	}
 	title:h_dar_al_islam = {
 		if = {
 			limit = { NOT = { has_variable = oumma_l01_tenure } }

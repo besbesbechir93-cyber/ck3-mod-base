@@ -31,7 +31,7 @@ Les contrôles statiques, les essais graphiques et la campagne observateur sont 
 Sortie : un joueur peut demander, obtenir ou perdre une reconnaissance/protection et constater les effets politiques ; IA même chemin. Aucun état fantôme.
 
 ### L02 — Fondation et maintien de Dar al-Islam (runs 4–5)
-**Statut : candidat implémenté (L02-1), essais différés.** Bechir a choisi une hégémonie politique seule. Voir [conception et scénarios](docs/dev/L02_CONCEPTION.md). Le correctif 0.9.0 traite la décision religieuse concurrente et la destruction sans héritier. Reste la campagne D01–D10 (dont D07b), le réglage des seuils et la fenêtre GUI dédiée éventuelle.
+**Statut : candidat implémenté (L02-1), essais différés.** Bechir a choisi une hégémonie politique seule. Voir [conception et scénarios](docs/dev/L02_CONCEPTION.md). Le correctif 0.9.0 traite la décision religieuse concurrente et la destruction sans héritier. Les décisions du banc manuel préparent D02, D06 et D07. Reste la campagne D01–D10 (dont l'héritier invalide de D07b), le réglage des seuils et la fenêtre GUI dédiée éventuelle.
 Dépendance L01. Tracer l'actuelle décision de fondation et consommateurs h_dar_al_islam (wars/bridge/unité/GUI).
 - Proposer et valider candidatures, conditions de légitimité et foi, soutien, couverture, capacités et coûts ; paramétrer dans script_values. Une candidature par candidat ; engagements distincts par partenaire ; expiration/annulation.
 - Décision majeure de fondation utilisant des données observables ; création/transfert du titre et droits démontrés par source ; exclusion conditions impossibles.
