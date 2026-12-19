@@ -401,6 +401,10 @@ oumma_on_phase_start_effect = {
 			}
 			oumma_soc_archive_effect = { NEXT = $PHASE$ }
 		}
+		if = {
+			limit = { has_variable = oumma_last_phase NOT = { var:oumma_last_phase = $PHASE$ } }
+			set_variable = { name = oumma_phase_really_changed value = yes days = 1 }
+		}
 		set_variable = { name = oumma_last_phase value = $PHASE$ }
 		if = {
 			limit = { has_variable = oumma_awake has_global_variable = oumma_setup_done NOT = { has_variable = oumma_soc_waking } }
@@ -409,7 +413,7 @@ oumma_on_phase_start_effect = {
 		every_situation_sub_region_participant = {
 			limit = {
 				has_global_variable = oumma_setup_done
-				scope:oumma_changed_front = { has_variable = oumma_awake }
+				scope:oumma_changed_front = { has_variable = oumma_awake has_variable = oumma_phase_really_changed }
 				is_ai = no
 				exists = capital_county
 				scope:oumma_changed_front = { situation_sub_region_has_county = prev.capital_county }
@@ -418,6 +422,7 @@ oumma_on_phase_start_effect = {
 			set_variable = { name = oumma_notify_front value = scope:oumma_changed_front.var:oumma_front days = 30 }
 			trigger_event = oumma_sit.0001
 		}
+		if = { limit = { has_variable = oumma_phase_really_changed } remove_variable = oumma_phase_really_changed }
 	}
 	oumma_mirror_globals_effect = yes
 	if = {

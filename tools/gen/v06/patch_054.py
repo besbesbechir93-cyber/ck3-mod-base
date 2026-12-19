@@ -375,6 +375,37 @@ PATCHES.append(("common/scripted_effects/oumma_effects.txt",
 		}
 """))
 
+# 0.8.6 : pas d'annonce « Nouvelle ère » si la phase ne change pas vraiment (doublon au démarrage)
+PATCHES.append(("common/scripted_effects/oumma_effects.txt",
+"""		set_variable = { name = oumma_last_phase value = $PHASE$ }
+""",
+"""		if = {
+			limit = { has_variable = oumma_last_phase NOT = { var:oumma_last_phase = $PHASE$ } }
+			set_variable = { name = oumma_phase_really_changed value = yes days = 1 }
+		}
+		set_variable = { name = oumma_last_phase value = $PHASE$ }
+"""))
+PATCHES.append(("common/scripted_effects/oumma_effects.txt",
+"""				has_global_variable = oumma_setup_done
+				scope:oumma_changed_front = { has_variable = oumma_awake }
+				is_ai = no
+""",
+"""				has_global_variable = oumma_setup_done
+				scope:oumma_changed_front = { has_variable = oumma_awake has_variable = oumma_phase_really_changed }
+				is_ai = no
+"""))
+
+PATCHES.append(("common/scripted_effects/oumma_effects.txt",
+"""			trigger_event = oumma_sit.0001
+		}
+	}
+""",
+"""			trigger_event = oumma_sit.0001
+		}
+		if = { limit = { has_variable = oumma_phase_really_changed } remove_variable = oumma_phase_really_changed }
+	}
+"""))
+
 
 def _migrate():
     for rel, old, new in MIGRATIONS:
