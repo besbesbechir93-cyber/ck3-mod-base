@@ -124,7 +124,26 @@ def _members_gui(m):
     return head.replace(f"[GetVariableSystem.Toggle( 'oumma_members_{m}' )]", f"[GetVariableSystem.Set( 'oumma_members', '{m}' )]")
 
 
-MIGRATIONS = [("gui/window_oumma.gui", _members_gui_071(_m), _members_gui(_m)) for _m in _MV]
+def _members_gui_icon(m):
+    """0.8.5b : bouton rond à icône de personnages avec le nombre, comme le cycle dynastique."""
+    t, u, v = _T9, _T10, _T10 + "\t"
+    btn = _members_gui(m)
+    i = btn.index(f"{u}button_standard = {{")
+    j = btn.index(f"{t}}}\n", i)
+    lst = f"SituationSubRegion.MakeScope.GetList('oumma_mv_members_{m}')"
+    sgui = ("GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope )"
+            ".AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )")
+    rnd = (f'{u}button_round = {{\n{v}size = {{ 48 48 }}\n{v}tooltip = "OUMMA_V07_MEMBERS_TT"\n'
+           f'{v}onclick = "[{sgui}]"\n{v}onclick = "[GetVariableSystem.Set( \'oumma_members\', \'{m}\' )]"\n'
+           f'{v}icon_round_button_base = {{}}\n'
+           f'{v}icon_flat_standard_gold = {{ size = {{ 46 46 }} position = {{ 1 0 }} parentanchor = center widgetanchor = center alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/three_people.dds" }}\n'
+           f'{v}text_single = {{ position = {{ 0 2 }} parentanchor = bottom|hcenter default_format = "#glow_color:{{0.1,0.1,0.1,1.0}}" text = "[GetDataModelSize( {lst} )|V]" background = {{ margin = {{ 6 4 }} margin_top = -2 using = Background_Area_Dark }} }}\n'
+           f'{u}}}\n')
+    return btn[:i] + rnd + btn[j:]
+
+
+MIGRATIONS = [("gui/window_oumma.gui", _members_gui_071(_m), _members_gui_icon(_m)) for _m in _MV]
+MIGRATIONS += [("gui/window_oumma.gui", _members_gui(_m), _members_gui_icon(_m)) for _m in _MV]
 
 
 def _members_row():
@@ -285,7 +304,7 @@ def _members_window():
 for _m in _MV:
     _a = (f"""portrait_head_tiny = {{ parentanchor = center datacontext = "[SituationSubRegion.MakeScope.Var('oumma_soc_delegate_{_m}_3').Char]" }} }}\n"""
           + _T9 + "}\n")
-    PATCHES.append(("gui/window_oumma.gui", _a, _a + _members_gui(_m)))
+    PATCHES.append(("gui/window_oumma.gui", _a, _a + _members_gui_icon(_m)))
     _j = f"set_variable = {{ name = oumma_movement value = flag:{_m} }}\n"
     PATCHES.append(("events/oumma_movement_events.txt", _j, _j + "\t\toumma_v07_mv_refresh_player_effect = yes # 0.7.1\n"))
 PATCHES.append(("events/oumma_movement_events.txt", "\t\tremove_variable = oumma_movement\n",

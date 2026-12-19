@@ -1944,13 +1944,16 @@ window = {
 										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'legitimists' )]" }
 										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'legitimists' ) )]" }
 										expand = {}
-										button_standard = {
-											size = { 150 30 }
-											text = "OUMMA_V07_MEMBERS_BUTTON"
+										button_round = {
+											size = { 48 48 }
 											tooltip = "OUMMA_V07_MEMBERS_TT"
 											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
 											onclick = "[GetVariableSystem.Set( 'oumma_members', 'legitimists' )]"
+											icon_round_button_base = {}
+											icon_flat_standard_gold = { size = { 46 46 } position = { 1 0 } parentanchor = center widgetanchor = center alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/three_people.dds" }
+											text_single = { position = { 0 2 } parentanchor = bottom|hcenter default_format = "#glow_color:{0.1,0.1,0.1,1.0}" text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists') )|V]" background = { margin = { 6 4 } margin_top = -2 using = Background_Area_Dark } }
 										}
+									}
 										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
 									}
 								}
@@ -2073,13 +2076,16 @@ window = {
 										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'emirs' )]" }
 										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'emirs' ) )]" }
 										expand = {}
-										button_standard = {
-											size = { 150 30 }
-											text = "OUMMA_V07_MEMBERS_BUTTON"
+										button_round = {
+											size = { 48 48 }
 											tooltip = "OUMMA_V07_MEMBERS_TT"
 											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
 											onclick = "[GetVariableSystem.Set( 'oumma_members', 'emirs' )]"
+											icon_round_button_base = {}
+											icon_flat_standard_gold = { size = { 46 46 } position = { 1 0 } parentanchor = center widgetanchor = center alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/three_people.dds" }
+											text_single = { position = { 0 2 } parentanchor = bottom|hcenter default_format = "#glow_color:{0.1,0.1,0.1,1.0}" text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs') )|V]" background = { margin = { 6 4 } margin_top = -2 using = Background_Area_Dark } }
 										}
+									}
 										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
 									}
 								}
@@ -2202,13 +2208,16 @@ window = {
 										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ghazis' )]" }
 										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ghazis' ) )]" }
 										expand = {}
-										button_standard = {
-											size = { 150 30 }
-											text = "OUMMA_V07_MEMBERS_BUTTON"
+										button_round = {
+											size = { 48 48 }
 											tooltip = "OUMMA_V07_MEMBERS_TT"
 											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
 											onclick = "[GetVariableSystem.Set( 'oumma_members', 'ghazis' )]"
+											icon_round_button_base = {}
+											icon_flat_standard_gold = { size = { 46 46 } position = { 1 0 } parentanchor = center widgetanchor = center alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/three_people.dds" }
+											text_single = { position = { 0 2 } parentanchor = bottom|hcenter default_format = "#glow_color:{0.1,0.1,0.1,1.0}" text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis') )|V]" background = { margin = { 6 4 } margin_top = -2 using = Background_Area_Dark } }
 										}
+									}
 										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
 									}
 								}
@@ -2340,13 +2349,16 @@ window = {
 										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ulema' )]" }
 										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'ulema' ) )]" }
 										expand = {}
-										button_standard = {
-											size = { 150 30 }
-											text = "OUMMA_V07_MEMBERS_BUTTON"
+										button_round = {
+											size = { 48 48 }
 											tooltip = "OUMMA_V07_MEMBERS_TT"
 											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
 											onclick = "[GetVariableSystem.Set( 'oumma_members', 'ulema' )]"
+											icon_round_button_base = {}
+											icon_flat_standard_gold = { size = { 46 46 } position = { 1 0 } parentanchor = center widgetanchor = center alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/three_people.dds" }
+											text_single = { position = { 0 2 } parentanchor = bottom|hcenter default_format = "#glow_color:{0.1,0.1,0.1,1.0}" text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema') )|V]" background = { margin = { 6 4 } margin_top = -2 using = Background_Area_Dark } }
 										}
+									}
 										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
 									}
 								}
@@ -2469,13 +2481,16 @@ window = {
 										text_single = { text = "OUMMA_V07_YOU_ARE_MEMBER" default_format = "#positive" max_width = 300 visible = "[ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'protected' )]" }
 										text_single = { text = "OUMMA_V07_YOU_ARE_NOT_MEMBER" default_format = "#weak" max_width = 300 visible = "[Not( ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, 'protected' ) )]" }
 										expand = {}
-										button_standard = {
-											size = { 150 30 }
-											text = "OUMMA_V07_MEMBERS_BUTTON"
+										button_round = {
+											size = { 48 48 }
 											tooltip = "OUMMA_V07_MEMBERS_TT"
 											onclick = "[GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )]"
 											onclick = "[GetVariableSystem.Set( 'oumma_members', 'protected' )]"
+											icon_round_button_base = {}
+											icon_flat_standard_gold = { size = { 46 46 } position = { 1 0 } parentanchor = center widgetanchor = center alwaystransparent = yes texture = "gfx/interface/icons/flat_icons/three_people.dds" }
+											text_single = { position = { 0 2 } parentanchor = bottom|hcenter default_format = "#glow_color:{0.1,0.1,0.1,1.0}" text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected') )|V]" background = { margin = { 6 4 } margin_top = -2 using = Background_Area_Dark } }
 										}
+									}
 										text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected') )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }
 									}
 								}
