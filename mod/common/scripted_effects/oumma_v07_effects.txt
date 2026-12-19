@@ -798,13 +798,16 @@ oumma_v07_mv_refresh_effect = {
 
 # scope = personnage : rafraîchit le front de sa capitale (appelé quand on rejoint ou quitte un mouvement).
 oumma_v07_mv_refresh_player_effect = {
-	if = {
-		limit = { exists = capital_county }
-		capital_county = { save_scope_as = oumma_v07_mv_county }
-		situation:oumma_situation ?= {
-			every_situation_sub_region = {
-				limit = { has_variable = oumma_awake situation_sub_region_has_county = scope:oumma_v07_mv_county }
-				oumma_v07_mv_refresh_effect = yes
+	# 0.8.7 : caché, sinon l'infobulle lit oumma_mv_rank avant qu'il soit posé (milliers d'erreurs)
+	hidden_effect = {
+		if = {
+			limit = { exists = capital_county }
+			capital_county = { save_scope_as = oumma_v07_mv_county }
+			situation:oumma_situation ?= {
+				every_situation_sub_region = {
+					limit = { has_variable = oumma_awake situation_sub_region_has_county = scope:oumma_v07_mv_county }
+					oumma_v07_mv_refresh_effect = yes
+				}
 			}
 		}
 	}

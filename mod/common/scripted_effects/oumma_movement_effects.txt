@@ -489,19 +489,23 @@ oumma_front_phase_conditions_effect = {
 
 # scope = personnage. Ajoute un bonus à l'indicateur $IND$ du front de sa capitale.
 oumma_front_bonus_effect = {
-	save_scope_as = oumma_bonus_actor
-	situation:oumma_situation ?= {
-		every_situation_sub_region = {
-			limit = {
-				has_variable = oumma_awake
-				situation_sub_region_has_county = scope:oumma_bonus_actor.capital_county
+	# 0.8.7 : rien pour un personnage sans capitale (sans terre)
+	if = {
+		limit = { exists = capital_county }
+		save_scope_as = oumma_bonus_actor
+		situation:oumma_situation ?= {
+			every_situation_sub_region = {
+				limit = {
+					has_variable = oumma_awake
+					situation_sub_region_has_county = scope:oumma_bonus_actor.capital_county
+				}
+				if = {
+					limit = { NOT = { exists = var:oumma_bonus_$IND$ } }
+					set_variable = { name = oumma_bonus_$IND$ value = 0 }
+				}
+				change_variable = { name = oumma_bonus_$IND$ add = $VALUE$ }
+				clamp_variable = { name = oumma_bonus_$IND$ min = -30 max = 30 }
 			}
-			if = {
-				limit = { NOT = { exists = var:oumma_bonus_$IND$ } }
-				set_variable = { name = oumma_bonus_$IND$ value = 0 }
-			}
-			change_variable = { name = oumma_bonus_$IND$ add = $VALUE$ }
-			clamp_variable = { name = oumma_bonus_$IND$ min = -30 max = 30 }
 		}
 	}
 }
