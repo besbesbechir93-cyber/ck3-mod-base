@@ -182,7 +182,7 @@ def main():
     ignore_re = re.compile(r"^([A-Z][A-Z0-9_]*$|oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|situation_sub_region:|struggle:|\$|\d)")
     unknown = {}
     for p in txt:
-        if "/localization/" in p or "zz_oumma_v06_bridge" in p or "oumma_v06_bridge_on_actions" in p:
+        if "/localization/" in p or "zz_oumma_v06_bridge" in p or p.endswith("game_rules/00_game_rules.txt") or "oumma_v06_bridge_on_actions" in p:
             continue  # copies d'objets vanilla : leurs clés sont celles du jeu
         t = re.sub(r'"[^"\n]*"', '""', strip_comments(read(p)))
         for m in re.finditer(r"([\w\.:\$@-]+)\s*(\?=|<=|>=|=|<|>)", t):
@@ -232,7 +232,7 @@ def main():
         loc[lang] = keys
     needed = set()
     # Les copies d'objets vanilla (pont des luttes, zz_oumma_v06_bridge) gardent les textes du jeu
-    defs_by_folder = lambda folder: toplevel_names([f for f in files(folder) if "zz_oumma_v06_bridge" not in f])
+    defs_by_folder = lambda folder: toplevel_names([f for f in files(folder) if "zz_oumma_v06_bridge" not in f and not f.endswith("00_game_rules.txt")])
     for d in defs_by_folder("common/decisions"):
         needed |= {d, d + "_desc", d + "_tooltip", d + "_confirm"}
     for m in defs_by_folder("common/modifiers"):

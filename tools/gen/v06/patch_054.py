@@ -92,7 +92,7 @@ _MV = ["legitimists", "emirs", "ghazis", "ulema", "protected"]
 _T9, _T10 = "\t" * 9, "\t" * 10
 
 
-def _members_gui(m):
+def _members_gui_071(m):
     t, u, v = _T9, _T10, _T10 + "\t"
     member = f"ObjectsEqual( GetPlayer.MakeScope.Var('oumma_movement').GetFlagName, '{m}' )"
     lst = f"SituationSubRegion.MakeScope.GetList('oumma_mv_members_{m}')"
@@ -115,6 +115,170 @@ def _members_gui(m):
             f'{v}layoutanchor = topleft\n{v}datamodel = "[{lst}]"\n'
             f'{v}item = {{ widget = {{ size = {{ 64 64 }} portrait_head_tiny = {{ parentanchor = center datacontext = "[Scope.Char]" }} }} }}\n'
             f'{u}}}\n{t}}}\n')
+
+
+def _members_gui(m):
+    """0.8.5 : bouton qui ouvre la fenêtre des membres (façon cycle dynastique) ; plus de liste en ligne."""
+    old = _members_gui_071(m)
+    head = old[:old.index(f'{_T9}vbox = {{\n{_T10}visible = "[GetVariableSystem.Exists(')]
+    return head.replace(f"[GetVariableSystem.Toggle( 'oumma_members_{m}' )]", f"[GetVariableSystem.Set( 'oumma_members', '{m}' )]")
+
+
+MIGRATIONS = [("gui/window_oumma.gui", _members_gui_071(_m), _members_gui(_m)) for _m in _MV]
+
+
+def _members_row():
+    return '''
+						item = {
+							widget = {
+								size = { 640 94 }
+								datacontext = "[Scope.Char]"
+								hbox = {
+									spacing = 6
+									vbox = {
+										layoutpolicy_vertical = expanding
+										margin_top = 4
+										portrait_head_small = {}
+										expand = {}
+									}
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										layoutpolicy_vertical = expanding
+										margin_top = 5
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											margin = { 5 3 }
+											background = { using = Background_Area_Dark }
+											text_single = {
+												using = Font_Size_Medium
+												align = nobaseline
+												text = "[Character.GetUINameNoTooltip|U]"
+												fontsize_min = 14
+												max_width = 300
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 8
+												text = "[Character.GetOpinionOf( GetPlayer )|=]"
+												tooltip = "[Character.GetOpinionBreakdownText( GetPlayer )]"
+												visible = "[Not( Character.IsPlayer )]"
+											}
+											hbox_skills_grid_character_model = {}
+										}
+										hbox = {
+											layoutpolicy_horizontal = expanding
+											layoutpolicy_vertical = expanding
+											widget = {
+												size = { 45 40 }
+												coa_house_small = { datacontext = "[Character.GetHouse]" parentanchor = center scale = 0.7 }
+											}
+											text_multi = {
+												max_width = 260
+												autoresize = yes
+												default_format = "#weak"
+												text = "[Character.GetRelationToString( GetPlayer )]"
+												visible = "[Character.HasRelationTo( GetPlayer )]"
+											}
+											expand = {}
+											text_single = {
+												align = nobaseline
+												margin_right = 10
+												text = "OUMMA_V08_MEMBER_POWER"
+												tooltip = "[Character.MakeScope.GetScriptValueDesc( 'oumma_v08_mv_power' )]"
+											}
+											button_round = {
+												size = { 36 36 }
+												tooltip = "DYNASTIC_CYCLE_WINDOW_PARTICIPANT_INTERACTIONS_BUTTON_TOOLTIP"
+												onclick = "[DefaultOnCharacterClick( Character.GetID )]"
+												button_icon = { alwaystransparent = yes parentanchor = center size = { 26 26 } texture = "gfx/interface/icons/flat_icons/character_interactions.dds" }
+											}
+										}
+									}
+								}
+							}
+						}'''
+
+
+def _top_portrait(var, leader):
+    lbl = '\n\t\t\t\t\ttext_single = { text = "OUMMA_V08_MOVEMENT_LEADER" parentanchor = bottom|hcenter position = { 0 -34 } default_format = "#high" }' if leader else ""
+    return f'''
+				widget = {{
+					size = {{ 150 150 }}
+					visible = "[SituationSubRegion.MakeScope.Var('{var}').IsSet]"
+					datacontext = "[SituationSubRegion.MakeScope.Var('{var}').Char]"
+					portrait_button = {{
+						size = {{ 150 150 }}
+						using = portrait_base
+						portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_torso.dds"
+						effectname = "NoHighlight"
+					}}{lbl}
+					text_single = {{ parentanchor = bottom|hcenter position = {{ 0 -6 }} text = "OUMMA_V08_TOP_POWER" background = {{ using = Background_Area_Dark margin = {{ 6 0 }} }} }}
+				}}'''
+
+
+def _members_window():
+    parts = []
+    for m in _MV:
+        lst = f"SituationSubRegion.MakeScope.GetList('oumma_mv_members_{m}')"
+        tops = _top_portrait(f"oumma_leader_{m}", True) + _top_portrait(f"oumma_top2_{m}", False) + _top_portrait(f"oumma_top3_{m}", False)
+        parts.append(f'''
+		vbox = {{
+			visible = "[GetVariableSystem.HasValue( 'oumma_members', '{m}' )]"
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			header_pattern = {{
+				layoutpolicy_horizontal = expanding
+				blockoverride "header_text" {{ text = "OUMMA_UI_NAME_{m}" }}
+				blockoverride "button_close" {{ onclick = "[GetVariableSystem.Clear( 'oumma_members' )]" }}
+			}}
+			hbox = {{
+				layoutpolicy_horizontal = expanding
+				spacing = 20{tops}
+			}}
+			hbox = {{
+				layoutpolicy_horizontal = expanding
+				margin = {{ 15 5 }}
+				text_single = {{ text = "OUMMA_V08_MEMBERS_SORT" }}
+				expand = {{}}
+			}}
+			scrollbox = {{
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				blockoverride "scrollbox_content" {{
+					text_single = {{ text = "OUMMA_V07_NO_MEMBERS" visible = "[IsDataModelEmpty( {lst} )]" }}
+					fixedgridbox = {{
+						addcolumn = 640
+						addrow = 94
+						datamodel_reuse_widgets = yes
+						datamodel = "[{lst}]"''' + _members_row() + f'''
+					}}
+				}}
+			}}
+			hbox = {{
+				layoutpolicy_horizontal = expanding
+				margin = {{ 15 8 }}
+				expand = {{}}
+				text_single = {{ text = "[GetDataModelSize( {lst} )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }}
+			}}
+		}}''')
+    return '''	# 0.8.5 : fenêtre des membres d'un mouvement, façon « Mouvements politiques » du cycle dynastique
+	window = {
+		name = "oumma_members_window"
+		visible = "[GetVariableSystem.Exists( 'oumma_members' )]"
+		parentanchor = top|left
+		position = { -750 90 }
+		size = { 700 82% }
+		layer = middle
+		movable = yes
+		using = Window_Background
+		using = Window_Decoration_Spike
+		vbox = {
+			using = Window_Margins''' + "".join(parts) + '''
+		}
+	}
+'''
 
 
 for _m in _MV:
@@ -143,7 +307,24 @@ for _so, _act in (("87", "Conseil de réconciliation"), ("50", "Caravane du hajj
                     "\t\talways = no # 0.8.0 : remplacée par l'activité %s\n" % (_so, _act)))
 
 
+def _migrate():
+    for rel, old, new in MIGRATIONS:
+        p = MOD / rel
+        raw = p.read_bytes().decode("utf-8-sig")
+        crlf = "\r\n" in raw
+        t = raw.replace("\r\n", "\n")
+        if old in t:
+            t = t.replace(old, new)
+        if rel == "gui/window_oumma.gui" and "oumma_members_window" not in t:
+            k = t.rstrip().rfind("}")
+            t = t[:k] + _members_window() + t[k:]
+        if crlf:
+            t = t.replace("\n", "\r\n")
+        p.write_bytes(("\ufeff" + t).encode("utf-8"))
+
+
 def main():
+    _migrate()
     for rel, old, new in PATCHES:
         p = MOD / rel
         raw = p.read_bytes().decode("utf-8-sig")

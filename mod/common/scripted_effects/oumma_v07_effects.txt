@@ -631,10 +631,11 @@ oumma_v07_dhimmi_yearly_effect = {
 # Mouvements : membres et chefs (0.7.1)
 ############################
 
-# scope = front. Liste des membres de chaque mouvement et chef (le plus grand royaume), sans toucher à l'IA.
+# scope = front. Liste des membres de chaque mouvement triée par puissance (0.8.5) ; chef = le plus puissant.
 oumma_v07_mv_refresh_effect = {
 	save_scope_as = oumma_v07_mv_front
 	clear_variable_list = oumma_mv_members_legitimists
+	clear_variable_list = oumma_mv_tmp_legitimists
 	every_situation_sub_region_participant = {
 		limit = {
 			highest_held_title_tier >= tier_county
@@ -642,21 +643,30 @@ oumma_v07_mv_refresh_effect = {
 			exists = capital_county
 			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
 		}
-		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_legitimists target = prev } }
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_tmp_legitimists target = prev } }
 	}
-	if = {
-		limit = { has_variable_list = oumma_mv_members_legitimists }
+	# 0.8.5 : liste triée par puissance, comme la fenêtre des mouvements du cycle dynastique
+	set_variable = { name = oumma_mv_rank value = 0 }
+	while = {
+		limit = { has_variable_list = oumma_mv_tmp_legitimists }
 		ordered_in_list = {
-			variable = oumma_mv_members_legitimists
-			order_by = realm_size
-			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_legitimists value = prev } }
+			variable = oumma_mv_tmp_legitimists
+			order_by = oumma_v08_mv_power
+			save_scope_as = oumma_mv_next
 		}
+		add_to_variable_list = { name = oumma_mv_members_legitimists target = scope:oumma_mv_next }
+		remove_list_variable = { name = oumma_mv_tmp_legitimists target = scope:oumma_mv_next }
+		change_variable = { name = oumma_mv_rank add = 1 }
+		if = { limit = { var:oumma_mv_rank = 1 } set_variable = { name = oumma_leader_legitimists value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 2 } set_variable = { name = oumma_top2_legitimists value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 3 } set_variable = { name = oumma_top3_legitimists value = scope:oumma_mv_next } }
 	}
-	else_if = {
-		limit = { exists = var:oumma_leader_legitimists }
-		remove_variable = oumma_leader_legitimists
-	}
+	if = { limit = { var:oumma_mv_rank < 1 exists = var:oumma_leader_legitimists } remove_variable = oumma_leader_legitimists }
+	if = { limit = { var:oumma_mv_rank < 2 exists = var:oumma_top2_legitimists } remove_variable = oumma_top2_legitimists }
+	if = { limit = { var:oumma_mv_rank < 3 exists = var:oumma_top3_legitimists } remove_variable = oumma_top3_legitimists }
+	remove_variable = oumma_mv_rank
 	clear_variable_list = oumma_mv_members_emirs
+	clear_variable_list = oumma_mv_tmp_emirs
 	every_situation_sub_region_participant = {
 		limit = {
 			highest_held_title_tier >= tier_county
@@ -664,21 +674,30 @@ oumma_v07_mv_refresh_effect = {
 			exists = capital_county
 			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
 		}
-		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_emirs target = prev } }
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_tmp_emirs target = prev } }
 	}
-	if = {
-		limit = { has_variable_list = oumma_mv_members_emirs }
+	# 0.8.5 : liste triée par puissance, comme la fenêtre des mouvements du cycle dynastique
+	set_variable = { name = oumma_mv_rank value = 0 }
+	while = {
+		limit = { has_variable_list = oumma_mv_tmp_emirs }
 		ordered_in_list = {
-			variable = oumma_mv_members_emirs
-			order_by = realm_size
-			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_emirs value = prev } }
+			variable = oumma_mv_tmp_emirs
+			order_by = oumma_v08_mv_power
+			save_scope_as = oumma_mv_next
 		}
+		add_to_variable_list = { name = oumma_mv_members_emirs target = scope:oumma_mv_next }
+		remove_list_variable = { name = oumma_mv_tmp_emirs target = scope:oumma_mv_next }
+		change_variable = { name = oumma_mv_rank add = 1 }
+		if = { limit = { var:oumma_mv_rank = 1 } set_variable = { name = oumma_leader_emirs value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 2 } set_variable = { name = oumma_top2_emirs value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 3 } set_variable = { name = oumma_top3_emirs value = scope:oumma_mv_next } }
 	}
-	else_if = {
-		limit = { exists = var:oumma_leader_emirs }
-		remove_variable = oumma_leader_emirs
-	}
+	if = { limit = { var:oumma_mv_rank < 1 exists = var:oumma_leader_emirs } remove_variable = oumma_leader_emirs }
+	if = { limit = { var:oumma_mv_rank < 2 exists = var:oumma_top2_emirs } remove_variable = oumma_top2_emirs }
+	if = { limit = { var:oumma_mv_rank < 3 exists = var:oumma_top3_emirs } remove_variable = oumma_top3_emirs }
+	remove_variable = oumma_mv_rank
 	clear_variable_list = oumma_mv_members_ghazis
+	clear_variable_list = oumma_mv_tmp_ghazis
 	every_situation_sub_region_participant = {
 		limit = {
 			highest_held_title_tier >= tier_county
@@ -686,21 +705,30 @@ oumma_v07_mv_refresh_effect = {
 			exists = capital_county
 			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
 		}
-		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_ghazis target = prev } }
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_tmp_ghazis target = prev } }
 	}
-	if = {
-		limit = { has_variable_list = oumma_mv_members_ghazis }
+	# 0.8.5 : liste triée par puissance, comme la fenêtre des mouvements du cycle dynastique
+	set_variable = { name = oumma_mv_rank value = 0 }
+	while = {
+		limit = { has_variable_list = oumma_mv_tmp_ghazis }
 		ordered_in_list = {
-			variable = oumma_mv_members_ghazis
-			order_by = realm_size
-			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_ghazis value = prev } }
+			variable = oumma_mv_tmp_ghazis
+			order_by = oumma_v08_mv_power
+			save_scope_as = oumma_mv_next
 		}
+		add_to_variable_list = { name = oumma_mv_members_ghazis target = scope:oumma_mv_next }
+		remove_list_variable = { name = oumma_mv_tmp_ghazis target = scope:oumma_mv_next }
+		change_variable = { name = oumma_mv_rank add = 1 }
+		if = { limit = { var:oumma_mv_rank = 1 } set_variable = { name = oumma_leader_ghazis value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 2 } set_variable = { name = oumma_top2_ghazis value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 3 } set_variable = { name = oumma_top3_ghazis value = scope:oumma_mv_next } }
 	}
-	else_if = {
-		limit = { exists = var:oumma_leader_ghazis }
-		remove_variable = oumma_leader_ghazis
-	}
+	if = { limit = { var:oumma_mv_rank < 1 exists = var:oumma_leader_ghazis } remove_variable = oumma_leader_ghazis }
+	if = { limit = { var:oumma_mv_rank < 2 exists = var:oumma_top2_ghazis } remove_variable = oumma_top2_ghazis }
+	if = { limit = { var:oumma_mv_rank < 3 exists = var:oumma_top3_ghazis } remove_variable = oumma_top3_ghazis }
+	remove_variable = oumma_mv_rank
 	clear_variable_list = oumma_mv_members_ulema
+	clear_variable_list = oumma_mv_tmp_ulema
 	every_situation_sub_region_participant = {
 		limit = {
 			highest_held_title_tier >= tier_county
@@ -708,21 +736,30 @@ oumma_v07_mv_refresh_effect = {
 			exists = capital_county
 			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
 		}
-		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_ulema target = prev } }
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_tmp_ulema target = prev } }
 	}
-	if = {
-		limit = { has_variable_list = oumma_mv_members_ulema }
+	# 0.8.5 : liste triée par puissance, comme la fenêtre des mouvements du cycle dynastique
+	set_variable = { name = oumma_mv_rank value = 0 }
+	while = {
+		limit = { has_variable_list = oumma_mv_tmp_ulema }
 		ordered_in_list = {
-			variable = oumma_mv_members_ulema
-			order_by = realm_size
-			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_ulema value = prev } }
+			variable = oumma_mv_tmp_ulema
+			order_by = oumma_v08_mv_power
+			save_scope_as = oumma_mv_next
 		}
+		add_to_variable_list = { name = oumma_mv_members_ulema target = scope:oumma_mv_next }
+		remove_list_variable = { name = oumma_mv_tmp_ulema target = scope:oumma_mv_next }
+		change_variable = { name = oumma_mv_rank add = 1 }
+		if = { limit = { var:oumma_mv_rank = 1 } set_variable = { name = oumma_leader_ulema value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 2 } set_variable = { name = oumma_top2_ulema value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 3 } set_variable = { name = oumma_top3_ulema value = scope:oumma_mv_next } }
 	}
-	else_if = {
-		limit = { exists = var:oumma_leader_ulema }
-		remove_variable = oumma_leader_ulema
-	}
+	if = { limit = { var:oumma_mv_rank < 1 exists = var:oumma_leader_ulema } remove_variable = oumma_leader_ulema }
+	if = { limit = { var:oumma_mv_rank < 2 exists = var:oumma_top2_ulema } remove_variable = oumma_top2_ulema }
+	if = { limit = { var:oumma_mv_rank < 3 exists = var:oumma_top3_ulema } remove_variable = oumma_top3_ulema }
+	remove_variable = oumma_mv_rank
 	clear_variable_list = oumma_mv_members_protected
+	clear_variable_list = oumma_mv_tmp_protected
 	every_situation_sub_region_participant = {
 		limit = {
 			highest_held_title_tier >= tier_county
@@ -730,20 +767,28 @@ oumma_v07_mv_refresh_effect = {
 			exists = capital_county
 			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
 		}
-		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_protected target = prev } }
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_tmp_protected target = prev } }
 	}
-	if = {
-		limit = { has_variable_list = oumma_mv_members_protected }
+	# 0.8.5 : liste triée par puissance, comme la fenêtre des mouvements du cycle dynastique
+	set_variable = { name = oumma_mv_rank value = 0 }
+	while = {
+		limit = { has_variable_list = oumma_mv_tmp_protected }
 		ordered_in_list = {
-			variable = oumma_mv_members_protected
-			order_by = realm_size
-			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_protected value = prev } }
+			variable = oumma_mv_tmp_protected
+			order_by = oumma_v08_mv_power
+			save_scope_as = oumma_mv_next
 		}
+		add_to_variable_list = { name = oumma_mv_members_protected target = scope:oumma_mv_next }
+		remove_list_variable = { name = oumma_mv_tmp_protected target = scope:oumma_mv_next }
+		change_variable = { name = oumma_mv_rank add = 1 }
+		if = { limit = { var:oumma_mv_rank = 1 } set_variable = { name = oumma_leader_protected value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 2 } set_variable = { name = oumma_top2_protected value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 3 } set_variable = { name = oumma_top3_protected value = scope:oumma_mv_next } }
 	}
-	else_if = {
-		limit = { exists = var:oumma_leader_protected }
-		remove_variable = oumma_leader_protected
-	}
+	if = { limit = { var:oumma_mv_rank < 1 exists = var:oumma_leader_protected } remove_variable = oumma_leader_protected }
+	if = { limit = { var:oumma_mv_rank < 2 exists = var:oumma_top2_protected } remove_variable = oumma_top2_protected }
+	if = { limit = { var:oumma_mv_rank < 3 exists = var:oumma_top3_protected } remove_variable = oumma_top3_protected }
+	remove_variable = oumma_mv_rank
 }
 
 # scope = personnage : rafraîchit le front de sa capitale (appelé quand on rejoint ou quitte un mouvement).

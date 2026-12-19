@@ -126,7 +126,7 @@ def main():
     ]
     errs = []
     # Les copies vanilla du pont (zz_oumma_v06_bridge) reprennent le code du jeu tel quel : non contrôlées ici.
-    srcs = [p for p in files(MOD, "common") + files(MOD, "events") if "zz_oumma_v06_bridge" not in p]
+    srcs = [p for p in files(MOD, "common") + files(MOD, "events") if "zz_oumma_v06_bridge" not in p and not p.endswith("game_rules/00_game_rules.txt")]
     for p in srcs:
         t = strip(read(p))
         rel = os.path.relpath(p, ROOT)

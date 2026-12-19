@@ -1908,6 +1908,7 @@ def movements_allegiance():
     blocks = []
     for m in MOVEMENTS:
         blocks.append("""	clear_variable_list = oumma_mv_members_%(m)s
+	clear_variable_list = oumma_mv_tmp_%(m)s
 	every_situation_sub_region_participant = {
 		limit = {
 			highest_held_title_tier >= tier_county
@@ -1915,27 +1916,60 @@ def movements_allegiance():
 			exists = capital_county
 			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
 		}
-		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_members_%(m)s target = prev } }
+		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_tmp_%(m)s target = prev } }
 	}
-	if = {
-		limit = { has_variable_list = oumma_mv_members_%(m)s }
+	# 0.8.5 : liste triée par puissance, comme la fenêtre des mouvements du cycle dynastique
+	set_variable = { name = oumma_mv_rank value = 0 }
+	while = {
+		limit = { has_variable_list = oumma_mv_tmp_%(m)s }
 		ordered_in_list = {
-			variable = oumma_mv_members_%(m)s
-			order_by = realm_size
-			scope:oumma_v07_mv_front = { set_variable = { name = oumma_leader_%(m)s value = prev } }
+			variable = oumma_mv_tmp_%(m)s
+			order_by = oumma_v08_mv_power
+			save_scope_as = oumma_mv_next
 		}
+		add_to_variable_list = { name = oumma_mv_members_%(m)s target = scope:oumma_mv_next }
+		remove_list_variable = { name = oumma_mv_tmp_%(m)s target = scope:oumma_mv_next }
+		change_variable = { name = oumma_mv_rank add = 1 }
+		if = { limit = { var:oumma_mv_rank = 1 } set_variable = { name = oumma_leader_%(m)s value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 2 } set_variable = { name = oumma_top2_%(m)s value = scope:oumma_mv_next } }
+		if = { limit = { var:oumma_mv_rank = 3 } set_variable = { name = oumma_top3_%(m)s value = scope:oumma_mv_next } }
 	}
-	else_if = {
-		limit = { exists = var:oumma_leader_%(m)s }
-		remove_variable = oumma_leader_%(m)s
-	}
+	if = { limit = { var:oumma_mv_rank < 1 exists = var:oumma_leader_%(m)s } remove_variable = oumma_leader_%(m)s }
+	if = { limit = { var:oumma_mv_rank < 2 exists = var:oumma_top2_%(m)s } remove_variable = oumma_top2_%(m)s }
+	if = { limit = { var:oumma_mv_rank < 3 exists = var:oumma_top3_%(m)s } remove_variable = oumma_top3_%(m)s }
+	remove_variable = oumma_mv_rank
 """ % {"m": m})
+    put("common/script_values/oumma_v07_values.txt", """
+# 0.8.5 : puissance d'un membre dans son mouvement (tri, chef, affichage)
+oumma_v08_mv_power = {
+	value = 0
+	add = {
+		value = realm_size
+		desc = OUMMA_V08_POWER_REALM
+	}
+	add = {
+		value = highest_held_title_tier
+		multiply = 10
+		desc = OUMMA_V08_POWER_TIER
+	}
+	add = {
+		value = prestige_level
+		multiply = 5
+		desc = OUMMA_V08_POWER_PRESTIGE
+	}
+	add = {
+		value = piety_level
+		multiply = 5
+		desc = OUMMA_V08_POWER_PIETY
+	}
+}
+""")
     put("common/scripted_effects/oumma_v07_effects.txt", """
 ############################
 # Mouvements : membres et chefs (0.7.1)
 ############################
 
-# scope = front. Liste des membres de chaque mouvement et chef (le plus grand royaume), sans toucher à l'IA.
+# scope = front. Liste des membres de chaque mouvement triée par puissance (0.8.5) ; chef = le plus puissant.
 oumma_v07_mv_refresh_effect = {
 	save_scope_as = oumma_v07_mv_front
 %s}
@@ -1986,8 +2020,17 @@ oumma_v07_refresh_members_sgui = {
 }
 """)
     L.add("OUMMA_V07_MEMBERS_BUTTON", "Membres", "Members")
-    L.add("OUMMA_V07_MEMBERS_TT", "Afficher ou masquer les souverains de ce front qui ont rejoint le mouvement. Le chef est celui qui a le plus grand royaume.",
-          "Show or hide the rulers of this front who joined the movement. The leader is the one with the largest realm.")
+    L.add("OUMMA_V07_MEMBERS_TT", "Ouvrir la liste des membres de ce mouvement sur ce front, triés par puissance. Le chef est le plus puissant.",
+          "Open the list of this movement's members on this front, sorted by power. The leader is the most powerful.")
+    L.add("OUMMA_V08_MEMBERS_SORT", "Trié par : #high Puissance du mouvement#!", "Sorted by: #high Movement Power#!")
+    L.add("OUMMA_V08_MEMBER_POWER", "Puissance : #V [Character.MakeScope.ScriptValue('oumma_v08_mv_power')|0]#!", "Power: #V [Character.MakeScope.ScriptValue('oumma_v08_mv_power')|0]#!")
+    L.add("OUMMA_V08_TOP_POWER", "#V [Character.MakeScope.ScriptValue('oumma_v08_mv_power')|0]#!", "#V [Character.MakeScope.ScriptValue('oumma_v08_mv_power')|0]#!")
+    L.add("OUMMA_V08_MEMBERS_CHARS", "personnages", "Characters")
+    L.add("OUMMA_V08_MOVEMENT_LEADER", "Chef du mouvement", "Movement Leader")
+    L.add("OUMMA_V08_POWER_REALM", "Taille du royaume", "Realm size")
+    L.add("OUMMA_V08_POWER_TIER", "Rang du titre principal", "Primary title rank")
+    L.add("OUMMA_V08_POWER_PRESTIGE", "Niveau de prestige", "Prestige level")
+    L.add("OUMMA_V08_POWER_PIETY", "Niveau de piété", "Piety level")
     L.add("OUMMA_V07_YOU_ARE_MEMBER", "Vous êtes membre de ce mouvement", "You are a member of this movement")
     L.add("OUMMA_V07_YOU_ARE_NOT_MEMBER", "Vous n'êtes pas membre", "You are not a member")
     L.add("OUMMA_V07_NO_MEMBERS", "Aucun membre sur ce front.", "No members on this front.")

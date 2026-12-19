@@ -371,6 +371,21 @@ def sort_table(pp, unsorted, vanilla, report):
     (ROOT / "tools/gen/v06/tri_des_effets.md").write_text("".join(o), encoding="utf-8")
 
 
+def fix_border_raid(text):
+    """0.8.5 : le raid frontalier vise un voisin ; la cible n'a pas à être elle-même dans un front
+    en Sultans/Crise (Byzance n'est dans aucun front). On accepte si l'attaquant l'est."""
+    i = text.find("fp2_border_raid = {")
+    if i < 0:
+        return text
+    j = text.find("allowed_against_character", i)
+    old = "AND = { oumma_sp_char_unlocks_border_raid_casus_belli = yes }"
+    new = "AND = { scope:attacker = { oumma_sp_char_unlocks_border_raid_casus_belli = yes } }"
+    k = text.find(old, j)
+    if k < 0:
+        return text
+    return text[:k] + new + text[k + len(old):]
+
+
 def main():
     pp, unsorted, vanilla = phase_params()
     report = {"skipped": [], "used": collections.Counter(), "objects": [], "folders_skipped": collections.Counter()}
@@ -429,7 +444,7 @@ def main():
             out.append(f"# Depuis {rel}\n{new}\n\n")
         path = MOD / "common" / folder / "zz_oumma_v06_bridge.txt"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("\ufeff" + "".join(out), encoding="utf-8")
+        path.write_text("\ufeff" + fix_border_raid("".join(out)), encoding="utf-8")
     (MOD / "common/scripted_triggers/oumma_v06_struggle_param_triggers.txt").write_text(
         "\ufeff" + triggers(pp, set(report["used"])), encoding="utf-8")
 
