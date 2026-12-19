@@ -83,7 +83,8 @@ def main():
         "secret": tops("common/secret_types"),
         "court_position": tops("common/court_positions/types"),
         "religion": tops("common/religion/religion_types"),
-        "faith": nested("common/religion/religion_types", 2),
+        # Florin 1.21 : les fois sont aussi déclarées à part (common/religion/faith_types)
+        "faith": nested("common/religion/religion_types", 2) | tops("common/religion/faith_types"),
         "culture": tops("common/culture/cultures"),
         "decision_group": tops("common/decision_group_types"),
         "scripted": tops("common/scripted_triggers") | tops("common/scripted_effects"),
@@ -133,7 +134,14 @@ def main():
         for pat, kind in checks:
             for m in re.finditer(pat, t, re.S):
                 name = m.group(1)
-                if "$" in name or name in defs[kind]:
+                # Nom composé par paramètre (ex. oumma_l04_$D$_chronic_modifier) : au moins une définition doit correspondre
+                tail = re.match(r"[\w$]*", t[m.end(1):]).group(0)
+                if "$" in name + tail:
+                    pat = re.compile("^" + re.sub(r"\\\$\w+\\\$", r"\\w+", re.escape(name + tail)) + "$")
+                    if any(pat.match(d) for d in defs[kind]):
+                        continue
+                    name += tail
+                elif name in defs[kind]:
                     continue
                 line = t.count("\n", 0, m.start()) + 1
                 errs.append(f"{rel}:{line} : {kind} inconnu : {name}")

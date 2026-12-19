@@ -77,7 +77,7 @@ Aucune clé de modificateur ci-dessous n'apparaît dans les jeux de modificateur
 
 | Domaine | Déficit (coût) | Chronique (risque, aggravation) | Fort (prérogative) |
 |---|---|---|---|
-| Administration | souverains : `vassal_tax_mult` −10 % | −20 % ; **corruption Vanilla** d'un comté déjà susceptible (`is_valid_for_county_corruption_trigger`, `add_random_county_corruption_modifier_effect`), au plus une fois tous les 5 ans par front | souverains : `domain_limit` +1 |
+| Administration | souverains : `vassal_tax_mult` −10 % | −20 % ; **corruption Vanilla** d'un comté déjà susceptible (`is_valid_for_county_corruption_trigger`, `add_random_county_corruption_low_control_effect`, chemin de `realm_maintenance.0003` depuis L06), au plus une fois tous les 5 ans par front | souverains : `domain_limit` +1 |
 | Militaire | souverains : `army_maintenance_mult` +10 % ; appel au jihad +25 % de piété | +20 % ; jihad +50 % | comtés : `garrison_size` +20 %, `defender_holding_advantage` +2 ; jihad −25 % |
 | Économie | souverains : `build_gold_cost` +10 % ; grande foire +25 % d'or | +20 % ; foire +50 % | souverains : `build_gold_cost` −10 % ; foire −25 % |
 | Savoir | souverains : `cultural_head_fascination_mult` −10 %, `monthly_learning_lifestyle_xp_gain_mult` −10 % | −20 % / −20 % | `cultural_head_fascination_mult` +10 % |
@@ -88,7 +88,7 @@ Prérogative politique : **fondation du Dar al-Islam** (L02) refusée si le fron
 
 Coûts des actions L03-2 lus depuis le comté capitale (variables `oumma_l04_t_*`, `oumma_l04_c_state_n`) : `oumma_l04_jihad_piety_cost`, `oumma_l04_fair_gold_cost`, `oumma_l04_union_prestige_cost` (×1,5 chronique, ×1,25 déficit, ×0,75 fort). L'appel à l'aide en crise garde son coût : on n'aggrave pas un front qui appelle au secours.
 
-Sources Vanilla 1.21.2 : clés de modificateurs relevées dans `common/modifiers` (`00_basic_modifiers.txt`, `00_county_modifiers.txt`, `00_county_corruption_modifiers.txt` pour `garrison_size`, `supply_limit_mult`, `hostile_raid_time` en portée comté) ; corruption `scripted_effects/00_county_corruption_effects.txt:644`, `scripted_triggers/00_county_corruption_triggers.txt:84` ; grand cadi `court_positions/types/00_court_positions.txt` (`chief_qadi_court_position`, rang royaume) ; `SelectLocalization` (145 fichiers de localisation Vanilla).
+Sources Vanilla 1.21.2 : clés de modificateurs relevées dans `common/modifiers` (`00_basic_modifiers.txt`, `00_county_modifiers.txt`, `00_county_corruption_modifiers.txt` pour `garrison_size`, `supply_limit_mult`, `hostile_raid_time` en portée comté) ; corruption `scripted_effects/00_county_corruption_effects.txt:837` (L06 ; l’effet :644 n’a aucun appelant Vanilla), `scripted_triggers/00_county_corruption_triggers.txt:84` ; grand cadi `court_positions/types/00_court_positions.txt` (`chief_qadi_court_position`, rang royaume) ; `SelectLocalization` (145 fichiers de localisation Vanilla).
 
 ### Vue des besoins non satisfaits
 Dans la fenêtre de l'Oumma, à droite de la ligne « Civilisation », « Besoins : N domaine(s) en déficit ». Son infobulle donne pour chaque domaine le score, la cause comptée comté par comté (comtés sous le contrôle de référence, sans fortification, pauvres ou sous choc, établissements savants manquants, comtés sans juriste, opinion populaire négative) et la conséquence en vigueur, puis le nombre de souverains concernés et la règle de fondation du Dar.

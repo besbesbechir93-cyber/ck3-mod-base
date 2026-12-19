@@ -22,6 +22,18 @@ Aucun DLC n'est requis. Le jeu se joue en anglais ou en français (textes FR + E
   - *Conseil de réconciliation* : paix blanche possible entre musulmans en guerre.
 - **Rayonnement, Dar al-Islam par l'unité, invasions des steppes, commerce et caravanes, chronique régionale.**
 
+### Accords négociés (0.9, règle de nouvelle partie)
+
+Avec la règle « Accords négociés », le cycle repose sur des accords réels plutôt que sur des statistiques :
+
+- **Accords politiques** : reconnaissance et investiture par le calife, mandat de protection défensif (le protecteur est appelé dans les guerres défensives du calife), soutiens à un projet de Dar al-Islam ; chaque accord est signé par titre, coûte au succès, se renouvelle à la succession et se rompt proprement.
+- **Dar al-Islam politique** : fondé par décision quand le projet a ses soutiens, l'appui califal et la moitié des fronts musulmans éveillés ; hégémonie politique seule (aucun changement de foi ni de de jure), membres engagés 20 ans, appels mutuels, tension puis dissolution, refondation possible.
+- **Ordre politique par front** : califal, sultanal ou sans allégeance selon les accords des souverains du front ; mouvements comptés comté par comté sans doublon ; six actions de phase concrètes (jihad, appel aux autres fronts, trêve d'union, grande foire…).
+- **Civilisation** : six domaines mesurés par front (administration, militaire, économie, savoir, religion et justice, cohésion sociale), état expansion / apogée / déclin / crise / reconstruction, besoins non satisfaits avec coûts, risques et prérogatives.
+- **Réseaux entre fronts** : commerce entre voisins, hajj, savants et accords créent des liens ; la crise d'un partenaire ou une route coupée par la guerre touche d'abord les fronts liés.
+
+Sans cette règle, la partie se joue comme en 0.8.8. Elle se choisit au lancement : une partie sauvegardée ne peut pas l'activer.
+
 ### Règles de partie (onglet Saveur)
 
 | Règle | Options (défaut en gras) |
@@ -32,6 +44,7 @@ Aucun DLC n'est requis. Le jeu se joue en anglais ou en français (textes FR + E
 | Invasions des steppes | **Activées** / Désactivées |
 | Dar al-Islam par l'unité | **Activée** / Désactivée |
 | Journal de test | **Désactivé** / Activé |
+| Accords politiques (0.9) | **Décisions historiques** / Accords négociés |
 
 ### Fichiers du jeu de base remplacés
 
@@ -42,6 +55,8 @@ Aucun DLC n'est requis. Le jeu se joue en anglais ou en français (textes FR + E
 
 | Version | Contenu |
 |---|---|
+| 0.9.0 | Refonte par lots L01–L05 sous la règle « Accords négociés » : accords politiques, Dar al-Islam politique, ordre politique et mouvements, couche civilisationnelle, réseaux entre fronts ; journal d'observation des couches et contrôles d'intégration (L06) |
+| 0.8.1 – 0.8.8 | Corrections en jeu, campagne observateur, phases d'au moins 10 ans |
 | 0.8.0 | Examens, khutba, caravane du hajj et réconciliation deviennent de vraies activités ; les anciennes décisions sont cachées |
 | 0.7.4 | Les quartiers islamiques apparaissent dans le menu de construction |
 | 0.7.3 | Corrections trouvées en jeu ; icônes des postes Cadi et Grand mufti ; décision pour ouvrir un emplacement de quartier |
@@ -51,7 +66,7 @@ Aucun DLC n'est requis. Le jeu se joue en anglais ou en français (textes FR + E
 | 0.4.x | Indicateurs, mouvements, fenêtre de la situation |
 | 0.2 – 0.3 | Première version complète, fronts générés depuis une table |
 
-L'état des tests en jeu est suivi dans les guides de campagne (dossier de tests du projet) ; la 0.8.0 n'a pas encore été testée en jeu.
+L'état des tests en jeu est suivi dans les guides de campagne (dossier de tests du projet). La 0.9.0 n'a pas encore été testée en jeu : voir [les notes de version](docs/dev/L06_RELEASE.md) pour les scénarios à jouer.
 
 ## Outils
 
@@ -59,6 +74,9 @@ L'état des tests en jeu est suivi dans les guides de campagne (dossier de tests
 - Les générateurs plus anciens sont gelés : voir [tools/gen/FROZEN.md](tools/gen/FROZEN.md).
 - `tools/gfx/` : dessin des icônes (situation, mode de vie, postes de cour, activités). Aucune texture du jeu n'est copiée.
 - `tools/check/check_mod.py` et `tools/check/check_refs.py` : contrôles statiques (encodage, accolades, clés inconnues, événements et textes manquants, références). Lancer avec `CHECK_GAME=<dossier game de la version jouée>`.
+- `tools/check/check_regen.py` : relance chaque générateur non gelé dans un dossier temporaire et vérifie qu'il reproduit `mod/` à l'identique.
+- `tools/gen/l05/gen_l05.py` (aiguillages des réseaux) et `tools/gen/l06/gen_l06_observer.py` (journal annuel des couches L01–L05) : à relancer après tout ajout de front.
+- `tools/test/analyze_observer_log.py` : lit `debug.log` d'une campagne observateur (règle « Journal de test ») et produit le rapport, couches L01–L05 comprises.
 
 ## Développement
 
