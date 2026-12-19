@@ -1,0 +1,253 @@
+﻿# L04 — Couche civilisationnelle (règle « Accords négociés »).
+# Écrivain unique des variables oumma_l04_* des fronts. Recalcul complet à
+# chaque bilan annuel : aucun stock incrémental, donc construction, démolition,
+# nomination, décès, transfert, guerre, conversion ou changement de capitale sont
+# réconciliés au bilan suivant sans crochet dédié.
+# États (oumma_l04_state_n) : 1 expansion, 2 apogée, 3 déclin, 4 crise, 5 reconstruction.
+
+oumma_l04_dim_reset_effect = {
+	set_variable = { name = oumma_l04_cap_$D$ value = 0 }
+	set_variable = { name = oumma_l04_need_$D$ value = 0 }
+}
+
+oumma_l04_dim_score_effect = {
+	set_variable = {
+		name = oumma_l04_score_$D$
+		value = {
+			value = var:oumma_l04_cap_$D$
+			multiply = 100
+			divide = { value = var:oumma_l04_need_$D$ min = 0.01 }
+			min = 0
+			max = 100
+		}
+	}
+	if = {
+		limit = { var:oumma_l04_score_$D$ < oumma_l04_deficit_score }
+		change_variable = { name = oumma_l04_deficits add = 1 }
+	}
+}
+
+oumma_l04_set_state_flag_effect = {
+	if = { limit = { var:oumma_l04_state_n = 1 } set_variable = { name = oumma_l04_state value = flag:expansion } }
+	else_if = { limit = { var:oumma_l04_state_n = 2 } set_variable = { name = oumma_l04_state value = flag:apogee } }
+	else_if = { limit = { var:oumma_l04_state_n = 3 } set_variable = { name = oumma_l04_state value = flag:decline } }
+	else_if = { limit = { var:oumma_l04_state_n = 4 } set_variable = { name = oumma_l04_state value = flag:crisis } }
+	else = { set_variable = { name = oumma_l04_state value = flag:reconstruction } }
+}
+
+# Front scope, une passe sur les comtés par an (fronts éveillés).
+oumma_l04_front_civ_effect = {
+	save_scope_as = oumma_l04_front
+	set_variable = { name = oumma_l04_n value = 0 }
+	set_variable = { name = oumma_l04_shock value = 0 }
+	set_variable = { name = oumma_l04_diversity value = 0 }
+	oumma_l04_dim_reset_effect = { D = adm }
+	oumma_l04_dim_reset_effect = { D = mil }
+	oumma_l04_dim_reset_effect = { D = eco }
+	oumma_l04_dim_reset_effect = { D = kno }
+	oumma_l04_dim_reset_effect = { D = rel }
+	oumma_l04_dim_reset_effect = { D = soc }
+	every_situation_sub_region_county = {
+		limit = {
+			exists = holder
+			holder.top_liege = { oumma_is_muslim_trigger = yes }
+		}
+		save_temporary_scope_as = oumma_l04_county
+		scope:oumma_l04_front = {
+			change_variable = { name = oumma_l04_n add = 1 }
+			change_variable = { name = oumma_l04_shock add = scope:oumma_l04_county.oumma_l04_c_shock }
+			change_variable = { name = oumma_l04_diversity add = scope:oumma_l04_county.oumma_l04_c_diversity }
+			change_variable = { name = oumma_l04_cap_adm add = scope:oumma_l04_county.oumma_l04_c_adm_cap }
+			change_variable = { name = oumma_l04_need_adm add = 1 }
+			change_variable = { name = oumma_l04_cap_mil add = scope:oumma_l04_county.oumma_l04_c_mil_cap }
+			change_variable = { name = oumma_l04_need_mil add = scope:oumma_l04_county.oumma_l04_c_mil_need }
+			change_variable = { name = oumma_l04_cap_eco add = scope:oumma_l04_county.oumma_l04_c_eco_cap }
+			change_variable = { name = oumma_l04_need_eco add = 1 }
+			change_variable = { name = oumma_l04_cap_kno add = scope:oumma_l04_county.oumma_l04_c_kno_cap }
+			change_variable = { name = oumma_l04_need_kno add = oumma_l04_c_kno_need }
+			change_variable = { name = oumma_l04_cap_rel add = scope:oumma_l04_county.oumma_l04_c_rel_cap }
+			change_variable = { name = oumma_l04_need_rel add = 1 }
+			change_variable = { name = oumma_l04_cap_soc add = scope:oumma_l04_county.oumma_l04_c_soc_cap }
+			change_variable = { name = oumma_l04_need_soc add = scope:oumma_l04_county.oumma_l04_c_soc_need }
+		}
+	}
+	if = {
+		limit = { var:oumma_l04_n > 0 }
+		set_variable = { name = oumma_l04_deficits value = 0 }
+		oumma_l04_dim_score_effect = { D = adm }
+		oumma_l04_dim_score_effect = { D = mil }
+		oumma_l04_dim_score_effect = { D = eco }
+		oumma_l04_dim_score_effect = { D = kno }
+		oumma_l04_dim_score_effect = { D = rel }
+		# Guerres entre musulmans du front : choc social du bilan.
+		set_variable = {
+			name = oumma_l04_cap_soc
+			value = {
+				value = var:oumma_l04_cap_soc
+				subtract = {
+					value = var:oumma_l04_need_soc
+					multiply = oumma_l04_civil_war_malus
+					divide = 100
+				}
+				min = 0
+			}
+		}
+		oumma_l04_dim_score_effect = { D = soc }
+		set_variable = { name = oumma_l04_shock_share value = { value = var:oumma_l04_shock divide = var:oumma_l04_n } }
+		set_variable = { name = oumma_l04_diversity_share value = { value = var:oumma_l04_diversity divide = var:oumma_l04_n } }
+		set_variable = {
+			name = oumma_l04_index
+			value = {
+				value = var:oumma_l04_score_adm
+				add = var:oumma_l04_score_mil
+				add = var:oumma_l04_score_eco
+				add = var:oumma_l04_score_kno
+				add = var:oumma_l04_score_rel
+				add = var:oumma_l04_score_soc
+				divide = 6
+			}
+		}
+		# Tendance glissante (moitié ancienne, moitié variation de l'année).
+		if = {
+			limit = { has_variable = oumma_l04_index_prev }
+			set_variable = {
+				name = oumma_l04_trend
+				value = {
+					value = var:oumma_l04_index
+					subtract = var:oumma_l04_index_prev
+					add = var:oumma_l04_trend
+					multiply = 0.5
+				}
+			}
+		}
+		else = {
+			set_variable = { name = oumma_l04_trend value = 0 }
+		}
+		set_variable = { name = oumma_l04_index_prev value = var:oumma_l04_index }
+		oumma_l04_front_state_effect = yes
+	}
+}
+
+# Front scope : état candidat puis établi (trois bilans concordants, crise immédiate).
+oumma_l04_front_state_effect = {
+	# Candidat de l'année.
+	if = {
+		limit = {
+			OR = {
+				var:oumma_l04_index < oumma_l04_crisis_index
+				var:oumma_l04_deficits >= oumma_l04_crisis_deficits
+				var:oumma_l04_shock_share >= oumma_l04_shock_share
+			}
+		}
+		set_variable = { name = oumma_l04_candidate_n value = 4 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				oumma_l04_state_is_trigger = { N = 4 }
+				oumma_l04_state_is_trigger = { N = 5 }
+			}
+			NOT = {
+				AND = {
+					var:oumma_l04_index >= oumma_l04_recovered_index
+					var:oumma_l04_deficits = 0
+				}
+			}
+		}
+		set_variable = { name = oumma_l04_candidate_n value = 5 }
+	}
+	else_if = {
+		limit = {
+			var:oumma_l04_index >= oumma_l04_apogee_index
+			var:oumma_l04_deficits = 0
+			var:oumma_l04_trend > oumma_l04_decline_trend
+		}
+		set_variable = { name = oumma_l04_candidate_n value = 2 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				var:oumma_l04_trend <= oumma_l04_decline_trend
+				var:oumma_l04_deficits >= 2
+			}
+		}
+		set_variable = { name = oumma_l04_candidate_n value = 3 }
+	}
+	else_if = {
+		limit = { var:oumma_l04_trend >= oumma_l04_expansion_trend }
+		set_variable = { name = oumma_l04_candidate_n value = 1 }
+	}
+	else_if = {
+		# Stable : l'état établi se maintient (une crise ou une reconstruction
+		# sont traitées plus haut).
+		limit = { has_variable = oumma_l04_state_n }
+		set_variable = { name = oumma_l04_candidate_n value = var:oumma_l04_state_n }
+	}
+	else = {
+		set_variable = { name = oumma_l04_candidate_n value = 1 }
+	}
+	# Série de bilans concordants.
+	if = {
+		limit = {
+			has_variable = oumma_l04_prev_candidate_n
+			var:oumma_l04_prev_candidate_n = var:oumma_l04_candidate_n
+		}
+		change_variable = { name = oumma_l04_streak add = 1 }
+	}
+	else = {
+		set_variable = { name = oumma_l04_streak value = 1 }
+	}
+	set_variable = { name = oumma_l04_prev_candidate_n value = var:oumma_l04_candidate_n }
+	# Établissement.
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = oumma_l04_state_n }
+				AND = {
+					var:oumma_l04_candidate_n = 4
+					NOT = { var:oumma_l04_state_n = 4 }
+				}
+				AND = {
+					var:oumma_l04_streak >= oumma_l04_confirm_reviews
+					NOT = { var:oumma_l04_state_n = var:oumma_l04_candidate_n }
+				}
+			}
+		}
+		set_variable = { name = oumma_l04_state_n value = var:oumma_l04_candidate_n }
+		set_variable = { name = oumma_l04_state_years value = 0 }
+		oumma_l04_set_state_flag_effect = yes
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			debug_log = "OUMMA|l04|event=civ_state_change"
+			debug_log_scopes = yes
+		}
+	}
+	else = {
+		change_variable = { name = oumma_l04_state_years add = 1 }
+	}
+}
+
+# Front scope : points vers les phases natives selon l'état établi (âge de
+# phase vérifié par l'appelant). Remplace, sous la règle, les conditions
+# statistiques de crise, renouveau et coexistence.
+oumma_l04_front_civ_catalysts_effect = {
+	if = {
+		limit = { oumma_l04_state_is_trigger = { N = 4 } }
+		trigger_sub_region_catalyst = oumma_catalyst_l04_civ_crisis
+	}
+	else_if = {
+		limit = { oumma_l04_state_is_trigger = { N = 5 } }
+		trigger_sub_region_catalyst = oumma_catalyst_l04_civ_reconstruction
+	}
+	else_if = {
+		limit = {
+			OR = {
+				oumma_l04_state_is_trigger = { N = 1 }
+				oumma_l04_state_is_trigger = { N = 2 }
+			}
+			var:oumma_l04_diversity_share >= oumma_l04_diversity_share
+			oumma_front_muslim_civil_wars = 0
+		}
+		trigger_sub_region_catalyst = oumma_catalyst_l04_civ_flourish
+	}
+}

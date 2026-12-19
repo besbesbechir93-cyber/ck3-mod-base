@@ -311,6 +311,57 @@ window = {
 							align = left|nobaseline
 							using = Font_Size_Small
 						}
+						# L04 : état civilisationnel du front (règle Accords négociés)
+						text_single = {
+							parentanchor = top|left
+							position = { 111 88 }
+							max_width = 422
+							visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_l04_state').GetFlagName, 'expansion' )]"
+							text = "OUMMA_UI_L04_STATE_EXPANSION"
+							align = left|nobaseline
+							using = Font_Size_Small
+							tooltip = "OUMMA_UI_L04_CIV_TT"
+						}
+						text_single = {
+							parentanchor = top|left
+							position = { 111 88 }
+							max_width = 422
+							visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_l04_state').GetFlagName, 'apogee' )]"
+							text = "OUMMA_UI_L04_STATE_APOGEE"
+							align = left|nobaseline
+							using = Font_Size_Small
+							tooltip = "OUMMA_UI_L04_CIV_TT"
+						}
+						text_single = {
+							parentanchor = top|left
+							position = { 111 88 }
+							max_width = 422
+							visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_l04_state').GetFlagName, 'decline' )]"
+							text = "OUMMA_UI_L04_STATE_DECLINE"
+							align = left|nobaseline
+							using = Font_Size_Small
+							tooltip = "OUMMA_UI_L04_CIV_TT"
+						}
+						text_single = {
+							parentanchor = top|left
+							position = { 111 88 }
+							max_width = 422
+							visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_l04_state').GetFlagName, 'crisis' )]"
+							text = "OUMMA_UI_L04_STATE_CRISIS"
+							align = left|nobaseline
+							using = Font_Size_Small
+							tooltip = "OUMMA_UI_L04_CIV_TT"
+						}
+						text_single = {
+							parentanchor = top|left
+							position = { 111 88 }
+							max_width = 422
+							visible = "[EqualTo_string( SituationSubRegion.MakeScope.Var('oumma_l04_state').GetFlagName, 'reconstruction' )]"
+							text = "OUMMA_UI_L04_STATE_RECONSTRUCTION"
+							align = left|nobaseline
+							using = Font_Size_Small
+							tooltip = "OUMMA_UI_L04_CIV_TT"
+						}
 						text_single = {
 							parentanchor = bottom|left
 							position = { 20 -11 }
