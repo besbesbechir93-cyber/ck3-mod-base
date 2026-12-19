@@ -23,6 +23,8 @@ window = {
 		using = Window_Position_MainTab
 		on_start = "[SetMapMode( 'situation' )]"
 		on_start = "[GetScriptedGui( 'oumma_refresh_coa_sgui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		on_start = "[GetScriptedGui( 'oumma_v08_my_front_sgui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		on_start = "[SituationWindow.SetSelectedSubRegion( GetPlayer.MakeScope.Var('oumma_my_front').SituationSubRegion )]"
 	}
 	state = {
 		name = _hide

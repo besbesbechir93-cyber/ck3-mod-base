@@ -426,6 +426,15 @@ PATCHES.append(("common/scripted_effects/oumma_effects.txt",
 	}
 """))
 
+# 0.8.6 : la fenêtre s'ouvre sur le front de la capitale du joueur (les autres restent cliquables)
+PATCHES.append(("gui/window_oumma.gui",
+"""		on_start = "[GetScriptedGui( 'oumma_refresh_coa_sgui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+""",
+"""		on_start = "[GetScriptedGui( 'oumma_refresh_coa_sgui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		on_start = "[GetScriptedGui( 'oumma_v08_my_front_sgui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		on_start = "[SituationWindow.SetSelectedSubRegion( GetPlayer.MakeScope.Var('oumma_my_front').SituationSubRegion )]"
+"""))
+
 
 def _migrate():
     for rel, old, new in MIGRATIONS:
