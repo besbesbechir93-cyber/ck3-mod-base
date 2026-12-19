@@ -1,0 +1,421 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/l05/gen_l05.py depuis tools/gen/fronts.py : ne pas modifier à la main.
+# L05 — aiguillages par clé de front (une branche par front, aucun parcours de comtés).
+
+# Front scope. FLAG : flag du front partenaire ; V : préfixe (otr, itr, ohj, ihj, osc, isc, ac, cut).
+# Valeur ajoutée : scope:oumma_l05_v (sauvegardée par l'appelant).
+oumma_l05_put_by_flag_effect = {
+	if = {
+		limit = { $FLAG$ = flag:iberia }
+		oumma_l05_put_effect = { K = iberia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:maghreb }
+		oumma_l05_put_effect = { K = maghreb V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:levant }
+		oumma_l05_put_effect = { K = levant V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:anatolia }
+		oumma_l05_put_effect = { K = anatolia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:iraq }
+		oumma_l05_put_effect = { K = iraq V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:iran }
+		oumma_l05_put_effect = { K = iran V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:transoxiana }
+		oumma_l05_put_effect = { K = transoxiana V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:balkans }
+		oumma_l05_put_effect = { K = balkans V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:britannia }
+		oumma_l05_put_effect = { K = britannia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:germany }
+		oumma_l05_put_effect = { K = germany V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:italy }
+		oumma_l05_put_effect = { K = italy V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:scandinavia }
+		oumma_l05_put_effect = { K = scandinavia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:wendish_empire }
+		oumma_l05_put_effect = { K = wendish_empire V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:west_slavia }
+		oumma_l05_put_effect = { K = west_slavia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:russia }
+		oumma_l05_put_effect = { K = russia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:caspian_pontic_steppe }
+		oumma_l05_put_effect = { K = caspian_pontic_steppe V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:volga_ural }
+		oumma_l05_put_effect = { K = volga_ural V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:siberia }
+		oumma_l05_put_effect = { K = siberia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:mongolia }
+		oumma_l05_put_effect = { K = mongolia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:tartaria }
+		oumma_l05_put_effect = { K = tartaria V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:carpathia }
+		oumma_l05_put_effect = { K = carpathia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:france }
+		oumma_l05_put_effect = { K = france V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:abyssinia }
+		oumma_l05_put_effect = { K = abyssinia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:azania }
+		oumma_l05_put_effect = { K = azania V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:kanem_bornu }
+		oumma_l05_put_effect = { K = kanem_bornu V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:mali }
+		oumma_l05_put_effect = { K = mali V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:guinea }
+		oumma_l05_put_effect = { K = guinea V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:rajastan }
+		oumma_l05_put_effect = { K = rajastan V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:bengal }
+		oumma_l05_put_effect = { K = bengal V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:deccan }
+		oumma_l05_put_effect = { K = deccan V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:tibet }
+		oumma_l05_put_effect = { K = tibet V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:andong }
+		oumma_l05_put_effect = { K = andong V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:amur }
+		oumma_l05_put_effect = { K = amur V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:srivijaya }
+		oumma_l05_put_effect = { K = srivijaya V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:japan }
+		oumma_l05_put_effect = { K = japan V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:zhongyuan }
+		oumma_l05_put_effect = { K = zhongyuan V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:yongliang }
+		oumma_l05_put_effect = { K = yongliang V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:jingyang }
+		oumma_l05_put_effect = { K = jingyang V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:liangyi }
+		oumma_l05_put_effect = { K = liangyi V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:lingnan }
+		oumma_l05_put_effect = { K = lingnan V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:suvarnabhumi }
+		oumma_l05_put_effect = { K = suvarnabhumi V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:brunei }
+		oumma_l05_put_effect = { K = brunei V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:kambuja }
+		oumma_l05_put_effect = { K = kambuja V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:goryeo }
+		oumma_l05_put_effect = { K = goryeo V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:nusantara }
+		oumma_l05_put_effect = { K = nusantara V = $V$ }
+	}
+}
+
+# Retrouve la sous-région d'un flag de front et la sauvegarde sous $SAVE$ (portée temporaire).
+oumma_l05_front_by_flag_effect = {
+	if = {
+		limit = { $FLAG$ = flag:iberia }
+		situation:oumma_situation.situation_sub_region:oumma_front_iberia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:maghreb }
+		situation:oumma_situation.situation_sub_region:oumma_front_maghreb ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:levant }
+		situation:oumma_situation.situation_sub_region:oumma_front_levant ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:anatolia }
+		situation:oumma_situation.situation_sub_region:oumma_front_anatolia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:iraq }
+		situation:oumma_situation.situation_sub_region:oumma_front_iraq ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:iran }
+		situation:oumma_situation.situation_sub_region:oumma_front_iran ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:transoxiana }
+		situation:oumma_situation.situation_sub_region:oumma_front_transoxiana ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:balkans }
+		situation:oumma_situation.situation_sub_region:oumma_front_balkans ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:britannia }
+		situation:oumma_situation.situation_sub_region:oumma_front_britannia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:germany }
+		situation:oumma_situation.situation_sub_region:oumma_front_germany ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:italy }
+		situation:oumma_situation.situation_sub_region:oumma_front_italy ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:scandinavia }
+		situation:oumma_situation.situation_sub_region:oumma_front_scandinavia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:wendish_empire }
+		situation:oumma_situation.situation_sub_region:oumma_front_wendish_empire ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:west_slavia }
+		situation:oumma_situation.situation_sub_region:oumma_front_west_slavia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:russia }
+		situation:oumma_situation.situation_sub_region:oumma_front_russia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:caspian_pontic_steppe }
+		situation:oumma_situation.situation_sub_region:oumma_front_caspian_pontic_steppe ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:volga_ural }
+		situation:oumma_situation.situation_sub_region:oumma_front_volga_ural ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:siberia }
+		situation:oumma_situation.situation_sub_region:oumma_front_siberia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:mongolia }
+		situation:oumma_situation.situation_sub_region:oumma_front_mongolia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:tartaria }
+		situation:oumma_situation.situation_sub_region:oumma_front_tartaria ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:carpathia }
+		situation:oumma_situation.situation_sub_region:oumma_front_carpathia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:france }
+		situation:oumma_situation.situation_sub_region:oumma_front_france ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:abyssinia }
+		situation:oumma_situation.situation_sub_region:oumma_front_abyssinia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:azania }
+		situation:oumma_situation.situation_sub_region:oumma_front_azania ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:kanem_bornu }
+		situation:oumma_situation.situation_sub_region:oumma_front_kanem_bornu ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:mali }
+		situation:oumma_situation.situation_sub_region:oumma_front_mali ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:guinea }
+		situation:oumma_situation.situation_sub_region:oumma_front_guinea ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:rajastan }
+		situation:oumma_situation.situation_sub_region:oumma_front_rajastan ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:bengal }
+		situation:oumma_situation.situation_sub_region:oumma_front_bengal ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:deccan }
+		situation:oumma_situation.situation_sub_region:oumma_front_deccan ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:tibet }
+		situation:oumma_situation.situation_sub_region:oumma_front_tibet ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:andong }
+		situation:oumma_situation.situation_sub_region:oumma_front_andong ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:amur }
+		situation:oumma_situation.situation_sub_region:oumma_front_amur ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:srivijaya }
+		situation:oumma_situation.situation_sub_region:oumma_front_srivijaya ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:japan }
+		situation:oumma_situation.situation_sub_region:oumma_front_japan ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:zhongyuan }
+		situation:oumma_situation.situation_sub_region:oumma_front_zhongyuan ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:yongliang }
+		situation:oumma_situation.situation_sub_region:oumma_front_yongliang ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:jingyang }
+		situation:oumma_situation.situation_sub_region:oumma_front_jingyang ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:liangyi }
+		situation:oumma_situation.situation_sub_region:oumma_front_liangyi ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:lingnan }
+		situation:oumma_situation.situation_sub_region:oumma_front_lingnan ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:suvarnabhumi }
+		situation:oumma_situation.situation_sub_region:oumma_front_suvarnabhumi ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:brunei }
+		situation:oumma_situation.situation_sub_region:oumma_front_brunei ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:kambuja }
+		situation:oumma_situation.situation_sub_region:oumma_front_kambuja ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:goryeo }
+		situation:oumma_situation.situation_sub_region:oumma_front_goryeo ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:nusantara }
+		situation:oumma_situation.situation_sub_region:oumma_front_nusantara ?= { save_temporary_scope_as = $SAVE$ }
+	}
+}
+
+# Front scope : met à jour chaque lien existant (45 tests de variable, pas de parcours).
+oumma_l05_front_links_effect = {
+	if = { limit = { has_variable = oumma_l05_last_iberia } oumma_l05_link_update_effect = { K = iberia } }
+	if = { limit = { has_variable = oumma_l05_last_maghreb } oumma_l05_link_update_effect = { K = maghreb } }
+	if = { limit = { has_variable = oumma_l05_last_levant } oumma_l05_link_update_effect = { K = levant } }
+	if = { limit = { has_variable = oumma_l05_last_anatolia } oumma_l05_link_update_effect = { K = anatolia } }
+	if = { limit = { has_variable = oumma_l05_last_iraq } oumma_l05_link_update_effect = { K = iraq } }
+	if = { limit = { has_variable = oumma_l05_last_iran } oumma_l05_link_update_effect = { K = iran } }
+	if = { limit = { has_variable = oumma_l05_last_transoxiana } oumma_l05_link_update_effect = { K = transoxiana } }
+	if = { limit = { has_variable = oumma_l05_last_balkans } oumma_l05_link_update_effect = { K = balkans } }
+	if = { limit = { has_variable = oumma_l05_last_britannia } oumma_l05_link_update_effect = { K = britannia } }
+	if = { limit = { has_variable = oumma_l05_last_germany } oumma_l05_link_update_effect = { K = germany } }
+	if = { limit = { has_variable = oumma_l05_last_italy } oumma_l05_link_update_effect = { K = italy } }
+	if = { limit = { has_variable = oumma_l05_last_scandinavia } oumma_l05_link_update_effect = { K = scandinavia } }
+	if = { limit = { has_variable = oumma_l05_last_wendish_empire } oumma_l05_link_update_effect = { K = wendish_empire } }
+	if = { limit = { has_variable = oumma_l05_last_west_slavia } oumma_l05_link_update_effect = { K = west_slavia } }
+	if = { limit = { has_variable = oumma_l05_last_russia } oumma_l05_link_update_effect = { K = russia } }
+	if = { limit = { has_variable = oumma_l05_last_caspian_pontic_steppe } oumma_l05_link_update_effect = { K = caspian_pontic_steppe } }
+	if = { limit = { has_variable = oumma_l05_last_volga_ural } oumma_l05_link_update_effect = { K = volga_ural } }
+	if = { limit = { has_variable = oumma_l05_last_siberia } oumma_l05_link_update_effect = { K = siberia } }
+	if = { limit = { has_variable = oumma_l05_last_mongolia } oumma_l05_link_update_effect = { K = mongolia } }
+	if = { limit = { has_variable = oumma_l05_last_tartaria } oumma_l05_link_update_effect = { K = tartaria } }
+	if = { limit = { has_variable = oumma_l05_last_carpathia } oumma_l05_link_update_effect = { K = carpathia } }
+	if = { limit = { has_variable = oumma_l05_last_france } oumma_l05_link_update_effect = { K = france } }
+	if = { limit = { has_variable = oumma_l05_last_abyssinia } oumma_l05_link_update_effect = { K = abyssinia } }
+	if = { limit = { has_variable = oumma_l05_last_azania } oumma_l05_link_update_effect = { K = azania } }
+	if = { limit = { has_variable = oumma_l05_last_kanem_bornu } oumma_l05_link_update_effect = { K = kanem_bornu } }
+	if = { limit = { has_variable = oumma_l05_last_mali } oumma_l05_link_update_effect = { K = mali } }
+	if = { limit = { has_variable = oumma_l05_last_guinea } oumma_l05_link_update_effect = { K = guinea } }
+	if = { limit = { has_variable = oumma_l05_last_rajastan } oumma_l05_link_update_effect = { K = rajastan } }
+	if = { limit = { has_variable = oumma_l05_last_bengal } oumma_l05_link_update_effect = { K = bengal } }
+	if = { limit = { has_variable = oumma_l05_last_deccan } oumma_l05_link_update_effect = { K = deccan } }
+	if = { limit = { has_variable = oumma_l05_last_tibet } oumma_l05_link_update_effect = { K = tibet } }
+	if = { limit = { has_variable = oumma_l05_last_andong } oumma_l05_link_update_effect = { K = andong } }
+	if = { limit = { has_variable = oumma_l05_last_amur } oumma_l05_link_update_effect = { K = amur } }
+	if = { limit = { has_variable = oumma_l05_last_srivijaya } oumma_l05_link_update_effect = { K = srivijaya } }
+	if = { limit = { has_variable = oumma_l05_last_japan } oumma_l05_link_update_effect = { K = japan } }
+	if = { limit = { has_variable = oumma_l05_last_zhongyuan } oumma_l05_link_update_effect = { K = zhongyuan } }
+	if = { limit = { has_variable = oumma_l05_last_yongliang } oumma_l05_link_update_effect = { K = yongliang } }
+	if = { limit = { has_variable = oumma_l05_last_jingyang } oumma_l05_link_update_effect = { K = jingyang } }
+	if = { limit = { has_variable = oumma_l05_last_liangyi } oumma_l05_link_update_effect = { K = liangyi } }
+	if = { limit = { has_variable = oumma_l05_last_lingnan } oumma_l05_link_update_effect = { K = lingnan } }
+	if = { limit = { has_variable = oumma_l05_last_suvarnabhumi } oumma_l05_link_update_effect = { K = suvarnabhumi } }
+	if = { limit = { has_variable = oumma_l05_last_brunei } oumma_l05_link_update_effect = { K = brunei } }
+	if = { limit = { has_variable = oumma_l05_last_kambuja } oumma_l05_link_update_effect = { K = kambuja } }
+	if = { limit = { has_variable = oumma_l05_last_goryeo } oumma_l05_link_update_effect = { K = goryeo } }
+	if = { limit = { has_variable = oumma_l05_last_nusantara } oumma_l05_link_update_effect = { K = nusantara } }
+}
+

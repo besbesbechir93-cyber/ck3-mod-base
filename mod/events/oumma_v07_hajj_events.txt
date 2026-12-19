@@ -306,6 +306,7 @@ oumma_hajj.0010 = {
 			chance = 25
 			oumma_v07_hajj_scholar_effect = yes
 		}
+		oumma_l05_hajj_return_effect = yes # L05 : flux de pèlerins (avant le nettoyage de la route)
 		oumma_v07_hajj_cleanup_effect = yes
 		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=hajj_return" debug_log_scopes = yes }
 	}

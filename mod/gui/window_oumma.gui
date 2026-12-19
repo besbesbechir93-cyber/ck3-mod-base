@@ -373,6 +373,17 @@ window = {
 							using = Font_Size_Small
 							tooltip = "OUMMA_UI_L04_NEEDS_TT"
 						}
+						# L05 : liens du front avec les autres fronts (commerce, hajj, savants, accords)
+						text_single = {
+							parentanchor = top|left
+							position = { 111 108 }
+							max_width = 422
+							visible = "[SituationSubRegion.MakeScope.Var('oumma_l05_links').IsSet]"
+							text = "OUMMA_UI_L05_NETWORK"
+							align = left|nobaseline
+							using = Font_Size_Small
+							tooltip = "OUMMA_UI_L05_NETWORK_TT"
+						}
 						text_single = {
 							parentanchor = bottom|left
 							position = { 20 -11 }

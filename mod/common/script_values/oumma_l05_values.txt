@@ -1,0 +1,40 @@
+﻿# L05 — Réseaux interrégionaux (règle « Accords négociés »).
+# Paramètres de prototype, à régler après les campagnes.
+
+# Montants d'un flux
+oumma_l05_hajj_value = 1            # un pèlerin revenu de La Mecque
+oumma_l05_hajj_caravan_value = 2    # une caravane du hajj (activité 0.8)
+oumma_l05_hajj_transit_value = 0.5  # front traversé (routes de Damas et du Caire)
+oumma_l05_scholar_value = 1         # savant ramené du hajj
+oumma_l05_majlis_value = 0.5        # auditeur venu d'un autre front à un majlis
+oumma_l05_accord_weight = 2         # poids d'un accord vivant entre souverains des deux fronts
+
+# Stocks et liens
+oumma_l05_keep = 0.7                # part d'un flux conservée d'une année sur l'autre
+oumma_l05_mutual_min = 0.1          # flux minimal dans chaque sens pour un lien aller-retour
+oumma_l05_link_min = 0.5            # poids minimal d'un lien compté
+oumma_l05_forget_years = 10         # lien effacé après ce délai sans activité et sous le poids minimal
+
+# Propagation vers les domaines L04 (part du besoin du domaine, l'année suivante)
+oumma_l05_eco_per_unit = 0.01
+oumma_l05_kno_per_unit = 0.05
+oumma_l05_rel_per_unit = 0.03
+oumma_l05_net_eco_cap = 0.15
+oumma_l05_net_kno_cap = 0.15
+oumma_l05_net_rel_cap = 0.10
+oumma_l05_net_eco_floor = -0.15
+oumma_l05_net_kno_floor = -0.15
+oumma_l05_net_rel_floor = -0.10
+
+# Éveil et sommeil des fronts en sommeil (exposition = somme des poids des liens)
+oumma_l05_watch_exposure = 6        # front en sommeil aussi lié : examiné chaque année au lieu d'une sur cinq
+oumma_l05_anchor_exposure = 6       # front éveillé aussi lié : seuil de sommeil divisé par deux
+
+# Personnage (souverain suprême) : échanges envoyés à un voisin chaque année.
+oumma_l05_trade_send = {
+	value = 0.5
+	if = {
+		limit = { capital_county ?= { oumma_l05_market_county_trigger = yes } }
+		add = 0.5
+	}
+}

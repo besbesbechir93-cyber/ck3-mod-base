@@ -27,6 +27,26 @@ oumma_l04_dim_score_effect = {
 	}
 }
 
+# L05 : la capacité d'un domaine gagne ou perd une part de son besoin selon les liens du
+# front (variables oumma_l05_net_* écrites par oumma_l05_effects.txt, bornées à ±15 %).
+oumma_l04_dim_network_effect = {
+	if = {
+		limit = {
+			exists = var:oumma_l05_net_$D$
+			NOT = { var:oumma_l05_net_$D$ = 0 }
+		}
+		set_variable = {
+			name = oumma_l04_cap_$D$
+			value = {
+				value = var:oumma_l05_net_$D$
+				multiply = var:oumma_l04_need_$D$
+				add = var:oumma_l04_cap_$D$
+				min = 0
+			}
+		}
+	}
+}
+
 oumma_l04_set_state_flag_effect = {
 	if = { limit = { var:oumma_l04_state_n = 1 } set_variable = { name = oumma_l04_state value = flag:expansion } }
 	else_if = { limit = { var:oumma_l04_state_n = 2 } set_variable = { name = oumma_l04_state value = flag:apogee } }
@@ -85,6 +105,10 @@ oumma_l04_front_civ_effect = {
 	if = {
 		limit = { var:oumma_l04_n > 0 }
 		set_variable = { name = oumma_l04_deficits value = 0 }
+		# L05 : réseaux du bilan précédent (commerce, savants, hajj), en part du besoin.
+		oumma_l04_dim_network_effect = { D = eco }
+		oumma_l04_dim_network_effect = { D = kno }
+		oumma_l04_dim_network_effect = { D = rel }
 		oumma_l04_dim_score_effect = { D = adm }
 		oumma_l04_dim_score_effect = { D = mil }
 		oumma_l04_dim_score_effect = { D = eco }

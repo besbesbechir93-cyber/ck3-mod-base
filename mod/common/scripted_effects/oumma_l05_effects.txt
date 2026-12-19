@@ -1,0 +1,400 @@
+﻿# L05 — Réseaux interrégionaux (règle « Accords négociés »).
+# Écrivain unique des variables oumma_l05_* (fronts et comtés). Les aiguillages
+# par clé de front sont générés : oumma_l05_generated_effects.txt.
+#
+# Lien du front A vers le partenaire K, sur A (vue locale complète, aucune lecture croisée) :
+#   oumma_l05_otr_K / itr_K  commerce envoyé / reçu (stock, décroît de 30 % par an)
+#   oumma_l05_ohj_K / ihj_K  pèlerins envoyés / reçus (hajj)
+#   oumma_l05_osc_K / isc_K  savants envoyés / reçus
+#   oumma_l05_ac_K           accords vivants entre souverains des deux fronts (recalculés chaque année)
+#   oumma_l05_cut_K          route coupée cette année (guerre entre voisins qui commerçaient)
+#   oumma_l05_last_K         dernière année d'activité ; oumma_l05_since_K première année
+# Chaque échange est écrit une fois en sortie chez l'émetteur et une fois en entrée
+# chez le receveur, par un seul appel : aucun double comptage.
+
+############################
+# Écriture
+############################
+
+# Front scope (A). Initialise un lien absent puis ajoute scope:oumma_l05_v à la variable V.
+oumma_l05_put_effect = {
+	if = {
+		limit = { NOT = { has_variable = oumma_l05_last_$K$ } }
+		set_variable = { name = oumma_l05_otr_$K$ value = 0 }
+		set_variable = { name = oumma_l05_itr_$K$ value = 0 }
+		set_variable = { name = oumma_l05_ohj_$K$ value = 0 }
+		set_variable = { name = oumma_l05_ihj_$K$ value = 0 }
+		set_variable = { name = oumma_l05_osc_$K$ value = 0 }
+		set_variable = { name = oumma_l05_isc_$K$ value = 0 }
+		set_variable = { name = oumma_l05_ac_$K$ value = 0 }
+		set_variable = { name = oumma_l05_cut_$K$ value = 0 }
+		set_variable = { name = oumma_l05_since_$K$ value = current_year }
+	}
+	change_variable = { name = oumma_l05_$V$_$K$ add = scope:oumma_l05_v }
+	set_variable = { name = oumma_l05_last_$K$ value = current_year }
+}
+
+# Flux de FROM vers TO (deux sous-régions distinctes). OUT/IN : préfixes (otr/itr, ohj/ihj, osc/isc,
+# ac/ac, cut/cut). VALUE : montant.
+oumma_l05_flow_effect = {
+	save_temporary_scope_value_as = { name = oumma_l05_v value = $VALUE$ }
+	if = {
+		limit = {
+			exists = $FROM$
+			exists = $TO$
+			NOT = { $FROM$ = $TO$ }
+			scope:oumma_l05_v > 0
+		}
+		$FROM$ = { oumma_l05_put_by_flag_effect = { FLAG = $TO$.var:oumma_front V = $OUT$ } }
+		$TO$ = { oumma_l05_put_by_flag_effect = { FLAG = $FROM$.var:oumma_front V = $IN$ } }
+	}
+}
+
+# Personnage : sauvegarde le front de sa capitale sous $SAVE$ (si la capitale est dans un front).
+oumma_l05_char_front_effect = {
+	if = {
+		limit = { exists = capital_county.var:oumma_l05_front }
+		oumma_l05_front_by_flag_effect = { FLAG = capital_county.var:oumma_l05_front SAVE = $SAVE$ }
+	}
+}
+
+############################
+# Préparation : chaque comté connaît son front (géographie fixe, une seule passe)
+############################
+
+# root = situation
+oumma_l05_init_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = oumma_l05_init } }
+		set_global_variable = { name = oumma_l05_init value = yes }
+		every_situation_sub_region = {
+			limit = { exists = var:oumma_front }
+			save_temporary_scope_as = oumma_l05_init_front
+			every_situation_sub_region_county = {
+				set_variable = { name = oumma_l05_front value = scope:oumma_l05_init_front.var:oumma_front }
+			}
+		}
+	}
+}
+
+############################
+# Flux liés aux événements (hajj, savants, majlis)
+############################
+
+# root = pèlerin au retour (oumma_hajj.0010, avant le nettoyage de la route).
+oumma_l05_hajj_return_effect = {
+	if = {
+		limit = {
+			oumma_l01_enabled_trigger = yes
+			exists = capital_county.var:oumma_l05_front
+			exists = title:c_mecca.var:oumma_l05_front
+		}
+		oumma_l05_char_front_effect = { SAVE = oumma_l05_pilgrim_front }
+		oumma_l05_front_by_flag_effect = { FLAG = title:c_mecca.var:oumma_l05_front SAVE = oumma_l05_mecca_front }
+		if = {
+			limit = { var:oumma_v07_hajj_route ?= flag:caravan }
+			oumma_l05_flow_effect = { FROM = scope:oumma_l05_pilgrim_front TO = scope:oumma_l05_mecca_front OUT = ohj IN = ihj VALUE = oumma_l05_hajj_caravan_value }
+		}
+		else = {
+			oumma_l05_flow_effect = { FROM = scope:oumma_l05_pilgrim_front TO = scope:oumma_l05_mecca_front OUT = ohj IN = ihj VALUE = oumma_l05_hajj_value }
+		}
+		# Routes de Damas et du Caire : l'Égypte et le Levant sont traversés.
+		if = {
+			limit = {
+				OR = {
+					var:oumma_v07_hajj_route ?= flag:damascus
+					var:oumma_v07_hajj_route ?= flag:cairo
+				}
+			}
+			oumma_l05_front_by_flag_effect = { FLAG = flag:levant SAVE = oumma_l05_transit_front }
+			if = {
+				limit = {
+					exists = scope:oumma_l05_transit_front
+					exists = scope:oumma_l05_mecca_front
+					NOT = { scope:oumma_l05_transit_front = scope:oumma_l05_mecca_front }
+				}
+				oumma_l05_flow_effect = { FROM = scope:oumma_l05_pilgrim_front TO = scope:oumma_l05_transit_front OUT = ohj IN = ihj VALUE = oumma_l05_hajj_transit_value }
+			}
+		}
+	}
+}
+
+# root = pèlerin dont la caravane ramène un savant (oumma_v07_hajj_scholar_effect).
+oumma_l05_hajj_scholar_effect = {
+	if = {
+		limit = {
+			oumma_l01_enabled_trigger = yes
+			exists = capital_county.var:oumma_l05_front
+			exists = title:c_mecca.var:oumma_l05_front
+		}
+		oumma_l05_char_front_effect = { SAVE = oumma_l05_pilgrim_front }
+		oumma_l05_front_by_flag_effect = { FLAG = title:c_mecca.var:oumma_l05_front SAVE = oumma_l05_mecca_front }
+		oumma_l05_flow_effect = { FROM = scope:oumma_l05_mecca_front TO = scope:oumma_l05_pilgrim_front OUT = osc IN = isc VALUE = oumma_l05_scholar_value }
+	}
+}
+
+# root = invité d'un majlis (on_complete, intention d'auditeur), scope:host = hôte.
+oumma_l05_majlis_guest_effect = {
+	if = {
+		limit = {
+			oumma_l01_enabled_trigger = yes
+			exists = capital_county.var:oumma_l05_front
+			exists = scope:host.capital_county.var:oumma_l05_front
+			NOT = { capital_county.var:oumma_l05_front = scope:host.capital_county.var:oumma_l05_front }
+		}
+		oumma_l05_char_front_effect = { SAVE = oumma_l05_guest_front }
+		scope:host = { oumma_l05_char_front_effect = { SAVE = oumma_l05_host_front } }
+		oumma_l05_flow_effect = { FROM = scope:oumma_l05_guest_front TO = scope:oumma_l05_host_front OUT = osc IN = isc VALUE = oumma_l05_majlis_value }
+	}
+}
+
+############################
+# Bilan annuel du réseau (root = situation), après les bilans des fronts
+############################
+
+oumma_l05_network_yearly_effect = {
+	oumma_l05_init_effect = yes
+	# 1. Accords vivants (registre L01 : une entrée par accord, pas de parcours de personnages).
+	if = {
+		limit = { has_global_variable_list = oumma_l01_titles }
+		every_in_global_list = {
+			variable = oumma_l01_titles
+			oumma_l05_accord_kind_effect = { KIND = recognition }
+			oumma_l05_accord_kind_effect = { KIND = protection }
+			oumma_l05_accord_kind_effect = { KIND = support }
+			oumma_l05_accord_kind_effect = { KIND = dar_member }
+		}
+	}
+	# 2. Commerce entre royaumes voisins (souverains suprêmes musulmans des fronts éveillés).
+	every_situation_sub_region = {
+		limit = { has_variable = oumma_awake }
+		oumma_l05_front_trade_effect = yes
+	}
+	# 3. Poids des liens, exposition et propagation (tous les fronts qui ont des liens).
+	every_situation_sub_region = {
+		oumma_l05_front_network_effect = yes
+	}
+}
+
+# Titre du registre L01.
+oumma_l05_accord_kind_effect = {
+	if = {
+		limit = {
+			oumma_l01_live_agreement_trigger = { KIND = $KIND$ }
+			exists = var:oumma_l01_$KIND$_holder.capital_county.var:oumma_l05_front
+			exists = var:oumma_l01_$KIND$_signer.capital_county.var:oumma_l05_front
+			NOT = { var:oumma_l01_$KIND$_holder.capital_county.var:oumma_l05_front = var:oumma_l01_$KIND$_signer.capital_county.var:oumma_l05_front }
+		}
+		var:oumma_l01_$KIND$_holder = { oumma_l05_char_front_effect = { SAVE = oumma_l05_ac_a } }
+		var:oumma_l01_$KIND$_signer = { oumma_l05_char_front_effect = { SAVE = oumma_l05_ac_b } }
+		oumma_l05_flow_effect = { FROM = scope:oumma_l05_ac_a TO = scope:oumma_l05_ac_b OUT = ac IN = ac VALUE = 1 }
+	}
+}
+
+# Front scope (éveillé). Chaque souverain suprême musulman (duc ou plus) dont la capitale est
+# dans le front envoie ses échanges à chaque voisin dont la capitale est dans un autre front.
+# Le voisin envoie les siens dans sa propre passe s'il est lui-même traité (musulman, rang
+# suffisant, front éveillé) ; sinon cette passe écrit aussi son envoi. Chaque couple compte
+# une fois dans chaque sens.
+oumma_l05_front_trade_effect = {
+	save_temporary_scope_as = oumma_l05_tr_front
+	every_situation_sub_region_county = {
+		limit = {
+			exists = holder.top_liege.capital_county
+			this = holder.top_liege.capital_county
+			holder.top_liege = { oumma_l05_trader_trigger = yes }
+		}
+		holder.top_liege = {
+			save_temporary_scope_as = oumma_l05_tr_ruler
+			every_neighboring_and_across_water_top_liege_realm_owner = {
+				limit = {
+					exists = capital_county.var:oumma_l05_front
+					NOT = { capital_county.var:oumma_l05_front = scope:oumma_l05_tr_front.var:oumma_front }
+				}
+				save_temporary_scope_as = oumma_l05_tr_neighbor
+				oumma_l05_char_front_effect = { SAVE = oumma_l05_tr_other }
+				if = {
+					limit = { scope:oumma_l05_tr_ruler = { is_at_war_with = scope:oumma_l05_tr_neighbor } }
+					# Rupture : la route est coupée cette année (marquée des deux côtés ; seul « > 0 » compte).
+					oumma_l05_flow_effect = { FROM = scope:oumma_l05_tr_front TO = scope:oumma_l05_tr_other OUT = cut IN = cut VALUE = 1 }
+				}
+				else = {
+					oumma_l05_flow_effect = { FROM = scope:oumma_l05_tr_front TO = scope:oumma_l05_tr_other OUT = otr IN = itr VALUE = scope:oumma_l05_tr_ruler.oumma_l05_trade_send }
+					if = {
+						limit = { oumma_l05_partner_processed_trigger = no }
+						oumma_l05_flow_effect = { FROM = scope:oumma_l05_tr_other TO = scope:oumma_l05_tr_front OUT = otr IN = itr VALUE = scope:oumma_l05_tr_neighbor.oumma_l05_trade_send }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Front scope : remet à zéro les agrégats, met à jour chaque lien puis borne les effets nets.
+oumma_l05_front_network_effect = {
+	save_temporary_scope_as = oumma_l05_net_front
+	set_variable = { name = oumma_l05_links value = 0 }
+	set_variable = { name = oumma_l05_mutual value = 0 }
+	set_variable = { name = oumma_l05_exposure value = 0 }
+	set_variable = { name = oumma_l05_net_eco value = 0 }
+	set_variable = { name = oumma_l05_net_kno value = 0 }
+	set_variable = { name = oumma_l05_net_rel value = 0 }
+	set_variable = { name = oumma_l05_crisis_links value = 0 }
+	set_variable = { name = oumma_l05_cuts value = 0 }
+	set_variable = { name = oumma_l05_new value = 0 }
+	set_variable = { name = oumma_l05_trade_w value = 0 }
+	set_variable = { name = oumma_l05_hajj_w value = 0 }
+	set_variable = { name = oumma_l05_scholar_w value = 0 }
+	set_variable = { name = oumma_l05_accords value = 0 }
+	oumma_l05_front_links_effect = yes
+	set_variable = { name = oumma_l05_net_eco value = { value = var:oumma_l05_net_eco min = oumma_l05_net_eco_floor max = oumma_l05_net_eco_cap } }
+	set_variable = { name = oumma_l05_net_kno value = { value = var:oumma_l05_net_kno min = oumma_l05_net_kno_floor max = oumma_l05_net_kno_cap } }
+	set_variable = { name = oumma_l05_net_rel value = { value = var:oumma_l05_net_rel min = oumma_l05_net_rel_floor max = oumma_l05_net_rel_cap } }
+	if = {
+		limit = { var:oumma_l05_links = 0 var:oumma_l05_exposure = 0 }
+		# Plus aucun lien : rien à afficher.
+		remove_variable = oumma_l05_links
+	}
+}
+
+# Front scope (A), partenaire $K$. Lit seulement les variables locales du lien et l'état L04 du partenaire.
+oumma_l05_link_update_effect = {
+	situation:oumma_situation.situation_sub_region:oumma_front_$K$ ?= { save_temporary_scope_as = oumma_l05_partner }
+	save_temporary_scope_value_as = { name = oumma_l05_year value = current_year }
+	save_temporary_scope_value_as = { name = oumma_l05_forget_before value = { value = current_year subtract = oumma_l05_forget_years } }
+	# Aller-retour : un lien à sens unique (commerce envoyé sans retour) compte à moitié.
+	save_temporary_scope_value_as = {
+		name = oumma_l05_out
+		value = { value = var:oumma_l05_otr_$K$ add = var:oumma_l05_ohj_$K$ add = var:oumma_l05_osc_$K$ }
+	}
+	save_temporary_scope_value_as = {
+		name = oumma_l05_in
+		value = { value = var:oumma_l05_itr_$K$ add = var:oumma_l05_ihj_$K$ add = var:oumma_l05_isc_$K$ }
+	}
+	save_temporary_scope_value_as = {
+		name = oumma_l05_mult
+		value = {
+			value = 0.5
+			if = {
+				limit = {
+					scope:oumma_l05_out >= oumma_l05_mutual_min
+					scope:oumma_l05_in >= oumma_l05_mutual_min
+				}
+				value = 1
+			}
+		}
+	}
+	save_temporary_scope_value_as = {
+		name = oumma_l05_w
+		value = {
+			value = scope:oumma_l05_out
+			add = scope:oumma_l05_in
+			multiply = scope:oumma_l05_mult
+			add = { value = var:oumma_l05_ac_$K$ multiply = oumma_l05_accord_weight }
+		}
+	}
+	# État du partenaire (L04) : crise -1, déclin -0,5, reconstruction 0, expansion/apogée +1, sans bilan +0,5.
+	save_temporary_scope_value_as = {
+		name = oumma_l05_f
+		value = {
+			value = 0.5
+			if = {
+				limit = { exists = scope:oumma_l05_partner.var:oumma_l04_state_n }
+				if = { limit = { scope:oumma_l05_partner.var:oumma_l04_state_n = 4 } value = -1 }
+				else_if = { limit = { scope:oumma_l05_partner.var:oumma_l04_state_n = 3 } value = -0.5 }
+				else_if = { limit = { scope:oumma_l05_partner.var:oumma_l04_state_n = 5 } value = 0 }
+				else = { value = 1 }
+			}
+		}
+	}
+	# Route coupée par la guerre : le commerce de ce lien pèse comme une perte.
+	save_temporary_scope_value_as = {
+		name = oumma_l05_ftr
+		value = {
+			value = scope:oumma_l05_f
+			if = { limit = { var:oumma_l05_cut_$K$ > 0 } value = -1 }
+		}
+	}
+	change_variable = {
+		name = oumma_l05_net_eco
+		add = {
+			value = var:oumma_l05_otr_$K$
+			add = var:oumma_l05_itr_$K$
+			multiply = scope:oumma_l05_mult
+			multiply = scope:oumma_l05_ftr
+			multiply = oumma_l05_eco_per_unit
+		}
+	}
+	change_variable = {
+		name = oumma_l05_net_kno
+		add = {
+			value = var:oumma_l05_osc_$K$
+			add = var:oumma_l05_isc_$K$
+			multiply = scope:oumma_l05_f
+			multiply = oumma_l05_kno_per_unit
+		}
+	}
+	change_variable = {
+		name = oumma_l05_net_rel
+		add = {
+			value = var:oumma_l05_ohj_$K$
+			add = var:oumma_l05_ihj_$K$
+			multiply = scope:oumma_l05_f
+			multiply = oumma_l05_rel_per_unit
+		}
+	}
+	# Agrégats affichés.
+	change_variable = { name = oumma_l05_exposure add = scope:oumma_l05_w }
+	change_variable = { name = oumma_l05_trade_w add = { value = var:oumma_l05_otr_$K$ add = var:oumma_l05_itr_$K$ } }
+	change_variable = { name = oumma_l05_hajj_w add = { value = var:oumma_l05_ohj_$K$ add = var:oumma_l05_ihj_$K$ } }
+	change_variable = { name = oumma_l05_scholar_w add = { value = var:oumma_l05_osc_$K$ add = var:oumma_l05_isc_$K$ } }
+	change_variable = { name = oumma_l05_accords add = var:oumma_l05_ac_$K$ }
+	if = {
+		limit = { scope:oumma_l05_w >= oumma_l05_link_min }
+		change_variable = { name = oumma_l05_links add = 1 }
+		if = {
+			limit = { scope:oumma_l05_mult = 1 }
+			change_variable = { name = oumma_l05_mutual add = 1 }
+		}
+		if = {
+			limit = { scope:oumma_l05_f = -1 }
+			change_variable = { name = oumma_l05_crisis_links add = 1 }
+		}
+		if = {
+			limit = { var:oumma_l05_since_$K$ = scope:oumma_l05_year }
+			change_variable = { name = oumma_l05_new add = 1 }
+		}
+	}
+	if = {
+		limit = { var:oumma_l05_cut_$K$ > 0 }
+		change_variable = { name = oumma_l05_cuts add = 1 }
+	}
+	set_variable = { name = oumma_l05_w_$K$ value = scope:oumma_l05_w }
+	# Décroissance des flux, accords et ruptures recalculés l'an prochain.
+	set_variable = { name = oumma_l05_otr_$K$ value = { value = var:oumma_l05_otr_$K$ multiply = oumma_l05_keep } }
+	set_variable = { name = oumma_l05_itr_$K$ value = { value = var:oumma_l05_itr_$K$ multiply = oumma_l05_keep } }
+	set_variable = { name = oumma_l05_ohj_$K$ value = { value = var:oumma_l05_ohj_$K$ multiply = oumma_l05_keep } }
+	set_variable = { name = oumma_l05_ihj_$K$ value = { value = var:oumma_l05_ihj_$K$ multiply = oumma_l05_keep } }
+	set_variable = { name = oumma_l05_osc_$K$ value = { value = var:oumma_l05_osc_$K$ multiply = oumma_l05_keep } }
+	set_variable = { name = oumma_l05_isc_$K$ value = { value = var:oumma_l05_isc_$K$ multiply = oumma_l05_keep } }
+	set_variable = { name = oumma_l05_ac_$K$ value = 0 }
+	set_variable = { name = oumma_l05_cut_$K$ value = 0 }
+	# Lien éteint : plus de poids et aucune activité depuis oumma_l05_forget_years.
+	if = {
+		limit = {
+			scope:oumma_l05_w < oumma_l05_link_min
+			var:oumma_l05_last_$K$ <= scope:oumma_l05_forget_before
+		}
+		remove_variable = oumma_l05_otr_$K$
+		remove_variable = oumma_l05_itr_$K$
+		remove_variable = oumma_l05_ohj_$K$
+		remove_variable = oumma_l05_ihj_$K$
+		remove_variable = oumma_l05_osc_$K$
+		remove_variable = oumma_l05_isc_$K$
+		remove_variable = oumma_l05_ac_$K$
+		remove_variable = oumma_l05_cut_$K$
+		remove_variable = oumma_l05_w_$K$
+		remove_variable = oumma_l05_since_$K$
+		remove_variable = oumma_l05_last_$K$
+	}
+}
