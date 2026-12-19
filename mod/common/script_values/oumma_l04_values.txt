@@ -1,0 +1,269 @@
+﻿# L04 — Couche civilisationnelle (règle « Accords négociés »).
+# Six domaines par front : capacité / besoin, comté par comté (chaque comté
+# compte une seule fois, quel que soit le nombre de suzerains au-dessus).
+# Paramètres de prototype, à régler après les campagnes.
+
+oumma_l04_deficit_score = 40        # un domaine sous ce score est « en déficit »
+oumma_l04_crisis_index = 35         # indice moyen sous lequel le front est en crise
+oumma_l04_crisis_deficits = 3       # ou au moins autant de domaines en déficit
+oumma_l04_shock_share = 0.25        # ou au moins cette part de comtés occupés/dévastés
+oumma_l04_apogee_index = 70
+oumma_l04_recovered_index = 60      # sortie de reconstruction
+oumma_l04_decline_trend = -2
+oumma_l04_expansion_trend = 1
+oumma_l04_confirm_reviews = 3       # bilans concordants avant changement (sauf crise)
+oumma_l04_diversity_share = 0.1     # part de communautés non musulmanes pour la coexistence
+oumma_l04_army_ready_ratio = 0.6
+
+# Points vers les phases natives (même échelle que oumma_catalyst_values.txt).
+oumma_cat_l04_civ_crisis_to_crisis = { value = 35 multiply = oumma_speed_mult }
+oumma_cat_l04_civ_reconstruction_to_renewal = { value = 35 multiply = oumma_speed_mult }
+oumma_cat_l04_civ_flourish_to_coexistence = { value = 35 multiply = oumma_speed_mult }
+
+############################
+# Comté (scope : titre de comté tenu par un souverain suprême musulman)
+############################
+
+# Choc réel : capitale du comté occupée ou dévastation des steppes.
+oumma_l04_c_shock = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				title_province = { is_occupied = yes }
+				has_county_modifier = oumma_steppe_devastation_modifier
+			}
+		}
+		value = 1
+	}
+}
+
+# Administration : contrôle effectif (seuils relatifs Vanilla 00_county_control_values).
+oumma_l04_c_adm_cap = {
+	value = 0
+	if = { limit = { county_control >= county_control_relative_75 } value = 1 }
+	else_if = { limit = { county_control >= county_control_baseline } value = 0.6 }
+	else_if = { limit = { county_control >= county_control_relative_25 } value = 0.25 }
+}
+
+# Militaire : besoin 1, +1 si le souverain suprême défend une guerre.
+oumma_l04_c_mil_need = {
+	value = 1
+	if = {
+		limit = { holder.top_liege = { is_at_war_as_defender = yes } }
+		add = 1
+	}
+}
+# Capacité : comté non occupé, armée du souverain suprême mobilisable, ribat.
+oumma_l04_c_mil_cap = {
+	value = 0
+	if = {
+		limit = { oumma_l04_c_shock = 0 }
+		add = 0.4
+		if = {
+			limit = { holder.top_liege = { oumma_l04_army_ratio >= oumma_l04_army_ready_ratio } }
+			add = 0.3
+		}
+		if = {
+			limit = {
+				any_county_province = {
+					OR = {
+						has_building_or_higher = pb_oumma_ribat_01
+						has_building_or_higher = oumma_barracks_1
+						has_building_or_higher = oumma_maydan_1
+						has_building_or_higher = oumma_manar_1
+						has_building_or_higher = ribat_1
+						has_building_or_higher = mustering_grounds_1
+						has_building_or_higher = castle_garrison_1
+						has_building_or_higher = regimental_fort_1
+					}
+				}
+			}
+			add = 0.3
+		}
+	}
+}
+
+# Économie : prospérité (seuils Vanilla 00_basic_values), marchés ; rien sous choc.
+oumma_l04_c_eco_cap = {
+	value = 0
+	if = {
+		limit = { oumma_l04_c_shock = 0 }
+		if = { limit = { prosperity_level >= good_prosperity_level } add = 0.8 }
+		else_if = { limit = { prosperity_level >= medium_prosperity_level } add = 0.6 }
+		else_if = { limit = { prosperity_level >= bad_prosperity_level } add = 0.35 }
+		else = { add = 0.15 }
+		if = {
+			limit = {
+				any_county_province = {
+					OR = {
+						has_building_or_higher = pb_oumma_souk_01
+						has_building_or_higher = oumma_qaysariyya_1
+						has_building_or_higher = oumma_caravanserai_1
+						has_building_or_higher = oumma_dar_al_darb_1
+						has_building_or_higher = pb_market_01
+						has_building_or_higher = caravanserai_1
+						has_building_or_higher = day_market_1
+						has_building_or_higher = city_town_market_1
+						has_building_or_higher = market_fairs_1
+						has_building_or_higher = wholesale_market_1
+					}
+				}
+			}
+			add = 0.2
+		}
+	}
+	max = 1
+}
+
+# Savoir : un établissement savant couvre cinq comtés (besoin 0,2 par comté).
+oumma_l04_c_kno_need = 0.2
+oumma_l04_c_kno_cap = {
+	value = 0
+	if = {
+		limit = {
+			any_county_province = {
+				OR = {
+					has_building_or_higher = pb_oumma_madrasa_01
+					has_building_or_higher = oumma_madrasa_hall_1
+					has_building_or_higher = oumma_library_1
+					has_building_or_higher = oumma_observatory_1
+					has_building_or_higher = religious_school_1
+					has_building_or_higher = temple_school_1
+					has_building_or_higher = scriptorium_1
+					has_building_or_higher = scholarly_guilds_1
+					has_building = generic_university
+					has_building = al_azhar_university
+					has_building_or_higher = al_qarawiyyin_university_01
+				}
+			}
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			holder = {
+				OR = {
+					has_trait = oumma_hafiz
+					has_trait = oumma_talib
+					has_trait = oumma_faqih
+					has_trait = oumma_mujtahid
+					has_trait = oumma_muallim
+				}
+			}
+		}
+		add = 0.1
+	}
+}
+
+# Religion et justice : juriste au plus près du comté, waqf.
+oumma_l04_c_rel_cap = {
+	value = 0
+	if = {
+		limit = { holder = { oumma_l04_employs_jurist_trigger = yes } }
+		add = 0.5
+	}
+	else_if = {
+		limit = { holder.liege ?= { oumma_l04_employs_jurist_trigger = yes } }
+		add = 0.4
+	}
+	else_if = {
+		limit = { holder.top_liege = { oumma_l04_employs_jurist_trigger = yes } }
+		add = 0.25
+	}
+	if = {
+		limit = {
+			any_county_province = {
+				OR = {
+					has_building_or_higher = pb_oumma_waqf_01
+					has_building_or_higher = oumma_waqf_foundation_1
+					has_building_or_higher = oumma_bimaristan_1
+					has_building_or_higher = oumma_sabil_1
+					has_building_or_higher = court_of_law_1
+					has_building_or_higher = ecclesiastical_courts_1
+					has_building_or_higher = spiritual_endowment_1
+				}
+			}
+		}
+		add = 0.3
+	}
+	if = {
+		limit = {
+			OR = {
+				holder = { has_variable = oumma_waqf_count }
+				holder.top_liege = { has_variable = oumma_waqf_count }
+			}
+		}
+		add = 0.2
+	}
+	max = 1
+}
+
+# Cohésion sociale : hétérogénéité = communautés protégées (part dhimmi) ou
+# comté d'une autre religion sous un souverain musulman.
+oumma_l04_c_diversity = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_dhimmi_share }
+		add = var:oumma_dhimmi_share
+		divide = 100
+	}
+	else_if = {
+		limit = { NOT = { faith.religion = religion:islam_religion } }
+		add = 1
+	}
+	min = 0
+	max = 1
+}
+oumma_l04_c_soc_need = {
+	value = 1
+	add = oumma_l04_c_diversity
+}
+oumma_l04_c_soc_cap = {
+	value = 0
+	if = { limit = { popular_opinion >= 25 } add = 1 }
+	else_if = { limit = { popular_opinion >= 0 } add = 0.7 }
+	else_if = { limit = { popular_opinion >= -25 } add = 0.4 }
+	else = { add = 0.1 }
+	# Protection effective des communautés (politique de dhimma du détenteur ou du suzerain suprême).
+	if = {
+		limit = {
+			OR = {
+				holder = { var:oumma_dhimma_policy ?= flag:charter }
+				holder.top_liege = { var:oumma_dhimma_policy ?= flag:charter }
+			}
+		}
+		add = oumma_l04_c_diversity
+	}
+	else_if = {
+		limit = {
+			OR = {
+				holder = { var:oumma_dhimma_policy ?= flag:strict }
+				holder.top_liege = { var:oumma_dhimma_policy ?= flag:strict }
+			}
+		}
+		add = { value = oumma_l04_c_diversity multiply = 0.3 }
+	}
+	else = {
+		add = { value = oumma_l04_c_diversity multiply = 0.6 }
+	}
+}
+
+############################
+# Personnage
+############################
+
+oumma_l04_army_ratio = {
+	value = current_military_strength
+	divide = { value = max_military_strength min = 1 }
+}
+
+############################
+# Front (scope : sous-région ; variables écrites par oumma_l04_front_civ_effect)
+############################
+
+oumma_l04_civil_war_malus = {
+	value = oumma_front_muslim_civil_wars
+	multiply = 10
+	max = 30
+}

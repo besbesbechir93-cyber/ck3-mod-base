@@ -1,0 +1,15 @@
+﻿# L04 — Couche civilisationnelle.
+
+# Personnage : emploie un cadi ou un grand mufti (offices du mod, 0.7).
+oumma_l04_employs_jurist_trigger = {
+	OR = {
+		employs_court_position = oumma_cadi_court_position
+		employs_court_position = oumma_mufti_court_position
+	}
+}
+
+# Front : état civilisationnel établi.
+oumma_l04_state_is_trigger = {
+	has_variable = oumma_l04_state_n
+	var:oumma_l04_state_n = $N$
+}

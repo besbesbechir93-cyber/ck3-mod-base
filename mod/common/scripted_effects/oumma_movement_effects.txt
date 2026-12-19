@@ -471,6 +471,8 @@ oumma_front_indicators_init_effect = {
 oumma_front_phase_conditions_effect = {
 	# L03 : sous la règle Accords négociés, califat, sultans et fragmentation
 	# viennent de l'ordre politique (oumma_l03_front_order_catalysts_effect).
+	# L04 : coexistence, crise et renouveau viennent de l'état civilisationnel
+	# (oumma_l04_front_civ_catalysts_effect).
 	if = {
 		limit = {
 			oumma_l01_enabled_trigger = no
@@ -481,6 +483,7 @@ oumma_front_phase_conditions_effect = {
 	}
 	if = {
 		limit = {
+			oumma_l01_enabled_trigger = no # L04 : état civilisationnel sous la règle
 			oumma_front_prosperity >= 60
 			oumma_front_pressure < 40
 		}
@@ -503,12 +506,14 @@ oumma_front_phase_conditions_effect = {
 	}
 	if = {
 		limit = {
+			oumma_l01_enabled_trigger = no # L04 : état civilisationnel sous la règle
 			OR = { oumma_front_pressure >= 75 oumma_front_prosperity < 25 }
 		}
 		trigger_sub_region_catalyst = oumma_catalyst_cond_crisis
 	}
 	if = {
 		limit = {
+			oumma_l01_enabled_trigger = no # L04 : état civilisationnel sous la règle
 			OR = { sub_region_current_phase = oumma_phase_crisis sub_region_current_phase = oumma_phase_fragmentation }
 			OR = { oumma_front_authority >= 50 oumma_front_prosperity >= 50 }
 		}

@@ -258,6 +258,8 @@ oumma_front_yearly_effect = {
 	if = {
 		limit = { oumma_l01_enabled_trigger = yes }
 		oumma_l03_front_order_effect = yes
+		# L04 : bilan civilisationnel (six domaines, état avec hystérésis).
+		oumma_l04_front_civ_effect = yes
 	}
 	if = {
 		limit = { var:oumma_phase_years >= oumma_phase_min_years }
@@ -265,6 +267,7 @@ oumma_front_yearly_effect = {
 		if = {
 			limit = { oumma_l01_enabled_trigger = yes }
 			oumma_l03_front_order_catalysts_effect = yes
+			oumma_l04_front_civ_catalysts_effect = yes
 		}
 	}
 	if = {
