@@ -103,12 +103,12 @@ def effects():
     o.append("}\n\n")
     # Bonus d'action
     o.append("# scope = personnage. Ajoute un bonus à l'indicateur $IND$ du front de sa capitale.\n"
-             "oumma_front_bonus_effect = {\n\tsave_scope_as = oumma_bonus_actor\n\tsituation:oumma_situation ?= {\n"
+             "oumma_front_bonus_effect = {\n\t# 0.8.7 : rien pour un personnage sans capitale (sans terre)\n\tif = {\n\t\tlimit = { exists = capital_county }\n\tsave_scope_as = oumma_bonus_actor\n\tsituation:oumma_situation ?= {\n"
              "\t\tevery_situation_sub_region = {\n\t\t\tlimit = {\n\t\t\t\thas_variable = oumma_awake\n"
              "\t\t\t\tsituation_sub_region_has_county = scope:oumma_bonus_actor.capital_county\n\t\t\t}\n"
              "\t\t\tif = {\n\t\t\t\tlimit = { NOT = { exists = var:oumma_bonus_$IND$ } }\n\t\t\t\tset_variable = { name = oumma_bonus_$IND$ value = 0 }\n\t\t\t}\n"
              "\t\t\tchange_variable = { name = oumma_bonus_$IND$ add = $VALUE$ }\n"
-             "\t\t\tclamp_variable = { name = oumma_bonus_$IND$ min = -30 max = 30 }\n\t\t}\n\t}\n}\n")
+             "\t\t\tclamp_variable = { name = oumma_bonus_$IND$ min = -30 max = 30 }\n\t\t}\n\t}\n\t}\n}\n")  # (fichier gelé : corrigé à la main dans mod/, indentation simplifiée ici)
     return "".join(o)
 
 
