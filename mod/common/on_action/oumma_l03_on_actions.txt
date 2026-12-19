@@ -1,0 +1,21 @@
+﻿# L03-2 : une madrasa achevée est une institution réelle du Renouveau.
+on_building_completed = {
+	on_actions = { oumma_l03_on_building_completed }
+}
+
+# root = province, scope:character = commanditaire.
+oumma_l03_on_building_completed = {
+	trigger = {
+		has_game_rule = oumma_l01_on
+		OR = {
+			has_building_or_higher = pb_oumma_madrasa_01
+			has_building_or_higher = oumma_madrasa_hall_1
+		}
+		NOT = { has_variable = oumma_l03_madrasa_counted }
+	}
+	effect = {
+		set_variable = { name = oumma_l03_madrasa_counted value = yes }
+		scope:character ?= { oumma_l03_mv_service_effect = { MV = ulema } }
+		oumma_l03_county_catalyst_effect = { COUNTY = county CATALYST = oumma_catalyst_scholar_patronage }
+	}
+}

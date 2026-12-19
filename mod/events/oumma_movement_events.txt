@@ -16,6 +16,7 @@ oumma_mv.0001 = {
 			NOT = { var:oumma_movement ?= flag:legitimists }
 		}
 		set_variable = { name = oumma_movement value = flag:legitimists }
+		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
 		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.legitimists.tt
 	}
@@ -27,6 +28,7 @@ oumma_mv.0001 = {
 			NOT = { var:oumma_movement ?= flag:emirs }
 		}
 		set_variable = { name = oumma_movement value = flag:emirs }
+		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
 		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.emirs.tt
 	}
@@ -37,6 +39,7 @@ oumma_mv.0001 = {
 			NOT = { var:oumma_movement ?= flag:ghazis }
 		}
 		set_variable = { name = oumma_movement value = flag:ghazis }
+		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
 		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.ghazis.tt
 	}
@@ -47,6 +50,7 @@ oumma_mv.0001 = {
 			NOT = { var:oumma_movement ?= flag:ulema }
 		}
 		set_variable = { name = oumma_movement value = flag:ulema }
+		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
 		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.ulema.tt
 	}
@@ -57,6 +61,7 @@ oumma_mv.0001 = {
 			NOT = { var:oumma_movement ?= flag:protected }
 		}
 		set_variable = { name = oumma_movement value = flag:protected }
+		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
 		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.protected.tt
 	}
@@ -64,6 +69,7 @@ oumma_mv.0001 = {
 		name = oumma_mv.0001.leave
 		trigger = { has_variable = oumma_movement }
 		remove_variable = oumma_movement
+		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
 		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 	}
 	option = {

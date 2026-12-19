@@ -18,3 +18,62 @@ oumma_l03_caliphal_ruler_trigger = {
 		oumma_l02_hegemon_trigger = yes
 	}
 }
+
+# L03-2 — Mouvements. Character scope, scope:oumma_l03_mvf = front évalué.
+# Membre d'un mouvement dont la capitale est dans ce front.
+oumma_l03_mv_counts_here_trigger = {
+	is_alive = yes
+	has_variable = oumma_movement
+	highest_held_title_tier >= tier_county
+	exists = capital_county
+	scope:oumma_l03_mvf = { situation_sub_region_has_county = prev.capital_county }
+}
+
+# Récompense de phase : sans la règle, inchangée ; avec, seulement après un service rendu.
+oumma_l03_mv_reward_allowed_trigger = {
+	OR = {
+		oumma_l01_enabled_trigger = no
+		has_variable = oumma_l03_mv_service
+	}
+}
+
+# Sans accord politique (ni calife, ni reconnaissance, ni Dar, ni protection).
+oumma_l03_unbound_ruler_trigger = {
+	oumma_is_muslim_trigger = yes
+	oumma_l03_caliphal_ruler_trigger = no
+	oumma_l03_sultanal_ruler_trigger = no
+}
+
+# War scope : guerre de $ACTOR$ contre un ennemi principal non musulman.
+oumma_l03_holy_front_war_trigger = {
+	OR = {
+		AND = {
+			primary_attacker = $ACTOR$
+			primary_defender ?= { oumma_is_muslim_trigger = no }
+		}
+		AND = {
+			primary_defender = $ACTOR$
+			primary_attacker ?= { oumma_is_muslim_trigger = no }
+		}
+	}
+}
+
+# War scope : guerre défensive de $ACTOR$ (appel aux autres fronts).
+oumma_l03_defensive_war_trigger = {
+	primary_defender = $ACTOR$
+	exists = primary_attacker
+}
+
+# Character scope : souverain IA qui peut répondre à un ralliement.
+oumma_l03_rally_candidate_trigger = {
+	is_ai = yes
+	is_alive = yes
+	is_independent_ruler = yes
+	oumma_is_muslim_trigger = yes
+	highest_held_title_tier >= tier_county
+	is_at_war = no
+	is_imprisoned = no
+	is_adult = yes
+	NOT = { this = $ACTOR$ }
+	NOT = { has_truce = $ENEMY$ }
+}
