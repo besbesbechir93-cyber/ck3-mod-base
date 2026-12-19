@@ -129,7 +129,7 @@ def _members_gui_icon(m):
     t, u, v = _T9, _T10, _T10 + "\t"
     btn = _members_gui(m)
     i = btn.index(f"{u}button_standard = {{")
-    j = btn.index(f"{t}}}\n", i)
+    j = btn.index("\n", btn.index(f"{u}text_single = {{ text = \"[GetDataModelSize(", i)) + 1
     lst = f"SituationSubRegion.MakeScope.GetList('oumma_mv_members_{m}')"
     sgui = ("GetScriptedGui('oumma_v07_refresh_members_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope )"
             ".AddScope( 'oumma_view', SituationSubRegion.MakeScope ).End )")
@@ -144,6 +144,16 @@ def _members_gui_icon(m):
 
 MIGRATIONS = [("gui/window_oumma.gui", _members_gui_071(_m), _members_gui_icon(_m)) for _m in _MV]
 MIGRATIONS += [("gui/window_oumma.gui", _members_gui(_m), _members_gui_icon(_m)) for _m in _MV]
+
+
+
+def _orphan_count(m):
+    lst = f"SituationSubRegion.MakeScope.GetList('oumma_mv_members_{m}')"
+    line = f'{_T10}text_single = {{ text = "[GetDataModelSize( {lst} )]" using = Font_Type_Flavor fontsize = 19 default_format = "#high" }}\n'
+    return f"{_T10}}}\n{_T9}}}\n" + line + f"{_T9}}}\n"
+
+
+MIGRATIONS += [("gui/window_oumma.gui", _orphan_count(_m), f"{_T10}}}\n{_T9}}}\n") for _m in _MV]
 
 
 def _members_row():
