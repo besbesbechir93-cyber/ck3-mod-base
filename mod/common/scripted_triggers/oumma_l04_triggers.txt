@@ -1,10 +1,12 @@
 ﻿# L04 — Couche civilisationnelle.
 
-# Personnage : emploie un cadi ou un grand mufti (offices du mod, 0.7).
+# Personnage : emploie un cadi ou un grand mufti (offices du mod, 0.7), ou le
+# grand cadi Vanilla (L04-2 : chief_qadi_court_position, 00_court_positions.txt).
 oumma_l04_employs_jurist_trigger = {
 	OR = {
 		employs_court_position = oumma_cadi_court_position
 		employs_court_position = oumma_mufti_court_position
+		employs_court_position = chief_qadi_court_position
 	}
 }
 
@@ -12,4 +14,48 @@ oumma_l04_employs_jurist_trigger = {
 oumma_l04_state_is_trigger = {
 	has_variable = oumma_l04_state_n
 	var:oumma_l04_state_n = $N$
+}
+
+# Comté : fortification ou bâtiment militaire (mod ou Vanilla Florin).
+oumma_l04_c_mil_building_trigger = {
+	any_county_province = {
+		OR = {
+			has_building_or_higher = pb_oumma_ribat_01
+			has_building_or_higher = oumma_barracks_1
+			has_building_or_higher = oumma_maydan_1
+			has_building_or_higher = oumma_manar_1
+			has_building_or_higher = ribat_1
+			has_building_or_higher = mustering_grounds_1
+			has_building_or_higher = castle_garrison_1
+			has_building_or_higher = regimental_fort_1
+		}
+	}
+}
+
+# Comté : un juriste dans la chaîne détenteur, suzerain direct, souverain suprême.
+oumma_l04_c_jurist_trigger = {
+	OR = {
+		holder = { oumma_l04_employs_jurist_trigger = yes }
+		holder.liege ?= { oumma_l04_employs_jurist_trigger = yes }
+		holder.top_liege = { oumma_l04_employs_jurist_trigger = yes }
+	}
+}
+
+# Front : palier d'un domaine au dernier bilan (-2 chronique, -1 déficit, 0, 1 fort).
+oumma_l04_tier_is_trigger = {
+	has_variable = oumma_l04_tier_$D$
+	var:oumma_l04_tier_$D$ = $N$
+}
+
+# Personnage : prérogative de fondation du Dar (L04-2). Le front de sa capitale
+# n'est pas en crise et son administration n'est pas en déficit. Sans bilan
+# (front endormi, règle désactivée), rien n'est exigé.
+oumma_l04_dar_capacity_trigger = {
+	NOT = { capital_county ?= { var:oumma_l04_c_state_n ?= 4 } }
+	NOT = {
+		capital_county ?= {
+			has_variable = oumma_l04_t_adm
+			var:oumma_l04_t_adm < 0
+		}
+	}
 }

@@ -50,7 +50,7 @@ Ligne « Civilisation : état » sous la durée de phase de la fenêtre de l'Oum
 
 ### Limites connues
 - `popular_opinion` et `is_occupied` sont repris d'usages Vanilla ; leur valeur pour tous les gouvernements reste à vérifier en jeu.
-- Aucune conséquence directe hors phases (coûts, risques, prérogatives) : prévue en L04-2.
+- Conséquences directes : livrées en L04-2 (ci-dessous).
 - Seuils de prototype, à régler après les campagnes.
 
 ### Scénarios d'essai (non exécutés)
@@ -67,5 +67,57 @@ Ligne « Civilisation : état » sous la durée de phase de la fenêtre de l'Oum
 | C09 | Règle désactivée | Conditions statistiques 0.8.8 de crise, renouveau et coexistence identiques ; aucune variable `oumma_l04_*` |
 | C10 | Sauvegarde puis rechargement | État, série et tendance conservés |
 
+## L04-2 : conséquences, besoins non satisfaits et réglage (implémenté, non testé en jeu)
+Run du 19/12/2026, au-dessus de L04-1. Toujours sous **Accords négociés** ; sans la règle, rien n'est posé.
+
+### Principe
+Chaque bilan annuel classe les six domaines du front en paliers : **déficit** (score < 40), **déficit chronique** (5 bilans de suite en déficit), **normal**, **fort** (score ≥ 75). Une seconde passe sur les mêmes comtés comptés pose les conséquences, retirées puis reposées à chaque bilan, d'une durée de 400 jours : un comté perdu ou un souverain parti les perd au plus tard l'année suivante. Les « souverains du front » sont les souverains suprêmes musulmans dont la **capitale** est dans le front : chacun n'appartient qu'à un front, pas de cumul.
+
+Aucune clé de modificateur ci-dessous n'apparaît dans les jeux de modificateurs de phase de `oumma_situation.txt` (relevé : `all_tax_mult`, `build_speed`, `commerce_tax_mult`, `different_faith_opinion`, `levy_*`, `monthly_control_change`, `prosperity_growth_factor`, `vassal_opinion`, etc.) : la phase et la civilisation ne se doublent pas. Aucune conséquence ne dégrade l'entrée même de son domaine (pas de spirale), sauf le risque administratif, borné (voir plus bas).
+
+| Domaine | Déficit (coût) | Chronique (risque, aggravation) | Fort (prérogative) |
+|---|---|---|---|
+| Administration | souverains : `vassal_tax_mult` −10 % | −20 % ; **corruption Vanilla** d'un comté déjà susceptible (`is_valid_for_county_corruption_trigger`, `add_random_county_corruption_modifier_effect`), au plus une fois tous les 5 ans par front | souverains : `domain_limit` +1 |
+| Militaire | souverains : `army_maintenance_mult` +10 % ; appel au jihad +25 % de piété | +20 % ; jihad +50 % | comtés : `garrison_size` +20 %, `defender_holding_advantage` +2 ; jihad −25 % |
+| Économie | souverains : `build_gold_cost` +10 % ; grande foire +25 % d'or | +20 % ; foire +50 % | souverains : `build_gold_cost` −10 % ; foire −25 % |
+| Savoir | souverains : `cultural_head_fascination_mult` −10 %, `monthly_learning_lifestyle_xp_gain_mult` −10 % | −20 % / −20 % | `cultural_head_fascination_mult` +10 % |
+| Religion et justice | souverains : `clergy_opinion` −10 | −20 et `tyranny_gain_mult` +20 % | `tyranny_gain_mult` −20 % |
+| Cohésion sociale | comtés : `hostile_raid_time` −25 % | −50 %, `supply_limit_mult` −20 % ; trêve d'union +50 % de prestige (déficit : +25 %) | comtés : `hostile_raid_time` +25 % ; trêve −25 % |
+
+Prérogative politique : **fondation du Dar al-Islam** (L02) refusée si le front de la capitale du fondateur est en crise ou si son administration est en déficit (`oumma_l04_dar_capacity_trigger`, infobulle de la décision). Sans bilan (front endormi), rien n'est exigé.
+
+Coûts des actions L03-2 lus depuis le comté capitale (variables `oumma_l04_t_*`, `oumma_l04_c_state_n`) : `oumma_l04_jihad_piety_cost`, `oumma_l04_fair_gold_cost`, `oumma_l04_union_prestige_cost` (×1,5 chronique, ×1,25 déficit, ×0,75 fort). L'appel à l'aide en crise garde son coût : on n'aggrave pas un front qui appelle au secours.
+
+Sources Vanilla 1.21.2 : clés de modificateurs relevées dans `common/modifiers` (`00_basic_modifiers.txt`, `00_county_modifiers.txt`, `00_county_corruption_modifiers.txt` pour `garrison_size`, `supply_limit_mult`, `hostile_raid_time` en portée comté) ; corruption `scripted_effects/00_county_corruption_effects.txt:644`, `scripted_triggers/00_county_corruption_triggers.txt:84` ; grand cadi `court_positions/types/00_court_positions.txt` (`chief_qadi_court_position`, rang royaume) ; `SelectLocalization` (145 fichiers de localisation Vanilla).
+
+### Vue des besoins non satisfaits
+Dans la fenêtre de l'Oumma, à droite de la ligne « Civilisation », « Besoins : N domaine(s) en déficit ». Son infobulle donne pour chaque domaine le score, la cause comptée comté par comté (comtés sous le contrôle de référence, sans fortification, pauvres ou sous choc, établissements savants manquants, comtés sans juriste, opinion populaire négative) et la conséquence en vigueur, puis le nombre de souverains concernés et la règle de fondation du Dar.
+
+### Réglage des seuils (statique, à confirmer en campagne)
+Constat à la lecture : au démarrage, la plupart des fronts ont peu de madrasas et presque aucun cadi nommé ; Savoir et Religion seraient en déficit partout, et avec un troisième domaine faible la crise s'établirait d'emblée, sans aucun choc. Corrections :
+- Crise : ≥ 3 déficits **et tendance négative** (l'indice < 35 et le choc ≥ 25 % restent immédiats).
+- Déclin : tendance ≤ −2, ou ≥ 2 déficits **et tendance négative**. Un front pauvre mais stable reste stable.
+- Sortie de reconstruction : indice ≥ 55 (au lieu de 60), au plus 1 déficit résiduel, choc sous 25 %.
+- Religion et justice : le grand cadi Vanilla compte comme juriste.
+
+### Écrivain et performance
+Toujours `oumma_l04_effects.txt` seul. Deux passes sur les comtés du front par an au lieu d'une, une liste temporaire de souverains, aucun parcours mondial. Les variables de comté et les marques expirent seules.
+
+### Limites connues
+- Effets des modificateurs et lisibilité de l'infobulle (`SelectLocalization` avec `EqualTo_string`) à vérifier en jeu.
+- `domain_limit` et `cultural_head_fascination_mult` n'agissent que sur le souverain concerné (chef de culture pour la fascination).
+- Le risque administratif s'ajoute à la corruption Vanilla des comtés à faible contrôle ; il peut réduire encore le contrôle (borne : une fois par 5 ans et par front).
+- Seuils toujours provisoires : à régler sur les relevés de C01–C16.
+
+### Scénarios d'essai (non exécutés)
+| ID | Scénario | Attendu |
+|---|---|---|
+| C11 | Nouvelle partie, 2 ans | Ligne « Besoins » et infobulle sur chaque front éveillé ; aucun front en crise sans choc ni chute de l'indice |
+| C12 | Front avec Savoir < 40 pendant 5 bilans | Modificateur « Savoir négligé » puis « Savoir éteint » sur les souverains du front ; retrait l'année où une madrasa remonte le score |
+| C13 | Front militaire fort | Comtés « Ribats et garnisons » ; appel au jihad à 75 de piété ; perte du score : marque retirée au bilan suivant |
+| C14 | Administration en déficit chronique | Au plus une corruption Vanilla tous les 5 ans dans un comté susceptible ; fondation du Dar refusée avec l'infobulle |
+| C15 | Souverain qui déplace sa capitale vers un autre front | Conséquences du nouveau front au bilan suivant, aucune double marque après 400 jours |
+| C16 | Règle désactivée | Aucune variable `oumma_l04_*`, aucun modificateur `oumma_l04_*`, coûts L03 inchangés (décisions masquées) |
+
 ## Reste de L04
-- L04-2 : conséquences par ressources, prérogatives et risques (sans doubler les paramètres de phase), besoins non satisfaits et causes dans une vue dédiée, réglage des seuils après C01–C10.
+- Réglage des seuils et des montants sur les relevés C01–C16 ; vue dédiée en onglet si l'infobulle ne suffit pas.

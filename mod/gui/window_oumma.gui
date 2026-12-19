@@ -362,6 +362,17 @@ window = {
 							using = Font_Size_Small
 							tooltip = "OUMMA_UI_L04_CIV_TT"
 						}
+						# L04-2 : besoins non satisfaits, causes et conséquences actives
+						text_single = {
+							parentanchor = top|left
+							position = { 330 88 }
+							max_width = 203
+							visible = "[SituationSubRegion.MakeScope.Var('oumma_l04_tier_adm').IsSet]"
+							text = "OUMMA_UI_L04_NEEDS"
+							align = left|nobaseline
+							using = Font_Size_Small
+							tooltip = "OUMMA_UI_L04_NEEDS_TT"
+						}
 						text_single = {
 							parentanchor = bottom|left
 							position = { 20 -11 }

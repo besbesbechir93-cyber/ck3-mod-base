@@ -8,12 +8,18 @@ oumma_l04_crisis_index = 35         # indice moyen sous lequel le front est en c
 oumma_l04_crisis_deficits = 3       # ou au moins autant de domaines en déficit
 oumma_l04_shock_share = 0.25        # ou au moins cette part de comtés occupés/dévastés
 oumma_l04_apogee_index = 70
-oumma_l04_recovered_index = 60      # sortie de reconstruction
+oumma_l04_recovered_index = 55      # sortie de reconstruction (L04-2 : 60 -> 55)
+oumma_l04_recovered_deficits = 1    # L04-2 : un déficit structurel résiduel n'empêche plus la sortie
 oumma_l04_decline_trend = -2
 oumma_l04_expansion_trend = 1
 oumma_l04_confirm_reviews = 3       # bilans concordants avant changement (sauf crise)
 oumma_l04_diversity_share = 0.1     # part de communautés non musulmanes pour la coexistence
 oumma_l04_army_ready_ratio = 0.6
+
+# L04-2 : conséquences (coûts, risques, prérogatives).
+oumma_l04_strong_score = 75         # un domaine à ce score ou plus ouvre sa prérogative
+oumma_l04_chronic_reviews = 5       # bilans consécutifs en déficit avant aggravation
+# Délai du risque administratif (5 ans) et durée des marques (400 jours) : littéraux dans oumma_l04_effects.txt.
 
 # Points vers les phases natives (même échelle que oumma_catalyst_values.txt).
 oumma_cat_l04_civ_crisis_to_crisis = { value = 35 multiply = oumma_speed_mult }
@@ -65,20 +71,7 @@ oumma_l04_c_mil_cap = {
 			add = 0.3
 		}
 		if = {
-			limit = {
-				any_county_province = {
-					OR = {
-						has_building_or_higher = pb_oumma_ribat_01
-						has_building_or_higher = oumma_barracks_1
-						has_building_or_higher = oumma_maydan_1
-						has_building_or_higher = oumma_manar_1
-						has_building_or_higher = ribat_1
-						has_building_or_higher = mustering_grounds_1
-						has_building_or_higher = castle_garrison_1
-						has_building_or_higher = regimental_fort_1
-					}
-				}
-			}
+			limit = { oumma_l04_c_mil_building_trigger = yes }
 			add = 0.3
 		}
 	}
@@ -266,4 +259,70 @@ oumma_l04_civil_war_malus = {
 	value = oumma_front_muslim_civil_wars
 	multiply = 10
 	max = 30
+}
+
+############################
+# L04-2 : causes comptées par comté (vue des besoins non satisfaits)
+############################
+
+# Comté sous le contrôle de référence (capacité administrative < 0,6).
+oumma_l04_c_gap_adm = {
+	value = 0
+	if = { limit = { county_control < county_control_baseline } value = 1 }
+}
+# Comté sans fortification ni bâtiment militaire.
+oumma_l04_c_gap_mil = {
+	value = 1
+	if = { limit = { oumma_l04_c_mil_building_trigger = yes } value = 0 }
+}
+# Comté sous choc ou sous la prospérité moyenne.
+oumma_l04_c_gap_eco = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				oumma_l04_c_shock = 1
+				prosperity_level < medium_prosperity_level
+			}
+		}
+		value = 1
+	}
+}
+# Comté sans cadi ni mufti dans la chaîne détenteur, suzerain direct, souverain suprême.
+oumma_l04_c_gap_rel = {
+	value = 1
+	if = { limit = { oumma_l04_c_jurist_trigger = yes } value = 0 }
+}
+# Comté où l'opinion populaire est négative.
+oumma_l04_c_gap_soc = {
+	value = 0
+	if = { limit = { popular_opinion < 0 } value = 1 }
+}
+
+############################
+# L04-2 : coûts des actions concrètes selon le domaine du front de la capitale
+# (variables de comté oumma_l04_t_* posées au bilan ; absentes = coût de base)
+# palier : -2 déficit chronique, -1 déficit, 0 normal, 1 fort
+############################
+
+# Appel au jihad (L03-2) : piété, selon le domaine militaire.
+oumma_l04_jihad_piety_cost = {
+	value = 100
+	if = { limit = { capital_county ?= { var:oumma_l04_t_mil ?= -2 } } multiply = 1.5 }
+	else_if = { limit = { capital_county ?= { var:oumma_l04_t_mil ?= -1 } } multiply = 1.25 }
+	else_if = { limit = { capital_county ?= { var:oumma_l04_t_mil ?= 1 } } multiply = 0.75 }
+}
+# Grande foire (L03-2) : or, selon le domaine économique.
+oumma_l04_fair_gold_cost = {
+	value = 150
+	if = { limit = { capital_county ?= { var:oumma_l04_t_eco ?= -2 } } multiply = 1.5 }
+	else_if = { limit = { capital_county ?= { var:oumma_l04_t_eco ?= -1 } } multiply = 1.25 }
+	else_if = { limit = { capital_county ?= { var:oumma_l04_t_eco ?= 1 } } multiply = 0.75 }
+}
+# Trêve d'union (L03-2) : prestige, selon la cohésion sociale.
+oumma_l04_union_prestige_cost = {
+	value = 150
+	if = { limit = { capital_county ?= { var:oumma_l04_t_soc ?= -2 } } multiply = 1.5 }
+	else_if = { limit = { capital_county ?= { var:oumma_l04_t_soc ?= -1 } } multiply = 1.25 }
+	else_if = { limit = { capital_county ?= { var:oumma_l04_t_soc ?= 1 } } multiply = 0.75 }
 }

@@ -1,0 +1,92 @@
+﻿# L04-2 : conséquences civilisationnelles (règle « Accords négociés »).
+# Posées par oumma_l04_front_consequences_effect à chaque bilan annuel (400 jours).
+# Aucune de ces clés n'est utilisée par les jeux de modificateurs de phase.
+
+# Administration (souverains du front)
+oumma_l04_adm_deficit_modifier = {
+	icon = stewardship_negative
+	vassal_tax_mult = -0.1
+}
+oumma_l04_adm_chronic_modifier = {
+	icon = stewardship_negative
+	vassal_tax_mult = -0.2
+}
+oumma_l04_adm_strong_modifier = {
+	icon = stewardship_positive
+	domain_limit = 1
+}
+
+# Militaire (souverains en déficit ; comtés quand le domaine est fort)
+oumma_l04_mil_deficit_modifier = {
+	icon = martial_negative
+	army_maintenance_mult = 0.1
+}
+oumma_l04_mil_chronic_modifier = {
+	icon = martial_negative
+	army_maintenance_mult = 0.2
+}
+oumma_l04_mil_strong_modifier = {
+	icon = martial_positive
+	garrison_size = 0.2
+	defender_holding_advantage = 2
+}
+
+# Économie (souverains)
+oumma_l04_eco_deficit_modifier = {
+	icon = economy_negative
+	build_gold_cost = 0.1
+}
+oumma_l04_eco_chronic_modifier = {
+	icon = economy_negative
+	build_gold_cost = 0.2
+}
+oumma_l04_eco_strong_modifier = {
+	icon = economy_positive
+	build_gold_cost = -0.1
+}
+
+# Savoir (souverains)
+oumma_l04_kno_deficit_modifier = {
+	icon = learning_negative
+	cultural_head_fascination_mult = -0.1
+	monthly_learning_lifestyle_xp_gain_mult = -0.1
+}
+oumma_l04_kno_chronic_modifier = {
+	icon = learning_negative
+	cultural_head_fascination_mult = -0.2
+	monthly_learning_lifestyle_xp_gain_mult = -0.2
+}
+oumma_l04_kno_strong_modifier = {
+	icon = learning_positive
+	cultural_head_fascination_mult = 0.1
+}
+
+# Religion et justice (souverains)
+oumma_l04_rel_deficit_modifier = {
+	icon = piety_negative
+	clergy_opinion = -10
+}
+oumma_l04_rel_chronic_modifier = {
+	icon = piety_negative
+	clergy_opinion = -20
+	tyranny_gain_mult = 0.2
+}
+oumma_l04_rel_strong_modifier = {
+	icon = piety_positive
+	tyranny_gain_mult = -0.2
+}
+
+# Cohésion sociale (comtés)
+oumma_l04_soc_deficit_modifier = {
+	icon = social_negative
+	hostile_raid_time = -0.25
+}
+oumma_l04_soc_chronic_modifier = {
+	icon = social_negative
+	hostile_raid_time = -0.5
+	supply_limit_mult = -0.2
+}
+oumma_l04_soc_strong_modifier = {
+	icon = social_positive
+	hostile_raid_time = 0.25
+}
