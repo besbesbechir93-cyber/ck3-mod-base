@@ -1,0 +1,73 @@
+# Le Destin de l'Oumma — Développement détaillé des scripts
+Version 0.1 — 2026-12-19. Baseline 0.8.7 (a67cf7bf8e7673493db014a4d48cd5cf94c23825). Le plan de conception DESIGN_PLAN.md est la référence fonctionnelle ; ce document pilote les lots et leurs dépendances. Les nouveaux noms préfixés sont des **noms de travail**, non des API ni des fichiers existants. Ne pas développer un lot avant preuve ciblée de ses primitives. Cible CK3 installée exacte à confirmer (descriptor 1.21.*).
+
+## 0. Architecture existante et garde de génération
+Sources inspectées pendant l'audit : mod/common/situation/situations/oumma_situation.txt ; mod/common/scripted_effects/oumma_effects.txt ; oumma_movement_effects.txt ; oumma_society_effects.txt ; oumma_front_effects.txt ; mod/common/script_values/oumma_indicator_values.txt ; oumma_movement_values.txt ; oumma_catalyst_values.txt ; oumma_values.txt ; mod/common/on_action/oumma_on_actions.txt ; oumma_v08_start_on_actions.txt ; mod/history/situations/oumma_situation_history.txt ; mod/gui/window_oumma.gui ; tools/gen/gen_situation.py ; tools/gen/movements.py ; tools/gen/gen_movements.py ; tools/gen/fronts.py ; tools/gen/gen_fronts.py ; tools/gen/v06/patch_054.py ; tools/gen/FROZEN.md ; tools/check/check_mod.py et check_refs.py. Retracer les générateurs et patchs effectifs avant toute édition de fichier généré ; ne pas régénérer les anciennes versions aveuglément. Consulter docs du dépôt et fichiers effectivement chargés. Épingler sources mod, Vanilla et moteur ; conserver les preuves ciblées, pas de copie entière.
+Protéger fonctionnalités 0.8.7 : ouverture avant lobby/règles après lobby, garde capital_county, classement mouvement, bridge luttes ibérique/perse et activités existantes. Ne pas modifier la branche de référence avec du code non validé.
+
+## Lots (ordre et critères)
+### L00 — Préparation et snapshot (run 1)
+- Vérifier SHA, branche, dossier actif, version moteur/Vanilla, générateurs gelés, contrats sources, dépendances DLC et playset.
+- Inventorier producteurs/consommateurs des états politiques, civ, Dar ; identifier code de fondation exact, titre et effets de guerre actuels, GUI et tests.
+- Construire index ciblé des symboles et dépendances ; référencer toolkit JDeffner, PMT flogi1, CWTools, Elements Library, exports d'effets/triggers/scopes/bindings correspondant à version. Si un outil manque, noter précisément et ne pas simuler son résultat.
+- Créer branche de travail dédiée après accord de périmètre ; définir migration saves (nouvelle partie au prototype sauf preuve).
+- Valider L01 sur papier : conditions d'entrée, état, relations, accès utilisateur, IA, succès, rejet, invalidation, succession, réconciliation, tests.
+Sortie : carte de dépendances, matrice preuves/version, baseline statique et runtime si disponible, inconnues explicites. Pas de patch du mod dans L00.
+
+### L01 — Tranche politique prioritaire : reconnaissance, investiture, protection et projet Dar (runs 2–3)
+- Conserver un seul propriétaire par relation. Définir les identifiants, scopes titre/personnage/front, états et transitions.
+- Étendre les interactions califales existantes (oumma_v07_interactions et effects à relire) : conditions, acceptation IA, coût unique, droits/obligations, refus ; rupture volontaire, invalidation par décès/foi/titre, reprise succession selon nature personnelle ou institutionnelle.
+- Ajouter lecture unifiée du rapport politique régional et des soutiens au candidat Dar ; ne pas accorder h_dar_al_islam automatiquement.
+- GUI/localisation FR/EN : interlocuteur, motifs d'acceptation/refus, obligations et état réel. Réutiliser primitives Vanilla démontrées ; bridge pour luttes anciennes préservé.
+- Harnais reproductible : acceptation/refus, réitération sans double paiement, perte capitale, décès, nouveau titulaire, sauvegarde ; tests A/B avant/après.
+Sortie : un joueur peut demander, obtenir ou perdre une reconnaissance/protection et constater les effets politiques ; IA même chemin. Aucun état fantôme.
+
+### L02 — Fondation et maintien de Dar al-Islam (runs 4–5)
+Dépendance L01. Tracer l'actuelle décision de fondation et consommateurs h_dar_al_islam (wars/bridge/unité/GUI).
+- Proposer et valider candidatures, conditions de légitimité et foi, soutien, couverture, capacités et coûts ; paramétrer dans script_values. Une candidature par candidat ; engagements distincts par partenaire ; expiration/annulation.
+- Décision majeure de fondation utilisant des données observables ; création/transfert du titre et droits démontrés par source ; exclusion conditions impossibles.
+- Obligations post-fondation, refus, arbitrage, soutien, contestation, succession et perte/refondation. CB seulement si besoin et primitives vérifiés ; coûts/paix/garde.
+- Interface dédiée de progression, soutiens et obligations ; tests pays à plusieurs fronts, concurrence et voie non militaire.
+Sortie : parcours complet depuis un émir/calife/sultan jusqu'à Dar, maintien et perte possibles ; pas de titre gratuit ni vassalisation implicite.
+
+### L03 — Cycle politique et mouvements (runs 6–8)
+Dépendances L01/L02. Modifier la définition de situation, producteurs de catalyseurs et les générateurs véritables, pas seulement les nombres.
+- Matrice des transitions légales, états politique et civilisationnel séparés ; ordre politique calculé selon reconnaissance/relations, pas des statistiques isolées. Clarifier quelle dimension est phase native et laquelle est overlay, selon preuve du moteur/GUI.
+- Supprimer fatigue automatique et bascule forcée uniquement après vérification des champs de durée ; réconciliation des progressions obsolètes ; priorité, répétition, persistance.
+- Mouvements : éligibilité, choix, soutien, demande, résultat, refus, sortie, chef remplaçant, puissance sans double comptage ; factions/complots/CB liés à des revendications si prouvés ; IA selon ambitions, confiance, gains réels.
+- Retirer ou remplacer les six décisions de phase dont l'effet ne matérialise pas le titre ; préserver les accès légitimes. Vérifier GUI et localisation.
+Sortie : changement politique observé après modification du pouvoir, pas après fatigue ; aucune récompense automatique sans résultat.
+
+### L04 — Couche civilisationnelle (runs 9–11)
+Dépendance contrats L00/L03. Préparer petits calculs indépendants avant liaison au cycle.
+- Définir pour six dimensions un numérateur/denominateur bornés et comparables ; sources par comté, titre, personnage, institution ; distinguer besoins et stocks, uniformiser unités, ne pas compter vassaux deux fois.
+- Démarrer administration, militaire, économie comme tranche mesurable ; ajouter savoir, religion/justice, social avec producteurs Majlis/Dîn, furusiyya, mamelouks, waqfs, districts, cadis/muftis, dhimma.
+- Événements marquent domaine/front affecté si hook prouvé ; réconciliation annuelle des stocks/validité (construction/démolition, nomination/décès, transfert, guerre, conversion, changement de capitale). Caches versionnés si nécessaires, aucun parcours global répété par personnage.
+- Évaluer tendance et état expansion/apogée/déclin/crise/reconstruction avec persistance/hystérésis ; prévenir chevauchement des conditions ; fixer seuils après essais. Liaison politique par ressources/prérogatives/risques, pas bonus ajouté deux fois.
+- Interface bilan, besoins non satisfaits et causes concrètes ; tests taille royaume, crise locale, reconstruction, région stable 30 ans.
+Sortie : trajectoire de civilisation reliée à l'état réel, indépendante de l'ordre politique.
+
+### L05 — Réseaux interrégionaux (runs 12–13)
+Dépendance L04. Vérifier routes natifs et représentation carte avant promesse. Suivre commerce, Hajj, réseaux savants et accords réellement actifs ; stock/graphe minimal par lien avec dates et poids. Priorité aux flux aller-retour, propagation d'une rupture selon exposition. Revoir équilibre des 45 fronts et éveil/sommeil ; pas de scans quadratiques. UI carte/liaisons si bindings prouvés.
+Sortie : crise ou ouverture de route affecte principalement les fronts liés ; pas de double comptage des échanges.
+
+### L06 — Intégration complète et release (runs 14–15, ajustables)
+- Statique sur mod entier : syntaxe, scopes, symboles, références, localisation FR/EN, collisions, GUI, scripts compilés/générés, dépendances, packaging ; replay des régressions. 
+- Validation visuelle : démarrage/lobby, phases, carte, Dar, interactions acceptées/refusées, motifs désactivés, tooltip exact, droits/obligations, successions, save/reload.
+- Campagne observer (démarrage 867, seconde date selon disponibilité) : distributions phases, durée, fréquence fondations/effondrements, adhésions, IA, guerres, perf, logs. Même durée/playset baseline et candidat ; distinguer anomalie, design et tuning. Ne pas déclarer zéro erreur sans logs.
+- Corriger, retester, publier version seulement sur critères convenus et packaging. Documenter migration ou nouvelle partie.
+Sortie : rapport statique + runtime, limites, notes de release et archive reproductible.
+
+## 1. Schéma par unité de script (à remplir avant implémentation)
+ID ; version et commit base ; décision validée ; source Vanilla fichier/lignes/SHA ; API et scope ; état maître (propriétaire/écrivain/consommateurs) ; déclencheur ; garde ; coûts/payeur ; effet/postcondition ; refus ; timing/cooldown ; réconciliation et invalidation ; succession ; save/reload ; IA ; GUI ; loc FR/EN ; dépendances/DLC ; performance (complexité, fréquence, cache) ; test manuel/observer ; état des preuves. Statuts : PROPOSE / A_PROUVER / VALIDÉ_CONCEPTION / IMPLEMENTE / STATIQUE_OK / RUNTIME_OK / BLOQUE. Aucune promotion sans preuve.
+Nommage : privilégier identifiants oumma existants, nouveau préfixe version seulement si nécessaire. État dans fichiers dédiés par propriétaire ; les lecteurs ne mutent pas d'état ; code généré modifié depuis source. Prévoir garde anti-répétition et rollback ; pas de doublons.
+
+## 2. Pipeline par run
+1. Lire DEV_STATE.md, AGENTS.md, le lot actif ci-dessus, la section DESIGN_PLAN correspondante et KNOWN_ERRORS ; comparer SHA ; charger uniquement les skills et preuves nécessaires.
+2. Vérifier primitives et symboles dans Vanilla cible et exports, Paradox Modding Toolkit, PMT, CWTools/Elements ; tests ciblés et outils internes CK3 Vanilla Dev Skills (ck3_symbol_check, ck3_preflight et profils lorsque disponibles).
+3. Implémenter bloc vertical autorisé ; scripts, événements, GUI, loc, IA, générateur, tests ensemble ; diff ciblé ; vérifier null scopes et routes alternatives.
+4. Exécuter static check_mod/check_refs et validateurs accessibles, Tiger si disponible ; inspecter résultats et corriger, puis tests moteur selon besoin. Les tests non exécutés restent NOT_RUN.
+5. Commit cohérent ; mettre à jour DEV_STATE et KNOWN_ERRORS et, si décision change, DESIGN_PLAN puis DEV_PLAN. Suivre seulement la dépendance invalidée, pas recommencer l'inventaire.
+6. Après 2–3 runs ou consommation/context élevé, arrêter sur checkpoint cohérent, transmettre commit et lot suivant dans prompt de reprise. Nouvelle conversation ne garantit pas renouvellement de quota ; elle réduit le contexte historique. Ne pas promettre reprise autonome ni nouveau chat automatique.
+## 3. Définitions de livraison
+Lot statique : sources prouvées, scripts et références contrôlés, tests manuels non exécutés explicitement. Lot runtime : résultat reproductible CK3 exact, save/logs/GUI. Version finale : validation croisée et release autorisée. Comptabiliser les métriques disponibles, jamais de valeurs inventées. Aucune leçon de skill publiable sans preuve et autorisation.
