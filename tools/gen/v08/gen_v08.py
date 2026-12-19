@@ -1174,10 +1174,10 @@ def khutba():
 				}
 			}
 			oumma_khutba_protector = {
-				is_shown = { exists = global_var:oumma_v07_protector }
+				is_shown = { oumma_l01_main_caliph_protector_exists_trigger = yes }
 				ai_will_do = {
 					value = 10
-					if = { limit = { global_var:oumma_v07_protector ?= this } add = 80 }
+					if = { limit = { oumma_v07_is_protector_trigger = yes } add = 80 }
 				}
 			}
 			oumma_khutba_self = {
@@ -1351,7 +1351,7 @@ def khutba():
 	immediate = {
 		scope:activity.activity_location ?= { save_scope_as = oumma_khutba_province }
 		global_var:oumma_main_caliph ?= { save_scope_as = oumma_khutba_caliph }
-		global_var:oumma_v07_protector ?= { save_scope_as = oumma_khutba_protector }
+		oumma_l01_save_main_caliph_protector_effect = yes
 		%(log)s
 	}
 	option = {
@@ -1377,9 +1377,16 @@ def khutba():
 		}
 		else_if = {
 			limit = { %(protector)s }
-			custom_tooltip = %(ns)s.0001.tt_ulema_2
-			oumma_v07_change_ulema_effect = { VALUE = 2 }
-			global_var:oumma_v07_protector ?= { add_prestige = 50 }
+			if = {
+				limit = { oumma_l01_khutba_protector_current_trigger = yes }
+				custom_tooltip = %(ns)s.0001.tt_ulema_2
+				oumma_v07_change_ulema_effect = { VALUE = 2 }
+				if = {
+					limit = { oumma_l01_enabled_trigger = yes }
+					scope:oumma_khutba_protector ?= { add_prestige = 50 }
+				}
+				else = { global_var:oumma_v07_protector ?= { add_prestige = 50 } }
+			}
 		}
 		else_if = {
 			limit = { %(self)s }

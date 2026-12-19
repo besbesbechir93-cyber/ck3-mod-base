@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "id": "POL-02/DAR-01-L01",
-  "version": "0.2-proposition-L01-2",
+  "version": "0.3-candidat-L01-3",
   "module": "Reconnaissance, investiture, protection, soutien politique Dar",
-  "status": "conception_a_arbitrer",
+  "status": "implemented_unverified",
   "player_value": "Le joueur compose des accords entre souverains et califats identifiés ; ils produisent des droits/obligations observables sans confondre religion, puissance militaire ou vassalité. Les soutiens explicites préparent Dar sans création de titre.",
   "scope": {
     "included": [
@@ -38,9 +38,9 @@
       "source": "Baseline 0.8.7 et preuve du cost au send; tuning non accepté"
     },
     {
-      "text": "Prototype recommandé : mandat indépendant des alliances, autorisant un appel limité à une guerre où le calife dirige la défense. Le protecteur répond librement. Refuser un appel encore valide met fin au mandat. La participation déjà acquise à une guerre continue jusqu’à sa fin normale.",
-      "status": "proposed",
-      "source": "L01_PREUVES §L01-2 ; E-016"
+      "text": "Mandat défensif distinct des alliances, avec appel volontaire du calife dans une guerre défensive et réponse libre du protecteur. À la succession, tout renouvellement exige l’accord des deux titulaires.",
+      "status": "validated",
+      "source": "Arbitrage explicite de Bechir, L01-3"
     },
     {
       "text": "Foi identique pour les accords califaux. Projet Dar ouvert aux souverains musulmans indépendants de rang royaume ou supérieur ; appui politique interconfessionnel explicite entre souverains musulmans. Durée proposée : reconnaissance et mandat 10 ans, investiture jusqu’à 20 ans tant que la reconnaissance reste valide, projet et soutien au plus 10 ans.",
@@ -51,6 +51,11 @@
       "text": "Nouvelle partie pour le prototype ; aucune inférence à partir des effets historiques. Branche feat/oumma-l01-politique après accord de périmètre. Client Steam 1.21.2 et export script_docs disponibles.",
       "status": "proposed",
       "source": "L01_PREUVES §L01-2 ; DEV_STATE"
+    },
+    {
+      "text": "Le candidat reprend les coûts et durées de la proposition 0.2. Il sélectionne la plus ancienne guerre défensive admissible. Le refus d’un appel encore valide met fin au mandat. Activer le prototype avec la règle Accords négociés en nouvelle partie.",
+      "status": "prototype_parameter",
+      "source": "Implémentation L01-3 ; paramètres à qualifier après reprise des essais"
     }
   ],
   "player_journey": {
@@ -68,60 +73,60 @@
       "owner": "ck3-governments-succession",
       "type": "script",
       "required": true,
-      "status": "planned"
+      "status": "implemented_unverified"
     },
     {
       "name": "Interactions reconnaissance/investiture/protection et soutien Dar",
       "owner": "ck3-character-interaction-lifecycle",
       "type": "script",
       "required": true,
-      "status": "planned"
+      "status": "implemented_unverified"
     },
     {
       "name": "Évaluation et résolution acceptation/refus IA",
       "owner": "ck3-interaction-ai",
       "type": "script",
       "required": true,
-      "status": "planned"
+      "status": "implemented_unverified"
     },
     {
       "name": "Autorité contrat, projection modifiers et invalidation",
       "owner": "ck3-scripted-systems",
       "type": "script",
       "required": true,
-      "status": "planned"
+      "status": "implemented_unverified"
     },
     {
       "name": "Pacte militaire / appel aux armes, distinct des CB actuels",
       "owner": "ck3-cb-warfare",
       "type": "script",
       "required": true,
-      "status": "planned"
+      "status": "implemented_unverified"
     },
     {
       "name": "Hooks titre/foi/décès, rapprochement annuel borné",
       "owner": "ck3-events-on-actions",
       "type": "script",
       "required": true,
-      "status": "planned"
+      "status": "implemented_unverified"
     },
     {
       "name": "Statut, motifs, notification, interface et FR/EN",
       "owner": "ck3-localization-toolips",
       "type": "gui/localization",
       "required": true,
-      "status": "planned"
+      "status": "implemented_unverified"
     },
     {
       "name": "Générateur v07, compatibilité bridge et harnais de tests",
       "owner": "ck3-production-workflow",
       "type": "generator/test",
       "required": true,
-      "status": "planned"
+      "status": "generator_updated_tests_deferred"
     }
   ],
   "state_contract": {
-    "status": "proposed_not_engine_validated",
+    "status": "implemented_unverified",
     "identity": "Figer les deux titres présentés, les deux titulaires signataires et l’identité du mandat ou du projet ciblé au moment de l’envoi. Revalider sur réponse. Un changement de titre principal ne peut pas réassigner une demande. La place militaire est indexée par le titre califal, la place de soutien par titre souverain.",
     "states": [
       "absent",
@@ -166,7 +171,7 @@
     "payment": "Garde à l’envoi et revalidation au on_accept; si mutation déjà effectuée/état invalide/ressources insuffisantes, aucune mutation ou paiement. Pas de cost natif pour le même prix au send. Le prix et la conséquence doivent être affichés, et l’ordre paiement/mutation testé; ne pas supposer rollback engine.",
     "invalidation": "L’invalidité est opposable dès la lecture ou la réponse. Décès ou transfert suspend les accords califaux pour un renouvellement bilatéral dans la durée restante, sans réservation de place. Conversion incompatible, indépendance perdue, titre détruit, guerre entre parties, expiration ou rupture mettent fin aux droits. Le projet et le soutien Dar deviennent caducs au changement d’un signataire.",
     "succession": "Un successeur peut demander un nouvel accord jusqu’à l’échéance initiale ; l’ancien accord n’accorde aucun droit et ne réapparaît pas si le titulaire revient. Un renouvellement est une nouvelle transaction au tarif convenu. Un projet Dar doit être redéclaré et ses appuis redemandés. Les hooks n’écrivent que via l’autorité du contrat ; rapprochement borné pour compléter les hooks.",
-    "migration": "Nouvelle partie prototype recommandée. Pour save existant, ne pas inférer cible depuis un ancien modifier ou compteur; conserver legacy tant que non migré; migration/rollback explicites seulement si un protocole est accepté."
+    "migration": "Nouvelle partie avec la règle Accords négociés. Les sauvegardes utilisant les décisions historiques gardent la règle par défaut et leurs données. Aucune migration automatique des variables legacy."
   },
   "dependencies": [
     {
@@ -229,8 +234,10 @@
       }
     ],
     "files": [
-      "Accords L01 : interactions, effets/triggers d’état, valeurs, localisations FR/EN et raccords aux entrées affichées.",
-      "Bascule 0.8.8 : tools/gen/v07/gen_v07.py pour oumma_v07_* et tools/gen/v08/gen_v08.py pour les consommateurs khutba. Relire les sources des décisions historiques avant bascule ; conserver bridge, harnais historique et 45 fronts."
+      "mod/common/character_interactions/oumma_l01_interactions.txt, mod/common/decisions/oumma_l01_decisions.txt et mod/events/oumma_l01_events.txt",
+      "mod/common/scripted_effects/oumma_l01_agreement_effects.txt, oumma_l01_lifecycle_effects.txt et mod/common/on_action/oumma_l01_on_actions.txt",
+      "Modificateurs, règles, relations, triggers, valeurs et localisation FR/EN oumma_l01_*",
+      "Raccords à la légitimité, aux décisions historiques et à la khutba, avec sources des générateurs et sorties v0.7/v0.8 alignées"
     ],
     "ai": "Mêmes conditions et même résolution que le joueur. Cibles proposées : califats de foi identique ; voisins et partenaires de front pour Dar ; titulaire protecteur unique pour l’appel. Opinion et gains politiques pour les accords, force, conflits et distance pour l’aide. Pas d’acceptation forcée. Cadence bornée par acteur ; pondération et pools à qualifier.",
     "persistence": "Dans une sauvegarde, restaurer les signataires et identités de mandat/projet. Le rappel après rechargement refait tous les contrôles, y compris guerre changée et fonds épuisés. Aucun recalcul des titres à partir du détenteur courant pour remplacer une donnée manquante.",
@@ -414,6 +421,7 @@
       "steps": [
         "Accepter le pacte",
         "Demander l’aide sur la guerre défensive",
+        "Avec deux guerres défensives, vérifier que le libellé et la résolution visent la plus ancienne guerre admissible",
         "Comparer acceptation, refus et guerre terminée avant réponse",
         "Essayer l’appel sur la guerre offensive"
       ],
@@ -453,7 +461,8 @@
       "steps": [
         "Tuer/remplacer séparément calife et souverain",
         "transférer titre sans mort",
-        "renouveler ou refuser."
+        "renouveler ou refuser.",
+        "Renouveler depuis chacun des deux rôles et vérifier le paiement du nouveau protecteur uniquement après acceptation"
       ],
       "expected": "Mandats suspendus ou invalidés selon choix; aucun héritier automatiquement bénéficiaire; renouvellement via interaction valide; ne pas cibler mort.",
       "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
@@ -558,7 +567,7 @@
     }
   ],
   "quality": {
-    "feasibility": "Voie militaire proposée et signatures de base lues en 1.21.2. Demande à deux titres, sélection normalisée de la guerre, registre, décision de périmètre et persistance gardent le lot en qualification.",
+    "feasibility": "Candidat écrit à partir des sources Florin 1.21.2 et de l’export script_docs. Qualification statique et moteur reportée à la demande de Bechir. Vérifier en priorité le sélecteur, le transport des scopes au rappel et après recharge, la mutation du statut militaire et les invalidations.",
     "rollback": "Brancher depuis head docs; sauvegarde neuve de référence; revert commit du lot; pas d’édition active, pas de mod vanilla touché.",
     "cross_scenarios": [
       "succession et réponse pendante",
@@ -585,6 +594,12 @@
       "run": "L01-2",
       "status": "conception_a_arbitrer",
       "evidence": "L01_PREUVES.md §L01-2 ; export script_docs 1.21.2 et sources Vanilla correspondantes"
+    },
+    {
+      "date": "2026-12-19",
+      "run": "L01-3",
+      "status": "implemented_unverified",
+      "evidence": "L01_PREUVES.md §L01-3 ; branche feat/oumma-l01-politique"
     }
   ]
 }

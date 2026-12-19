@@ -1,0 +1,318 @@
+oumma_l01_enabled_trigger = {
+	has_game_rule = oumma_l01_on
+}
+
+oumma_l01_sovereign_trigger = {
+	is_alive = yes
+	is_landed = yes
+	is_independent_ruler = yes
+	oumma_is_muslim_trigger = yes
+	primary_title ?= { tier >= tier_duchy }
+}
+
+oumma_l01_signing_trigger = {
+	is_capable_adult = yes
+	is_imprisoned = no
+}
+
+oumma_l01_caliphate_title_trigger = {
+	OR = {
+		this = title:d_sunni
+		this = title:d_shiite
+	}
+}
+
+oumma_l01_caliph_trigger = {
+	is_alive = yes
+	oumma_is_muslim_trigger = yes
+	OR = {
+		has_title = title:d_sunni
+		has_title = title:d_shiite
+	}
+}
+
+oumma_l01_tracked_signer_trigger = {
+	OR = {
+		has_variable_list = oumma_l01_recognition_titles
+		has_variable_list = oumma_l01_protection_titles
+		has_variable_list = oumma_l01_support_titles
+		primary_title ?= { has_variable = oumma_l01_project_holder }
+	}
+}
+
+# Les deux signataires sont vérifiés depuis leurs titres. Un mandat suspendu
+# conserve son terme d'origine mais n'ouvre aucun droit.
+oumma_l01_live_agreement_trigger = {
+	has_variable = oumma_l01_$KIND$_term
+	NOT = { has_variable = oumma_l01_$KIND$_suspended }
+	exists = var:oumma_l01_$KIND$_partner
+	exists = var:oumma_l01_$KIND$_holder
+	exists = var:oumma_l01_$KIND$_signer
+	exists = holder
+	exists = var:oumma_l01_$KIND$_partner.holder
+	holder ?= {
+		this = prev.var:oumma_l01_$KIND$_holder
+		is_alive = yes
+	}
+	var:oumma_l01_$KIND$_partner.holder ?= {
+		this = prev.var:oumma_l01_$KIND$_signer
+		is_alive = yes
+	}
+	var:oumma_l01_$KIND$_holder = {
+		NOT = { is_at_war_with = prev.var:oumma_l01_$KIND$_signer }
+	}
+}
+
+oumma_l01_recognition_active_trigger = {
+	oumma_l01_live_agreement_trigger = { KIND = recognition }
+	var:oumma_l01_recognition_holder = {
+		oumma_l01_sovereign_trigger = yes
+		primary_title = prev
+		faith = prev.var:oumma_l01_recognition_signer.faith
+	}
+	var:oumma_l01_recognition_signer = { oumma_l01_caliph_trigger = yes }
+}
+
+oumma_l01_investiture_active_trigger = {
+	oumma_l01_recognition_active_trigger = yes
+	has_variable = oumma_l01_investiture_term
+}
+
+oumma_l01_protection_active_trigger = {
+	oumma_l01_live_agreement_trigger = { KIND = protection }
+	var:oumma_l01_protection_holder = { oumma_l01_caliph_trigger = yes }
+	var:oumma_l01_protection_signer = {
+		oumma_l01_sovereign_trigger = yes
+		primary_title = prev.var:oumma_l01_protection_partner
+		faith = prev.var:oumma_l01_protection_holder.faith
+	}
+}
+
+oumma_l01_project_active_trigger = {
+	has_variable = oumma_l01_project_term
+	tier >= tier_kingdom
+	holder ?= {
+		this = prev.var:oumma_l01_project_holder
+		oumma_l01_sovereign_trigger = yes
+		primary_title = prev
+	}
+}
+
+oumma_l01_support_active_trigger = {
+	oumma_l01_live_agreement_trigger = { KIND = support }
+	var:oumma_l01_support_holder = {
+		oumma_l01_sovereign_trigger = yes
+		primary_title = prev
+	}
+	var:oumma_l01_support_partner = {
+		oumma_l01_project_active_trigger = yes
+		var:oumma_l01_project_revision = prev.var:oumma_l01_support_project_revision
+	}
+}
+
+oumma_l01_caliphal_offer_trigger = {
+	oumma_l01_enabled_trigger = yes
+	exists = $SEAT$
+	$SEAT$ = {
+		oumma_l01_caliphate_title_trigger = yes
+		holder = scope:recipient
+	}
+	scope:actor != scope:recipient
+	scope:actor = {
+		oumma_l01_sovereign_trigger = yes
+		oumma_l01_signing_trigger = yes
+		faith = scope:recipient.faith
+		NOT = { is_at_war_with = scope:recipient }
+	}
+	scope:recipient = {
+		oumma_l01_caliph_trigger = yes
+		oumma_l01_signing_trigger = yes
+	}
+}
+
+oumma_l01_can_recognize_trigger = {
+	oumma_l01_caliphal_offer_trigger = { SEAT = $SEAT$ }
+	scope:actor = { prestige >= oumma_l01_recognition_cost }
+	scope:actor.primary_title = {
+		OR = {
+			oumma_l01_recognition_active_trigger = no
+			AND = {
+				var:oumma_l01_recognition_partner = $SEAT$
+				NOT = { has_variable = oumma_l01_recognition_recent }
+			}
+		}
+	}
+}
+
+oumma_l01_can_invest_trigger = {
+	oumma_l01_caliphal_offer_trigger = { SEAT = $SEAT$ }
+	scope:actor = { gold >= oumma_v07_investiture_gold }
+	scope:actor.primary_title = {
+		oumma_l01_recognition_active_trigger = yes
+		var:oumma_l01_recognition_partner = $SEAT$
+		oumma_l01_investiture_active_trigger = no
+	}
+}
+
+oumma_l01_can_protect_trigger = {
+	oumma_l01_enabled_trigger = yes
+	exists = $SEAT$
+	$SEAT$ = {
+		oumma_l01_caliphate_title_trigger = yes
+		holder = $CALIPH$
+		oumma_l01_protection_active_trigger = no
+	}
+	$CALIPH$ = {
+		oumma_l01_caliph_trigger = yes
+		oumma_l01_signing_trigger = yes
+	}
+	$PROTECTOR$ = {
+		this != $CALIPH$
+		oumma_l01_sovereign_trigger = yes
+		oumma_l01_signing_trigger = yes
+		faith = $CALIPH$.faith
+		NOT = { is_at_war_with = $CALIPH$ }
+		prestige >= oumma_v07_protector_prestige
+		primary_title = { tier >= tier_kingdom }
+		max_military_strength > $CALIPH$.max_military_strength
+		primary_title = {
+			NOT = { var:oumma_l01_protected_seat ?= { oumma_l01_protection_active_trigger = yes } }
+		}
+	}
+}
+
+oumma_l01_renewal_seat_trigger = {
+	holder = scope:actor
+	has_variable = oumma_l01_protection_suspended
+	has_variable = oumma_l01_protection_term
+	var:oumma_l01_protection_partner = scope:recipient.primary_title
+}
+
+oumma_l01_can_renew_protection_trigger = {
+	oumma_l01_can_protect_trigger = { SEAT = $SEAT$ CALIPH = scope:actor PROTECTOR = scope:recipient }
+	$SEAT$ = { oumma_l01_renewal_seat_trigger = yes }
+}
+
+oumma_l01_can_request_support_trigger = {
+	oumma_l01_enabled_trigger = yes
+	scope:actor != scope:recipient
+	scope:actor = {
+		oumma_l01_signing_trigger = yes
+		primary_title ?= { oumma_l01_project_active_trigger = yes }
+		NOT = { is_at_war_with = scope:recipient }
+	}
+	scope:recipient = {
+		oumma_l01_sovereign_trigger = yes
+		oumma_l01_signing_trigger = yes
+		primary_title = { oumma_l01_support_active_trigger = no }
+	}
+}
+
+# War scope. Le mandat ne crée ni alliance ni appel offensif.
+oumma_l01_defensive_war_trigger = {
+	primary_defender = $CALIPH$
+	exists = primary_attacker
+	NOR = {
+		any_war_attacker = { this = $PROTECTOR$ }
+		any_war_defender = { this = $PROTECTOR$ }
+		is_target_in_variable_list = { name = oumma_l01_answered_by target = $PROTECTOR$ }
+	}
+	NOT = { any_war_attacker = { is_at_war_with = $PROTECTOR$ } }
+	NOT = { any_war_defender = { is_at_war_with = $PROTECTOR$ } }
+	NOT = { any_war_attacker = { is_vassal_or_below_of = $PROTECTOR$ } }
+}
+
+oumma_l01_matching_protection_trigger = {
+	oumma_l01_protection_active_trigger = yes
+	holder = $CALIPH$
+	var:oumma_l01_protection_signer = $PROTECTOR$
+}
+
+oumma_l01_request_current_trigger = {
+	oumma_l01_enabled_trigger = yes
+	exists = scope:oumma_l01_owner
+	exists = scope:oumma_l01_partner
+	exists = scope:oumma_l01_owner_tenure
+	exists = scope:oumma_l01_partner_tenure
+	exists = scope:oumma_l01_request_revision
+	scope:oumma_l01_owner = {
+		holder = $HOLDER$
+		var:oumma_l01_tenure = scope:oumma_l01_owner_tenure
+		var:$REVISION$ = scope:oumma_l01_request_revision
+	}
+	scope:oumma_l01_partner = {
+		holder = $SIGNER$
+		var:oumma_l01_tenure = scope:oumma_l01_partner_tenure
+	}
+}
+
+oumma_l01_can_call_defender_trigger = {
+	oumma_l01_enabled_trigger = yes
+	exists = $SEAT$
+	$SEAT$ = {
+		oumma_l01_matching_protection_trigger = { CALIPH = scope:actor PROTECTOR = scope:recipient }
+	}
+	scope:actor = {
+		oumma_l01_signing_trigger = yes
+		any_character_war = {
+			oumma_l01_defensive_war_trigger = { CALIPH = scope:actor PROTECTOR = scope:recipient }
+		}
+	}
+	scope:recipient = { oumma_l01_signing_trigger = yes }
+}
+
+oumma_l01_call_current_trigger = {
+	exists = scope:oumma_l01_war
+	oumma_l01_request_current_trigger = { HOLDER = scope:actor SIGNER = scope:recipient REVISION = oumma_l01_protection_revision }
+	scope:oumma_l01_owner = {
+		oumma_l01_matching_protection_trigger = { CALIPH = scope:actor PROTECTOR = scope:recipient }
+	}
+	scope:actor = {
+		oumma_l01_signing_trigger = yes
+		any_character_war = { this = scope:oumma_l01_war }
+	}
+	scope:recipient = { oumma_l01_signing_trigger = yes }
+	scope:oumma_l01_war ?= {
+		oumma_l01_defensive_war_trigger = { CALIPH = scope:actor PROTECTOR = scope:recipient }
+	}
+}
+
+oumma_l01_main_caliph_protector_exists_trigger = {
+	trigger_if = {
+		limit = { oumma_l01_enabled_trigger = yes }
+		exists = global_var:oumma_main_caliph
+		OR = {
+			title:d_sunni ?= {
+				oumma_l01_protection_active_trigger = yes
+				holder = global_var:oumma_main_caliph
+			}
+			title:d_shiite ?= {
+				oumma_l01_protection_active_trigger = yes
+				holder = global_var:oumma_main_caliph
+			}
+		}
+	}
+	trigger_else = { exists = global_var:oumma_v07_protector }
+}
+
+oumma_l01_is_protector_trigger = {
+	primary_title ?= {
+		var:oumma_l01_protected_seat ?= {
+			oumma_l01_protection_active_trigger = yes
+			var:oumma_l01_protection_signer = prev.holder
+		}
+	}
+}
+
+oumma_l01_khutba_protector_current_trigger = {
+	trigger_if = {
+		limit = { oumma_l01_enabled_trigger = yes }
+		exists = scope:oumma_khutba_mandate_revision
+		scope:oumma_khutba_mandate ?= {
+			oumma_l01_protection_active_trigger = yes
+			holder = scope:oumma_khutba_caliph
+			var:oumma_l01_protection_signer = scope:oumma_khutba_protector
+			var:oumma_l01_protection_revision = scope:oumma_khutba_mandate_revision
+		}
+	}
+}

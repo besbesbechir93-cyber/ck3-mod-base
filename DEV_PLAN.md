@@ -18,7 +18,7 @@ La 0.8.8 est la base de travail suivante. Ses catalyseurs annuels attendent le d
 Sortie : carte de dépendances, matrice preuves/version, baseline statique et runtime si disponible, inconnues explicites. Pas de patch du mod dans L00.
 
 ### L01 — Tranche politique prioritaire : reconnaissance, investiture, protection et projet Dar (runs 2–3)
-**Statut : contrat 0.2 soumis à arbitrage.** Le client Steam et l’export de script 1.21.2 sont disponibles. La proposition L01-2 retient un appel à une guerre défensive signé par le calife, avec décision du protecteur. L’effet d’entrée en défense est sourcé. La sélection de la guerre, l’identité des signataires pendant l’attente et l’invalidation des accords après transfert restent à qualifier. [Contrat](docs/dev/L01_CONTRACT.json) · [Preuves L01-2](docs/dev/L01_PREUVES.md#l01-2--mandat-défensif-et-projet-dar)
+**Statut : candidat implémenté, essais différés à la demande de Bechir.** Le mandat défensif séparé et son renouvellement bilatéral sont validés en conception. Dans une nouvelle partie, activer la règle **Accords négociés**. Le candidat fixe les titres et la guerre à l’envoi, abandonne une réponse caduque et expose les accords et le projet dans un registre accessible depuis les décisions. La conservation effective des scopes après un rechargement et la sélection du titre religieux restent à établir en jeu. [Contrat](docs/dev/L01_CONTRACT.json) · [Preuves](docs/dev/L01_PREUVES.md#l01-3--implémentation)
 - Conserver un seul propriétaire par relation. Définir les identifiants, scopes titre/personnage/front, états et transitions.
 - Étendre les interactions califales existantes (oumma_v07_interactions et effects à relire) : conditions, acceptation IA, coût unique, droits/obligations, refus ; rupture volontaire, invalidation par décès/foi/titre, reprise succession selon nature personnelle ou institutionnelle.
 - Ajouter lecture unifiée du rapport politique régional et des soutiens au candidat Dar ; ne pas accorder h_dar_al_islam automatiquement.
@@ -26,7 +26,7 @@ Sortie : carte de dépendances, matrice preuves/version, baseline statique et ru
 - GUI/localisation FR/EN : interlocuteur, motifs d'acceptation/refus, obligations et état réel. Réutiliser primitives Vanilla démontrées ; bridge pour luttes anciennes préservé.
 - Harnais reproductible : acceptation/refus, réitération sans double paiement, perte capitale, décès, nouveau titulaire, sauvegarde ; tests A/B avant/après.
 
-Les essais graphiques et observateur sont suspendus à la demande de Bechir. Voir les scénarios de la fiche pour la reprise.
+Les contrôles statiques, les essais graphiques et la campagne observateur sont suspendus à la demande de Bechir. Voir les scénarios de la fiche pour la reprise.
 
 Sortie : un joueur peut demander, obtenir ou perdre une reconnaissance/protection et constater les effets politiques ; IA même chemin. Aucun état fantôme.
 

@@ -1,0 +1,319 @@
+# Les variables sur les titres sont le canon. Les listes ne servent qu'à
+# retrouver les titres touchés et peuvent être vidées sans créer de droits.
+oumma_l01_register_title_effect = {
+	if = {
+		limit = { NOT = { is_target_in_global_variable_list = { name = oumma_l01_titles target = $TITLE$ } } }
+		add_to_global_variable_list = { name = oumma_l01_titles target = $TITLE$ }
+	}
+}
+
+oumma_l01_advance_revision_effect = {
+	if = {
+		limit = { has_variable = $KEY$ }
+		change_variable = { name = $KEY$ add = 1 }
+	}
+	else = { set_variable = { name = $KEY$ value = 1 } }
+}
+
+oumma_l01_register_agreement_effect = {
+	$TITLE$ = {
+		set_variable = { name = oumma_l01_$KIND$_holder value = $HOLDER$ }
+		set_variable = { name = oumma_l01_$KIND$_signer value = $SIGNER$ }
+		set_variable = { name = oumma_l01_$KIND$_partner value = $PARTNER$ }
+		set_variable = { name = oumma_l01_$KIND$_term years = $YEARS$ }
+		remove_variable = oumma_l01_$KIND$_suspended
+		oumma_l01_advance_revision_effect = { KEY = oumma_l01_$KIND$_revision }
+	}
+	$HOLDER$ = {
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = oumma_l01_$KIND$_titles target = $TITLE$ } } }
+			add_to_variable_list = { name = oumma_l01_$KIND$_titles target = $TITLE$ }
+		}
+	}
+	$SIGNER$ = {
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = oumma_l01_$KIND$_titles target = $TITLE$ } } }
+			add_to_variable_list = { name = oumma_l01_$KIND$_titles target = $TITLE$ }
+		}
+	}
+	oumma_l01_register_title_effect = { TITLE = $TITLE$ }
+}
+
+oumma_l01_unregister_agreement_effect = {
+	$TITLE$ = {
+		var:oumma_l01_$KIND$_holder ?= {
+			remove_list_variable = { name = oumma_l01_$KIND$_titles target = $TITLE$ }
+		}
+		var:oumma_l01_$KIND$_signer ?= {
+			remove_list_variable = { name = oumma_l01_$KIND$_titles target = $TITLE$ }
+		}
+		oumma_l01_advance_revision_effect = { KEY = oumma_l01_$KIND$_revision }
+		if = {
+			limit = { always = $SUSPEND$ has_variable = oumma_l01_$KIND$_term }
+			set_variable = oumma_l01_$KIND$_suspended
+		}
+		else = {
+			remove_variable = oumma_l01_$KIND$_holder
+			remove_variable = oumma_l01_$KIND$_signer
+			remove_variable = oumma_l01_$KIND$_partner
+			remove_variable = oumma_l01_$KIND$_term
+			remove_variable = oumma_l01_$KIND$_suspended
+		}
+	}
+}
+
+oumma_l01_end_investiture_effect = {
+	if = {
+		limit = { has_variable = oumma_l01_investiture_term }
+		var:oumma_l01_recognition_holder ?= {
+			remove_character_modifier = oumma_l01_invested_modifier
+		}
+		remove_variable = oumma_l01_investiture_term
+		oumma_l01_advance_revision_effect = { KEY = oumma_l01_investiture_revision }
+	}
+}
+
+oumma_l01_end_recognition_effect = {
+	$TITLE$ = {
+		if = {
+			limit = { has_variable = oumma_l01_recognition_holder }
+			oumma_l01_end_investiture_effect = yes
+			if = {
+				limit = { NOT = { has_variable = oumma_l01_recognition_suspended } }
+				var:oumma_l01_recognition_holder ?= {
+					remove_character_modifier = oumma_l01_recognized_modifier
+				}
+			}
+			remove_variable = oumma_l01_recognition_recent
+			oumma_l01_unregister_agreement_effect = { TITLE = $TITLE$ KIND = recognition SUSPEND = $SUSPEND$ }
+		}
+	}
+}
+
+oumma_l01_end_protection_effect = {
+	$TITLE$ = {
+		if = {
+			limit = { has_variable = oumma_l01_protection_holder }
+			if = {
+				limit = { NOT = { has_variable = oumma_l01_protection_suspended } }
+				var:oumma_l01_protection_signer ?= {
+					remove_character_modifier = oumma_l01_protector_modifier
+				}
+				if = {
+					limit = { exists = var:oumma_l01_protection_signer }
+					var:oumma_l01_protection_holder ?= {
+						remove_relation_oumma_l01_mandate_protector = prev.var:oumma_l01_protection_signer
+					}
+				}
+				var:oumma_l01_protection_partner ?= {
+					if = {
+						limit = { var:oumma_l01_protected_seat ?= $TITLE$ }
+						remove_variable = oumma_l01_protected_seat
+						if = {
+						limit = { always = $SUSPEND$ prev = { has_variable = oumma_l01_protection_term } }
+							set_variable = { name = oumma_l01_suspended_seat value = $TITLE$ }
+						}
+					}
+				}
+			}
+			if = {
+				limit = { NAND = { always = $SUSPEND$ has_variable = oumma_l01_protection_term } }
+				var:oumma_l01_protection_partner ?= {
+					if = {
+						limit = { var:oumma_l01_suspended_seat ?= $TITLE$ }
+						remove_variable = oumma_l01_suspended_seat
+					}
+				}
+			}
+			oumma_l01_unregister_agreement_effect = { TITLE = $TITLE$ KIND = protection SUSPEND = $SUSPEND$ }
+		}
+	}
+}
+
+oumma_l01_end_support_effect = {
+	$TITLE$ = {
+		if = {
+			limit = { has_variable = oumma_l01_support_holder }
+			oumma_l01_unregister_agreement_effect = { TITLE = $TITLE$ KIND = support SUSPEND = no }
+			remove_variable = oumma_l01_support_project_revision
+		}
+	}
+}
+
+oumma_l01_close_project_effect = {
+	$TITLE$ = {
+		if = {
+			limit = { has_variable = oumma_l01_project_holder }
+			var:oumma_l01_project_holder ?= {
+				every_in_list = {
+					variable = oumma_l01_support_titles
+					limit = { var:oumma_l01_support_partner ?= $TITLE$ }
+					add_to_list = oumma_l01_project_support_cleanup
+				}
+			}
+			remove_variable = oumma_l01_project_holder
+			remove_variable = oumma_l01_project_term
+			oumma_l01_advance_revision_effect = { KEY = oumma_l01_project_revision }
+		}
+	}
+	every_in_list = {
+		list = oumma_l01_project_support_cleanup
+		save_scope_as = oumma_l01_support_cleanup_title
+		oumma_l01_end_support_effect = { TITLE = scope:oumma_l01_support_cleanup_title }
+		remove_from_list = oumma_l01_project_support_cleanup
+	}
+}
+
+# Les réponses utilisent les titres capturés à l'envoi et leur génération.
+# Les composants d'une réponse tardive absents après reload rendent la réponse caduque.
+oumma_l01_capture_request_effect = {
+	$OWNER$ = { save_scope_as = oumma_l01_owner }
+	$PARTNER$ = { save_scope_as = oumma_l01_partner }
+	$OWNER$ = {
+		if = {
+			limit = { NOT = { has_variable = oumma_l01_tenure } }
+			set_variable = { name = oumma_l01_tenure value = 1 }
+		}
+		if = {
+			limit = { NOT = { has_variable = $REVISION$ } }
+			set_variable = { name = $REVISION$ value = 1 }
+		}
+	}
+	$PARTNER$ = {
+		if = {
+			limit = { NOT = { has_variable = oumma_l01_tenure } }
+			set_variable = { name = oumma_l01_tenure value = 1 }
+		}
+	}
+	save_scope_value_as = { name = oumma_l01_owner_tenure value = scope:oumma_l01_owner.var:oumma_l01_tenure }
+	save_scope_value_as = { name = oumma_l01_partner_tenure value = scope:oumma_l01_partner.var:oumma_l01_tenure }
+	save_scope_value_as = { name = oumma_l01_request_revision value = scope:oumma_l01_owner.var:$REVISION$ }
+}
+
+oumma_l01_apply_recognition_effect = {
+	if = {
+		limit = { scope:oumma_l01_owner = { oumma_l01_recognition_active_trigger = no } }
+		oumma_l01_end_recognition_effect = { TITLE = scope:oumma_l01_owner SUSPEND = no }
+	}
+	oumma_l01_register_agreement_effect = {
+		TITLE = scope:oumma_l01_owner
+		PARTNER = scope:oumma_l01_partner
+		HOLDER = scope:actor
+		SIGNER = scope:recipient
+		KIND = recognition
+		YEARS = oumma_l01_term_years
+	}
+	scope:oumma_l01_owner = {
+		set_variable = { name = oumma_l01_recognition_recent years = oumma_l01_recognition_renewal_year }
+	}
+	scope:actor = {
+		add_prestige = { value = oumma_l01_recognition_cost multiply = -1 }
+		add_piety = 50
+		remove_character_modifier = oumma_l01_recognized_modifier
+		add_character_modifier = { modifier = oumma_l01_recognized_modifier years = 10 }
+		save_scope_value_as = { name = oumma_l01_expiring_recognition value = scope:oumma_l01_owner.var:oumma_l01_recognition_revision }
+		trigger_event = { id = oumma_l01.0001 years = 10 }
+	}
+	scope:recipient = { add_opinion = { target = scope:actor modifier = respect_opinion opinion = 15 } }
+}
+
+oumma_l01_apply_investiture_effect = {
+	scope:oumma_l01_owner = {
+		set_variable = { name = oumma_l01_investiture_term years = oumma_l01_investiture_years }
+		oumma_l01_advance_revision_effect = { KEY = oumma_l01_investiture_revision }
+	}
+	scope:actor = {
+		pay_short_term_gold = { target = scope:recipient gold = oumma_v07_investiture_gold }
+		remove_character_modifier = oumma_l01_invested_modifier
+		add_character_modifier = { modifier = oumma_l01_invested_modifier years = 20 }
+		oumma_v07_change_ulema_effect = { VALUE = 5 }
+	}
+	scope:recipient = {
+		add_prestige = 100
+		add_opinion = { target = scope:actor modifier = respect_opinion opinion = 20 }
+	}
+}
+
+oumma_l01_apply_protection_effect = {
+	scope:oumma_l01_partner.var:oumma_l01_protected_seat ?= {
+		save_scope_as = oumma_l01_previous_seat
+		oumma_l01_end_protection_effect = { TITLE = scope:oumma_l01_previous_seat SUSPEND = no }
+	}
+	oumma_l01_end_protection_effect = { TITLE = scope:oumma_l01_owner SUSPEND = no }
+	oumma_l01_register_agreement_effect = {
+		TITLE = scope:oumma_l01_owner
+		PARTNER = scope:oumma_l01_partner
+		HOLDER = $CALIPH$
+		SIGNER = $PROTECTOR$
+		KIND = protection
+		YEARS = oumma_l01_term_years
+	}
+	scope:oumma_l01_partner = { set_variable = { name = oumma_l01_protected_seat value = scope:oumma_l01_owner } }
+	$CALIPH$ = { set_relation_oumma_l01_mandate_protector = $PROTECTOR$ }
+	$PROTECTOR$ = {
+		add_prestige = { value = oumma_v07_protector_prestige multiply = -1 }
+		remove_character_modifier = oumma_l01_protector_modifier
+		add_character_modifier = { modifier = oumma_l01_protector_modifier years = 10 }
+	}
+}
+
+oumma_l01_apply_support_effect = {
+	oumma_l01_end_support_effect = { TITLE = scope:oumma_l01_owner }
+	oumma_l01_register_agreement_effect = {
+		TITLE = scope:oumma_l01_owner
+		PARTNER = scope:oumma_l01_partner
+		HOLDER = scope:recipient
+		SIGNER = scope:actor
+		KIND = support
+		YEARS = oumma_l01_term_years
+	}
+	scope:oumma_l01_owner = {
+		set_variable = {
+			name = oumma_l01_support_project_revision
+			value = scope:oumma_l01_partner.var:oumma_l01_project_revision
+		}
+	}
+}
+
+oumma_l01_save_main_caliph_protector_effect = {
+	if = {
+		limit = { oumma_l01_enabled_trigger = no }
+		global_var:oumma_v07_protector ?= { save_scope_as = oumma_khutba_protector }
+	}
+	else_if = {
+		limit = {
+			title:d_sunni ?= {
+				oumma_l01_protection_active_trigger = yes
+				holder = global_var:oumma_main_caliph
+			}
+		}
+		title:d_sunni = {
+			save_scope_as = oumma_khutba_mandate
+			save_scope_value_as = { name = oumma_khutba_mandate_revision value = var:oumma_l01_protection_revision }
+			var:oumma_l01_protection_signer = { save_scope_as = oumma_khutba_protector }
+		}
+	}
+	else_if = {
+		limit = {
+			title:d_shiite ?= {
+				oumma_l01_protection_active_trigger = yes
+				holder = global_var:oumma_main_caliph
+			}
+		}
+		title:d_shiite = {
+			save_scope_as = oumma_khutba_mandate
+			save_scope_value_as = { name = oumma_khutba_mandate_revision value = var:oumma_l01_protection_revision }
+			var:oumma_l01_protection_signer = { save_scope_as = oumma_khutba_protector }
+		}
+	}
+}
+
+oumma_l01_response_notice_effect = {
+	scope:actor = {
+		send_interface_toast = {
+			type = $TYPE$
+			title = $TITLE$
+			left_icon = scope:recipient
+		}
+	}
+}

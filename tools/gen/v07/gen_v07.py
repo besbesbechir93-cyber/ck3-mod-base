@@ -243,8 +243,14 @@ oumma_v07_caliph_exists_trigger = {
 }
 
 oumma_v07_is_protector_trigger = {
-	has_global_variable = oumma_v07_protector
-	global_var:oumma_v07_protector ?= { this = root }
+	trigger_if = {
+		limit = { oumma_l01_enabled_trigger = yes }
+		oumma_l01_is_protector_trigger = yes
+	}
+	trigger_else = {
+		has_global_variable = oumma_v07_protector
+		global_var:oumma_v07_protector ?= { this = root }
+	}
 }
 """)
     put("common/scripted_effects/oumma_v07_effects.txt", """
@@ -373,6 +379,7 @@ oumma_v07_legitimacy_war_end_effect = {
 	sort_order = 79
 	ai_check_interval = 60
 	is_shown = {
+		oumma_l01_enabled_trigger = no
 %s		highest_held_title_tier >= tier_duchy
 		NOT = { has_character_modifier = oumma_v07_invested_modifier }
 	}
@@ -418,6 +425,7 @@ oumma_v07_legitimacy_war_end_effect = {
 	sort_order = 78
 	ai_check_interval = 120
 	is_shown = {
+		oumma_l01_enabled_trigger = no
 %s		highest_held_title_tier >= tier_kingdom
 		NOT = { global_var:oumma_v07_protector ?= { is_alive = yes } }
 	}
@@ -465,7 +473,7 @@ oumma_v07_legitimacy_war_end_effect = {
 	decision_group_type = oumma
 	sort_order = 77
 	ai_check_interval = 0
-	is_shown = { oumma_v07_is_protector_trigger = yes }
+	is_shown = { oumma_l01_enabled_trigger = no oumma_v07_is_protector_trigger = yes }
 	is_valid = { always = yes }
 	effect = {
 		remove_character_modifier = oumma_v07_caliph_protector_modifier

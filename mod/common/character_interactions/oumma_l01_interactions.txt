@@ -1,0 +1,451 @@
+# Les offres califales fixent un titre cible et ne prélèvent qu’au règlement.
+oumma_l01_recognize_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 35
+	icon = alliance
+	desc = oumma_l01_recognize_desc
+	greeting = positive
+	notification_text = oumma_l01_recognize_proposal
+	popup_on_receive = yes
+	show_effects_in_notification = no
+	ai_min_reply_days = 3
+	ai_max_reply_days = 12
+	cooldown_against_recipient = { years = 1 }
+	target_type = title
+	target_source = recipient
+	target_filter = recipient_domain_titles
+	is_available = {
+		oumma_l01_enabled_trigger = yes
+		oumma_l01_sovereign_trigger = yes
+		oumma_l01_signing_trigger = yes
+	}
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = { oumma_l01_caliph_trigger = yes }
+	}
+	can_be_picked_title = { oumma_l01_can_recognize_trigger = { SEAT = scope:target } }
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l01_recognize_requirements
+			oumma_l01_can_recognize_trigger = { SEAT = scope:target }
+		}
+	}
+	on_send = {
+		oumma_l01_capture_request_effect = {
+			OWNER = scope:actor.primary_title
+			PARTNER = scope:target
+			REVISION = oumma_l01_recognition_revision
+		}
+	}
+	on_accept = {
+		if = {
+			limit = {
+				oumma_l01_request_current_trigger = {
+					HOLDER = scope:actor
+					SIGNER = scope:recipient
+					REVISION = oumma_l01_recognition_revision
+				}
+				scope:actor.primary_title = scope:oumma_l01_owner
+				oumma_l01_can_recognize_trigger = { SEAT = scope:oumma_l01_partner }
+			}
+			oumma_l01_apply_recognition_effect = yes
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l01_recognize_accepted }
+		}
+		else = {
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+		}
+	}
+	ai_targets = { ai_recipients = head_of_faith max = 1 }
+	ai_frequency = 36
+	ai_will_do = { base = 55 }
+	ai_accept = {
+		base = 20
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+	}
+}
+
+oumma_l01_invest_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 35
+	icon = alliance
+	desc = oumma_l01_invest_desc
+	greeting = positive
+	notification_text = oumma_l01_invest_proposal
+	popup_on_receive = yes
+	show_effects_in_notification = no
+	ai_min_reply_days = 3
+	ai_max_reply_days = 12
+	cooldown_against_recipient = { years = 1 }
+	target_type = title
+	target_source = recipient
+	target_filter = recipient_domain_titles
+	is_available = {
+		oumma_l01_enabled_trigger = yes
+		oumma_l01_sovereign_trigger = yes
+		oumma_l01_signing_trigger = yes
+	}
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = { oumma_l01_caliph_trigger = yes }
+	}
+	can_be_picked_title = { oumma_l01_can_invest_trigger = { SEAT = scope:target } }
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l01_invest_requirements
+			oumma_l01_can_invest_trigger = { SEAT = scope:target }
+		}
+	}
+	on_send = {
+		oumma_l01_capture_request_effect = {
+			OWNER = scope:actor.primary_title
+			PARTNER = scope:target
+			REVISION = oumma_l01_investiture_revision
+		}
+		save_scope_value_as = {
+			name = oumma_l01_recognition_at_send
+			value = scope:oumma_l01_owner.var:oumma_l01_recognition_revision
+		}
+	}
+	on_accept = {
+		if = {
+			limit = {
+				oumma_l01_request_current_trigger = {
+					HOLDER = scope:actor
+					SIGNER = scope:recipient
+					REVISION = oumma_l01_investiture_revision
+				}
+				scope:actor.primary_title = scope:oumma_l01_owner
+				exists = scope:oumma_l01_recognition_at_send
+				scope:oumma_l01_owner.var:oumma_l01_recognition_revision = scope:oumma_l01_recognition_at_send
+				oumma_l01_can_invest_trigger = { SEAT = scope:oumma_l01_partner }
+			}
+			oumma_l01_apply_investiture_effect = yes
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l01_invest_accepted }
+		}
+		else = {
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+		}
+	}
+	ai_targets = { ai_recipients = head_of_faith max = 1 }
+	ai_frequency = 36
+	ai_will_do = { base = 55 }
+	ai_accept = {
+		base = 20
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+	}
+}
+
+oumma_l01_protect_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 35
+	icon = alliance
+	desc = oumma_l01_protect_desc
+	greeting = positive
+	notification_text = oumma_l01_protect_proposal
+	popup_on_receive = yes
+	show_effects_in_notification = no
+	ai_min_reply_days = 3
+	ai_max_reply_days = 12
+	cooldown_against_recipient = { years = 1 }
+	target_type = title
+	target_source = recipient
+	target_filter = recipient_domain_titles
+	is_available = {
+		oumma_l01_enabled_trigger = yes
+		oumma_l01_sovereign_trigger = yes
+		oumma_l01_signing_trigger = yes
+	}
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = { oumma_l01_caliph_trigger = yes }
+	}
+	can_be_picked_title = { oumma_l01_can_protect_trigger = { SEAT = scope:target CALIPH = scope:recipient PROTECTOR = scope:actor } }
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l01_protect_requirements
+			oumma_l01_can_protect_trigger = { SEAT = scope:target CALIPH = scope:recipient PROTECTOR = scope:actor }
+		}
+	}
+	on_send = {
+		oumma_l01_capture_request_effect = {
+			OWNER = scope:target
+			PARTNER = scope:actor.primary_title
+			REVISION = oumma_l01_protection_revision
+		}
+	}
+	on_accept = {
+		if = {
+			limit = {
+				oumma_l01_request_current_trigger = {
+					HOLDER = scope:recipient
+					SIGNER = scope:actor
+					REVISION = oumma_l01_protection_revision
+				}
+				scope:actor.primary_title = scope:oumma_l01_partner
+				oumma_l01_can_protect_trigger = { SEAT = scope:oumma_l01_owner CALIPH = scope:recipient PROTECTOR = scope:actor }
+			}
+			oumma_l01_apply_protection_effect = { CALIPH = scope:recipient PROTECTOR = scope:actor }
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l01_protect_accepted }
+		}
+		else = {
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+		}
+	}
+	ai_targets = { ai_recipients = head_of_faith max = 1 }
+	ai_frequency = 48
+	ai_will_do = { base = 55 }
+	ai_accept = {
+		base = 5
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+	}
+}
+
+oumma_l01_renew_protection_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 36
+	icon = alliance
+	desc = oumma_l01_renew_protection_desc
+	greeting = positive
+	notification_text = oumma_l01_renew_protection_proposal
+	popup_on_receive = yes
+	show_effects_in_notification = no
+	ai_min_reply_days = 3
+	ai_max_reply_days = 12
+	cooldown_against_recipient = { years = 1 }
+	target_type = title
+	target_source = actor
+	target_filter = actor_domain_titles
+
+	is_available = {
+		oumma_l01_enabled_trigger = yes
+		oumma_l01_caliph_trigger = yes
+		oumma_l01_signing_trigger = yes
+	}
+	is_shown = {
+		scope:actor = {
+			any_held_title = { oumma_l01_renewal_seat_trigger = yes }
+		}
+	}
+	can_be_picked_title = { oumma_l01_can_renew_protection_trigger = { SEAT = scope:target } }
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l01_renew_protection_requirements
+			oumma_l01_can_renew_protection_trigger = { SEAT = scope:target }
+		}
+	}
+	on_send = {
+		oumma_l01_capture_request_effect = {
+			OWNER = scope:target
+			PARTNER = scope:recipient.primary_title
+			REVISION = oumma_l01_protection_revision
+		}
+	}
+	on_accept = {
+		if = {
+			limit = {
+				oumma_l01_request_current_trigger = {
+					HOLDER = scope:actor
+					SIGNER = scope:recipient
+					REVISION = oumma_l01_protection_revision
+				}
+				scope:recipient.primary_title = scope:oumma_l01_partner
+				oumma_l01_can_renew_protection_trigger = { SEAT = scope:oumma_l01_owner }
+			}
+			oumma_l01_apply_protection_effect = { CALIPH = scope:actor PROTECTOR = scope:recipient }
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l01_protect_accepted }
+		}
+		else = {
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+		}
+	}
+	ai_targets = { ai_recipients = neighboring_rulers max = 8 }
+	ai_frequency = 24
+	ai_will_do = { base = 75 }
+	ai_accept = {
+		base = 10
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+	}
+}
+
+oumma_l01_call_defender_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 36
+	icon = alliance
+	desc = oumma_l01_call_defender_desc
+	greeting = positive
+	notification_text = oumma_l01_call_defender_proposal
+	popup_on_receive = yes
+	show_effects_in_notification = no
+	ai_min_reply_days = 2
+	ai_max_reply_days = 6
+	use_diplomatic_range = no
+	target_type = title
+	target_source = actor
+	target_filter = actor_domain_titles
+
+	is_available = {
+		oumma_l01_enabled_trigger = yes
+		oumma_l01_caliph_trigger = yes
+		oumma_l01_signing_trigger = yes
+		is_at_war = yes
+	}
+	is_shown = {
+		scope:actor = { has_relation_oumma_l01_mandate_protector = scope:recipient }
+	}
+	can_be_picked_title = {
+		oumma_l01_can_call_defender_trigger = { SEAT = scope:target }
+	}
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l01_call_defender_requirements
+			oumma_l01_can_call_defender_trigger = { SEAT = scope:target }
+		}
+	}
+	on_send = {
+		oumma_l01_capture_request_effect = {
+			OWNER = scope:target
+			PARTNER = scope:recipient.primary_title
+			REVISION = oumma_l01_protection_revision
+		}
+		scope:actor = {
+			ordered_character_war = {
+				limit = {
+					oumma_l01_defensive_war_trigger = { CALIPH = scope:actor PROTECTOR = scope:recipient }
+				}
+				order_by = war_days
+				max = 1
+				check_range_bounds = no
+				save_scope_as = oumma_l01_war
+			}
+		}
+	}
+	on_accept = {
+		if = {
+			limit = { oumma_l01_call_current_trigger = yes }
+			scope:oumma_l01_war = {
+				add_defender = scope:recipient
+			}
+			if = {
+				limit = { scope:recipient = { is_defender_in_war = scope:oumma_l01_war } }
+				scope:oumma_l01_war = {
+					add_to_variable_list = { name = oumma_l01_answered_by target = scope:recipient }
+				}
+				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l01_call_defender_accepted }
+			}
+			else = {
+				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_call_defender_failed }
+			}
+		}
+		else = {
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+		}
+	}
+	on_decline = {
+		if = {
+			limit = { oumma_l01_call_current_trigger = yes }
+			scope:oumma_l01_war = {
+				add_to_variable_list = { name = oumma_l01_answered_by target = scope:recipient }
+			}
+			oumma_l01_end_protection_effect = { TITLE = scope:oumma_l01_owner SUSPEND = no }
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_bad TITLE = oumma_l01_call_defender_refused }
+			scope:recipient = {
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_l01_call_defender_refused
+					left_icon = scope:actor
+				}
+			}
+		}
+	}
+
+	ai_targets = { ai_recipients = scripted_relations }
+	ai_frequency = 1
+	ai_will_do = { base = 100 }
+	ai_accept = {
+		base = 30
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+		modifier = {
+			add = -30
+			scope:recipient = { is_at_war = yes }
+			desc = oumma_l01_ai_already_at_war
+		}
+	}
+}
+
+oumma_l01_request_support_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 34
+	icon = alliance
+	desc = oumma_l01_request_support_desc
+	greeting = positive
+	notification_text = oumma_l01_request_support_proposal
+	popup_on_receive = yes
+	show_effects_in_notification = no
+	ai_min_reply_days = 4
+	ai_max_reply_days = 18
+	cooldown_against_recipient = { years = 1 }
+
+	is_available = {
+		oumma_l01_enabled_trigger = yes
+		oumma_l01_signing_trigger = yes
+		primary_title ?= { oumma_l01_project_active_trigger = yes }
+	}
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = { oumma_l01_sovereign_trigger = yes }
+	}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = oumma_l01_request_support_requirements
+			oumma_l01_can_request_support_trigger = yes
+		}
+	}
+	can_send = { oumma_l01_can_request_support_trigger = yes }
+	on_send = {
+		oumma_l01_capture_request_effect = {
+			OWNER = scope:recipient.primary_title
+			PARTNER = scope:actor.primary_title
+			REVISION = oumma_l01_support_revision
+		}
+		save_scope_value_as = { name = oumma_l01_requested_project value = scope:oumma_l01_partner.var:oumma_l01_project_revision }
+	}
+	on_accept = {
+		if = {
+			limit = {
+				oumma_l01_request_current_trigger = {
+					HOLDER = scope:recipient
+					SIGNER = scope:actor
+					REVISION = oumma_l01_support_revision
+				}
+				exists = scope:oumma_l01_requested_project
+				scope:actor.primary_title = scope:oumma_l01_partner
+				scope:recipient.primary_title = scope:oumma_l01_owner
+				scope:oumma_l01_partner.var:oumma_l01_project_revision = scope:oumma_l01_requested_project
+				oumma_l01_can_request_support_trigger = yes
+			}
+			oumma_l01_apply_support_effect = yes
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l01_request_support_accepted }
+		}
+		else = {
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+		}
+	}
+	ai_targets = { ai_recipients = neighboring_rulers max = 8 }
+	ai_frequency = 12
+	ai_will_do = { base = 40 }
+	ai_accept = {
+		base = -10
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+		modifier = {
+			add = -35
+			scope:recipient.primary_title = { oumma_l01_project_active_trigger = yes }
+			desc = oumma_l01_ai_rival_project
+		}
+	}
+}

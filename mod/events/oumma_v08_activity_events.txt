@@ -148,7 +148,7 @@ oumma_act.0001 = {
 	immediate = {
 		scope:activity.activity_location ?= { save_scope_as = oumma_khutba_province }
 		global_var:oumma_main_caliph ?= { save_scope_as = oumma_khutba_caliph }
-		global_var:oumma_v07_protector ?= { save_scope_as = oumma_khutba_protector }
+		oumma_l01_save_main_caliph_protector_effect = yes
 		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=khutba_sermon" debug_log_scopes = yes }
 	}
 	option = {
@@ -174,9 +174,16 @@ oumma_act.0001 = {
 		}
 		else_if = {
 			limit = { scope:activity = { has_activity_option = { category = oumma_khutba_name option = oumma_khutba_protector } } }
-			custom_tooltip = oumma_act.0001.tt_ulema_2
-			oumma_v07_change_ulema_effect = { VALUE = 2 }
-			global_var:oumma_v07_protector ?= { add_prestige = 50 }
+			if = {
+				limit = { oumma_l01_khutba_protector_current_trigger = yes }
+				custom_tooltip = oumma_act.0001.tt_ulema_2
+				oumma_v07_change_ulema_effect = { VALUE = 2 }
+				if = {
+					limit = { oumma_l01_enabled_trigger = yes }
+					scope:oumma_khutba_protector ?= { add_prestige = 50 }
+				}
+				else = { global_var:oumma_v07_protector ?= { add_prestige = 50 } }
+			}
 		}
 		else_if = {
 			limit = { scope:activity = { has_activity_option = { category = oumma_khutba_name option = oumma_khutba_self } } }

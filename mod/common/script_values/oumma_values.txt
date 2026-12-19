@@ -352,6 +352,10 @@ oumma_caliph_legitimacy_yearly_change = {
 		add = -2
 	}
 	if = {
+		limit = { oumma_l01_enabled_trigger = yes }
+		add = oumma_l01_recognitions_value
+	}
+	else_if = {
 		limit = { has_variable = oumma_recognitions }
 		add = var:oumma_recognitions
 	}
