@@ -326,6 +326,55 @@ for _so, _act in (("87", "Conseil de réconciliation"), ("50", "Caravane du hajj
                     "\tsort_order = %s\n\tai_check_interval = 60\n\tcooldown = { years = 5 }\n\n\tis_shown = {\n"
                     "\t\talways = no # 0.8.0 : remplacée par l'activité %s\n" % (_so, _act)))
 
+# 0.8.6 : le cycle démarre avant le lobby (tools/gen/v08/gen_rules.py) ; ici on applique les règles
+PATCHES.append(("common/scripted_effects/oumma_effects.txt",
+"""	if = {
+		limit = { has_game_rule = oumma_situation_on }
+		start_situation = {
+			type = oumma_situation
+			start_phase = oumma_phase_fragmentation
+		}
+""",
+"""	# 0.8.6 : le cycle existe déjà (on_game_start, oumma_v08_start_on_actions) ; on l'arrête si la règle le désactive
+	if = {
+		limit = { has_game_rule = oumma_situation_off }
+		situation:oumma_situation ?= { end_situation = yes }
+	}
+	if = {
+		limit = { has_game_rule = oumma_situation_on }
+		if = {
+			limit = { NOT = { exists = situation:oumma_situation } }
+			start_situation = {
+				type = oumma_situation
+				start_phase = oumma_phase_fragmentation
+			}
+		}
+		# 0.8.6 : luttes vanilla gardées par la règle : on les lance ici (elles ne démarrent plus dans l'histoire)
+		if = {
+			limit = { has_game_rule = oumma_struggles_kept }
+			situation:oumma_situation = { oumma_v06_struggle_rule_effect = yes }
+			if = {
+				limit = {
+					has_game_rule = struggle_iberia_toggle_on
+					has_dlc_feature = the_fate_of_iberia
+					current_year >= 718
+					NOT = { exists = struggle:iberian_struggle }
+				}
+				start_struggle = { struggle_type = iberian_struggle start_phase = struggle_iberia_phase_opportunity }
+			}
+			if = {
+				limit = {
+					has_game_rule = struggle_persia_toggle_on
+					has_fp3_dlc_trigger = yes
+					current_year >= 865
+					current_year < 970
+					NOT = { exists = struggle:persian_struggle }
+				}
+				start_struggle = { struggle_type = persian_struggle start_phase = struggle_persia_phase_unrest }
+			}
+		}
+"""))
+
 
 def _migrate():
     for rel, old, new in MIGRATIONS:

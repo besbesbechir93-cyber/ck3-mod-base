@@ -1,0 +1,15 @@
+﻿# Le Destin de l'Oumma 0.8.6 : le cycle démarre avant le choix du personnage (on_game_start).
+# Les règles ne sont pas encore choisies : oumma_game_start_effect (après le lobby) les applique.
+on_game_start = { on_actions = { oumma_v08_pre_lobby_start } }
+
+oumma_v08_pre_lobby_start = {
+	effect = {
+		if = {
+			limit = { NOT = { exists = situation:oumma_situation } }
+			start_situation = {
+				type = oumma_situation
+				start_phase = oumma_phase_fragmentation
+			}
+		}
+	}
+}
