@@ -283,15 +283,15 @@ def _members_window():
 			}}
 		}}''')
     return '''	# 0.8.5 : fenêtre des membres d'un mouvement, façon « Mouvements politiques » du cycle dynastique
-	window = {
+	widget = {
 		name = "oumma_members_window"
 		datacontext = "[SituationWindow.GetSelectedSubRegion]"
 		visible = "[GetVariableSystem.Exists( 'oumma_members' )]"
 		parentanchor = top|left
-		position = { -750 90 }
-		size = { 700 82% }
-		layer = middle
-		movable = yes
+		widgetanchor = top|right
+		position = { -10 90 }
+		size = { 700 820 }
+		alwaystransparent = no
 		using = Window_Background
 		using = Window_Decoration_Spike
 		vbox = {
@@ -415,6 +415,10 @@ def _migrate():
         t = raw.replace("\r\n", "\n")
         if old in t:
             t = t.replace(old, new)
+        if rel == "gui/window_oumma.gui" and "oumma_members_window" in t and "\twindow = {\n\t\tname = \"oumma_members_window\"" in t:
+            i = t.index("\t# 0.8.5 : fenêtre des membres")
+            k = t.rstrip().rfind("}")
+            t = t[:i] + t[k:]
         if rel == "gui/window_oumma.gui" and "oumma_members_window" not in t:
             k = t.rstrip().rfind("}")
             t = t[:k] + _members_window() + t[k:]
