@@ -1,0 +1,2475 @@
+{
+  "schema": "oumma-dar-trace/v1",
+  "snapshot": {
+    "commit": "123541c3d7974e7df8049ca59317d85c53ae7a10",
+    "baseline": "a67cf7bf8e7673493db014a4d48cd5cf94c23825",
+    "mod_tree": "7dd5eee629b3013eb5d3ad24a755e33ff7f51205",
+    "vanilla_tree": "82ef727c62c242a0efb427d20252bc8942c69069",
+    "vanilla_version": "1.21.2",
+    "mod_version": "0.8.7",
+    "installed_game_version": "unknown"
+  },
+  "coverage": {
+    "method": "Textual exact-name boundaries, full-line comments omitted; GUI/localization/generator occurrences are textual candidates, not necessarily calls. Scope selected from non-truncated mod tree; excluded files not proven free of references. All full source blobs listed here were hash-verified from GitHub at snapshot; title slice below is separately qualified.",
+    "files": {
+      "mod/common/activities/activity_types/oumma_v08_activities.txt": "11108956b16e9fd5c8852986610c2e3ecbdbdfa1",
+      "mod/common/casus_belli_types/oumma_v07_casus_belli.txt": "3f70b02ce912f98713b54bcf0fbdd3f4757cf7af",
+      "mod/common/casus_belli_types/zz_oumma_v06_bridge.txt": "abc836af781a87e678c0bf2e4a42497008d500a9",
+      "mod/common/character_interactions/oumma_v07_interactions.txt": "0f9254e118c8bd18c2d93bf62572c9d992550e20",
+      "mod/common/character_interactions/zz_oumma_v06_bridge.txt": "f00766259cb4fe3550cb2fda6110aa0631f2e740",
+      "mod/common/decisions/oumma_decisions.txt": "7cc9109bbbd0249f0adbe33f79df139e43066c70",
+      "mod/common/decisions/oumma_phase_decisions.txt": "6795e820721952e0bbc431112c62ea24e53375c8",
+      "mod/common/decisions/oumma_v06_ending_decisions.txt": "025fd6118322576d0e626a3774b469e8c988a891",
+      "mod/common/decisions/oumma_v07_debug_decisions.txt": "6ee258873c4510b88017652fb37b06141f297ee4",
+      "mod/common/decisions/oumma_v07_decisions.txt": "f784162d9ab04913681df932c0e4f3a7dcc9af74",
+      "mod/common/decisions/oumma_v08_selftest_decisions.txt": "41d5671c2fc4d2d3851e5ea0e61bce3ed9b6938a",
+      "mod/common/decisions/zz_oumma_v06_bridge.txt": "aaccfb9169bee37650531ae8be1af33e3c63e049",
+      "mod/common/modifiers/oumma_v07_modifiers.txt": "83b111f0db78cd82b0b8a860848a406f9e7c3fe1",
+      "mod/common/on_action/oumma_on_actions.txt": "17360b2d039aec72343ce6db7d62134777b512ab",
+      "mod/common/on_action/oumma_v06_bridge_on_actions.txt": "3b9dd64dcd39bf5704e2eb7ed200faadd4346150",
+      "mod/common/on_action/oumma_v06_c_on_actions.txt": "64cd76c2da3ffd2ed1209935d3f88b080079b3ab",
+      "mod/common/on_action/oumma_v06_d_on_actions.txt": "403651cf3d6e269b842fefb1c18d39f163144498",
+      "mod/common/on_action/oumma_v06_on_actions.txt": "c8253afc9178c59b6da287723fa5bb3557c92735",
+      "mod/common/on_action/oumma_v07_on_actions.txt": "b774d02ec5869126e17598386b99e5cc13139bf3",
+      "mod/common/on_action/oumma_v08_start_on_actions.txt": "5a0a9adfc83f036f903870e824ce3986196ef2d1",
+      "mod/common/script_values/oumma_catalyst_values.txt": "643e7ebd3d3c1ce48b76a981da155504f642e0ae",
+      "mod/common/script_values/oumma_indicator_values.txt": "b480f38a1c92de8028a5c60e432c9c6d99ff0aed",
+      "mod/common/script_values/oumma_link_values.txt": "2b1b109e81f149177c0f8a8ffa975649639bd939",
+      "mod/common/script_values/oumma_movement_values.txt": "fbb61ee15bdd58a0bf4eadad7a32957b96334648",
+      "mod/common/script_values/oumma_v07_values.txt": "7bb86c3957ccca4395454676961bca5e13474aa5",
+      "mod/common/script_values/oumma_values.txt": "354ab19fc38705333450473451848fa93c1c74d8",
+      "mod/common/scripted_effects/oumma_effects.txt": "af61224918fc04ae95b7958e47b68904fe79458b",
+      "mod/common/scripted_effects/oumma_front_effects.txt": "dfc2b26259ac44aef9a101a7b3660b34f71cccf2",
+      "mod/common/scripted_effects/oumma_movement_effects.txt": "ed40a66f8430814665690b6d119b4ad6d028041e",
+      "mod/common/scripted_effects/oumma_society_effects.txt": "ae25ffd76254997ea21bc1edb75059697316f156",
+      "mod/common/scripted_effects/oumma_v06_struggle_effects.txt": "c84d686a81ac713f8eb1bae5b42dccb7d7795a5f",
+      "mod/common/scripted_effects/oumma_v07_effects.txt": "4f27f5a43567e771e405d90bb932f2aea3d5c2f7",
+      "mod/common/scripted_effects/zz_oumma_v06_bridge.txt": "56bf976e2c99664d7e80dac41421f2cc2a778f40",
+      "mod/common/scripted_guis/oumma_scripted_guis.txt": "ee648d4e9078de826d586f957134075f790d2e30",
+      "mod/common/scripted_triggers/oumma_triggers.txt": "91e86cd0d718aac62c9e5ca762126141a826fa58",
+      "mod/common/scripted_triggers/oumma_v07_triggers.txt": "def8590a2c3c0f9d3215708ba4e3662de0ed646e",
+      "mod/common/scripted_triggers/oumma_v08_triggers.txt": "f00026557dc5a5f78510bd49c5e18619f0549f51",
+      "mod/common/scripted_triggers/zz_oumma_v06_bridge.txt": "9e6ad1c08cb9e1ccc37f000290b6dd7008719750",
+      "mod/common/situation/catalysts/oumma_catalysts.txt": "3ee8f517dcf7a9c2435a7e1020ac9b3b9c65f5a3",
+      "mod/common/situation/situations/oumma_situation.txt": "dc4ca03d6a79f007047dad94ac823274a76dcaf1",
+      "mod/descriptor.mod": "e0037c858874920685ae0670512df5ed3a032861",
+      "mod/events/oumma_mechanics_events.txt": "59c80360687373264e6618e1ce6607450e68d05b",
+      "mod/events/oumma_test_events.txt": "87e600940ced60f43fee2e7dcf9b9210ded47cf0",
+      "mod/events/oumma_v07_caliph_events.txt": "40c7a65ce35964d0068a5bf30083f6ac24870719",
+      "mod/events/oumma_v07_mamluk_events.txt": "a76ec76df11975b3c1b6c3bbbc55be0de0abc7dd",
+      "mod/events/oumma_v08_activity_events.txt": "f729d2518d8d92d84ee8d20b3a4f55840cb833f2",
+      "mod/events/oumma_v08_selftest_events.txt": "deb1e20421d8e578c5466f929c5deaa4b1c69df5",
+      "mod/gui/window_oumma.gui": "fd968aa9d8bc43d673f9e71c576622d5422f47ab",
+      "mod/localization/english/oumma_l_english.yml": "cd5fe559485bec26ee2df0ee765064c49b821efa",
+      "mod/localization/english/oumma_v07_l_english.yml": "32adae544e3a4320e111d5c4c2bba2f6aefbc746",
+      "mod/localization/french/oumma_l_french.yml": "c01eb77426c905a843dfafc7c071bad4a6698183",
+      "mod/localization/french/oumma_v07_l_french.yml": "490d56378e93c12c82e160e9c4233af96e37d6b2",
+      "base/.ck3-version.json": "57d691b6913e90130164bca71dbabc9121f0fb96",
+      "base/game/common/character_interactions/_character_interactions.info": "4f6c2ff0dfce62c5bd8e2d831435242736ab5765",
+      "base/game/common/character_interactions/00_alliance.txt": "c517c6f43626487a97725e5323f3f13b0dc7d398",
+      "base/game/common/character_interactions/00_fp3_interactions.txt": "b29828797b0d712c3cae789e6a07d33d5160894e",
+      "base/game/common/decisions/80_major_decisions_middle_east.txt": "119d02ba77ad7002873873724edf42c096d416f2",
+      "base/game/common/scripted_effects/00_major_decisions_scripted_effects_3.txt": "dded71206da1aef73ff39bca131fdb189f0e9d74",
+      "base/game/events/decisions_events/middle_east_decisions_events.txt": "22bb5b9a2ae833bc81f37bc20d67a733e6b8a40a",
+      "base/game/common/on_action/death.txt": "5a20f207f7bece66c4cd59a0ae72c901e17bd07b",
+      "base/game/common/on_action/title_on_actions.txt": "391c76243fe7ff760758c55e20ba8d96a16c6523",
+      "base/game/common/on_action/religion_on_actions.txt": "93a2e798e8c3324440818a06864cd7cc393f5474",
+      "base/game/common/on_action/yearly_on_actions.txt": "ec24049a41c1ce612ef946523615392a128d85ee",
+      "tools/gen/v07/gen_v07.py": "d8545cf8007a2fe2dadf54842c0dfa6f91d9543e",
+      "tools/gen/FROZEN.md": "f9dbfe8fa35c812fbb2de10278e045e6d4c3358c",
+      "tests/campagne-1-interface.md": "bd973e6992cdf6c596b4388fc0aa8a5f7f406887",
+      "tests/campagne-2-observateur.md": "84cc80db07b6090d0393b85890e6f532e7dd7594"
+    },
+    "partial_sources": {
+      "base/game/common/landed_titles/00_landed_titles.txt": {
+        "blob": "8bad01ecbccdf7fc453a2ca7a548e753c3508b08",
+        "fetched_lines": "1–350",
+        "relevant_lines": "61–79",
+        "full_blob_rehash": false
+      }
+    }
+  },
+  "resources": {
+    "ck3_vanilla_dev_skills": "2.195.0",
+    "engine_export": {
+      "version": "1.21.0",
+      "build": "a6e41a03e89247a71403a70c9e28c80bdbdc9212"
+    },
+    "toolkit": {
+      "repository": "JDeffner/paradox-modding-toolkit",
+      "revision": "81e6b0694f91116b044299513ffbd25bf5ed2a33",
+      "version": "0.6.0",
+      "schema_blob": "64cbd33661e38ecdd36635c8f8e3951b85d22dc5",
+      "fork_same_revision": true,
+      "native_lsp": "not_run"
+    },
+    "pmt": {
+      "repository": "flogi1/Paradox-Modding-Tool",
+      "revision": "8eab5204555b08f6624ec4913ac3e8817bac2bed",
+      "version": "1.0.2",
+      "profile_blob": "293f5efecfc4e31ba7718cb8584ab3fd8f277367",
+      "native": "not_run"
+    },
+    "cwtools": {
+      "repository": "cwtools/cwtools-ck3-config",
+      "revision": "27db56f995af6b73baebae43e04d044f1a0a0bbe",
+      "character_interactions_blob": "8d0c31f5833ac3feaf658bf0aac1ce23307b7cdb",
+      "on_actions_blob": "3a4d73b6458549639676ed6808fb3f127b083287",
+      "native": "not_run"
+    },
+    "elements": {
+      "repository": "besbesbechir93-cyber/bibliotheque-ck3-elements",
+      "revision": "2ee968f8d5738b47e172e8f780c313fd89b8d292",
+      "indexer_blob": "efa03a49b007ce114377359fa079eec2e20748f8",
+      "composer_blob": "6007ce60a688e3c33613cc3926878b559849053f",
+      "init_blob": "91b6dbfe29cad176f857b79e51023a2ebc5b4f76",
+      "status": "STATIC_PARTIAL_NOT_GAME_VALIDATED",
+      "summary": {
+        "nodes": 1964,
+        "edges": 4582,
+        "unresolved": 305,
+        "warnings": 1498,
+        "dynamic_references": 480
+      },
+      "limitations": "Selected mod tree only, unresolved and warnings are candidates, no game validation."
+    }
+  },
+  "validation": {
+    "source_blobs_verified": 72,
+    "source_blob_mismatches": 0,
+    "symbol_check": {
+      "export": "1.21.0",
+      "checked": 26,
+      "unknown": 0,
+      "vanilla_supplied": false,
+      "mod_supplied": false
+    },
+    "api_scope": {
+      "target": "1.21.2",
+      "export": "1.21.0",
+      "exit_code": 1,
+      "version_status": "historical_export_only",
+      "target_compatibility": "not_established",
+      "results": {
+        "pay_short_term_gold": "documented_scope_match",
+        "add_character_modifier": "documented_scope_match",
+        "remove_character_modifier": "documented_scope_match",
+        "add_character_flag": "documented_scope_match",
+        "add_opinion": "documented_scope_match",
+        "create_alliance": "documented_scope_match",
+        "is_alive": "documented_scope_match",
+        "is_landed": "documented_scope_match",
+        "is_independent_ruler": "documented_scope_match",
+        "is_at_war_with": "documented_scope_match",
+        "is_allied_to": "documented_scope_match",
+        "faith_hostility_level": "documented_scope_match",
+        "set_variable": "metadata_incomplete",
+        "remove_variable": "metadata_incomplete"
+      }
+    },
+    "check_mod": "not_run_no_changed_mod_and_incomplete_checkout",
+    "check_refs": "not_run_no_changed_mod_and_incomplete_checkout",
+    "runtime": "not_run",
+    "tiger": "not_run",
+    "functional_review": {
+      "id": "POL-02/DAR-01-L01",
+      "documentation": "complete_for_review",
+      "missing": [],
+      "errors": [],
+      "engine_verification": "not_performed",
+      "limitation": "Contrôle de structure et de liens déclarés seulement ; preuves, sources et CK3 non authentifiés."
+    }
+  },
+  "text_occurrences": {
+    "h_dar_al_islam": {
+      "mod/common/script_values/oumma_values.txt": [
+        116
+      ],
+      "mod/common/scripted_triggers/oumma_triggers.txt": [
+        13
+      ],
+      "mod/common/situation/situations/oumma_situation.txt": [
+        250
+      ],
+      "base/game/common/scripted_effects/00_major_decisions_scripted_effects_3.txt": [
+        1113,
+        1149,
+        1186,
+        1201
+      ],
+      "base/game/events/decisions_events/middle_east_decisions_events.txt": [
+        1606,
+        1670
+      ]
+    },
+    "created_dar_al_islam": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        203
+      ],
+      "mod/common/scripted_effects/oumma_effects.txt": [
+        377
+      ],
+      "base/game/common/decisions/80_major_decisions_middle_east.txt": [
+        908
+      ],
+      "base/game/common/scripted_effects/00_major_decisions_scripted_effects_3.txt": [
+        1205
+      ]
+    },
+    "create_dar_al_islam_effect": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        247
+      ],
+      "base/game/common/decisions/80_major_decisions_middle_east.txt": [
+        947
+      ],
+      "base/game/common/scripted_effects/00_major_decisions_scripted_effects_3.txt": [
+        1109
+      ],
+      "base/game/events/decisions_events/middle_east_decisions_events.txt": [
+        1555
+      ]
+    },
+    "oumma_found_dar_al_islam_unity_decision": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        184
+      ],
+      "mod/common/situation/situations/oumma_situation.txt": [
+        1501
+      ],
+      "mod/localization/english/oumma_l_english.yml": [
+        562
+      ],
+      "mod/localization/french/oumma_l_french.yml": [
+        562
+      ]
+    },
+    "oumma_main_caliph": {
+      "mod/common/activities/activity_types/oumma_v08_activities.txt": [
+        715,
+        716
+      ],
+      "mod/common/casus_belli_types/oumma_v07_casus_belli.txt": [
+        18,
+        22,
+        25
+      ],
+      "mod/common/character_interactions/oumma_v07_interactions.txt": [
+        30,
+        57,
+        92
+      ],
+      "mod/common/decisions/oumma_decisions.txt": [
+        307,
+        308,
+        312,
+        316,
+        332
+      ],
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        23,
+        27,
+        35,
+        77,
+        100,
+        167,
+        196,
+        355,
+        360,
+        367,
+        368
+      ],
+      "mod/common/script_values/oumma_indicator_values.txt": [
+        102,
+        103
+      ],
+      "mod/common/scripted_effects/oumma_effects.txt": [
+        537,
+        541,
+        545,
+        548,
+        549,
+        561
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        64,
+        65,
+        67,
+        100
+      ],
+      "mod/common/scripted_triggers/oumma_v07_triggers.txt": [
+        13,
+        14
+      ],
+      "mod/events/oumma_v08_activity_events.txt": [
+        150,
+        168
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        51,
+        52,
+        54,
+        64,
+        66
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        241,
+        242,
+        259,
+        260,
+        262,
+        295,
+        369,
+        383,
+        387,
+        443,
+        513,
+        549,
+        619,
+        623,
+        626,
+        2090,
+        2117,
+        2152,
+        2302,
+        2307,
+        2314,
+        2315
+      ]
+    },
+    "oumma_caliph_legitimacy": {
+      "mod/common/on_action/oumma_on_actions.txt": [
+        84,
+        85
+      ],
+      "mod/common/script_values/oumma_indicator_values.txt": [
+        97,
+        98
+      ],
+      "mod/common/script_values/oumma_values.txt": [
+        185,
+        187,
+        313,
+        316,
+        317,
+        426,
+        427
+      ],
+      "mod/common/scripted_effects/oumma_effects.txt": [
+        42,
+        93,
+        551,
+        552,
+        554,
+        555,
+        560,
+        563,
+        568,
+        572
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        65,
+        68,
+        69,
+        70,
+        74,
+        75,
+        76
+      ],
+      "mod/events/oumma_mechanics_events.txt": [
+        172,
+        173,
+        182,
+        183
+      ],
+      "mod/events/oumma_test_events.txt": [
+        3120,
+        3121,
+        3122,
+        3123,
+        3124,
+        3125,
+        3126,
+        3127,
+        3128,
+        3129,
+        3130
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        67,
+        76
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        260,
+        263,
+        264,
+        265,
+        269,
+        270,
+        271
+      ]
+    },
+    "oumma_recognitions": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        319,
+        320,
+        322
+      ],
+      "mod/common/script_values/oumma_values.txt": [
+        352,
+        353
+      ],
+      "mod/common/scripted_effects/oumma_effects.txt": [
+        557,
+        558
+      ]
+    },
+    "oumma_recognize_caliph_decision": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        297
+      ],
+      "mod/localization/english/oumma_l_english.yml": [
+        747
+      ],
+      "mod/localization/french/oumma_l_french.yml": [
+        747
+      ]
+    },
+    "oumma_recognized_caliph_modifier": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        325
+      ],
+      "mod/localization/english/oumma_l_english.yml": [
+        751
+      ],
+      "mod/localization/french/oumma_l_french.yml": [
+        751
+      ]
+    },
+    "oumma_v07_caliph_exists_trigger": {
+      "mod/common/character_interactions/oumma_v07_interactions.txt": [
+        18
+      ],
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        11,
+        65,
+        135,
+        333
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        97
+      ],
+      "mod/common/scripted_triggers/oumma_v07_triggers.txt": [
+        12
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        240,
+        292,
+        2078,
+        2280
+      ]
+    },
+    "oumma_is_caliph_trigger": {
+      "mod/common/activities/activity_types/oumma_v08_activities.txt": [
+        37
+      ],
+      "mod/common/casus_belli_types/oumma_v07_casus_belli.txt": [
+        14
+      ],
+      "mod/common/character_interactions/oumma_v07_interactions.txt": [
+        194
+      ],
+      "mod/common/decisions/oumma_decisions.txt": [
+        306
+      ],
+      "mod/common/decisions/oumma_v06_ending_decisions.txt": [
+        14,
+        61
+      ],
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        9,
+        63,
+        133,
+        332
+      ],
+      "mod/common/on_action/oumma_on_actions.txt": [
+        79
+      ],
+      "mod/common/scripted_effects/oumma_movement_effects.txt": [
+        178,
+        179
+      ],
+      "mod/common/scripted_effects/oumma_v06_struggle_effects.txt": [
+        37,
+        40
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        114
+      ],
+      "mod/common/scripted_triggers/oumma_triggers.txt": [
+        8
+      ],
+      "mod/common/situation/situations/oumma_situation.txt": [
+        257
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        52,
+        54,
+        64,
+        76
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        309,
+        615,
+        2254,
+        2279
+      ]
+    },
+    "oumma_v07_seek_investiture_decision": {
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        2
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        52,
+        53
+      ],
+      "mod/localization/english/oumma_v07_l_english.yml": [
+        13
+      ],
+      "mod/localization/french/oumma_v07_l_french.yml": [
+        13
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        371
+      ]
+    },
+    "oumma_v07_invested_modifier": {
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        13,
+        37,
+        93,
+        94
+      ],
+      "mod/common/modifiers/oumma_v07_modifiers.txt": [
+        19
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        53
+      ],
+      "mod/localization/english/oumma_v07_l_english.yml": [
+        41
+      ],
+      "mod/localization/french/oumma_v07_l_french.yml": [
+        41
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        377,
+        389,
+        436,
+        437,
+        566
+      ]
+    },
+    "oumma_v07_investiture_gold": {
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        16,
+        36
+      ],
+      "mod/common/script_values/oumma_v07_values.txt": [
+        49
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        235,
+        380,
+        388
+      ]
+    },
+    "oumma_v07_become_protector_decision": {
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        56
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        54,
+        55
+      ],
+      "mod/localization/english/oumma_v07_l_english.yml": [
+        18
+      ],
+      "mod/localization/french/oumma_v07_l_french.yml": [
+        18
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        416
+      ]
+    },
+    "oumma_v07_renounce_protector_decision": {
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        112
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        55,
+        56
+      ],
+      "mod/localization/english/oumma_v07_l_english.yml": [
+        23
+      ],
+      "mod/localization/french/oumma_v07_l_french.yml": [
+        23
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        464
+      ]
+    },
+    "oumma_v07_protector": {
+      "mod/common/activities/activity_types/oumma_v08_activities.txt": [
+        723,
+        726
+      ],
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        67,
+        90,
+        121
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        89,
+        90,
+        92,
+        96,
+        98,
+        106,
+        111
+      ],
+      "mod/common/scripted_triggers/oumma_v07_triggers.txt": [
+        18,
+        19
+      ],
+      "mod/events/oumma_v08_activity_events.txt": [
+        151,
+        179
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        55
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        246,
+        247,
+        284,
+        285,
+        287,
+        291,
+        293,
+        301,
+        306,
+        422,
+        433,
+        472
+      ]
+    },
+    "oumma_v07_is_protector_trigger": {
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        117,
+        138
+      ],
+      "mod/common/scripted_triggers/oumma_v07_triggers.txt": [
+        17
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        245,
+        468,
+        488
+      ]
+    },
+    "oumma_v07_caliph_protector_modifier": {
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        91,
+        120
+      ],
+      "mod/common/modifiers/oumma_v07_modifiers.txt": [
+        25
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        107
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        56
+      ],
+      "mod/localization/english/oumma_v07_l_english.yml": [
+        43
+      ],
+      "mod/localization/french/oumma_v07_l_french.yml": [
+        43
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        302,
+        434,
+        471,
+        569
+      ]
+    },
+    "oumma_v07_protector_prestige": {
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        70,
+        88
+      ],
+      "mod/common/script_values/oumma_v07_values.txt": [
+        50
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        236,
+        425,
+        431
+      ]
+    },
+    "oumma_v07_caliphate_yearly_effect": {
+      "mod/common/decisions/oumma_v07_debug_decisions.txt": [
+        127
+      ],
+      "mod/common/on_action/oumma_v07_on_actions.txt": [
+        97
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        86
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        281,
+        2358
+      ]
+    },
+    "oumma_caliph_yearly_effect": {
+      "mod/common/on_action/oumma_on_actions.txt": [
+        42
+      ],
+      "mod/common/scripted_effects/oumma_effects.txt": [
+        534
+      ]
+    },
+    "oumma_v07_change_legitimacy_effect": {
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        42,
+        96,
+        155
+      ],
+      "mod/common/scripted_effects/oumma_v06_struggle_effects.txt": [
+        128
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        61,
+        150,
+        162
+      ],
+      "mod/events/oumma_v08_activity_events.txt": [
+        166,
+        185
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        256,
+        345,
+        357,
+        394,
+        439,
+        501
+      ]
+    },
+    "oumma_v07_proclaim_anticaliph_decision": {
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        126
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        64,
+        65
+      ],
+      "mod/localization/english/oumma_v07_l_english.yml": [
+        27
+      ],
+      "mod/localization/french/oumma_v07_l_french.yml": [
+        27
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        481
+      ]
+    },
+    "oumma_v07_anticaliph": {
+      "mod/common/activities/activity_types/oumma_v08_activities.txt": [
+        730
+      ],
+      "mod/common/casus_belli_types/oumma_v07_casus_belli.txt": [
+        13,
+        21,
+        26,
+        33,
+        34
+      ],
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        137,
+        153,
+        188
+      ],
+      "mod/common/script_values/oumma_v07_values.txt": [
+        28
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        81,
+        114,
+        122,
+        156
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        65,
+        66
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        90,
+        276,
+        309,
+        317,
+        351,
+        487,
+        499,
+        541,
+        614,
+        622,
+        627,
+        634,
+        635
+      ]
+    },
+    "oumma_v07_legitimacy_war": {
+      "mod/common/casus_belli_types/oumma_v07_casus_belli.txt": [
+        4
+      ],
+      "mod/events/oumma_v08_selftest_events.txt": [
+        66,
+        75
+      ],
+      "mod/localization/english/oumma_v07_l_english.yml": [
+        56,
+        58,
+        59
+      ],
+      "mod/localization/french/oumma_v07_l_french.yml": [
+        56,
+        58,
+        59
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        605,
+        684,
+        686,
+        687
+      ]
+    },
+    "oumma_v07_legitimacy_war_end_effect": {
+      "mod/common/casus_belli_types/oumma_v07_casus_belli.txt": [
+        55,
+        66
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        120
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        315,
+        656,
+        667
+      ]
+    },
+    "oumma_v07_change_allegiance_interaction": {
+      "mod/common/character_interactions/oumma_v07_interactions.txt": [
+        5
+      ],
+      "mod/localization/english/oumma_v07_l_english.yml": [
+        221
+      ],
+      "mod/localization/french/oumma_v07_l_french.yml": [
+        221
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        2065,
+        2259
+      ]
+    },
+    "oumma_v07_become_supporter_effect": {
+      "mod/common/character_interactions/oumma_v07_interactions.txt": [
+        157
+      ],
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        354
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        820
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        2018,
+        2217,
+        2301
+      ]
+    },
+    "oumma_v07_become_detractor_effect": {
+      "mod/common/character_interactions/oumma_v07_interactions.txt": [
+        154
+      ],
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        359
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        828
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        2026,
+        2214,
+        2306
+      ]
+    },
+    "oumma_hegemon_check_effect": {
+      "mod/common/scripted_effects/oumma_effects.txt": [
+        240,
+        374
+      ]
+    },
+    "oumma_hegemon_lost_done": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        277
+      ],
+      "mod/common/scripted_effects/oumma_effects.txt": [
+        378,
+        384,
+        396,
+        400
+      ]
+    },
+    "oumma_unity_target": {
+      "mod/common/script_values/oumma_values.txt": [
+        175,
+        211
+      ]
+    },
+    "oumma_front_banner_share": {
+      "mod/common/script_values/oumma_values.txt": [
+        107
+      ],
+      "mod/common/scripted_effects/oumma_effects.txt": [
+        143,
+        254
+      ],
+      "mod/common/scripted_effects/oumma_movement_effects.txt": [
+        443
+      ]
+    },
+    "oumma_display_caliph_legitimacy": {
+      "mod/common/script_values/oumma_values.txt": [
+        423
+      ],
+      "mod/localization/english/oumma_l_english.yml": [
+        31,
+        322,
+        372,
+        923,
+        1132
+      ],
+      "mod/localization/french/oumma_l_french.yml": [
+        31,
+        322,
+        372,
+        923,
+        1132
+      ]
+    },
+    "oumma_is_patron_of_sub_region_trigger": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        143,
+        164,
+        234
+      ],
+      "mod/common/script_values/oumma_indicator_values.txt": [
+        188
+      ],
+      "mod/common/scripted_triggers/oumma_triggers.txt": [
+        22
+      ],
+      "mod/common/situation/situations/oumma_situation.txt": [
+        290
+      ],
+      "mod/events/oumma_v08_activity_events.txt": [
+        99
+      ]
+    },
+    "oumma_patron_front": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        78,
+        110
+      ],
+      "mod/common/scripted_effects/oumma_effects.txt": [
+        515,
+        522,
+        523
+      ],
+      "mod/common/scripted_triggers/oumma_triggers.txt": [
+        23,
+        26
+      ],
+      "mod/events/oumma_test_events.txt": [
+        3255,
+        3259
+      ]
+    },
+    "oumma_protector_modifier": {
+      "mod/common/scripted_effects/oumma_effects.txt": [
+        516,
+        524
+      ],
+      "mod/localization/english/oumma_l_english.yml": [
+        743
+      ],
+      "mod/localization/french/oumma_l_french.yml": [
+        743
+      ]
+    },
+    "fp3_struggle_supporter": {
+      "mod/common/activities/activity_types/oumma_v08_activities.txt": [
+        719
+      ],
+      "mod/common/character_interactions/oumma_v07_interactions.txt": [
+        22,
+        38,
+        39,
+        56,
+        76,
+        83,
+        104,
+        187
+      ],
+      "mod/common/character_interactions/zz_oumma_v06_bridge.txt": [
+        988,
+        1179,
+        1934,
+        11171,
+        11275,
+        11724
+      ],
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        367
+      ],
+      "mod/common/scripted_effects/oumma_movement_effects.txt": [
+        181
+      ],
+      "mod/common/scripted_effects/oumma_v06_struggle_effects.txt": [
+        27,
+        49,
+        58,
+        83,
+        97,
+        105
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        825,
+        830,
+        831
+      ],
+      "base/game/common/character_interactions/00_fp3_interactions.txt": [
+        28,
+        219,
+        977,
+        1629,
+        1661,
+        1678,
+        1682,
+        1689,
+        1694,
+        1711,
+        1783,
+        1791,
+        1828,
+        1925,
+        1926,
+        1957,
+        2078,
+        2156,
+        2168
+      ],
+      "base/game/common/on_action/death.txt": [
+        975,
+        1073,
+        1078,
+        1086
+      ],
+      "base/game/common/on_action/title_on_actions.txt": [
+        2483,
+        2489
+      ],
+      "base/game/common/on_action/religion_on_actions.txt": [
+        1093,
+        1135
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        2023,
+        2028,
+        2029,
+        2082,
+        2098,
+        2099,
+        2116,
+        2136,
+        2143,
+        2164,
+        2247,
+        2314
+      ]
+    },
+    "fp3_struggle_detractor": {
+      "mod/common/activities/activity_types/oumma_v08_activities.txt": [
+        737
+      ],
+      "mod/common/character_interactions/oumma_v07_interactions.txt": [
+        23,
+        34,
+        35,
+        77,
+        82,
+        96,
+        110,
+        153,
+        188
+      ],
+      "mod/common/character_interactions/zz_oumma_v06_bridge.txt": [
+        1180,
+        1318,
+        1329,
+        11181,
+        11265,
+        11699,
+        15729,
+        16803
+      ],
+      "mod/common/decisions/oumma_v07_decisions.txt": [
+        339,
+        352,
+        368
+      ],
+      "mod/common/scripted_effects/oumma_movement_effects.txt": [
+        192
+      ],
+      "mod/common/scripted_effects/oumma_v06_struggle_effects.txt": [
+        28,
+        59,
+        62,
+        84,
+        98,
+        104
+      ],
+      "mod/common/scripted_effects/oumma_v07_effects.txt": [
+        822,
+        823,
+        833
+      ],
+      "base/game/common/character_interactions/00_fp3_interactions.txt": [
+        220,
+        361,
+        372,
+        1636,
+        1660,
+        1677,
+        1683,
+        1688,
+        1693,
+        1729,
+        1784,
+        1790,
+        1836,
+        1923,
+        1928,
+        1954,
+        1955,
+        2004,
+        2069,
+        2158,
+        2166
+      ],
+      "base/game/common/on_action/death.txt": [
+        992,
+        1079,
+        1087,
+        1094
+      ],
+      "base/game/common/on_action/title_on_actions.txt": [
+        2486,
+        2487
+      ],
+      "base/game/common/on_action/religion_on_actions.txt": [
+        1081,
+        1094,
+        1153
+      ],
+      "tools/gen/v07/gen_v07.py": [
+        2020,
+        2021,
+        2031,
+        2083,
+        2094,
+        2095,
+        2137,
+        2142,
+        2156,
+        2170,
+        2213,
+        2248,
+        2286,
+        2299,
+        2315
+      ]
+    },
+    "middle_east_decisions.1100": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        264
+      ],
+      "base/game/common/decisions/80_major_decisions_middle_east.txt": [
+        971
+      ],
+      "base/game/events/decisions_events/middle_east_decisions_events.txt": [
+        1525
+      ]
+    },
+    "middle_east_decisions.1101": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        270
+      ],
+      "base/game/common/decisions/80_major_decisions_middle_east.txt": [
+        977
+      ],
+      "base/game/events/decisions_events/middle_east_decisions_events.txt": [
+        1564
+      ]
+    },
+    "middle_east_decisions.1102": {
+      "mod/common/decisions/oumma_decisions.txt": [
+        275
+      ],
+      "base/game/common/decisions/80_major_decisions_middle_east.txt": [
+        982
+      ],
+      "base/game/events/decisions_events/middle_east_decisions_events.txt": [
+        1634
+      ]
+    }
+  },
+  "elements_edges_selected": [
+    {
+      "source": "activity:activity_oumma_majlis",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/activities/activity_types/oumma_v08_activities.txt",
+        "line": 37
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_found_dar_al_islam_unity_decision",
+      "target": "file:gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds",
+      "relation": "uses_asset",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 185
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "decision:oumma_found_dar_al_islam_unity_decision",
+      "target": "localization:oumma_dar_al_islam_fronts_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 222
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_found_dar_al_islam_unity_decision",
+      "target": "localization:oumma_dar_al_islam_rayonnement_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 218
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_found_dar_al_islam_unity_decision",
+      "target": "localization:oumma_dar_al_islam_united_years_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 213
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_found_dar_al_islam_unity_decision",
+      "target": "scripted_trigger:oumma_muslim_ruler_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 200
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_found_dar_al_islam_unity_decision",
+      "target": "scripted_trigger:oumma_situation_active_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 199
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_found_dar_al_islam_unity_decision",
+      "target": "scripted_trigger:oumma_united_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 214
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_recognize_caliph_decision",
+      "target": "file:gfx/interface/illustrations/decisions/decision_dynasty_house.dds",
+      "relation": "uses_asset",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 298
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "decision:oumma_recognize_caliph_decision",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 306
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_recognize_caliph_decision",
+      "target": "scripted_trigger:oumma_is_muslim_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 312
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_recognize_caliph_decision",
+      "target": "scripted_trigger:oumma_muslim_ruler_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 305
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v06_ending_assertion_decision",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v06_ending_decisions.txt",
+        "line": 61
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v06_ending_foundation_decision",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v06_ending_decisions.txt",
+        "line": 14
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_become_protector_decision",
+      "target": "file:gfx/interface/illustrations/decisions/decision_realm.dds",
+      "relation": "uses_asset",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 57
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "decision:oumma_v07_become_protector_decision",
+      "target": "localization:oumma_v07_become_protector_decision_effect_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 97
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_become_protector_decision",
+      "target": "localization:oumma_v07_not_at_war_caliph_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 76
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_become_protector_decision",
+      "target": "localization:oumma_v07_same_faith_caliph_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 72
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_become_protector_decision",
+      "target": "localization:oumma_v07_stronger_than_caliph_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 80
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_become_protector_decision",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 63
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_become_protector_decision",
+      "target": "scripted_trigger:oumma_muslim_ruler_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 62
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_become_protector_decision",
+      "target": "scripted_trigger:oumma_test_log_on_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 101
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_become_protector_decision",
+      "target": "scripted_trigger:oumma_v07_caliph_exists_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 65
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_change_own_allegiance_decision",
+      "target": "scripted_effect:oumma_v07_become_detractor_effect",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 359
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_change_own_allegiance_decision",
+      "target": "scripted_effect:oumma_v07_become_supporter_effect",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 354
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_change_own_allegiance_decision",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 332
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_change_own_allegiance_decision",
+      "target": "scripted_trigger:oumma_v07_caliph_exists_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 333
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_proclaim_anticaliph_decision",
+      "target": "file:gfx/interface/illustrations/decisions/decision_major_religion.dds",
+      "relation": "uses_asset",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 127
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "decision:oumma_v07_proclaim_anticaliph_decision",
+      "target": "localization:oumma_v07_anticaliph_phase_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 143
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_proclaim_anticaliph_decision",
+      "target": "localization:oumma_v07_proclaim_anticaliph_decision_effect_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 165
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_proclaim_anticaliph_decision",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 133
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_proclaim_anticaliph_decision",
+      "target": "scripted_trigger:oumma_muslim_ruler_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 132
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_proclaim_anticaliph_decision",
+      "target": "scripted_trigger:oumma_test_log_on_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 171
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_proclaim_anticaliph_decision",
+      "target": "scripted_trigger:oumma_v07_caliph_exists_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 135
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_proclaim_anticaliph_decision",
+      "target": "scripted_trigger:oumma_v07_is_protector_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 138
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_renounce_protector_decision",
+      "target": "file:gfx/interface/illustrations/decisions/decision_realm.dds",
+      "relation": "uses_asset",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 113
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "decision:oumma_v07_renounce_protector_decision",
+      "target": "scripted_trigger:oumma_v07_is_protector_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 117
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_seek_investiture_decision",
+      "target": "file:gfx/interface/illustrations/decisions/decision_dynasty_house.dds",
+      "relation": "uses_asset",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 3
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "decision:oumma_v07_seek_investiture_decision",
+      "target": "localization:oumma_v07_caliph_opinion_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 26
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_seek_investiture_decision",
+      "target": "localization:oumma_v07_not_at_war_caliph_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 22
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_seek_investiture_decision",
+      "target": "localization:oumma_v07_same_faith_caliph_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 18
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_seek_investiture_decision",
+      "target": "localization:oumma_v07_seek_investiture_decision_effect_tt",
+      "relation": "localizes",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 44
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_seek_investiture_decision",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 9
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_seek_investiture_decision",
+      "target": "scripted_trigger:oumma_muslim_ruler_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 8
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_seek_investiture_decision",
+      "target": "scripted_trigger:oumma_test_log_on_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 45
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v07_seek_investiture_decision",
+      "target": "scripted_trigger:oumma_v07_caliph_exists_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 11
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "decision:oumma_v08_debug_yearly_now_decision",
+      "target": "scripted_effect:oumma_v07_caliphate_yearly_effect",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_debug_decisions.txt",
+        "line": 127
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "file:common/casus_belli_types/oumma_v07_casus_belli.txt",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/casus_belli_types/oumma_v07_casus_belli.txt",
+        "line": 14
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "file:common/character_interactions/oumma_v07_interactions.txt",
+      "target": "scripted_effect:oumma_v07_become_detractor_effect",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/character_interactions/oumma_v07_interactions.txt",
+        "line": 154
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "file:common/character_interactions/oumma_v07_interactions.txt",
+      "target": "scripted_effect:oumma_v07_become_supporter_effect",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/character_interactions/oumma_v07_interactions.txt",
+        "line": 157
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "file:common/character_interactions/oumma_v07_interactions.txt",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/character_interactions/oumma_v07_interactions.txt",
+        "line": 194
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "file:common/character_interactions/oumma_v07_interactions.txt",
+      "target": "scripted_trigger:oumma_v07_caliph_exists_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/character_interactions/oumma_v07_interactions.txt",
+        "line": 18
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "file:common/decisions/oumma_decisions.txt",
+      "target": "decision:oumma_found_dar_al_islam_unity_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 184
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/decisions/oumma_decisions.txt",
+      "target": "decision:oumma_recognize_caliph_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/decisions/oumma_decisions.txt",
+        "line": 297
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/decisions/oumma_v07_decisions.txt",
+      "target": "decision:oumma_v07_become_protector_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 56
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/decisions/oumma_v07_decisions.txt",
+      "target": "decision:oumma_v07_proclaim_anticaliph_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 126
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/decisions/oumma_v07_decisions.txt",
+      "target": "decision:oumma_v07_renounce_protector_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 112
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/decisions/oumma_v07_decisions.txt",
+      "target": "decision:oumma_v07_seek_investiture_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/decisions/oumma_v07_decisions.txt",
+        "line": 2
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/modifiers/oumma_v07_modifiers.txt",
+      "target": "modifier:oumma_v07_caliph_protector_modifier",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/modifiers/oumma_v07_modifiers.txt",
+        "line": 25
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/modifiers/oumma_v07_modifiers.txt",
+      "target": "modifier:oumma_v07_invested_modifier",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/modifiers/oumma_v07_modifiers.txt",
+        "line": 19
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/script_values/oumma_values.txt",
+      "target": "script_value:oumma_caliph_legitimacy",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/script_values/oumma_values.txt",
+        "line": 313
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/script_values/oumma_values.txt",
+      "target": "script_value:oumma_display_caliph_legitimacy",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/script_values/oumma_values.txt",
+        "line": 423
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/script_values/oumma_values.txt",
+      "target": "script_value:oumma_front_banner_share",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/script_values/oumma_values.txt",
+        "line": 107
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/script_values/oumma_values.txt",
+      "target": "script_value:oumma_unity_target",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/script_values/oumma_values.txt",
+        "line": 175
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/scripted_effects/oumma_effects.txt",
+      "target": "scripted_effect:oumma_caliph_yearly_effect",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_effects.txt",
+        "line": 534
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/scripted_effects/oumma_effects.txt",
+      "target": "scripted_effect:oumma_hegemon_check_effect",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_effects.txt",
+        "line": 374
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/scripted_effects/oumma_v07_effects.txt",
+      "target": "scripted_effect:oumma_v07_become_detractor_effect",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v07_effects.txt",
+        "line": 828
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/scripted_effects/oumma_v07_effects.txt",
+      "target": "scripted_effect:oumma_v07_become_supporter_effect",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v07_effects.txt",
+        "line": 820
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/scripted_effects/oumma_v07_effects.txt",
+      "target": "scripted_effect:oumma_v07_caliphate_yearly_effect",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v07_effects.txt",
+        "line": 86
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/scripted_effects/oumma_v07_effects.txt",
+      "target": "scripted_effect:oumma_v07_change_legitimacy_effect",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v07_effects.txt",
+        "line": 61
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/scripted_effects/oumma_v07_effects.txt",
+      "target": "scripted_effect:oumma_v07_legitimacy_war_end_effect",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v07_effects.txt",
+        "line": 120
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/scripted_triggers/oumma_triggers.txt",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/scripted_triggers/oumma_triggers.txt",
+        "line": 8
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/scripted_triggers/oumma_triggers.txt",
+      "target": "scripted_trigger:oumma_is_patron_of_sub_region_trigger",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/scripted_triggers/oumma_triggers.txt",
+        "line": 22
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/scripted_triggers/oumma_v07_triggers.txt",
+      "target": "scripted_trigger:oumma_v07_caliph_exists_trigger",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/scripted_triggers/oumma_v07_triggers.txt",
+        "line": 12
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/scripted_triggers/oumma_v07_triggers.txt",
+      "target": "scripted_trigger:oumma_v07_is_protector_trigger",
+      "relation": "defines",
+      "evidence": {
+        "path": "common/scripted_triggers/oumma_v07_triggers.txt",
+        "line": 17
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:common/situation/situations/oumma_situation.txt",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/situation/situations/oumma_situation.txt",
+        "line": 257
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "file:events/oumma_v08_selftest_events.txt",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "events/oumma_v08_selftest_events.txt",
+        "line": 52
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "file:events/oumma_v08_selftest_events.txt",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "events/oumma_v08_selftest_events.txt",
+        "line": 54
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "file:events/oumma_v08_selftest_events.txt",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "events/oumma_v08_selftest_events.txt",
+        "line": 64
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "file:events/oumma_v08_selftest_events.txt",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "events/oumma_v08_selftest_events.txt",
+        "line": 76
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "file:localization/english/oumma_l_english.yml",
+      "target": "localization:oumma_found_dar_al_islam_unity_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_l_english.yml",
+        "line": 562
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/english/oumma_l_english.yml",
+      "target": "localization:oumma_protector_modifier",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_l_english.yml",
+        "line": 743
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/english/oumma_l_english.yml",
+      "target": "localization:oumma_recognize_caliph_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_l_english.yml",
+        "line": 747
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/english/oumma_l_english.yml",
+      "target": "localization:oumma_recognized_caliph_modifier",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_l_english.yml",
+        "line": 751
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/english/oumma_v07_l_english.yml",
+      "target": "localization:oumma_v07_become_protector_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_v07_l_english.yml",
+        "line": 18
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/english/oumma_v07_l_english.yml",
+      "target": "localization:oumma_v07_caliph_protector_modifier",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_v07_l_english.yml",
+        "line": 43
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/english/oumma_v07_l_english.yml",
+      "target": "localization:oumma_v07_change_allegiance_interaction",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_v07_l_english.yml",
+        "line": 221
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/english/oumma_v07_l_english.yml",
+      "target": "localization:oumma_v07_invested_modifier",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_v07_l_english.yml",
+        "line": 41
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/english/oumma_v07_l_english.yml",
+      "target": "localization:oumma_v07_legitimacy_war",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_v07_l_english.yml",
+        "line": 56
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/english/oumma_v07_l_english.yml",
+      "target": "localization:oumma_v07_proclaim_anticaliph_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_v07_l_english.yml",
+        "line": 27
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/english/oumma_v07_l_english.yml",
+      "target": "localization:oumma_v07_renounce_protector_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_v07_l_english.yml",
+        "line": 23
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/english/oumma_v07_l_english.yml",
+      "target": "localization:oumma_v07_seek_investiture_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/english/oumma_v07_l_english.yml",
+        "line": 13
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_l_french.yml",
+      "target": "localization:oumma_found_dar_al_islam_unity_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_l_french.yml",
+        "line": 562
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_l_french.yml",
+      "target": "localization:oumma_protector_modifier",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_l_french.yml",
+        "line": 743
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_l_french.yml",
+      "target": "localization:oumma_recognize_caliph_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_l_french.yml",
+        "line": 747
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_l_french.yml",
+      "target": "localization:oumma_recognized_caliph_modifier",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_l_french.yml",
+        "line": 751
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_v07_l_french.yml",
+      "target": "localization:oumma_v07_become_protector_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_v07_l_french.yml",
+        "line": 18
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_v07_l_french.yml",
+      "target": "localization:oumma_v07_caliph_protector_modifier",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_v07_l_french.yml",
+        "line": 43
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_v07_l_french.yml",
+      "target": "localization:oumma_v07_change_allegiance_interaction",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_v07_l_french.yml",
+        "line": 221
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_v07_l_french.yml",
+      "target": "localization:oumma_v07_invested_modifier",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_v07_l_french.yml",
+        "line": 41
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_v07_l_french.yml",
+      "target": "localization:oumma_v07_legitimacy_war",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_v07_l_french.yml",
+        "line": 56
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_v07_l_french.yml",
+      "target": "localization:oumma_v07_proclaim_anticaliph_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_v07_l_french.yml",
+        "line": 27
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_v07_l_french.yml",
+      "target": "localization:oumma_v07_renounce_protector_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_v07_l_french.yml",
+        "line": 23
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "file:localization/french/oumma_v07_l_french.yml",
+      "target": "localization:oumma_v07_seek_investiture_decision",
+      "relation": "defines",
+      "evidence": {
+        "path": "localization/french/oumma_v07_l_french.yml",
+        "line": 13
+      },
+      "confidence": "exact"
+    },
+    {
+      "source": "on_action:oumma_on_death",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/on_action/oumma_on_actions.txt",
+        "line": 79
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "on_action:oumma_v07_yearly_global",
+      "target": "scripted_effect:oumma_v07_caliphate_yearly_effect",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/on_action/oumma_v07_on_actions.txt",
+        "line": 97
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "on_action:oumma_yearly_global",
+      "target": "scripted_effect:oumma_caliph_yearly_effect",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/on_action/oumma_on_actions.txt",
+        "line": 42
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "script_value:oumma_front_banner_share",
+      "target": "scripted_trigger:oumma_is_muslim_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/script_values/oumma_values.txt",
+        "line": 115
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_hegemon_check_effect",
+      "target": "scripted_trigger:oumma_is_muslim_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_effects.txt",
+        "line": 381
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_hegemon_check_effect",
+      "target": "scripted_trigger:oumma_is_muslim_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_effects.txt",
+        "line": 398
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_mv_ai_pick_effect",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_movement_effects.txt",
+        "line": 178
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_mv_ai_pick_effect",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_movement_effects.txt",
+        "line": 179
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_situation_yearly_effect",
+      "target": "scripted_effect:oumma_hegemon_check_effect",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_effects.txt",
+        "line": 240
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_v06_alignment_effect",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v06_struggle_effects.txt",
+        "line": 37
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_v06_alignment_effect",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v06_struggle_effects.txt",
+        "line": 40
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_v07_caliphate_yearly_effect",
+      "target": "scripted_effect:oumma_v07_end_anticaliph_effect",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v07_effects.txt",
+        "line": 115
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_v07_caliphate_yearly_effect",
+      "target": "scripted_trigger:oumma_is_caliph_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v07_effects.txt",
+        "line": 114
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_v07_caliphate_yearly_effect",
+      "target": "scripted_trigger:oumma_v07_caliph_exists_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v07_effects.txt",
+        "line": 97
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_v07_legitimacy_war_end_effect",
+      "target": "scripted_effect:oumma_v07_end_anticaliph_effect",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v07_effects.txt",
+        "line": 145
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_v07_legitimacy_war_end_effect",
+      "target": "scripted_effect:oumma_v07_end_anticaliph_effect",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v07_effects.txt",
+        "line": 158
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_effect:oumma_v07_legitimacy_war_end_effect",
+      "target": "scripted_trigger:oumma_test_log_on_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_effects/oumma_v07_effects.txt",
+        "line": 164
+      },
+      "confidence": "heuristic"
+    },
+    {
+      "source": "scripted_trigger:oumma_is_caliph_trigger",
+      "target": "scripted_trigger:oumma_is_muslim_trigger",
+      "relation": "calls_script",
+      "evidence": {
+        "path": "common/scripted_triggers/oumma_triggers.txt",
+        "line": 9
+      },
+      "confidence": "heuristic"
+    }
+  ]
+}

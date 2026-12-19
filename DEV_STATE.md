@@ -1,16 +1,18 @@
-# État de développement — Le Destin de l'Oumma
-Mis à jour : 2026-12-19.
-- Base mod jouable déclarée : 0.8.7, CK3 1.21.* ; source mod a67cf7bf8e7673493db014a4d48cd5cf94c23825 (master avant documentation).
-- Documents : DESIGN_PLAN.md v0.1 (proposition), DEV_PLAN.md v0.1 (lots L00–L06), AGENTS.md, KNOWN_ERRORS.md.
-- Objectif utilisateur : Dar al-Islam et sa fondation/maintien prioritaires ; cycle politique transforme guerres, complots, interactions ; cycle civilisationnel connecte les institutions et suit leur évolution.
-- Lot actuel : L00 préparation. Aucun script modifié. L01 à L06 non démarrés.
-- Validations : audit statique de lecture 0.8.7 effectué précédemment ; pas de nouveau test engine ni Tiger/PMT/CWTools exécuté dans cette conversation.
-- À décider en L00/L01 : version CK3 locale exacte, branche de travail, rôle et obligations de l'investiture/protection, preuves Vanilla/exports disponibles, compatibilité save, seuils et voie de fondation. Demander seulement les arbitrages vraiment bloquants.
-- Prochain run : tracer les mécanismes Dar/calife/protecteur (conditions, effets, titre, succession, hooks, consommateurs) et préparer fiche verticale L01 avec preuves ciblées. Épingler versions des ressources obligatoires ; ne pas refaire l'audit global.
+# État de développement — Le Destin de l’Oumma
+Mis à jour : 2026-12-19, run L00-1.
+- Mod baseline déclaré jouable : **0.8.7**, CK3 1.21.* ; mod/source Vanilla inchangés depuis `a67cf7bf8e7673493db014a4d48cd5cf94c23825`. Snapshot de travail `master@123541c3d7974e7df8049ca59317d85c53ae7a10`, arbre mod `7dd5eee629b3013eb5d3ad24a755e33ff7f51205`. Ce commit documentaire ne modifie pas l’arbre mod.
+- Cible source confirmée : **Florin 1.21.2** (`base/.ck3-version.json`). Client exact/DLC/playset à confirmer ; exports moteur disponibles 1.21.0 historiques, pas 1.21.2. Ne pas annoncer compatibilité runtime.
+- L00 : **traçage et préparation L01 effectués** (pas de code). Inventaire ciblé, dépendances, source title/effets/hook et risques : [L00_DAR_TRACE.md](docs/dev/L00_DAR_TRACE.md). [Index](docs/dev/L00_DAR_INDEX.json) : 52 fichiers mod sélectionnés, 43 symboles, 566 occurrences, 122 liens Elements sélectionnés. [Fiche L01](docs/dev/L01_CONTRACT.json) et 12 scénarios : conception complète pour revue, pas encore autorisée/qualifiée pour code.
+- Validations du run : 72 blobs complets rehashés (0 écart) ; 26 symboles connus (export 1.21.0) ; API scope 12 matches documentés + 2 scope titre incomplets, résultat historique exit 1 ; CK3 Elements indexer réellement exécuté sur tranche (PARTIEL, non résolus/dynamiques à requalifier) ; fiche validée structurellement (0 omission/erreur). LSP/PMT/CWTools natifs, check_mod/check_refs complets, Tiger, moteur/graphique/observer NON EXÉCUTÉS (sources complètes/runtime indisponibles, aucun fichier mod modifié). Pins/outils dans index.
+- L01 à L06 non démarrés. Faille de conception révélée : investiture/protection actuelles unilatérales ; un seul calife/protecteur global ; effet Vanilla de fondation transforme aussi institutions religieuses/doctrines, titres et de jure. Préserver le bridge, khutba, fronts, anciens tests et génération.
+- Arbitrages indispensables avant code L01 : (1) accord de périmètre branche `feat/oumma-l01-politique` (aucune branche créée), client exact 1.21.2, DLC/playset et export ; (2) relation par titre signataire + mandat renouvelé à succession ; (3) protection adossée à alliance native explicitement acceptée (recommandée prototype) ou asymétrique à prouver ; (4) compatibilité de foi et voie de soutien politique explicite, coûts/expiration ; (5) nouvelle partie prototype sauf migration prouvée. DESIGN_PLAN inchangé : propositions, pas décisions acceptées. L02 : arbitrer séparation politique/effet religieux composite Vanilla.
+- Prochain run (L01-1) : figer ces choix et la version avec Bechir ; relire uniquement fiche L01/index et sources manquantes. Prouver stockage/scopes, resolution différée, création/maintien de l’alliance et gardes, puis développer la tranche verticale sur branche dédiée si autorisée : reconnaissance, investiture, protection, soutien explicite, IA, UI/FR/EN, invalidation/succession/reload et harnais. Pas de fondation Dar avant L02. Ne pas refaire L00 ni le baseline audit.
 
-## Reprise courte pour nouveau chat
-« Reprends le projet Le Destin de l'Oumma dans besbesbechir93-cyber/ck3-mod-base. Lis AGENTS.md, DEV_STATE.md, les sections du lot actif de DESIGN_PLAN.md et DEV_PLAN.md et les erreurs pertinentes de KNOWN_ERRORS.md. Vérifie la branche/le SHA et suis le prochain run sans répéter le travail terminé. Utilise CK3 Vanilla Dev Skills, GitHub et les outils de validation disponibles. Mets à jour ces fichiers et commit le lot cohérent avant handoff. »
+## Reprise courte
+« Reprends Le Destin de l’Oumma, dépôt besbesbechir93-cyber/ck3-mod-base. Lis AGENTS.md, DEV_STATE.md, la fiche docs/dev/L01_CONTRACT.json, le rapport L00 et les seules preuves pertinentes indexées. Repars du SHA courant. Fige les arbitrages ouverts avant code, puis exécute le prochain run L01 avec GitHub, CK3 Vanilla Dev Skills et toolkits. Ne répète pas le traçage L00. Commit et met à jour l’état/plan/erreurs ; distinguer validation statique et jeu. »
+
 ## Journal compact
 | Run | Lot | Commit | Résultat | Prochain |
 |---|---|---|---|---|
-| initial | L00 docs | Voir commit documentaire courant | Plans proposés, aucun code ni test moteur | preuves ciblées L01 |
+| initial | L00 docs | 123541c3 (dernier commit documents initiaux) | Plans proposés, aucun code ni test moteur | preuves ciblées L01 |
+| L00-1 | L00 traçage | Commit contenant ce fichier (parent 123541c3) | Sources ciblées, index, contrat L01, revue documentaire, aucun patch mod | arbitrages/preuves puis L01-1 |

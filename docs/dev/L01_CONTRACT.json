@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "id": "POL-02/DAR-01-L01",
+  "version": "0.1-proposition-L00",
+  "module": "Reconnaissance, investiture, protection, soutien politique Dar",
+  "status": "conception",
+  "player_value": "Le joueur compose des accords entre souverains et califats identifiés ; ils produisent des droits/obligations observables sans confondre religion, puissance militaire ou vassalité. Les soutiens explicites préparent Dar sans création de titre.",
+  "scope": {
+    "included": [
+      "Reconnaissance, investiture, mandat de protection ; contrat distinct de soutien à candidature Dar au prototype",
+      "Interactions natives et IA, état lisible, expiration/rupture/succession, localisation FR/EN, tests et liaison en lecture au cycle politique"
+    ],
+    "excluded": [
+      "Fondation effective ou transfert de h_dar_al_islam (L02)",
+      "Refonte générale des phases, 45 fronts, civilisations, guerres (L03+)",
+      "Conversion automatique de foi/gouvernement, fusion religieuse et vassalisation"
+    ]
+  },
+  "decisions": [
+    {
+      "text": "Dar prioritaire; politique = gameplay réel; préserver Vanilla et la baseline validée; civilisation complémentaire",
+      "status": "validated",
+      "source": "Orientation Bechir, DESIGN_PLAN §1 et §3–5"
+    },
+    {
+      "text": "Cibler l’entité califale explicite et ne pas faire de pacte une vassalisation ou un changement de foi; séparation des dimensions",
+      "status": "proposed",
+      "source": "DESIGN_PLAN §2–5 et L00_DAR_TRACE"
+    },
+    {
+      "text": "Reconnaissance = engagement spirituel accepté; investiture = accord califal payant donnant légitimité; protection = engagement militaire accepté, une place par califat; soutien Dar explicite séparé",
+      "status": "proposed",
+      "source": "Fiche L01 ; arbitrage Bechir requis"
+    },
+    {
+      "text": "Conserver comme paramètres de départ 100 prestige reconnaissance, 100 or transféré investiture, 500 prestige protection, modificateurs existants; payer uniquement si accepté et valide; aucun gain à la demande/refus",
+      "status": "proposed",
+      "source": "Baseline 0.8.7 et preuve du cost au send; tuning non accepté"
+    },
+    {
+      "text": "Protection adossée à alliance CK3 bilatérale (recommandée au prototype) OU obligation militaire asymétrique nécessitant une preuve supplémentaire; mandat suspendu à succession, nouvel accord explicite",
+      "status": "open",
+      "source": "L00_DAR_TRACE §3"
+    },
+    {
+      "text": "Foi identique pour investiture/protection initiales, reconnaissance compatible à arbitrer; tiers et seuil de puissance; interaction distincte de soutien au projet; durée de renouvellement",
+      "status": "open",
+      "source": "Baseline 0.8.7, DESIGN_PLAN §3/5"
+    },
+    {
+      "text": "Client exact/DLC/playset, branche feat/oumma-l01-politique, nouvelle partie prototype ou migration démontrée",
+      "status": "open",
+      "source": "DEV_PLAN L00"
+    }
+  ],
+  "player_journey": {
+    "initial_state": "Souverain autonome et calife vivant avec titres stables; aucune relation nouvelle au démarrage. Les anciens états restent en place jusqu’à bascule autorisée.",
+    "normal_activation": "Menu diplomatique : reconnaître le calife, solliciter investiture, proposer protection; action de soutien explicite au candidat une fois projet nommé. Pas de décision de phase.",
+    "eligibility": "Vérifier titulaires, foi, indépendance, titre approprié, capacité, absence de guerre incompatible, disponibilité de place et coût dû; checks identiques à la réponse. Valeurs proposées et paramètres à valider.",
+    "actions": "Proposer à un interlocuteur/titre fixe, réponse libre, puis résolution gardée unique. Refus, blocage, annulation, expiration et rupture accessibles; IA utilise même chemin.",
+    "success": "Relation persistante, droits/obligations et effet concret approprié; coût transféré une seule fois; aucun titre Dar ou vassalité; projection en interface et notifications.",
+    "failure": "Garde désactivée avec raison, refus ou invalidation; pas de paiement/avantage ni de maintien des droits déjà invalides; cooldown borné, pas de double écriture.",
+    "feedback": "Identité des partenaires/titres, effets réellement appliqués, coût, durée, obligations, motifs IA, expiration et renouvellement en FR/EN."
+  },
+  "components": [
+    {
+      "name": "Résolution titre califal et détenteur",
+      "owner": "ck3-governments-succession",
+      "type": "script",
+      "required": true,
+      "status": "planned"
+    },
+    {
+      "name": "Interactions reconnaissance/investiture/protection et soutien Dar",
+      "owner": "ck3-character-interaction-lifecycle",
+      "type": "script",
+      "required": true,
+      "status": "planned"
+    },
+    {
+      "name": "Évaluation et résolution acceptation/refus IA",
+      "owner": "ck3-interaction-ai",
+      "type": "script",
+      "required": true,
+      "status": "planned"
+    },
+    {
+      "name": "Autorité contrat, projection modifiers et invalidation",
+      "owner": "ck3-scripted-systems",
+      "type": "script",
+      "required": true,
+      "status": "planned"
+    },
+    {
+      "name": "Pacte militaire / appel aux armes, distinct des CB actuels",
+      "owner": "ck3-cb-warfare",
+      "type": "script",
+      "required": true,
+      "status": "planned"
+    },
+    {
+      "name": "Hooks titre/foi/décès, rapprochement annuel borné",
+      "owner": "ck3-events-on-actions",
+      "type": "script",
+      "required": true,
+      "status": "planned"
+    },
+    {
+      "name": "Statut, motifs, notification, interface et FR/EN",
+      "owner": "ck3-localization-toolips",
+      "type": "gui/localization",
+      "required": true,
+      "status": "planned"
+    },
+    {
+      "name": "Générateur v07, compatibilité bridge et harnais de tests",
+      "owner": "ck3-production-workflow",
+      "type": "generator/test",
+      "required": true,
+      "status": "planned"
+    }
+  ],
+  "state_contract": {
+    "status": "proposed_not_engine_validated",
+    "identity": "Choisir titre souverain stable au début; titre califal explicite; mémoriser titulaires acceptants pour vérifier renouvellement. Jamais de sélection silencieuse par global si la cible a changé. Si le titre change, nouveau contrat; pas de cumul par titre secondaire.",
+    "states": [
+      "absent",
+      "pending interaction (natif, pas de stockage custom hors nécessité prouvée)",
+      "active",
+      "suspended/renewal required",
+      "expired or terminated (cleanup)"
+    ],
+    "records": [
+      {
+        "type": "recognition",
+        "canonical_owner": "titre souverain émetteur",
+        "target": "titre califal",
+        "rules": "un partenaire actif par titre souverain au prototype; lecture distincte des traits fp3; relation acceptée; + légitimité seulement à nouvelle acceptation et formule à arbitrer, pas à chaque lecture."
+      },
+      {
+        "type": "investiture",
+        "canonical_owner": "titre souverain investi",
+        "target": "titre califal émetteur",
+        "rules": "proposition: reconnaissance préalable, même foi, validité et durée; projection du modifier existant sur titulaire signataire; coût de l’or au succès, pas de transfert de titre."
+      },
+      {
+        "type": "protection",
+        "canonical_owner": "titre califal protégé",
+        "target": "titre souverain protecteur",
+        "rules": "une place par califat; lien distinct de reconnaissance/investiture; ne pas créer investiture gratuite par défaut; protection via alliance native explicitement acceptée si choix validé, aucune alliance tiers détruite à la rupture. Ne pas prétendre à une obligation asymétrique non prouvée."
+      },
+      {
+        "type": "dar_project_support",
+        "canonical_owner": "titre souverain soutien",
+        "target": "titre candidat explicitement identifié",
+        "rules": "accord spécifique au projet; ne pas convertir reconnaissance, protection ou traits en voix. Candidat et acte de désignation à arbitrer; si non défini, rapport soutien Dar reste non déterminé et L02 bloqué."
+      }
+    ],
+    "writer": "Un seul effet propriétaire de mutation par type de relation, appelé par interactions et lifecycle; registre éventuel seulement index dérivé. Les lecteurs/GUI ne modifient aucun état.",
+    "payment": "Garde à l’envoi et revalidation au on_accept; si mutation déjà effectuée/état invalide/ressources insuffisantes, aucune mutation ou paiement. Pas de cost natif pour le même prix au send. Le prix et la conséquence doivent être affichés, et l’ordre paiement/mutation testé; ne pas supposer rollback engine.",
+    "invalidation": "Vérifier vivant, titulaire, titre identique, foi, indépendance, guerre/pacte et échéance sur lecture et résolution, avec hooks title gain/lost, death, conversion quand couverts et rapprochement annuel limité au registre/titres inscrits. Aucun scan mondial par interaction; compatibilité moteur des registres/lists à prouver.",
+    "succession": "Proposition: changement de titulaire suspend (si titre existant) et requiert nouvelle réponse; extinction du titre nettoie. Pas de transfert silencieux d’autorité. Les callbacks peuvent se produire dans un ordre variable; état cohérent et idempotent sur gain/perte/décès/reload.",
+    "migration": "Nouvelle partie prototype recommandée. Pour save existant, ne pas inférer cible depuis un ancien modifier ou compteur; conserver legacy tant que non migré; migration/rollback explicites seulement si un protocole est accepté."
+  },
+  "dependencies": [
+    {
+      "name": "Calife, légitimité, global legacy",
+      "owner": "ck3-scripted-systems",
+      "impact": "Lecteurs : unité, autorité, khutba et bridge ; convergence des écritures avant migration."
+    },
+    {
+      "name": "Guerre légitimité et titres",
+      "owner": "ck3-cb-warfare",
+      "impact": "Gardes contre calife ciblé, préserver CB actuel avant modification autorisée."
+    },
+    {
+      "name": "Cycle/L02 Dar",
+      "owner": "ck3-coordinator",
+      "impact": "Lecture reconnaissance/engagement et soutien explicite; pas de fondation."
+    },
+    {
+      "name": "Khutba/bridge lutte/traits",
+      "owner": "ck3-activities-situations",
+      "impact": "Préserver activité et effets; traits distincts de reconnaissance du titre."
+    },
+    {
+      "name": "Générateur v07",
+      "owner": "ck3-production-workflow",
+      "impact": "Tracer sources et patchs; ne pas écraser sorties 0.8.7."
+    }
+  ],
+  "technical": {
+    "ck3_version": "source 1.21.2, export moteur 1.21.0 historique, exact client inconnu",
+    "dlc": "à confirmer en jeu; ne pas déduire disponibilité native du seul chemin",
+    "vanilla_sources": [
+      {
+        "path": "base/game/common/character_interactions/_character_interactions.info:267–283,408–430,515–525",
+        "status": "pinned_source_read"
+      },
+      {
+        "path": "base/game/common/character_interactions/00_alliance.txt:372–392,519–535,2112–2124",
+        "status": "pinned_source_read"
+      },
+      {
+        "path": "base/game/common/on_action/title_on_actions.txt:379–383,989–994,3721–3725,3889–3893",
+        "status": "pinned_source_read"
+      },
+      {
+        "path": "base/game/common/on_action/death.txt:1–7 et religion_on_actions.txt:886–892",
+        "status": "pinned_source_read"
+      },
+      {
+        "path": "exports 1.21.2, portée exacte du stockage et des hooks/acceptation différée, data bindings UI",
+        "status": "not_verified"
+      }
+    ],
+    "files": [
+      "Voir L00_DAR_TRACE.md et L00_DAR_INDEX.json; nouvelles voies à intégrer côté générateur et consumers uniquement après validation du contrat."
+    ],
+    "ai": "Même is_shown/is_valid/résolution; motifs d’opinion, compatibilité, force, bénéfices et coût; cible califale/voisins pertinents, fréquence bornée; aucun poids définitif non validé.",
+    "persistence": "Titre source/cible et titulaires signataires; état de validité dérivé du canon; vérifier expiration, sauvegarde, décès, changements simultanés, corruption/stale pointer.",
+    "performance": "Pas de boucle mondiale par interaction. Registre des relations actives pour rapprochement borné (primitive/structure à prouver); comparer logs et durée observer A/B.",
+    "migration": "Nouvelle partie proposée; aucune migration implicite des variables legacy."
+  },
+  "acceptance": [
+    {
+      "id": "AC-01",
+      "criterion": "Un lien de reconnaissance sur le seul titre émetteur, interlocuteur correct, coût/gain une fois, aucun changement territorial.",
+      "test_ids": [
+        "T01"
+      ]
+    },
+    {
+      "id": "AC-02",
+      "criterion": "Pas de droit, buff, reconnaissance, transfert ou points accordés à tort ; motif correct ; pas de marqueur pending bloqué.",
+      "test_ids": [
+        "T02"
+      ]
+    },
+    {
+      "id": "AC-03",
+      "criterion": "Paiement une fois seulement si valide (prototype 100 or), statut/effets correspondants; échec sans paiement ni gain si plus solvable.",
+      "test_ids": [
+        "T03"
+      ]
+    },
+    {
+      "id": "AC-04",
+      "criterion": "Une seule protection par titre califal; la seconde échoue sans coût/gain ni écrasement.",
+      "test_ids": [
+        "T04"
+      ]
+    },
+    {
+      "id": "AC-05",
+      "criterion": "Pacte visible; appel militaire réellement possible si éligible; acceptation produit participation et refus conséquence documentée; aucune vassalité/transfert.",
+      "test_ids": [
+        "T05"
+      ]
+    },
+    {
+      "id": "AC-06",
+      "criterion": "Droits du pacte et projections retirés; ne jamais supprimer alliance indépendante ni autre relation; lecture invalide immédiatement.",
+      "test_ids": [
+        "T06"
+      ]
+    },
+    {
+      "id": "AC-07",
+      "criterion": "Mandats suspendus ou invalidés selon choix; aucun héritier automatiquement bénéficiaire; renouvellement via interaction valide; ne pas cibler mort.",
+      "test_ids": [
+        "T07"
+      ]
+    },
+    {
+      "id": "AC-08",
+      "criterion": "Gardes protègent scopes, aucun bonus fantôme; partenaire exact; aucune erreur capitale et cycle politique indépendant du front.",
+      "test_ids": [
+        "T08"
+      ]
+    },
+    {
+      "id": "AC-09",
+      "criterion": "Persistance canonique; état dérivé concordant; pas de double effet ni double coût; fin/renouvellement possible.",
+      "test_ids": [
+        "T09"
+      ]
+    },
+    {
+      "id": "AC-10",
+      "criterion": "Le bon titre est ciblé; aucun soutien Dar inféré de reconnaissance ou khutba; aucun h_dar_al_islam créé; lecture des soutiens explicites seulement.",
+      "test_ids": [
+        "T10"
+      ]
+    },
+    {
+      "id": "AC-11",
+      "criterion": "Fonctions validées conservées; aucune régression attribuable; IA emprunte mêmes actions et échéances; pas de scan mondial par demande; résultats de perf documentés.",
+      "test_ids": [
+        "T11"
+      ]
+    },
+    {
+      "id": "AC-12",
+      "criterion": "Textes cohérents avec la mutation, motifs lisibles, statut réactualisé, pas de clés manquantes ni de fausse réussite.",
+      "test_ids": [
+        "T12"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "T01",
+      "name": "Reconnaissance normale P→IA et IA→P",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Deux titres souverains distincts, califat en vie, pas d’accord."
+      },
+      "steps": [
+        "Envoyer",
+        "inspecter motifs",
+        "accepter",
+        "rouvrir l’interface."
+      ],
+      "expected": "Un lien de reconnaissance sur le seul titre émetteur, interlocuteur correct, coût/gain une fois, aucun changement territorial.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "T02",
+      "name": "Refus, blocage, annulation et expiration",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Même cas avec recipient hostile; acteur solvable."
+      },
+      "steps": [
+        "Refuser",
+        "envoyer à nouveau",
+        "vérifier cooldown",
+        "provoquer annulation/invalidation avant réponse."
+      ],
+      "expected": "Pas de droit, buff, reconnaissance, transfert ou points accordés à tort ; motif correct ; pas de marqueur pending bloqué.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "T03",
+      "name": "Investiture et paiement unique",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Duc indépendant reconnu, même foi; or mesuré avant."
+      },
+      "steps": [
+        "Demander",
+        "calife accepte",
+        "vérifier payeur/bénéficiaire",
+        "répéter et tenter de perdre l’or pendant attente."
+      ],
+      "expected": "Paiement une fois seulement si valide (prototype 100 or), statut/effets correspondants; échec sans paiement ni gain si plus solvable.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "T04",
+      "name": "Deux requêtes concurrentes",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Deux demandeurs, cible identique, deux demandes valides simultanées de protection."
+      },
+      "steps": [
+        "Accepter première puis seconde",
+        "relire tous les états."
+      ],
+      "expected": "Une seule protection par titre califal; la seconde échoue sans coût/gain ni écrasement.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "T05",
+      "name": "Protection et guerre réelle",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Roi plus puissant et calife compatibles, tiers hostile; voie alliance explicite si arbitrée."
+      },
+      "steps": [
+        "Accepter pacte",
+        "déclencher guerre défensive",
+        "appeler allié selon règles natives",
+        "accepter puis refuser dans deux sauvegardes."
+      ],
+      "expected": "Pacte visible; appel militaire réellement possible si éligible; acceptation produit participation et refus conséquence documentée; aucune vassalité/transfert.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "T06",
+      "name": "Rupture volontaire / alliance d’origine distincte",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Pacte actif; une alliance native préexistante puis une alliance créée pour pacte dans deux cas."
+      },
+      "steps": [
+        "Rompre mandat",
+        "déclencher guerre entre parties, perte alliance ou indépendance dans variantes."
+      ],
+      "expected": "Droits du pacte et projections retirés; ne jamais supprimer alliance indépendante ni autre relation; lecture invalide immédiatement.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "T07",
+      "name": "Succession des deux partenaires",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Reconnaissance, investiture et protection en vigueur; deux titulaires."
+      },
+      "steps": [
+        "Tuer/remplacer séparément calife et souverain",
+        "transférer titre sans mort",
+        "renouveler ou refuser."
+      ],
+      "expected": "Mandats suspendus ou invalidés selon choix; aucun héritier automatiquement bénéficiaire; renouvellement via interaction valide; ne pas cibler mort.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "T08",
+      "name": "Conversion, vacance, capitale absente",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Un titre perd son détenteur ou change de foi; souverain sans capitale."
+      },
+      "steps": [
+        "Changer foi, perdre titre, déplacer/perdre capitale",
+        "laisser passer pulse",
+        "sauvegarder."
+      ],
+      "expected": "Gardes protègent scopes, aucun bonus fantôme; partenaire exact; aucune erreur capitale et cycle politique indépendant du front.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "T09",
+      "name": "Sauvegarde/reload et expiration",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Liens actifs, demande en attente et mandat suspendu dans trois saves."
+      },
+      "steps": [
+        "Sauvegarder/recharger",
+        "accepter demande",
+        "avancer échéance",
+        "vérifier états et or."
+      ],
+      "expected": "Persistance canonique; état dérivé concordant; pas de double effet ni double coût; fin/renouvellement possible.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "T10",
+      "name": "Concurrence califats et soutien Dar",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Deux califats de fois admissibles, candidat éventuel et acteur autonome."
+      },
+      "steps": [
+        "Choisir cible",
+        "reconnaître l’un, tenter deuxième mandat",
+        "proposer soutien politique distinct",
+        "refuser/rompre."
+      ],
+      "expected": "Le bon titre est ciblé; aucun soutien Dar inféré de reconnaissance ou khutba; aucun h_dar_al_islam créé; lecture des soutiens explicites seulement.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "T11",
+      "name": "Compatibilité et observation",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Même build, DLC, playset, date 867, durée/seed comparables, situation active puis off."
+      },
+      "steps": [
+        "Jouer et observer baseline 0.8.7/candidat",
+        "vérifier bridge, khutba, guerres, 45 fronts",
+        "mesurer fréquence de traitements et logs."
+      ],
+      "expected": "Fonctions validées conservées; aucune régression attribuable; IA emprunte mêmes actions et échéances; pas de scan mondial par demande; résultats de perf documentés.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    },
+    {
+      "id": "T12",
+      "name": "Interface et localisations",
+      "environment": {
+        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "dlc": "playset à figer",
+        "playset": "baseline identique au candidat",
+        "start": "Client FR puis EN, joueur calife et souverain, relations actives/inactives."
+      },
+      "steps": [
+        "Vérifier menu, interlocuteur, coût, acceptation/refus, statut effectif et infobulles",
+        "recharger."
+      ],
+      "expected": "Textes cohérents avec la mutation, motifs lisibles, statut réactualisé, pas de clés manquantes ni de fausse réussite.",
+      "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
+      "status": "not_run",
+      "evidence": []
+    }
+  ],
+  "quality": {
+    "feasibility": "Conception et preuve textuelle partielle; API et scope exacts cible, propriété/registre et arbitrages encore bloquants. Ne pas promouvoir ready.",
+    "rollback": "Brancher depuis head docs; sauvegarde neuve de référence; revert commit du lot; pas d’édition active, pas de mod vanilla touché.",
+    "cross_scenarios": [
+      "succession et réponse pendante",
+      "conversion/titre détruit",
+      "situation off",
+      "guerre/rupture",
+      "plusieurs califats",
+      "save/reload",
+      "0.8.7 bridge/GUI"
+    ],
+    "save_compatibility": "not_verified",
+    "multiplayer": "out_of_scope",
+    "release": "not_run"
+  },
+  "change_log": [
+    {
+      "date": "2026-12-19",
+      "run": "L00",
+      "status": "conception",
+      "evidence": "L00_DAR_TRACE.md, L00_DAR_INDEX.json"
+    }
+  ]
+}

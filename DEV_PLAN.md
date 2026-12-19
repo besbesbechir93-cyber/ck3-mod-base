@@ -7,6 +7,7 @@ Protéger fonctionnalités 0.8.7 : ouverture avant lobby/règles après lobby, g
 
 ## Lots (ordre et critères)
 ### L00 — Préparation et snapshot (run 1)
+**Run 1 — traçage effectué 19/12/2026 :** sources mod/Vanilla 1.21.2 épinglées et inchangées depuis baseline 0.8.7 ; voir [rapport de traçage](docs/dev/L00_DAR_TRACE.md), [index de preuves](docs/dev/L00_DAR_INDEX.json) et [fiche L01](docs/dev/L01_CONTRACT.json). Contrôle de structure documentaire réussi, moteur non testé. Reste : arbitrages du contrat L01, client/DLC/playset exacts, export moteur 1.21.2, branche dédiée ; aucune écriture de scripts.
 - Vérifier SHA, branche, dossier actif, version moteur/Vanilla, générateurs gelés, contrats sources, dépendances DLC et playset.
 - Inventorier producteurs/consommateurs des états politiques, civ, Dar ; identifier code de fondation exact, titre et effets de guerre actuels, GUI et tests.
 - Construire index ciblé des symboles et dépendances ; référencer toolkit JDeffner, PMT flogi1, CWTools, Elements Library, exports d'effets/triggers/scopes/bindings correspondant à version. Si un outil manque, noter précisément et ne pas simuler son résultat.
@@ -15,6 +16,7 @@ Protéger fonctionnalités 0.8.7 : ouverture avant lobby/règles après lobby, g
 Sortie : carte de dépendances, matrice preuves/version, baseline statique et runtime si disponible, inconnues explicites. Pas de patch du mod dans L00.
 
 ### L01 — Tranche politique prioritaire : reconnaissance, investiture, protection et projet Dar (runs 2–3)
+**Statut : PROPOSÉ / À PROUVER (pas démarré en code).** Consommer la fiche L01 : états canoniques, choix de protection, coûts au succès et 12 scénarios. Ne pas coder avant arbitrages et preuves applicables ; ne pas confondre patron de front et protecteur califal, traits partisans et engagements Dar.
 - Conserver un seul propriétaire par relation. Définir les identifiants, scopes titre/personnage/front, états et transitions.
 - Étendre les interactions califales existantes (oumma_v07_interactions et effects à relire) : conditions, acceptation IA, coût unique, droits/obligations, refus ; rupture volontaire, invalidation par décès/foi/titre, reprise succession selon nature personnelle ou institutionnelle.
 - Ajouter lecture unifiée du rapport politique régional et des soutiens au candidat Dar ; ne pas accorder h_dar_al_islam automatiquement.
