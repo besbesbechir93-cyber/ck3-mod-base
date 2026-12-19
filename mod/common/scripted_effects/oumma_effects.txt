@@ -24,25 +24,6 @@ oumma_game_start_effect = {
 		if = {
 			limit = { has_game_rule = oumma_struggles_kept }
 			situation:oumma_situation = { oumma_v06_struggle_rule_effect = yes }
-			if = {
-				limit = {
-					has_game_rule = struggle_iberia_toggle_on
-					has_dlc_feature = the_fate_of_iberia
-					current_year >= 718
-					NOT = { exists = struggle:iberian_struggle }
-				}
-				start_struggle = { struggle_type = iberian_struggle start_phase = struggle_iberia_phase_opportunity }
-			}
-			if = {
-				limit = {
-					has_game_rule = struggle_persia_toggle_on
-					has_fp3_dlc_trigger = yes
-					current_year >= 865
-					current_year < 970
-					NOT = { exists = struggle:persian_struggle }
-				}
-				start_struggle = { struggle_type = persian_struggle start_phase = struggle_persia_phase_unrest }
-			}
 		}
 		# Fusion des luttes ibérique et perse dans la situation (SIT-06)
 		if = {
@@ -59,6 +40,35 @@ oumma_game_start_effect = {
 		set_global_variable = { name = oumma_mamluk_revolts value = 0 }
 		set_global_variable = { name = oumma_dhimmi_unrests value = 0 }
 		set_global_variable = { name = oumma_invasions_count value = 0 }
+	}
+	# 0.8.6b : les luttes vanilla ne démarrent plus dans l'histoire ; on les lance si on les garde ou si le cycle est désactivé,
+	# selon leurs règles vanilla (par défaut activées)
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = oumma_struggles_kept
+				has_game_rule = oumma_situation_off
+			}
+		}
+		if = {
+			limit = {
+				has_game_rule = struggle_iberia_toggle_on
+				has_dlc_feature = the_fate_of_iberia
+				current_year >= 718
+				NOT = { exists = struggle:iberian_struggle }
+			}
+			start_struggle = { struggle_type = iberian_struggle start_phase = struggle_iberia_phase_opportunity }
+		}
+		if = {
+			limit = {
+				has_game_rule = struggle_persia_toggle_on
+				has_fp3_dlc_trigger = yes
+				current_year >= 865
+				current_year < 970
+				NOT = { exists = struggle:persian_struggle }
+			}
+			start_struggle = { struggle_type = persian_struggle start_phase = struggle_persia_phase_unrest }
+		}
 	}
 }
 

@@ -435,6 +435,43 @@ PATCHES.append(("gui/window_oumma.gui",
 		on_start = "[SituationWindow.SetSelectedSubRegion( GetPlayer.MakeScope.Var('oumma_my_front').SituationSubRegion )]"
 """))
 
+# 0.8.6b (Codex) : luttes vanilla lancées si « garder » OU cycle désactivé, sans dépendre des règles vanilla
+PATCHES.append(("common/scripted_effects/oumma_effects.txt",
+"""		# 0.8.6 : luttes vanilla gardées par la règle : on les lance ici (elles ne démarrent plus dans l'histoire)
+		if = {
+			limit = { has_game_rule = oumma_struggles_kept }
+			situation:oumma_situation = { oumma_v06_struggle_rule_effect = yes }
+			if = {
+				limit = {
+					has_game_rule = struggle_iberia_toggle_on
+					has_dlc_feature = the_fate_of_iberia""",
+"""		# 0.8.6 : luttes vanilla gardées par la règle : on les lance ici (elles ne démarrent plus dans l'histoire)
+		if = {
+			limit = { has_game_rule = oumma_struggles_kept }
+			situation:oumma_situation = { oumma_v06_struggle_rule_effect = yes }
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = oumma_struggles_kept
+				has_game_rule = oumma_situation_off
+			}
+		}
+		if = {
+			limit = { always = yes }
+			if = {
+				limit = {
+					has_dlc_feature = the_fate_of_iberia"""))
+PATCHES.append(("common/scripted_effects/oumma_effects.txt",
+"""				limit = {
+					has_game_rule = struggle_persia_toggle_on
+					has_fp3_dlc_trigger = yes""",
+"""				limit = {
+					has_fp3_dlc_trigger = yes"""))
+
+
+PATCHES.append(("common/scripted_effects/oumma_effects.txt", '\t\t}\n\t}\n\tif = {\n\t\tlimit = {\n\t\t\tOR = {\n\t\t\t\thas_game_rule = oumma_struggles_kept\n\t\t\t\thas_game_rule = oumma_situation_off\n\t\t\t}\n\t\t}\n\t\tif = {\n\t\t\tlimit = { always = yes }\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\thas_dlc_feature = the_fate_of_iberia\n\t\t\t\t\tcurrent_year >= 718\n\t\t\t\t\tNOT = { exists = struggle:iberian_struggle }\n\t\t\t\t}\n\t\t\t\tstart_struggle = { struggle_type = iberian_struggle start_phase = struggle_iberia_phase_opportunity }\n\t\t\t}\n\t\t\tif = {\n\t\t\t\tlimit = {\n\t\t\t\t\thas_fp3_dlc_trigger = yes\n\t\t\t\t\tcurrent_year >= 865\n\t\t\t\t\tcurrent_year < 970\n\t\t\t\t\tNOT = { exists = struggle:persian_struggle }\n\t\t\t\t}\n\t\t\t\tstart_struggle = { struggle_type = persian_struggle start_phase = struggle_persia_phase_unrest }\n\t\t\t}\n\t\t}\n\t\t# Fusion des luttes ibérique et perse dans la situation (SIT-06)\n\t\tif = {\n\t\t\tlimit = { has_game_rule = oumma_struggles_merged }\n\t\t\tstruggle:iberian_struggle ?= { end_struggle = yes }\n\t\t\tstruggle:persian_struggle ?= { end_struggle = yes }\n\t\t\tset_global_variable = { name = oumma_struggles_merged value = yes }\n\t\t}\n\t}\n\telse = {\n\t\t# Situation désactivée : les mécaniques indépendantes (calife vivant, waqfs, mamelouks, dhimmis) tournent quand même.\n\t\tset_global_variable = { name = oumma_caliph_legitimacy value = 50 }\n\t\tset_global_variable = { name = oumma_waqfs_total value = 0 }\n\t\tset_global_variable = { name = oumma_mamluk_revolts value = 0 }\n\t\tset_global_variable = { name = oumma_dhimmi_unrests value = 0 }\n\t\tset_global_variable = { name = oumma_invasions_count value = 0 }\n\t}\n', "\t\t}\n\t\t# Fusion des luttes ibérique et perse dans la situation (SIT-06)\n\t\tif = {\n\t\t\tlimit = { has_game_rule = oumma_struggles_merged }\n\t\t\tstruggle:iberian_struggle ?= { end_struggle = yes }\n\t\t\tstruggle:persian_struggle ?= { end_struggle = yes }\n\t\t\tset_global_variable = { name = oumma_struggles_merged value = yes }\n\t\t}\n\t}\n\telse = {\n\t\t# Situation désactivée : les mécaniques indépendantes (calife vivant, waqfs, mamelouks, dhimmis) tournent quand même.\n\t\tset_global_variable = { name = oumma_caliph_legitimacy value = 50 }\n\t\tset_global_variable = { name = oumma_waqfs_total value = 0 }\n\t\tset_global_variable = { name = oumma_mamluk_revolts value = 0 }\n\t\tset_global_variable = { name = oumma_dhimmi_unrests value = 0 }\n\t\tset_global_variable = { name = oumma_invasions_count value = 0 }\n\t}\n\t# 0.8.6b : les luttes vanilla ne démarrent plus dans l'histoire ; on les lance si on les garde ou si le cycle est désactivé,\n\t# selon leurs règles vanilla (par défaut activées)\n\tif = {\n\t\tlimit = {\n\t\t\tOR = {\n\t\t\t\thas_game_rule = oumma_struggles_kept\n\t\t\t\thas_game_rule = oumma_situation_off\n\t\t\t}\n\t\t}\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\thas_game_rule = struggle_iberia_toggle_on\n\t\t\t\thas_dlc_feature = the_fate_of_iberia\n\t\t\t\tcurrent_year >= 718\n\t\t\t\tNOT = { exists = struggle:iberian_struggle }\n\t\t\t}\n\t\t\tstart_struggle = { struggle_type = iberian_struggle start_phase = struggle_iberia_phase_opportunity }\n\t\t}\n\t\tif = {\n\t\t\tlimit = {\n\t\t\t\thas_game_rule = struggle_persia_toggle_on\n\t\t\t\thas_fp3_dlc_trigger = yes\n\t\t\t\tcurrent_year >= 865\n\t\t\t\tcurrent_year < 970\n\t\t\t\tNOT = { exists = struggle:persian_struggle }\n\t\t\t}\n\t\t\tstart_struggle = { struggle_type = persian_struggle start_phase = struggle_persia_phase_unrest }\n\t\t}\n\t}\n"))
 
 def _migrate():
     for rel, old, new in MIGRATIONS:
@@ -465,7 +502,9 @@ def main():
         s = raw.replace("\r\n", "\n")
         if new in s:
             continue
-        assert s.count(old) == 1, f"{rel} : motif introuvable ou multiple : {old[:60]!r}"
+        if s.count(old) == 0:  # déjà remplacé puis retouché par un correctif plus récent (chaîne de retouches)
+            continue
+        assert s.count(old) == 1, f"{rel} : motif multiple : {old[:60]!r}"
         s = s.replace(old, new)
         if crlf:  # garder les fins de ligne du fichier
             s = s.replace("\n", "\r\n")
