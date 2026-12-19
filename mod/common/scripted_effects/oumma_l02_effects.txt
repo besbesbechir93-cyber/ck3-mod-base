@@ -59,7 +59,6 @@ oumma_l02_found_dar_effect = {
 	get_title = title:h_dar_al_islam
 	add_prestige = oumma_l02_found_prestige_reward
 	dynasty ?= { add_dynasty_prestige = oumma_l02_found_prestige_reward }
-	set_global_variable = { name = created_dar_al_islam value = yes }
 	set_global_variable = { name = oumma_l02_political_dar value = yes }
 	title:h_dar_al_islam = {
 		if = {
@@ -92,31 +91,40 @@ oumma_l02_found_dar_effect = {
 	}
 }
 
-# Root libre. Fin de tous les engagements, puis destruction du titre ; la
-# détection existante de perte du Dar catalyse la crise des fronts.
-oumma_l02_dissolve_effect = {
-	title:h_dar_al_islam.holder ?= {
-		save_scope_as = oumma_l02_hegemon
-		every_in_list = {
-			variable = oumma_l01_dar_member_titles
-			add_to_list = oumma_l02_dissolved_members
-		}
-	}
-	every_in_list = {
-		list = oumma_l02_dissolved_members
-		save_scope_as = oumma_l02_ending_title
-		oumma_l02_end_membership_effect = { TITLE = scope:oumma_l02_ending_title SUSPEND = no }
+# Fin de l'état L02. Appelé pour la destruction native ou en rattrapage annuel
+# si une sauvegarde contient un Dar politique sans détenteur.
+oumma_l02_clear_dar_effect = {
+	remove_global_variable = oumma_l02_political_dar
+	# Les anciennes 0.9.0 posaient le marqueur Vanilla, qui autorise aussi
+	# la création ordinaire du titre. La voie politique ne l'utilise plus.
+	if = {
+		limit = { has_global_variable = created_dar_al_islam }
+		remove_global_variable = created_dar_al_islam
 	}
 	title:h_dar_al_islam = { remove_variable = oumma_l02_strain }
-	remove_global_variable = oumma_l02_political_dar
-	if = { # L06 : journal de la campagne observateur
+	if = {
+		limit = { has_global_variable_list = oumma_l01_titles }
+		every_in_global_list = {
+			variable = oumma_l01_titles
+			limit = { var:oumma_l01_dar_member_partner ?= title:h_dar_al_islam }
+			save_temporary_scope_as = oumma_l02_ending_title
+			oumma_l02_end_membership_effect = { TITLE = scope:oumma_l02_ending_title SUSPEND = no }
+		}
+	}
+	if = {
 		limit = { oumma_test_log_on_trigger = yes }
 		debug_log = "OUMMA|v=0.9.0|event=dar_dissolved"
 		debug_log_date = yes
 	}
 	every_player = { trigger_event = oumma_l02.0004 }
-	oumma_l03_front_catalyst_effect = { CHAR = scope:oumma_l02_hegemon CATALYST = oumma_catalyst_l03_pact_broken }
-	scope:oumma_l02_hegemon ?= {
+}
+
+# Dissolution pour manque de membres. Le hook de destruction clôt l'état L02
+# comme pour un héritier invalide. La pénalité ne concerne que cette voie.
+oumma_l02_dissolve_effect = {
+	title:h_dar_al_islam.holder ?= {
+		save_scope_as = oumma_l02_hegemon
+		oumma_l03_front_catalyst_effect = { CHAR = scope:oumma_l02_hegemon CATALYST = oumma_catalyst_l03_pact_broken }
 		add_prestige = { value = oumma_l02_found_prestige_reward multiply = -1 }
 		destroy_title = title:h_dar_al_islam
 	}

@@ -257,8 +257,16 @@ def main():
     needed = set()
     # Les copies d'objets vanilla (pont des luttes, zz_oumma_v06_bridge) gardent les textes du jeu
     defs_by_folder = lambda folder: toplevel_names([f for f in files(folder) if "zz_oumma_v06_bridge" not in f and not f.endswith("00_game_rules.txt")])
-    for d in defs_by_folder("common/decisions"):
+    decisions = defs_by_folder("common/decisions")
+    overrides = decisions & toplevel_names(files("common/decisions", BASE))
+    for d in decisions - overrides:
         needed |= {d, d + "_desc", d + "_tooltip", d + "_confirm"}
+    # Une décision surchargée peut conserver ses textes Vanilla, dont son infobulle explicite.
+    inherited = {d + suffix for d in overrides for suffix in ("", "_desc", "_confirm")}
+    for p in files("common/decisions"):
+        if "zz_oumma_v06_bridge" not in p and toplevel_names([p]) & overrides:
+            inherited |= set(re.findall(r"^\s*selection_tooltip\s*=\s*([\w.\-]+)[ \t]*$",
+                                        strip_comments(read(p)), re.M))
     for m in defs_by_folder("common/modifiers"):
         needed |= {m}
     for c in defs_by_folder("common/situation/catalysts"):
@@ -297,7 +305,13 @@ def main():
         needed |= set(re.findall(r"(?:title|desc|name) = (oumma_\w+\.[\w\.]+)", t))
     needed = {n for n in needed if not n.startswith("oumma_mamluk_market") or n in needed}
     for lang in ["english", "french"]:
-        miss = sorted(n for n in needed if n not in loc[lang])
+        native_missing = inherited - loc[lang]
+        if native_missing:
+            for p in glob.iglob(os.path.join(BASE, "localization", lang, "**", "*.yml"), recursive=True):
+                native_missing -= set(re.findall(r"^\s+([\w\.\-]+):\d*\s", read(p), re.M))
+                if not native_missing:
+                    break
+        miss = sorted((needed - loc[lang]) | native_missing)
         for n in miss:
             errors.append(f"texte manquant ({lang}) : {n}")
     extra = loc["english"] ^ loc["french"]

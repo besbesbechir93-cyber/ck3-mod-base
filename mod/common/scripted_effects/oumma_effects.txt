@@ -421,7 +421,13 @@ oumma_unity_yearly_effect = {
 oumma_hegemon_check_effect = {
 	if = {
 		limit = {
-			has_global_variable = created_dar_al_islam
+			OR = {
+				has_global_variable = created_dar_al_islam
+				AND = {
+					oumma_l01_enabled_trigger = yes
+					title:h_dar_al_islam = { has_variable = oumma_l02_foundations }
+				}
+			}
 			NOT = { has_global_variable = oumma_hegemon_lost_done }
 			OR = {
 				NOT = { exists = title:h_dar_al_islam.holder }

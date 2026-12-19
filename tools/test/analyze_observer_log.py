@@ -2,7 +2,7 @@
 """Analyse du journal de la campagne 2 (observateur) du mod « Le Destin de l'Oumma ».
 
 Usage :
-    python3 tools/test/analyze_observer_log.py chemin/vers/debug.log [--start 867] [--md rapport.md]
+    python3 tools/test/analyze_observer_log.py chemin/vers/debug.log [--start 867] [--accords on|off] [--md rapport.md]
 
 Le mod écrit des lignes « OUMMA|v=0.4.10|clé=valeur » dans logs/debug.log quand la règle
 « Journal de test » est active. Ce script lit ces lignes, reconstruit une photo par an
@@ -27,6 +27,7 @@ LINE = re.compile(r"OUMMA\|v=([\d.]+)\|(.*)$")
 DATE = re.compile(r"\b(\d{3,4})\.(\d{1,2})\.(\d{1,2})\b")
 
 # Cibles (plan, EQU-01)
+CAMPAIGN_YEARS = 100
 MIN_PHASES_PER_FRONT = 3
 MAX_PHASE_YEARS = 80
 MIN_AVG_PHASE_YEARS = 8  # 0.8.8 : une phase doit durer, pas basculer chaque année
@@ -37,7 +38,7 @@ L06_MIN_CIV_YEARS = 3     # hystérésis L04-1 : 3 bilans (la crise peut entrer 
 
 
 def parse(path):
-    runs, cur, year, last_event = [], None, None, None
+    runs, cur, last_event = [], None, None
     version = None
     with open(path, encoding="utf-8", errors="replace") as f:
         for raw in f:
@@ -58,16 +59,14 @@ def parse(path):
             version = m.group(1)
             kv = dict(p.split("=", 1) for p in m.group(2).split("|") if "=" in p)
             ev = kv.get("event")
+            # Des événements peuvent précéder RUN_START dans le même journal.
+            if cur is None or (ev == "RUN_START" and (cur["checks"] or cur["years"] or cur["l06"])):
+                cur = {"version": version, "checks": [], "years": [], "events": Counter(),
+                       "start_date": None, "fails": [], "l06": [], "dar_timeline": []}
+                runs.append(cur)
             if ev == "RUN_START":
-                # 0.8.8 : des événements (phases, réveils) s'écrivent avant RUN_START ; on garde la même partie.
-                if cur is None or cur["checks"] or cur["years"]:
-                    cur = {"checks": [], "years": [], "events": Counter(), "start_date": None, "fails": [], "l06": []}
-                    runs.append(cur)
                 last_event = ev
                 continue
-            if cur is None:
-                cur = {"checks": [], "years": [], "events": Counter(), "start_date": None, "fails": [], "l06": []}
-                runs.append(cur)
             if ev == "L06_YEAR":
                 cur["l06"].append({"date": None, "front": {}, "vals": {}})
                 last_event = ev
@@ -83,6 +82,8 @@ def parse(path):
                         snap6["vals"]["kind_" + kv["kind"]] = kv.get("titles", "?")
                     else:
                         snap6["vals"].update(kv)
+                        if kv.get("dar") in ("yes", "no"):
+                            cur["dar_timeline"].append(kv["dar"])
                 continue
             if ev == "YEAR":
                 cur["years"].append({"phase": {}, "stability": {}, "vals": {}, "date": None})
@@ -90,6 +91,8 @@ def parse(path):
                 continue
             if ev:
                 cur["events"][ev] += 1
+                if ev in ("dar_founded", "dar_dissolved"):
+                    cur["dar_timeline"].append(ev)
                 last_event = ev
                 continue
             if "check" in kv:
@@ -113,7 +116,7 @@ def parse(path):
     return runs, version
 
 
-def analyse(run, start):
+def analyse(run, start, accords=None):
     res = {"ok": True, "lines": []}
 
     def out(status, text):
@@ -127,14 +130,20 @@ def analyse(run, start):
     for f in run["fails"]:
         out("FAIL", f"valeur hors plage dans le journal : {f}")
 
-    years = run["years"]
-    first = run["start_date"] or start
-    for i, y in enumerate(years):
-        if y["date"] is None:
-            y["date"] = first + i
-    if not years:
+    if not run["years"]:
         out("FAIL", "aucune photo annuelle (YEAR) : la situation a-t-elle démarré ? la règle « Journal de test » est-elle active ?")
         return res
+    first = run["start_date"] or start
+    dates = [y["date"] for y in run["years"]]
+    if (None in dates or dates[0] not in (first, first + 1)
+            or dates[-1] < first + CAMPAIGN_YEARS
+            or any(b != a + 1 for a, b in zip(dates, dates[1:]))):
+        out("FAIL", f"couverture YEAR incomplète : relevés datés et consécutifs attendus de {first} (ou {first + 1}) à {first + CAMPAIGN_YEARS} au moins")
+    if any(not set(FRONTS).issubset(y["phase"]) for y in run["years"]):
+        out("FAIL", "au moins un relevé YEAR ne contient pas les phases de tous les fronts de base")
+    # Les dates estimées servent à afficher les tendances d'un journal incomplet.
+    years = [dict(y, date=y["date"] if y["date"] is not None else first + i)
+             for i, y in enumerate(run["years"])]
     res["lines"].append(f"[INFO] {len(years)} photos annuelles, de {years[0]['date']} à {years[-1]['date']}")
 
     # Indicateurs : plage observée par front de base (tranches de 20)
@@ -211,7 +220,7 @@ def analyse(run, start):
             out("WARN", f"l'IA n'utilise pas {k.replace('rulers_with_', '')} (dernière photo : {v})")
     for ev, n in sorted(run["events"].items()):
         res["lines"].append(f"[INFO] événements {ev} : {n}")
-    analyse_l06(run, first, out, res)
+    analyse_l06(run, first, dates, accords, out, res)
     return res
 
 
@@ -228,31 +237,61 @@ def spans_of(seq):
     return spans
 
 
-def analyse_l06(run, first, out, res):
+def analyse_l06(run, first, dates, accords, out, res):
     """L06 : ordre politique (L03), état civilisationnel (L04), liens (L05), Dar (L02), accords (L01)."""
-    years = run["l06"]
-    if not years:
-        res["lines"].append("[INFO] L01–L05 : aucune ligne l06 (règle « Accords négociés » inactive ?)")
+    snapshots = run["l06"]
+    if accords == "off":
+        if snapshots or run["dar_timeline"]:
+            out("FAIL", "traces d'Accords négociés présentes malgré --accords off")
+        else:
+            out("INFO", "L01–L05 : campagne déclarée sans Accords négociés")
         return
-    for i, y in enumerate(years):
-        if y["date"] is None:
-            y["date"] = first + i
+    if not snapshots:
+        version = tuple(map(int, run["version"].split(".")))
+        if accords == "on" or version >= (0, 9) or run["dar_timeline"]:
+            out("FAIL", "aucun relevé L06 : vérifier la collecte avec Accords négociés, ou indiquer --accords off pour la campagne sans la règle")
+        else:
+            out("INFO", "L01–L05 : journal d'une version antérieure à la 0.9.0")
+        return
+
+    if [y["date"] for y in snapshots] != dates or None in dates:
+        out("FAIL", "couverture L06 incomplète : un relevé daté est attendu pour chaque année YEAR")
+    accord_keys = ("signers", "kind_recognition", "kind_protection", "kind_support", "kind_dar_member")
+    if any(y["vals"].get("dar") not in ("yes", "no")
+           or any(y["vals"].get(k) in (None, "?") for k in accord_keys)
+           or (y["vals"].get("dar") == "yes" and "dar_members" not in y["vals"])
+           for y in snapshots):
+        out("FAIL", "au moins un relevé L06 est incomplet pour le Dar ou les accords")
+    if any(not any(key in y["front"].get(front, {}) for y in snapshots)
+           for front in FRONTS for key in ("order", "civ")):
+        out("FAIL", "données L06 d'ordre ou de civilisation absentes pour au moins un front de base")
+    years = [dict(y, date=y["date"] if y["date"] is not None else first + i)
+             for i, y in enumerate(snapshots)]
     res["lines"].append(f"[INFO] L01–L05 : {len(years)} relevés, de {years[0]['date']} à {years[-1]['date']}")
     # Dar politique (L02)
     dar = [(y["date"], y["vals"].get("dar")) for y in years if y["vals"].get("dar")]
     dar_years = sum(1 for _, v in dar if v == "yes")
     founded, dissolved = run["events"].get("dar_founded", 0), run["events"].get("dar_dissolved", 0)
     res["lines"].append(f"[INFO] Dar politique : {dar_years} année(s) sur {len(dar)}, {founded} fondation(s), {dissolved} dissolution(s)")
-    if dissolved > founded:
-        out("FAIL", f"Dar : plus de dissolutions ({dissolved}) que de fondations ({founded})")
-    starts = sum(1 for a, b in zip(dar, dar[1:]) if a[1] == "no" and b[1] == "yes") + (1 if dar and dar[0][1] == "yes" else 0)
-    if starts and starts != founded:
-        out("WARN", f"Dar : {starts} début(s) de période dans les relevés pour {founded} fondation(s) journalisée(s)")
+    # Une reprise peut commencer après la fondation. Le premier relevé ou
+    # événement établit l'état initial connu, puis les transitions sont ordonnées.
+    state = None
+    for item in run["dar_timeline"]:
+        if item in ("yes", "no"):
+            if state is not None and item != state:
+                out("WARN", "Dar : un relevé change d'état sans transition journalisée")
+            state = item
+        else:
+            next_state = "yes" if item == "dar_founded" else "no"
+            if state == next_state:
+                out("FAIL", "Dar : fondation alors que le Dar existe déjà" if next_state == "yes"
+                    else "Dar : dissolution alors qu'aucun Dar n'est actif")
+            state = next_state
     mem = Counter(y["vals"].get("dar_members") for y in years if y["vals"].get("dar_members"))
     if mem:
         res["lines"].append(f"[INFO] membres actifs du Dar (années par palier) : {dict(sorted(mem.items()))}")
     # Accords (L01)
-    for k in ("signers", "kind_recognition", "kind_protection", "kind_support", "kind_dar_member"):
+    for k in accord_keys:
         c = Counter(y["vals"].get(k) for y in years if y["vals"].get(k))
         res["lines"].append(f"[INFO] accords {k} (années par palier) : {dict(sorted(c.items()))}")
     if all(y["vals"].get("signers") == "0" for y in years):
@@ -287,7 +326,8 @@ def analyse_l06(run, first, out, res):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("log")
-    ap.add_argument("--start", type=int, default=867, help="année de départ si le journal n'a pas de date")
+    ap.add_argument("--start", type=int, default=867, help="année de départ en l'absence d'une date RUN_START")
+    ap.add_argument("--accords", choices=("on", "off"), help="état attendu de la règle Accords négociés")
     ap.add_argument("--md", help="écrire aussi le rapport en Markdown")
     a = ap.parse_args()
     runs, version = parse(a.log)
@@ -296,7 +336,7 @@ def main():
         return 2
     report, ok = [f"# Rapport campagne 2 (mod v{version})", ""], True
     for i, run in enumerate(runs, 1):
-        r = analyse(run, a.start)
+        r = analyse(run, a.start, a.accords)
         ok &= r["ok"]
         report += [f"## Partie {i} : {'RÉUSSIE' if r['ok'] else 'ÉCHEC'}", ""] + [f"- {l}" for l in r["lines"]] + [""]
     report.append(f"**Bilan : {'tous les critères passent' if ok else 'au moins un critère échoue'}.**")

@@ -10,6 +10,7 @@ oumma_l02_found_dar_decision = {
 		oumma_l01_sovereign_trigger = yes
 		highest_held_title_tier >= tier_kingdom
 		NOT = { exists = title:h_dar_al_islam.holder }
+		NOT = { has_global_variable = oumma_l02_political_dar }
 	}
 	is_valid = {
 		custom_tooltip = {

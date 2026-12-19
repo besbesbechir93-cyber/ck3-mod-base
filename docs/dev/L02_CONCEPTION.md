@@ -3,7 +3,7 @@
 Run L02-1, 19/12/2026, depuis `9a6b3d4e` (L01-3). **Implémenté, non testé en jeu** (essais différés à la demande de Bechir). Actif uniquement sous la règle de nouvelle partie **Accords négociés** (`oumma_l01_on`).
 
 ## Arbitrage validé
-Bechir (carte de décision du 19/12/2026) : **hégémonie politique seule**. La fondation donne `h_dar_al_islam` et une coalition de membres. Elle ne change ni chef de foi, ni doctrines, ni titres religieux, ni de jure (garde E-012). L'effet Vanilla `create_dar_al_islam_effect` n'est pas appelé. La décision Vanilla de fondation reste un contenu Vanilla inchangé, hors L02.
+Bechir (carte de décision du 19/12/2026) : **hégémonie politique seule**. La fondation donne `h_dar_al_islam` et une coalition de membres. Elle ne change ni chef de foi, ni doctrines, ni titres religieux, ni de jure (garde E-012). L'effet Vanilla `create_dar_al_islam_effect` n'est pas appelé. Sous « Accords négociés », la décision religieuse Vanilla est masquée et invalide. Hors règle, elle conserve les conditions, les coûts et les effets de Florin 1.21.2.
 
 ## Parcours
 | Étape | Mécanisme | Fichier |
@@ -15,7 +15,7 @@ Bechir (carte de décision du 19/12/2026) : **hégémonie politique seule**. La 
 | Obligations | `oumma_l02_call_member_interaction` (hégémon appelle un membre) et `oumma_l02_call_hegemon_interaction` (membre appelle l'hégémon), guerre défensive la plus ancienne admissible | idem |
 | Maintien | Pulse annuel : au moins 2 membres actifs, sinon tension ; 3 ans de tension = dissolution | `oumma_l02_yearly_effect` |
 | Succession | Engagements suspendus (hooks L01) ; le nouvel hégémon doit réinviter, le membre accepte ou non | lifecycle L01 étendu |
-| Perte et refondation | Dissolution : fin des engagements, destruction du titre, crise des fronts via `oumma_hegemon_check_effect` ; décision à nouveau visible | `oumma_l02_dissolve_effect` |
+| Perte et refondation | Destruction par manque de membres ou héritier invalide : nettoyage commun des engagements, de la tension et du marqueur L02, puis crise des fronts et refondation possible | `oumma_l02_dissolve_effect` |
 | Lecture | Décision `oumma_l02_view_dar_decision` → événement `oumma_l02.0100` (progression, membres, tension, sortie volontaire) | `events/oumma_l02_events.txt` |
 
 ## Conditions de fondation (paramètres de prototype, `script_values/oumma_l02_values.txt`)
@@ -27,7 +27,7 @@ Bechir (carte de décision du 19/12/2026) : **hégémonie politique seule**. La 
 - Coût : 2000 prestige et 500 piété ; gain : 1000 prestige et 1000 prestige dynastique.
 
 ## État canonique (un seul écrivain)
-Les engagements réutilisent le registre L01 avec `KIND = dar_member` : variables `oumma_l01_dar_member_{holder,signer,partner,term,revision,suspended}` sur le **titre principal du membre**, partenaire `title:h_dar_al_islam`, signataire = hégémon, listes `oumma_l01_dar_member_titles` sur les deux personnages. Relation cachée `oumma_l02_dar_member` pour le ciblage IA. Globals : `oumma_l02_political_dar` (Dar politique en place, retiré à la dissolution), `created_dar_al_islam` (Vanilla). Variables du titre Dar : `oumma_l02_strain`, `oumma_l02_foundations`.
+Les engagements réutilisent le registre L01 avec `KIND = dar_member` : variables `oumma_l01_dar_member_{holder,signer,partner,term,revision,suspended}` sur le **titre principal du membre**, partenaire `title:h_dar_al_islam`, signataire = hégémon, listes `oumma_l01_dar_member_titles` sur les deux personnages. Relation cachée `oumma_l02_dar_member` pour le ciblage IA. Le marqueur `oumma_l02_political_dar` indique un Dar politique actif. Le marqueur Vanilla `created_dar_al_islam` n'est plus posé par L02 et les restes des anciennes 0.9.0 sont nettoyés à la perte du titre. Variables du titre Dar : `oumma_l02_strain`, `oumma_l02_foundations`.
 
 ## Conséquences
 - Membre : modificateur `oumma_l02_member_modifier` (+0,5 prestige/mois, +5 opinion des vassaux). Refuser un appel : exclusion et −300 prestige. Sortie volontaire : −200 prestige, l'hégémon est averti.
@@ -45,12 +45,12 @@ Les engagements réutilisent le registre L01 avec `KIND = dar_member` : variable
 | D05 | Membre attaqué appelle l'hégémon | Acceptation : défense ; refus : membre libéré, −300 prestige hégémon, tension |
 | D06 | Décès de l'hégémon | Engagements suspendus, membres à 0 actif, événement de tension ; réinvitation = renouvellement |
 | D07 | Trois ans sous 2 membres | Dissolution (.0004 à tous), titre détruit, crise des fronts, décision de fondation de nouveau visible |
+| D07b | Destruction du Dar par héritier invalide, puis sauvegarde et rechargement | Marqueurs, tension et engagements actifs ou suspendus retirés ; une dissolution journalisée ; refondation politique possible, sans création ordinaire via le marqueur Vanilla |
 | D08 | Membre vassalisé, converti ou en guerre contre l'hégémon | Engagement fermé au hook ou à la réconciliation annuelle |
 | D09 | Sauvegarde/rechargement avec appel en attente | Réponse caduque si la révision a changé |
-| D10 | Règle « Décisions historiques » | Aucun élément L02 visible ; ancienne décision d'unité inchangée |
+| D10 | Comparer les deux règles avec un chef de foi temporel qui satisfait les conditions Vanilla | Avec Accords négociés, seule la voie politique est disponible ; avec Décisions historiques, la décision Vanilla et l'ancienne décision d'unité gardent leurs conditions |
 
 ## Limites connues
 - Aucun contrôle moteur, graphique ou observateur. Contrôles statiques `check_mod.py`/`check_refs.py` seulement (voir DEV_STATE).
-- La décision Vanilla de fondation religieuse reste accessible à un chef de foi temporel ; la fermer exigerait de surcharger un fichier Vanilla (E-022).
 - La tension due à un refus de secours ne compte que si le Dar est sous le minimum de membres : le pulse annuel la remet à zéro sinon.
 - Pas d'interface `.gui` dédiée : lecture par événement et infobulles de décision. Une fenêtre sur le modèle Vanilla reste à faire (L06 ou demande).

@@ -31,7 +31,7 @@ Les contrôles statiques, les essais graphiques et la campagne observateur sont 
 Sortie : un joueur peut demander, obtenir ou perdre une reconnaissance/protection et constater les effets politiques ; IA même chemin. Aucun état fantôme.
 
 ### L02 — Fondation et maintien de Dar al-Islam (runs 4–5)
-**Statut : candidat implémenté (L02-1), essais différés.** Bechir a choisi une hégémonie politique seule. Voir [conception et scénarios](docs/dev/L02_CONCEPTION.md). Reste : campagne D01–D10, réglage des seuils, fenêtre GUI dédiée éventuelle.
+**Statut : candidat implémenté (L02-1), essais différés.** Bechir a choisi une hégémonie politique seule. Voir [conception et scénarios](docs/dev/L02_CONCEPTION.md). Le correctif 0.9.0 traite la décision religieuse concurrente et la destruction sans héritier. Reste la campagne D01–D10 (dont D07b), le réglage des seuils et la fenêtre GUI dédiée éventuelle.
 Dépendance L01. Tracer l'actuelle décision de fondation et consommateurs h_dar_al_islam (wars/bridge/unité/GUI).
 - Proposer et valider candidatures, conditions de légitimité et foi, soutien, couverture, capacités et coûts ; paramétrer dans script_values. Une candidature par candidat ; engagements distincts par partenaire ; expiration/annulation.
 - Décision majeure de fondation utilisant des données observables ; création/transfert du titre et droits démontrés par source ; exclusion conditions impossibles.
@@ -64,7 +64,7 @@ Sortie : crise ou ouverture de route affecte principalement les fronts liés ; p
 Statut : L05-1 IMPLEMENTE (branche `claude/project-thread-l1eno8`, [conception](docs/dev/L05_CONCEPTION.md)), statique fait, runtime NOT_RUN. Routes commerciales natives écartées (DLC Silk and Silver). Reste : carte/liste nommée des liaisons si bindings prouvés, réglage après R01–R13.
 
 ### L06 — Intégration complète et release (runs 14–15, ajustables)
-**Statut : statique fait, runtime NOT_RUN (essais différés à la demande de Bechir).** Candidat 0.9.0 et archive reproductible ; vérificateurs étendus, `check_regen.py`, journal observateur des couches L01–L05. [Rapport et campagne à jouer](docs/dev/L06_RELEASE.md). Reste : validation visuelle, campagne observateur avec et sans la règle, corrections et publication selon les critères du rapport.
+**Statut : statique fait, runtime NOT_RUN (essais différés à la demande de Bechir).** Candidat 0.9.0 et archive reproductible ; vérificateurs étendus, `check_regen.py`, journal observateur des couches L01–L05, contrôle de complétude des relevés et reprise d'un Dar préexistant testés en Python. [Rapport et campagne à jouer](docs/dev/L06_RELEASE.md). Reste : validation visuelle, campagne observateur avec et sans la règle, corrections et publication selon les critères du rapport.
 - Statique sur mod entier : syntaxe, scopes, symboles, références, localisation FR/EN, collisions, GUI, scripts compilés/générés, dépendances, packaging ; replay des régressions. 
 - Validation visuelle : démarrage/lobby, phases, carte, Dar, interactions acceptées/refusées, motifs désactivés, tooltip exact, droits/obligations, successions, save/reload.
 - Campagne observer (démarrage 867, seconde date selon disponibilité) : distributions phases, durée, fréquence fondations/effondrements, adhésions, IA, guerres, perf, logs. Même durée/playset baseline et candidat ; distinguer anomalie, design et tuning. Ne pas déclarer zéro erreur sans logs.

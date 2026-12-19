@@ -1,7 +1,38 @@
 ﻿# L02 — Dar al-Islam politique (règle « Accords négociés »).
 yearly_global_pulse = { on_actions = { oumma_l02_yearly } }
 
+on_title_destroyed = { on_actions = { oumma_l02_title_destroyed } }
+
+oumma_l02_title_destroyed = {
+	trigger = {
+		oumma_l01_enabled_trigger = yes
+		scope:landed_title ?= { this = title:h_dar_al_islam }
+		has_global_variable = oumma_l02_political_dar
+	}
+	effect = { oumma_l02_clear_dar_effect = yes }
+}
+
 oumma_l02_yearly = {
-	trigger = { oumma_l02_political_dar_trigger = yes }
-	effect = { oumma_l02_yearly_effect = yes }
+	trigger = {
+		oumma_l01_enabled_trigger = yes
+		OR = {
+			has_global_variable = oumma_l02_political_dar
+			AND = { # Ancienne 0.9.0 : le Dar politique était déjà dissous.
+				has_global_variable = created_dar_al_islam
+				title:h_dar_al_islam = { has_variable = oumma_l02_foundations }
+				NOT = { exists = title:h_dar_al_islam.holder }
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { oumma_l02_political_dar_trigger = yes }
+			oumma_l02_yearly_effect = yes
+		}
+		else_if = {
+			limit = { has_global_variable = oumma_l02_political_dar }
+			oumma_l02_clear_dar_effect = yes
+		}
+		else = { remove_global_variable = created_dar_al_islam }
+	}
 }

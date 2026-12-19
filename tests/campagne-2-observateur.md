@@ -40,10 +40,10 @@ Laisser tourner jusqu'en **1067** (200 ans). Si c'est trop long, s'arrêter au m
 Depuis le dossier du dépôt :
 
 ```bash
-python3 tools/test/analyze_observer_log.py "chemin/vers/logs/debug.log" --md rapport-campagne-2.md
+python3 tools/test/analyze_observer_log.py "chemin/vers/logs/debug.log" --accords on --md rapport-campagne-2.md
 ```
 
-Le script affiche et enregistre un rapport. Renvoyez-moi `rapport-campagne-2.md`, `debug.log`, `error.log` et vos captures.
+Utiliser `--accords off` pour la campagne sans « Accords négociés ». Sans date `RUN_START`, `--start` indique l'année de départ des 100 ans à vérifier. Le script affiche et enregistre un rapport. Renvoyez-moi `rapport-campagne-2.md`, `debug.log`, `error.log` et vos captures.
 
 ## 5. Critères
 
