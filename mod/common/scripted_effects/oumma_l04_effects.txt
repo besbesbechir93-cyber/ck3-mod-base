@@ -47,6 +47,11 @@ oumma_l04_front_civ_effect = {
 	oumma_l04_dim_reset_effect = { D = kno }
 	oumma_l04_dim_reset_effect = { D = rel }
 	oumma_l04_dim_reset_effect = { D = soc }
+	set_variable = { name = oumma_l04_gap_adm value = 0 }
+	set_variable = { name = oumma_l04_gap_mil value = 0 }
+	set_variable = { name = oumma_l04_gap_eco value = 0 }
+	set_variable = { name = oumma_l04_gap_rel value = 0 }
+	set_variable = { name = oumma_l04_gap_soc value = 0 }
 	every_situation_sub_region_county = {
 		limit = {
 			exists = holder
@@ -69,6 +74,12 @@ oumma_l04_front_civ_effect = {
 			change_variable = { name = oumma_l04_need_rel add = 1 }
 			change_variable = { name = oumma_l04_cap_soc add = scope:oumma_l04_county.oumma_l04_c_soc_cap }
 			change_variable = { name = oumma_l04_need_soc add = scope:oumma_l04_county.oumma_l04_c_soc_need }
+			# L04-2 : causes (comtés qui manquent de la ressource du domaine).
+			change_variable = { name = oumma_l04_gap_adm add = scope:oumma_l04_county.oumma_l04_c_gap_adm }
+			change_variable = { name = oumma_l04_gap_mil add = scope:oumma_l04_county.oumma_l04_c_gap_mil }
+			change_variable = { name = oumma_l04_gap_eco add = scope:oumma_l04_county.oumma_l04_c_gap_eco }
+			change_variable = { name = oumma_l04_gap_rel add = scope:oumma_l04_county.oumma_l04_c_gap_rel }
+			change_variable = { name = oumma_l04_gap_soc add = scope:oumma_l04_county.oumma_l04_c_gap_soc }
 		}
 	}
 	if = {
@@ -125,6 +136,24 @@ oumma_l04_front_civ_effect = {
 		}
 		set_variable = { name = oumma_l04_index_prev value = var:oumma_l04_index }
 		oumma_l04_front_state_effect = yes
+		# L04-2 : paliers, causes et conséquences du bilan.
+		oumma_l04_dim_tier_effect = { D = adm }
+		oumma_l04_dim_tier_effect = { D = mil }
+		oumma_l04_dim_tier_effect = { D = eco }
+		oumma_l04_dim_tier_effect = { D = kno }
+		oumma_l04_dim_tier_effect = { D = rel }
+		oumma_l04_dim_tier_effect = { D = soc }
+		# Établissements savants manquants (un pour cinq comtés).
+		set_variable = {
+			name = oumma_l04_gap_kno
+			value = {
+				value = var:oumma_l04_need_kno
+				subtract = var:oumma_l04_cap_kno
+				min = 0
+				ceiling = yes
+			}
+		}
+		oumma_l04_front_consequences_effect = yes
 	}
 }
 
@@ -133,9 +162,14 @@ oumma_l04_front_state_effect = {
 	# Candidat de l'année.
 	if = {
 		limit = {
+			# L04-2 : des déficits nombreux mais stables relèvent d'un front pauvre,
+			# pas d'une crise ; ils comptent seulement s'ils s'aggravent.
 			OR = {
 				var:oumma_l04_index < oumma_l04_crisis_index
-				var:oumma_l04_deficits >= oumma_l04_crisis_deficits
+				AND = {
+					var:oumma_l04_deficits >= oumma_l04_crisis_deficits
+					var:oumma_l04_trend < 0
+				}
 				var:oumma_l04_shock_share >= oumma_l04_shock_share
 			}
 		}
@@ -150,7 +184,8 @@ oumma_l04_front_state_effect = {
 			NOT = {
 				AND = {
 					var:oumma_l04_index >= oumma_l04_recovered_index
-					var:oumma_l04_deficits = 0
+					var:oumma_l04_deficits <= oumma_l04_recovered_deficits
+					var:oumma_l04_shock_share < oumma_l04_shock_share
 				}
 			}
 		}
@@ -166,9 +201,13 @@ oumma_l04_front_state_effect = {
 	}
 	else_if = {
 		limit = {
+			# L04-2 : le déclin est une détérioration, pas un niveau.
 			OR = {
 				var:oumma_l04_trend <= oumma_l04_decline_trend
-				var:oumma_l04_deficits >= 2
+				AND = {
+					var:oumma_l04_deficits >= 2
+					var:oumma_l04_trend < 0
+				}
 			}
 		}
 		set_variable = { name = oumma_l04_candidate_n value = 3 }
@@ -249,5 +288,195 @@ oumma_l04_front_civ_catalysts_effect = {
 			oumma_front_muslim_civil_wars = 0
 		}
 		trigger_sub_region_catalyst = oumma_catalyst_l04_civ_flourish
+	}
+}
+
+############################
+# L04-2 : conséquences civilisationnelles
+# Coûts (déficit < 40), risques (déficit chronique, 5 bilans) et prérogatives
+# (score >= 75). Les clés de modificateurs n'apparaissent dans aucun jeu de
+# modificateurs de phase (oumma_situation.txt) : rien n'est compté deux fois.
+# Les marques durent 400 jours et sont retirées puis reposées à chaque bilan :
+# un comté perdu ou un souverain parti les perd au plus tard l'année suivante.
+############################
+
+# Front scope : série de déficits et palier du domaine $D$.
+oumma_l04_dim_tier_effect = {
+	if = {
+		limit = { var:oumma_l04_score_$D$ < oumma_l04_deficit_score }
+		change_variable = { name = oumma_l04_deficit_years_$D$ add = 1 }
+		if = {
+			limit = { var:oumma_l04_deficit_years_$D$ >= oumma_l04_chronic_reviews }
+			set_variable = { name = oumma_l04_tier_$D$ value = -2 }
+			set_variable = { name = oumma_l04_tf_$D$ value = flag:chronic }
+		}
+		else = {
+			set_variable = { name = oumma_l04_tier_$D$ value = -1 }
+			set_variable = { name = oumma_l04_tf_$D$ value = flag:deficit }
+		}
+	}
+	else = {
+		set_variable = { name = oumma_l04_deficit_years_$D$ value = 0 }
+		if = {
+			limit = { var:oumma_l04_score_$D$ >= oumma_l04_strong_score }
+			set_variable = { name = oumma_l04_tier_$D$ value = 1 }
+			set_variable = { name = oumma_l04_tf_$D$ value = flag:strong }
+		}
+		else = {
+			set_variable = { name = oumma_l04_tier_$D$ value = 0 }
+			set_variable = { name = oumma_l04_tf_$D$ value = flag:normal }
+		}
+	}
+}
+
+# Comté : recopie le palier du front (lu par les coûts des actions et la fondation du Dar).
+oumma_l04_county_copy_tier_effect = {
+	set_variable = {
+		name = oumma_l04_t_$D$
+		value = scope:oumma_l04_front.var:oumma_l04_tier_$D$
+		days = 400
+	}
+}
+
+# Retrait sans erreur si absent.
+oumma_l04_remove_county_modifier_effect = {
+	if = {
+		limit = { has_county_modifier = $M$ }
+		remove_county_modifier = $M$
+	}
+}
+oumma_l04_remove_character_modifier_effect = {
+	if = {
+		limit = { has_character_modifier = $M$ }
+		remove_character_modifier = $M$
+	}
+}
+
+# Personnage : pose les marques d'un domaine selon le palier du front
+# (DEFICIT / CHRONIC / STRONG = modificateurs ; « none » pour aucun).
+oumma_l04_character_tier_modifier_effect = {
+	if = {
+		limit = { scope:oumma_l04_front = { oumma_l04_tier_is_trigger = { D = $D$ N = -2 } } }
+		add_character_modifier = { modifier = oumma_l04_$D$_chronic_modifier days = 400 }
+	}
+	else_if = {
+		limit = { scope:oumma_l04_front = { oumma_l04_tier_is_trigger = { D = $D$ N = -1 } } }
+		add_character_modifier = { modifier = oumma_l04_$D$_deficit_modifier days = 400 }
+	}
+}
+oumma_l04_character_strong_modifier_effect = {
+	if = {
+		limit = { scope:oumma_l04_front = { oumma_l04_tier_is_trigger = { D = $D$ N = 1 } } }
+		add_character_modifier = { modifier = oumma_l04_$D$_strong_modifier days = 400 }
+	}
+}
+
+# Front scope (après le calcul des scores) : seconde passe sur les comtés comptés.
+oumma_l04_front_consequences_effect = {
+	every_situation_sub_region_county = {
+		limit = {
+			exists = holder
+			holder.top_liege = { oumma_is_muslim_trigger = yes }
+		}
+		# Paliers et état lisibles depuis le comté.
+		oumma_l04_county_copy_tier_effect = { D = adm }
+		oumma_l04_county_copy_tier_effect = { D = mil }
+		oumma_l04_county_copy_tier_effect = { D = eco }
+		oumma_l04_county_copy_tier_effect = { D = kno }
+		oumma_l04_county_copy_tier_effect = { D = rel }
+		oumma_l04_county_copy_tier_effect = { D = soc }
+		set_variable = {
+			name = oumma_l04_c_state_n
+			value = scope:oumma_l04_front.var:oumma_l04_state_n
+			days = 400
+		}
+		# Marques locales : défense (militaire fort), sécurité des campagnes (cohésion).
+		oumma_l04_remove_county_modifier_effect = { M = oumma_l04_mil_strong_modifier }
+		oumma_l04_remove_county_modifier_effect = { M = oumma_l04_soc_deficit_modifier }
+		oumma_l04_remove_county_modifier_effect = { M = oumma_l04_soc_chronic_modifier }
+		oumma_l04_remove_county_modifier_effect = { M = oumma_l04_soc_strong_modifier }
+		if = {
+			limit = { scope:oumma_l04_front = { oumma_l04_tier_is_trigger = { D = mil N = 1 } } }
+			add_county_modifier = { modifier = oumma_l04_mil_strong_modifier days = 400 }
+		}
+		if = {
+			limit = { scope:oumma_l04_front = { oumma_l04_tier_is_trigger = { D = soc N = -2 } } }
+			add_county_modifier = { modifier = oumma_l04_soc_chronic_modifier days = 400 }
+		}
+		else_if = {
+			limit = { scope:oumma_l04_front = { oumma_l04_tier_is_trigger = { D = soc N = -1 } } }
+			add_county_modifier = { modifier = oumma_l04_soc_deficit_modifier days = 400 }
+		}
+		else_if = {
+			limit = { scope:oumma_l04_front = { oumma_l04_tier_is_trigger = { D = soc N = 1 } } }
+			add_county_modifier = { modifier = oumma_l04_soc_strong_modifier days = 400 }
+		}
+		# Souverains du front : souverain suprême dont la capitale est ici
+		# (un souverain n'appartient qu'au front de sa capitale).
+		holder.top_liege = {
+			if = {
+				limit = {
+					exists = capital_county
+					NOT = { is_in_list = oumma_l04_sovereigns }
+					scope:oumma_l04_front = { situation_sub_region_has_county = prev.capital_county }
+				}
+				add_to_temporary_list = oumma_l04_sovereigns
+			}
+		}
+	}
+	set_variable = { name = oumma_l04_sovereign_n value = 0 }
+	every_in_list = {
+		list = oumma_l04_sovereigns
+		scope:oumma_l04_front = { change_variable = { name = oumma_l04_sovereign_n add = 1 } }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_adm_deficit_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_adm_chronic_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_adm_strong_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_mil_deficit_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_mil_chronic_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_eco_deficit_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_eco_chronic_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_eco_strong_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_kno_deficit_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_kno_chronic_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_kno_strong_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_rel_deficit_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_rel_chronic_modifier }
+		oumma_l04_remove_character_modifier_effect = { M = oumma_l04_rel_strong_modifier }
+		oumma_l04_character_tier_modifier_effect = { D = adm }
+		oumma_l04_character_strong_modifier_effect = { D = adm }
+		oumma_l04_character_tier_modifier_effect = { D = mil }
+		oumma_l04_character_tier_modifier_effect = { D = eco }
+		oumma_l04_character_strong_modifier_effect = { D = eco }
+		oumma_l04_character_tier_modifier_effect = { D = kno }
+		oumma_l04_character_strong_modifier_effect = { D = kno }
+		oumma_l04_character_tier_modifier_effect = { D = rel }
+		oumma_l04_character_strong_modifier_effect = { D = rel }
+	}
+	# Risque : administration en déficit chronique, un comté déjà mal tenu tombe
+	# dans la corruption Vanilla (effet et garde de 00_county_corruption_*).
+	if = {
+		limit = {
+			oumma_l04_tier_is_trigger = { D = adm N = -2 }
+			NOT = { has_variable = oumma_l04_risk_adm_cd }
+			any_situation_sub_region_county = {
+				exists = holder
+				holder.top_liege = { oumma_is_muslim_trigger = yes }
+				is_valid_for_county_corruption_trigger = yes
+			}
+		}
+		set_variable = { name = oumma_l04_risk_adm_cd value = yes years = 5 }
+		random_situation_sub_region_county = {
+			limit = {
+				exists = holder
+				holder.top_liege = { oumma_is_muslim_trigger = yes }
+				is_valid_for_county_corruption_trigger = yes
+			}
+			add_random_county_corruption_modifier_effect = yes
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			debug_log = "OUMMA|l04|event=risk_adm_corruption"
+			debug_log_scopes = yes
+		}
 	}
 }

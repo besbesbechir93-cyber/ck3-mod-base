@@ -49,7 +49,7 @@ Dépendances L01/L02. Modifier la définition de situation, producteurs de catal
 Sortie : changement politique observé après modification du pouvoir, pas après fatigue ; aucune récompense automatique sans résultat.
 
 ### L04 — Couche civilisationnelle (runs 9–11)
-**Statut : L04-1 (six domaines, état civilisationnel, liaison Crise/Renouveau/Coexistence, interface) implémenté, essais différés.** [Conception](docs/dev/L04_CONCEPTION.md). Reste L04-2 : conséquences par ressources/prérogatives/risques, vue des besoins non satisfaits, réglage des seuils.
+**Statut : L04-1 (six domaines, état civilisationnel, liaison Crise/Renouveau/Coexistence, interface) et L04-2 (coûts, risques, prérogatives, garde de fondation du Dar, vue des besoins, seuils révisés à la lecture) implémentés, essais différés.** [Conception](docs/dev/L04_CONCEPTION.md). Reste : réglage des seuils et montants après campagnes C01–C16.
 Dépendance contrats L00/L03. Préparer petits calculs indépendants avant liaison au cycle.
 - Définir pour six dimensions un numérateur/denominateur bornés et comparables ; sources par comté, titre, personnage, institution ; distinguer besoins et stocks, uniformiser unités, ne pas compter vassaux deux fois.
 - Démarrer administration, militaire, économie comme tranche mesurable ; ajouter savoir, religion/justice, social avec producteurs Majlis/Dîn, furusiyya, mamelouks, waqfs, districts, cadis/muftis, dhimma.

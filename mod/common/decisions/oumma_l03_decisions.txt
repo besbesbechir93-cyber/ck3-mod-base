@@ -15,7 +15,7 @@ oumma_l03_call_jihad_decision = {
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans }
 	}
 	is_valid = {
-		piety >= 100
+		piety >= oumma_l04_jihad_piety_cost # L04-2 : selon le domaine militaire du front
 		custom_tooltip = {
 			text = oumma_l03_call_jihad_war_tt
 			any_character_war = { oumma_l03_holy_front_war_trigger = { ACTOR = root } }
@@ -47,7 +47,7 @@ oumma_l03_call_jihad_decision = {
 			oumma_l03_rally_effect = { SAME_FRONT = yes }
 			if = {
 				limit = { var:oumma_l03_rallied > 0 }
-				add_piety = -100
+				add_piety = { value = oumma_l04_jihad_piety_cost multiply = -1 }
 				oumma_change_rayonnement_effect = { VALUE = 3 }
 				send_interface_toast = {
 					type = event_toast_effect_good
@@ -154,7 +154,7 @@ oumma_l03_union_truce_decision = {
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation }
 	}
 	is_valid = {
-		prestige >= 150
+		prestige >= oumma_l04_union_prestige_cost # L04-2 : selon la cohésion sociale du front
 		custom_tooltip = {
 			text = oumma_l03_union_independent_tt
 			is_independent_ruler = yes
@@ -170,7 +170,7 @@ oumma_l03_union_truce_decision = {
 			oumma_l03_union_effect = yes
 			if = {
 				limit = { var:oumma_l03_united > 0 }
-				add_prestige = -150
+				add_prestige = { value = oumma_l04_union_prestige_cost multiply = -1 }
 				oumma_change_rayonnement_effect = { VALUE = 3 }
 				oumma_l03_mv_service_effect = { MV = legitimists }
 				oumma_l03_front_catalyst_effect = { CHAR = root CATALYST = oumma_catalyst_l03_pact_sealed }
@@ -210,7 +210,7 @@ oumma_l03_hold_fair_decision = {
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence }
 	}
 	is_valid = {
-		gold >= 150
+		gold >= oumma_l04_fair_gold_cost # L04-2 : selon le domaine économique du front
 		custom_tooltip = {
 			text = oumma_l03_fair_community_tt
 			capital_county ?= { has_variable = oumma_dhimmi_share }
@@ -223,7 +223,7 @@ oumma_l03_hold_fair_decision = {
 	effect = {
 		custom_tooltip = oumma_l03_hold_fair_decision_effect_tt
 		hidden_effect = {
-			remove_short_term_gold = 150
+			remove_short_term_gold = oumma_l04_fair_gold_cost
 			capital_county = {
 				change_variable = { name = oumma_dhimmi_share add = 5 }
 				clamp_variable = { name = oumma_dhimmi_share min = 0 max = 60 }
