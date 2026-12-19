@@ -31,6 +31,9 @@ MIN_PHASES_PER_FRONT = 3
 MAX_PHASE_YEARS = 80
 MIN_AVG_PHASE_YEARS = 8  # 0.8.8 : une phase doit durer, pas basculer chaque année
 UNITED_MIN, UNITED_MAX = 0, 2
+# L06 : couches L01–L05 (règle « Accords négociés »), lignes « OUMMA|v=…|l06|… »
+L06_MIN_ORDER_YEARS = 2   # hystérésis L03-1 : 2 bilans concordants
+L06_MIN_CIV_YEARS = 3     # hystérésis L04-1 : 3 bilans (la crise peut entrer tout de suite)
 
 
 def parse(path):
@@ -42,10 +45,12 @@ def parse(path):
             if not m:
                 # Ligne de date écrite par debug_log_date juste après un événement.
                 d = DATE.search(raw)
-                if d and last_event in ("YEAR", "RUN_START") and cur is not None:
+                if d and last_event in ("YEAR", "RUN_START", "L06_YEAR") and cur is not None:
                     y = int(d.group(1))
                     if last_event == "YEAR" and cur["years"]:
                         cur["years"][-1]["date"] = y
+                    elif last_event == "L06_YEAR" and cur["l06"]:
+                        cur["l06"][-1]["date"] = y
                     elif last_event == "RUN_START":
                         cur["start_date"] = y
                     last_event = None
@@ -56,13 +61,29 @@ def parse(path):
             if ev == "RUN_START":
                 # 0.8.8 : des événements (phases, réveils) s'écrivent avant RUN_START ; on garde la même partie.
                 if cur is None or cur["checks"] or cur["years"]:
-                    cur = {"checks": [], "years": [], "events": Counter(), "start_date": None, "fails": []}
+                    cur = {"checks": [], "years": [], "events": Counter(), "start_date": None, "fails": [], "l06": []}
                     runs.append(cur)
                 last_event = ev
                 continue
             if cur is None:
-                cur = {"checks": [], "years": [], "events": Counter(), "start_date": None, "fails": []}
+                cur = {"checks": [], "years": [], "events": Counter(), "start_date": None, "fails": [], "l06": []}
                 runs.append(cur)
+            if ev == "L06_YEAR":
+                cur["l06"].append({"date": None, "front": {}, "vals": {}})
+                last_event = ev
+                continue
+            if m.group(2).startswith("l06|"):
+                if any("FAIL" in v for v in kv.values()):
+                    cur["fails"].append(m.group(2))
+                if cur["l06"]:
+                    snap6 = cur["l06"][-1]
+                    if "front" in kv:
+                        snap6["front"].setdefault(kv["front"], {}).update({k: v for k, v in kv.items() if k != "front"})
+                    elif "kind" in kv:
+                        snap6["vals"]["kind_" + kv["kind"]] = kv.get("titles", "?")
+                    else:
+                        snap6["vals"].update(kv)
+                continue
             if ev == "YEAR":
                 cur["years"].append({"phase": {}, "stability": {}, "vals": {}, "date": None})
                 last_event = ev
@@ -190,7 +211,77 @@ def analyse(run, start):
             out("WARN", f"l'IA n'utilise pas {k.replace('rulers_with_', '')} (dernière photo : {v})")
     for ev, n in sorted(run["events"].items()):
         res["lines"].append(f"[INFO] événements {ev} : {n}")
+    analyse_l06(run, first, out, res)
     return res
+
+
+def spans_of(seq):
+    """[(date, valeur)] → [(valeur, début, fin)] ; la dernière période est en cours."""
+    if not seq:
+        return []
+    spans, (start_y, prev) = [], seq[0]
+    for d, v in seq[1:]:
+        if v != prev:
+            spans.append((prev, start_y, d))
+            start_y, prev = d, v
+    spans.append((prev, start_y, seq[-1][0]))
+    return spans
+
+
+def analyse_l06(run, first, out, res):
+    """L06 : ordre politique (L03), état civilisationnel (L04), liens (L05), Dar (L02), accords (L01)."""
+    years = run["l06"]
+    if not years:
+        res["lines"].append("[INFO] L01–L05 : aucune ligne l06 (règle « Accords négociés » inactive ?)")
+        return
+    for i, y in enumerate(years):
+        if y["date"] is None:
+            y["date"] = first + i
+    res["lines"].append(f"[INFO] L01–L05 : {len(years)} relevés, de {years[0]['date']} à {years[-1]['date']}")
+    # Dar politique (L02)
+    dar = [(y["date"], y["vals"].get("dar")) for y in years if y["vals"].get("dar")]
+    dar_years = sum(1 for _, v in dar if v == "yes")
+    founded, dissolved = run["events"].get("dar_founded", 0), run["events"].get("dar_dissolved", 0)
+    res["lines"].append(f"[INFO] Dar politique : {dar_years} année(s) sur {len(dar)}, {founded} fondation(s), {dissolved} dissolution(s)")
+    if dissolved > founded:
+        out("FAIL", f"Dar : plus de dissolutions ({dissolved}) que de fondations ({founded})")
+    starts = sum(1 for a, b in zip(dar, dar[1:]) if a[1] == "no" and b[1] == "yes") + (1 if dar and dar[0][1] == "yes" else 0)
+    if starts and starts != founded:
+        out("WARN", f"Dar : {starts} début(s) de période dans les relevés pour {founded} fondation(s) journalisée(s)")
+    mem = Counter(y["vals"].get("dar_members") for y in years if y["vals"].get("dar_members"))
+    if mem:
+        res["lines"].append(f"[INFO] membres actifs du Dar (années par palier) : {dict(sorted(mem.items()))}")
+    # Accords (L01)
+    for k in ("signers", "kind_recognition", "kind_protection", "kind_support", "kind_dar_member"):
+        c = Counter(y["vals"].get(k) for y in years if y["vals"].get(k))
+        res["lines"].append(f"[INFO] accords {k} (années par palier) : {dict(sorted(c.items()))}")
+    if all(y["vals"].get("signers") == "0" for y in years):
+        out("WARN", "aucun accord L01 de toute la partie : l'IA n'utilise pas les interactions (réglage)")
+    # Fronts : ordre, civilisation, liens
+    fronts = sorted({f for y in years for f in y["front"]})
+    for fr in fronts:
+        parts = []
+        for key, mini, label in (("order", L06_MIN_ORDER_YEARS, "ordre"), ("civ", L06_MIN_CIV_YEARS, "civilisation")):
+            seq = [(y["date"], y["front"][fr][key]) for y in years if y["front"].get(fr, {}).get(key)]
+            sp = spans_of(seq)
+            if not sp:
+                continue
+            parts.append(f"{label} " + " → ".join(f"{v} ({b - a} a)" for v, a, b in sp))
+            short = [(v, b - a) for v, a, b in sp[:-1] if b - a < mini and not (key == "civ" and v == "crisis")]
+            if short:
+                out("WARN", f"front {fr} : {label} tenu moins de {mini} ans hors fin de partie {short} (hystérésis ?)")
+        links = Counter(y["front"][fr]["links"] for y in years if y["front"].get(fr, {}).get("links"))
+        if links:
+            parts.append(f"liens {dict(sorted(links.items()))}")
+        if parts:
+            res["lines"].append(f"[INFO] front {fr} : " + " ; ".join(parts))
+    crisis = sum(1 for y in years for f in y["front"].values() if f.get("civ") == "crisis")
+    total = sum(1 for y in years for f in y["front"].values() if f.get("civ"))
+    if total:
+        share = crisis / total
+        res["lines"].append(f"[INFO] part des années-fronts en crise L04 : {share:.0%}")
+        if share > 0.5:
+            out("WARN", "plus de la moitié des années-fronts en crise L04 : seuils à régler (E-008)")
 
 
 def main():
