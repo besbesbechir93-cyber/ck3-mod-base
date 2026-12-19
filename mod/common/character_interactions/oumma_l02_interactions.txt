@@ -1,0 +1,304 @@
+﻿# L02 — Interactions du Dar al-Islam politique. Aucun coût à l'envoi ;
+# les effets passent par une résolution gardée par la révision capturée.
+
+# L'hégémon invite un souverain musulman, ou renouvelle un engagement suspendu
+# par une succession.
+oumma_l02_invite_member_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 33
+	icon = alliance
+	desc = oumma_l02_invite_member_desc
+	greeting = positive
+	notification_text = oumma_l02_invite_member_proposal
+	popup_on_receive = yes
+	show_effects_in_notification = no
+	ai_min_reply_days = 3
+	ai_max_reply_days = 12
+	cooldown_against_recipient = { years = 2 }
+
+	is_available = {
+		oumma_l02_hegemon_trigger = yes
+		oumma_l01_signing_trigger = yes
+	}
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = { oumma_l01_sovereign_trigger = yes }
+	}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = oumma_l02_invite_member_requirements
+			oumma_l02_can_invite_trigger = yes
+		}
+	}
+	can_send = { oumma_l02_can_invite_trigger = yes }
+	on_send = {
+		oumma_l01_capture_request_effect = {
+			OWNER = scope:recipient.primary_title
+			PARTNER = title:h_dar_al_islam
+			REVISION = oumma_l01_dar_member_revision
+		}
+	}
+	on_accept = {
+		if = {
+			limit = {
+				oumma_l01_request_current_trigger = {
+					HOLDER = scope:recipient
+					SIGNER = scope:actor
+					REVISION = oumma_l01_dar_member_revision
+				}
+				scope:recipient.primary_title = scope:oumma_l01_owner
+				oumma_l02_can_invite_trigger = yes
+			}
+			oumma_l02_register_member_effect = {
+				TITLE = scope:oumma_l01_owner
+				MEMBER = scope:recipient
+				HEGEMON = scope:actor
+			}
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l02_invite_member_accepted }
+		}
+		else = {
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+		}
+	}
+
+	ai_targets = { ai_recipients = neighboring_rulers max = 10 }
+	ai_targets = { ai_recipients = scripted_relations }
+	ai_frequency = 12
+	ai_will_do = {
+		base = 60
+		modifier = {
+			add = 40
+			scope:recipient.primary_title ?= { oumma_l02_renewable_member_title_trigger = yes }
+		}
+	}
+	ai_accept = {
+		base = 0
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+		modifier = {
+			add = 30
+			scope:recipient.primary_title ?= { oumma_l02_renewable_member_title_trigger = yes }
+			desc = oumma_l02_ai_renewal
+		}
+		modifier = {
+			add = 15
+			scope:recipient.faith = scope:actor.faith
+			desc = oumma_l02_ai_same_faith
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { any_character_war = { primary_defender = scope:recipient } }
+			desc = oumma_l02_ai_needs_protection
+		}
+		modifier = {
+			add = -25
+			scope:recipient = { highest_held_title_tier >= tier_empire }
+			desc = oumma_l02_ai_great_power
+		}
+	}
+}
+
+# L'hégémon appelle un membre dans sa plus ancienne guerre défensive admissible.
+oumma_l02_call_member_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 32
+	icon = alliance
+	desc = oumma_l02_call_member_desc
+	greeting = positive
+	notification_text = oumma_l02_call_member_proposal
+	popup_on_receive = yes
+	show_effects_in_notification = no
+	ai_min_reply_days = 2
+	ai_max_reply_days = 6
+	use_diplomatic_range = no
+	cooldown_against_recipient = { years = 1 }
+
+	is_available = {
+		oumma_l02_hegemon_trigger = yes
+		oumma_l01_signing_trigger = yes
+		is_at_war = yes
+	}
+	is_shown = {
+		scope:actor = { has_relation_oumma_l02_dar_member = scope:recipient }
+	}
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l02_call_member_requirements
+			oumma_l02_call_pair_trigger = { MEMBER = scope:recipient HEGEMON = scope:actor DEFENDER = scope:actor HELPER = scope:recipient }
+		}
+	}
+	on_send = {
+		oumma_l01_capture_request_effect = {
+			OWNER = scope:recipient.primary_title
+			PARTNER = title:h_dar_al_islam
+			REVISION = oumma_l01_dar_member_revision
+		}
+		scope:actor = {
+			ordered_character_war = {
+				limit = {
+					oumma_l01_defensive_war_trigger = { CALIPH = scope:actor PROTECTOR = scope:recipient }
+				}
+				order_by = war_days
+				max = 1
+				check_range_bounds = no
+				save_scope_as = oumma_l01_war
+			}
+		}
+	}
+	on_accept = {
+		if = {
+			limit = {
+				oumma_l02_call_current_trigger = { MEMBER = scope:recipient HEGEMON = scope:actor DEFENDER = scope:actor HELPER = scope:recipient }
+			}
+			scope:oumma_l01_war = { add_defender = scope:recipient }
+			if = {
+				limit = { scope:recipient = { is_defender_in_war = scope:oumma_l01_war } }
+				scope:oumma_l01_war = {
+					add_to_variable_list = { name = oumma_l01_answered_by target = scope:recipient }
+				}
+				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l02_call_accepted }
+			}
+			else = {
+				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_call_defender_failed }
+			}
+		}
+		else = {
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+		}
+	}
+	# Un membre qui refuse l'appel quitte le Dar et perd du prestige.
+	on_decline = {
+		if = {
+			limit = {
+				oumma_l02_call_current_trigger = { MEMBER = scope:recipient HEGEMON = scope:actor DEFENDER = scope:actor HELPER = scope:recipient }
+			}
+			scope:oumma_l01_war = {
+				add_to_variable_list = { name = oumma_l01_answered_by target = scope:recipient }
+			}
+			oumma_l02_end_membership_effect = { TITLE = scope:oumma_l01_owner SUSPEND = no }
+			scope:recipient = { add_prestige = { value = oumma_l02_refusal_prestige multiply = -1 } }
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_bad TITLE = oumma_l02_call_member_refused }
+		}
+	}
+
+	ai_targets = { ai_recipients = scripted_relations }
+	ai_frequency = 1
+	ai_will_do = { base = 100 }
+	ai_accept = {
+		base = 35
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+		modifier = {
+			add = -30
+			scope:recipient = { is_at_war = yes }
+			desc = oumma_l01_ai_already_at_war
+		}
+	}
+}
+
+# Un membre attaqué demande le secours de l'hégémon. Un refus libère le membre
+# et coûte du prestige à l'hégémon, ainsi qu'une année de tension du Dar.
+oumma_l02_call_hegemon_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 32
+	icon = alliance
+	desc = oumma_l02_call_hegemon_desc
+	greeting = positive
+	notification_text = oumma_l02_call_hegemon_proposal
+	popup_on_receive = yes
+	show_effects_in_notification = no
+	ai_min_reply_days = 2
+	ai_max_reply_days = 6
+	use_diplomatic_range = no
+	cooldown_against_recipient = { years = 1 }
+
+	is_available = {
+		oumma_l01_enabled_trigger = yes
+		oumma_l02_is_member_trigger = yes
+		oumma_l01_signing_trigger = yes
+		is_at_war = yes
+	}
+	is_shown = {
+		scope:recipient = { oumma_l02_hegemon_trigger = yes }
+		scope:actor = { has_relation_oumma_l02_dar_member = scope:recipient }
+	}
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l02_call_hegemon_requirements
+			oumma_l02_call_pair_trigger = { MEMBER = scope:actor HEGEMON = scope:recipient DEFENDER = scope:actor HELPER = scope:recipient }
+		}
+	}
+	on_send = {
+		oumma_l01_capture_request_effect = {
+			OWNER = scope:actor.primary_title
+			PARTNER = title:h_dar_al_islam
+			REVISION = oumma_l01_dar_member_revision
+		}
+		scope:actor = {
+			ordered_character_war = {
+				limit = {
+					oumma_l01_defensive_war_trigger = { CALIPH = scope:actor PROTECTOR = scope:recipient }
+				}
+				order_by = war_days
+				max = 1
+				check_range_bounds = no
+				save_scope_as = oumma_l01_war
+			}
+		}
+	}
+	on_accept = {
+		if = {
+			limit = {
+				oumma_l02_call_current_trigger = { MEMBER = scope:actor HEGEMON = scope:recipient DEFENDER = scope:actor HELPER = scope:recipient }
+			}
+			scope:oumma_l01_war = { add_defender = scope:recipient }
+			if = {
+				limit = { scope:recipient = { is_defender_in_war = scope:oumma_l01_war } }
+				scope:oumma_l01_war = {
+					add_to_variable_list = { name = oumma_l01_answered_by target = scope:recipient }
+				}
+				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l02_call_accepted }
+			}
+			else = {
+				oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_call_defender_failed }
+			}
+		}
+		else = {
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+		}
+	}
+	on_decline = {
+		if = {
+			limit = {
+				oumma_l02_call_current_trigger = { MEMBER = scope:actor HEGEMON = scope:recipient DEFENDER = scope:actor HELPER = scope:recipient }
+			}
+			scope:oumma_l01_war = {
+				add_to_variable_list = { name = oumma_l01_answered_by target = scope:recipient }
+			}
+			oumma_l02_end_membership_effect = { TITLE = scope:oumma_l01_owner SUSPEND = no }
+			scope:recipient = { add_prestige = { value = oumma_l02_refusal_prestige multiply = -1 } }
+			title:h_dar_al_islam = {
+				if = {
+					limit = { has_variable = oumma_l02_strain }
+					change_variable = { name = oumma_l02_strain add = 1 }
+				}
+				else = { set_variable = { name = oumma_l02_strain value = 1 } }
+			}
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_bad TITLE = oumma_l02_call_hegemon_refused }
+		}
+	}
+
+	ai_targets = { ai_recipients = scripted_relations }
+	ai_frequency = 1
+	ai_will_do = { base = 100 }
+	ai_accept = {
+		base = 40
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+		modifier = {
+			add = -25
+			scope:recipient = { is_at_war = yes }
+			desc = oumma_l01_ai_already_at_war
+		}
+	}
+}

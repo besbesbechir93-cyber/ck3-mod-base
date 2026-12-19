@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
-Mis à jour : 2026-12-19, implémentation L01-3 depuis `78ecaf71`.
+Mis à jour : 2026-12-19, implémentation L02-1 (Dar al-Islam politique) depuis `9a6b3d4e`.
+- **L02-1 implémenté sur `claude/project-thread-ndqj8q`** (base `feat/oumma-l01-politique`), essais en jeu différés à la demande de Bechir. Arbitrage Bechir : hégémonie politique seule (aucun changement de foi, doctrine, titre religieux ni de jure). Fondation par décision (projet, 3 soutiens, appui califal, couverture de la moitié des fronts musulmans éveillés), membres engagés 20 ans, appels défensifs réciproques, tension et dissolution sous 2 membres, renouvellement à la succession, refondation. [Conception et scénarios D01–D10](docs/dev/L02_CONCEPTION.md). BOM UTF-8 ajouté aux fichiers L01 (11 erreurs `check_mod` corrigées).
+- Contrôles L02-1 : `check_mod.py` 29 erreurs/42 avertissements contre 31/39 avant ; les nouvelles entrées sont de la même famille que L01 (clés d’interaction, toasts et listes de variables inconnues du vérificateur). `check_refs.py` inchangé (1 erreur historique `catholic`). PMT, Tiger, moteur, GUI et observateur non exécutés.
 - **0.8.8** intégrée à `master` par la [PR #5](https://github.com/besbesbechir93-cyber/ck3-mod-base/pull/5), fusion `07ccddbf`, arbre mod `e30b70c4d9b4e9647820c87e31d11dcf55a91031`. Le relevé historique L00 et les preuves L01-1 restent rattachés à leurs propres révisions. La source Vanilla demeure Florin 1.21.2.
 - Contrôles lors de l’intégration 0.8.8 : 30 seuils à 200 points, infobulles FR/EN alignées et analyseur vérifié sur le journal historique 867–898 (une campagne, 32 relevés, 7 durées moyennes calculées). `check_mod.py` et `check_refs.py` rendent les mêmes diagnostics sur 0.8.7 et 0.8.8. Le preflight conserve l’erreur historique sur `add_oumma_din_lifestyle_perk_points` et soulève 13 avertissements supplémentaires nets, autour de la validation des variables et des scopes.
 - Cible source **Florin 1.21.2** (`base/.ck3-version.json`). Un second client local, dans la bibliothèque Steam, fournit le build Titus `37d06096`. Sur le profil dédié, le journal confirme le montage de l’arbre 0.8.8 et de Garments of the Holy Roman Empire. Export `script_docs` exact capturé, types GUI exacts à relever. Essais graphiques et campagne observateur suspendus à la demande de Bechir.
@@ -16,7 +18,7 @@ Mis à jour : 2026-12-19, implémentation L01-3 depuis `78ecaf71`.
 - La préparation précédente n’a pas exécuté le synchroniseur sous Windows. L01-1 a contrôlé l’environnement local et constaté l’écart de version. Le test de chargement et les campagnes graphique/observateur du candidat L01 restent à exécuter sur le client cible. Les selftests historiques forcent des décisions ; le parcours natif des interactions a ses propres scénarios.
 
 ## Reprise courte
-« Reprends Le Destin de l’Oumma sur GitHub, branche `feat/oumma-l01-politique`. Lis AGENTS.md, DEV_STATE.md, la fiche et les preuves L01-3. Les essais restent suspendus. À leur reprise, qualifier d’abord le contrat diplomatique natif et le rechargement sur la révision exacte, puis traiter les régressions de L01 avant L02. »
+« Reprends Le Destin de l’Oumma sur GitHub, branche `claude/project-thread-ndqj8q` (L01 + L02). Lis AGENTS.md, DEV_STATE.md, docs/dev/L02_CONCEPTION.md et la fiche L01. À la reprise des essais, jouer T01–T12 puis D01–D10 sur une nouvelle partie avec « Accords négociés », corriger les régressions, puis ouvrir L03 (cycle politique et mouvements). »
 
 ## Journal compact
 | Run | Lot | Commit | Résultat | Prochain |
@@ -26,4 +28,5 @@ Mis à jour : 2026-12-19, implémentation L01-3 depuis `78ecaf71`.
 | L01-1 | L01 preuves techniques | Commit contenant ce fichier | Scopes et réponse différée documentés, environnement 1.21.1 constaté | contrat et qualification 1.21.2 |
 | 0.8.8 | Équilibrage et observer | `07ccddbf` | PR #5 intégrée, contrôles différentiels, infobulles FR/EN corrigées | observer 0.8.8 sur 1.21.2, puis reprise du contrat L01 |
 | L01-2 | Contrat et environnement | Commit contenant ce fichier (parent `8d04688f`) | Proposition 0.2, export 1.21.2, option militaire sourcée | Arbitrage et implémentation L01 |
-| L01-3 | Tranche politique | Commit contenant ce fichier (parent `78ecaf71`) | Mandat défensif, succession, accords califaux et projet Dar implémentés sous règle | Contrôles et scénarios à la reprise des essais |
+| L01-3 | Tranche politique | `9a6b3d4e` (parent `78ecaf71`) | Mandat défensif, succession, accords califaux et projet Dar implémentés sous règle | Contrôles et scénarios à la reprise des essais |
+| L02-1 | Fondation et maintien Dar | Commit contenant ce fichier (parent `9a6b3d4e`) | Dar politique : fondation, membres, appels, tension, dissolution, succession | Campagne T01–T12 (L01) et D01–D10 (L02), puis L03 |

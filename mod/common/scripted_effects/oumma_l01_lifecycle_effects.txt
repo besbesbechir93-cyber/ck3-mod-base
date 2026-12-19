@@ -1,4 +1,4 @@
-# Racine : personnage dont l'éligibilité ou un titre a changé. Les trois
+﻿# Racine : personnage dont l'éligibilité ou un titre a changé. Les trois
 # listes sont copiées le temps du parcours, car les fins d'accord les modifient.
 oumma_l01_review_signer_effect = {
 	every_in_list = {
@@ -40,6 +40,20 @@ oumma_l01_review_signer_effect = {
 		}
 		add_to_list = oumma_l01_recheck_supports
 	}
+	# L02 : engagements de membre du Dar (partenaire = title:h_dar_al_islam).
+	every_in_list = {
+		variable = oumma_l01_dar_member_titles
+		limit = {
+			trigger_if = {
+				limit = { always = $TITLE_CHANGED$ }
+				OR = { this = scope:oumma_l01_changed_title var:oumma_l01_dar_member_partner = scope:oumma_l01_changed_title }
+			}
+			trigger_else = {
+				OR = { always = $FORCE$ oumma_l02_member_active_trigger = no }
+			}
+		}
+		add_to_list = oumma_l01_recheck_dar_members
+	}
 	every_in_list = {
 		list = oumma_l01_recheck_recognitions
 		save_scope_as = oumma_l01_recheck_title
@@ -57,6 +71,12 @@ oumma_l01_review_signer_effect = {
 		save_scope_as = oumma_l01_recheck_title
 		oumma_l01_end_support_effect = { TITLE = scope:oumma_l01_recheck_title }
 		remove_from_list = oumma_l01_recheck_supports
+	}
+	every_in_list = {
+		list = oumma_l01_recheck_dar_members
+		save_scope_as = oumma_l01_recheck_title
+		oumma_l02_end_membership_effect = { TITLE = scope:oumma_l01_recheck_title SUSPEND = $SUSPEND$ }
+		remove_from_list = oumma_l01_recheck_dar_members
 	}
 }
 
@@ -104,11 +124,25 @@ oumma_l01_reconcile_title_effect = {
 		}
 		if = {
 			limit = {
+				has_variable = oumma_l01_dar_member_holder
+				oumma_l02_member_active_trigger = no
+				NAND = {
+					has_variable = oumma_l01_dar_member_suspended
+					has_variable = oumma_l01_dar_member_term
+					exists = holder
+					exists = var:oumma_l01_dar_member_partner.holder
+				}
+			}
+			oumma_l02_end_membership_effect = { TITLE = $TITLE$ SUSPEND = no }
+		}
+		if = {
+			limit = {
 				NOR = {
 					has_variable = oumma_l01_recognition_holder
 					has_variable = oumma_l01_protection_holder
 					has_variable = oumma_l01_project_holder
 					has_variable = oumma_l01_support_holder
+					has_variable = oumma_l01_dar_member_holder
 				}
 			}
 			remove_list_global_variable = { name = oumma_l01_titles target = $TITLE$ }

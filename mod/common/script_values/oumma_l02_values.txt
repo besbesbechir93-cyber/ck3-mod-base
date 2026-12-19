@@ -1,0 +1,69 @@
+﻿# L02 — Fondation et maintien politique de Dar al-Islam.
+# Paramètres de prototype, à régler après les campagnes d'essai.
+oumma_l02_supporters_needed = 3
+oumma_l02_coverage_needed = 0.5
+oumma_l02_found_prestige_cost = 2000
+oumma_l02_found_piety_cost = 500
+oumma_l02_found_prestige_reward = 1000
+oumma_l02_member_years = 20
+oumma_l02_members_minimum = 2
+oumma_l02_strain_years_max = 3
+oumma_l02_member_yearly_prestige = 25
+oumma_l02_refusal_prestige = 300
+oumma_l02_leave_prestige = 200
+
+# Situation scope. Fronts éveillés à majorité musulmane : seuls ceux-ci
+# comptent pour la couverture d'une fondation.
+oumma_l02_eligible_front_count = {
+	value = 0
+	every_situation_sub_region = {
+		limit = {
+			has_variable = oumma_awake
+			oumma_front_muslim_share >= 0.5
+		}
+		add = 1
+	}
+}
+
+# Situation scope, scope:oumma_l02_founder posé par l'appelant. Un front est
+# couvert si un tiers de ses comtés relève du fondateur, d'un soutien actif de
+# son projet ou d'un membre actif de son Dar.
+oumma_l02_covered_front_count = {
+	value = 0
+	every_situation_sub_region = {
+		limit = {
+			has_variable = oumma_awake
+			oumma_front_muslim_share >= 0.5
+			any_situation_sub_region_county = {
+				percent >= 0.33
+				exists = holder
+				holder.top_liege = { oumma_l02_coalition_trigger = yes }
+			}
+		}
+		add = 1
+	}
+}
+
+oumma_l02_coverage_ratio = {
+	value = oumma_l02_covered_front_count
+	divide = { value = oumma_l02_eligible_front_count min = 1 }
+}
+
+# Character scope, hégémon : membres dont l'engagement est actif envers lui.
+oumma_l02_member_count = {
+	value = 0
+	save_temporary_scope_as = oumma_l02_counted_hegemon
+	every_in_list = {
+		variable = oumma_l01_dar_member_titles
+		limit = {
+			oumma_l02_member_active_trigger = yes
+			var:oumma_l01_dar_member_signer = scope:oumma_l02_counted_hegemon
+		}
+		add = 1
+	}
+}
+
+oumma_l02_member_prestige_value = {
+	value = oumma_l02_member_count
+	multiply = oumma_l02_member_yearly_prestige
+}

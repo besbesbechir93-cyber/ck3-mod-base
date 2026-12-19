@@ -1,0 +1,154 @@
+﻿# L02 — Fondation, adhésion, sortie et dissolution du Dar al-Islam politique.
+# Aucun changement de doctrine, de chef de foi, de de jure ni de titre religieux.
+
+oumma_l02_register_member_effect = {
+	oumma_l02_end_membership_effect = { TITLE = $TITLE$ SUSPEND = no }
+	oumma_l01_register_agreement_effect = {
+		TITLE = $TITLE$
+		PARTNER = title:h_dar_al_islam
+		HOLDER = $MEMBER$
+		SIGNER = $HEGEMON$
+		KIND = dar_member
+		YEARS = oumma_l02_member_years
+	}
+	$HEGEMON$ = { set_relation_oumma_l02_dar_member = $MEMBER$ }
+	$MEMBER$ = {
+		remove_character_modifier = oumma_l02_member_modifier
+		add_character_modifier = { modifier = oumma_l02_member_modifier years = oumma_l02_member_years }
+	}
+}
+
+oumma_l02_end_membership_effect = {
+	$TITLE$ = {
+		if = {
+			limit = { has_variable = oumma_l01_dar_member_holder }
+			if = {
+				limit = { NOT = { has_variable = oumma_l01_dar_member_suspended } }
+				var:oumma_l01_dar_member_holder ?= {
+					remove_character_modifier = oumma_l02_member_modifier
+				}
+				if = {
+					limit = {
+						exists = var:oumma_l01_dar_member_holder
+						exists = var:oumma_l01_dar_member_signer
+					}
+					var:oumma_l01_dar_member_holder = {
+						remove_relation_oumma_l02_dar_member = prev.var:oumma_l01_dar_member_signer
+					}
+				}
+			}
+			oumma_l01_unregister_agreement_effect = { TITLE = $TITLE$ KIND = dar_member SUSPEND = $SUSPEND$ }
+		}
+	}
+}
+
+# Racine : fondateur. Les soutiens actifs deviennent membres fondateurs avant
+# que le changement de titre principal ne ferme le projet.
+oumma_l02_found_dar_effect = {
+	save_scope_as = oumma_l02_founder
+	primary_title = { save_scope_as = oumma_l02_project_title }
+	every_in_list = {
+		variable = oumma_l01_support_titles
+		limit = {
+			oumma_l01_support_active_trigger = yes
+			var:oumma_l01_support_partner = scope:oumma_l02_project_title
+		}
+		add_to_list = oumma_l02_founding_members
+	}
+	get_title = title:h_dar_al_islam
+	add_prestige = oumma_l02_found_prestige_reward
+	dynasty ?= { add_dynasty_prestige = oumma_l02_found_prestige_reward }
+	set_global_variable = { name = created_dar_al_islam value = yes }
+	set_global_variable = { name = oumma_l02_political_dar value = yes }
+	title:h_dar_al_islam = {
+		if = {
+			limit = { NOT = { has_variable = oumma_l01_tenure } }
+			set_variable = { name = oumma_l01_tenure value = 1 }
+		}
+		remove_variable = oumma_l02_strain
+		if = {
+			limit = { has_variable = oumma_l02_foundations }
+			change_variable = { name = oumma_l02_foundations add = 1 }
+		}
+		else = { set_variable = { name = oumma_l02_foundations value = 1 } }
+	}
+	every_in_list = {
+		list = oumma_l02_founding_members
+		save_scope_as = oumma_l02_new_member_title
+		holder = { save_scope_as = oumma_l02_new_member }
+		oumma_l02_register_member_effect = {
+			TITLE = scope:oumma_l02_new_member_title
+			MEMBER = scope:oumma_l02_new_member
+			HEGEMON = scope:oumma_l02_founder
+		}
+		scope:oumma_l02_new_member = { trigger_event = oumma_l02.0002 }
+	}
+	oumma_l01_close_project_effect = { TITLE = scope:oumma_l02_project_title }
+}
+
+# Root libre. Fin de tous les engagements, puis destruction du titre ; la
+# détection existante de perte du Dar catalyse la crise des fronts.
+oumma_l02_dissolve_effect = {
+	title:h_dar_al_islam.holder ?= {
+		save_scope_as = oumma_l02_hegemon
+		every_in_list = {
+			variable = oumma_l01_dar_member_titles
+			add_to_list = oumma_l02_dissolved_members
+		}
+	}
+	every_in_list = {
+		list = oumma_l02_dissolved_members
+		save_scope_as = oumma_l02_ending_title
+		oumma_l02_end_membership_effect = { TITLE = scope:oumma_l02_ending_title SUSPEND = no }
+	}
+	title:h_dar_al_islam = { remove_variable = oumma_l02_strain }
+	remove_global_variable = oumma_l02_political_dar
+	every_player = { trigger_event = oumma_l02.0004 }
+	scope:oumma_l02_hegemon ?= {
+		add_prestige = { value = oumma_l02_found_prestige_reward multiply = -1 }
+		destroy_title = title:h_dar_al_islam
+	}
+}
+
+# Pulse annuel. Moins de membres que le minimum : tension, puis dissolution.
+oumma_l02_yearly_effect = {
+	title:h_dar_al_islam.holder = { save_scope_as = oumma_l02_hegemon }
+	if = {
+		limit = { scope:oumma_l02_hegemon = { oumma_l02_member_count < oumma_l02_members_minimum } }
+		title:h_dar_al_islam = {
+			if = {
+				limit = { has_variable = oumma_l02_strain }
+				change_variable = { name = oumma_l02_strain add = 1 }
+			}
+			else = { set_variable = { name = oumma_l02_strain value = 1 } }
+		}
+		if = {
+			limit = { title:h_dar_al_islam.var:oumma_l02_strain >= oumma_l02_strain_years_max }
+			oumma_l02_dissolve_effect = yes
+		}
+		else = {
+			scope:oumma_l02_hegemon = { trigger_event = oumma_l02.0003 }
+		}
+	}
+	else = {
+		title:h_dar_al_islam = { remove_variable = oumma_l02_strain }
+		scope:oumma_l02_hegemon = { add_prestige = oumma_l02_member_prestige_value }
+	}
+}
+
+# Sortie volontaire d'un membre (racine : membre).
+oumma_l02_leave_effect = {
+	primary_title ?= {
+		save_scope_as = oumma_l02_leaving_title
+		var:oumma_l01_dar_member_signer ?= { save_scope_as = oumma_l02_left_hegemon }
+	}
+	add_prestige = { value = oumma_l02_leave_prestige multiply = -1 }
+	oumma_l02_end_membership_effect = { TITLE = scope:oumma_l02_leaving_title SUSPEND = no }
+	scope:oumma_l02_left_hegemon ?= {
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = oumma_l02_member_left
+			left_icon = root
+		}
+	}
+}

@@ -1,0 +1,145 @@
+﻿namespace = oumma_l02
+
+# Annonce de la fondation à tous les joueurs.
+oumma_l02.0001 = {
+	type = character_event
+	title = oumma_l02.0001.t
+	desc = oumma_l02.0001.desc
+	theme = realm
+	left_portrait = { character = scope:oumma_l02_founder }
+	trigger = { exists = scope:oumma_l02_founder }
+	option = { name = oumma_l02.0001.a }
+}
+
+# Membre fondateur.
+oumma_l02.0002 = {
+	type = character_event
+	title = oumma_l02.0002.t
+	desc = oumma_l02.0002.desc
+	theme = realm
+	left_portrait = { character = root }
+	right_portrait = { character = scope:oumma_l02_founder }
+	trigger = { exists = scope:oumma_l02_founder }
+	option = { name = oumma_l02.0002.a }
+}
+
+# Tension : trop peu de membres actifs.
+oumma_l02.0003 = {
+	type = character_event
+	title = oumma_l02.0003.t
+	desc = oumma_l02.0003.desc
+	theme = realm
+	left_portrait = { character = root }
+	trigger = { oumma_l02_hegemon_trigger = yes }
+	option = { name = oumma_l02.0003.a }
+}
+
+# Dissolution.
+oumma_l02.0004 = {
+	type = character_event
+	title = oumma_l02.0004.t
+	desc = oumma_l02.0004.desc
+	theme = realm
+	left_portrait = { character = scope:oumma_l02_hegemon }
+	trigger = { exists = scope:oumma_l02_hegemon }
+	option = { name = oumma_l02.0004.a }
+}
+
+# État du Dar al-Islam : progression avant fondation, coalition après.
+oumma_l02.0100 = {
+	type = character_event
+	title = oumma_l02_view_title
+	theme = realm
+	left_portrait = { character = root }
+	right_portrait = { character = scope:oumma_l02_view_hegemon }
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:oumma_l02_view_hegemon }
+				desc = oumma_l02_view_founded
+			}
+			desc = oumma_l02_view_not_founded
+		}
+		triggered_desc = {
+			trigger = { exists = scope:oumma_l02_view_project }
+			desc = oumma_l02_view_project
+		}
+		triggered_desc = {
+			trigger = { scope:oumma_l02_view_hegemon ?= root }
+			desc = oumma_l02_view_hegemon_self
+		}
+		triggered_desc = {
+			trigger = { exists = scope:oumma_l02_view_strain }
+			desc = oumma_l02_view_strain
+		}
+		triggered_desc = {
+			trigger = { exists = scope:oumma_l02_view_member_revision }
+			desc = oumma_l02_view_member
+		}
+		triggered_desc = {
+			trigger = { primary_title ?= { oumma_l02_renewable_member_title_trigger = yes } }
+			desc = oumma_l02_view_suspended
+		}
+	}
+	immediate = {
+		title:h_dar_al_islam.holder ?= {
+			if = {
+				limit = { has_global_variable = oumma_l02_political_dar }
+				save_scope_as = oumma_l02_view_hegemon
+				save_scope_as = oumma_l02_founder
+				save_scope_value_as = { name = oumma_l02_view_member_count value = oumma_l02_member_count }
+				root = {
+					set_variable = { name = oumma_l02_view_members value = scope:oumma_l02_view_member_count days = 30 }
+				}
+				title:h_dar_al_islam = {
+					if = {
+						limit = { has_variable = oumma_l02_strain }
+						save_scope_value_as = { name = oumma_l02_view_strain value = var:oumma_l02_strain }
+					}
+				}
+			}
+		}
+		primary_title ?= {
+			if = {
+				limit = { oumma_l02_member_active_trigger = yes }
+				save_scope_value_as = { name = oumma_l02_view_member_revision value = var:oumma_l01_dar_member_revision }
+			}
+			if = {
+				limit = {
+					oumma_l01_project_active_trigger = yes
+					NOT = { exists = title:h_dar_al_islam.holder }
+				}
+				save_scope_as = oumma_l02_view_project
+			}
+		}
+		if = {
+			limit = { exists = scope:oumma_l02_view_project }
+			save_scope_as = oumma_l02_founder
+			set_variable = { name = oumma_l02_view_supporters value = oumma_l01_project_support_value days = 30 }
+			situation:oumma_situation ?= {
+				save_scope_value_as = { name = oumma_l02_view_covered_count value = oumma_l02_covered_front_count }
+				save_scope_value_as = { name = oumma_l02_view_eligible_count value = oumma_l02_eligible_front_count }
+				root = {
+					set_variable = { name = oumma_l02_view_covered value = scope:oumma_l02_view_covered_count days = 30 }
+					set_variable = { name = oumma_l02_view_eligible value = scope:oumma_l02_view_eligible_count days = 30 }
+				}
+			}
+		}
+	}
+	option = { name = oumma_l02_view_close }
+	option = {
+		name = oumma_l02_view_leave
+		trigger = { exists = scope:oumma_l02_view_member_revision }
+		hidden_effect = {
+			if = {
+				limit = {
+					primary_title ?= {
+						oumma_l02_member_active_trigger = yes
+						var:oumma_l01_dar_member_revision = scope:oumma_l02_view_member_revision
+					}
+				}
+				oumma_l02_leave_effect = yes
+			}
+		}
+	}
+}

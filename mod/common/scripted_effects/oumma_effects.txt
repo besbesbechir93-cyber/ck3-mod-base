@@ -549,8 +549,12 @@ oumma_stop_patron_effect = {
 
 # Appelé une fois par an depuis yearly_global_pulse.
 oumma_caliph_yearly_effect = {
+	# L02 : le Dar politique ne fait pas de son hégémon un calife.
 	if = {
-		limit = { exists = title:h_dar_al_islam.holder }
+		limit = {
+			exists = title:h_dar_al_islam.holder
+			NOT = { has_global_variable = oumma_l02_political_dar }
+		}
 		title:h_dar_al_islam.holder = { save_scope_as = oumma_main_caliph }
 	}
 	else_if = {

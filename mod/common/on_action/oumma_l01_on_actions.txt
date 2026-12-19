@@ -1,4 +1,4 @@
-yearly_global_pulse = { on_actions = { oumma_l01_reconcile } }
+﻿yearly_global_pulse = { on_actions = { oumma_l01_reconcile } }
 on_title_lost = { on_actions = { oumma_l01_title_lost } }
 on_title_gain = { on_actions = { oumma_l01_title_gained } }
 on_title_destroyed = { on_actions = { oumma_l01_title_destroyed } }
@@ -61,6 +61,7 @@ oumma_l01_title_destroyed = {
 			oumma_l01_end_recognition_effect = { TITLE = scope:oumma_l01_changed_title SUSPEND = no }
 			oumma_l01_end_protection_effect = { TITLE = scope:oumma_l01_changed_title SUSPEND = no }
 			oumma_l01_end_support_effect = { TITLE = scope:oumma_l01_changed_title }
+			oumma_l02_end_membership_effect = { TITLE = scope:oumma_l01_changed_title SUSPEND = no }
 		}
 		oumma_l01_review_signer_effect = { TITLE_CHANGED = yes FORCE = yes SUSPEND = no }
 	}
