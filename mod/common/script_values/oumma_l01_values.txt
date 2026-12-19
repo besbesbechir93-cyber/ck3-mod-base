@@ -1,0 +1,57 @@
+﻿oumma_l01_recognition_cost = 100
+oumma_l01_term_years = 10
+oumma_l01_recognition_renewal_year = 9
+oumma_l01_investiture_years = 20
+
+# Character scope, only those currently recognizing this signatory.
+oumma_l01_recognitions_value = {
+	value = 0
+	save_temporary_scope_as = oumma_l01_counted_caliph
+	every_in_list = {
+		variable = oumma_l01_recognition_titles
+		limit = {
+			oumma_l01_recognition_active_trigger = yes
+			var:oumma_l01_recognition_signer = scope:oumma_l01_counted_caliph
+		}
+		add = 1
+	}
+}
+
+# Character scope, counting supporters of the current project only.
+oumma_l01_project_support_value = {
+	value = 0
+	save_temporary_scope_as = oumma_l01_counted_candidate
+	every_in_list = {
+		variable = oumma_l01_support_titles
+		limit = {
+			oumma_l01_support_active_trigger = yes
+			var:oumma_l01_support_partner = scope:oumma_l01_counted_candidate.primary_title
+		}
+		add = 1
+	}
+}
+
+oumma_l01_project_front_support_value = {
+	value = 0
+	save_temporary_scope_as = oumma_l01_front_candidate
+	if = {
+		limit = { exists = capital_county oumma_situation_active_trigger = yes }
+		every_in_list = {
+			variable = oumma_l01_support_titles
+			limit = {
+				oumma_l01_support_active_trigger = yes
+				var:oumma_l01_support_partner = scope:oumma_l01_front_candidate.primary_title
+				exists = holder.capital_county
+				holder = { save_temporary_scope_as = oumma_l01_front_supporter }
+				situation:oumma_situation = {
+					any_situation_sub_region = {
+						has_variable = oumma_awake
+						situation_sub_region_has_county = scope:oumma_l01_front_candidate.capital_county
+						situation_sub_region_has_county = scope:oumma_l01_front_supporter.capital_county
+					}
+				}
+			}
+			add = 1
+		}
+	}
+}

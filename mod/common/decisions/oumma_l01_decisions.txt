@@ -1,0 +1,44 @@
+﻿oumma_l01_open_project_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 81
+	ai_check_interval = 60
+	is_shown = {
+		oumma_l01_enabled_trigger = yes
+		oumma_l01_sovereign_trigger = yes
+		primary_title ?= {
+			tier >= tier_kingdom
+			oumma_l01_project_active_trigger = no
+		}
+	}
+	is_valid = { oumma_l01_signing_trigger = yes }
+	effect = {
+		custom_tooltip = oumma_l01_open_project_tt
+		hidden_effect = {
+			primary_title = { save_scope_as = oumma_l01_candidate_title }
+			oumma_l01_open_project_effect = { TITLE = scope:oumma_l01_candidate_title }
+		}
+	}
+	ai_will_do = {
+		base = 0
+		modifier = { add = 25 prestige >= 500 }
+	}
+}
+
+oumma_l01_view_agreements_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 96
+	ai_check_interval = 0
+	is_shown = {
+		is_ai = no
+		oumma_l01_enabled_trigger = yes
+		OR = {
+			oumma_l01_sovereign_trigger = yes
+			oumma_l01_caliph_trigger = yes
+		}
+	}
+	is_valid = { always = yes }
+	effect = { trigger_event = oumma_l01.0100 }
+	ai_will_do = { base = 0 }
+}

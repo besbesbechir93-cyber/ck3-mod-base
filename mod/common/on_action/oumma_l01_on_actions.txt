@@ -1,0 +1,135 @@
+﻿yearly_global_pulse = { on_actions = { oumma_l01_reconcile } }
+on_title_lost = { on_actions = { oumma_l01_title_lost } }
+on_title_gain = { on_actions = { oumma_l01_title_gained } }
+on_title_destroyed = { on_actions = { oumma_l01_title_destroyed } }
+on_primary_title_change = { on_actions = { oumma_l01_primary_changed } }
+on_death = { on_actions = { oumma_l01_signer_died } }
+on_faith_conversion = { on_actions = { oumma_l01_signer_converted } }
+on_vassal_gained = { on_actions = { oumma_l01_liege_changed } }
+on_war_started = { on_actions = { oumma_l01_war_started } }
+
+oumma_l01_reconcile = {
+	trigger = { oumma_l01_enabled_trigger = yes has_global_variable_list = oumma_l01_titles }
+	effect = {
+		every_in_global_list = {
+			variable = oumma_l01_titles
+			add_to_list = oumma_l01_yearly_titles
+		}
+		every_in_list = {
+			list = oumma_l01_yearly_titles
+			save_scope_as = oumma_l01_yearly_title
+			oumma_l01_reconcile_title_effect = { TITLE = scope:oumma_l01_yearly_title }
+		}
+	}
+}
+
+oumma_l01_title_lost = {
+	trigger = {
+		oumma_l01_enabled_trigger = yes
+		scope:title ?= { has_variable = oumma_l01_tenure }
+	}
+	effect = {
+		scope:title = {
+			save_scope_as = oumma_l01_changed_title
+			oumma_l01_advance_revision_effect = { KEY = oumma_l01_tenure }
+			oumma_l01_close_project_effect = { TITLE = scope:oumma_l01_changed_title }
+		}
+		oumma_l01_review_signer_effect = { TITLE_CHANGED = yes FORCE = yes SUSPEND = yes }
+	}
+}
+
+oumma_l01_title_gained = {
+	trigger = {
+		oumma_l01_enabled_trigger = yes
+		scope:title ?= { has_variable = oumma_l01_tenure }
+	}
+	effect = {
+		scope:title = { oumma_l01_advance_revision_effect = { KEY = oumma_l01_tenure } }
+	}
+}
+
+oumma_l01_title_destroyed = {
+	trigger = {
+		oumma_l01_enabled_trigger = yes
+		scope:landed_title ?= { has_variable = oumma_l01_tenure }
+	}
+	effect = {
+		scope:landed_title = {
+			save_scope_as = oumma_l01_changed_title
+			oumma_l01_advance_revision_effect = { KEY = oumma_l01_tenure }
+			oumma_l01_close_project_effect = { TITLE = scope:oumma_l01_changed_title }
+			oumma_l01_end_recognition_effect = { TITLE = scope:oumma_l01_changed_title SUSPEND = no }
+			oumma_l01_end_protection_effect = { TITLE = scope:oumma_l01_changed_title SUSPEND = no }
+			oumma_l01_end_support_effect = { TITLE = scope:oumma_l01_changed_title }
+			oumma_l02_end_membership_effect = { TITLE = scope:oumma_l01_changed_title SUSPEND = no }
+		}
+		oumma_l01_review_signer_effect = { TITLE_CHANGED = yes FORCE = yes SUSPEND = no }
+	}
+}
+
+oumma_l01_primary_changed = {
+	trigger = {
+		oumma_l01_enabled_trigger = yes
+		scope:previous_title ?= { has_variable = oumma_l01_tenure }
+	}
+	effect = {
+		scope:previous_title = {
+			save_scope_as = oumma_l01_previous_primary
+			oumma_l01_advance_revision_effect = { KEY = oumma_l01_tenure }
+			oumma_l01_close_project_effect = { TITLE = scope:oumma_l01_previous_primary }
+		}
+		oumma_l01_review_signer_effect = { TITLE_CHANGED = no FORCE = no SUSPEND = yes }
+	}
+}
+
+oumma_l01_signer_died = {
+	trigger = { oumma_l01_enabled_trigger = yes oumma_l01_tracked_signer_trigger = yes }
+	effect = {
+		primary_title ?= {
+			save_scope_as = oumma_l01_departing_title
+			oumma_l01_close_project_effect = { TITLE = scope:oumma_l01_departing_title }
+		}
+		oumma_l01_review_signer_effect = { TITLE_CHANGED = no FORCE = yes SUSPEND = yes }
+	}
+}
+
+oumma_l01_signer_converted = {
+	trigger = { oumma_l01_enabled_trigger = yes oumma_l01_tracked_signer_trigger = yes }
+	effect = {
+		if = {
+			limit = { oumma_is_muslim_trigger = no }
+			primary_title ?= {
+				save_scope_as = oumma_l01_departing_title
+				oumma_l01_close_project_effect = { TITLE = scope:oumma_l01_departing_title }
+			}
+		}
+		oumma_l01_review_signer_effect = { TITLE_CHANGED = no FORCE = no SUSPEND = no }
+	}
+}
+
+oumma_l01_liege_changed = {
+	trigger = {
+		oumma_l01_enabled_trigger = yes
+		scope:vassal ?= { oumma_l01_tracked_signer_trigger = yes }
+	}
+	effect = {
+		scope:vassal ?= {
+			if = {
+				limit = { is_independent_ruler = no }
+				primary_title ?= {
+					save_scope_as = oumma_l01_departing_title
+					oumma_l01_close_project_effect = { TITLE = scope:oumma_l01_departing_title }
+				}
+			}
+			oumma_l01_review_signer_effect = { TITLE_CHANGED = no FORCE = no SUSPEND = no }
+		}
+	}
+}
+
+oumma_l01_war_started = {
+	trigger = { oumma_l01_enabled_trigger = yes }
+	effect = {
+		scope:attacker ?= { oumma_l01_review_signer_effect = { TITLE_CHANGED = no FORCE = no SUSPEND = no } }
+		scope:defender ?= { oumma_l01_review_signer_effect = { TITLE_CHANGED = no FORCE = no SUSPEND = no } }
+	}
+}

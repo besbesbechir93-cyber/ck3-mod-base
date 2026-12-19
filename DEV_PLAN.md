@@ -18,15 +18,20 @@ La 0.8.8 est la base de travail suivante. Ses catalyseurs annuels attendent le d
 Sortie : carte de dépendances, matrice preuves/version, baseline statique et runtime si disponible, inconnues explicites. Pas de patch du mod dans L00.
 
 ### L01 — Tranche politique prioritaire : reconnaissance, investiture, protection et projet Dar (runs 2–3)
-**Statut : QUALIFICATION EN COURS (implémentation non démarrée).** Voir [les preuves L01-1](docs/dev/L01_PREUVES.md) pour le titre ciblé, l’acceptation différée, le stockage et la rupture d’alliance. Consommer la fiche L01 : états canoniques, choix de protection, coûts au succès et 12 scénarios. Ne pas coder avant arbitrages et preuves applicables ; ne pas confondre patron de front et protecteur califal, traits partisans et engagements Dar.
+**Statut : candidat implémenté, essais différés à la demande de Bechir.** Le mandat défensif séparé et son renouvellement bilatéral sont validés en conception. Dans une nouvelle partie, activer la règle **Accords négociés**. Le candidat fixe les titres et la guerre à l’envoi, abandonne une réponse caduque et expose les accords et le projet dans un registre accessible depuis les décisions. La conservation effective des scopes après un rechargement et la sélection du titre religieux restent à établir en jeu. [Contrat](docs/dev/L01_CONTRACT.json) · [Preuves](docs/dev/L01_PREUVES.md#l01-3--implémentation)
 - Conserver un seul propriétaire par relation. Définir les identifiants, scopes titre/personnage/front, états et transitions.
 - Étendre les interactions califales existantes (oumma_v07_interactions et effects à relire) : conditions, acceptation IA, coût unique, droits/obligations, refus ; rupture volontaire, invalidation par décès/foi/titre, reprise succession selon nature personnelle ou institutionnelle.
 - Ajouter lecture unifiée du rapport politique régional et des soutiens au candidat Dar ; ne pas accorder h_dar_al_islam automatiquement.
+- Préparer la déclaration et le retrait d’un projet par son titulaire, avec une identité propre à la déclaration. Les soutiens actifs visibles sont liés à cette identité. La déclaration prépare L02, où seront définies les conditions de fondation.
 - GUI/localisation FR/EN : interlocuteur, motifs d'acceptation/refus, obligations et état réel. Réutiliser primitives Vanilla démontrées ; bridge pour luttes anciennes préservé.
 - Harnais reproductible : acceptation/refus, réitération sans double paiement, perte capitale, décès, nouveau titulaire, sauvegarde ; tests A/B avant/après.
+
+Les contrôles statiques, les essais graphiques et la campagne observateur sont suspendus à la demande de Bechir. Voir les scénarios de la fiche pour la reprise.
+
 Sortie : un joueur peut demander, obtenir ou perdre une reconnaissance/protection et constater les effets politiques ; IA même chemin. Aucun état fantôme.
 
 ### L02 — Fondation et maintien de Dar al-Islam (runs 4–5)
+**Statut : candidat implémenté (L02-1), essais différés.** Bechir a choisi une hégémonie politique seule. Voir [conception et scénarios](docs/dev/L02_CONCEPTION.md). Reste : campagne D01–D10, réglage des seuils, fenêtre GUI dédiée éventuelle.
 Dépendance L01. Tracer l'actuelle décision de fondation et consommateurs h_dar_al_islam (wars/bridge/unité/GUI).
 - Proposer et valider candidatures, conditions de légitimité et foi, soutien, couverture, capacités et coûts ; paramétrer dans script_values. Une candidature par candidat ; engagements distincts par partenaire ; expiration/annulation.
 - Décision majeure de fondation utilisant des données observables ; création/transfert du titre et droits démontrés par source ; exclusion conditions impossibles.
@@ -35,6 +40,7 @@ Dépendance L01. Tracer l'actuelle décision de fondation et consommateurs h_dar
 Sortie : parcours complet depuis un émir/calife/sultan jusqu'à Dar, maintien et perte possibles ; pas de titre gratuit ni vassalisation implicite.
 
 ### L03 — Cycle politique et mouvements (runs 6–8)
+**Statut : L03-1 implémenté (ordre politique depuis les accords, usure supprimée sous règle), essais différés.** [Conception](docs/dev/L03_CONCEPTION.md). Reste L03-2 : mouvements et décisions de phase.
 Dépendances L01/L02. Modifier la définition de situation, producteurs de catalyseurs et les générateurs véritables, pas seulement les nombres.
 - Matrice des transitions légales, états politique et civilisationnel séparés ; ordre politique calculé selon reconnaissance/relations, pas des statistiques isolées. Clarifier quelle dimension est phase native et laquelle est overlay, selon preuve du moteur/GUI.
 - Supprimer fatigue automatique et bascule forcée uniquement après vérification des champs de durée ; réconciliation des progressions obsolètes ; priorité, répétition, persistance.

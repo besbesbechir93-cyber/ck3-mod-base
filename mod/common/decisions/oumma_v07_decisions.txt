@@ -5,6 +5,7 @@ oumma_v07_seek_investiture_decision = {
 	sort_order = 79
 	ai_check_interval = 60
 	is_shown = {
+		oumma_l01_enabled_trigger = no
 		oumma_muslim_ruler_trigger = yes
 		oumma_is_caliph_trigger = no
 		is_independent_ruler = yes
@@ -59,6 +60,7 @@ oumma_v07_become_protector_decision = {
 	sort_order = 78
 	ai_check_interval = 120
 	is_shown = {
+		oumma_l01_enabled_trigger = no
 		oumma_muslim_ruler_trigger = yes
 		oumma_is_caliph_trigger = no
 		is_independent_ruler = yes
@@ -114,7 +116,7 @@ oumma_v07_renounce_protector_decision = {
 	decision_group_type = oumma
 	sort_order = 77
 	ai_check_interval = 0
-	is_shown = { oumma_v07_is_protector_trigger = yes }
+	is_shown = { oumma_l01_enabled_trigger = no oumma_v07_is_protector_trigger = yes }
 	is_valid = { always = yes }
 	effect = {
 		remove_character_modifier = oumma_v07_caliph_protector_modifier

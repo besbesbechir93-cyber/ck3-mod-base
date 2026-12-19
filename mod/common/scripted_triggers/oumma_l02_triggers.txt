@@ -1,0 +1,123 @@
+﻿# L02 — Dar al-Islam politique. Les engagements de membre réutilisent le
+# registre L01 (KIND = dar_member) : variables oumma_l01_dar_member_* portées
+# par le titre principal du membre, partenaire = title:h_dar_al_islam,
+# holder = membre, signer = hégémon.
+
+oumma_l02_political_dar_trigger = {
+	oumma_l01_enabled_trigger = yes
+	has_global_variable = oumma_l02_political_dar
+	exists = title:h_dar_al_islam.holder
+}
+
+# Character scope.
+oumma_l02_hegemon_trigger = {
+	oumma_l01_enabled_trigger = yes
+	has_global_variable = oumma_l02_political_dar
+	is_alive = yes
+	has_title = title:h_dar_al_islam
+}
+
+# Title scope : titre principal d'un membre.
+oumma_l02_member_active_trigger = {
+	oumma_l01_live_agreement_trigger = { KIND = dar_member }
+	var:oumma_l01_dar_member_partner = title:h_dar_al_islam
+	var:oumma_l01_dar_member_holder = {
+		oumma_l01_sovereign_trigger = yes
+		primary_title = prev
+	}
+}
+
+# Character scope : membre actif du Dar de l'hégémon courant.
+oumma_l02_is_member_trigger = {
+	primary_title ?= { oumma_l02_member_active_trigger = yes }
+}
+
+# Character scope, scope:oumma_l02_founder posé par l'appelant.
+oumma_l02_coalition_trigger = {
+	OR = {
+		this = scope:oumma_l02_founder
+		primary_title ?= {
+			oumma_l02_member_active_trigger = yes
+			var:oumma_l01_dar_member_signer = scope:oumma_l02_founder
+		}
+		AND = {
+			exists = scope:oumma_l02_founder.primary_title
+			primary_title ?= {
+				oumma_l01_support_active_trigger = yes
+				var:oumma_l01_support_partner = scope:oumma_l02_founder.primary_title
+			}
+		}
+	}
+}
+
+# Character scope : appui califal exigé pour fonder (voie califale ou sultanale).
+oumma_l02_caliphal_backing_trigger = {
+	OR = {
+		oumma_l01_caliph_trigger = yes
+		primary_title ?= { oumma_l01_recognition_active_trigger = yes }
+		oumma_l01_is_protector_trigger = yes
+	}
+}
+
+# Character scope, candidat. La couverture lit scope:oumma_l02_founder.
+oumma_l02_coverage_met_trigger = {
+	save_temporary_scope_as = oumma_l02_founder
+	situation:oumma_situation ?= {
+		oumma_l02_eligible_front_count > 0
+		oumma_l02_coverage_ratio >= oumma_l02_coverage_needed
+	}
+}
+
+# Titre suspendu à la succession, encore dans son terme.
+oumma_l02_renewable_member_title_trigger = {
+	has_variable = oumma_l01_dar_member_suspended
+	has_variable = oumma_l01_dar_member_term
+	var:oumma_l01_dar_member_partner ?= title:h_dar_al_islam
+}
+
+oumma_l02_can_invite_trigger = {
+	oumma_l01_enabled_trigger = yes
+	scope:actor != scope:recipient
+	scope:actor = {
+		oumma_l02_hegemon_trigger = yes
+		oumma_l01_signing_trigger = yes
+		NOT = { is_at_war_with = scope:recipient }
+	}
+	scope:recipient = {
+		oumma_l01_sovereign_trigger = yes
+		oumma_l01_signing_trigger = yes
+		NOT = { has_title = title:h_dar_al_islam }
+		primary_title = {
+			oumma_l02_member_active_trigger = no
+			oumma_l01_project_active_trigger = no
+		}
+	}
+}
+
+# Appel de l'hégémon à un membre, ou d'un membre à l'hégémon.
+# $DEFENDER$ dirige la défense, $HELPER$ est appelé.
+oumma_l02_call_pair_trigger = {
+	oumma_l01_enabled_trigger = yes
+	$MEMBER$.primary_title ?= {
+		oumma_l02_member_active_trigger = yes
+		var:oumma_l01_dar_member_holder = $MEMBER$
+		var:oumma_l01_dar_member_signer = $HEGEMON$
+	}
+	$HEGEMON$ = { oumma_l02_hegemon_trigger = yes oumma_l01_signing_trigger = yes }
+	$MEMBER$ = { oumma_l01_signing_trigger = yes }
+	$DEFENDER$ = {
+		any_character_war = {
+			oumma_l01_defensive_war_trigger = { CALIPH = $DEFENDER$ PROTECTOR = $HELPER$ }
+		}
+	}
+}
+
+oumma_l02_call_current_trigger = {
+	exists = scope:oumma_l01_war
+	oumma_l01_request_current_trigger = { HOLDER = $MEMBER$ SIGNER = $HEGEMON$ REVISION = oumma_l01_dar_member_revision }
+	oumma_l02_call_pair_trigger = { MEMBER = $MEMBER$ HEGEMON = $HEGEMON$ DEFENDER = $DEFENDER$ HELPER = $HELPER$ }
+	$DEFENDER$ = { any_character_war = { this = scope:oumma_l01_war } }
+	scope:oumma_l01_war ?= {
+		oumma_l01_defensive_war_trigger = { CALIPH = $DEFENDER$ PROTECTOR = $HELPER$ }
+	}
+}

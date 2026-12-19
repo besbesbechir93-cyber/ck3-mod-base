@@ -254,9 +254,18 @@ oumma_front_yearly_effect = {
 		set_variable = { name = oumma_phase_years value = 0 }
 	}
 	change_variable = { name = oumma_phase_years add = 1 }
+	# L03 : ordre politique lu depuis les accords (règle Accords négociés).
+	if = {
+		limit = { oumma_l01_enabled_trigger = yes }
+		oumma_l03_front_order_effect = yes
+	}
 	if = {
 		limit = { var:oumma_phase_years >= oumma_phase_min_years }
 		oumma_front_phase_conditions_effect = yes
+		if = {
+			limit = { oumma_l01_enabled_trigger = yes }
+			oumma_l03_front_order_catalysts_effect = yes
+		}
 	}
 	if = {
 		limit = { has_variable = oumma_core }
@@ -283,7 +292,11 @@ oumma_front_yearly_effect = {
 	if = {
 		limit = { var:oumma_phase_years >= oumma_phase_min_years }
 		# Usure de phase : chaque année, des points vers la phase suivante naturelle (seule cible de ce catalyseur).
-		trigger_sub_region_catalyst = oumma_catalyst_phase_fatigue
+		# L03 : pas d'usure automatique sous la règle Accords négociés (max_duration reste la borne).
+		if = {
+			limit = { oumma_l01_enabled_trigger = no }
+			trigger_sub_region_catalyst = oumma_catalyst_phase_fatigue
+		}
 		if = {
 			limit = { oumma_front_stability <= 15 }
 			trigger_sub_region_catalyst = oumma_catalyst_front_collapse
@@ -549,8 +562,12 @@ oumma_stop_patron_effect = {
 
 # Appelé une fois par an depuis yearly_global_pulse.
 oumma_caliph_yearly_effect = {
+	# L02 : le Dar politique ne fait pas de son hégémon un calife.
 	if = {
-		limit = { exists = title:h_dar_al_islam.holder }
+		limit = {
+			exists = title:h_dar_al_islam.holder
+			NOT = { has_global_variable = oumma_l02_political_dar }
+		}
 		title:h_dar_al_islam.holder = { save_scope_as = oumma_main_caliph }
 	}
 	else_if = {

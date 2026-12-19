@@ -445,8 +445,11 @@ oumma_front_indicators_init_effect = {
 
 # scope = front. Chaque phase dont la condition tient gagne des points cette année.
 oumma_front_phase_conditions_effect = {
+	# L03 : sous la règle Accords négociés, califat, sultans et fragmentation
+	# viennent de l'ordre politique (oumma_l03_front_order_catalysts_effect).
 	if = {
 		limit = {
+			oumma_l01_enabled_trigger = no
 			oumma_front_authority >= 65
 			oumma_front_cohesion >= 50
 		}
@@ -461,12 +464,14 @@ oumma_front_phase_conditions_effect = {
 	}
 	if = {
 		limit = {
+			oumma_l01_enabled_trigger = no
 			oumma_front_cohesion < 35
 		}
 		trigger_sub_region_catalyst = oumma_catalyst_cond_fragmentation
 	}
 	if = {
 		limit = {
+			oumma_l01_enabled_trigger = no
 			oumma_front_pressure >= 55
 			oumma_front_has_great_muslim_power >= 1
 		}
