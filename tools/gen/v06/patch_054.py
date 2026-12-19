@@ -293,17 +293,27 @@ def _members_window():
 			}}
 		}}''')
     return '''	# 0.8.5 : fenêtre des membres d'un mouvement, façon « Mouvements politiques » du cycle dynastique
-	widget = {
+	# Même cadre que dynastic_cycle_participant_groups (base/game/gui/window_tgp_dynastic_cycle.gui)
+	window = {
 		name = "oumma_members_window"
 		datacontext = "[SituationWindow.GetSelectedSubRegion]"
 		visible = "[GetVariableSystem.Exists( 'oumma_members' )]"
-		parentanchor = top|left
-		widgetanchor = top|right
-		position = { -10 90 }
-		size = { 700 820 }
-		alwaystransparent = no
+		widgetanchor = right
+		position = { 30 100 }
+		size = { 740 82% }
+		layer = middle
+		movable = yes
 		using = Window_Background
 		using = Window_Decoration_Spike
+		using = Window_Size_CharacterList
+		state = {
+			name = _show
+			using = Animation_FadeIn_Quick
+		}
+		state = {
+			name = _hide
+			using = Animation_FadeOut_Quick
+		}
 		vbox = {
 			using = Window_Margins''' + "".join(parts) + '''
 		}
@@ -425,7 +435,7 @@ def _migrate():
         t = raw.replace("\r\n", "\n")
         if old in t:
             t = t.replace(old, new)
-        if rel == "gui/window_oumma.gui" and "oumma_members_window" in t and "\twindow = {\n\t\tname = \"oumma_members_window\"" in t:
+        if rel == "gui/window_oumma.gui" and "oumma_members_window" in t and "Window_Size_CharacterList" not in t[t.index("oumma_members_window"):]:
             i = t.index("\t# 0.8.5 : fenêtre des membres")
             k = t.rstrip().rfind("}")
             t = t[:i] + t[k:]
