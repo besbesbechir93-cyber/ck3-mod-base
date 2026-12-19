@@ -1492,6 +1492,7 @@ oumma_v07_hajj_scholar_effect = {
 		}
 		save_scope_as = oumma_v07_hajj_scholar
 	}
+	oumma_l05_hajj_scholar_effect = yes # L05 : savant venu du front de La Mecque
 }
 """)
     modifier("oumma_v07_hajj_wounded_modifier", "\ticon = martial_negative\n\tprowess = -2\n\thealth = -0.5\n",
@@ -1596,6 +1597,7 @@ oumma_hajj.0010 = {
 			chance = 25
 			oumma_v07_hajj_scholar_effect = yes
 		}
+		oumma_l05_hajj_return_effect = yes # L05 : flux de pèlerins (avant le nettoyage de la route)
 		oumma_v07_hajj_cleanup_effect = yes
 		%s
 	}

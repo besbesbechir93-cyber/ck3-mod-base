@@ -575,7 +575,7 @@ def exam_activity(key, track, district, first_event, scale_cat, opts, phase, ani
 		else_if = {
 			limit = { has_activity_intent = oumma_exam_audience_intent }
 			%(audience)s
-			add_opinion = { target = scope:host modifier = %(op)s }
+			add_opinion = { target = scope:host modifier = %(op)s }%(l05)s
 		}
 	}
 
@@ -590,6 +590,7 @@ def exam_activity(key, track, district, first_event, scale_cat, opts, phase, ani
            audience=("add_piety = 25\n\t\t\tadd_learning_lifestyle_xp = 100" if track == "ilm"
                      else "add_prestige = 25\n\t\t\tadd_martial_lifestyle_xp = 100"),
            op="oumma_v08_attended_majlis_opinion" if track == "ilm" else "oumma_v08_attended_furusiyya_opinion",
+           l05=("\n\t\t\toumma_l05_majlis_guest_effect = yes # L05 : auditeur venu d'un autre front" if track == "ilm" else ""),
            map=MAP_ENTITY, header=fr["header"], bg=bg,
            window=WINDOW_CHARACTERS % dict(host_anim=anim[0], guest_anim=anim[1])))
     a = "activity_" + key

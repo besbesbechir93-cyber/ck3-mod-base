@@ -1,0 +1,38 @@
+﻿# L05 — Réseaux interrégionaux.
+
+# Comté : souk, caravansérail ou marché (même liste que la capacité économique L04).
+oumma_l05_market_county_trigger = {
+	any_county_province = {
+		OR = {
+			has_building_or_higher = pb_oumma_souk_01
+			has_building_or_higher = oumma_qaysariyya_1
+			has_building_or_higher = oumma_caravanserai_1
+			has_building_or_higher = oumma_dar_al_darb_1
+			has_building_or_higher = pb_market_01
+			has_building_or_higher = caravanserai_1
+			has_building_or_higher = day_market_1
+			has_building_or_higher = city_town_market_1
+			has_building_or_higher = market_fairs_1
+			has_building_or_higher = wholesale_market_1
+		}
+	}
+}
+
+# Personnage : souverain suprême musulman de rang ducal ou plus, traité par la passe commerce de son front.
+oumma_l05_trader_trigger = {
+	is_independent_ruler = yes
+	oumma_is_muslim_trigger = yes
+	highest_held_title_tier >= tier_duchy
+}
+
+# Passe commerce : le voisin courant envoie lui-même ses échanges dans sa propre passe.
+oumma_l05_partner_processed_trigger = {
+	scope:oumma_l05_tr_neighbor = { oumma_l05_trader_trigger = yes }
+	scope:oumma_l05_tr_other = { has_variable = oumma_awake }
+}
+
+# Front : exposition aux autres fronts au moins égale à $MIN$.
+oumma_l05_exposed_trigger = {
+	exists = var:oumma_l05_exposure
+	var:oumma_l05_exposure >= $MIN$
+}

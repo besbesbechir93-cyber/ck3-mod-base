@@ -61,6 +61,7 @@ Sortie : trajectoire de civilisation reliée à l'état réel, indépendante de 
 ### L05 — Réseaux interrégionaux (runs 12–13)
 Dépendance L04. Vérifier routes natifs et représentation carte avant promesse. Suivre commerce, Hajj, réseaux savants et accords réellement actifs ; stock/graphe minimal par lien avec dates et poids. Priorité aux flux aller-retour, propagation d'une rupture selon exposition. Revoir équilibre des 45 fronts et éveil/sommeil ; pas de scans quadratiques. UI carte/liaisons si bindings prouvés.
 Sortie : crise ou ouverture de route affecte principalement les fronts liés ; pas de double comptage des échanges.
+Statut : L05-1 IMPLEMENTE (branche `claude/project-thread-l1eno8`, [conception](docs/dev/L05_CONCEPTION.md)), statique fait, runtime NOT_RUN. Routes commerciales natives écartées (DLC Silk and Silver). Reste : carte/liste nommée des liaisons si bindings prouvés, réglage après R01–R13.
 
 ### L06 — Intégration complète et release (runs 14–15, ajustables)
 - Statique sur mod entier : syntaxe, scopes, symboles, références, localisation FR/EN, collisions, GUI, scripts compilés/générés, dépendances, packaging ; replay des régressions. 
