@@ -266,6 +266,7 @@ def _members_window():
     return '''	# 0.8.5 : fenêtre des membres d'un mouvement, façon « Mouvements politiques » du cycle dynastique
 	window = {
 		name = "oumma_members_window"
+		datacontext = "[SituationWindow.GetSelectedSubRegion]"
 		visible = "[GetVariableSystem.Exists( 'oumma_members' )]"
 		parentanchor = top|left
 		position = { -750 90 }
