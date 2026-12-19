@@ -16,6 +16,25 @@ oumma_v07_mamluk_revolt_war = {
 		scope:attacker = { NOT = { has_variable = oumma_v07_revolt_county } }
 	}
 	on_invalidated_desc = oumma_v07_mamluk_revolt_war_invalidated
+	# 0.8.5 : si le chef de la révolte meurt, la révolte s'effondre et la capitale revient au défenseur
+	on_invalidated = {
+		scope:attacker.var:oumma_v07_revolt_county ?= {
+			save_scope_as = oumma_v07_revolt_county
+			if = {
+				limit = {
+					exists = scope:defender
+					scope:defender = { is_alive = yes }
+					NOT = { holder ?= scope:defender }
+				}
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = change
+				}
+				change_title_holder = { holder = scope:defender change = scope:change take_baronies = yes }
+				resolve_title_and_vassal_change = scope:change
+			}
+		}
+	}
 
 	cost = {}
 
