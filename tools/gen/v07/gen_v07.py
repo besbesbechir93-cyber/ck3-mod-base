@@ -1944,6 +1944,7 @@ def movements_allegiance():
 		ordered_in_list = {
 			variable = oumma_mv_tmp_%(m)s
 			order_by = oumma_v08_mv_power
+			max = 1
 			save_scope_as = oumma_mv_next
 		}
 		add_to_variable_list = { name = oumma_mv_members_%(m)s target = scope:oumma_mv_next }
