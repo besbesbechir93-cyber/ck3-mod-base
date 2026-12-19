@@ -64,6 +64,7 @@ Sortie : crise ou ouverture de route affecte principalement les fronts liés ; p
 Statut : L05-1 IMPLEMENTE (branche `claude/project-thread-l1eno8`, [conception](docs/dev/L05_CONCEPTION.md)), statique fait, runtime NOT_RUN. Routes commerciales natives écartées (DLC Silk and Silver). Reste : carte/liste nommée des liaisons si bindings prouvés, réglage après R01–R13.
 
 ### L06 — Intégration complète et release (runs 14–15, ajustables)
+**Statut : statique fait, runtime NOT_RUN (essais différés à la demande de Bechir).** Candidat 0.9.0 et archive reproductible ; vérificateurs étendus, `check_regen.py`, journal observateur des couches L01–L05. [Rapport et campagne à jouer](docs/dev/L06_RELEASE.md). Reste : validation visuelle, campagne observateur avec et sans la règle, corrections et publication selon les critères du rapport.
 - Statique sur mod entier : syntaxe, scopes, symboles, références, localisation FR/EN, collisions, GUI, scripts compilés/générés, dépendances, packaging ; replay des régressions. 
 - Validation visuelle : démarrage/lobby, phases, carte, Dar, interactions acceptées/refusées, motifs désactivés, tooltip exact, droits/obligations, successions, save/reload.
 - Campagne observer (démarrage 867, seconde date selon disponibilité) : distributions phases, durée, fréquence fondations/effondrements, adhésions, IA, guerres, perf, logs. Même durée/playset baseline et candidat ; distinguer anomalie, design et tuning. Ne pas déclarer zéro erreur sans logs.
