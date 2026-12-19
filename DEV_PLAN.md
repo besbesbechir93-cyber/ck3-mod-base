@@ -40,7 +40,7 @@ Dépendance L01. Tracer l'actuelle décision de fondation et consommateurs h_dar
 Sortie : parcours complet depuis un émir/calife/sultan jusqu'à Dar, maintien et perte possibles ; pas de titre gratuit ni vassalisation implicite.
 
 ### L03 — Cycle politique et mouvements (runs 6–8)
-**Statut : L03-1 implémenté (ordre politique depuis les accords, usure supprimée sous règle), essais différés.** [Conception](docs/dev/L03_CONCEPTION.md). Reste L03-2 : mouvements et décisions de phase.
+**Statut : L03-1 (ordre politique) et L03-2 (mouvements sans double comptage, services, six décisions remplacées) implémentés, essais différés.** [Conception](docs/dev/L03_CONCEPTION.md). Reste : réglages après campagnes, puis L04.
 Dépendances L01/L02. Modifier la définition de situation, producteurs de catalyseurs et les générateurs véritables, pas seulement les nombres.
 - Matrice des transitions légales, états politique et civilisationnel séparés ; ordre politique calculé selon reconnaissance/relations, pas des statistiques isolées. Clarifier quelle dimension est phase native et laquelle est overlay, selon preuve du moteur/GUI.
 - Supprimer fatigue automatique et bascule forcée uniquement après vérification des champs de durée ; réconciliation des progressions obsolètes ; priorité, répétition, persistance.

@@ -12,14 +12,25 @@ oumma_mv_front_update_effect = {
 			scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
 		}
 		if = {
-			limit = { NOT = { has_variable = oumma_movement } }
+			limit = {
+				NOT = { has_variable = oumma_movement }
+				NOT = { has_variable = oumma_l03_mv_cooldown } # L03-2
+			}
 			random = { chance = 25 oumma_mv_ai_pick_effect = yes }
+		}
+		else_if = {
+			limit = { oumma_l01_enabled_trigger = yes } # L03-2 : choix cohérent avec les accords
+			oumma_l03_mv_ai_review_effect = yes
 		}
 		else = {
 			random = { chance = 5 remove_variable = oumma_movement }
 		}
 	}
 	set_variable = { name = oumma_mv_total value = oumma_mv_power_total }
+	if = { # L03-2 : comtés attribués sans double comptage
+		limit = { oumma_l01_enabled_trigger = yes }
+		oumma_l03_mv_count_effect = yes
+	}
 	oumma_v07_mv_refresh_effect = yes # 0.7.1 : listes des membres
 	if = {
 		limit = { var:oumma_mv_total > 0 }
@@ -166,6 +177,10 @@ oumma_mv_front_update_effect = {
 		limit = { exists = var:oumma_leader_protected }
 		remove_variable = oumma_leader_protected
 	}
+	if = { # L03-2 : parts et chefs selon les comtés attribués
+		limit = { oumma_l01_enabled_trigger = yes }
+		oumma_l03_mv_apply_effect = yes
+	}
 }
 
 # scope = personnage IA sans mouvement
@@ -179,6 +194,7 @@ oumma_mv_ai_pick_effect = {
 			modifier = { add = 20 top_liege = { oumma_is_caliph_trigger = yes } }
 			modifier = { add = 10 has_trait = zealous }
 			modifier = { add = 40 has_trait = fp3_struggle_supporter } # 0.6
+			modifier = { add = 40 oumma_l01_enabled_trigger = yes oumma_l03_caliphal_ruler_trigger = yes } # L03-2
 			set_variable = { name = oumma_movement value = flag:legitimists }
 		}
 		10 = {
@@ -190,6 +206,8 @@ oumma_mv_ai_pick_effect = {
 			modifier = { add = 15 is_independent_ruler = no }
 			modifier = { add = 10 has_trait = arrogant }
 			modifier = { add = 40 has_trait = fp3_struggle_detractor } # 0.6
+			modifier = { add = 30 oumma_l01_enabled_trigger = yes oumma_l03_unbound_ruler_trigger = yes } # L03-2
+			modifier = { factor = 0 oumma_l01_enabled_trigger = yes oumma_l03_caliphal_ruler_trigger = yes } # L03-2
 			set_variable = { name = oumma_movement value = flag:emirs }
 		}
 		10 = {
@@ -200,6 +218,7 @@ oumma_mv_ai_pick_effect = {
 			modifier = { add = 15 any_war_enemy = { oumma_is_muslim_trigger = no } }
 			modifier = { add = 10 has_trait = wrathful }
 			modifier = { add = 30 OR = { has_trait = oumma_faris has_trait = oumma_muallim } } # 0.6.2
+			modifier = { add = 30 oumma_l01_enabled_trigger = yes oumma_l03_sultanal_ruler_trigger = yes } # L03-2
 			set_variable = { name = oumma_movement value = flag:ghazis }
 		}
 		10 = {
@@ -232,6 +251,7 @@ oumma_mv_phase_rewards_effect = {
 			limit = {
 				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:legitimists
+				oumma_l03_mv_reward_allowed_trigger = yes # L03-2
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
 			}
@@ -252,6 +272,7 @@ oumma_mv_phase_rewards_effect = {
 			limit = {
 				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:emirs
+				oumma_l03_mv_reward_allowed_trigger = yes # L03-2
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
 			}
@@ -272,6 +293,7 @@ oumma_mv_phase_rewards_effect = {
 			limit = {
 				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:ghazis
+				oumma_l03_mv_reward_allowed_trigger = yes # L03-2
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
 			}
@@ -292,6 +314,7 @@ oumma_mv_phase_rewards_effect = {
 			limit = {
 				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:ulema
+				oumma_l03_mv_reward_allowed_trigger = yes # L03-2
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
 			}
@@ -312,6 +335,7 @@ oumma_mv_phase_rewards_effect = {
 			limit = {
 				highest_held_title_tier >= tier_county
 				var:oumma_movement ?= flag:protected
+				oumma_l03_mv_reward_allowed_trigger = yes # L03-2
 				exists = capital_county
 				scope:oumma_mv_front = { situation_sub_region_has_county = prev.capital_county }
 			}

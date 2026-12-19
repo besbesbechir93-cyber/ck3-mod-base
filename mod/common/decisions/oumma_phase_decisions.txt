@@ -10,6 +10,12 @@ oumma_join_movement_decision = {
 		highest_held_title_tier >= tier_county
 		oumma_character_in_awake_front_trigger = yes
 	}
+	is_valid = {
+		custom_tooltip = { # L03-2
+			text = oumma_l03_mv_cooldown_tt
+			NOT = { has_variable = oumma_l03_mv_cooldown }
+		}
+	}
 	effect = {
 		custom_tooltip = oumma_join_movement_decision_effect_tt
 		trigger_event = oumma_mv.0001
@@ -24,6 +30,7 @@ oumma_proclaim_obedience_decision = {
 	ai_check_interval = 60
 	cooldown = { years = 5 }
 	is_shown = {
+		oumma_l01_enabled_trigger = no # L03-2 : remplacée sous la règle
 		oumma_muslim_ruler_trigger = yes
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate }
 	}
@@ -55,6 +62,7 @@ oumma_hold_fair_decision = {
 	ai_check_interval = 60
 	cooldown = { years = 5 }
 	is_shown = {
+		oumma_l01_enabled_trigger = no # L03-2 : remplacée sous la règle
 		oumma_muslim_ruler_trigger = yes
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence }
 	}
@@ -85,6 +93,7 @@ oumma_unite_front_decision = {
 	ai_check_interval = 60
 	cooldown = { years = 5 }
 	is_shown = {
+		oumma_l01_enabled_trigger = no # L03-2 : remplacée sous la règle
 		oumma_muslim_ruler_trigger = yes
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation }
 	}
@@ -115,6 +124,7 @@ oumma_call_jihad_decision = {
 	ai_check_interval = 60
 	cooldown = { years = 5 }
 	is_shown = {
+		oumma_l01_enabled_trigger = no # L03-2 : remplacée sous la règle
 		oumma_muslim_ruler_trigger = yes
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans }
 	}
@@ -146,6 +156,7 @@ oumma_call_for_help_decision = {
 	ai_check_interval = 60
 	cooldown = { years = 5 }
 	is_shown = {
+		oumma_l01_enabled_trigger = no # L03-2 : remplacée sous la règle
 		oumma_muslim_ruler_trigger = yes
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis }
 	}
@@ -177,6 +188,7 @@ oumma_found_madrasa_decision = {
 	ai_check_interval = 60
 	cooldown = { years = 5 }
 	is_shown = {
+		oumma_l01_enabled_trigger = no # L03-2 : remplacée sous la règle
 		oumma_muslim_ruler_trigger = yes
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_renewal }
 	}

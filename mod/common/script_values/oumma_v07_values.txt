@@ -161,9 +161,22 @@ oumma_v07_madhhab_cost = {
 # 0.8.5 : puissance d'un membre dans son mouvement (tri, chef, affichage)
 oumma_v08_mv_power = {
 	value = 0
-	add = {
-		value = realm_size
-		desc = OUMMA_V08_POWER_REALM
+	if = { # L03-2 : comtés attribués au membre, sans double comptage
+		limit = {
+			oumma_l01_enabled_trigger = yes
+			has_variable = oumma_l03_mv_counties
+		}
+		add = {
+			value = var:oumma_l03_mv_counties
+			desc = OUMMA_L03_POWER_COUNTIES
+		}
+	}
+	else_if = {
+		limit = { oumma_l01_enabled_trigger = no }
+		add = {
+			value = realm_size
+			desc = OUMMA_V08_POWER_REALM
+		}
 	}
 	add = {
 		value = highest_held_title_tier
