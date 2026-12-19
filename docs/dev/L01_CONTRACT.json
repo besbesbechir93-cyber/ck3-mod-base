@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "id": "POL-02/DAR-01-L01",
-  "version": "0.1-proposition-L00",
+  "version": "0.2-proposition-L01-2",
   "module": "Reconnaissance, investiture, protection, soutien politique Dar",
-  "status": "conception",
+  "status": "conception_a_arbitrer",
   "player_value": "Le joueur compose des accords entre souverains et califats identifiés ; ils produisent des droits/obligations observables sans confondre religion, puissance militaire ou vassalité. Les soutiens explicites préparent Dar sans création de titre.",
   "scope": {
     "included": [
@@ -33,30 +33,30 @@
       "source": "Fiche L01 ; arbitrage Bechir requis"
     },
     {
-      "text": "Conserver comme paramètres de départ 100 prestige reconnaissance, 100 or transféré investiture, 500 prestige protection, modificateurs existants; payer uniquement si accepté et valide; aucun gain à la demande/refus",
+      "text": "Prix au succès proposés : 100 prestige pour la reconnaissance ; 100 or du souverain investi au calife ; 500 prestige pour le mandat, payé par le protecteur. Conserver les valeurs des modificateurs de la 0.8.8 et leur donner des clés L01 propres si une projection distincte est nécessaire. Aucun prix ou gain avant résolution.",
       "status": "proposed",
       "source": "Baseline 0.8.7 et preuve du cost au send; tuning non accepté"
     },
     {
-      "text": "Protection adossée à alliance CK3 bilatérale (recommandée au prototype) OU obligation militaire asymétrique nécessitant une preuve supplémentaire; mandat suspendu à succession, nouvel accord explicite",
-      "status": "open",
-      "source": "L00_DAR_TRACE §3"
+      "text": "Prototype recommandé : mandat indépendant des alliances, autorisant un appel limité à une guerre où le calife dirige la défense. Le protecteur répond librement. Refuser un appel encore valide met fin au mandat. La participation déjà acquise à une guerre continue jusqu’à sa fin normale.",
+      "status": "proposed",
+      "source": "L01_PREUVES §L01-2 ; E-016"
     },
     {
-      "text": "Foi identique pour investiture/protection initiales, reconnaissance compatible à arbitrer; tiers et seuil de puissance; interaction distincte de soutien au projet; durée de renouvellement",
-      "status": "open",
-      "source": "Baseline 0.8.7, DESIGN_PLAN §3/5"
+      "text": "Foi identique pour les accords califaux. Projet Dar ouvert aux souverains musulmans indépendants de rang royaume ou supérieur ; appui politique interconfessionnel explicite entre souverains musulmans. Durée proposée : reconnaissance et mandat 10 ans, investiture jusqu’à 20 ans tant que la reconnaissance reste valide, projet et soutien au plus 10 ans.",
+      "status": "proposed",
+      "source": "L01_PREUVES §L01-2 ; DESIGN_PLAN §3/5"
     },
     {
-      "text": "Client exact/DLC/playset, branche feat/oumma-l01-politique, nouvelle partie prototype ou migration démontrée",
-      "status": "open",
-      "source": "DEV_PLAN L00"
+      "text": "Nouvelle partie pour le prototype ; aucune inférence à partir des effets historiques. Branche feat/oumma-l01-politique après accord de périmètre. Client Steam 1.21.2 et export script_docs disponibles.",
+      "status": "proposed",
+      "source": "L01_PREUVES §L01-2 ; DEV_STATE"
     }
   ],
   "player_journey": {
     "initial_state": "Souverain autonome et calife vivant avec titres stables; aucune relation nouvelle au démarrage. Les anciens états restent en place jusqu’à bascule autorisée.",
-    "normal_activation": "Menu diplomatique : reconnaître le calife, solliciter investiture, proposer protection; action de soutien explicite au candidat une fois projet nommé. Pas de décision de phase.",
-    "eligibility": "Vérifier titulaires, foi, indépendance, titre approprié, capacité, absence de guerre incompatible, disponibilité de place et coût dû; checks identiques à la réponse. Valeurs proposées et paramètres à valider.",
+    "normal_activation": "Menu diplomatique pour reconnaissance, investiture, mandat, appel défensif, rupture et sollicitation de soutien. Décision personnelle pour déclarer ou retirer le projet Dar.",
+    "eligibility": "Titulaires exacts, distincts, vivants et éligibles. Revalider le rang, la foi, l’indépendance du souverain, le lien requis, les ressources, la capacité de fournir l’aide, l’absence de conflit et la capacité libre selon l’action.",
     "actions": "Proposer à un interlocuteur/titre fixe, réponse libre, puis résolution gardée unique. Refus, blocage, annulation, expiration et rupture accessibles; IA utilise même chemin.",
     "success": "Relation persistante, droits/obligations et effet concret approprié; coût transféré une seule fois; aucun titre Dar ou vassalité; projection en interface et notifications.",
     "failure": "Garde désactivée avec raison, refus ou invalidation; pas de paiement/avantage ni de maintien des droits déjà invalides; cooldown borné, pas de double écriture.",
@@ -122,7 +122,7 @@
   ],
   "state_contract": {
     "status": "proposed_not_engine_validated",
-    "identity": "Choisir titre souverain stable au début; titre califal explicite; mémoriser titulaires acceptants pour vérifier renouvellement. Jamais de sélection silencieuse par global si la cible a changé. Si le titre change, nouveau contrat; pas de cumul par titre secondaire.",
+    "identity": "Figer les deux titres présentés, les deux titulaires signataires et l’identité du mandat ou du projet ciblé au moment de l’envoi. Revalider sur réponse. Un changement de titre principal ne peut pas réassigner une demande. La place militaire est indexée par le titre califal, la place de soutien par titre souverain.",
     "states": [
       "absent",
       "pending interaction (natif, pas de stockage custom hors nécessité prouvée)",
@@ -135,31 +135,37 @@
         "type": "recognition",
         "canonical_owner": "titre souverain émetteur",
         "target": "titre califal",
-        "rules": "un partenaire actif par titre souverain au prototype; lecture distincte des traits fp3; relation acceptée; + légitimité seulement à nouvelle acceptation et formule à arbitrer, pas à chaque lecture."
+        "rules": "Un califat reconnu par titre souverain indépendant de rang duché ou supérieur ; même foi ; 10 ans ; consentement du calife. Proposition : conserver +50 piété et le modificateur de reconnaissance au succès. Aucun ajout au compteur global pour un califat différent du lecteur legacy."
       },
       {
         "type": "investiture",
         "canonical_owner": "titre souverain investi",
         "target": "titre califal émetteur",
-        "rules": "proposition: reconnaissance préalable, même foi, validité et durée; projection du modifier existant sur titulaire signataire; coût de l’or au succès, pas de transfert de titre."
+        "rules": "Reconnaissance active du même titre califal et mêmes signataires. 100 or transféré au calife. Bénéfice au titulaire signataire, jusqu’à 20 ans et immédiatement caduc si l’accord de reconnaissance cesse. Aucune création gratuite via protection."
       },
       {
         "type": "protection",
         "canonical_owner": "titre califal protégé",
         "target": "titre souverain protecteur",
-        "rules": "une place par califat; lien distinct de reconnaissance/investiture; ne pas créer investiture gratuite par défaut; protection via alliance native explicitement acceptée si choix validé, aucune alliance tiers détruite à la rupture. Ne pas prétendre à une obligation asymétrique non prouvée."
+        "rules": "Un protecteur par califat et un califat protégé par titre protecteur ; même foi, souverain indépendant de rang royaume ou plus et plus puissant à la signature ; 500 prestige, 10 ans. Le calife peut demander une intervention dans sa guerre défensive. Rupture du mandat sans mutation d’alliance et sans retrait de la guerre."
       },
       {
         "type": "dar_project_support",
         "canonical_owner": "titre souverain soutien",
         "target": "titre candidat explicitement identifié",
-        "rules": "accord spécifique au projet; ne pas convertir reconnaissance, protection ou traits en voix. Candidat et acte de désignation à arbitrer; si non défini, rapport soutien Dar reste non déterminé et L02 bloqué."
+        "rules": "Un soutien par titre souverain indépendant de rang duché ou supérieur, à un projet actif identifié par titre, titulaire et déclaration. Projet propre à un royaume ou titre supérieur, 10 ans, proclamation/retrait par le candidat ; musulman avec coopération possible entre confessions. Appui accepté par interaction, gratuit, révocable et limité par l’échéance du projet."
+      },
+      {
+        "type": "dar_project",
+        "canonical_owner": "titre souverain candidat",
+        "target": "titulaire déclarant et identité de sa déclaration",
+        "rules": "Un projet par titre souverain principal indépendant de rang royaume ou supérieur ; candidat musulman ; 10 ans, retrait libre. Perte du titulaire ou des conditions clôt le projet. Toute nouvelle déclaration a sa propre identité ; seuls ses soutiens explicites valides comptent."
       }
     ],
     "writer": "Un seul effet propriétaire de mutation par type de relation, appelé par interactions et lifecycle; registre éventuel seulement index dérivé. Les lecteurs/GUI ne modifient aucun état.",
     "payment": "Garde à l’envoi et revalidation au on_accept; si mutation déjà effectuée/état invalide/ressources insuffisantes, aucune mutation ou paiement. Pas de cost natif pour le même prix au send. Le prix et la conséquence doivent être affichés, et l’ordre paiement/mutation testé; ne pas supposer rollback engine.",
-    "invalidation": "Vérifier vivant, titulaire, titre identique, foi, indépendance, guerre/pacte et échéance sur lecture et résolution, avec hooks title gain/lost, death, conversion quand couverts et rapprochement annuel limité au registre/titres inscrits. Aucun scan mondial par interaction; compatibilité moteur des registres/lists à prouver.",
-    "succession": "Proposition: changement de titulaire suspend (si titre existant) et requiert nouvelle réponse; extinction du titre nettoie. Pas de transfert silencieux d’autorité. Les callbacks peuvent se produire dans un ordre variable; état cohérent et idempotent sur gain/perte/décès/reload.",
+    "invalidation": "L’invalidité est opposable dès la lecture ou la réponse. Décès ou transfert suspend les accords califaux pour un renouvellement bilatéral dans la durée restante, sans réservation de place. Conversion incompatible, indépendance perdue, titre détruit, guerre entre parties, expiration ou rupture mettent fin aux droits. Le projet et le soutien Dar deviennent caducs au changement d’un signataire.",
+    "succession": "Un successeur peut demander un nouvel accord jusqu’à l’échéance initiale ; l’ancien accord n’accorde aucun droit et ne réapparaît pas si le titulaire revient. Un renouvellement est une nouvelle transaction au tarif convenu. Un projet Dar doit être redéclaré et ses appuis redemandés. Les hooks n’écrivent que via l’autorité du contrat ; rapprochement borné pour compléter les hooks.",
     "migration": "Nouvelle partie prototype recommandée. Pour save existant, ne pas inférer cible depuis un ancien modifier ou compteur; conserver legacy tant que non migré; migration/rollback explicites seulement si un protocole est accepté."
   },
   "dependencies": [
@@ -190,8 +196,8 @@
     }
   ],
   "technical": {
-    "ck3_version": "source 1.21.2, export moteur 1.21.0 historique, exact client inconnu",
-    "dlc": "à confirmer en jeu; ne pas déduire disponibilité native du seul chemin",
+    "ck3_version": "Source GitHub et client Steam Florin 1.21.2, build Titus 37d06096e5dda297b0bd8b6ffda1aff5c7cb0f11. Exports script_docs 1.21.2 capturés ; exports GUI exacts à relever.",
+    "dlc": "Au montage du profil de qualification, seul Garments of the Holy Roman Empire est listé. Le contrat du prototype vise les primitives de base ; dépendance effective au chargement à contrôler lorsque les essais reprendront.",
     "vanilla_sources": [
       {
         "path": "base/game/common/character_interactions/_character_interactions.info:267–283,408–430,515–525",
@@ -210,16 +216,25 @@
         "status": "pinned_source_read"
       },
       {
-        "path": "exports 1.21.2, portée exacte du stockage et des hooks/acceptation différée, data bindings UI",
+        "path": "base/game/common/character_interactions/00_alliance.txt:2965–3072 et export 1.21.2 add_defender / is_defender_in_war / primary_defender",
+        "status": "pinned_source_and_engine_export_read"
+      },
+      {
+        "path": "base/game/common/character_interactions/09_mpo_interactions.txt:6010–6087, 06_ep3_interactions.txt:2663–2671 et base/game/events/dlc/ep3/ep3_interactions_events.txt:217–236",
+        "status": "pinned_source_read"
+      },
+      {
+        "path": "Double titre figé et guerre/mandat dans une demande pendante, registres/projections, bindings GUI",
         "status": "not_verified"
       }
     ],
     "files": [
-      "Voir L00_DAR_TRACE.md et L00_DAR_INDEX.json; nouvelles voies à intégrer côté générateur et consumers uniquement après validation du contrat."
+      "Accords L01 : interactions, effets/triggers d’état, valeurs, localisations FR/EN et raccords aux entrées affichées.",
+      "Bascule 0.8.8 : tools/gen/v07/gen_v07.py pour oumma_v07_* et tools/gen/v08/gen_v08.py pour les consommateurs khutba. Relire les sources des décisions historiques avant bascule ; conserver bridge, harnais historique et 45 fronts."
     ],
-    "ai": "Même is_shown/is_valid/résolution; motifs d’opinion, compatibilité, force, bénéfices et coût; cible califale/voisins pertinents, fréquence bornée; aucun poids définitif non validé.",
-    "persistence": "Titre source/cible et titulaires signataires; état de validité dérivé du canon; vérifier expiration, sauvegarde, décès, changements simultanés, corruption/stale pointer.",
-    "performance": "Pas de boucle mondiale par interaction. Registre des relations actives pour rapprochement borné (primitive/structure à prouver); comparer logs et durée observer A/B.",
+    "ai": "Mêmes conditions et même résolution que le joueur. Cibles proposées : califats de foi identique ; voisins et partenaires de front pour Dar ; titulaire protecteur unique pour l’appel. Opinion et gains politiques pour les accords, force, conflits et distance pour l’aide. Pas d’acceptation forcée. Cadence bornée par acteur ; pondération et pools à qualifier.",
+    "persistence": "Dans une sauvegarde, restaurer les signataires et identités de mandat/projet. Le rappel après rechargement refait tous les contrôles, y compris guerre changée et fonds épuisés. Aucun recalcul des titres à partir du détenteur courant pour remplacer une donnée manquante.",
+    "performance": "État canonique sur les titres et index inverse dérivé pour retrouver les relations touchées. Réconciliation des seules entrées actives/à nettoyer. La primitive de registre, le lien de guerre et les scopes pendants doivent encore être qualifiés.",
     "migration": "Nouvelle partie proposée; aucune migration implicite des variables legacy."
   },
   "acceptance": [
@@ -313,7 +328,7 @@
       "id": "T01",
       "name": "Reconnaissance normale P→IA et IA→P",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
         "start": "Deux titres souverains distincts, califat en vie, pas d’accord."
@@ -333,7 +348,7 @@
       "id": "T02",
       "name": "Refus, blocage, annulation et expiration",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
         "start": "Même cas avec recipient hostile; acteur solvable."
@@ -353,7 +368,7 @@
       "id": "T03",
       "name": "Investiture et paiement unique",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
         "start": "Duc indépendant reconnu, même foi; or mesuré avant."
@@ -373,7 +388,7 @@
       "id": "T04",
       "name": "Deux requêtes concurrentes",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
         "start": "Deux demandeurs, cible identique, deux demandes valides simultanées de protection."
@@ -391,16 +406,16 @@
       "id": "T05",
       "name": "Protection et guerre réelle",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
-        "start": "Roi plus puissant et calife compatibles, tiers hostile; voie alliance explicite si arbitrée."
+        "start": "Calife et protecteur signataires, avec et sans alliance native ; une guerre défensive et une offensive disponibles."
       },
       "steps": [
-        "Accepter pacte",
-        "déclencher guerre défensive",
-        "appeler allié selon règles natives",
-        "accepter puis refuser dans deux sauvegardes."
+        "Accepter le pacte",
+        "Demander l’aide sur la guerre défensive",
+        "Comparer acceptation, refus et guerre terminée avant réponse",
+        "Essayer l’appel sur la guerre offensive"
       ],
       "expected": "Pacte visible; appel militaire réellement possible si éligible; acceptation produit participation et refus conséquence documentée; aucune vassalité/transfert.",
       "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
@@ -411,14 +426,15 @@
       "id": "T06",
       "name": "Rupture volontaire / alliance d’origine distincte",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
-        "start": "Pacte actif; une alliance native préexistante puis une alliance créée pour pacte dans deux cas."
+        "start": "Mandat actif, cas sans alliance, avec alliance antérieure ou avec alliance de mariage acquise après signature."
       },
       "steps": [
-        "Rompre mandat",
-        "déclencher guerre entre parties, perte alliance ou indépendance dans variantes."
+        "Rompre avant ou après l’entrée en guerre",
+        "Relire alliance, guerre et droit d’appel",
+        "Vérifier qu’un appel pendant est caduc"
       ],
       "expected": "Droits du pacte et projections retirés; ne jamais supprimer alliance indépendante ni autre relation; lecture invalide immédiatement.",
       "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
@@ -429,7 +445,7 @@
       "id": "T07",
       "name": "Succession des deux partenaires",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
         "start": "Reconnaissance, investiture et protection en vigueur; deux titulaires."
@@ -448,7 +464,7 @@
       "id": "T08",
       "name": "Conversion, vacance, capitale absente",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
         "start": "Un titre perd son détenteur ou change de foi; souverain sans capitale."
@@ -467,7 +483,7 @@
       "id": "T09",
       "name": "Sauvegarde/reload et expiration",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
         "start": "Liens actifs, demande en attente et mandat suspendu dans trois saves."
@@ -487,16 +503,16 @@
       "id": "T10",
       "name": "Concurrence califats et soutien Dar",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
-        "start": "Deux califats de fois admissibles, candidat éventuel et acteur autonome."
+        "start": "Deux califats concurrents et un titre candidat différent, pouvant recevoir un soutien d’un souverain musulman d’une autre foi."
       },
       "steps": [
-        "Choisir cible",
-        "reconnaître l’un, tenter deuxième mandat",
-        "proposer soutien politique distinct",
-        "refuser/rompre."
+        "Déclarer un projet",
+        "Recevoir un appui explicite puis retirer le projet",
+        "Redéclarer avec le même titulaire",
+        "Vérifier que l’appui ancien est caduc et que la reconnaissance reste indépendante"
       ],
       "expected": "Le bon titre est ciblé; aucun soutien Dar inféré de reconnaissance ou khutba; aucun h_dar_al_islam créé; lecture des soutiens explicites seulement.",
       "observe": "État avant/après des titres, détenteurs, liens, variables, modifications, ressources et logs ; captures GUI si pertinent.",
@@ -507,13 +523,13 @@
       "id": "T11",
       "name": "Compatibilité et observation",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
         "start": "Même build, DLC, playset, date 867, durée/seed comparables, situation active puis off."
       },
       "steps": [
-        "Jouer et observer baseline 0.8.7/candidat",
+        "Jouer et observer baseline 0.8.8/candidat",
         "vérifier bridge, khutba, guerres, 45 fronts",
         "mesurer fréquence de traitements et logs."
       ],
@@ -526,7 +542,7 @@
       "id": "T12",
       "name": "Interface et localisations",
       "environment": {
-        "ck3_version": "cible source 1.21.2; client à confirmer",
+        "ck3_version": "Florin 1.21.2 ; révision candidate et build de session à relever",
         "dlc": "playset à figer",
         "playset": "baseline identique au candidat",
         "start": "Client FR puis EN, joueur calife et souverain, relations actives/inactives."
@@ -542,7 +558,7 @@
     }
   ],
   "quality": {
-    "feasibility": "Conception et preuve textuelle partielle; API et scope exacts cible, propriété/registre et arbitrages encore bloquants. Ne pas promouvoir ready.",
+    "feasibility": "Voie militaire proposée et signatures de base lues en 1.21.2. Demande à deux titres, sélection normalisée de la guerre, registre, décision de périmètre et persistance gardent le lot en qualification.",
     "rollback": "Brancher depuis head docs; sauvegarde neuve de référence; revert commit du lot; pas d’édition active, pas de mod vanilla touché.",
     "cross_scenarios": [
       "succession et réponse pendante",
@@ -551,7 +567,7 @@
       "guerre/rupture",
       "plusieurs califats",
       "save/reload",
-      "0.8.7 bridge/GUI"
+      "0.8.8 bridge/GUI"
     ],
     "save_compatibility": "not_verified",
     "multiplayer": "out_of_scope",
@@ -563,6 +579,12 @@
       "run": "L00",
       "status": "conception",
       "evidence": "L00_DAR_TRACE.md, L00_DAR_INDEX.json"
+    },
+    {
+      "date": "2026-12-19",
+      "run": "L01-2",
+      "status": "conception_a_arbitrer",
+      "evidence": "L01_PREUVES.md §L01-2 ; export script_docs 1.21.2 et sources Vanilla correspondantes"
     }
   ]
 }
