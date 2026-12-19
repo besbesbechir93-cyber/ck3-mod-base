@@ -16,7 +16,7 @@ Protéger fonctionnalités 0.8.7 : ouverture avant lobby/règles après lobby, g
 Sortie : carte de dépendances, matrice preuves/version, baseline statique et runtime si disponible, inconnues explicites. Pas de patch du mod dans L00.
 
 ### L01 — Tranche politique prioritaire : reconnaissance, investiture, protection et projet Dar (runs 2–3)
-**Statut : PROPOSÉ / À PROUVER (pas démarré en code).** Consommer la fiche L01 : états canoniques, choix de protection, coûts au succès et 12 scénarios. Ne pas coder avant arbitrages et preuves applicables ; ne pas confondre patron de front et protecteur califal, traits partisans et engagements Dar.
+**Statut : QUALIFICATION EN COURS (implémentation non démarrée).** Voir [les preuves L01-1](docs/dev/L01_PREUVES.md) pour le titre ciblé, l’acceptation différée, le stockage et la rupture d’alliance. Consommer la fiche L01 : états canoniques, choix de protection, coûts au succès et 12 scénarios. Ne pas coder avant arbitrages et preuves applicables ; ne pas confondre patron de front et protecteur califal, traits partisans et engagements Dar.
 - Conserver un seul propriétaire par relation. Définir les identifiants, scopes titre/personnage/front, états et transitions.
 - Étendre les interactions califales existantes (oumma_v07_interactions et effects à relire) : conditions, acceptation IA, coût unique, droits/obligations, refus ; rupture volontaire, invalidation par décès/foi/titre, reprise succession selon nature personnelle ou institutionnelle.
 - Ajouter lecture unifiée du rapport politique régional et des soutiens au candidat Dar ; ne pas accorder h_dar_al_islam automatiquement.
