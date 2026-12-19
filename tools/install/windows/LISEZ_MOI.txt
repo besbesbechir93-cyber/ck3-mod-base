@@ -1,0 +1,35 @@
+SYNCHRONISATION LOCALE - LE DESTIN DE L'OUMMA
+
+1. Fermer CK3 et le lanceur Paradox.
+2. Extraire tout le ZIP dans un dossier et double-cliquer Sync_Oumma.cmd.
+3. Le script Windows PowerShell interroge le depot GitHub public (master),
+   fixe le commit, reproduit le contenu du build (overrides Vanilla + mod/),
+   compare le descriptor et chaque hash Git, puis installe uniquement si
+   necessaire. Les anciens fichiers et logs sont conserves hors du dossier mod.
+   Aucun autre mod ni aucune sauvegarde de partie ne sont modifies.
+4. Envoyer Sync_Oumma_report.txt. RESULT=ALREADY_CURRENT ou UPDATED indique
+   seulement que les fichiers sur disque sont a jour; pas le chargement par CK3.
+
+Si le dossier Documents est non standard, ouvrir CMD dans le dossier extrait:
+  Sync_Oumma.cmd -Ck3Root "D:\MonDossier\Crusader Kings III"
+Ne pas utiliser sur une installation via lien symbolique ou Steam Workshop.
+Si plusieurs installations du meme mod sont detectees, le script s'arrete.
+Une erreur reseau/API ou de verification annule le remplacement.
+Le fichier CMD lance PowerShell avec la politique d'execution Bypass uniquement
+pour ce processus; aucun changement permanent de configuration.
+
+TESTS DE BASE 0.8.7 / CK3 cible 1.21.2
+- Playset: seulement Le Destin de l'Oumma. Nouvelle partie 867, mode debug.
+- Capturer version exacte CK3, liste DLC, playset et premier ecran du mod.
+- Test graphique: ouvrir situation, fronts, groupes, phases, infobulles, puis
+  verifier reconnaissance du calife, investiture/protection sur un dirigeant
+  musulman non-calife, conditions, couts, effet et retour interface.
+- Test observateur: nouvelle partie 867, activer la regle journal de test,
+  console observe, vitesse 5; verifier 10 ans, puis prolonger si traces valides.
+- Envoyer debug.log et error.log de chaque campagne independante, captures,
+  date de fin et sauvegarde de test si possible. Ne pas utiliser une vraie partie.
+- Le selftest historique force certaines decisions et est etiquete 0.8.4;
+  il ne prouve pas une interaction normale ni le futur lot L01. Les traces
+  peuvent contenir differents labels de version historiques.
+
+Le synchroniseur n'a pas ete execute sur votre PC ni teste sous Windows ici.
