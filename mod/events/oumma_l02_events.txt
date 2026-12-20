@@ -69,6 +69,34 @@ oumma_l02.0100 = {
 			desc = oumma_l02_view_hegemon_self
 		}
 		triggered_desc = {
+			trigger = { exists = scope:oumma_dar_view_core_count }
+			desc = oumma_dar_view_territory
+		}
+		triggered_desc = {
+			trigger = { scope:oumma_l02_view_hegemon ?= { oumma_dar_full_core_trigger = no } title:h_dar_al_islam = { has_variable = oumma_dar_proclaimed } }
+			desc = oumma_dar_view_fractured
+		}
+		triggered_desc = {
+			trigger = { scope:oumma_l02_view_hegemon ?= { oumma_dar_full_core_trigger = yes } title:h_dar_al_islam = { has_variable = oumma_dar_proclaimed } }
+			desc = oumma_dar_view_proclaimed
+		}
+		triggered_desc = {
+			trigger = { exists = scope:oumma_l02_view_hegemon title:h_dar_al_islam = { has_variable = oumma_dar_used_religious } }
+			desc = oumma_dar_view_religious
+		}
+		triggered_desc = {
+			trigger = { exists = scope:oumma_l02_view_hegemon title:h_dar_al_islam = { has_variable = oumma_dar_used_diplomatic } }
+			desc = oumma_dar_view_diplomatic
+		}
+		triggered_desc = {
+			trigger = { exists = scope:oumma_l02_view_hegemon title:h_dar_al_islam = { has_variable = oumma_dar_used_military } }
+			desc = oumma_dar_view_military
+		}
+		triggered_desc = {
+			trigger = { exists = scope:oumma_l02_view_hegemon title:h_dar_al_islam = { has_variable = oumma_dar_used_dynastic } }
+			desc = oumma_dar_view_dynastic
+		}
+		triggered_desc = {
 			trigger = { exists = scope:oumma_l02_view_strain }
 			desc = oumma_l02_view_strain
 		}
@@ -86,6 +114,8 @@ oumma_l02.0100 = {
 			if = {
 				limit = { has_global_variable = oumma_l02_political_dar }
 				save_scope_as = oumma_l02_view_hegemon
+				save_scope_value_as = { name = oumma_dar_view_core_count value = oumma_dar_controlled_cores }
+				root = { set_variable = { name = oumma_dar_view_cores value = scope:oumma_dar_view_core_count days = 30 } }
 				save_scope_as = oumma_l02_founder
 				save_scope_value_as = { name = oumma_l02_view_member_count value = oumma_l02_member_count }
 				root = {

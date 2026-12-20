@@ -1,8 +1,10 @@
 # État de développement — Le Destin de l’Oumma
 
+- Grand Dar politique, développé depuis `17de6af41` : fondation par projet, appui califal ou territoire acquis. Entrée négociée ou califale par vassalisation réelle. Conquête et héritage restent natifs et sont relevés. Proclamation après contrôle des 421 comtés du socle sur deux bilans. Les pactes indépendants, les chartes et la couronne ont des cycles distincts. Retest moteur suspendu à la demande de Bechir. Voir [les scénarios du Grand Dar](tests/campagne-grand-dar.md).
+
 - Retours observateur 0.9.0 : le nettoyage des accords saute les personnages morts, le premier bilan déficitaire démarre le compteur à 1, et la trêve d’union possède un nom localisé. Sous Accords négociés, Arabie, Perse, Maghreb et Hispanie sont rattachées de jure au Dar au départ et à sa (re)fondation. Retest en jeu à faire sur ce lot.
 
-- Test observateur des interactions : règle désactivée par défaut. En mode actif, +100 au score d’initiative des dix interactions diplomatiques propres au mod. Les traces distinguent envoi, acceptation et refus. Les conditions, fréquences et effets suivent le parcours habituel. Essai moteur à faire.
+- Test observateur des interactions : règle désactivée par défaut. En mode actif, +100 au score d’initiative des interactions diplomatiques instrumentées, y compris l’offre d’entrée du Grand Dar. Les traces distinguent envoi, acceptation et refus. Les conditions, fréquences et effets suivent le parcours habituel. Essai moteur à faire.
 Mis à jour — kit de campagnes de la 0.9.0 corrigée.
 
 - La correction Dar et analyseur est sur GitHub au commit `b90254d25`. Le commit suivant ajoute un banc manuel opt-in, visible uniquement au joueur en mode débogage avec Accords négociés et « Préparation des tests du Dar ». Quatre décisions préparent la fondation, déclenchent la succession, préparent le prochain bilan de dissolution et testent la destruction du titre. Le parcours de fondation passe par la décision normale. Le joueur confirme séparément les conditions sans assistance et le cas d'héritier invalide.

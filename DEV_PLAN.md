@@ -1,5 +1,8 @@
 # Le Destin de l'Oumma — Développement détaillé des scripts
 
+- Grand Dar : tester l’intégration diplomatique et califale, puis les acquisitions CK3 par conquête et héritage dans une même partie. Vérifier vassalage, garantie, proclamation, succession, sécession et réunification. Les graphismes restent hors lot.
+
+
 - Retest observateur 0.9.0 : renouvellement après succession, déficit au premier bilan puis au cinquième, trêve de dix ans et quatre empires de jure du Dar dès 867.
 Version 0.1 — 2026-12-19. Baseline 0.8.7 (a67cf7bf8e7673493db014a4d48cd5cf94c23825). Le plan de conception DESIGN_PLAN.md est la référence fonctionnelle ; ce document pilote les lots et leurs dépendances. Les nouveaux noms préfixés sont des **noms de travail**, non des API ni des fichiers existants. Ne pas développer un lot avant preuve ciblée de ses primitives. Cible CK3 installée exacte à confirmer (descriptor 1.21.*).
 

@@ -1,5 +1,7 @@
 # L02 — Fondation et maintien du Dar al-Islam politique
 
+La 0.9.0 étendue ajoute l’intégration réelle et la proclamation du Grand Dar. Le seuil de dissolution ci-dessous décrit désormais le pacte encore dépourvu de royaume constitué. Voir [la campagne Grand Dar](../../tests/campagne-grand-dar.md) pour les quatre voies, la succession et la refondation.
+
 Run L02-1, 19/12/2026, depuis `9a6b3d4e` (L01-3). **Implémenté, non testé en jeu** (essais différés à la demande de Bechir). Actif uniquement sous la règle de nouvelle partie **Accords négociés** (`oumma_l01_on`).
 
 ## Arbitrage validé

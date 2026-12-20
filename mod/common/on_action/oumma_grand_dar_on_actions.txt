@@ -1,0 +1,73 @@
+﻿on_title_gain = { on_actions = { oumma_dar_title_transferred oumma_dar_native_acquisition } }
+
+oumma_dar_title_transferred = {
+	trigger = {
+		oumma_l02_hegemon_trigger = yes
+		scope:title = title:h_dar_al_islam
+		exists = scope:previous_holder
+		scope:previous_holder != root
+	}
+	effect = { oumma_dar_begin_succession_effect = yes }
+}
+
+oumma_dar_native_acquisition = {
+	trigger = {
+		oumma_l01_enabled_trigger = yes
+		oumma_is_muslim_trigger = yes
+		highest_held_title_tier >= tier_kingdom
+		is_independent_ruler = yes
+		exists = scope:previous_holder
+		scope:previous_holder != root
+		OR = {
+			scope:transfer_type = flag:inheritance
+			scope:transfer_type = flag:conquest
+			scope:transfer_type = flag:conquest_holy_war
+			scope:transfer_type = flag:conquest_claim
+		}
+		scope:title ?= {
+			NOT = { this = title:h_dar_al_islam }
+			OR = {
+				AND = { tier = tier_county oumma_dar_core_county_trigger = yes }
+				capital_county ?= {
+					oumma_dar_core_county_trigger = yes
+					holder.top_liege = root
+				}
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { scope:transfer_type = flag:inheritance }
+			if = {
+				limit = {
+					NOR = {
+						AND = {
+							oumma_l02_hegemon_trigger = yes
+							title:h_dar_al_islam = { has_variable = oumma_dar_used_dynastic }
+						}
+						AND = {
+							oumma_l02_hegemon_trigger = no
+							has_variable = oumma_dar_used_dynastic
+						}
+					}
+				}
+				oumma_dar_note_path_effect = { PATH = dynastic TRACE = "OUMMA|v=0.9.0|event=grand_dar_dynastic" }
+			}
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					AND = {
+						oumma_l02_hegemon_trigger = yes
+						title:h_dar_al_islam = { has_variable = oumma_dar_used_military }
+					}
+					AND = {
+						oumma_l02_hegemon_trigger = no
+						has_variable = oumma_dar_used_military
+					}
+				}
+			}
+			oumma_dar_note_path_effect = { PATH = military TRACE = "OUMMA|v=0.9.0|event=grand_dar_military" }
+		}
+	}
+}

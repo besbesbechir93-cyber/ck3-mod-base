@@ -96,7 +96,15 @@ oumma_qa_prepare_dissolution_decision = {
 		oumma_qa_manual_enabled_trigger = yes
 		oumma_l02_hegemon_trigger = yes
 	}
-	is_valid = { oumma_l02_member_count < oumma_l02_members_minimum }
+	is_valid = {
+		oumma_l02_member_count < oumma_l02_members_minimum
+		title:h_dar_al_islam = {
+			NOR = {
+				has_variable = oumma_dar_realm_established
+				has_variable = oumma_dar_succession_grace
+			}
+		}
+	}
 	effect = {
 		custom_tooltip = oumma_qa_prepare_dissolution_decision_tooltip
 		hidden_effect = {

@@ -13,31 +13,27 @@ oumma_l02_found_dar_decision = {
 		NOT = { has_global_variable = oumma_l02_political_dar }
 	}
 	is_valid = {
-		custom_tooltip = {
-			text = oumma_l02_found_project_tt
-			primary_title ?= { oumma_l01_project_active_trigger = yes }
-		}
 		highest_held_title_tier >= tier_empire
 		prestige_level >= 3
-		custom_tooltip = {
-			text = oumma_l02_found_supporters_tt
-			oumma_l01_project_support_value >= oumma_l02_supporters_needed
-		}
-		custom_tooltip = {
-			text = oumma_l02_found_backing_tt
-			OR = {
-				oumma_l02_caliphal_backing_trigger = yes
+		OR = {
+			custom_tooltip = {
+				text = oumma_dar_found_diplomatic
+				oumma_dar_diplomatic_foundation_trigger = yes
+			}
+			custom_tooltip = {
+				text = oumma_dar_found_religious
+				oumma_dar_religious_foundation_trigger = yes
+			}
+			custom_tooltip = {
+				text = oumma_dar_found_territorial
+				oumma_dar_territorial_foundation_trigger = yes
+			}
+			AND = {
 				oumma_qa_prepared_dar_trigger = yes
+				primary_title ?= { oumma_l01_project_active_trigger = yes }
+				oumma_l01_project_support_value >= oumma_l02_supporters_needed
 			}
 		}
-		custom_tooltip = {
-			text = oumma_l02_found_coverage_tt
-			OR = {
-				oumma_l02_coverage_met_trigger = yes
-				oumma_qa_prepared_dar_trigger = yes
-			}
-		}
-		# L04-2 : capacités effectives du front de la capitale.
 		custom_tooltip = {
 			text = oumma_l04_found_capacity_tt
 			OR = {

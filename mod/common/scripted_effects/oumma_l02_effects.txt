@@ -1,5 +1,5 @@
 ﻿# L02 — Fondation, adhésion, sortie et dissolution du Dar al-Islam politique.
-# Aucun changement de doctrine, de chef de foi, de de jure ni de titre religieux.
+# Le titre politique n'applique pas la fusion religieuse de la décision Vanilla.
 
 oumma_l02_register_member_effect = {
 	oumma_l02_end_membership_effect = { TITLE = $TITLE$ SUSPEND = no }
@@ -69,6 +69,7 @@ oumma_l02_found_dar_effect = {
 	add_prestige = oumma_l02_found_prestige_reward
 	dynasty ?= { add_dynasty_prestige = oumma_l02_found_prestige_reward }
 	set_global_variable = { name = oumma_l02_political_dar value = yes }
+	oumma_dar_initialize_realm_effect = yes
 	if = {
 		limit = { has_character_flag = oumma_qa_prepared_dar }
 		remove_character_flag = oumma_qa_prepared_dar
@@ -108,6 +109,7 @@ oumma_l02_found_dar_effect = {
 # si une sauvegarde contient un Dar politique sans détenteur.
 oumma_l02_clear_dar_effect = {
 	remove_global_variable = oumma_l02_political_dar
+	oumma_dar_clear_realm_effect = yes
 	# Les anciennes 0.9.0 posaient le marqueur Vanilla, qui autorise aussi
 	# la création ordinaire du titre. La voie politique ne l'utilise plus.
 	if = {
@@ -143,11 +145,23 @@ oumma_l02_dissolve_effect = {
 	}
 }
 
-# Pulse annuel. Moins de membres que le minimum : tension, puis dissolution.
+# Le seuil historique s'applique au pacte tant que le Dar n'a pas constitué
+# un royaume de fait. La succession laisse aussi le temps de renouveler le pacte.
 oumma_l02_yearly_effect = {
-	title:h_dar_al_islam.holder = { save_scope_as = oumma_l02_hegemon }
+	title:h_dar_al_islam.holder = {
+		save_scope_as = oumma_l02_hegemon
+		oumma_dar_yearly_realm_effect = yes
+	}
 	if = {
-		limit = { scope:oumma_l02_hegemon = { oumma_l02_member_count < oumma_l02_members_minimum } }
+		limit = {
+			title:h_dar_al_islam = {
+				NOR = {
+					has_variable = oumma_dar_realm_established
+					has_variable = oumma_dar_succession_grace
+				}
+			}
+			scope:oumma_l02_hegemon = { oumma_l02_member_count < oumma_l02_members_minimum }
+		}
 		title:h_dar_al_islam = {
 			if = {
 				limit = { has_variable = oumma_l02_strain }

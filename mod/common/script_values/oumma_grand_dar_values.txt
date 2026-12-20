@@ -1,0 +1,15 @@
+﻿oumma_dar_caliphal_recognitions = 2
+oumma_dar_entry_gold = 150
+oumma_dar_entry_piety = 150
+oumma_dar_proclamation_reviews = 2
+oumma_dar_confirmation_prestige = 150
+
+# Character scope. The four regions contain explicit counties so their membership
+# does not move with de jure drift or with the religious Vanilla decision.
+oumma_dar_controlled_cores = {
+	value = 0
+	if = { limit = { completely_controls_region = oumma_grand_dar_arabia } add = 1 }
+	if = { limit = { completely_controls_region = oumma_grand_dar_persia } add = 1 }
+	if = { limit = { completely_controls_region = oumma_grand_dar_maghreb } add = 1 }
+	if = { limit = { completely_controls_region = oumma_grand_dar_hispania } add = 1 }
+}

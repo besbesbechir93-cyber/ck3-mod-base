@@ -1,0 +1,205 @@
+﻿# Military and dynastic acquisition uses the actual native title transfer.
+# Flags are milestones, never a substitute for the engine's realm hierarchy.
+oumma_dar_note_path_effect = {
+	if = {
+		limit = { oumma_l02_hegemon_trigger = yes }
+		title:h_dar_al_islam = { set_variable = oumma_dar_used_$PATH$ }
+	}
+	else = { set_variable = oumma_dar_used_$PATH$ }
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = $TRACE$
+		debug_log_date = yes
+		debug_log_scopes = yes
+	}
+}
+
+# Founder scope, after explicit grant of the native title.
+oumma_dar_initialize_realm_effect = {
+	title:h_dar_al_islam = {
+		if = {
+			limit = { has_variable = oumma_dar_charter_era }
+			change_variable = { name = oumma_dar_charter_era add = 1 }
+		}
+		else = { set_variable = { name = oumma_dar_charter_era value = 1 } }
+		if = { limit = { prev = { has_variable = oumma_dar_used_military } } set_variable = oumma_dar_used_military }
+		if = { limit = { prev = { has_variable = oumma_dar_used_dynastic } } set_variable = oumma_dar_used_dynastic }
+	}
+	if = { limit = { oumma_dar_controlled_cores >= 1 } title:h_dar_al_islam = { set_variable = oumma_dar_realm_established } }
+}
+
+oumma_dar_clear_realm_effect = {
+	title:h_dar_al_islam = {
+		remove_variable = oumma_dar_realm_established
+		remove_variable = oumma_dar_proclaimed
+		remove_variable = oumma_dar_core_fractured
+		remove_variable = oumma_dar_stable_years
+		remove_variable = oumma_dar_confirmation_pending
+		remove_variable = oumma_dar_succession_grace
+		remove_variable = oumma_dar_used_religious
+		remove_variable = oumma_dar_used_diplomatic
+		remove_variable = oumma_dar_used_military
+		remove_variable = oumma_dar_used_dynastic
+	}
+}
+
+# Character scope: current holder. A fully integrated state never relies on
+# a minimum number of foreign allies to keep the title.
+oumma_dar_yearly_realm_effect = {
+	if = {
+		limit = { oumma_dar_controlled_cores >= 1 }
+		title:h_dar_al_islam = { set_variable = oumma_dar_realm_established }
+	}
+	if = {
+		limit = { oumma_dar_full_core_trigger = yes }
+		title:h_dar_al_islam = {
+			if = {
+				limit = { NOT = { has_variable = oumma_dar_stable_years } }
+				set_variable = { name = oumma_dar_stable_years value = 1 }
+			}
+			else_if = {
+				limit = { var:oumma_dar_stable_years < oumma_dar_proclamation_reviews }
+				change_variable = { name = oumma_dar_stable_years add = 1 }
+			}
+		}
+		if = {
+			limit = {
+				title:h_dar_al_islam = {
+					has_variable = oumma_dar_core_fractured
+					var:oumma_dar_stable_years >= oumma_dar_proclamation_reviews
+				}
+			}
+			title:h_dar_al_islam = { remove_variable = oumma_dar_core_fractured }
+			trigger_event = oumma_grand_dar.0004
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				debug_log = "OUMMA|v=0.9.0|event=grand_dar_reunited"
+				debug_log_date = yes
+			}
+		}
+	}
+	else = {
+		title:h_dar_al_islam = { remove_variable = oumma_dar_stable_years }
+		if = {
+			limit = {
+				title:h_dar_al_islam = {
+					has_variable = oumma_dar_proclaimed
+					NOT = { has_variable = oumma_dar_core_fractured }
+				}
+			}
+			title:h_dar_al_islam = { set_variable = oumma_dar_core_fractured }
+			trigger_event = oumma_grand_dar.0003
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				debug_log = "OUMMA|v=0.9.0|event=grand_dar_fractured"
+				debug_log_date = yes
+			}
+		}
+	}
+}
+
+# Same validated succession signal for inheritance, abdication and claimants.
+oumma_dar_begin_succession_effect = {
+	title:h_dar_al_islam = {
+		set_variable = { name = oumma_dar_confirmation_pending years = 1 }
+		set_variable = { name = oumma_dar_succession_grace years = 2 }
+		remove_variable = oumma_l02_strain
+	}
+	trigger_event = { id = oumma_grand_dar.0002 days = 1 }
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.9.0|event=grand_dar_succession"
+		debug_log_date = yes
+		debug_log_scopes = yes
+	}
+}
+
+oumma_dar_confirm_charters_effect = {
+	title:h_dar_al_islam = { remove_variable = oumma_dar_confirmation_pending }
+	save_temporary_scope_as = oumma_dar_confirming_ruler
+	every_vassal = {
+		limit = {
+			OR = {
+				capital_county ?= { oumma_dar_core_county_trigger = yes }
+				primary_title ?= { oumma_dar_has_current_charter_trigger = yes }
+			}
+		}
+		add_opinion = { target = scope:oumma_dar_confirming_ruler modifier = oumma_dar_charters_confirmed_opinion }
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.9.0|event=grand_dar_charters_confirmed"
+		debug_log_date = yes
+	}
+}
+
+# Explicit actor and recipient; the transaction follows the native offer of
+# vassalization. Payments and charter changes follow confirmed direct vassalage.
+oumma_dar_complete_entry_effect = {
+	create_title_and_vassal_change = { type = swear_fealty save_scope_as = oumma_dar_vassal_change }
+	scope:recipient = {
+		change_liege = { liege = scope:actor change = scope:oumma_dar_vassal_change }
+	}
+	resolve_title_and_vassal_change = scope:oumma_dar_vassal_change
+	if = {
+		limit = { scope:recipient = { liege = scope:actor } }
+		title:h_dar_al_islam = {
+			if = {
+				# A political Dar from an older save has no charter era yet.
+				limit = { NOT = { has_variable = oumma_dar_charter_era } }
+				set_variable = { name = oumma_dar_charter_era value = 1 }
+			}
+		}
+		scope:oumma_l01_owner = {
+			oumma_l01_advance_revision_effect = { KEY = oumma_dar_entry_revision }
+			set_variable = { name = oumma_dar_charter value = title:h_dar_al_islam.var:oumma_dar_charter_era }
+			save_temporary_scope_as = oumma_dar_entering_title
+		}
+		oumma_l02_end_membership_effect = { TITLE = scope:oumma_dar_entering_title SUSPEND = no }
+		title:h_dar_al_islam = { set_variable = oumma_dar_realm_established remove_variable = oumma_l02_strain }
+
+		scope:recipient = {
+			if = {
+				limit = {
+					OR = { government_has_flag = government_is_feudal government_has_flag = government_is_clan }
+					OR = {
+						faith = scope:actor.faith
+						NOT = { scope:actor.faith = { has_doctrine_parameter = unlock_jizya_contract } }
+					}
+				}
+				vassal_contract_set_obligation_level = { type = title_revocation_rights level = 1 }
+			}
+			if = {
+				limit = {
+					OR = { government_has_flag = government_is_feudal government_has_flag = government_is_clan }
+					faith != scope:actor.faith
+					scope:actor = {
+						NOR = {
+							rite = { rite_has_tenet = tenet_tax_nonbelievers }
+							faith = { has_doctrine = special_doctrine_jizya }
+						}
+					}
+				}
+				vassal_contract_set_obligation_level = { type = religious_rights level = 1 }
+			}
+			add_opinion = { target = scope:actor modifier = oumma_dar_charters_confirmed_opinion }
+		}
+		if = {
+			limit = { always = $RELIGIOUS$ }
+			scope:actor = {
+				add_piety = { value = oumma_dar_entry_piety multiply = -1 }
+				oumma_dar_note_path_effect = { PATH = religious TRACE = "OUMMA|v=0.9.0|event=grand_dar_religious" }
+			}
+		}
+		else = {
+			scope:actor = {
+				pay_short_term_gold = { target = scope:recipient gold = oumma_dar_entry_gold }
+				oumma_dar_note_path_effect = { PATH = diplomatic TRACE = "OUMMA|v=0.9.0|event=grand_dar_diplomatic" }
+			}
+		}
+		oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_dar_entry_accepted }
+	}
+	else = {
+		oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+	}
+}

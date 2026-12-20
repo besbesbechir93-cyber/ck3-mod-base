@@ -1,0 +1,53 @@
+﻿namespace = oumma_grand_dar
+
+oumma_grand_dar.0001 = {
+	type = character_event
+	title = oumma_grand_dar.0001.t
+	desc = oumma_grand_dar.0001.desc
+	theme = realm
+	left_portrait = { character = root }
+	option = { name = oumma_grand_dar.close }
+}
+
+oumma_grand_dar.0002 = {
+	type = character_event
+	title = oumma_grand_dar.0002.t
+	desc = oumma_grand_dar.0002.desc
+	theme = realm
+	left_portrait = { character = root }
+	trigger = {
+		oumma_l02_hegemon_trigger = yes
+		title:h_dar_al_islam = { has_variable = oumma_dar_confirmation_pending }
+	}
+	option = {
+		name = oumma_grand_dar.0002.confirm
+		trigger = { oumma_l01_signing_trigger = yes prestige >= oumma_dar_confirmation_prestige }
+		add_prestige = { value = oumma_dar_confirmation_prestige multiply = -1 }
+		oumma_dar_confirm_charters_effect = yes
+		ai_chance = { base = 80 }
+	}
+	option = {
+		name = oumma_grand_dar.0002.defer
+		ai_chance = { base = 20 }
+	}
+}
+
+oumma_grand_dar.0003 = {
+	type = character_event
+	title = oumma_grand_dar.0003.t
+	desc = oumma_grand_dar.0003.desc
+	theme = realm
+	left_portrait = { character = root }
+	trigger = { oumma_l02_hegemon_trigger = yes }
+	option = { name = oumma_grand_dar.close }
+}
+
+oumma_grand_dar.0004 = {
+	type = character_event
+	title = oumma_grand_dar.0004.t
+	desc = oumma_grand_dar.0004.desc
+	theme = realm
+	left_portrait = { character = root }
+	trigger = { oumma_l02_hegemon_trigger = yes }
+	option = { name = oumma_grand_dar.close }
+}

@@ -1,0 +1,131 @@
+﻿oumma_dar_offer_entry_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	icon = alliance
+	desc = oumma_dar_offer_entry_desc
+	greeting = positive
+	notification_text = oumma_dar_offer_entry_proposal
+	popup_on_receive = yes
+	show_effects_in_notification = no
+	ai_min_reply_days = 3
+	ai_max_reply_days = 12
+	cooldown_against_recipient = { years = 4 }
+
+	is_available = { oumma_l02_hegemon_trigger = yes }
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = {
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_duchy
+		}
+	}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = oumma_dar_entry_requirements
+			oumma_dar_can_offer_entry_trigger = yes
+		}
+		OR = {
+			oumma_dar_can_offer_diplomatic_entry_trigger = yes
+			oumma_dar_can_offer_religious_entry_trigger = yes
+		}
+	}
+	send_options_exclusive = yes
+	send_option = {
+		flag = oumma_dar_diplomatic_offer
+		localization = oumma_dar_diplomatic_offer_option
+		is_valid = { oumma_dar_can_offer_diplomatic_entry_trigger = yes }
+		starts_enabled = { oumma_dar_can_offer_diplomatic_entry_trigger = yes }
+	}
+	send_option = {
+		flag = oumma_dar_religious_offer
+		localization = oumma_dar_religious_offer_option
+		is_valid = { oumma_dar_can_offer_religious_entry_trigger = yes }
+		starts_enabled = {
+			oumma_dar_can_offer_religious_entry_trigger = yes
+			oumma_dar_can_offer_diplomatic_entry_trigger = no
+		}
+	}
+	can_send = { oumma_dar_entry_offer_current_trigger = yes }
+	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=sent"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+		oumma_l01_capture_request_effect = {
+			OWNER = scope:recipient.primary_title
+			PARTNER = title:h_dar_al_islam
+			REVISION = oumma_dar_entry_revision
+		}
+	}
+	on_decline = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=declined"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+	}
+	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=accepted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+		if = {
+			limit = {
+				oumma_dar_entry_offer_current_trigger = yes
+				scope:oumma_l01_owner ?= { has_variable = oumma_dar_entry_revision }
+				oumma_l01_request_current_trigger = {
+					HOLDER = scope:recipient
+					SIGNER = scope:actor
+					REVISION = oumma_dar_entry_revision
+				}
+				scope:recipient.primary_title = scope:oumma_l01_owner
+			}
+			if = {
+				limit = { scope:oumma_dar_religious_offer ?= yes }
+				oumma_dar_complete_entry_effect = { RELIGIOUS = yes }
+			}
+			else = { oumma_dar_complete_entry_effect = { RELIGIOUS = no } }
+		}
+		else = {
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+		}
+	}
+
+	ai_targets = { ai_recipients = neighboring_rulers max = 10 }
+	ai_targets = { ai_recipients = scripted_relations }
+	ai_frequency = 24
+	ai_will_do = {
+		base = 20
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
+	}
+	ai_accept = {
+		base = -35
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+		modifier = {
+			add = 15
+			scope:oumma_dar_diplomatic_offer ?= yes
+			scope:recipient.primary_title ?= { oumma_l02_member_active_trigger = yes }
+			desc = oumma_dar_ai_signed_pact
+		}
+		modifier = {
+			add = 20
+			scope:oumma_dar_religious_offer ?= yes
+			desc = oumma_dar_ai_caliphal_recognition
+		}
+		modifier = {
+			add = -35
+			scope:recipient = { highest_held_title_tier >= tier_empire }
+			desc = oumma_l02_ai_great_power
+		}
+		modifier = {
+			add = -25
+			scope:recipient.max_military_strength >= scope:actor.max_military_strength
+			desc = oumma_dar_ai_military_equal
+		}
+	}
+}

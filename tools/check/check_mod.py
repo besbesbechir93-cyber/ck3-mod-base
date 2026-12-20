@@ -141,6 +141,14 @@ def main():
     for p in files("common") + files("events"):
         mod_defs |= set(re.findall(r"add_character_flag = (?:\{ flag = )?(\w+)", read(p)))
 
+    # Les options d'envoi introduisent des scopes booléens et des clés affichées.
+    interaction_option_loc = set()
+    for p in files("common/character_interactions"):
+        content = strip_comments(read(p))
+        mod_defs |= set(re.findall(r"^\t\tflag\s*=\s*(oumma_\w+)", content, re.M))
+        interaction_option_loc |= set(re.findall(r"^\t\tlocalization\s*=\s*(oumma_\w+)", content, re.M))
+    mod_defs |= interaction_option_loc
+
     # événements définis
     ev_defs = set()
     for p in glob.glob(os.path.join(MOD, "events", "*.txt")) + glob.glob(os.path.join(BASE, "events", "**", "*.txt"), recursive=True):
@@ -254,7 +262,7 @@ def main():
                 errors.append(f"en-tête de langue incorrect : {os.path.relpath(p, ROOT)}")
             keys |= set(re.findall(r"^\s+([\w\.\-]+):\d*\s", t, re.M))
         loc[lang] = keys
-    needed = set()
+    needed = set(interaction_option_loc)
     # Les copies d'objets vanilla (pont des luttes, zz_oumma_v06_bridge) gardent les textes du jeu
     defs_by_folder = lambda folder: toplevel_names([f for f in files(folder) if "zz_oumma_v06_bridge" not in f and not f.endswith("00_game_rules.txt")])
     decisions = defs_by_folder("common/decisions")

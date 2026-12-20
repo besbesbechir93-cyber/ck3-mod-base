@@ -38,4 +38,6 @@ Base auditée historique 0.8.7 (a67cf7bf8e7673493db014a4d48cd5cf94c23825). Ne pa
 | E-033 | Correctif statique, retest moteur attendu | Le premier bilan déficitaire pouvait incrémenter un compteur absent. Initialiser à 1 lors du premier déficit. | Premier bilan à 1, déficit chronique au cinquième bilan consécutif, retour à zéro hors déficit. |
 | E-034 | Correctif statique, retest moteur attendu | La trêve d’union omettait le motif qu’exige le moteur pour une trêve hors guerre. Ajouter un nom localisé. | Vérifier la trêve bilatérale de dix ans et son motif dans les relations entre souverains. |
 
+| E-035 | Corrigée dans la logique du Grand Dar, retest moteur attendu | La vassalisation d’un signataire le retirait du pacte, ce qui pouvait faire dissoudre le Dar en dépit de l’intégration. Le seuil du pacte ne détruit plus un royaume constitué. | Intégrer le dernier signataire, attendre au moins trois bilans, puis vérifier le transfert de la couronne et la vassalité après décès. |
+
 Ajouter les preuves d’erreur, fix, test, commit et statut après chaque run. L00 : sources lues, aucun correctif moteur ni nouvel essai runtime. Détails et ancrages dans [L00_DAR_TRACE.md](docs/dev/L00_DAR_TRACE.md).

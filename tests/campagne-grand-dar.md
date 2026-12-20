@@ -1,0 +1,27 @@
+# Campagne Grand Dar al-Islam
+
+Révision de départ 0.9.0 Florin 1.21.2. Le lot ajoute le Grand Dar sous **Accords négociés**. La décision religieuse de **Décisions historiques** conserve son parcours CK3. Les tests ci-dessous restent à exécuter dans le jeu. Laisser **Préparation des tests du Dar** désactivée pour les essais naturels et activer **Journal de test**.
+
+## Partie combinée
+
+1. Déclare un projet et réunis les soutiens, ou utilise la fondation califale ou territoriale. La voie califale demande deux reconnaissances, le niveau de piété 4 et un noyau complet. La voie territoriale exige deux noyaux complets. Vérifie que la décision religieuse Vanilla ne s’affiche pas avec Accords négociés.
+2. Propose **l’entrée dans le Dar** à un signataire indépendant et en paix. Essaie la voie négociée. Après acceptation, le paiement de 150 or doit se produire une fois, le souverain doit garder ses titres et devenir vassal du Dar. Son ancienne adhésion indépendante disparaît. Vérifie le contrat et, pour les gouvernements compatibles, les protections annoncées.
+3. Propose l’entrée à une cour qui reconnaît le même calife. Prends l’option califale et vérifie la vassalité réelle et la dépense unique de 150 piété. Teste aussi une cour d’une autre foi à au moins 60 d’opinion sur la voie négociée. Fais refuser une offre, puis vérifie que ni l’argent ni la piété ne sont dépensés.
+4. Remporte une guerre native qui transfère un comté du socle au royaume. Obtiens une couronne ou une terre du socle par héritage. Un comté occupé, un tribut et un héritier resté indépendant ne doivent pas gonfler le nombre de régions pleinement tenues. Le registre peut indiquer les acquisitions relevées dans la campagne.
+5. Contrôle réellement l’Arabie, la Perse, le Maghreb et l’Hispanie. La décision **Proclamer le Grand Dar al-Islam** exige deux bilans annuels complets et la paix. Perdre un comté juste avant de prendre la décision doit empêcher sa validation. Le socle gèle 421 comtés issus des quatre empires de Florin 1.21.2.
+
+## Après le décès ou la perte d’un territoire
+
+1. Vérifie le titre transmis et la carte des vassaux. Des signataires indépendants peuvent demander un renouvellement. Un Dar ayant constitué un royaume ne doit pas être détruit par le décompte de ces signataires.
+2. Confirme les garanties pour 150 prestige, ou diffère avec l’événement puis la décision. Le bénéfice d’opinion s’applique aux vassaux concernés, sans doubler le paiement. Un régent ou un héritier incapable peut différer. La succession légale et les factions restent natives.
+3. Si une partition ou une indépendance sort des comtés du royaume, la consultation doit indiquer que le socle est incomplet. Le titre peut subsister. Refaire l’union pendant deux bilans doit produire le rétablissement. Vérifie aussi la destruction effective du titre et la refondation sans réutilisation de chartes d’un règne politique antérieur.
+4. Envoie une offre, puis fais mourir un signataire, change son titre principal ou déclenche une guerre avant sa réponse. L’acceptation devenue invalide ne doit ni vassaliser ni déclencher de coût. Recharger une sauvegarde avec une offre en attente ou une confirmation à faire doit conserver cet état.
+
+Une campagne fonctionnelle peut utiliser l’initiative observateur renforcée. Une campagne d’équilibre garde l’initiative normale. Comparer les traces `grand_dar_diplomatic`, `grand_dar_religious`, `grand_dar_dynastic`, `grand_dar_military`, `grand_dar_proclaimed`, `grand_dar_succession`, `grand_dar_charters_confirmed`, `grand_dar_fractured` et `grand_dar_reunited` avec les résultats sur la carte. Une trace d’envoi ou d’acceptation seule ne prouve pas un changement de suzerain.
+
+## Références de moteur
+
+- Florin `common/scripted_effects/00_interaction_effects.txt` et `common/character_interactions/00_character_interactions.txt` : préparation, changement et résolution d’une vassalisation.
+- Florin `common/on_action/title_on_actions.txt` : `on_title_gain`, transfert par héritage ou conquête et ancien titulaire.
+- Florin `common/subject_contracts/contracts/special_contracts.txt` et groupes : conditions des droits de révocation et de religion.
+- Cartographie vérifiable par `python tools/gen/grand_dar_regions.py <dossier game Florin> --check`.
