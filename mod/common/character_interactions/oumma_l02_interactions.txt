@@ -33,13 +33,34 @@ oumma_l02_invite_member_interaction = {
 	}
 	can_send = { oumma_l02_can_invite_trigger = yes }
 	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_invite_member_interaction|stage=sent"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		oumma_l01_capture_request_effect = {
 			OWNER = scope:recipient.primary_title
 			PARTNER = title:h_dar_al_islam
 			REVISION = oumma_l01_dar_member_revision
 		}
 	}
+	on_decline = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_invite_member_interaction|stage=declined"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+	}
+
 	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_invite_member_interaction|stage=accepted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		if = {
 			limit = {
 				oumma_l01_request_current_trigger = {
@@ -66,6 +87,7 @@ oumma_l02_invite_member_interaction = {
 	ai_targets = { ai_recipients = scripted_relations }
 	ai_frequency = 12
 	ai_will_do = {
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
 		base = 60
 		modifier = {
 			add = 40
@@ -129,6 +151,12 @@ oumma_l02_call_member_interaction = {
 		}
 	}
 	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_member_interaction|stage=sent"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		oumma_l01_capture_request_effect = {
 			OWNER = scope:recipient.primary_title
 			PARTNER = title:h_dar_al_islam
@@ -147,6 +175,12 @@ oumma_l02_call_member_interaction = {
 		}
 	}
 	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_member_interaction|stage=accepted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		if = {
 			limit = {
 				oumma_l02_call_current_trigger = { MEMBER = scope:recipient HEGEMON = scope:actor DEFENDER = scope:actor HELPER = scope:recipient }
@@ -171,6 +205,12 @@ oumma_l02_call_member_interaction = {
 	# Un membre qui refuse l'appel quitte le Dar et perd du prestige.
 	on_decline = {
 		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_member_interaction|stage=declined"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+		if = {
 			limit = {
 				oumma_l02_call_current_trigger = { MEMBER = scope:recipient HEGEMON = scope:actor DEFENDER = scope:actor HELPER = scope:recipient }
 			}
@@ -186,7 +226,10 @@ oumma_l02_call_member_interaction = {
 
 	ai_targets = { ai_recipients = scripted_relations }
 	ai_frequency = 1
-	ai_will_do = { base = 100 }
+	ai_will_do = {
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
+		base = 100
+	}
 	ai_accept = {
 		base = 35
 		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
@@ -232,6 +275,12 @@ oumma_l02_call_hegemon_interaction = {
 		}
 	}
 	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_hegemon_interaction|stage=sent"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		oumma_l01_capture_request_effect = {
 			OWNER = scope:actor.primary_title
 			PARTNER = title:h_dar_al_islam
@@ -250,6 +299,12 @@ oumma_l02_call_hegemon_interaction = {
 		}
 	}
 	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_hegemon_interaction|stage=accepted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		if = {
 			limit = {
 				oumma_l02_call_current_trigger = { MEMBER = scope:actor HEGEMON = scope:recipient DEFENDER = scope:actor HELPER = scope:recipient }
@@ -273,6 +328,12 @@ oumma_l02_call_hegemon_interaction = {
 	}
 	on_decline = {
 		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_hegemon_interaction|stage=declined"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+		if = {
 			limit = {
 				oumma_l02_call_current_trigger = { MEMBER = scope:actor HEGEMON = scope:recipient DEFENDER = scope:actor HELPER = scope:recipient }
 			}
@@ -295,7 +356,10 @@ oumma_l02_call_hegemon_interaction = {
 
 	ai_targets = { ai_recipients = scripted_relations }
 	ai_frequency = 1
-	ai_will_do = { base = 100 }
+	ai_will_do = {
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
+		base = 100
+	}
 	ai_accept = {
 		base = 40
 		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }

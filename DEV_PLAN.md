@@ -84,3 +84,5 @@ Nommage : privilégier identifiants oumma existants, nouveau préfixe version se
 6. Après 2–3 runs ou consommation/context élevé, arrêter sur checkpoint cohérent, transmettre commit et lot suivant dans prompt de reprise. Nouvelle conversation ne garantit pas renouvellement de quota ; elle réduit le contexte historique. Ne pas promettre reprise autonome ni nouveau chat automatique.
 ## 3. Définitions de livraison
 Lot statique : sources prouvées, scripts et références contrôlés, tests manuels non exécutés explicitement. Lot runtime : résultat reproductible CK3 exact, save/logs/GUI. Version finale : validation croisée et release autorisée. Comptabiliser les métriques disponibles, jamais de valeurs inventées. Aucune leçon de skill publiable sans preuve et autorisation.
+
+Activer le test observateur des interactions pour la campagne fonctionnelle et le laisser désactivé pour la campagne d’équilibre.

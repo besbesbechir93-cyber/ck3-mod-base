@@ -142,7 +142,22 @@ oumma_v07_change_allegiance_interaction = {
 		localization = GENERIC_SPEND_A_HOOK
 	}
 
+	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=sent"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+	}
+
 	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=accepted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		if = {
 			limit = { always = scope:hook }
 			scope:actor = { use_hook = scope:recipient }
@@ -168,6 +183,12 @@ oumma_v07_change_allegiance_interaction = {
 	}
 
 	on_decline = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=declined"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		scope:recipient = {
 			add_character_flag = { flag = oumma_v07_allegiance_refused years = 2 }
 		}
@@ -190,6 +211,7 @@ oumma_v07_change_allegiance_interaction = {
 	}
 	ai_targets = { ai_recipients = neighboring_rulers }
 	ai_will_do = {
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
 		base = 10
 		modifier = { add = 20 oumma_is_caliph_trigger = yes }
 	}

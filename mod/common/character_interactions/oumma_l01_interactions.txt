@@ -32,13 +32,34 @@ oumma_l01_recognize_interaction = {
 		}
 	}
 	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_recognize_interaction|stage=sent"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		oumma_l01_capture_request_effect = {
 			OWNER = scope:actor.primary_title
 			PARTNER = scope:target
 			REVISION = oumma_l01_recognition_revision
 		}
 	}
+	on_decline = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_recognize_interaction|stage=declined"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+	}
+
 	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_recognize_interaction|stage=accepted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		if = {
 			limit = {
 				oumma_l01_request_current_trigger = {
@@ -58,7 +79,10 @@ oumma_l01_recognize_interaction = {
 	}
 	ai_targets = { ai_recipients = head_of_faith max = 1 }
 	ai_frequency = 36
-	ai_will_do = { base = 55 }
+	ai_will_do = {
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
+		base = 55
+	}
 	ai_accept = {
 		base = 20
 		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
@@ -98,6 +122,12 @@ oumma_l01_invest_interaction = {
 		}
 	}
 	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_invest_interaction|stage=sent"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		oumma_l01_capture_request_effect = {
 			OWNER = scope:actor.primary_title
 			PARTNER = scope:target
@@ -108,7 +138,22 @@ oumma_l01_invest_interaction = {
 			value = scope:oumma_l01_owner.var:oumma_l01_recognition_revision
 		}
 	}
+	on_decline = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_invest_interaction|stage=declined"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+	}
+
 	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_invest_interaction|stage=accepted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		if = {
 			limit = {
 				oumma_l01_request_current_trigger = {
@@ -130,7 +175,10 @@ oumma_l01_invest_interaction = {
 	}
 	ai_targets = { ai_recipients = head_of_faith max = 1 }
 	ai_frequency = 36
-	ai_will_do = { base = 55 }
+	ai_will_do = {
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
+		base = 55
+	}
 	ai_accept = {
 		base = 20
 		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
@@ -170,13 +218,34 @@ oumma_l01_protect_interaction = {
 		}
 	}
 	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_protect_interaction|stage=sent"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		oumma_l01_capture_request_effect = {
 			OWNER = scope:target
 			PARTNER = scope:actor.primary_title
 			REVISION = oumma_l01_protection_revision
 		}
 	}
+	on_decline = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_protect_interaction|stage=declined"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+	}
+
 	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_protect_interaction|stage=accepted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		if = {
 			limit = {
 				oumma_l01_request_current_trigger = {
@@ -196,7 +265,10 @@ oumma_l01_protect_interaction = {
 	}
 	ai_targets = { ai_recipients = head_of_faith max = 1 }
 	ai_frequency = 48
-	ai_will_do = { base = 55 }
+	ai_will_do = {
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
+		base = 55
+	}
 	ai_accept = {
 		base = 5
 		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
@@ -238,13 +310,34 @@ oumma_l01_renew_protection_interaction = {
 		}
 	}
 	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_renew_protection_interaction|stage=sent"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		oumma_l01_capture_request_effect = {
 			OWNER = scope:target
 			PARTNER = scope:recipient.primary_title
 			REVISION = oumma_l01_protection_revision
 		}
 	}
+	on_decline = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_renew_protection_interaction|stage=declined"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+	}
+
 	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_renew_protection_interaction|stage=accepted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		if = {
 			limit = {
 				oumma_l01_request_current_trigger = {
@@ -264,7 +357,10 @@ oumma_l01_renew_protection_interaction = {
 	}
 	ai_targets = { ai_recipients = neighboring_rulers max = 8 }
 	ai_frequency = 24
-	ai_will_do = { base = 75 }
+	ai_will_do = {
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
+		base = 75
+	}
 	ai_accept = {
 		base = 10
 		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
@@ -307,6 +403,12 @@ oumma_l01_call_defender_interaction = {
 		}
 	}
 	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_call_defender_interaction|stage=sent"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		oumma_l01_capture_request_effect = {
 			OWNER = scope:target
 			PARTNER = scope:recipient.primary_title
@@ -325,6 +427,12 @@ oumma_l01_call_defender_interaction = {
 		}
 	}
 	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_call_defender_interaction|stage=accepted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		if = {
 			limit = { oumma_l01_call_current_trigger = yes }
 			scope:oumma_l01_war = {
@@ -348,6 +456,12 @@ oumma_l01_call_defender_interaction = {
 	}
 	on_decline = {
 		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_call_defender_interaction|stage=declined"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+		if = {
 			limit = { oumma_l01_call_current_trigger = yes }
 			scope:oumma_l01_war = {
 				add_to_variable_list = { name = oumma_l01_answered_by target = scope:recipient }
@@ -367,7 +481,10 @@ oumma_l01_call_defender_interaction = {
 
 	ai_targets = { ai_recipients = scripted_relations }
 	ai_frequency = 1
-	ai_will_do = { base = 100 }
+	ai_will_do = {
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
+		base = 100
+	}
 	ai_accept = {
 		base = 30
 		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
@@ -410,6 +527,12 @@ oumma_l01_request_support_interaction = {
 	}
 	can_send = { oumma_l01_can_request_support_trigger = yes }
 	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_request_support_interaction|stage=sent"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		oumma_l01_capture_request_effect = {
 			OWNER = scope:recipient.primary_title
 			PARTNER = scope:actor.primary_title
@@ -417,7 +540,22 @@ oumma_l01_request_support_interaction = {
 		}
 		save_scope_value_as = { name = oumma_l01_requested_project value = scope:oumma_l01_partner.var:oumma_l01_project_revision }
 	}
+	on_decline = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_request_support_interaction|stage=declined"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+	}
+
 	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_request_support_interaction|stage=accepted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
 		if = {
 			limit = {
 				oumma_l01_request_current_trigger = {
@@ -440,7 +578,10 @@ oumma_l01_request_support_interaction = {
 	}
 	ai_targets = { ai_recipients = neighboring_rulers max = 8 }
 	ai_frequency = 12
-	ai_will_do = { base = 40 }
+	ai_will_do = {
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
+		base = 40
+	}
 	ai_accept = {
 		base = -10
 		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }

@@ -1,4 +1,6 @@
 # État de développement — Le Destin de l’Oumma
+
+- Test observateur des interactions : règle désactivée par défaut. En mode actif, +100 au score d’initiative des dix interactions diplomatiques propres au mod. Les traces distinguent envoi, acceptation et refus. Les conditions, fréquences et effets suivent le parcours habituel. Essai moteur à faire.
 Mis à jour — kit de campagnes de la 0.9.0 corrigée.
 
 - La correction Dar et analyseur est sur GitHub au commit `b90254d25`. Le commit suivant ajoute un banc manuel opt-in, visible uniquement au joueur en mode débogage avec Accords négociés et « Préparation des tests du Dar ». Quatre décisions préparent la fondation, déclenchent la succession, préparent le prochain bilan de dissolution et testent la destruction du titre. Le parcours de fondation passe par la décision normale. Le joueur confirme séparément les conditions sans assistance et le cas d'héritier invalide.
