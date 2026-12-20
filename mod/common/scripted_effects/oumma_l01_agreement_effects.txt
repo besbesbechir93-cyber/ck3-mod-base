@@ -42,10 +42,16 @@ oumma_l01_register_agreement_effect = {
 oumma_l01_unregister_agreement_effect = {
 	$TITLE$ = {
 		var:oumma_l01_$KIND$_holder ?= {
-			remove_list_variable = { name = oumma_l01_$KIND$_titles target = $TITLE$ }
+			if = {
+				limit = { is_alive = yes }
+				remove_list_variable = { name = oumma_l01_$KIND$_titles target = $TITLE$ }
+			}
 		}
 		var:oumma_l01_$KIND$_signer ?= {
-			remove_list_variable = { name = oumma_l01_$KIND$_titles target = $TITLE$ }
+			if = {
+				limit = { is_alive = yes }
+				remove_list_variable = { name = oumma_l01_$KIND$_titles target = $TITLE$ }
+			}
 		}
 		oumma_l01_advance_revision_effect = { KEY = oumma_l01_$KIND$_revision }
 		if = {

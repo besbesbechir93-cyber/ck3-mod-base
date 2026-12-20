@@ -43,6 +43,14 @@ oumma_l02_end_membership_effect = {
 	}
 }
 
+# Socle territorial du Dar politique. Aucun titre n'est attribué par cet effet.
+oumma_l02_set_core_de_jure_effect = {
+	title:e_arabia = { set_de_jure_liege_title = title:h_dar_al_islam }
+	title:e_persia = { set_de_jure_liege_title = title:h_dar_al_islam }
+	title:e_maghreb = { set_de_jure_liege_title = title:h_dar_al_islam }
+	title:e_spain = { set_de_jure_liege_title = title:h_dar_al_islam }
+}
+
 # Racine : fondateur. Les soutiens actifs deviennent membres fondateurs avant
 # que le changement de titre principal ne ferme le projet.
 oumma_l02_found_dar_effect = {
@@ -56,6 +64,7 @@ oumma_l02_found_dar_effect = {
 		}
 		add_to_list = oumma_l02_founding_members
 	}
+	oumma_l02_set_core_de_jure_effect = yes
 	get_title = title:h_dar_al_islam
 	add_prestige = oumma_l02_found_prestige_reward
 	dynasty ?= { add_dynasty_prestige = oumma_l02_found_prestige_reward }

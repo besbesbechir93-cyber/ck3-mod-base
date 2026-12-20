@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- Retours observateur 0.9.0 : le nettoyage des accords saute les personnages morts, le premier bilan déficitaire démarre le compteur à 1, et la trêve d’union possède un nom localisé. Sous Accords négociés, Arabie, Perse, Maghreb et Hispanie sont rattachées de jure au Dar au départ et à sa (re)fondation. Retest en jeu à faire sur ce lot.
+
 - Test observateur des interactions : règle désactivée par défaut. En mode actif, +100 au score d’initiative des dix interactions diplomatiques propres au mod. Les traces distinguent envoi, acceptation et refus. Les conditions, fréquences et effets suivent le parcours habituel. Essai moteur à faire.
 Mis à jour — kit de campagnes de la 0.9.0 corrigée.
 

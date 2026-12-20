@@ -328,7 +328,11 @@ oumma_l04_front_civ_catalysts_effect = {
 oumma_l04_dim_tier_effect = {
 	if = {
 		limit = { var:oumma_l04_score_$D$ < oumma_l04_deficit_score }
-		change_variable = { name = oumma_l04_deficit_years_$D$ add = 1 }
+		if = {
+			limit = { has_variable = oumma_l04_deficit_years_$D$ }
+			change_variable = { name = oumma_l04_deficit_years_$D$ add = 1 }
+		}
+		else = { set_variable = { name = oumma_l04_deficit_years_$D$ value = 1 } }
 		if = {
 			limit = { var:oumma_l04_deficit_years_$D$ >= oumma_l04_chronic_reviews }
 			set_variable = { name = oumma_l04_tier_$D$ value = -2 }

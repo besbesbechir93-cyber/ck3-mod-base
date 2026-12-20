@@ -3,7 +3,7 @@
 Run L02-1, 19/12/2026, depuis `9a6b3d4e` (L01-3). **Implémenté, non testé en jeu** (essais différés à la demande de Bechir). Actif uniquement sous la règle de nouvelle partie **Accords négociés** (`oumma_l01_on`).
 
 ## Arbitrage validé
-Bechir (carte de décision du 19/12/2026) : **hégémonie politique seule**. La fondation donne `h_dar_al_islam` et une coalition de membres. Elle ne change ni chef de foi, ni doctrines, ni titres religieux, ni de jure (garde E-012). L'effet Vanilla `create_dar_al_islam_effect` n'est pas appelé. Sous « Accords négociés », la décision religieuse Vanilla est masquée et invalide. Hors règle, elle conserve les conditions, les coûts et les effets de Florin 1.21.2.
+Bechir (carte de décision du 19/12/2026) : **hégémonie politique seule**. La fondation donne `h_dar_al_islam` et une coalition de membres. Elle ne change ni chef de foi, ni doctrines, ni titres religieux. Sous Accords négociés, Arabie, Perse, Maghreb et Hispanie relèvent de jure du Dar dès le départ. La fondation et la refondation réappliquent ce socle. L'effet Vanilla `create_dar_al_islam_effect` n'est pas appelé. Sous « Accords négociés », la décision religieuse Vanilla est masquée et invalide. Hors règle, elle conserve les conditions, les coûts et les effets de Florin 1.21.2.
 
 ## Parcours
 | Étape | Mécanisme | Fichier |
