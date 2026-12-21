@@ -44,6 +44,8 @@
 		# A map shortcut arms the handoff before closing this native view.
 		on_start = "[SetMapMode(Select_CString(GetVariableSystem.Exists('oumma_caliphal_atlas_handoff'), GetVariableSystem.Get('oumma_caliphal_atlas_handoff'), 'realms'))]"
 		on_start = "[GetVariableSystem.Clear('oumma_caliphal_atlas_handoff')]"
+		on_start = "[GetVariableSystem.Clear('oumma_caliphal_picker_map')]"
+		on_start = "[GetVariableSystem.Clear('oumma_caliphal_picker_branch')]"
 		on_start = "[MeritPoolWindow.Close]"
 	}
 

@@ -3,6 +3,15 @@
 	is_shown = { oumma_caliphal_separation_active_trigger = yes }
 }
 
+oumma_caliphal_map_realm_index = {
+	scope = character
+	is_valid = {
+		oumma_caliphal_separation_active_trigger = yes
+		title:h_dar_al_islam.holder ?= { has_government = oumma_caliphal_government }
+	}
+	effect = { oumma_caliphal_map_refresh_realm_index_effect = yes }
+}
+
 oumma_caliphal_map_civil = {
 	scope = character
 	saved_scopes = { oumma_map_area }

@@ -55,7 +55,7 @@ Sortie : parcours complet depuis un émir/calife/sultan jusqu'à Dar, maintien e
 - Carrières. Approfondir les missions, la progression au mérite et les intrigues de nomination.
 - Quatrième réforme. Après les trois réformes et deux ans de préparation, la ratification à 60 % fait passer la couronne à l’Administration califale. L’investiture, la suspension et le rétablissement sont intégrés. Vérifier la compatibilité du nouveau type, les droits existants et les deux profils observateur sur la même installation principale. [Cas de la ratification](tests/campagne-grand-dar.md#quatrième-réforme--administration-califale).
 
-- Panneau Gouvernement intégré. L’onglet **Filières du Dar** réunit les trois branches, les sièges centraux et les raccourcis vers les cartes par échelon après la ratification finale. [Vérifications en jeu](tests/campagne-grand-dar.md#panneau-de-ladministration-califale).
+- Panneau Gouvernement intégré. L’onglet **Filières du Dar** réunit les trois branches, les sièges centraux et les raccourcis de carte par échelon après la ratification finale. Aux échelons Royaume et Empire, choisir le titre territorial depuis le panneau. [Vérifications en jeu](tests/campagne-grand-dar.md#panneau-de-ladministration-califale).
 
 ### L03 — Cycle politique et mouvements (runs 6–8)
 **Statut : L03-1 (ordre politique) et L03-2 (mouvements sans double comptage, services, six décisions remplacées) implémentés, essais différés.** [Conception](docs/dev/L03_CONCEPTION.md). Reste : réglages après campagnes, puis L04.

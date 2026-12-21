@@ -31,3 +31,40 @@ oumma_caliphal_map_candidates_effect = {
 		}
 	}
 }
+
+# Rebuild the viewer's title lists when opening the government picker.
+oumma_caliphal_map_refresh_realm_index_effect = {
+	if = {
+		limit = { has_variable_list = oumma_caliphal_map_kingdoms }
+		clear_variable_list = oumma_caliphal_map_kingdoms
+	}
+	if = {
+		limit = { has_variable_list = oumma_caliphal_map_empires }
+		clear_variable_list = oumma_caliphal_map_empires
+	}
+	title:h_dar_al_islam.holder = {
+		oumma_caliphal_map_index_held_jurisdictions_effect = yes
+		every_vassal_or_below = {
+			limit = { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+			oumma_caliphal_map_index_held_jurisdictions_effect = yes
+		}
+	}
+}
+
+# Visit held titles, including secondary titles of the same governor.
+oumma_caliphal_map_index_held_jurisdictions_effect = {
+	every_held_title = {
+		limit = {
+			OR = { tier = tier_kingdom tier = tier_empire }
+			oumma_caliphal_office_jurisdiction_trigger = yes
+			exists = capital_county
+		}
+		if = {
+			limit = { tier = tier_kingdom }
+			root = { add_to_variable_list = { name = oumma_caliphal_map_kingdoms target = prev days = 90 } }
+		}
+		else = {
+			root = { add_to_variable_list = { name = oumma_caliphal_map_empires target = prev days = 90 } }
+		}
+	}
+}

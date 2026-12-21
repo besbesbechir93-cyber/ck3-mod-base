@@ -22,3 +22,23 @@ macro = {
 	definition = "OummaCaliphalCentralSeatOpen(OfficeGui)"
 	replace_with = "GetScriptedGui(OfficeGui).IsShown(OummaMapRead(OummaMapCrown))"
 }
+
+macro = {
+	definition = "OummaCaliphalAtlasBranchAvailable(Branch)"
+	replace_with = "And(OummaMapActive, Or(Not(EqualTo_string(Branch, 'justice')), OummaMapJusticeActive))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerOpen"
+	replace_with = "GetVariableSystem.Exists('oumma_caliphal_picker_map')"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerKingdom"
+	replace_with = "GetVariableSystem.HasValue('oumma_caliphal_picker_map', 'dejure_kingdoms')"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerTitles"
+	replace_with = "GetPlayer.MakeScope.GetList(Select_CString(OummaCaliphalPickerKingdom, 'oumma_caliphal_map_kingdoms', 'oumma_caliphal_map_empires'))"
+}
