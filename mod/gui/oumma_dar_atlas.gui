@@ -1,4 +1,4 @@
-# Mounted on the in-game HUD. The three atlas views share CK3's de jure map.
+﻿# Mounted on the in-game HUD. The three atlas views share CK3's de jure map.
 # State in the UI is per client. Only the management buttons call script effects.
 window = {
 	name = "oumma_dar_atlas_launcher"
@@ -8,7 +8,7 @@ window = {
 	size = { 176 34 }
 	layer = middle
 	movable = no
-	visible = "[And(IsInGame, Not(IsPauseMenuShown))]"
+	visible = "[And3(IsInGame, Not(IsPauseMenuShown), Not(IsGameViewOpen('government_administration')))]"
 	alwaystransparent = yes
 
 	widget = {
@@ -42,7 +42,7 @@ window = {
 	size = { 455 505 }
 	layer = windows_layer
 	movable = no
-	visible = "[And3(IsInGame, OummaMapAtlasOpen, Not(IsPauseMenuShown))]"
+	visible = "[And4(IsInGame, OummaMapAtlasOpen, Not(IsPauseMenuShown), Not(IsGameViewOpen('government_administration')))]"
 	using = Window_Background
 
 	vbox = {

@@ -1,0 +1,29 @@
+﻿macro = {
+	definition = "OummaCaliphalGovernment(Ruler)"
+	replace_with = "Ruler.GetGovernment.IsType('oumma_caliphal_government')"
+}
+
+macro = {
+	definition = "OummaCaliphalGovernmentView"
+	replace_with = "OummaCaliphalGovernment(GovernmentAdministrationWindow.GetTitle.GetHolder)"
+}
+
+macro = {
+	definition = "OummaCaliphalBranchesOpen"
+	replace_with = "And(OummaCaliphalGovernmentView, GetVariableSystem.Exists('oumma_caliphal_branches_tab'))"
+}
+
+macro = {
+	definition = "OummaCaliphalNativeTab(Tab)"
+	replace_with = "And(Not(OummaCaliphalBranchesOpen), GetVariableSystem.Exists(Tab))"
+}
+
+macro = {
+	definition = "OummaCaliphalAtlasMode"
+	replace_with = "Select_CString(OummaMapTrack('civil'), 'dejure_counties', 'dejure_duchies')"
+}
+
+macro = {
+	definition = "OummaCaliphalCentralSeatOpen(OfficeGui)"
+	replace_with = "GetScriptedGui(OfficeGui).IsShown(OummaMapRead(OummaMapCrown))"
+}

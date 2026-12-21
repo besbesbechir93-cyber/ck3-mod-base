@@ -1,0 +1,209 @@
+﻿types OummaCaliphalGovernmentPanel
+{
+	type oumma_caliphal_government_panel = vbox {
+		datacontext = "[OummaMapCrown]"
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		ignoreinvisible = yes
+		spacing = 8
+		margin_top = 10
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 12
+			margin = { 12 9 }
+
+			background = {
+				using = Background_Header
+			}
+			background = {
+				using = Background_Header_Pattern
+			}
+
+			coa_title_small_crown = {}
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				spacing = 3
+
+				text_single = {
+					text = "[Title.GetNameNoTooltip]"
+					using = Font_Size_Big
+					max_width = 330
+				}
+				text_single = {
+					text = "[Title.GetHolder.GetNameNoTooltip]"
+					max_width = 330
+				}
+			}
+			portrait_head_small = {
+				datacontext = "[Title.GetHolder]"
+			}
+		}
+
+		oumma_caliphal_branch_card = {
+			blockoverride "branch_icon" {
+				texture = "gfx/interface/icons/flat_icons/stewardship.dds"
+			}
+			blockoverride "branch_name" {
+				text = "oumma_map_civil"
+			}
+			blockoverride "branch_jurisdictions" {
+				text = "oumma_caliphal_civil_jurisdictions"
+			}
+			blockoverride "branch_map_button" {
+				oumma_caliphal_open_atlas = {
+					name = "oumma_caliphal_open_civil_map"
+					enabled = "[OummaMapActive]"
+					tooltip = "oumma_map_civil_tt"
+					blockoverride "branch_select" {
+						onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'civil')]"
+					}
+				}
+			}
+		}
+
+		oumma_caliphal_branch_card = {
+			blockoverride "branch_icon" {
+				texture = "gfx/interface/icons/flat_icons/army.dds"
+			}
+			blockoverride "branch_name" {
+				text = "oumma_map_command"
+			}
+			blockoverride "branch_jurisdictions" {
+				text = "oumma_caliphal_office_jurisdictions"
+			}
+			blockoverride "central_office" {
+				hbox = {
+					ignoreinvisible = yes
+					layoutpolicy_horizontal = expanding
+					spacing = 8
+
+					text_single = {
+						text = "oumma_caliphal_central_seat"
+						using = Font_Size_Small
+					}
+					text_single = {
+						visible = "[And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title').HasHolder)]"
+						datacontext = "[OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title').GetHolder]"
+						text = "[Character.GetNameNoTooltip]"
+						using = Font_Size_Small
+						max_width = 225
+					}
+					text_single = {
+						visible = "[Not(And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title').HasHolder))]"
+						text = "[SelectLocalization(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
+						using = Font_Size_Small
+					}
+				}
+			}
+			blockoverride "branch_map_button" {
+				oumma_caliphal_open_atlas = {
+					name = "oumma_caliphal_open_command_map"
+					enabled = "[OummaMapActive]"
+					tooltip = "oumma_map_command_tt"
+					blockoverride "branch_select" {
+						onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'command')]"
+					}
+				}
+			}
+		}
+
+		oumma_caliphal_branch_card = {
+			blockoverride "branch_icon" {
+				texture = "gfx/interface/icons/flat_icons/faith.dds"
+			}
+			blockoverride "branch_name" {
+				text = "oumma_map_justice"
+			}
+			blockoverride "branch_jurisdictions" {
+				text = "oumma_caliphal_office_jurisdictions"
+			}
+			blockoverride "central_office" {
+				hbox = {
+					ignoreinvisible = yes
+					layoutpolicy_horizontal = expanding
+					spacing = 8
+
+					text_single = {
+						text = "oumma_caliphal_central_seat"
+						using = Font_Size_Small
+					}
+					text_single = {
+						visible = "[And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title').HasHolder)]"
+						datacontext = "[OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title').GetHolder]"
+						text = "[Character.GetNameNoTooltip]"
+						using = Font_Size_Small
+						max_width = 225
+					}
+					text_single = {
+						visible = "[Not(And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title').HasHolder))]"
+						text = "[SelectLocalization(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
+						using = Font_Size_Small
+					}
+				}
+			}
+			blockoverride "branch_map_button" {
+				oumma_caliphal_open_atlas = {
+					name = "oumma_caliphal_open_justice_map"
+					enabled = "[OummaMapJusticeActive]"
+					tooltip = "[SelectLocalization(OummaMapJusticeActive, 'oumma_caliphal_justice_map_tt', 'oumma_map_justice_unlock_tt')]"
+					blockoverride "branch_select" {
+						onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'justice')]"
+					}
+				}
+			}
+		}
+
+		expand = { layoutpolicy_vertical = expanding }
+	}
+
+	type oumma_caliphal_branch_card = hbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		spacing = 12
+		margin = { 12 10 }
+		min_height = 92
+
+		background = {
+			using = Background_Area_Dark
+		}
+
+		icon = {
+			size = { 36 36 }
+			block "branch_icon" {}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			ignoreinvisible = yes
+			spacing = 3
+
+			text_single = {
+				using = Font_Size_Big
+				block "branch_name" {}
+			}
+			text_single = {
+				using = Font_Size_Small
+				block "branch_jurisdictions" {}
+			}
+			block "central_office" {}
+		}
+
+		block "branch_map_button" {}
+	}
+
+	type oumma_caliphal_open_atlas = button_standard {
+		size = { 143 34 }
+		text = "oumma_caliphal_open_map"
+
+		block "branch_select" {}
+		onclick = "[GetVariableSystem.Set('oumma_dar_atlas_previous_mode', 'realms')]"
+		onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
+		onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+		onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+		onclick = "[GetVariableSystem.Set('oumma_dar_atlas', 'yes')]"
+		onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', 'yes')]"
+		onclick = "[GovernmentAdministrationWindow.Close]"
+		onclick = "[SetMapMode(OummaCaliphalAtlasMode)]"
+	}
+}
