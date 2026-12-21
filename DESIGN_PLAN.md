@@ -52,6 +52,8 @@ Le Grand Dar proclamé, gouverné en Administratif normal, ouvre les réformes. 
 
 Le titre du Dar porte les mandats et les réformes adoptés. Une consultation encore ouverte se ferme au changement de souverain. La première consultation représente les maisons des chefs de maison territoriaux de gouvernement administratif dans le Dar. Le vote porte sur un mandat préparatoire. La conversion des possessions et la négociation des concessions viennent dans le lot de la réforme des localités.
 
+Une Localité du Dar est inscrite administrativement sur la province. Son statut peut servir aux futurs paliers. Le type natif de la possession porte ses fonctions de château, de ville ou de temple. Le duché témoin de Diyar Rabia utilise cette inscription pour respecter le bâtiment existant, le titre, le détenteur, le régime local et le bail.
+
 ## 5. Dar al-Islam DAR (priorité principale)
 Boucle : bâtir une base → solliciter reconnaissance auprès de souverains compatibles → négocier engagements → consolider coalition → satisfaire capacités et engagements → décision de fondation → exercice des responsabilités → renouveler les relations lors des successions → contestations/ruptures/reconstitution possibles.
 Voies proposées : califale (légitimité/reconnaissance), sultanale (protection/puissance), confédérale (coalition), diplomatique (accords/arbitrage). Ne pas créer quatre titres ni imposer une voie déterministe sans arbitrage. Respecter les califats concurrents. La fondation exige une coalition réelle, couverture interrégionale, capacités effectives et projet crédible ; ne pas reprendre le seul seuil d'unité 80. Définir précisément seuil de couverture, compatibilités de foi, candidature, reconnaissance, coûts, pouvoir et création du titre avant code.

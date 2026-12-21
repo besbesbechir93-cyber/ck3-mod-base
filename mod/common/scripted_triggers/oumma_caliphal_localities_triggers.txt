@@ -53,12 +53,44 @@ oumma_caliphal_localities_current_ballot_trigger = {
 	}
 }
 
+# Character scope. The mandate belongs to the Dar rather than the hegemon.
+oumma_caliphal_localities_has_mandate_trigger = {
+	oumma_caliphal_localities_sponsor_trigger = yes
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_mandated }
+}
+
 # Character scope. The inventory is an opt-in observer diagnostic.
 oumma_caliphal_localities_can_audit_pilot_trigger = {
 	oumma_test_log_on_trigger = yes
-	oumma_caliphal_localities_sponsor_trigger = yes
+	oumma_caliphal_localities_has_mandate_trigger = yes
 	title:h_dar_al_islam = {
-		has_variable = oumma_caliphal_localities_mandated
 		NOT = { has_variable = oumma_caliphal_localities_pilot_audited }
+	}
+}
+
+# Character scope. Check the counties' realm regardless of each barony's
+# holder or lessee.
+oumma_caliphal_localities_pilot_in_dar_trigger = {
+	title:d_diyarrabia = {
+		any_de_jure_county = { }
+		any_de_jure_county = {
+			count = all
+			holder ?= { top_liege = root }
+		}
+	}
+}
+
+# Province scope. Registration is independent of the engine holding type.
+oumma_caliphal_locality_pending_registration_trigger = {
+	has_holding = yes
+	NOT = { has_province_modifier = oumma_dar_locality_registration_modifier }
+}
+
+# Character scope.
+oumma_caliphal_localities_pilot_has_pending_registration_trigger = {
+	title:d_diyarrabia = {
+		any_de_jure_county = {
+			any_county_province = { oumma_caliphal_locality_pending_registration_trigger = yes }
+		}
 	}
 }

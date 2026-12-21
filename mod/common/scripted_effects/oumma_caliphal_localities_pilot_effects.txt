@@ -1,8 +1,6 @@
 ﻿# Character scope: hegemon, after the localities mandate.
-# Inventory only. These scopes are breadcrumbs in the debug log, not a
-# reconstruction payload. A replacement of the native holding type is gated
-# on preserving the existing districts, buildings and title/lease semantics.
-oumma_caliphal_localities_audit_pilot_effect = {
+# Read-only inventory used on its own or around registration.
+oumma_caliphal_localities_log_pilot_inventory_effect = {
 	title:d_diyarrabia = {
 		debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_pilot_inventory_started"
 		debug_log_date = yes
@@ -66,5 +64,59 @@ oumma_caliphal_localities_audit_pilot_effect = {
 		debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_pilot_inventory_completed"
 		debug_log_date = yes
 	}
+}
+
+# Character scope: hegemon, after the localities mandate.
+oumma_caliphal_localities_audit_pilot_effect = {
+	oumma_caliphal_localities_log_pilot_inventory_effect = yes
 	title:h_dar_al_islam = { set_variable = oumma_caliphal_localities_pilot_audited }
+}
+
+# Character scope: the hegemon. Register an administrative status only.
+# Vanilla keeps ownership, leases, succession and all holdings/districts.
+oumma_caliphal_localities_register_pilot_effect = {
+	if = {
+		limit = {
+			oumma_caliphal_localities_has_mandate_trigger = yes
+			oumma_caliphal_localities_pilot_in_dar_trigger = yes
+			oumma_caliphal_localities_pilot_has_pending_registration_trigger = yes
+			oumma_l01_signing_trigger = yes
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_pilot_registration_before"
+			oumma_caliphal_localities_log_pilot_inventory_effect = yes
+		}
+		title:d_diyarrabia = {
+			every_de_jure_county = {
+				every_county_province = {
+					limit = { oumma_caliphal_locality_pending_registration_trigger = yes }
+					add_province_modifier = { modifier = oumma_dar_locality_registration_modifier }
+					if = {
+						limit = {
+							oumma_test_log_on_trigger = yes
+							has_province_modifier = oumma_dar_locality_registration_modifier
+						}
+						barony = {
+							debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_pilot_locality_registered"
+							debug_log_scopes = yes
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_pilot_registration_after"
+			oumma_caliphal_localities_log_pilot_inventory_effect = yes
+			if = {
+				limit = { oumma_caliphal_localities_pilot_has_pending_registration_trigger = no }
+				debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_pilot_registration_completed"
+			}
+			else = {
+				debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_pilot_registration_incomplete"
+			}
+			debug_log_date = yes
+		}
+	}
 }

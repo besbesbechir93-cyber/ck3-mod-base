@@ -35,11 +35,14 @@ Le Diyar Rabia comprend Mossoul. L’histoire vanilla du comté fournit les troi
 
 Avec le **Journal de test**, un mandat des localités ratifié et tous les comtés de droit du duché dans le Dar, l’IA peut prendre **Inventorier le duché témoin des localités**. Le relevé est prévu dans les deux campagnes observateur. Il est encadré par les événements `caliphal_localities_pilot_inventory_started` et `caliphal_localities_pilot_inventory_completed`. Il indique les types de possessions, les bâtiments construits et les quartiers ordinaires que le moteur expose, les détenteurs et leurs gouvernements, les baux et deux protections contractuelles du Dar. Le seul état durable écrit par la décision marque l’inventaire comme effectué sur le titre du Dar.
 
-### Conservation à vérifier avant une conversion native
+### Inscription des Localités du Dar
 
-- Le passage tribal vanilla par `holding_convert_tribal_keeping_buildings_effect` conserve un total de niveaux et génère des bâtiments après le changement de type. Ce parcours ne fournit pas de copie à l’identique des quartiers et bâtiments.
-- La ville et le temple sont reconnus par leurs types explicites dans `holding_is_city` et `holding_is_church`. `barony_is_valid_for_monastic_order_lease_trigger` demande précisément un temple vanilla. La liste des possessions valides dépend aussi du gouvernement.
-- Pour une conversion future, comparer chaque baronnie avant et après. Vérifier la liste et les niveaux de ses constructions, les quartiers, les chantiers, le détenteur et son gouvernement, le locataire et le bail, les clauses et la succession. Vérifier une ville républicaine et un temple avec un bail effectif. La conversion reste inactive tant que ces cas ne sont pas préservés.
+Une fois le mandat ratifié, si tous les comtés de droit du Diyar Rabia relèvent du Dar, **Inscrire le duché témoin comme Localités du Dar** ajoute le statut aux possessions bâties et encore non inscrites. L’IA peut prendre la même décision. Le statut est une inscription permanente sur la province, sous la forme d’un modificateur visible dont la définition ne change aucune valeur. La ville et le temple gardent leurs types natifs pour les règles d’exploitation et de bail.
+
+- Remarquer le statut sur un château, une ville et un temple. Les emplacements vides restent disponibles. Une demande répétée ne doit inscrire que les nouvelles possessions éligibles.
+- Avec **Journal de test**, comparer les inventaires encadrés par `caliphal_localities_pilot_registration_before` et `caliphal_localities_pilot_registration_after`. Pour chaque baronnie, retrouver le type natif, les bâtiments et leurs niveaux, les quartiers, le détenteur et son gouvernement, le locataire et le bail, ainsi que les protections relevées. Examiner aussi les chantiers dans la vue de la possession.
+- Compter une trace `caliphal_localities_pilot_locality_registered` par nouvelle inscription et une trace `caliphal_localities_pilot_registration_completed` quand toutes les possessions sont inscrites. `caliphal_localities_pilot_registration_incomplete` signale qu’il reste une possession à inscrire.
+- Vérifier une ville républicaine et un temple avec un bail effectif. Si une partie ne présente aucun bail effectif, la conservation d’un bail reste à observer. Suivre ensuite une succession et le maintien du statut sur la baronnie.
 
 ## Références de moteur
 

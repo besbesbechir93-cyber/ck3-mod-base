@@ -83,13 +83,7 @@ oumma_caliphal_audit_localities_pilot_decision = {
 	is_valid = {
 		custom_tooltip = {
 			text = oumma_caliphal_localities_pilot_realm_tt
-			title:d_diyarrabia = {
-				any_de_jure_county = { }
-				any_de_jure_county = {
-					count = all
-					holder ?= { top_liege = root }
-				}
-			}
+			oumma_caliphal_localities_pilot_in_dar_trigger = yes
 		}
 	}
 	effect = {
@@ -97,5 +91,33 @@ oumma_caliphal_audit_localities_pilot_decision = {
 		hidden_effect = { oumma_caliphal_localities_audit_pilot_effect = yes }
 	}
 	ai_potential = { oumma_caliphal_localities_can_audit_pilot_trigger = yes }
+	ai_will_do = { base = 100 }
+}
+
+oumma_caliphal_register_localities_pilot_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
+	decision_group_type = oumma
+	sort_order = 92
+	ai_check_interval = 3
+
+	is_shown = {
+		oumma_caliphal_localities_has_mandate_trigger = yes
+		oumma_caliphal_localities_pilot_has_pending_registration_trigger = yes
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_caliphal_localities_pilot_realm_tt
+			oumma_caliphal_localities_pilot_in_dar_trigger = yes
+		}
+	}
+	is_valid_showing_failures_only = { oumma_l01_signing_trigger = yes }
+	effect = {
+		custom_tooltip = oumma_caliphal_localities_pilot_registration_tt
+		hidden_effect = { oumma_caliphal_localities_register_pilot_effect = yes }
+	}
+	ai_potential = {
+		oumma_caliphal_localities_has_mandate_trigger = yes
+		oumma_caliphal_localities_pilot_has_pending_registration_trigger = yes
+	}
 	ai_will_do = { base = 100 }
 }
