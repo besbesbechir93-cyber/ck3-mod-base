@@ -88,6 +88,16 @@ Après le vote sur **Justice et cultes**, attendre deux ans. Une partie qui a va
 - **Succession sans soutien.** Suivre la grâce de deux ans puis le bilan suivant. Si aucun vote n’aboutit, constater le retour à l’Administratif normal et `caliphal_government_suspended`. Les trois réformes doivent continuer à produire leurs effets dans les territoires administratifs. Une nouvelle consultation réussie rétablit l’Administration califale. Une deuxième succession pendant la même investiture ne remet pas le délai à zéro.
 - **Changement de régime ou perte du titre.** Un titulaire hors de la famille administrative retrouve d’abord l’Administratif normal par les moyens natifs. Après perte ou destruction du Grand Dar, l’ancien hégémon ne doit plus être titulaire de l’Administration califale. Une nouvelle fondation repart du cycle des réformes. Tester aussi le rechargement avant et après une investiture.
 
+## Titres de commandement et de justice
+
+À partir de la deuxième réforme pour le commandement et de la troisième pour les cadis, suivre un siège ducal au Diyar Rabia, un siège royal en Jazira, un siège impérial en Perse et le siège central. Inspecter le vrai titre, son blason, son détenteur et sa loi **Nomination aux charges du Dar**. Le siège central a un rang technique impérial sous l’hégémon. Les titres civils restent la carte de référence.
+
+- Sous un hégémon IA, suivre les ouvertures de sièges et les traces `caliphal_military_commander_appointed` et `caliphal_justice_qadi_appointed`. Avant la carte, les décisions et interactions joueur visent le ressort du titre principal du gouverneur.
+- Vérifier les états fermé, vacant et pourvu. Au décès d’un officier, contrôler le résultat de l’élection par nomination. Si le successeur est incompatible, vérifier la vacance et la nouvelle nomination au bilan. Recharger avant et après le transfert.
+- Donner, si le vivier le permet, deux titres de commandement ducaux au même personnage dans un royaume. Retirer l’un des deux et vérifier le titulaire du second. Tester le refus d’un troisième, d’un autre royaume ou d’un siège de cadi simultané.
+- Après chaque transfert, comparer titres territoriaux, lois, terres, domaine, baux, liens de vassalité et portrait des gouverneurs. L’officier doit relever du Grand Dar et son titre d’office ne doit emporter aucune terre. Vérifier aussi les patrouilles et les dossiers de justice des ressorts encore couverts.
+- Vérifier la migration d’une charge déjà occupée avant cette tranche. Fermer ensuite un siège, puis vérifier que les bilans ne le rouvrent pas. Après une dissolution du Dar, constater la fin des titres détenus.
+
 ## Références de moteur
 
 - Florin `common/scripted_effects/00_interaction_effects.txt` et `common/character_interactions/00_character_interactions.txt` : préparation, changement et résolution d’une vassalisation.
@@ -97,4 +107,5 @@ Après le vote sur **Justice et cultes**, attendre deux ans. Une partie qui a va
 - Florin `common/on_action/title_on_actions.txt` et `common/on_action/death.txt` documentent les racines des deux notifications utilisées pour libérer les offices. Le recrutement reprend l’itérateur `ordered_courtier` et les effets de comté de CK3 appliquent la prospérité et le contrôle.
 - Florin `common/modifiers/00_county_modifiers.txt` fournit l’effet d’opinion populaire de comté. La tâche native dans `common/council_tasks/00_court_chaplain_tasks.txt` illustre la comparaison entre foi du comté et foi de son gouverneur.
 - Florin `common/governments/00_government_types.txt` définit le socle administratif. `common/defines/00_defines.txt` fournit le registre des types, recopié dans son ordre avec le seul type califal en plus. Les champs natifs de famille de gouvernement et de compatibilité successorale sont dans `common/governments/_governments.info`.
+- Florin `common/landed_titles/02_china.txt` et `common/laws/01_title_succession_laws.txt` décrivent les titres terrestres sans terres et leur succession par nomination. `common/scripted_effects/10_dlc_tgp_scripted_effects.txt` montre la transaction de nomination. `common/scripted_effects/11_dlc_pam_scripted_effects.txt` montre la création dynamique et le réemploi du blason d’un ressort.
 - Cartographie vérifiable par `python tools/gen/grand_dar_regions.py <dossier game Florin> --check`.

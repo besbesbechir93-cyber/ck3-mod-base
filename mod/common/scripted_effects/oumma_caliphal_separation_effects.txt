@@ -35,6 +35,7 @@ oumma_caliphal_fill_command_effect = {
 		VALID = oumma_caliphal_has_valid_command_trigger
 		CANDIDATE = oumma_caliphal_command_candidate_trigger
 		SCORE = martial
+		NEED = oumma_caliphal_command_needed_trigger
 		TRACE = "OUMMA|v=0.9.0|event=caliphal_military_commander_appointed"
 	}
 }
@@ -108,6 +109,7 @@ oumma_caliphal_review_separation_effect = {
 		oumma_caliphal_prepare_separation_effect = yes
 		if = {
 			limit = { oumma_caliphal_separation_active_trigger = yes }
+			title:h_dar_al_islam = { oumma_caliphal_check_office_titles_effect = yes }
 			oumma_caliphal_fill_realm_commands_effect = yes
 			oumma_caliphal_prepare_justice_effect = yes
 			if = {

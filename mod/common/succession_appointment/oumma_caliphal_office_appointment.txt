@@ -1,0 +1,26 @@
+﻿oumma_caliphal_office_appointment = {
+	default_candidates = { direct_subject unlanded_noble_house_head unlanded_noble_house_member holder_close_family }
+	allowed_candidate_tier = lower_or_equal
+	limit_to_de_jure = yes
+	use_investment_cap = yes
+
+	candidate_score = {
+		value = -10000
+		if = {
+			limit = {
+				scope:title.var:oumma_caliphal_office_career = flag:command
+				oumma_caliphal_command_candidate_trigger = { AREA = scope:title.var:oumma_caliphal_territory }
+			}
+			add = 10000
+			add = martial
+		}
+		else_if = {
+			limit = {
+				scope:title.var:oumma_caliphal_office_career = flag:justice
+				oumma_caliphal_justice_candidate_trigger = { AREA = scope:title.var:oumma_caliphal_territory }
+			}
+			add = 10000
+			add = oumma_caliphal_justice_candidate_score
+		}
+	}
+}

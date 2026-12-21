@@ -1,16 +1,30 @@
-﻿# Vanilla roots: the new title holder and the character about to die.
-on_title_gain = { on_actions = { oumma_caliphal_vacate_on_landing } }
-on_death = { on_actions = { oumma_caliphal_vacate_on_death } }
+﻿# Validate actual titles after the native transfer is fully resolved.
+on_title_gain = { on_actions = { oumma_caliphal_office_transferred } }
+on_death = { on_actions = { oumma_caliphal_office_before_succession } }
 
-oumma_caliphal_vacate_on_landing = {
+oumma_caliphal_office_transferred = {
 	trigger = {
-		is_landed = yes
-		oumma_caliphal_officer_available_trigger = no
+		OR = {
+			scope:title ?= { has_variable = oumma_caliphal_territory }
+			AND = {
+				scope:title ?= { is_landless_type_title = no }
+				any_held_title = { has_variable = oumma_caliphal_territory }
+			}
+		}
 	}
-	effect = { oumma_caliphal_release_character_offices_effect = yes }
+	effect = { trigger_event = { id = oumma_caliphal_office_titles.0001 days = 1 } }
 }
 
-oumma_caliphal_vacate_on_death = {
-	trigger = { oumma_caliphal_officer_available_trigger = no }
-	effect = { oumma_caliphal_release_character_offices_effect = yes }
+# Guard the handoff if the engine lists a candidate who cannot hold this office.
+oumma_caliphal_office_before_succession = {
+	trigger = { any_held_title = { has_variable = oumma_caliphal_territory } }
+	effect = {
+		every_held_title = {
+			limit = {
+				has_variable = oumma_caliphal_territory
+				NOT = { oumma_caliphal_office_has_eligible_successor_trigger = yes }
+			}
+			oumma_caliphal_remove_office_holder_effect = yes
+		}
+	}
 }

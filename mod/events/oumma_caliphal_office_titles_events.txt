@@ -1,0 +1,16 @@
+﻿namespace = oumma_caliphal_office_titles
+
+oumma_caliphal_office_titles.0001 = {
+	type = character_event
+	hidden = yes
+	trigger = { is_alive = yes }
+	immediate = {
+		every_held_title = {
+			limit = {
+				has_variable = oumma_caliphal_territory
+				oumma_caliphal_titled_officer_is_eligible_trigger = no
+			}
+			oumma_caliphal_remove_office_holder_effect = yes
+		}
+	}
+}

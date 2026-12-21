@@ -127,7 +127,11 @@ def main():
     government_defs = toplevel_names(government_files)
     vanilla_government_defs = toplevel_names(vanilla_government_files)
     vanilla_defs |= vanilla_government_defs
-    mod_defs = set(government_defs)
+    law_files = files("common/laws")
+    appointment_files = files("common/succession_appointment")
+    law_defs = toplevel_names(law_files)
+    vanilla_law_defs = toplevel_names(files("common/laws", BASE))
+    mod_defs = government_defs | law_defs | toplevel_names(appointment_files)
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
                    "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
@@ -183,7 +187,7 @@ def main():
         can_construct_showing_failures_only show_disabled unlocked_by construction_time cost_gold type_icon next_building
         district_level_requirement province_modifier ai_value LEVEL minimum_age shown_in_ruler_designer variable
         integer_range lifestyle tree parent is_highlighted xp_per_level base_xp_gain auto_selection_weight
-        character_modifier_desc
+        character_modifier_desc adj government_base
         ai_province_filter ai_will_select_province ambience auto_complete camera can_be_activity_guest
         can_start_showing_failures_only defaults entries environment guest guest_intents guest_invite_rules guest_join_chance
         header_background host_intents intents is_location_valid is_predefined map_entity max_guest_arrival_delay_time
@@ -208,6 +212,12 @@ def main():
     define_groups = toplevel_names(files("common/defines", BASE))
     schema_fields = {os.path.normcase(p): government_fields for p in government_files}
     schema_fields.update({os.path.normcase(p): define_groups for p in files("common/defines")})
+    for folder, mod_files in [("common/laws", law_files), ("common/succession_appointment", appointment_files)]:
+        fields = {
+            m.group(1) for p in files(folder, BASE)
+            for m in assignment.finditer(strip_comments(read(p)))
+        }
+        schema_fields.update({os.path.normcase(p): fields for p in mod_files})
     unknown = {}
     for p in txt:
         if "/localization/" in p or "zz_oumma_v06_bridge" in p or p.endswith("game_rules/00_game_rules.txt") or "oumma_v06_bridge_on_actions" in p:
@@ -291,6 +301,8 @@ def main():
                                         strip_comments(read(p)), re.M))
     for g in government_defs - vanilla_government_defs:
         needed |= {g, g + "_desc"}
+    for law in law_defs - vanilla_law_defs:
+        needed |= {law, law + "_desc"}
     for m in defs_by_folder("common/modifiers"):
         needed |= {m}
     for c in defs_by_folder("common/situation/catalysts"):

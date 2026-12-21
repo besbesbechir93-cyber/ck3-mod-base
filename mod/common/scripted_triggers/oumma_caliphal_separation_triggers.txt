@@ -27,15 +27,23 @@ oumma_caliphal_separation_active_trigger = {
 
 # Character scope. Military merit and eligibility are separate from civil office.
 oumma_caliphal_command_candidate_trigger = {
-	oumma_caliphal_unlanded_officer_trigger = { PATRON = $PATRON$ }
+	$AREA$ ?= { save_temporary_scope_as = oumma_officer_evaluated_area }
+	oumma_caliphal_officer_candidate_trigger = { OFFICE = command AREA = scope:oumma_officer_evaluated_area ALLOW_DUAL = yes }
 	martial >= 10
-	is_knight_permitted = $PATRON$
+	is_knight_permitted = scope:oumma_officer_evaluated_area.holder
 }
 
 oumma_caliphal_has_valid_command_trigger = {
 	oumma_caliphal_has_valid_office_trigger = {
 		OFFICE = command
 		CANDIDATE = oumma_caliphal_command_candidate_trigger
+	}
+}
+
+oumma_caliphal_command_needed_trigger = {
+	any_de_jure_county = {
+		holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+		county_control < 80
 	}
 }
 

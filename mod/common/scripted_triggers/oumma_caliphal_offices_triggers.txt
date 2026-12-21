@@ -1,4 +1,5 @@
-﻿# Title scope. All territorial offices stop at duchies. They share the civil map.
+﻿# The assignment is attached to a civil jurisdiction, which keeps its own
+# holder and de jure territory. The office itself has no de jure land.
 oumma_caliphal_office_jurisdiction_trigger = {
 	tier >= tier_duchy
 	is_landless_type_title = no
@@ -8,30 +9,100 @@ oumma_caliphal_office_jurisdiction_trigger = {
 	}
 }
 
-# Character scope. Holding land is incompatible with either appointed career.
-oumma_caliphal_unlanded_officer_trigger = {
-	is_alive = yes
-	is_capable_adult = yes
-	is_imprisoned = no
-	is_landed = no
-	is_courtier_of = $PATRON$
+oumma_caliphal_office_is_open_trigger = {
+	has_variable = oumma_caliphal_$OFFICE$_open_era
+	var:oumma_caliphal_$OFFICE$_open_era = title:h_dar_al_islam.var:oumma_dar_charter_era
 }
 
-oumma_caliphal_officer_available_trigger = {
-	NOR = {
-		has_variable = oumma_caliphal_command_title
-		has_variable = oumma_caliphal_justice_title
+# The same career can include two ducal commands in one de jure kingdom.
+# Other ranks and the judicial career have one title per incumbent.
+oumma_caliphal_officer_career_trigger = {
+	NOT = { any_held_title = { is_landless_type_title = no } }
+	NOT = {
+		any_held_title = {
+			has_variable = oumma_caliphal_territory
+			has_variable = oumma_caliphal_office_career
+			var:oumma_caliphal_office_career != flag:$OFFICE$
+		}
+	}
+	OR = {
+		NOT = {
+			any_held_title = {
+				has_variable = oumma_caliphal_territory
+				var:oumma_caliphal_territory != $AREA$
+			}
+		}
+		AND = {
+			always = $ALLOW_DUAL$
+			$AREA$ = { tier = tier_duchy }
+			NOT = {
+				any_held_title = {
+					count >= 2
+					has_variable = oumma_caliphal_territory
+					var:oumma_caliphal_territory != $AREA$
+				}
+			}
+			NOT = {
+				any_held_title = {
+					has_variable = oumma_caliphal_territory
+					var:oumma_caliphal_territory != $AREA$
+					NOT = {
+						var:oumma_caliphal_territory = {
+							tier = tier_duchy
+							de_jure_liege = $AREA$.de_jure_liege
+						}
+					}
+				}
+			}
+		}
 	}
 }
 
-# Title scope. Both links must point at each other for the current foundation.
+# Character scope. A new appointment comes from the responsible court or
+# from the current roster of officers reporting to the Dar.
+oumma_caliphal_officer_candidate_trigger = {
+	is_alive = yes
+	is_capable_adult = yes
+	is_imprisoned = no
+	oumma_caliphal_officer_career_trigger = { OFFICE = $OFFICE$ AREA = $AREA$ ALLOW_DUAL = $ALLOW_DUAL$ }
+	OR = {
+		is_courtier_of = $AREA$.holder
+		AND = {
+			top_liege = title:h_dar_al_islam.holder
+			any_held_title = { has_variable = oumma_caliphal_territory }
+		}
+	}
+}
+
+# Title scope: the civil jurisdiction. Effects read the actual office holder.
 oumma_caliphal_has_valid_office_trigger = {
-	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
-	has_variable = oumma_caliphal_$OFFICE$_era
-	var:oumma_caliphal_$OFFICE$_era = title:h_dar_al_islam.var:oumma_dar_charter_era
-	var:oumma_caliphal_$OFFICE$_holder ?= {
-		$CANDIDATE$ = { PATRON = prev.holder }
-		has_variable = oumma_caliphal_$OFFICE$_title
-		var:oumma_caliphal_$OFFICE$_title = prev
+	oumma_caliphal_office_jurisdiction_trigger = yes
+	oumma_caliphal_office_is_open_trigger = { OFFICE = $OFFICE$ }
+	var:oumma_caliphal_$OFFICE$_title ?= {
+		has_title_law = oumma_caliphal_office_succession_law
+		holder ?= {
+			top_liege = title:h_dar_al_islam.holder
+			$CANDIDATE$ = { AREA = prev.var:oumma_caliphal_territory }
+		}
+	}
+}
+
+# Actual title scope. Used after nomination and by the succession checks.
+oumma_caliphal_titled_officer_is_eligible_trigger = {
+	var:oumma_caliphal_territory ?= { oumma_caliphal_office_jurisdiction_trigger = yes }
+	holder ?= {
+		top_liege = title:h_dar_al_islam.holder
+		OR = {
+			AND = {
+				prev.var:oumma_caliphal_office_career = flag:command
+				oumma_caliphal_separation_active_trigger = yes
+				oumma_caliphal_command_candidate_trigger = { AREA = prev.var:oumma_caliphal_territory }
+			}
+			AND = {
+				prev.var:oumma_caliphal_office_career = flag:justice
+				oumma_caliphal_justice_active_trigger = yes
+				oumma_caliphal_justice_candidate_trigger = { AREA = prev.var:oumma_caliphal_territory }
+			}
+		}
 	}
 }
