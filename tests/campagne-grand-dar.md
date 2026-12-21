@@ -111,7 +111,7 @@ Après le vote sur **Justice et cultes**, attendre deux ans. Une partie qui a va
 
 Une fois la quatrième réforme ratifiée, ouvrir **Administration califale** depuis le bouton Gouvernement à droite. L’onglet **Filières du Dar** s’ouvre sur la couronne, son titulaire et les sièges centraux de commandement et de cadi. Comparer les titulaires et les états vacant ou fermé à ceux des Cartes du Dar.
 
-- Cliquer sur **Ouvrir la carte** dans chaque filière. La vue civile s’ouvre au comté, le Commandement et Justice et cultes au duché. La fenêtre Gouvernement se ferme et le panneau de carte s’affiche sur la bonne filière. En fermant la carte, retrouver la carte habituelle des royaumes.
+- Dans chaque filière, cliquer successivement sur **Royaume**, **Empire** et **Dar**. La fenêtre Gouvernement se ferme et la carte de droit s’ouvre sur l’échelon et la filière choisis. Aux échelons Royaume et Empire, sélectionner le blason d’un ressort. Pour **Dar**, vérifier que le siège central est déjà sélectionné. Vérifier aussi **Comté** pour Civil et **Duché** pour Commandement et Justice et cultes, puis fermer la carte pour retrouver la carte habituelle des royaumes.
 - Vérifier que les onglets natifs Famille, Familles et Provinces restent utilisables. Rouvrir l’onglet **Filières du Dar** après chaque passage. Vérifier également un gouvernement administratif ordinaire.
 - Dans les campagnes observateur, relever la ratification, l’investiture, un retour éventuel à l’Administratif normal et le rétablissement. Lors d’un contrôle de l’interface en prenant le rôle de l’hégémon, l’onglet doit suivre le gouvernement en vigueur. Les Cartes du Dar demeurent accessibles depuis la carte tant que leurs réformes restent actives.
 

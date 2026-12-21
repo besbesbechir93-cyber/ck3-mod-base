@@ -19,11 +19,6 @@ macro = {
 }
 
 macro = {
-	definition = "OummaCaliphalAtlasMode"
-	replace_with = "Select_CString(OummaMapTrack('civil'), 'dejure_counties', 'dejure_duchies')"
-}
-
-macro = {
 	definition = "OummaCaliphalCentralSeatOpen(OfficeGui)"
 	replace_with = "GetScriptedGui(OfficeGui).IsShown(OummaMapRead(OummaMapCrown))"
 }

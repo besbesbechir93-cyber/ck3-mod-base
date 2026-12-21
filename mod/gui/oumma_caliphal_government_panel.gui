@@ -50,13 +50,14 @@
 			blockoverride "branch_jurisdictions" {
 				text = "oumma_caliphal_civil_jurisdictions"
 			}
-			blockoverride "branch_map_button" {
-				oumma_caliphal_open_atlas = {
-					name = "oumma_caliphal_open_civil_map"
-					enabled = "[OummaMapActive]"
-					tooltip = "oumma_map_civil_tt"
-					blockoverride "branch_select" {
-						onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'civil')]"
+			blockoverride "branch_map_buttons" {
+				oumma_caliphal_map_buttons = {
+					name = "civil"
+					blockoverride "local_map" {
+						oumma_caliphal_open_atlas = {
+							datacontext = "[GetMapMode('dejure_counties')]"
+							text = "oumma_map_county"
+						}
 					}
 				}
 			}
@@ -96,13 +97,14 @@
 					}
 				}
 			}
-			blockoverride "branch_map_button" {
-				oumma_caliphal_open_atlas = {
-					name = "oumma_caliphal_open_command_map"
-					enabled = "[OummaMapActive]"
-					tooltip = "oumma_map_command_tt"
-					blockoverride "branch_select" {
-						onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'command')]"
+			blockoverride "branch_map_buttons" {
+				oumma_caliphal_map_buttons = {
+					name = "command"
+					blockoverride "local_map" {
+						oumma_caliphal_open_atlas = {
+							datacontext = "[GetMapMode('dejure_duchies')]"
+							text = "oumma_map_duchy"
+						}
 					}
 				}
 			}
@@ -142,13 +144,14 @@
 					}
 				}
 			}
-			blockoverride "branch_map_button" {
-				oumma_caliphal_open_atlas = {
-					name = "oumma_caliphal_open_justice_map"
-					enabled = "[OummaMapJusticeActive]"
-					tooltip = "[SelectLocalization(OummaMapJusticeActive, 'oumma_caliphal_justice_map_tt', 'oumma_map_justice_unlock_tt')]"
-					blockoverride "branch_select" {
-						onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'justice')]"
+			blockoverride "branch_map_buttons" {
+				oumma_caliphal_map_buttons = {
+					name = "justice"
+					blockoverride "local_map" {
+						oumma_caliphal_open_atlas = {
+							datacontext = "[GetMapMode('dejure_duchies')]"
+							text = "oumma_map_duchy"
+						}
 					}
 				}
 			}
@@ -157,53 +160,85 @@
 		expand = { layoutpolicy_vertical = expanding }
 	}
 
-	type oumma_caliphal_branch_card = hbox {
+	type oumma_caliphal_branch_card = vbox {
 		layoutpolicy_horizontal = expanding
 		ignoreinvisible = yes
-		spacing = 12
-		margin = { 12 10 }
-		min_height = 92
+		spacing = 7
+		margin = { 12 9 }
 
 		background = {
 			using = Background_Area_Dark
 		}
 
-		icon = {
-			size = { 36 36 }
-			block "branch_icon" {}
-		}
-
-		vbox = {
+		hbox = {
 			layoutpolicy_horizontal = expanding
-			ignoreinvisible = yes
-			spacing = 3
+			spacing = 12
 
-			text_single = {
-				using = Font_Size_Big
-				block "branch_name" {}
+			icon = {
+				size = { 36 36 }
+				block "branch_icon" {}
 			}
-			text_single = {
-				using = Font_Size_Small
-				block "branch_jurisdictions" {}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				ignoreinvisible = yes
+				spacing = 3
+
+				text_single = {
+					using = Font_Size_Big
+					block "branch_name" {}
+				}
+				text_single = {
+					using = Font_Size_Small
+					block "branch_jurisdictions" {}
+				}
+				block "central_office" {}
 			}
-			block "central_office" {}
 		}
 
-		block "branch_map_button" {}
+		block "branch_map_buttons" {}
+	}
+
+	# Each button is a direct child of this row. The row name is its atlas track.
+	type oumma_caliphal_map_buttons = hbox {
+		layoutpolicy_horizontal = expanding
+		spacing = 5
+		margin_left = 48
+
+		block "local_map" {}
+
+		oumma_caliphal_open_atlas = {
+			datacontext = "[GetMapMode('dejure_kingdoms')]"
+			text = "oumma_map_kingdom"
+		}
+		oumma_caliphal_open_atlas = {
+			datacontext = "[GetMapMode('dejure_empires')]"
+			text = "oumma_map_empire"
+		}
+		oumma_caliphal_open_atlas = {
+			datacontext = "[GetMapMode('dejure_hegemonies')]"
+			text = "oumma_map_dar"
+			blockoverride "select_jurisdiction" {
+				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', 'h_dar_al_islam')]"
+			}
+		}
 	}
 
 	type oumma_caliphal_open_atlas = button_standard {
-		size = { 143 34 }
-		text = "oumma_caliphal_open_map"
+		size = { 86 32 }
+		enabled = "[And(OummaMapActive, Or(Not(EqualTo_string(PdxGuiWidget.AccessParent.GetName, 'justice')), OummaMapJusticeActive))]"
+		tooltip = "oumma_map_justice_unlock_tt"
+		tooltip_visible = "[And(EqualTo_string(PdxGuiWidget.AccessParent.GetName, 'justice'), Not(OummaMapJusticeActive))]"
 
-		block "branch_select" {}
+		onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', PdxGuiWidget.AccessParent.GetName)]"
 		onclick = "[GetVariableSystem.Set('oumma_dar_atlas_previous_mode', 'realms')]"
 		onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
+		block "select_jurisdiction" {}
 		onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
 		onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
 		onclick = "[GetVariableSystem.Set('oumma_dar_atlas', 'yes')]"
-		onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', 'yes')]"
+		onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', MapMode.GetKey)]"
 		onclick = "[GovernmentAdministrationWindow.Close]"
-		onclick = "[SetMapMode(OummaCaliphalAtlasMode)]"
+		onclick = "[SetMapMode(MapMode.GetKey)]"
 	}
 }
