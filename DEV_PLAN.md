@@ -44,6 +44,13 @@ Dépendance L01. Tracer l'actuelle décision de fondation et consommateurs h_dar
 - Interface dédiée de progression, soutiens et obligations ; tests pays à plusieurs fronts, concurrence et voie non militaire.
 Sortie : parcours complet depuis un émir/calife/sultan jusqu'à Dar, maintien et perte possibles ; pas de titre gratuit ni vassalisation implicite.
 
+### Administration califale — déploiement dans le mod principal
+
+- Mandat des localités : entrée, vote par maison, seuil de 60 %, état sur la couronne et traces observateur implémentés. Vérification CK3 à exécuter par Bechir. Voir [les cas du mandat](tests/campagne-grand-dar.md#mandat-des-localités).
+- Localités : vérifier la conservation des districts, des bâtiments et des droits lors d’un changement de type. Prouver que l’Administratif et les maires concernés peuvent exploiter le nouveau type. Ensuite livrer le duché témoin et les cinq niveaux.
+- Carrières : civil au comté, commandement au duché, puis Justice et cultes au duché. Livrer les 21 missions par lots, les nominations au mérite et les intrigues raccordées aux dossiers réels.
+- Ratification : intégrer les bilans, la succession, la suspension, la régression et le rétablissement. Vérifier les deux profils observateur sur la même installation principale.
+
 ### L03 — Cycle politique et mouvements (runs 6–8)
 **Statut : L03-1 (ordre politique) et L03-2 (mouvements sans double comptage, services, six décisions remplacées) implémentés, essais différés.** [Conception](docs/dev/L03_CONCEPTION.md). Reste : réglages après campagnes, puis L04.
 Dépendances L01/L02. Modifier la définition de situation, producteurs de catalyseurs et les générateurs véritables, pas seulement les nombres.

@@ -30,6 +30,8 @@ oumma_dar_initialize_realm_effect = {
 
 oumma_dar_clear_realm_effect = {
 	title:h_dar_al_islam = {
+		oumma_caliphal_localities_clear_consultation_effect = yes
+		remove_variable = oumma_caliphal_localities_mandated
 		remove_variable = oumma_dar_realm_established
 		remove_variable = oumma_dar_proclaimed
 		remove_variable = oumma_dar_core_fractured
@@ -46,6 +48,23 @@ oumma_dar_clear_realm_effect = {
 # Character scope: current holder. A fully integrated state never relies on
 # a minimum number of foreign allies to keep the title.
 oumma_dar_yearly_realm_effect = {
+	title:h_dar_al_islam = {
+		if = {
+			limit = {
+				variable_list_size = { name = oumma_caliphal_localities_electorate value > 0 }
+				OR = {
+					NOT = { has_variable = oumma_caliphal_localities_consultation_open }
+					holder = { NOT = { has_government = administrative_government } }
+				}
+			}
+			oumma_caliphal_localities_clear_consultation_effect = yes
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_consultation_closed"
+				debug_log_date = yes
+			}
+		}
+	}
 	if = {
 		limit = { oumma_dar_controlled_cores >= 1 }
 		title:h_dar_al_islam = { set_variable = oumma_dar_realm_established }
@@ -101,6 +120,7 @@ oumma_dar_yearly_realm_effect = {
 # Same validated succession signal for inheritance, abdication and claimants.
 oumma_dar_begin_succession_effect = {
 	title:h_dar_al_islam = {
+		oumma_caliphal_localities_clear_consultation_effect = yes
 		set_variable = { name = oumma_dar_confirmation_pending years = 1 }
 		set_variable = { name = oumma_dar_succession_grace years = 2 }
 		remove_variable = oumma_l02_strain

@@ -1,0 +1,74 @@
+﻿oumma_caliphal_open_localities_consultation_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
+	decision_group_type = oumma
+	sort_order = 96
+	ai_check_interval = 6
+
+	is_shown = { oumma_caliphal_localities_can_open_trigger = yes }
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_caliphal_localities_has_electorate_tt
+			any_vassal_or_below = { oumma_caliphal_localities_house_head_trigger = yes }
+		}
+	}
+	is_valid_showing_failures_only = {
+		oumma_l01_signing_trigger = yes
+		is_at_war = no
+	}
+	effect = {
+		custom_tooltip = oumma_caliphal_localities_open_effect_tt
+		hidden_effect = { oumma_caliphal_localities_open_consultation_effect = yes }
+	}
+	ai_potential = { oumma_caliphal_localities_can_open_trigger = yes }
+	ai_will_do = { base = 75 }
+}
+
+oumma_caliphal_cast_localities_ballot_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
+	decision_group_type = oumma
+	sort_order = 95
+	ai_check_interval = 2
+
+	is_shown = { oumma_caliphal_localities_can_vote_trigger = yes }
+	effect = { trigger_event = oumma_caliphal_localities.0001 }
+	ai_potential = { oumma_caliphal_localities_can_vote_trigger = yes }
+	ai_will_do = {
+		base = 65
+		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
+	}
+}
+
+oumma_caliphal_mandate_localities_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
+	decision_group_type = oumma
+	sort_order = 94
+	ai_check_interval = 2
+
+	is_shown = { oumma_caliphal_localities_can_consider_mandate_trigger = yes }
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_caliphal_localities_support_tt
+			title:h_dar_al_islam = {
+				oumma_caliphal_localities_support_share >= oumma_caliphal_localities_required_support
+			}
+		}
+	}
+	is_valid_showing_failures_only = { oumma_l01_signing_trigger = yes }
+	effect = {
+		custom_tooltip = oumma_caliphal_localities_mandate_effect_tt
+		hidden_effect = {
+			title:h_dar_al_islam = {
+				set_variable = oumma_caliphal_localities_mandated
+				oumma_caliphal_localities_clear_consultation_effect = yes
+			}
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_mandate_ratified"
+				debug_log_date = yes
+				debug_log_scopes = yes
+			}
+		}
+	}
+	ai_potential = { oumma_caliphal_localities_can_consider_mandate_trigger = yes }
+	ai_will_do = { base = 100 }
+}

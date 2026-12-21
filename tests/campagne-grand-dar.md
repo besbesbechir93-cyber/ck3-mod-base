@@ -19,6 +19,16 @@ Révision de départ 0.9.0 Florin 1.21.2. Le lot ajoute le Grand Dar sous **Acco
 
 Une campagne fonctionnelle peut utiliser l’initiative observateur renforcée. Une campagne d’équilibre garde l’initiative normale. Comparer les traces `grand_dar_diplomatic`, `grand_dar_religious`, `grand_dar_dynastic`, `grand_dar_military`, `grand_dar_proclaimed`, `grand_dar_succession`, `grand_dar_charters_confirmed`, `grand_dar_fractured` et `grand_dar_reunited` avec les résultats sur la carte. Une trace d’envoi ou d’acceptation seule ne prouve pas un changement de suzerain.
 
+## Mandat des localités
+
+Commencer une partie neuve dans le mod principal sous **Accords négociés**, avec **Journal de test** activé et **Préparation des tests du Dar** désactivée. Activer **Test observateur des interactions** pour la campagne fonctionnelle. Garder ce réglage désactivé pour la campagne d’équilibre. L’initiative renforcée favorise l’ouverture du bulletin par une maison éligible. Le choix de son vote passe par les mêmes pondérations.
+
+- Avant proclamation ou avec un détenteur hors gouvernement Administratif, aucune consultation n’est ouverte.
+- Après une ouverture, compter une voix par maison du corps électoral. Un changement de chef de maison ne doit pas permettre un deuxième vote. Une maison sortie du Dar ne doit plus apporter de soutien.
+- Une consultation ouverte expire après un an. Sous 60 % de soutien, le mandat ne peut être ratifié. À partir de 60 %, repérer `caliphal_localities_mandate_ratified` après les votes.
+- Une succession avant la ratification clôt le vote de l’ancien souverain. Un mandat déjà ratifié reste acquis au titre. La destruction du titre efface le mandat pour la prochaine fondation.
+- Les traces `caliphal_localities_consultation_opened`, `caliphal_localities_ballot_support`, `caliphal_localities_ballot_opposition` et `caliphal_localities_consultation_closed` documentent les essais. Une condition jamais rencontrée reste à tester. Sous **Décisions historiques**, la consultation reste fermée.
+
 ## Références de moteur
 
 - Florin `common/scripted_effects/00_interaction_effects.txt` et `common/character_interactions/00_character_interactions.txt` : préparation, changement et résolution d’une vassalisation.

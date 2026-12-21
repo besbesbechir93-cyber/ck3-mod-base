@@ -1,0 +1,35 @@
+﻿# Title scope. A consultation is specific to the current administration.
+oumma_caliphal_localities_clear_consultation_effect = {
+	remove_variable = oumma_caliphal_localities_consultation_open
+	clear_variable_list = oumma_caliphal_localities_electorate
+	clear_variable_list = oumma_caliphal_localities_supporters
+	clear_variable_list = oumma_caliphal_localities_opponents
+}
+
+# Character scope: the current hegemon. Voters are stored by house, not
+# character, so a replacement head cannot cast that house's ballot again.
+oumma_caliphal_localities_open_consultation_effect = {
+	title:h_dar_al_islam = {
+		oumma_caliphal_localities_clear_consultation_effect = yes
+		if = {
+			limit = { has_variable = oumma_caliphal_localities_revision }
+			change_variable = { name = oumma_caliphal_localities_revision add = 1 }
+		}
+		else = { set_variable = { name = oumma_caliphal_localities_revision value = 1 } }
+		set_variable = { name = oumma_caliphal_localities_consultation_open years = 1 }
+	}
+	every_vassal_or_below = {
+		limit = { oumma_caliphal_localities_house_head_trigger = yes }
+		house = {
+			title:h_dar_al_islam = {
+				add_to_variable_list = { name = oumma_caliphal_localities_electorate target = prev }
+			}
+		}
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_consultation_opened"
+		debug_log_date = yes
+		debug_log_scopes = yes
+	}
+}

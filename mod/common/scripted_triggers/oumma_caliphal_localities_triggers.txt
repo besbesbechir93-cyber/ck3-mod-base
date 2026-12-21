@@ -1,0 +1,54 @@
+﻿# Character scope. The historical rule keeps its existing path.
+oumma_caliphal_localities_sponsor_trigger = {
+	oumma_l02_hegemon_trigger = yes
+	has_government = administrative_government
+	title:h_dar_al_islam = { has_variable = oumma_dar_proclaimed }
+}
+
+oumma_caliphal_localities_can_open_trigger = {
+	oumma_caliphal_localities_sponsor_trigger = yes
+	title:h_dar_al_islam = {
+		NOR = {
+			has_variable = oumma_caliphal_localities_consultation_open
+			has_variable = oumma_caliphal_localities_mandated
+		}
+	}
+}
+
+oumma_caliphal_localities_can_consider_mandate_trigger = {
+	oumma_caliphal_localities_sponsor_trigger = yes
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_consultation_open }
+}
+
+# Character scope. The first consultation represents houses of landed
+# administrative vassals through their current heads.
+oumma_caliphal_localities_house_head_trigger = {
+	is_alive = yes
+	is_landed = yes
+	is_house_head = yes
+	has_government = administrative_government
+	top_liege = title:h_dar_al_islam.holder
+	NOT = { has_title = title:h_dar_al_islam }
+}
+
+oumma_caliphal_localities_can_vote_trigger = {
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_consultation_open }
+	oumma_caliphal_localities_house_head_trigger = yes
+	oumma_l01_signing_trigger = yes
+	title:h_dar_al_islam = {
+		is_target_in_variable_list = { name = oumma_caliphal_localities_electorate target = root.house }
+		NOR = {
+			is_target_in_variable_list = { name = oumma_caliphal_localities_supporters target = root.house }
+			is_target_in_variable_list = { name = oumma_caliphal_localities_opponents target = root.house }
+		}
+	}
+	title:h_dar_al_islam.holder ?= { oumma_caliphal_localities_sponsor_trigger = yes }
+}
+
+# Event options must still refer to the consultation that opened the ballot.
+oumma_caliphal_localities_current_ballot_trigger = {
+	oumma_caliphal_localities_can_vote_trigger = yes
+	title:h_dar_al_islam = {
+		var:oumma_caliphal_localities_revision = scope:oumma_caliphal_ballot_revision
+	}
+}

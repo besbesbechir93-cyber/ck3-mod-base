@@ -1,0 +1,27 @@
+﻿oumma_caliphal_localities_required_support = 60
+
+# Title scope. Membership is fixed during the consultation. A departed
+# house's ballot stops counting in favour but does not lower the quorum.
+oumma_caliphal_localities_electorate_size = {
+	value = 0
+	every_in_list = {
+		variable = oumma_caliphal_localities_electorate
+		add = 1
+	}
+}
+
+oumma_caliphal_localities_support_share = {
+	value = 0
+	if = {
+		limit = { oumma_caliphal_localities_electorate_size > 0 }
+		every_in_list = {
+			variable = oumma_caliphal_localities_supporters
+			limit = {
+				house_head ?= { oumma_caliphal_localities_house_head_trigger = yes }
+			}
+			add = 1
+		}
+		multiply = 100
+		divide = oumma_caliphal_localities_electorate_size
+	}
+}
