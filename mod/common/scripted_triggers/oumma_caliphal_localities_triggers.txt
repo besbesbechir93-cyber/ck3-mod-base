@@ -1,7 +1,7 @@
 ﻿# Character scope. The historical rule keeps its existing path.
 oumma_caliphal_localities_sponsor_trigger = {
 	oumma_l02_hegemon_trigger = yes
-	has_government = administrative_government
+	oumma_caliphal_has_administrative_family_trigger = yes
 	title:h_dar_al_islam = { has_variable = oumma_dar_proclaimed }
 }
 
@@ -17,13 +17,14 @@ oumma_caliphal_localities_can_consider_mandate_trigger = {
 	oumma_caliphal_localities_consultation_stage_trigger = yes
 }
 
-# Character scope. Both rounds use the same electorate and clear it on closing.
+# Character scope. Each round uses a fresh electorate and vote revision.
 oumma_caliphal_localities_consultation_stage_trigger = {
 	OR = {
 		title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_localities_mandated } }
 		oumma_caliphal_localities_pilot_can_be_ratified_trigger = yes
 		oumma_caliphal_separation_can_be_ratified_trigger = yes
 		oumma_caliphal_justice_can_be_ratified_trigger = yes
+		oumma_caliphal_can_ratify_constitution_trigger = yes
 	}
 }
 
@@ -68,7 +69,7 @@ oumma_caliphal_locality_native_level_trigger = {
 
 # Character scope: the hegemon, or an administrative emperor under the Dar.
 oumma_caliphal_localities_can_consider_imperial_city_trigger = {
-	has_government = administrative_government
+	oumma_caliphal_has_administrative_family_trigger = yes
 	highest_held_title_tier >= tier_empire
 	title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_mandated }
 	OR = {
@@ -102,7 +103,7 @@ oumma_caliphal_localities_house_head_trigger = {
 	is_alive = yes
 	is_landed = yes
 	is_house_head = yes
-	has_government = administrative_government
+	oumma_caliphal_has_administrative_family_trigger = yes
 	top_liege = title:h_dar_al_islam.holder
 	NOT = { has_title = title:h_dar_al_islam }
 }

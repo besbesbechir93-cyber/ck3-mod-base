@@ -1,0 +1,37 @@
+﻿# Vanilla root is the former holder in both title actions. Defer the check
+# until the engine has finished processing the title transfer or destruction.
+on_title_lost = { on_actions = { oumma_caliphal_crown_lost } }
+on_title_destroyed = { on_actions = { oumma_caliphal_crown_destroyed } }
+on_government_change = { on_actions = { oumma_caliphal_administrative_basis_changed } }
+yearly_playable_pulse = { on_actions = { oumma_caliphal_check_former_holder } }
+
+oumma_caliphal_crown_lost = {
+	trigger = {
+		is_alive = yes
+		has_government = oumma_caliphal_government
+		scope:title ?= { this = title:h_dar_al_islam }
+	}
+	effect = { trigger_event = { id = oumma_caliphal_constitution.0001 days = 1 } }
+}
+
+oumma_caliphal_crown_destroyed = {
+	trigger = {
+		is_alive = yes
+		has_government = oumma_caliphal_government
+		scope:landed_title ?= { this = title:h_dar_al_islam }
+	}
+	effect = { trigger_event = { id = oumma_caliphal_constitution.0001 days = 1 } }
+}
+
+oumma_caliphal_administrative_basis_changed = {
+	trigger = { oumma_caliphal_lost_administrative_basis_trigger = yes }
+	effect = { oumma_caliphal_suspend_investiture_effect = yes }
+}
+
+oumma_caliphal_check_former_holder = {
+	trigger = {
+		has_government = oumma_caliphal_government
+		oumma_caliphal_can_hold_government_trigger = no
+	}
+	effect = { oumma_caliphal_sync_constitution_effect = yes }
+}

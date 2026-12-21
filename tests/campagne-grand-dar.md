@@ -78,6 +78,16 @@ Attendre trois ans après la ratification de la séparation civile et militaire.
 - **Appel.** À −20 d’opinion populaire ou en dessous, une juridiction supérieure active sur la chaîne de droit peut traiter le dossier en priorité et donner +8 d’opinion populaire, y compris pendant une vacance au duché.
 - **Vérifier les effets.** Le comté reçoit un seul de ces effets, pendant neuf mois. Dans le Diyar Rabia, rechercher `caliphal_justice_local_hearing`, `caliphal_justice_faith_mediation` et `caliphal_justice_appeal_heard`. Dans la campagne d’équilibre, comparer les vacances du commandement et de la justice, les communautés de foi différente et la fréquence des appels sur plusieurs bilans.
 
+## Quatrième réforme — Administration califale
+
+Après le vote sur **Justice et cultes**, attendre deux ans. Une partie qui a validé les trois réformes avant cette version lance ce délai au premier bilan annuel éligible. Relever `caliphal_constitution_consultation_opened`, puis `caliphal_constitution_ratified` lorsque les maisons atteignent 60 %. L’ouverture du vote final exige la paix. L’adoption du nouveau type produit ensuite `caliphal_government_adopted`.
+
+- **Avant le vote.** Vérifier l’absence d’adoption si une réforme manque, si le délai court encore ou tant que le vote reste sous 60 %. Sous **Décisions historiques**, la ratification reste fermée.
+- **Après le vote.** Vérifier que la fiche de l’hégémon indique **Administration califale**. Comparer avant et après ses titres, lois, domaine de famille, trésorerie, régiments titrés et titulaires. Contrôler le gouvernement et les contrats des vassaux. Relever quelques possessions du Diyar Rabia avec leurs bâtiments et baux, puis des nominations civiles, militaires et judiciaires.
+- **Succession avec soutien.** Si le successeur est administratif, vérifier l’Administration califale pendant la grâce et un électorat renouvelé. Quand les maisons atteignent 60 %, relever `caliphal_investiture_confirmed` et vérifier que le régime continue. Une succession pendant un ancien vote clôt celui-ci.
+- **Succession sans soutien.** Suivre la grâce de deux ans puis le bilan suivant. Si aucun vote n’aboutit, constater le retour à l’Administratif normal et `caliphal_government_suspended`. Les trois réformes doivent continuer à produire leurs effets dans les territoires administratifs. Une nouvelle consultation réussie rétablit l’Administration califale. Une deuxième succession pendant la même investiture ne remet pas le délai à zéro.
+- **Changement de régime ou perte du titre.** Un titulaire hors de la famille administrative retrouve d’abord l’Administratif normal par les moyens natifs. Après perte ou destruction du Grand Dar, l’ancien hégémon ne doit plus être titulaire de l’Administration califale. Une nouvelle fondation repart du cycle des réformes. Tester aussi le rechargement avant et après une investiture.
+
 ## Références de moteur
 
 - Florin `common/scripted_effects/00_interaction_effects.txt` et `common/character_interactions/00_character_interactions.txt` : préparation, changement et résolution d’une vassalisation.
@@ -86,4 +96,5 @@ Attendre trois ans après la ratification de la séparation civile et militaire.
 - Florin `common/buildings/holding_buildings`, `common/districts/regular_districts.txt` et `common/on_action/province_on_actions.txt` fournissent les chaînes de bâtiments, le Quartier administratif et la notification de bâtiment terminé sur la province.
 - Florin `common/on_action/title_on_actions.txt` et `common/on_action/death.txt` documentent les racines des deux notifications utilisées pour libérer les offices. Le recrutement reprend l’itérateur `ordered_courtier` et les effets de comté de CK3 appliquent la prospérité et le contrôle.
 - Florin `common/modifiers/00_county_modifiers.txt` fournit l’effet d’opinion populaire de comté. La tâche native dans `common/council_tasks/00_court_chaplain_tasks.txt` illustre la comparaison entre foi du comté et foi de son gouverneur.
+- Florin `common/governments/00_government_types.txt` définit le socle administratif. `common/defines/00_defines.txt` fournit le registre des types, recopié dans son ordre avec le seul type califal en plus. Les champs natifs de famille de gouvernement et de compatibilité successorale sont dans `common/governments/_governments.info`.
 - Cartographie vérifiable par `python tools/gen/grand_dar_regions.py <dossier game Florin> --check`.

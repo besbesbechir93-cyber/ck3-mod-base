@@ -122,7 +122,12 @@ def main():
                    "common/opinion_modifiers", "common/traits", "common/court_positions/types",
                    "common/scripted_modifiers", "common/buildings", "common/districts"]:
         vanilla_defs |= toplevel_names(files(folder, BASE))
-    mod_defs = set()
+    government_files = files("common/governments")
+    vanilla_government_files = files("common/governments", BASE)
+    government_defs = toplevel_names(government_files)
+    vanilla_government_defs = toplevel_names(vanilla_government_files)
+    vanilla_defs |= vanilla_government_defs
+    mod_defs = set(government_defs)
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
                    "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
@@ -195,14 +200,23 @@ def main():
     known = eng | vanilla_defs | mod_defs | structural | generated
     # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement
     ignore_re = re.compile(r"^([A-Z][A-Z0-9_]*$|oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|situation_sub_region:|struggle:|\$|\d)")
+    assignment = re.compile(r"([\w\.:\$@-]+)\s*(\?=|<=|>=|=|<|>)")
+    government_fields = {
+        m.group(1) for p in vanilla_government_files
+        for m in assignment.finditer(strip_comments(read(p)))
+    }
+    define_groups = toplevel_names(files("common/defines", BASE))
+    schema_fields = {os.path.normcase(p): government_fields for p in government_files}
+    schema_fields.update({os.path.normcase(p): define_groups for p in files("common/defines")})
     unknown = {}
     for p in txt:
         if "/localization/" in p or "zz_oumma_v06_bridge" in p or p.endswith("game_rules/00_game_rules.txt") or "oumma_v06_bridge_on_actions" in p:
             continue  # copies d'objets vanilla : leurs clés sont celles du jeu
         t = re.sub(r'"[^"\n]*"', '""', strip_comments(read(p)))
-        for m in re.finditer(r"([\w\.:\$@-]+)\s*(\?=|<=|>=|=|<|>)", t):
+        file_fields = schema_fields.get(os.path.normcase(p), ())
+        for m in assignment.finditer(t):
             k = m.group(1)
-            if ignore_re.match(k) or k in known:
+            if ignore_re.match(k) or k in known or k in file_fields:
                 continue
             head = k.split(".")[0]
             if head in known or ignore_re.match(head):
@@ -275,6 +289,8 @@ def main():
         if "zz_oumma_v06_bridge" not in p and toplevel_names([p]) & overrides:
             inherited |= set(re.findall(r"^\s*selection_tooltip\s*=\s*([\w.\-]+)[ \t]*$",
                                         strip_comments(read(p)), re.M))
+    for g in government_defs - vanilla_government_defs:
+        needed |= {g, g + "_desc"}
     for m in defs_by_folder("common/modifiers"):
         needed |= {m}
     for c in defs_by_folder("common/situation/catalysts"):

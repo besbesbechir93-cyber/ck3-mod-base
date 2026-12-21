@@ -51,7 +51,7 @@ Sortie : parcours complet depuis un émir/calife/sultan jusqu'à Dar, maintien e
 - Deuxième réforme. Après le bilan des Localités et trois ans de préparation, les maisons votent la séparation à 60 %. Les gouverneurs civils s’appuient sur leurs titres natifs jusqu’aux comtés. Les offices militaires sont pourvus jusqu’aux duchés. [Cas des deux campagnes](tests/campagne-grand-dar.md#deuxième-réforme--civil-et-commandement).
 - Troisième réforme. Après trois ans de préparation et un vote à 60 %, les cadis des juridictions jusqu’au duché traitent les litiges, la médiation entre cultes et les appels. [Vérification en observation](tests/campagne-grand-dar.md#troisième-réforme--justice-et-cultes).
 - Carrières. Approfondir les missions, la progression au mérite et les intrigues de nomination.
-- Ratification : intégrer les bilans, la succession, la suspension, la régression et le rétablissement. Vérifier les deux profils observateur sur la même installation principale.
+- Quatrième réforme. Après les trois réformes et deux ans de préparation, la ratification à 60 % fait passer la couronne à l’Administration califale. L’investiture, la suspension et le rétablissement sont intégrés. Vérifier la compatibilité du nouveau type, les droits existants et les deux profils observateur sur la même installation principale. [Cas de la ratification](tests/campagne-grand-dar.md#quatrième-réforme--administration-califale).
 
 ### L03 — Cycle politique et mouvements (runs 6–8)
 **Statut : L03-1 (ordre politique) et L03-2 (mouvements sans double comptage, services, six décisions remplacées) implémentés, essais différés.** [Conception](docs/dev/L03_CONCEPTION.md). Reste : réglages après campagnes, puis L04.

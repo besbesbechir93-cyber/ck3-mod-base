@@ -13,7 +13,10 @@
 	}
 	is_valid_showing_failures_only = {
 		oumma_l01_signing_trigger = yes
-		is_at_war = no
+		OR = {
+			is_at_war = no
+			oumma_caliphal_can_seek_investiture_trigger = yes
+		}
 	}
 	effect = {
 		custom_tooltip = oumma_caliphal_localities_open_effect_tt
@@ -56,6 +59,16 @@ oumma_caliphal_mandate_localities_decision = {
 	is_valid_showing_failures_only = { oumma_l01_signing_trigger = yes }
 	effect = {
 		if = {
+			limit = { oumma_caliphal_can_seek_investiture_trigger = yes }
+			custom_tooltip = oumma_caliphal_investiture_confirmed_tt
+			hidden_effect = { oumma_caliphal_ratify_constitution_effect = yes }
+		}
+		else_if = {
+			limit = { oumma_caliphal_can_ratify_constitution_trigger = yes }
+			custom_tooltip = oumma_caliphal_constitution_ratified_tt
+			hidden_effect = { oumma_caliphal_ratify_constitution_effect = yes }
+		}
+		else_if = {
 			limit = { oumma_caliphal_justice_can_be_ratified_trigger = yes }
 			custom_tooltip = oumma_caliphal_justice_ratification_tt
 			hidden_effect = { oumma_caliphal_ratify_justice_effect = yes }

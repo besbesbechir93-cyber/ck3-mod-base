@@ -6,6 +6,14 @@ oumma_caliphal_localities.0001 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				trigger = { title:h_dar_al_islam = { has_variable = oumma_caliphal_investiture_pending } }
+				desc = oumma_caliphal_investiture_ballot_desc
+			}
+			triggered_desc = {
+				trigger = { title:h_dar_al_islam = { has_variable = oumma_caliphal_justice_ratified } }
+				desc = oumma_caliphal_constitution_ballot_desc
+			}
+			triggered_desc = {
 				trigger = { title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified } }
 				desc = oumma_caliphal_justice_ballot_desc
 			}
@@ -87,7 +95,16 @@ oumma_caliphal_localities.0001 = {
 			modifier = {
 				add = 25
 				has_trait = zealous
-				title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+				title:h_dar_al_islam = {
+					has_variable = oumma_caliphal_separation_ratified
+					NOT = { has_variable = oumma_caliphal_justice_ratified }
+				}
+			}
+			modifier = {
+				add = 25
+				is_powerful_vassal_of = title:h_dar_al_islam.holder
+				opinion = { target = title:h_dar_al_islam.holder value < 0 }
+				title:h_dar_al_islam = { has_variable = oumma_caliphal_justice_ratified }
 			}
 		}
 	}

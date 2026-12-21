@@ -1,0 +1,8 @@
+﻿namespace = oumma_caliphal_constitution
+
+oumma_caliphal_constitution.0001 = {
+	type = character_event
+	hidden = yes
+	trigger = { is_alive = yes }
+	immediate = { oumma_caliphal_review_constitution_effect = yes }
+}

@@ -13,7 +13,7 @@ oumma_caliphal_separation_can_be_ratified_trigger = {
 
 # Character scope: the current civil authority in the Grand Dar.
 oumma_caliphal_administrative_ruler_in_dar_trigger = {
-	has_government = administrative_government
+	oumma_caliphal_has_administrative_family_trigger = yes
 	OR = {
 		has_title = title:h_dar_al_islam
 		top_liege = title:h_dar_al_islam.holder
