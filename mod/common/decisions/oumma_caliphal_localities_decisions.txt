@@ -56,6 +56,11 @@ oumma_caliphal_mandate_localities_decision = {
 	is_valid_showing_failures_only = { oumma_l01_signing_trigger = yes }
 	effect = {
 		if = {
+			limit = { oumma_caliphal_justice_can_be_ratified_trigger = yes }
+			custom_tooltip = oumma_caliphal_justice_ratification_tt
+			hidden_effect = { oumma_caliphal_ratify_justice_effect = yes }
+		}
+		else_if = {
 			limit = { oumma_caliphal_separation_can_be_ratified_trigger = yes }
 			custom_tooltip = oumma_caliphal_separation_ratification_tt
 			hidden_effect = { oumma_caliphal_ratify_separation_effect = yes }

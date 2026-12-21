@@ -49,7 +49,8 @@ Sortie : parcours complet depuis un émir/calife/sultan jusqu'à Dar, maintien e
 - Mandat des localités : entrée, vote par maison, seuil de 60 %, état sur la couronne et traces observateur implémentés. Vérification CK3 à exécuter par Bechir. Voir [les cas du mandat](tests/campagne-grand-dar.md#mandat-des-localités).
 - Localités du Dar. Le Diyar Rabia reçoit les cinq paliers sur les possessions inscrites et un vote de bilan après quatre ans. Les possessions natives continuent d’appliquer les droits et les baux. Vérifier les paliers, la charte impériale et la succession dans les deux campagnes. [Cas du duché témoin](tests/campagne-grand-dar.md#duché-témoin-des-localités).
 - Deuxième réforme. Après le bilan des Localités et trois ans de préparation, les maisons votent la séparation à 60 %. Les gouverneurs civils s’appuient sur leurs titres natifs jusqu’aux comtés. Les offices militaires sont pourvus jusqu’aux duchés. [Cas des deux campagnes](tests/campagne-grand-dar.md#deuxième-réforme--civil-et-commandement).
-- Carrières. Approfondir les missions, la progression au mérite et les intrigues de nomination. Ajouter ensuite Justice et cultes jusqu’au duché.
+- Troisième réforme. Après trois ans de préparation et un vote à 60 %, les cadis des juridictions jusqu’au duché traitent les litiges, la médiation entre cultes et les appels. [Vérification en observation](tests/campagne-grand-dar.md#troisième-réforme--justice-et-cultes).
+- Carrières. Approfondir les missions, la progression au mérite et les intrigues de nomination.
 - Ratification : intégrer les bilans, la succession, la suspension, la régression et le rétablissement. Vérifier les deux profils observateur sur la même installation principale.
 
 ### L03 — Cycle politique et mouvements (runs 6–8)

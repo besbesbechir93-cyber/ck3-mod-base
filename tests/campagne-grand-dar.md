@@ -68,6 +68,16 @@ Après le bilan validé des Localités, laisser passer trois ans. Un règne issu
 - **Incompatibilité et succession.** Suivre un officier qui meurt, reçoit une terre ou quitte sa cour. Le décès et l’acquisition de terres libèrent la charge. Le départ de la cour est contrôlé avant le bilan suivant. Vérifier que les patrouilles reprennent après le remplacement, et qu’un officier encore admissible garde sa charge lors d’une succession administrative. Si un comté quitte le Dar, il cesse de recevoir les bilans.
 - **Équilibre.** Sur plusieurs bilans, comparer les comtés couverts et les vacances. Relever combien de chaînes complètes existent et si le gain rend le contrôle trop facile à rétablir après une guerre. Les deux campagnes utilisent les mêmes seuils de compétence et les mêmes effets annuels.
 
+## Troisième réforme — Justice et cultes
+
+Attendre trois ans après la ratification de la séparation civile et militaire. Avec une partie issue de la version précédente, le délai commence au premier bilan annuel éligible. Repérer `caliphal_justice_consultation_opened`, puis `caliphal_justice_ratified` si le vote atteint 60 %. Vérifier que la succession administrative conserve la réforme et clôt toute consultation encore ouverte.
+
+- **Nomination.** La trace `caliphal_justice_qadi_appointed` donne le titre et le nouveau titulaire. Relever des charges à l’hégémonie, à l’empire, au royaume et au duché. Vérifier qu’aucun comté n’a de cadi propre. Les candidats sont des courtisans musulmans sans terres, avec au moins 10 en érudition et 6 en diplomatie. Vérifier qu’un officier militaire reste exclu et qu’un cadi qui reçoit une terre ou meurt libère sa charge. La décision joueur **Nommer des cadis dans mes juridictions** pourvoit les mêmes vacances que l’IA.
+- **Audience.** Dans un comté sous zéro d’opinion populaire dont la foi correspond à celle du gouverneur, un cadi ducal actif peut entendre les doléances et donner +3 d’opinion populaire.
+- **Médiation.** Dans un comté de foi différente de celle du gouverneur, le cadi ducal peut donner +5 d’opinion populaire. Relever la foi, le titulaire, les baux et leurs droits avant et après l’intervention.
+- **Appel.** À −20 d’opinion populaire ou en dessous, une juridiction supérieure active sur la chaîne de droit peut traiter le dossier en priorité et donner +8 d’opinion populaire, y compris pendant une vacance au duché.
+- **Vérifier les effets.** Le comté reçoit un seul de ces effets, pendant neuf mois. Dans le Diyar Rabia, rechercher `caliphal_justice_local_hearing`, `caliphal_justice_faith_mediation` et `caliphal_justice_appeal_heard`. Dans la campagne d’équilibre, comparer les vacances du commandement et de la justice, les communautés de foi différente et la fréquence des appels sur plusieurs bilans.
+
 ## Références de moteur
 
 - Florin `common/scripted_effects/00_interaction_effects.txt` et `common/character_interactions/00_character_interactions.txt` : préparation, changement et résolution d’une vassalisation.
@@ -75,4 +85,5 @@ Après le bilan validé des Localités, laisser passer trois ans. Un règne issu
 - Florin `common/subject_contracts/contracts/special_contracts.txt` et groupes : conditions des droits de révocation et de religion.
 - Florin `common/buildings/holding_buildings`, `common/districts/regular_districts.txt` et `common/on_action/province_on_actions.txt` fournissent les chaînes de bâtiments, le Quartier administratif et la notification de bâtiment terminé sur la province.
 - Florin `common/on_action/title_on_actions.txt` et `common/on_action/death.txt` documentent les racines des deux notifications utilisées pour libérer les offices. Le recrutement reprend l’itérateur `ordered_courtier` et les effets de comté de CK3 appliquent la prospérité et le contrôle.
+- Florin `common/modifiers/00_county_modifiers.txt` fournit l’effet d’opinion populaire de comté. La tâche native dans `common/council_tasks/00_court_chaplain_tasks.txt` illustre la comparaison entre foi du comté et foi de son gouverneur.
 - Cartographie vérifiable par `python tools/gen/grand_dar_regions.py <dossier game Florin> --check`.

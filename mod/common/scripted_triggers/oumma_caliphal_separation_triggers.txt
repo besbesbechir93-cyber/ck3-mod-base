@@ -25,38 +25,17 @@ oumma_caliphal_separation_active_trigger = {
 	title:h_dar_al_islam.holder ?= { oumma_caliphal_localities_sponsor_trigger = yes }
 }
 
-# Title scope. Jurisdictions are the territorial titles of the civil map.
-oumma_caliphal_command_jurisdiction_trigger = {
-	tier >= tier_duchy
-	is_landless_type_title = no
-	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
-	any_de_jure_county = {
-		holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
-	}
-}
-
-# Character scope. A commander can hold only one office, and landed civil
-# authorities cannot take military office alongside their governorship.
+# Character scope. Military merit and eligibility are separate from civil office.
 oumma_caliphal_command_candidate_trigger = {
-	is_alive = yes
-	is_capable_adult = yes
-	is_imprisoned = no
-	is_landed = no
+	oumma_caliphal_unlanded_officer_trigger = { PATRON = $PATRON$ }
 	martial >= 10
 	is_knight_permitted = $PATRON$
 }
 
-# Title scope. Both links must point at each other in the current reign of
-# the title (the charter era changes only on a new foundation).
 oumma_caliphal_has_valid_command_trigger = {
-	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
-	has_variable = oumma_caliphal_command_era
-	var:oumma_caliphal_command_era = title:h_dar_al_islam.var:oumma_dar_charter_era
-	var:oumma_caliphal_command_holder ?= {
-		oumma_caliphal_command_candidate_trigger = { PATRON = prev.holder }
-		is_courtier_of = prev.holder
-		has_variable = oumma_caliphal_command_title
-		var:oumma_caliphal_command_title = prev
+	oumma_caliphal_has_valid_office_trigger = {
+		OFFICE = command
+		CANDIDATE = oumma_caliphal_command_candidate_trigger
 	}
 }
 

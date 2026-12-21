@@ -5,27 +5,12 @@ on_death = { on_actions = { oumma_caliphal_vacate_on_death } }
 oumma_caliphal_vacate_on_landing = {
 	trigger = {
 		is_landed = yes
-		has_variable = oumma_caliphal_command_title
+		oumma_caliphal_officer_available_trigger = no
 	}
-	effect = {
-		var:oumma_caliphal_command_title ?= {
-			if = {
-				limit = { var:oumma_caliphal_command_holder ?= { this = root } }
-				oumma_caliphal_vacate_command_effect = yes
-			}
-		}
-		remove_variable = oumma_caliphal_command_title
-	}
+	effect = { oumma_caliphal_release_character_offices_effect = yes }
 }
 
 oumma_caliphal_vacate_on_death = {
-	trigger = { has_variable = oumma_caliphal_command_title }
-	effect = {
-		var:oumma_caliphal_command_title ?= {
-			if = {
-				limit = { var:oumma_caliphal_command_holder ?= { this = root } }
-				oumma_caliphal_vacate_command_effect = yes
-			}
-		}
-	}
+	trigger = { oumma_caliphal_officer_available_trigger = no }
+	effect = { oumma_caliphal_release_character_offices_effect = yes }
 }

@@ -13,12 +13,12 @@
 		custom_tooltip = {
 			text = oumma_caliphal_vacant_commands_tt
 			any_held_title = {
-				oumma_caliphal_command_jurisdiction_trigger = yes
+				oumma_caliphal_office_jurisdiction_trigger = yes
 				oumma_caliphal_has_valid_command_trigger = no
 			}
 			any_courtier = {
 				oumma_caliphal_command_candidate_trigger = { PATRON = root }
-				NOT = { has_variable = oumma_caliphal_command_title }
+				oumma_caliphal_officer_available_trigger = yes
 			}
 		}
 	}

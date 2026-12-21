@@ -1,0 +1,48 @@
+﻿# Character scope: current hegemon.
+oumma_caliphal_justice_can_be_ratified_trigger = {
+	oumma_caliphal_separation_active_trigger = yes
+	title:h_dar_al_islam = {
+		has_variable = oumma_caliphal_justice_preparation_started
+		NOR = {
+			has_variable = oumma_caliphal_justice_preparation_term
+			has_variable = oumma_caliphal_justice_ratified
+		}
+	}
+}
+
+oumma_caliphal_justice_active_trigger = {
+	oumma_caliphal_separation_active_trigger = yes
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_justice_ratified }
+}
+
+oumma_caliphal_justice_candidate_trigger = {
+	oumma_caliphal_unlanded_officer_trigger = { PATRON = $PATRON$ }
+	has_religion = religion:islam_religion
+	learning >= 10
+	diplomacy >= 6
+}
+
+oumma_caliphal_has_valid_justice_trigger = {
+	oumma_caliphal_has_valid_office_trigger = {
+		OFFICE = justice
+		CANDIDATE = oumma_caliphal_justice_candidate_trigger
+	}
+}
+
+# County scope. Look up the courts of appeal on the existing de jure chain.
+oumma_caliphal_has_justice_appeal_trigger = {
+	de_jure_liege.de_jure_liege ?= {
+		OR = {
+			oumma_caliphal_has_valid_justice_trigger = yes
+			de_jure_liege ?= {
+				OR = {
+					oumma_caliphal_has_valid_justice_trigger = yes
+					de_jure_liege ?= {
+						this = title:h_dar_al_islam
+						oumma_caliphal_has_valid_justice_trigger = yes
+					}
+				}
+			}
+		}
+	}
+}

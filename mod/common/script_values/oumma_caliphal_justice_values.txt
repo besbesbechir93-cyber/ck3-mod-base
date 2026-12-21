@@ -1,0 +1,11 @@
+﻿oumma_caliphal_justice_candidate_score = {
+	value = learning
+	add = {
+		value = diplomacy
+		divide = 2
+	}
+	if = {
+		limit = { has_trait = just }
+		add = 4
+	}
+}

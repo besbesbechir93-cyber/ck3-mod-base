@@ -6,6 +6,10 @@ oumma_caliphal_localities.0001 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				trigger = { title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified } }
+				desc = oumma_caliphal_justice_ballot_desc
+			}
+			triggered_desc = {
 				trigger = { title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_pilot_reform_completed } }
 				desc = oumma_caliphal_separation_ballot_desc
 			}
@@ -45,6 +49,11 @@ oumma_caliphal_localities.0001 = {
 				has_trait = just
 				title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_pilot_reform_completed }
 			}
+			modifier = {
+				add = 20
+				learning >= 12
+				title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+			}
 			modifier = { factor = 0.25 has_relation_rival = title:h_dar_al_islam.holder }
 		}
 	}
@@ -70,7 +79,15 @@ oumma_caliphal_localities.0001 = {
 			modifier = {
 				add = 25
 				has_trait = ambitious
-				title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_pilot_reform_completed }
+				title:h_dar_al_islam = {
+					has_variable = oumma_caliphal_localities_pilot_reform_completed
+					NOT = { has_variable = oumma_caliphal_separation_ratified }
+				}
+			}
+			modifier = {
+				add = 25
+				has_trait = zealous
+				title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
 			}
 		}
 	}

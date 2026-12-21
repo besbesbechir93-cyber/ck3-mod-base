@@ -1,0 +1,37 @@
+﻿# Title scope. All territorial offices stop at duchies. They share the civil map.
+oumma_caliphal_office_jurisdiction_trigger = {
+	tier >= tier_duchy
+	is_landless_type_title = no
+	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	any_de_jure_county = {
+		holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	}
+}
+
+# Character scope. Holding land is incompatible with either appointed career.
+oumma_caliphal_unlanded_officer_trigger = {
+	is_alive = yes
+	is_capable_adult = yes
+	is_imprisoned = no
+	is_landed = no
+	is_courtier_of = $PATRON$
+}
+
+oumma_caliphal_officer_available_trigger = {
+	NOR = {
+		has_variable = oumma_caliphal_command_title
+		has_variable = oumma_caliphal_justice_title
+	}
+}
+
+# Title scope. Both links must point at each other for the current foundation.
+oumma_caliphal_has_valid_office_trigger = {
+	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	has_variable = oumma_caliphal_$OFFICE$_era
+	var:oumma_caliphal_$OFFICE$_era = title:h_dar_al_islam.var:oumma_dar_charter_era
+	var:oumma_caliphal_$OFFICE$_holder ?= {
+		$CANDIDATE$ = { PATRON = prev.holder }
+		has_variable = oumma_caliphal_$OFFICE$_title
+		var:oumma_caliphal_$OFFICE$_title = prev
+	}
+}

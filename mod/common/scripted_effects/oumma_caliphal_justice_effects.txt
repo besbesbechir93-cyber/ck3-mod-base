@@ -1,0 +1,93 @@
+﻿# Character scope: the hegemon. Older approved reforms start on the next
+# eligible review; new approvals start the clock immediately.
+oumma_caliphal_prepare_justice_effect = {
+	title:h_dar_al_islam = {
+		if = {
+			limit = {
+				has_variable = oumma_caliphal_separation_ratified
+				NOT = { has_variable = oumma_caliphal_justice_preparation_started }
+			}
+			set_variable = oumma_caliphal_justice_preparation_started
+			set_variable = { name = oumma_caliphal_justice_preparation_term years = 3 }
+		}
+	}
+}
+
+oumma_caliphal_ratify_justice_effect = {
+	title:h_dar_al_islam = { set_variable = oumma_caliphal_justice_ratified }
+	oumma_caliphal_fill_realm_justice_effect = yes
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.9.0|event=caliphal_justice_ratified"
+		debug_log_date = yes
+		debug_log_scopes = yes
+	}
+}
+
+oumma_caliphal_fill_justice_effect = {
+	oumma_caliphal_fill_office_effect = {
+		OFFICE = justice
+		VALID = oumma_caliphal_has_valid_justice_trigger
+		CANDIDATE = oumma_caliphal_justice_candidate_trigger
+		SCORE = oumma_caliphal_justice_candidate_score
+		TRACE = "OUMMA|v=0.9.0|event=caliphal_justice_qadi_appointed"
+	}
+}
+
+oumma_caliphal_fill_domain_justice_effect = {
+	oumma_caliphal_fill_domain_offices_effect = { FILL = oumma_caliphal_fill_justice_effect }
+}
+
+oumma_caliphal_fill_realm_justice_effect = {
+	oumma_caliphal_fill_realm_offices_effect = { FILL_DOMAIN = oumma_caliphal_fill_domain_justice_effect }
+}
+
+# County scope. Only one case is heard in a review. Relief expires before
+# the next yearly pulse so its own opinion bonus cannot hide a repeat case.
+oumma_caliphal_review_county_justice_effect = {
+	if = {
+		limit = {
+			popular_opinion <= -20
+			oumma_caliphal_has_justice_appeal_trigger = yes
+		}
+		oumma_caliphal_record_justice_case_effect = {
+			MODIFIER = oumma_caliphal_justice_appeal_modifier
+			TRACE = "OUMMA|v=0.9.0|event=caliphal_justice_appeal_heard"
+		}
+	}
+	else_if = {
+		limit = {
+			de_jure_liege ?= {
+				tier = tier_duchy
+				oumma_caliphal_has_valid_justice_trigger = yes
+			}
+		}
+		if = {
+			limit = { NOT = { faith = holder.faith } }
+			oumma_caliphal_record_justice_case_effect = {
+				MODIFIER = oumma_caliphal_justice_mediation_modifier
+				TRACE = "OUMMA|v=0.9.0|event=caliphal_justice_faith_mediation"
+			}
+		}
+		else_if = {
+			limit = { popular_opinion < 0 }
+			oumma_caliphal_record_justice_case_effect = {
+				MODIFIER = oumma_caliphal_justice_hearing_modifier
+				TRACE = "OUMMA|v=0.9.0|event=caliphal_justice_local_hearing"
+			}
+		}
+	}
+}
+
+oumma_caliphal_record_justice_case_effect = {
+	add_county_modifier = { modifier = $MODIFIER$ months = 9 }
+	if = {
+		limit = {
+			de_jure_liege = title:d_diyarrabia
+			oumma_test_log_on_trigger = yes
+		}
+		debug_log = $TRACE$
+		debug_log_date = yes
+		debug_log_scopes = yes
+	}
+}
