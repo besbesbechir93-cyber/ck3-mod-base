@@ -1,0 +1,208 @@
+﻿oumma_caliphal_map_available = {
+	scope = character
+	is_shown = { oumma_caliphal_separation_active_trigger = yes }
+}
+
+oumma_caliphal_map_civil = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		oumma_caliphal_separation_active_trigger = yes
+		scope:oumma_map_area ?= {
+			tier >= tier_county
+			is_landless_type_title = no
+			holder = root
+			holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+		}
+	}
+}
+
+oumma_caliphal_map_command_portrait = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		scope:oumma_map_area.var:oumma_caliphal_command_title ?= {
+			exists = holder
+			oumma_caliphal_map_command_portrait_value = 1
+		}
+	}
+}
+
+oumma_caliphal_map_command_jurisdiction = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		oumma_caliphal_separation_active_trigger = yes
+		scope:oumma_map_area ?= { oumma_caliphal_office_jurisdiction_trigger = yes }
+	}
+}
+
+oumma_caliphal_map_command_is_open = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = { scope:oumma_map_area ?= { oumma_caliphal_office_is_open_trigger = { OFFICE = command } } }
+}
+
+oumma_caliphal_map_command_manage = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = { oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger } }
+}
+
+oumma_caliphal_map_command_open = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger }
+		NOT = { scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = command } } }
+	}
+	effect = {
+		scope:oumma_map_area = {
+			oumma_caliphal_open_office_effect = { OFFICE = command }
+			set_variable = { name = oumma_caliphal_command_pending_player_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
+		}
+	}
+}
+
+oumma_caliphal_map_command_close = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger }
+		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = command } }
+	}
+	effect = {
+		scope:oumma_map_area = { oumma_caliphal_close_office_effect = { OFFICE = command } }
+	}
+}
+
+oumma_caliphal_map_command_candidates = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		var:oumma_caliphal_map_candidate_area ?= { this = scope:oumma_map_area }
+		has_variable = oumma_caliphal_map_candidate_branch
+		var:oumma_caliphal_map_candidate_branch = flag:command
+		has_variable_list = oumma_caliphal_map_candidates
+	}
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger }
+		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = command } }
+	}
+	effect = {
+		oumma_caliphal_map_candidates_effect = { OFFICE = command CANDIDATE = oumma_caliphal_command_candidate_trigger SCORE = martial }
+	}
+}
+
+oumma_caliphal_map_command_nominate = {
+	scope = character
+	saved_scopes = { oumma_map_area oumma_map_candidate }
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger }
+		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = command } }
+		scope:oumma_map_candidate ?= {
+			oumma_caliphal_map_nominee_trigger = { OFFICE = command AREA = scope:oumma_map_area CANDIDATE = oumma_caliphal_command_candidate_trigger }
+		}
+	}
+	effect = {
+		scope:oumma_map_area = {
+			oumma_caliphal_grant_office_effect = {
+				OFFICE = command
+				NOMINEE = scope:oumma_map_candidate
+				TRACE = "OUMMA|v=0.9.0|event=caliphal_military_commander_appointed"
+			}
+		}
+	}
+}
+
+oumma_caliphal_map_justice_available = {
+	scope = character
+	is_shown = { oumma_caliphal_justice_active_trigger = yes }
+}
+
+oumma_caliphal_map_justice_jurisdiction = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		oumma_caliphal_justice_active_trigger = yes
+		scope:oumma_map_area ?= { oumma_caliphal_office_jurisdiction_trigger = yes }
+	}
+}
+
+oumma_caliphal_map_justice_is_open = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = { scope:oumma_map_area ?= { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } } }
+}
+
+oumma_caliphal_map_justice_manage = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = { oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger } }
+}
+
+oumma_caliphal_map_justice_open = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger }
+		NOT = { scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } } }
+	}
+	effect = {
+		scope:oumma_map_area = {
+			oumma_caliphal_open_office_effect = { OFFICE = justice }
+			set_variable = { name = oumma_caliphal_justice_pending_player_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
+		}
+	}
+}
+
+oumma_caliphal_map_justice_close = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger }
+		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } }
+	}
+	effect = {
+		scope:oumma_map_area = { oumma_caliphal_close_office_effect = { OFFICE = justice } }
+	}
+}
+
+oumma_caliphal_map_justice_candidates = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		var:oumma_caliphal_map_candidate_area ?= { this = scope:oumma_map_area }
+		has_variable = oumma_caliphal_map_candidate_branch
+		var:oumma_caliphal_map_candidate_branch = flag:justice
+		has_variable_list = oumma_caliphal_map_candidates
+	}
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger }
+		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } }
+	}
+	effect = {
+		oumma_caliphal_map_candidates_effect = { OFFICE = justice CANDIDATE = oumma_caliphal_justice_candidate_trigger SCORE = oumma_caliphal_justice_candidate_score }
+	}
+}
+
+oumma_caliphal_map_justice_nominate = {
+	scope = character
+	saved_scopes = { oumma_map_area oumma_map_candidate }
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger }
+		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } }
+		scope:oumma_map_candidate ?= {
+			oumma_caliphal_map_nominee_trigger = { OFFICE = justice AREA = scope:oumma_map_area CANDIDATE = oumma_caliphal_justice_candidate_trigger }
+		}
+	}
+	effect = {
+		scope:oumma_map_area = {
+			oumma_caliphal_grant_office_effect = {
+				OFFICE = justice
+				NOMINEE = scope:oumma_map_candidate
+				TRACE = "OUMMA|v=0.9.0|event=caliphal_justice_qadi_appointed"
+			}
+		}
+	}
+}

@@ -1,0 +1,480 @@
+# Mounted on the in-game HUD. The three atlas views share CK3's de jure map.
+# State in the UI is per client. Only the management buttons call script effects.
+window = {
+	name = "oumma_dar_atlas_launcher"
+	parentanchor = bottom|right
+	widgetanchor = bottom|right
+	position = { -24 -124 }
+	size = { 176 34 }
+	layer = middle
+	movable = no
+	visible = "[And(IsInGame, Not(IsPauseMenuShown))]"
+	alwaystransparent = yes
+
+	widget = {
+		size = { 100% 100% }
+		visible = "[OummaMapCrown.HasHolder]"
+		alwaystransparent = yes
+
+		button_standard = {
+			size = { 100% 100% }
+			text = "oumma_map_atlas"
+			visible = "[OummaMapActive]"
+			down = "[OummaMapAtlasOpen]"
+			tooltip = "oumma_map_atlas_tt"
+			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_previous_mode', GetCurrentMapMode.GetKey)]"
+			onclick = "[GetVariableSystem.Set('oumma_dar_atlas', 'yes')]"
+			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'civil')]"
+			onclick = "[SetMapMode('dejure_counties')]"
+			onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
+			onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+			onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+			enabled = "[Not(OummaMapAtlasOpen)]"
+		}
+	}
+}
+
+window = {
+	name = "oumma_dar_atlas_panel"
+	parentanchor = top|right
+	widgetanchor = top|right
+	position = { -84 180 }
+	size = { 455 505 }
+	layer = windows_layer
+	movable = no
+	visible = "[And3(IsInGame, OummaMapAtlasOpen, Not(IsPauseMenuShown))]"
+	using = Window_Background
+
+	vbox = {
+		using = Window_Margins
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		ignoreinvisible = yes
+		spacing = 8
+
+		header_pattern = {
+			layoutpolicy_horizontal = expanding
+			blockoverride "header_text" {
+				text = "oumma_map_atlas"
+			}
+			blockoverride "button_close" {
+				onclick = "[SetMapMode(GetVariableSystem.Get('oumma_dar_atlas_previous_mode'))]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_previous_mode')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+			}
+		}
+
+		hbox = {
+			spacing = 4
+			button_standard = {
+				text = "oumma_map_civil"
+				size = { 89 32 }
+				down = "[OummaMapTrack('civil')]"
+				tooltip = "oumma_map_civil_tt"
+				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'civil')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+			}
+			button_standard = {
+				text = "oumma_map_command"
+				size = { 135 32 }
+				down = "[OummaMapTrack('command')]"
+				tooltip = "oumma_map_command_tt"
+				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'command')]"
+				onclick = "[GetVariableSystem.ClearIf('oumma_dar_atlas_area', IsMapMode('dejure_counties'))]"
+				onclick = "[SetMapMode(Select_CString(IsMapMode('dejure_counties'), 'dejure_duchies', GetCurrentMapMode.GetKey))]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+			}
+			button_standard = {
+				text = "oumma_map_justice"
+				size = { 129 32 }
+				down = "[OummaMapTrack('justice')]"
+				enabled = "[And(OummaMapCrown.HasHolder, OummaMapJusticeActive)]"
+				tooltip = "oumma_map_justice_unlock_tt"
+				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'justice')]"
+				onclick = "[GetVariableSystem.ClearIf('oumma_dar_atlas_area', IsMapMode('dejure_counties'))]"
+				onclick = "[SetMapMode(Select_CString(IsMapMode('dejure_counties'), 'dejure_duchies', GetCurrentMapMode.GetKey))]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+			}
+		}
+
+		hbox = {
+			ignoreinvisible = yes
+			spacing = 3
+			button_standard = {
+				text = "oumma_map_county"
+				size = { 70 30 }
+				down = "[IsMapMode('dejure_counties')]"
+				visible = "[OummaMapTrack('civil')]"
+				onclick = "[SetMapMode('dejure_counties')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+			}
+			button_standard = {
+				text = "oumma_map_duchy"
+				size = { 65 30 }
+				down = "[IsMapMode('dejure_duchies')]"
+				onclick = "[SetMapMode('dejure_duchies')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+			}
+			button_standard = {
+				text = "oumma_map_kingdom"
+				size = { 79 30 }
+				down = "[IsMapMode('dejure_kingdoms')]"
+				onclick = "[SetMapMode('dejure_kingdoms')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+			}
+			button_standard = {
+				text = "oumma_map_empire"
+				size = { 70 30 }
+				down = "[IsMapMode('dejure_empires')]"
+				onclick = "[SetMapMode('dejure_empires')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+			}
+			button_standard = {
+				text = "oumma_map_dar"
+				size = { 73 30 }
+				down = "[IsMapMode('dejure_hegemonies')]"
+				onclick = "[SetMapMode('dejure_hegemonies')]"
+				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', 'h_dar_al_islam')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+			}
+		}
+
+		text_multi = {
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			using = Font_Size_Small
+			text = "oumma_map_pick_area"
+		}
+
+		widget = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			visible = "[And(GetVariableSystem.Exists('oumma_dar_atlas_area'), OummaMapSelected.IsValid)]"
+			datacontext = "[OummaMapSelected]"
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				ignoreinvisible = yes
+				spacing = 8
+
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 7
+
+					coa_title_small = {}
+
+					vbox = {
+						layoutpolicy_horizontal = expanding
+						ignoreinvisible = yes
+
+						text_single = {
+							text = "[Title.GetNameNoTierNoTooltip]"
+							using = Font_Size_Big
+							max_width = 286
+						}
+						text_single = {
+							text = "[Title.GetTierAsNameNoTooltip]"
+							using = Font_Size_Small
+						}
+					}
+				}
+
+				oumma_map_civil_details = {}
+				oumma_map_office_details = {}
+			}
+		}
+	}
+}
+
+types OummaDarAtlas
+{
+	type oumma_map_civil_details = vbox {
+		visible = "[OummaMapTrack('civil')]"
+		ignoreinvisible = yes
+		layoutpolicy_horizontal = expanding
+
+		text_single = {
+			visible = "[Title.HasHolder]"
+			text = "[Title.GetHolder.GetNameNoTooltip]"
+			max_width = 325
+		}
+		text_single = {
+			visible = "[Not(Title.HasHolder)]"
+			text = "oumma_map_no_governor"
+		}
+		text_multi = {
+			autoresize = yes
+			layoutpolicy_horizontal = expanding
+			text = "oumma_map_civil_required"
+		}
+	}
+
+	type oumma_map_office_details = vbox {
+		visible = "[Not(OummaMapTrack('civil'))]"
+		ignoreinvisible = yes
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		spacing = 7
+
+		text_single = {
+			visible = "[Not(OummaMapOfficeArea(Title))]"
+			text = "oumma_map_outside"
+		}
+
+		vbox = {
+			visible = "[OummaMapOfficeArea(Title)]"
+			ignoreinvisible = yes
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			spacing = 7
+
+			text_single = {
+				visible = "[Not(OummaMapOfficeOpen(Title))]"
+				text = "oumma_map_closed"
+			}
+			text_single = {
+				visible = "[And(OummaMapOfficeOpen(Title), Not(OummaMapHasIncumbent(Title)))]"
+				text = "oumma_map_vacant"
+			}
+			hbox = {
+				visible = "[And(OummaMapOfficeOpen(Title), OummaMapHasIncumbent(Title))]"
+				datacontext = "[OummaMapCurrentOffice(Title)]"
+				spacing = 5
+
+				coa_title_tiny_crown = {}
+				text_single = {
+					text = "[Title.GetHolder.GetNameNoTooltip]"
+					max_width = 275
+				}
+			}
+
+			vbox = {
+				visible = "[And(Not(IsObserver), GetPlayer.IsValid)]"
+				ignoreinvisible = yes
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				spacing = 5
+
+				text_multi = {
+					visible = "[Not(OummaMapOfficeGui('oumma_caliphal_map_command_manage', 'oumma_caliphal_map_justice_manage').IsValid(OummaMapPlayer(Title)))]"
+					layoutpolicy_horizontal = expanding
+					autoresize = yes
+					text = "oumma_map_no_authority"
+				}
+
+				vbox = {
+					visible = "[OummaMapOfficeGui('oumma_caliphal_map_command_manage', 'oumma_caliphal_map_justice_manage').IsValid(OummaMapPlayer(Title))]"
+					ignoreinvisible = yes
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					spacing = 5
+
+					hbox = {
+						spacing = 6
+						ignoreinvisible = yes
+
+						button_standard = {
+							visible = "[OummaMapOfficeGui('oumma_caliphal_map_command_open', 'oumma_caliphal_map_justice_open').IsValid(OummaMapPlayer(Title))]"
+							enabled = "[OummaMapOfficeGui('oumma_caliphal_map_command_open', 'oumma_caliphal_map_justice_open').IsValid(OummaMapPlayer(Title))]"
+							text = "oumma_map_open"
+							onclick = "[OummaMapOfficeGui('oumma_caliphal_map_command_open', 'oumma_caliphal_map_justice_open').Execute(OummaMapPlayer(Title))]"
+							onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+							onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+						}
+						button_standard = {
+							visible = "[OummaMapOfficeOpen(Title)]"
+							enabled = "[OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').IsValid(OummaMapPlayer(Title))]"
+							text = "[SelectLocalization(OummaMapHasIncumbent(Title), 'oumma_map_replace', 'oumma_map_nominate')]"
+							onclick = "[OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').Execute(OummaMapPlayer(Title))]"
+							onclick = "[GetVariableSystem.Set('oumma_dar_atlas_candidates', 'yes')]"
+							onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+						}
+						button_standard = {
+							visible = "[OummaMapOfficeOpen(Title)]"
+							enabled = "[OummaMapOfficeGui('oumma_caliphal_map_command_close', 'oumma_caliphal_map_justice_close').IsValid(OummaMapPlayer(Title))]"
+							text = "oumma_map_close_seat"
+							onclick = "[GetVariableSystem.Set('oumma_dar_atlas_close_seat', 'yes')]"
+							onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+						}
+					}
+
+					vbox = {
+						visible = "[And(GetVariableSystem.Exists('oumma_dar_atlas_close_seat'), OummaMapOfficeGui('oumma_caliphal_map_command_close', 'oumma_caliphal_map_justice_close').IsValid(OummaMapPlayer(Title)))]"
+						ignoreinvisible = yes
+						layoutpolicy_horizontal = expanding
+						spacing = 4
+
+						text_multi = {
+							text = "oumma_map_close_confirmation"
+							autoresize = yes
+							layoutpolicy_horizontal = expanding
+						}
+						hbox = {
+							spacing = 6
+
+							button_standard = {
+								text = "oumma_map_confirm"
+								enabled = "[OummaMapOfficeGui('oumma_caliphal_map_command_close', 'oumma_caliphal_map_justice_close').IsValid(OummaMapPlayer(Title))]"
+								onclick = "[OummaMapOfficeGui('oumma_caliphal_map_command_close', 'oumma_caliphal_map_justice_close').Execute(OummaMapPlayer(Title))]"
+								onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+								onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+							}
+							button_standard = {
+								text = "oumma_map_cancel"
+								onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+							}
+						}
+					}
+
+					vbox = {
+						visible = "[And(GetVariableSystem.Exists('oumma_dar_atlas_candidates'), OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').IsValid(OummaMapPlayer(Title)))]"
+						ignoreinvisible = yes
+						layoutpolicy_horizontal = expanding
+						layoutpolicy_vertical = expanding
+						spacing = 4
+
+						text_multi = {
+							visible = "[Not(OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').IsShown(OummaMapPlayer(Title)))]"
+							text = "oumma_map_no_candidates"
+							layoutpolicy_horizontal = expanding
+							autoresize = yes
+						}
+						scrollbox = {
+							visible = "[OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').IsShown(OummaMapPlayer(Title))]"
+							layoutpolicy_horizontal = expanding
+							layoutpolicy_vertical = expanding
+
+							blockoverride "scrollbox_content" {
+								vbox = {
+									layoutpolicy_horizontal = expanding
+									ignoreinvisible = yes
+									spacing = 2
+									datamodel = "[GetPlayer.MakeScope.GetList('oumma_caliphal_map_candidates')]"
+									item = {
+										button_standard = {
+											datacontext = "[Scope.Char]"
+											layoutpolicy_horizontal = expanding
+											visible = "[Character.IsValid]"
+											enabled = "[OummaMapOfficeGui('oumma_caliphal_map_command_nominate', 'oumma_caliphal_map_justice_nominate').IsValid(OummaMapCandidate(Title, Character))]"
+											text = "[Character.GetNameNoTooltip]"
+											tooltip = "oumma_map_appoint_this"
+											onclick = "[OummaMapOfficeGui('oumma_caliphal_map_command_nominate', 'oumma_caliphal_map_justice_nominate').Execute(OummaMapCandidate(Title, Character))]"
+											onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# A map pin selects this specific civil jurisdiction. A second command held
+	# by the same officer is still represented by its arms and its own click.
+	type oumma_map_jurisdiction_pin = widget {
+		size = { 58 53 }
+		allow_outside = yes
+		visible = "[And(OummaMapAtlasOpen, Title.HasHolder)]"
+		alwaystransparent = yes
+
+		widget = {
+			size = { 100% 100% }
+			visible = "[Or(And(OummaMapTrack('civil'), OummaMapCivilArea(Title)), And(Not(OummaMapTrack('civil')), OummaMapOfficeArea(Title)))]"
+			alwaystransparent = yes
+
+			button_standard = {
+				size = { 54 28 }
+				parentanchor = bottom|hcenter
+				widgetanchor = bottom|hcenter
+				allow_outside = yes
+				down = "[And(GetVariableSystem.Exists('oumma_dar_atlas_area'), ObjectsEqual(Title.Self, OummaMapSelected))]"
+				tooltip = "[Title.GetNameNoTooltip]"
+				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+
+				coa_title_tiny_crown = {
+					parentanchor = center
+					widgetanchor = center
+					blockoverride "coa_button" {}
+					alwaystransparent = yes
+					filter_mouse = none
+				}
+
+				text_single = {
+					visible = "[Not(OummaMapTrack('civil'))]"
+					parentanchor = bottom|right
+					widgetanchor = bottom|left
+					using = Font_Size_Small
+					text = "[SelectLocalization(OummaMapOfficeOpen(Title), Select_CString(OummaMapHasIncumbent(Title), 'oumma_map_pin_held', 'oumma_map_pin_vacant'), 'oumma_map_pin_closed')]"
+					alwaystransparent = yes
+				}
+
+				oumma_map_framed_head = {
+					visible = "[OummaMapTrack('civil')]"
+					datacontext = "[Title.GetHolder]"
+					blockoverride "frame_color" { color = { 0.74 0.61 0.31 1 } }
+				}
+
+				oumma_map_framed_head = {
+					visible = "[And4(OummaMapTrack('command'), OummaMapOfficeOpen(Title), OummaMapHasIncumbent(Title), OummaMapShowCommandPortrait(Title))]"
+					datacontext = "[OummaMapCurrentOffice(Title).GetHolder]"
+					blockoverride "frame_color" { color = { 0.72 0.30 0.24 1 } }
+				}
+
+				oumma_map_framed_head = {
+					visible = "[And3(OummaMapTrack('justice'), OummaMapOfficeOpen(Title), OummaMapHasIncumbent(Title))]"
+					datacontext = "[OummaMapCurrentOffice(Title).GetHolder]"
+					blockoverride "frame_color" { color = { 0.25 0.55 0.60 1 } }
+				}
+			}
+		}
+	}
+
+	type oumma_map_framed_head = widget {
+		size = { 45 47 }
+		parentanchor = top|hcenter
+		widgetanchor = bottom|hcenter
+		filter_mouse = none
+
+		background = {
+			using = Background_Area_Dark
+		}
+
+		portrait_button = {
+			using = portrait_base
+			size = { 41 44 }
+			parentanchor = center
+			widgetanchor = center
+			filter_mouse = none
+			portrait_texture = "[Character.GetPortrait('environment_head', 'camera_shoulders', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+			mask = "gfx/portraits/portrait_mask_map.dds"
+			effectname = "NoHighlight"
+		}
+
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/portraits/portrait_frame.dds"
+			filter_mouse = none
+			block "frame_color" {}
+		}
+	}
+}

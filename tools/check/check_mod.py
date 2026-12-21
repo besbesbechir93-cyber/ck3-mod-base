@@ -220,6 +220,8 @@ def main():
         schema_fields.update({os.path.normcase(p): fields for p in mod_files})
     unknown = {}
     for p in txt:
+        if os.path.relpath(p, MOD).split(os.sep)[0] in {"data_binding", "gui"}:
+            continue  # déclarations Jomini de l'interface, hors des clés de gameplay
         if "/localization/" in p or "zz_oumma_v06_bridge" in p or p.endswith("game_rules/00_game_rules.txt") or "oumma_v06_bridge_on_actions" in p:
             continue  # copies d'objets vanilla : leurs clés sont celles du jeu
         t = re.sub(r'"[^"\n]*"', '""', strip_comments(read(p)))
@@ -240,6 +242,9 @@ def main():
 
     # 3. références
     all_mod = "\n".join(strip_comments(read(p)) for p in txt)
+    gui_sources = "\n".join(read(p) for p in glob.glob(os.path.join(MOD, "gui", "**", "*.gui"), recursive=True))
+    mod_defs |= set(re.findall(r'^\s*(?:name|widgetid)\s*=\s*"(oumma_\w+)"', gui_sources, re.M))
+    mod_defs |= set(re.findall(r"\b(?:GetVariableSystem|VariableSystem)\.(?:Set|SetOrToggle|Toggle)\(\s*'(oumma_\w+)'", gui_sources))
     mod_defs |= set(re.findall(r"save_(?:temporary_)?scope_as\s*=\s*(\w+)", all_mod))
     mod_defs |= set(re.findall(r"add_to_(?:temporary_)?list\s*=\s*(\w+)", all_mod))
     # L06 : options de toutes les règles du mod, listes de variables, portées sauvegardées par paramètre de macro

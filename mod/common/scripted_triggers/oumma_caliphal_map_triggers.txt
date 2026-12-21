@@ -1,0 +1,21 @@
+﻿# The atlas is public. An appointment requires the current territorial holder
+# or the hegemon, an active reform, and the normal ability to sign an order.
+oumma_caliphal_map_authority_trigger = {
+	oumma_l01_signing_trigger = yes
+	oumma_caliphal_administrative_ruler_in_dar_trigger = yes
+	$REFORM$ = yes
+	$AREA$ ?= {
+		oumma_caliphal_office_jurisdiction_trigger = yes
+		OR = {
+			holder = root
+			root = { has_title = title:h_dar_al_islam }
+		}
+	}
+}
+
+# Candidate search and nomination use the same rules, including dual commands.
+oumma_caliphal_map_nominee_trigger = {
+	this != root
+	$CANDIDATE$ = { AREA = $AREA$ }
+	NOT = { $AREA$.var:oumma_caliphal_$OFFICE$_title.holder ?= { this = prev } }
+}

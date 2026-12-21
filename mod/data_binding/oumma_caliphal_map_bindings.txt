@@ -1,0 +1,94 @@
+﻿macro = {
+	definition = "OummaMapAtlasOpen"
+	replace_with = "GetVariableSystem.Exists('oumma_dar_atlas')"
+}
+
+macro = {
+	definition = "OummaMapTrack(Branch)"
+	replace_with = "GetVariableSystem.HasValue('oumma_dar_atlas_track', Branch)"
+}
+
+macro = {
+	definition = "OummaMapCrown"
+	replace_with = "GetTitleByKey('h_dar_al_islam')"
+}
+
+macro = {
+	definition = "OummaMapCountyDuchy(CountyTitle)"
+	replace_with = "CountyTitle.GetDeJureLiege"
+}
+
+macro = {
+	definition = "OummaMapSelected"
+	replace_with = "GetTitleByKey(Select_CString(GetVariableSystem.Exists('oumma_dar_atlas_area'), GetVariableSystem.Get('oumma_dar_atlas_area'), 'h_dar_al_islam'))"
+}
+
+macro = {
+	definition = "OummaMapOfficeVar(KeyForCommand, KeyForJustice)"
+	replace_with = "Select_CString(OummaMapTrack('command'), KeyForCommand, KeyForJustice)"
+}
+
+macro = {
+	definition = "OummaMapOfficeTitle(Area, TitleVariable)"
+	replace_with = "Area.MakeScope.GetVariable(TitleVariable).GetLandedTitle"
+}
+
+macro = {
+	definition = "OummaMapCurrentOffice(Area)"
+	replace_with = "OummaMapOfficeTitle(Area, OummaMapOfficeVar('oumma_caliphal_command_title', 'oumma_caliphal_justice_title'))"
+}
+
+macro = {
+	definition = "OummaMapOfficeGui(CommandGui, JusticeGui)"
+	replace_with = "GetScriptedGui(OummaMapOfficeVar(CommandGui, JusticeGui))"
+}
+
+macro = {
+	definition = "OummaMapRead(Area)"
+	replace_with = "GuiScope.SetRoot(Area.GetHolder.MakeScope).AddScope('oumma_map_area', Area.MakeScope).End"
+}
+
+macro = {
+	definition = "OummaMapPlayer(Area)"
+	replace_with = "GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('oumma_map_area', Area.MakeScope).End"
+}
+
+macro = {
+	definition = "OummaMapCandidate(Area, Nominee)"
+	replace_with = "GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('oumma_map_area', Area.MakeScope).AddScope('oumma_map_candidate', Nominee.MakeScope).End"
+}
+
+macro = {
+	definition = "OummaMapActive"
+	replace_with = "GetScriptedGui('oumma_caliphal_map_available').IsShown(GuiScope.SetRoot(OummaMapCrown.GetHolder.MakeScope).End)"
+}
+
+macro = {
+	definition = "OummaMapJusticeActive"
+	replace_with = "GetScriptedGui('oumma_caliphal_map_justice_available').IsShown(GuiScope.SetRoot(OummaMapCrown.GetHolder.MakeScope).End)"
+}
+
+macro = {
+	definition = "OummaMapCivilArea(Area)"
+	replace_with = "GetScriptedGui('oumma_caliphal_map_civil').IsShown(OummaMapRead(Area))"
+}
+
+macro = {
+	definition = "OummaMapOfficeOpen(Area)"
+	replace_with = "OummaMapOfficeGui('oumma_caliphal_map_command_is_open', 'oumma_caliphal_map_justice_is_open').IsShown(OummaMapRead(Area))"
+}
+
+macro = {
+	definition = "OummaMapOfficeArea(Area)"
+	replace_with = "OummaMapOfficeGui('oumma_caliphal_map_command_jurisdiction', 'oumma_caliphal_map_justice_jurisdiction').IsShown(OummaMapRead(Area))"
+}
+
+macro = {
+	definition = "OummaMapHasIncumbent(Area)"
+	replace_with = "And(OummaMapCurrentOffice(Area).IsValid, OummaMapCurrentOffice(Area).HasHolder)"
+}
+
+macro = {
+	definition = "OummaMapShowCommandPortrait(Area)"
+	replace_with = "GetScriptedGui('oumma_caliphal_map_command_portrait').IsShown(OummaMapRead(Area))"
+}

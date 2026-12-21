@@ -9,9 +9,20 @@ oumma_caliphal_open_office_effect = {
 }
 
 oumma_caliphal_close_office_effect = {
+	oumma_caliphal_clear_pending_player_office_effect = { OFFICE = $OFFICE$ }
 	remove_variable = oumma_caliphal_$OFFICE$_open_era
 	set_variable = { name = oumma_caliphal_$OFFICE$_closed_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
 	var:oumma_caliphal_$OFFICE$_title ?= { oumma_caliphal_remove_office_holder_effect = yes }
+}
+
+# A player who opened a seat from the atlas may choose when to appoint.
+# The request belongs to this charter era and expires when its seat is closed
+# or a successful appointment is made.
+oumma_caliphal_clear_pending_player_office_effect = {
+	if = {
+		limit = { has_variable = oumma_caliphal_$OFFICE$_pending_player_era }
+		remove_variable = oumma_caliphal_$OFFICE$_pending_player_era
+	}
 }
 
 # Actual office title scope. The holder loses this title alone.
@@ -95,6 +106,9 @@ oumma_caliphal_grant_office_effect = {
 			resolve_title_and_vassal_change = scope:oumma_office_transaction
 			if = {
 				limit = { holder ?= { this = scope:oumma_office_nominee } }
+				scope:oumma_office_area = {
+					oumma_caliphal_clear_pending_player_office_effect = { OFFICE = $OFFICE$ }
+				}
 				if = {
 					limit = { NOT = { has_title_law = oumma_caliphal_office_succession_law } }
 					add_title_law = oumma_caliphal_office_succession_law
@@ -136,6 +150,14 @@ oumma_caliphal_fill_office_effect = {
 		limit = {
 			oumma_caliphal_office_is_open_trigger = { OFFICE = $OFFICE$ }
 			$VALID$ = no
+			NOT = {
+				has_variable = oumma_caliphal_$OFFICE$_pending_player_era
+				var:oumma_caliphal_$OFFICE$_pending_player_era = title:h_dar_al_islam.var:oumma_dar_charter_era
+				OR = {
+					holder ?= { is_ai = no }
+					title:h_dar_al_islam.holder ?= { is_ai = no }
+				}
+			}
 		}
 		var:oumma_caliphal_$OFFICE$_title ?= { oumma_caliphal_remove_office_holder_effect = yes }
 		save_scope_as = oumma_candidate_area

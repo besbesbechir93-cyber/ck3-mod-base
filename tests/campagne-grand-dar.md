@@ -92,11 +92,20 @@ Après le vote sur **Justice et cultes**, attendre deux ans. Une partie qui a va
 
 À partir de la deuxième réforme pour le commandement et de la troisième pour les cadis, suivre un siège ducal au Diyar Rabia, un siège royal en Jazira, un siège impérial en Perse et le siège central. Inspecter le vrai titre, son blason, son détenteur et sa loi **Nomination aux charges du Dar**. Le siège central a un rang technique impérial sous l’hégémon. Les titres civils restent la carte de référence.
 
-- Sous un hégémon IA, suivre les ouvertures de sièges et les traces `caliphal_military_commander_appointed` et `caliphal_justice_qadi_appointed`. Avant la carte, les décisions et interactions joueur visent le ressort du titre principal du gouverneur.
+- Sous un hégémon IA, suivre les ouvertures de sièges et les traces `caliphal_military_commander_appointed` et `caliphal_justice_qadi_appointed`. Les Cartes du Dar permettent de vérifier les titulaires de chaque ressort, y compris les titres secondaires d’un même gouverneur.
 - Vérifier les états fermé, vacant et pourvu. Au décès d’un officier, contrôler le résultat de l’élection par nomination. Si le successeur est incompatible, vérifier la vacance et la nouvelle nomination au bilan. Recharger avant et après le transfert.
 - Donner, si le vivier le permet, deux titres de commandement ducaux au même personnage dans un royaume. Retirer l’un des deux et vérifier le titulaire du second. Tester le refus d’un troisième, d’un autre royaume ou d’un siège de cadi simultané.
 - Après chaque transfert, comparer titres territoriaux, lois, terres, domaine, baux, liens de vassalité et portrait des gouverneurs. L’officier doit relever du Grand Dar et son titre d’office ne doit emporter aucune terre. Vérifier aussi les patrouilles et les dossiers de justice des ressorts encore couverts.
 - Vérifier la migration d’une charge déjà occupée avant cette tranche. Fermer ensuite un siège, puis vérifier que les bilans ne le rouvrent pas. Après une dissolution du Dar, constater la fin des titres détenus.
+
+## Cartes du Dar
+
+**Dans les deux campagnes observateur**, ouvrir **Cartes du Dar**, au-dessus des boutons de carte. Passer par Civil, Commandement et Justice et cultes après leurs réformes respectives. Examiner chaque échelon jusqu’au Dar et zoomer pour voir les comtés. Vérifier que les noms, les blasons et les portraits suivent les vrais titres après une nomination de l’IA et une succession.
+
+- Si un officier obtient deux commandements ducaux dans un même royaume, il doit avoir un portrait sur un seul des repères. Les deux blasons doivent ouvrir chacun leur ressort. À la perte d’un commandement, le portrait doit rester sur le repère de l’autre.
+- Dans la fiche d’un comté du Diyar Rabia, contrôler le gouverneur et les charges relevant de son duché de droit. Vérifier les états occupé, vacant et fermé au fil de la campagne.
+- En mode observation, les cartes permettent de consulter les décisions de l’IA. Pour vérifier les clics de gestion, prendre brièvement le rôle de l’hégémon ou du titulaire du ressort lors d’un contrôle en partie. Ouvrir un siège fermé, vérifier qu’il reste vacant, choisir un candidat, puis fermer le siège en confirmant. Répéter avec un titre secondaire. Vérifier qu’un vassal sans autorité sur ce ressort peut le consulter et que la fermeture conserve les autres charges.
+- Vérifier le retour au mode de carte précédent en fermant les Cartes du Dar. Contrôler aussi les repères à deux niveaux de zoom distincts et les deux cadres dans la fiche du comté.
 
 ## Références de moteur
 
