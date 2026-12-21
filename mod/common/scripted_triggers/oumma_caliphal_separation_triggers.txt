@@ -1,0 +1,73 @@
+﻿# Character scope: current hegemon.
+oumma_caliphal_separation_can_be_ratified_trigger = {
+	oumma_caliphal_localities_sponsor_trigger = yes
+	title:h_dar_al_islam = {
+		has_variable = oumma_caliphal_localities_pilot_reform_completed
+		has_variable = oumma_caliphal_separation_preparation_started
+		NOR = {
+			has_variable = oumma_caliphal_separation_preparation_term
+			has_variable = oumma_caliphal_separation_ratified
+		}
+	}
+}
+
+# Character scope: the current civil authority in the Grand Dar.
+oumma_caliphal_administrative_ruler_in_dar_trigger = {
+	has_government = administrative_government
+	OR = {
+		has_title = title:h_dar_al_islam
+		top_liege = title:h_dar_al_islam.holder
+	}
+}
+
+oumma_caliphal_separation_active_trigger = {
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+	title:h_dar_al_islam.holder ?= { oumma_caliphal_localities_sponsor_trigger = yes }
+}
+
+# Title scope. Jurisdictions are the territorial titles of the civil map.
+oumma_caliphal_command_jurisdiction_trigger = {
+	tier >= tier_duchy
+	is_landless_type_title = no
+	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	any_de_jure_county = {
+		holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	}
+}
+
+# Character scope. A commander can hold only one office, and landed civil
+# authorities cannot take military office alongside their governorship.
+oumma_caliphal_command_candidate_trigger = {
+	is_alive = yes
+	is_capable_adult = yes
+	is_imprisoned = no
+	is_landed = no
+	martial >= 10
+	is_knight_permitted = $PATRON$
+}
+
+# Title scope. Both links must point at each other in the current reign of
+# the title (the charter era changes only on a new foundation).
+oumma_caliphal_has_valid_command_trigger = {
+	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	has_variable = oumma_caliphal_command_era
+	var:oumma_caliphal_command_era = title:h_dar_al_islam.var:oumma_dar_charter_era
+	var:oumma_caliphal_command_holder ?= {
+		oumma_caliphal_command_candidate_trigger = { PATRON = prev.holder }
+		is_courtier_of = prev.holder
+		has_variable = oumma_caliphal_command_title
+		var:oumma_caliphal_command_title = prev
+	}
+}
+
+# County scope. A complete military chain supports the local command once.
+oumma_caliphal_county_has_command_support_trigger = {
+	title:h_dar_al_islam = { oumma_caliphal_has_valid_command_trigger = yes }
+	de_jure_liege.de_jure_liege ?= {
+		oumma_caliphal_has_valid_command_trigger = yes
+		de_jure_liege ?= {
+			de_jure_liege = title:h_dar_al_islam
+			oumma_caliphal_has_valid_command_trigger = yes
+		}
+	}
+}

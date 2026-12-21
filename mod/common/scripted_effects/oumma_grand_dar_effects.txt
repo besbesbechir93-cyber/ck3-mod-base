@@ -36,6 +36,9 @@ oumma_dar_clear_realm_effect = {
 		remove_variable = oumma_caliphal_localities_pilot_started
 		remove_variable = oumma_caliphal_localities_pilot_minimum_term
 		remove_variable = oumma_caliphal_localities_pilot_reform_completed
+		remove_variable = oumma_caliphal_separation_preparation_started
+		remove_variable = oumma_caliphal_separation_preparation_term
+		remove_variable = oumma_caliphal_separation_ratified
 		remove_variable = oumma_dar_realm_established
 		remove_variable = oumma_dar_proclaimed
 		remove_variable = oumma_dar_core_fractured
@@ -53,6 +56,7 @@ oumma_dar_clear_realm_effect = {
 # a minimum number of foreign allies to keep the title.
 oumma_dar_yearly_realm_effect = {
 	oumma_caliphal_localities_review_pilot_effect = yes
+	oumma_caliphal_review_separation_effect = yes
 	title:h_dar_al_islam = {
 		if = {
 			limit = {

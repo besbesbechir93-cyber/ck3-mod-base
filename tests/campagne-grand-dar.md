@@ -58,10 +58,21 @@ Contrôler sur un château, une ville et un temple que chacun porte une inscript
 
 Quatre ans après la première inscription, si tous les comtés du Diyar Rabia relèvent encore du Dar et qu’au moins la moitié de leurs chefs-lieux sont inscrits et classés, l’hégémon peut consulter à nouveau les maisons. La Cité impériale est facultative pour ce vote. Relever `caliphal_localities_pilot_review_opened`, puis `caliphal_localities_pilot_reform_ratified` si le résultat atteint 60 %. Une succession pendant le vote impose une nouvelle consultation. Après ratification, vérifier que le nouveau titulaire retrouve le bilan validé et que le vote ne revient pas. Le duché témoin conserve les règles de l’Administratif normal.
 
+## Deuxième réforme — civil et commandement
+
+Après le bilan validé des Localités, laisser passer trois ans. Un règne issu d’une version antérieure commence ce délai au premier bilan annuel éligible. Dans les deux campagnes, relever `caliphal_separation_consultation_opened`, puis `caliphal_separation_ratified` si au moins 60 % des maisons consultées soutiennent la proposition. Une succession interrompt le vote en cours. Si le vote a déjà abouti, vérifier que le nouveau titulaire administratif conserve la réforme. Sous **Décisions historiques**, la réforme reste fermée.
+
+- **Civil.** Suivre un comté administrativement gouverné, en paix, dont le titulaire a 8 en intendance ou plus. Au bilan annuel, le comté gagne 2 points de progression de prospérité et reçoit le marqueur **Administration civile du Dar**. Vérifier dans le Diyar Rabia la trace `caliphal_civil_county_reviewed`. Le titre territorial et sa succession relèvent toujours de CK3.
+- **Militaire.** Relever une trace `caliphal_military_commander_appointed` pour l’hégémonie, un empire, un royaume et un duché lorsque les titres sont occupés et admissibles. Contrôler qu’aucun comté n’a de poste militaire, que les officiers ont 10 en martial ou plus et que chacun tient un seul office. La décision **Pourvoir mes commandements vacants** permet le même recrutement du côté joueur. L’IA pourvoit les vacances à la ratification puis aux bilans annuels.
+- **Patrouilles.** Dans un comté administratif sous 80 de contrôle, observer le gain de 2 points si le duché a un commandant. Si les commandants du royaume, de l’empire et du Dar complètent la chaîne de droit, le gain passe à 3. La trace du duché témoin est `caliphal_military_patrols`. Une vacance du commandement ducal suspend la patrouille.
+- **Incompatibilité et succession.** Suivre un officier qui meurt, reçoit une terre ou quitte sa cour. Le décès et l’acquisition de terres libèrent la charge. Le départ de la cour est contrôlé avant le bilan suivant. Vérifier que les patrouilles reprennent après le remplacement, et qu’un officier encore admissible garde sa charge lors d’une succession administrative. Si un comté quitte le Dar, il cesse de recevoir les bilans.
+- **Équilibre.** Sur plusieurs bilans, comparer les comtés couverts et les vacances. Relever combien de chaînes complètes existent et si le gain rend le contrôle trop facile à rétablir après une guerre. Les deux campagnes utilisent les mêmes seuils de compétence et les mêmes effets annuels.
+
 ## Références de moteur
 
 - Florin `common/scripted_effects/00_interaction_effects.txt` et `common/character_interactions/00_character_interactions.txt` : préparation, changement et résolution d’une vassalisation.
 - Florin `common/on_action/title_on_actions.txt` : `on_title_gain`, transfert par héritage ou conquête et ancien titulaire.
 - Florin `common/subject_contracts/contracts/special_contracts.txt` et groupes : conditions des droits de révocation et de religion.
 - Florin `common/buildings/holding_buildings`, `common/districts/regular_districts.txt` et `common/on_action/province_on_actions.txt` fournissent les chaînes de bâtiments, le Quartier administratif et la notification de bâtiment terminé sur la province.
+- Florin `common/on_action/title_on_actions.txt` et `common/on_action/death.txt` documentent les racines des deux notifications utilisées pour libérer les offices. Le recrutement reprend l’itérateur `ordered_courtier` et les effets de comté de CK3 appliquent la prospérité et le contrôle.
 - Cartographie vérifiable par `python tools/gen/grand_dar_regions.py <dossier game Florin> --check`.

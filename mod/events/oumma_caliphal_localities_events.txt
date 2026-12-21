@@ -3,7 +3,15 @@
 oumma_caliphal_localities.0001 = {
 	type = character_event
 	title = oumma_caliphal_localities.0001.t
-	desc = oumma_caliphal_localities.0001.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_pilot_reform_completed } }
+				desc = oumma_caliphal_separation_ballot_desc
+			}
+			desc = oumma_caliphal_localities.0001.desc
+		}
+	}
 	theme = realm
 	trigger = { oumma_caliphal_localities_can_vote_trigger = yes }
 	immediate = {
@@ -32,6 +40,11 @@ oumma_caliphal_localities.0001 = {
 				opinion = { target = title:h_dar_al_islam.holder value >= 40 }
 			}
 			modifier = { add = 20 has_trait = diligent }
+			modifier = {
+				add = 20
+				has_trait = just
+				title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_pilot_reform_completed }
+			}
 			modifier = { factor = 0.25 has_relation_rival = title:h_dar_al_islam.holder }
 		}
 	}
@@ -54,6 +67,11 @@ oumma_caliphal_localities.0001 = {
 				opinion = { target = title:h_dar_al_islam.holder value <= -25 }
 			}
 			modifier = { add = 20 has_trait = stubborn }
+			modifier = {
+				add = 25
+				has_trait = ambitious
+				title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_pilot_reform_completed }
+			}
 		}
 	}
 	option = {
