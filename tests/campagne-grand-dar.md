@@ -29,6 +29,18 @@ Commencer une partie neuve dans le mod principal sous **Accords négociés**, av
 - Une succession avant la ratification clôt le vote de l’ancien souverain. Un mandat déjà ratifié reste acquis au titre. La destruction du titre efface le mandat pour la prochaine fondation.
 - Les traces `caliphal_localities_consultation_opened`, `caliphal_localities_ballot_support`, `caliphal_localities_ballot_opposition` et `caliphal_localities_consultation_closed` documentent les essais. Une condition jamais rencontrée reste à tester. Sous **Décisions historiques**, la consultation reste fermée.
 
+## Duché témoin des localités
+
+Le Diyar Rabia comprend Mossoul. L’histoire vanilla du comté fournit les trois cas visés avec le château de Mossoul (4840), la ville d’Aïn al-Qayyara (4836) et la possession religieuse d’Al-Hadr (4837).
+
+Avec le **Journal de test**, un mandat des localités ratifié et tous les comtés de droit du duché dans le Dar, l’IA peut prendre **Inventorier le duché témoin des localités**. Le relevé est prévu dans les deux campagnes observateur. Il est encadré par les événements `caliphal_localities_pilot_inventory_started` et `caliphal_localities_pilot_inventory_completed`. Il indique les types de possessions, les bâtiments construits et les quartiers ordinaires que le moteur expose, les détenteurs et leurs gouvernements, les baux et deux protections contractuelles du Dar. Le seul état durable écrit par la décision marque l’inventaire comme effectué sur le titre du Dar.
+
+### Conservation à vérifier avant une conversion native
+
+- Le passage tribal vanilla par `holding_convert_tribal_keeping_buildings_effect` conserve un total de niveaux et génère des bâtiments après le changement de type. Ce parcours ne fournit pas de copie à l’identique des quartiers et bâtiments.
+- La ville et le temple sont reconnus par leurs types explicites dans `holding_is_city` et `holding_is_church`. `barony_is_valid_for_monastic_order_lease_trigger` demande précisément un temple vanilla. La liste des possessions valides dépend aussi du gouvernement.
+- Pour une conversion future, comparer chaque baronnie avant et après. Vérifier la liste et les niveaux de ses constructions, les quartiers, les chantiers, le détenteur et son gouvernement, le locataire et le bail, les clauses et la succession. Vérifier une ville républicaine et un temple avec un bail effectif. La conversion reste inactive tant que ces cas ne sont pas préservés.
+
 ## Références de moteur
 
 - Florin `common/scripted_effects/00_interaction_effects.txt` et `common/character_interactions/00_character_interactions.txt` : préparation, changement et résolution d’une vassalisation.

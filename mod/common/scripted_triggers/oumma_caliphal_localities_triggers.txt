@@ -52,3 +52,13 @@ oumma_caliphal_localities_current_ballot_trigger = {
 		var:oumma_caliphal_localities_revision = scope:oumma_caliphal_ballot_revision
 	}
 }
+
+# Character scope. The inventory is an opt-in observer diagnostic.
+oumma_caliphal_localities_can_audit_pilot_trigger = {
+	oumma_test_log_on_trigger = yes
+	oumma_caliphal_localities_sponsor_trigger = yes
+	title:h_dar_al_islam = {
+		has_variable = oumma_caliphal_localities_mandated
+		NOT = { has_variable = oumma_caliphal_localities_pilot_audited }
+	}
+}

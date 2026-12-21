@@ -47,7 +47,7 @@ Sortie : parcours complet depuis un émir/calife/sultan jusqu'à Dar, maintien e
 ### Administration califale — déploiement dans le mod principal
 
 - Mandat des localités : entrée, vote par maison, seuil de 60 %, état sur la couronne et traces observateur implémentés. Vérification CK3 à exécuter par Bechir. Voir [les cas du mandat](tests/campagne-grand-dar.md#mandat-des-localités).
-- Localités : vérifier la conservation des districts, des bâtiments et des droits lors d’un changement de type. Prouver que l’Administratif et les maires concernés peuvent exploiter le nouveau type. Ensuite livrer le duché témoin et les cinq niveaux.
+- Localités : inventaire en lecture seule du Diyar Rabia intégré. Conversion native en attente pour préserver les bâtiments et les droits attachés aux types d’origine. Voir [le pilote](tests/campagne-grand-dar.md#duché-témoin-des-localités). Ensuite livrer le premier passage de type qualifié et les cinq niveaux.
 - Carrières : civil au comté, commandement au duché, puis Justice et cultes au duché. Livrer les 21 missions par lots, les nominations au mérite et les intrigues raccordées aux dossiers réels.
 - Ratification : intégrer les bilans, la succession, la suspension, la régression et le rétablissement. Vérifier les deux profils observateur sur la même installation principale.
 

@@ -72,3 +72,30 @@ oumma_caliphal_mandate_localities_decision = {
 	ai_potential = { oumma_caliphal_localities_can_consider_mandate_trigger = yes }
 	ai_will_do = { base = 100 }
 }
+
+oumma_caliphal_audit_localities_pilot_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
+	decision_group_type = oumma
+	sort_order = 93
+	ai_check_interval = 3
+
+	is_shown = { oumma_caliphal_localities_can_audit_pilot_trigger = yes }
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_caliphal_localities_pilot_realm_tt
+			title:d_diyarrabia = {
+				any_de_jure_county = { }
+				any_de_jure_county = {
+					count = all
+					holder ?= { top_liege = root }
+				}
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = oumma_caliphal_localities_pilot_audit_tt
+		hidden_effect = { oumma_caliphal_localities_audit_pilot_effect = yes }
+	}
+	ai_potential = { oumma_caliphal_localities_can_audit_pilot_trigger = yes }
+	ai_will_do = { base = 100 }
+}
