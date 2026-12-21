@@ -1,0 +1,98 @@
+﻿# Province scope. Registration and size are independent of native holding type.
+oumma_caliphal_locality_set_rank_effect = {
+	if = {
+		limit = { NOT = { has_province_modifier = $RANK$ } }
+		remove_province_modifier = oumma_dar_locality_village_modifier
+		remove_province_modifier = oumma_dar_locality_town_modifier
+		remove_province_modifier = oumma_dar_locality_medina_modifier
+		remove_province_modifier = oumma_dar_locality_great_medina_modifier
+		add_province_modifier = { modifier = $RANK$ }
+	}
+}
+
+# Province scope. Tier V is a permanent charter. Ordinary ranks follow the
+# main holding chain, including buildings restored or downgraded by CK3.
+oumma_caliphal_locality_refresh_rank_effect = {
+	if = {
+		limit = {
+			has_holding = yes
+			has_province_modifier = oumma_dar_locality_registration_modifier
+			NOT = { has_province_modifier = oumma_dar_locality_imperial_city_modifier }
+		}
+		if = {
+			limit = {
+				oumma_caliphal_locality_native_level_trigger = {
+					CASTLE = castle_04
+					CITY = city_04
+					TEMPLE = temple_04
+					CITADEL = temple_citadel_04
+				}
+			}
+			oumma_caliphal_locality_set_rank_effect = { RANK = oumma_dar_locality_great_medina_modifier }
+		}
+		else_if = {
+			limit = {
+				oumma_caliphal_locality_native_level_trigger = {
+					CASTLE = castle_03
+					CITY = city_03
+					TEMPLE = temple_03
+					CITADEL = temple_citadel_03
+				}
+			}
+			oumma_caliphal_locality_set_rank_effect = { RANK = oumma_dar_locality_medina_modifier }
+		}
+		else_if = {
+			limit = {
+				oumma_caliphal_locality_native_level_trigger = {
+					CASTLE = castle_02
+					CITY = city_02
+					TEMPLE = temple_02
+					CITADEL = temple_citadel_02
+				}
+			}
+			oumma_caliphal_locality_set_rank_effect = { RANK = oumma_dar_locality_town_modifier }
+		}
+		else = {
+			oumma_caliphal_locality_set_rank_effect = { RANK = oumma_dar_locality_village_modifier }
+		}
+	}
+}
+
+# Character scope: the hegemon, after registration or on the yearly review.
+oumma_caliphal_localities_start_pilot_clock_effect = {
+	if = {
+		limit = {
+			title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_localities_pilot_started } }
+			title:d_diyarrabia = {
+				any_de_jure_county = {
+					any_county_province = {
+						has_holding = yes
+						has_province_modifier = oumma_dar_locality_registration_modifier
+					}
+				}
+			}
+		}
+		title:h_dar_al_islam = {
+			set_variable = oumma_caliphal_localities_pilot_started
+			set_variable = { name = oumma_caliphal_localities_pilot_minimum_term years = 4 }
+		}
+	}
+}
+
+# The review also migrates provinces registered in earlier versions.
+oumma_caliphal_localities_review_pilot_effect = {
+	if = {
+		limit = {
+			oumma_caliphal_localities_has_mandate_trigger = yes
+			oumma_caliphal_localities_pilot_in_dar_trigger = yes
+		}
+		title:d_diyarrabia = {
+			every_de_jure_county = {
+				every_county_province = {
+					oumma_caliphal_locality_refresh_rank_effect = yes
+				}
+			}
+		}
+		oumma_caliphal_localities_start_pilot_clock_effect = yes
+	}
+}

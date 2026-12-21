@@ -1,0 +1,9 @@
+﻿# Vanilla root is the province where the building was completed.
+on_building_completed = {
+	on_actions = { oumma_caliphal_locality_building_completed }
+}
+
+oumma_caliphal_locality_building_completed = {
+	trigger = { has_province_modifier = oumma_dar_locality_registration_modifier }
+	effect = { oumma_caliphal_locality_refresh_rank_effect = yes }
+}

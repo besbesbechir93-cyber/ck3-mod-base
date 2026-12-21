@@ -92,6 +92,7 @@ oumma_caliphal_localities_register_pilot_effect = {
 				every_county_province = {
 					limit = { oumma_caliphal_locality_pending_registration_trigger = yes }
 					add_province_modifier = { modifier = oumma_dar_locality_registration_modifier }
+					oumma_caliphal_locality_refresh_rank_effect = yes
 					if = {
 						limit = {
 							oumma_test_log_on_trigger = yes
@@ -105,6 +106,7 @@ oumma_caliphal_localities_register_pilot_effect = {
 				}
 			}
 		}
+		oumma_caliphal_localities_start_pilot_clock_effect = yes
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
 			debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_pilot_registration_after"

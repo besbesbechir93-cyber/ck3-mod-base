@@ -44,9 +44,24 @@ Une fois le mandat ratifié, si tous les comtés de droit du Diyar Rabia relève
 - Compter une trace `caliphal_localities_pilot_locality_registered` par nouvelle inscription et une trace `caliphal_localities_pilot_registration_completed` quand toutes les possessions sont inscrites. `caliphal_localities_pilot_registration_incomplete` signale qu’il reste une possession à inscrire.
 - Vérifier une ville républicaine et un temple avec un bail effectif. Si une partie ne présente aucun bail effectif, la conservation d’un bail reste à observer. Suivre ensuite une succession et le maintien du statut sur la baronnie.
 
+### Cinq paliers et bilan de la première réforme
+
+Les deux campagnes suivent les mêmes seuils. À l’inscription, une possession bâtie du Diyar Rabia reçoit le rang de son bâtiment principal. Un bâtiment terminé met le rang à jour, et le bilan annuel rattrape les décalages, y compris sur les possessions inscrites avant cette mise à jour.
+
+1. **Village** au niveau I.
+2. **Bourg** au niveau II.
+3. **Médina** au niveau III.
+4. **Grande médina** au niveau IV.
+5. **Cité impériale** après la décision de 500 or, réservée à la capitale administrative de l’hégémon ou d’un empereur vassal dans le duché. Il faut une grande médina avec un Quartier administratif. Vérifier la trace `caliphal_localities_imperial_city_established`, le débit d’or et le maintien de la charte après un déménagement de la cour. L’IA peut prendre cette décision en temps de paix.
+
+Contrôler sur un château, une ville et un temple que chacun porte une inscription et un seul palier. Suivre au moins un changement de palier et vérifier le maintien du type natif, des bâtiments, du détenteur et du bail. Comparer aussi l’évolution d’une localité de niveau IV hors du duché pour vérifier le périmètre.
+
+Quatre ans après la première inscription, si tous les comtés du Diyar Rabia relèvent encore du Dar et qu’au moins la moitié de leurs chefs-lieux sont inscrits et classés, l’hégémon peut consulter à nouveau les maisons. La Cité impériale est facultative pour ce vote. Relever `caliphal_localities_pilot_review_opened`, puis `caliphal_localities_pilot_reform_ratified` si le résultat atteint 60 %. Une succession pendant le vote impose une nouvelle consultation. Après ratification, vérifier que le nouveau titulaire retrouve le bilan validé et que le vote ne revient pas. Le duché témoin conserve les règles de l’Administratif normal.
+
 ## Références de moteur
 
 - Florin `common/scripted_effects/00_interaction_effects.txt` et `common/character_interactions/00_character_interactions.txt` : préparation, changement et résolution d’une vassalisation.
 - Florin `common/on_action/title_on_actions.txt` : `on_title_gain`, transfert par héritage ou conquête et ancien titulaire.
 - Florin `common/subject_contracts/contracts/special_contracts.txt` et groupes : conditions des droits de révocation et de religion.
+- Florin `common/buildings/holding_buildings`, `common/districts/regular_districts.txt` et `common/on_action/province_on_actions.txt` fournissent les chaînes de bâtiments, le Quartier administratif et la notification de bâtiment terminé sur la province.
 - Cartographie vérifiable par `python tools/gen/grand_dar_regions.py <dossier game Florin> --check`.
