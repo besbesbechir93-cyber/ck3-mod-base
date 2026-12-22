@@ -11,7 +11,7 @@ oumma_caliphal_service_government = {
 		landless_playable = yes
 		legitimacy = yes
 		state_faith = yes
-		use_as_base_on_landed = no
+		use_as_base_on_landed = yes
 		use_as_base_on_rank_up = no
 		allow_as_base_for_baronies = no
 		inherit_from_dynastic_government = no
@@ -40,7 +40,12 @@ oumma_caliphal_service_government = {
 	title_maa_setup = main_tier_and_top_liege
 
 	fallback = 0
-	can_get_government = { oumma_caliphal_in_service_trigger = yes }
+	# Read while a new governor is still landing, before any family or liege is set.
+	# The yearly check sends home whoever does not serve the Dar.
+	can_get_government = {
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		NOT = { has_title = title:h_dar_al_islam }
+	}
 	currency_levels_cap = { merit = 7 }
 
 	primary_holding = castle_holding

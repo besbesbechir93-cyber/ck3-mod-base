@@ -365,7 +365,7 @@ oumma_caliph_legitimacy_yearly_change = {
 		add = 1
 	}
 	else_if = {
-		limit = { legitimacy_level <= 1 }
+		limit = { government_allows = legitimacy legitimacy_level <= 1 }
 		add = -1
 	}
 	add = -1

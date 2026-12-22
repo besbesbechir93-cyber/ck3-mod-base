@@ -25,6 +25,7 @@ GENERATORS = [
     "tools/gen/v06/gen_v06_d.py",
     "tools/gen/v07/gen_v07.py",
     "tools/gen/v07/gen_holdings.py",
+    "tools/gen/v07/gen_governments.py",
     "tools/gen/v08/gen_rules.py",
     "tools/gen/v08/gen_selftest.py",
     "tools/gen/v08/gen_v08.py",

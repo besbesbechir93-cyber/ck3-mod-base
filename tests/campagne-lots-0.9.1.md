@@ -36,6 +36,8 @@ Avec une région du socle, puis deux, puis trois, chaque réforme s'ouvre au seu
 | Laisser passer un bilan sans rien faire | Le mérite de l'ijâza n'est pas versé une seconde fois | |
 | Jouer un gouverneur au moment de la séparation | Au bilan suivant, il passe au « Service du Dar », garde ses titres, ses lois, son domaine et son influence, et reçoit 1000, 2000, 5500 ou 12000 de mérite selon son rang, dans la limite de son plafond | `caliphal_service_merit_active` à partir du royaume |
 | Avec ce gouverneur, briguer un poste et soutenir un candidat | Les candidatures par influence restent ouvertes, le mérite apparaît dans le score. L'emprunt de troupes n'est plus proposé | |
+| Avant puis après la quatrième réforme, nommer une personne sans terre à un gouvernorat tenu par un gouverneur, puis par l'hégémon | Elle devient gouverneur administratif ou au Service du Dar, jamais féodale | |
+| Même période, ouvrir la liste des candidats d'un titre de l'hégémon | Les gouverneurs et officiers du Service du Dar y figurent | |
 | Ce gouverneur hérite de la couronne du Dar | Il quitte le service puis retrouve le gouvernement de l'hégémon | |
 | Révoquer le dernier office d'un personnage | S'il reste souverain sans terre du Dar, il reprend le gouvernement administratif | |
 | Confier une mission à un commandant, à un cadi et à un gouverneur | La liste ne montre que les comtés en difficulté du ressort, envoi impossible sans choix. Le comté choisi et l'objectif sont visibles dans l'atlas | `caliphal_mission_given` |

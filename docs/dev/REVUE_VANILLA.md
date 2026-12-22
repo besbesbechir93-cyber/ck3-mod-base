@@ -57,5 +57,7 @@ Le versement est unique : seule la différence avec le diplôme précédent est 
 - L'hégémon garde l'influence seule, comme l'empereur vanilla qui distribue le mérite. Sa fenêtre d'administration ne change pas.
 - Un gouverneur garde les candidatures par influence. Son mérite ajoute cinq points par niveau à son score de nomination, règle vanilla. Il démarre avec le mérite vanilla de son rang.
 - Un gouverneur au mérite ne peut plus emprunter les troupes de titre de l'hégémon ou d'un allié : ces interactions vanilla refusent le mérite. C'est cohérent avec la perte du commandement.
+- Un faqih qui est aussi faris atteint le rang 7 : les deux diplômes s'additionnent.
+- `mod/common/governments/00_government_types.txt` est une copie vanilla avec une ligne ajoutée. Un autre mod qui remplace ce fichier entre en conflit avec le nôtre.
 - Le drapeau `government_has_merit` n'est pas posé : il ferme les candidatures par influence, retire des lois de succession et change le conseil.
 - Un siège de royaume ou d'empire reste libre d'accès si aucun officier n'est promouvable.
