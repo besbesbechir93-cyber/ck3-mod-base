@@ -33,6 +33,8 @@
 				oumma_caliphal_grant_office_effect = {
 					OFFICE = command
 					NOMINEE = scope:recipient
+					REASON = flag:direct_choice
+					AUTHORITY = scope:actor
 					TRACE = "OUMMA|v=0.9.0|event=caliphal_military_commander_appointed"
 				}
 			}
@@ -76,6 +78,8 @@ oumma_caliphal_appoint_justice_interaction = {
 				oumma_caliphal_grant_office_effect = {
 					OFFICE = justice
 					NOMINEE = scope:recipient
+					REASON = flag:direct_choice
+					AUTHORITY = scope:actor
 					TRACE = "OUMMA|v=0.9.0|event=caliphal_justice_qadi_appointed"
 				}
 			}

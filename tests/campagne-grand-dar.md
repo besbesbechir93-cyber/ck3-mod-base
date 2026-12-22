@@ -107,6 +107,16 @@ Après le vote sur **Justice et cultes**, attendre deux ans. Une partie qui a va
 - En mode observation, les cartes permettent de consulter les décisions de l’IA. Pour vérifier les clics de gestion, prendre brièvement le rôle de l’hégémon ou du titulaire du ressort lors d’un contrôle en partie. Ouvrir un siège fermé, vérifier qu’il reste vacant, choisir un candidat, puis fermer le siège en confirmant. Répéter avec un titre secondaire. Vérifier qu’un vassal sans autorité sur ce ressort peut le consulter et que la fermeture conserve les autres charges.
 - Vérifier le retour au mode de carte précédent en fermant les Cartes du Dar. Contrôler aussi les repères à deux niveaux de zoom distincts et les deux cadres dans la fiche du comté.
 
+## Historique des charges
+
+**Dans les deux campagnes observateur**, sélectionner un ressort dans **Cartes du Dar**, puis ouvrir **Historique des charges**. Comparer le jour, l’autorité, le motif et les titulaires avec les changements vus sur la carte.
+
+- En Commandement et en Justice et cultes, relever une nomination automatique près de la ratification. Distinguer reconduction, sélection à la cour du ressort et choix parmi les vassaux directs du Dar. Comparer avec les traces de nomination si le Journal de test est activé.
+- Pour un titulaire de deux commandements, suivre chaque ressort séparément. En cas de contrôle manuel, remplacer le titulaire d’une charge pourvue et vérifier qu’une seule entrée affiche les deux titulaires et le signataire.
+- Après la perte d’éligibilité ou la fermeture d’une charge pourvue, contrôler le motif de destitution. Fermer un siège vacant ne doit pas créer de destitution. Un décès sans successeur admissible doit apparaître comme une vacance. Une succession effective doit fournir les deux titulaires.
+- Dans le Civil, comparer le motif d’un transfert à l’historique natif du titre. Vérifier la mention du décideur non consigné lorsque CK3 ne le fournit pas.
+- Changer de filière et de ressort pour vérifier que les entrées ne se mélangent pas. Contrôler la reprise d’une partie et l’ordre du plus récent au plus ancien. Au-delà de dix entrées dans une même filière et un même ressort, seule la plus ancienne doit céder sa place à chaque changement.
+
 ## Panneau de l’administration califale
 
 Une fois la quatrième réforme ratifiée, ouvrir **Administration califale** depuis le bouton Gouvernement à droite. L’onglet **Filières du Dar** s’ouvre sur la couronne, son titulaire et les sièges centraux de commandement et de cadi. Comparer les titulaires et les états vacant ou fermé à ceux des Cartes du Dar.

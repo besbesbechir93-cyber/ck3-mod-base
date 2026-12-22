@@ -1,5 +1,5 @@
 ﻿# Validate actual titles after the native transfer is fully resolved.
-on_title_gain = { on_actions = { oumma_caliphal_office_transferred } }
+on_title_gain = { on_actions = { oumma_caliphal_office_transferred oumma_caliphal_record_native_transfer } }
 on_death = { on_actions = { oumma_caliphal_office_before_succession } }
 
 oumma_caliphal_office_transferred = {
@@ -24,7 +24,92 @@ oumma_caliphal_office_before_succession = {
 				has_variable = oumma_caliphal_territory
 				NOT = { oumma_caliphal_office_has_eligible_successor_trigger = yes }
 			}
-			oumma_caliphal_remove_office_holder_effect = yes
+			oumma_caliphal_remove_office_holder_effect = {
+				KIND = flag:oumma_history_kind_vacated
+				REASON = flag:no_eligible_successor
+				AUTHORITY = flag:oumma_history_authority_rules
+			}
+		}
+	}
+}
+
+# Native on_title_gain: root is the incoming holder. The outgoing holder and
+# type are documented by CK3. Direct Dar appointments are recorded in the grant
+# effect after resolution, so the native appointment hook skips those titles.
+oumma_caliphal_record_native_transfer = {
+	trigger = {
+		NOT = { scope:previous_holder ?= { this = root } }
+		OR = {
+			AND = {
+				scope:title ?= { has_variable = oumma_caliphal_territory }
+				scope:transfer_type != flag:appointment
+			}
+			AND = {
+				scope:title ?= {
+					is_landless_type_title = no
+					tier >= tier_county
+				}
+				oumma_caliphal_separation_active_trigger = yes
+				OR = {
+					oumma_caliphal_administrative_ruler_in_dar_trigger = yes
+					scope:previous_holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+				}
+			}
+		}
+	}
+	effect = {
+		save_temporary_scope_value_as = { name = oumma_history_native_outgoing value = flag:none }
+		scope:previous_holder ?= { save_temporary_scope_as = oumma_history_native_outgoing }
+		save_temporary_scope_value_as = { name = oumma_history_native_reason value = flag:other_transfer }
+		if = {
+			limit = { exists = scope:transfer_type }
+			save_temporary_scope_value_as = { name = oumma_history_native_reason value = scope:transfer_type }
+		}
+
+		save_temporary_scope_value_as = { name = oumma_history_native_kind value = flag:oumma_history_kind_transferred }
+		save_temporary_scope_value_as = { name = oumma_history_native_authority value = flag:oumma_history_authority_unknown }
+		if = {
+			limit = { scope:transfer_type = flag:revoked }
+			save_temporary_scope_value_as = { name = oumma_history_native_kind value = flag:oumma_history_kind_dismissed }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					scope:transfer_type = flag:inheritance
+					scope:transfer_type = flag:appointment_succession
+				}
+			}
+			save_temporary_scope_value_as = { name = oumma_history_native_kind value = flag:oumma_history_kind_succession }
+			save_temporary_scope_value_as = { name = oumma_history_native_authority value = flag:oumma_history_authority_succession }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					scope:transfer_type = flag:appointment
+					scope:transfer_type = flag:granted
+					scope:transfer_type = flag:created
+				}
+			}
+			save_temporary_scope_value_as = { name = oumma_history_native_kind value = flag:oumma_history_kind_appointed }
+			if = {
+				limit = { exists = scope:previous_holder }
+				save_temporary_scope_value_as = { name = oumma_history_native_kind value = flag:oumma_history_kind_replaced }
+			}
+		}
+
+		scope:title = {
+			if = {
+				limit = { has_variable = oumma_caliphal_territory }
+				if = {
+					limit = { var:oumma_caliphal_office_career = flag:command }
+					var:oumma_caliphal_territory ?= { oumma_caliphal_record_native_history_effect = { BRANCH = command } }
+				}
+				else_if = {
+					limit = { var:oumma_caliphal_office_career = flag:justice }
+					var:oumma_caliphal_territory ?= { oumma_caliphal_record_native_history_effect = { BRANCH = justice } }
+				}
+			}
+			else = { oumma_caliphal_record_native_history_effect = { BRANCH = civil } }
 		}
 	}
 }

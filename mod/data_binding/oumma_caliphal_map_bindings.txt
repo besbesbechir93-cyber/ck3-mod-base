@@ -92,3 +92,13 @@ macro = {
 	definition = "OummaMapShowCommandPortrait(Area)"
 	replace_with = "GetScriptedGui('oumma_caliphal_map_command_portrait').IsShown(OummaMapRead(Area))"
 }
+
+macro = {
+	definition = "OummaMapHistoryOpen"
+	replace_with = "GetVariableSystem.Exists('oumma_dar_atlas_history')"
+}
+
+macro = {
+	definition = "OummaMapHistoryField(Area, Slot, Field)"
+	replace_with = "Area.MakeScope.GetVariable(Concatenate(Concatenate('oumma_history_', GetVariableSystem.Get('oumma_dar_atlas_track')), Concatenate(Concatenate('_', Slot), Concatenate('_', Field))))"
+}

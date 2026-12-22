@@ -12,7 +12,13 @@ oumma_caliphal_close_office_effect = {
 	oumma_caliphal_clear_pending_player_office_effect = { OFFICE = $OFFICE$ }
 	remove_variable = oumma_caliphal_$OFFICE$_open_era
 	set_variable = { name = oumma_caliphal_$OFFICE$_closed_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
-	var:oumma_caliphal_$OFFICE$_title ?= { oumma_caliphal_remove_office_holder_effect = yes }
+	var:oumma_caliphal_$OFFICE$_title ?= {
+		oumma_caliphal_remove_office_holder_effect = {
+			KIND = flag:oumma_history_kind_dismissed
+			REASON = flag:seat_closed
+			AUTHORITY = $AUTHORITY$
+		}
+	}
 }
 
 # A player who opened a seat from the atlas may choose when to appoint.
@@ -30,7 +36,54 @@ oumma_caliphal_remove_office_holder_effect = {
 	if = {
 		limit = { exists = holder }
 		save_temporary_scope_as = oumma_office_to_vacate
-		holder = { destroy_title = scope:oumma_office_to_vacate }
+		holder = {
+			save_temporary_scope_as = oumma_history_removed_holder
+			destroy_title = scope:oumma_office_to_vacate
+		}
+		if = {
+			limit = { NOT = { holder ?= { this = scope:oumma_history_removed_holder } } }
+			if = {
+				limit = { var:oumma_caliphal_office_career = flag:command }
+				oumma_caliphal_record_office_removal_effect = { BRANCH = command KIND = $KIND$ REASON = $REASON$ AUTHORITY = $AUTHORITY$ }
+			}
+			else_if = {
+				limit = { var:oumma_caliphal_office_career = flag:justice }
+				oumma_caliphal_record_office_removal_effect = { BRANCH = justice KIND = $KIND$ REASON = $REASON$ AUTHORITY = $AUTHORITY$ }
+			}
+		}
+	}
+}
+
+# Applies the same removal as before while preserving the reason for the audit.
+oumma_caliphal_remove_invalid_officer_effect = {
+	save_temporary_scope_value_as = { name = oumma_history_removal_reason value = flag:ineligible }
+	if = {
+		limit = { NOT = { var:oumma_caliphal_territory ?= { oumma_caliphal_office_jurisdiction_trigger = yes } } }
+		save_temporary_scope_value_as = { name = oumma_history_removal_reason value = flag:jurisdiction_lost }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				AND = {
+					var:oumma_caliphal_office_career = flag:command
+					oumma_caliphal_separation_active_trigger = no
+				}
+				AND = {
+					var:oumma_caliphal_office_career = flag:justice
+					oumma_caliphal_justice_active_trigger = no
+				}
+			}
+		}
+		save_temporary_scope_value_as = { name = oumma_history_removal_reason value = flag:reform_inactive }
+	}
+	else_if = {
+		limit = { NOT = { has_title_law = oumma_caliphal_office_succession_law } }
+		save_temporary_scope_value_as = { name = oumma_history_removal_reason value = flag:law_invalid }
+	}
+	oumma_caliphal_remove_office_holder_effect = {
+		KIND = flag:oumma_history_kind_dismissed
+		REASON = scope:oumma_history_removal_reason
+		AUTHORITY = flag:oumma_history_authority_rules
 	}
 }
 
@@ -87,6 +140,13 @@ oumma_caliphal_grant_office_effect = {
 	var:oumma_caliphal_$OFFICE$_title ?= {
 		if = {
 			limit = { NOT = { holder ?= { this = scope:oumma_office_nominee } } }
+			save_temporary_scope_value_as = { name = oumma_history_previous_officer value = flag:none }
+			save_temporary_scope_value_as = { name = oumma_history_appointment_kind value = flag:oumma_history_kind_appointed }
+			if = {
+				limit = { exists = holder }
+				holder = { save_temporary_scope_as = oumma_history_previous_officer }
+				save_temporary_scope_value_as = { name = oumma_history_appointment_kind value = flag:oumma_history_kind_replaced }
+			}
 			create_title_and_vassal_change = {
 				type = appointment
 				save_scope_as = oumma_office_transaction
@@ -108,6 +168,15 @@ oumma_caliphal_grant_office_effect = {
 				limit = { holder ?= { this = scope:oumma_office_nominee } }
 				scope:oumma_office_area = {
 					oumma_caliphal_clear_pending_player_office_effect = { OFFICE = $OFFICE$ }
+
+					oumma_caliphal_record_history_effect = {
+						BRANCH = $OFFICE$
+						KIND = scope:oumma_history_appointment_kind
+						REASON = $REASON$
+						AUTHORITY = $AUTHORITY$
+						OUTGOING = scope:oumma_history_previous_officer
+						INCOMING = scope:oumma_office_nominee
+					}
 				}
 				if = {
 					limit = { NOT = { has_title_law = oumma_caliphal_office_succession_law } }
@@ -159,13 +228,13 @@ oumma_caliphal_fill_office_effect = {
 				}
 			}
 		}
-		var:oumma_caliphal_$OFFICE$_title ?= { oumma_caliphal_remove_office_holder_effect = yes }
+		var:oumma_caliphal_$OFFICE$_title ?= { oumma_caliphal_remove_invalid_officer_effect = yes }
 		save_scope_as = oumma_candidate_area
 		if = {
 			limit = {
 				var:oumma_caliphal_$OFFICE$_holder ?= { $CANDIDATE$ = { AREA = scope:oumma_candidate_area } }
 			}
-			oumma_caliphal_grant_office_effect = { OFFICE = $OFFICE$ NOMINEE = var:oumma_caliphal_$OFFICE$_holder TRACE = $TRACE$ }
+			oumma_caliphal_grant_office_effect = { OFFICE = $OFFICE$ NOMINEE = var:oumma_caliphal_$OFFICE$_holder TRACE = $TRACE$ REASON = flag:legacy_incumbent AUTHORITY = flag:oumma_history_authority_rules }
 		}
 		else_if = {
 			limit = { holder = { any_courtier = { $CANDIDATE$ = { AREA = scope:oumma_candidate_area } } } }
@@ -176,7 +245,7 @@ oumma_caliphal_fill_office_effect = {
 					max = 1
 					save_temporary_scope_as = oumma_office_chosen_candidate
 					scope:oumma_candidate_area = {
-						oumma_caliphal_grant_office_effect = { OFFICE = $OFFICE$ NOMINEE = scope:oumma_office_chosen_candidate TRACE = $TRACE$ }
+						oumma_caliphal_grant_office_effect = { OFFICE = $OFFICE$ NOMINEE = scope:oumma_office_chosen_candidate TRACE = $TRACE$ REASON = flag:ranked_court AUTHORITY = holder }
 					}
 				}
 			}
@@ -189,7 +258,7 @@ oumma_caliphal_fill_office_effect = {
 					max = 1
 					save_temporary_scope_as = oumma_office_chosen_candidate
 					scope:oumma_candidate_area = {
-						oumma_caliphal_grant_office_effect = { OFFICE = $OFFICE$ NOMINEE = scope:oumma_office_chosen_candidate TRACE = $TRACE$ }
+						oumma_caliphal_grant_office_effect = { OFFICE = $OFFICE$ NOMINEE = scope:oumma_office_chosen_candidate TRACE = $TRACE$ REASON = flag:ranked_realm AUTHORITY = title:h_dar_al_islam.holder }
 					}
 				}
 			}
@@ -227,7 +296,7 @@ oumma_caliphal_check_office_titles_effect = {
 			exists = holder
 			oumma_caliphal_titled_officer_is_eligible_trigger = no
 		}
-		oumma_caliphal_remove_office_holder_effect = yes
+		oumma_caliphal_remove_invalid_officer_effect = yes
 	}
 }
 
@@ -235,6 +304,10 @@ oumma_caliphal_disband_office_titles_effect = {
 	every_in_list = {
 		variable = oumma_caliphal_constituted_offices
 		limit = { exists = holder }
-		oumma_caliphal_remove_office_holder_effect = yes
+		oumma_caliphal_remove_office_holder_effect = {
+			KIND = flag:oumma_history_kind_dismissed
+			REASON = flag:dar_dissolved
+			AUTHORITY = flag:oumma_history_authority_rules
+		}
 	}
 }

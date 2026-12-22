@@ -61,6 +61,7 @@ window = {
 				onclick = "[SetMapMode(GetVariableSystem.Get('oumma_dar_atlas_previous_mode'))]"
 				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas')]"
 				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_previous_mode')]"
+				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_history')]"
 				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
 				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
 				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
@@ -195,8 +196,18 @@ window = {
 					}
 				}
 
+				button_standard = {
+					size = { 215 30 }
+					text = "oumma_history_open"
+					down = "[OummaMapHistoryOpen]"
+					onclick = "[GetVariableSystem.SetOrToggle('oumma_dar_atlas_history', 'yes')]"
+					onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+					onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+				}
+
 				oumma_map_civil_details = {}
 				oumma_map_office_details = {}
+				oumma_map_history = {}
 			}
 		}
 	}
@@ -205,7 +216,7 @@ window = {
 types OummaDarAtlas
 {
 	type oumma_map_civil_details = vbox {
-		visible = "[OummaMapTrack('civil')]"
+		visible = "[And(OummaMapTrack('civil'), Not(OummaMapHistoryOpen))]"
 		ignoreinvisible = yes
 		layoutpolicy_horizontal = expanding
 
@@ -226,7 +237,7 @@ types OummaDarAtlas
 	}
 
 	type oumma_map_office_details = vbox {
-		visible = "[Not(OummaMapTrack('civil'))]"
+		visible = "[Not(Or(OummaMapTrack('civil'), OummaMapHistoryOpen))]"
 		ignoreinvisible = yes
 		layoutpolicy_horizontal = expanding
 		layoutpolicy_vertical = expanding
@@ -384,6 +395,94 @@ types OummaDarAtlas
 					}
 				}
 			}
+		}
+	}
+
+	type oumma_map_history = vbox {
+		visible = "[OummaMapHistoryOpen]"
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		ignoreinvisible = yes
+		spacing = 6
+
+		text_multi = {
+			visible = "[Not(OummaMapHistoryField(Title, '1', 'year').IsSet)]"
+			autoresize = yes
+			layoutpolicy_horizontal = expanding
+			text = "oumma_history_empty"
+		}
+
+		scrollbox = {
+			visible = "[OummaMapHistoryField(Title, '1', 'year').IsSet]"
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			blockoverride "scrollbox_content" {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					ignoreinvisible = yes
+					spacing = 6
+					oumma_map_history_entry = { name = "1" }
+					oumma_map_history_entry = { name = "2" }
+					oumma_map_history_entry = { name = "3" }
+					oumma_map_history_entry = { name = "4" }
+					oumma_map_history_entry = { name = "5" }
+					oumma_map_history_entry = { name = "6" }
+					oumma_map_history_entry = { name = "7" }
+					oumma_map_history_entry = { name = "8" }
+					oumma_map_history_entry = { name = "9" }
+					oumma_map_history_entry = { name = "10" }
+				}
+			}
+		}
+	}
+
+	type oumma_map_history_entry = vbox {
+		visible = "[OummaMapHistoryField(Title, PdxGuiWidget.GetName, 'year').IsSet]"
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		margin = { 8 4 }
+		spacing = 3
+		background = {
+			using = Background_Area_Dark
+		}
+
+		text_multi = {
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			text = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'day').GetValue|0]/[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'month').GetValue|0]/[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'year').GetValue|0]  ·  [Localize(OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'kind').GetFlagKey)]"
+		}
+		text_multi = {
+			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'authority').GetCharacter]"
+			visible = "[Character.IsValid]"
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			text = "oumma_history_named_authority"
+		}
+		text_multi = {
+			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'authority')]"
+			visible = "[Not(Scope.GetCharacter.IsValid)]"
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			text = "[Localize(Select_CString(EqualTo_string(Scope.GetFlagKey, ''), 'oumma_history_authority_unknown', Scope.GetFlagKey))]"
+		}
+		text_multi = {
+			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'outgoing').GetCharacter]"
+			visible = "[Character.IsValid]"
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			text = "oumma_history_outgoing"
+		}
+		text_multi = {
+			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'incoming').GetCharacter]"
+			visible = "[Character.IsValid]"
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			text = "oumma_history_incoming"
+		}
+		text_multi = {
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			text = "[Concatenate(Localize('oumma_history_reason_label'), Localize(Concatenate('oumma_history_reason_', OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'reason').GetFlagKey)))]"
 		}
 	}
 
