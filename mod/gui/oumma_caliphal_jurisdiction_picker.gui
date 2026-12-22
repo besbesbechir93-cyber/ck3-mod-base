@@ -229,13 +229,14 @@
 					using = Font_Size_Small
 				}
 
-				text_single = {
+				button_standard_list = {
+					size = { 225 26 }
 					visible = "[EqualTo_string(OummaCaliphalPickerOfficeState(Title), 'filled')]"
 					datacontext = "[OummaCaliphalPickerOfficeTitle(Title).GetHolder]"
+					enabled = "[Character.IsValid]"
 					text = "[Character.GetNameNoTooltip]"
-					tooltip = "[Character.GetNameNoTooltip]"
-					using = Font_Size_Small
-					max_width = 225
+					tooltip = "oumma_caliphal_picker_open_holder"
+					onclick = "[DefaultOnCharacterClick(Character.GetID)]"
 				}
 			}
 		}
