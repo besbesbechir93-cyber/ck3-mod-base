@@ -39,10 +39,10 @@ Sans scénario, l'IA n'atteindrait presque jamais les réformes : la proclamatio
 |---|---|
 | 868 à 872 | Fondation par le plus puissant empereur musulman |
 | 873, 874, 875 | Entrée négociée, entrée califale, conquête d'un comté |
-| 876 à 900 | Socle complet, paix et gouvernement administratif |
-| 904 | Mort de l'hégémon |
-| 911, puis 913 à 917 | Un vassal quitte le socle, puis le socle est rétabli |
-| 926, puis 929 à 933 | Destruction du titre, puis refondation |
+| 876 à 910 | Socle complet, paix et gouvernement administratif |
+| 914 | Mort de l'hégémon |
+| 921, puis 923 à 927 | Un vassal quitte le socle, puis le socle est rétabli |
+| 936, puis 939 à 943 | Destruction du titre, puis refondation |
 
 La proclamation, les votes, les nominations et les réformes restent des choix de l'IA. Le parcours dynastique vient des héritages réels.
 
@@ -52,9 +52,9 @@ python3 tools/test/analyze_observer_log.py debug.log --accords on --campagne mec
 
 Le rapport donne une ligne par étape du scénario et par mécanique. Ce qui n'est pas arrivé sort en « non couvert ». Les cibles d'équilibre deviennent des avertissements, car la partie est forcée.
 
-Le scénario n'a pas encore tourné dans le jeu. Faire d'abord un essai jusqu'en 880 et vérifier `OUMMA_QA|timeline=` dans `debug.log`, ainsi que `error.log`, avant de laisser courir les cent ans.
+Le premier essai (867 à 902, 2026-12-22) a passé les étapes jusqu'au gouvernement administratif et la proclamation. Le mandat des Localités a demandé neuf ans de votes, la séparation est venue en 898. Refaire un essai court après toute correction et vérifier `OUMMA_QA|timeline=` dans `debug.log`, ainsi que `error.log`, avant de laisser courir les cent ans.
 
-L'essai jusqu'en 880 ne juge ni les charges ni les réformes : leur fenêtre va de 876 à 901 environ. Dans la partie longue, regarder aussi :
+L'essai jusqu'en 880 ne juge ni les charges ni les réformes : leur fenêtre va de 876 à 910 environ. Dans la partie longue, regarder aussi :
 
 - `caliphal_military_commander_appointed` : des nominations répétées chaque année pour le même ressort signalent un commandant renvoyé puis renommé (E-037) ;
 - `OUMMA_QA|vassal_limit=exceeded` : une ligne par an où l'hégémon dépasse sa limite de vassaux, car les officiers deviennent ses vassaux directs ;

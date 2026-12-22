@@ -11,7 +11,12 @@ oumma_l02_register_member_effect = {
 		KIND = dar_member
 		YEARS = oumma_l02_member_years
 	}
-	$HEGEMON$ = { set_relation_oumma_l02_dar_member = $MEMBER$ }
+	$HEGEMON$ = {
+		if = {
+			limit = { NOT = { has_relation_oumma_l02_dar_member = $MEMBER$ } }
+			set_relation_oumma_l02_dar_member = $MEMBER$
+		}
+	}
 	$MEMBER$ = {
 		remove_character_modifier = oumma_l02_member_modifier
 		add_character_modifier = { modifier = oumma_l02_member_modifier years = oumma_l02_member_years }

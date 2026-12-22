@@ -285,6 +285,9 @@ def analyse_campaign(run, campagne, out):
         states = [state for s, state in run["timeline"] if s == step]
         out("FAIL" if "KO" in states or "OK" not in states else "PASS",
             f"scénario {step} : " + ("étape exécutée" if "OK" in states and "KO" not in states else "étape manquée, voir debug.log"))
+    failed = run["events"].get("caliphal_appointment_failed", 0)
+    if failed:
+        out("FAIL", f"nominations refusées par le moteur : {failed}")
     for label, event in COVERAGE:
         n = run["events"].get(event, 0)
         out("PASS" if n else "FAIL", f"couverture {label} : " + (f"{n} trace(s)" if n else "non couvert, à jouer à la main"))
