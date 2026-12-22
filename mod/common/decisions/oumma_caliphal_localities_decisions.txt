@@ -78,7 +78,10 @@
 			title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_vote_rejected } }
 		}
 	}
-	cost = { prestige = oumma_caliphal_consultation_cost }
+	cost = {
+		prestige = oumma_caliphal_consultation_cost
+		influence = oumma_caliphal_consultation_influence
+	}
 	is_valid_showing_failures_only = {
 		oumma_l01_signing_trigger = yes
 		OR = {
@@ -243,7 +246,7 @@ oumma_caliphal_establish_imperial_city_decision = {
 		}
 	}
 	is_valid_showing_failures_only = { oumma_l01_signing_trigger = yes }
-	cost = { gold = oumma_caliphal_imperial_city_cost }
+	cost = { treasury_or_gold = { value = oumma_caliphal_imperial_city_cost } }
 	effect = {
 		custom_tooltip = oumma_caliphal_imperial_city_effect_tt
 		hidden_effect = {
@@ -289,7 +292,7 @@ oumma_caliphal_extend_localities_decision = {
 		oumma_l01_signing_trigger = yes
 		is_at_war = no
 	}
-	cost = { gold = oumma_caliphal_locality_extension_cost }
+	cost = { treasury_or_gold = { value = oumma_caliphal_locality_extension_cost } }
 	widget = {
 		controller = select_duchy_title
 		title_valid = {

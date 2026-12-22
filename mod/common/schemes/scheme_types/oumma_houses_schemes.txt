@@ -148,8 +148,7 @@ oumma_discredit_officer = {
 			add = -20
 			desc = oumma_discredit_merit_modifier
 			scope:target = {
-				has_variable = oumma_merit
-				var:oumma_merit >= oumma_merit_for_kingdom
+				merit_level >= merit_level_expected_kingdom_value
 			}
 		}
 		modifier = {

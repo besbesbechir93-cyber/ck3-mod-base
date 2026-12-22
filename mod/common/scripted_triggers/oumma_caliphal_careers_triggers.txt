@@ -105,14 +105,13 @@ oumma_caliphal_mission_succeeded_trigger = {
 
 # Promotion. Merit and years come from the character, the rank from $AREA$.
 oumma_caliphal_merit_allows_trigger = {
-	has_variable = oumma_merit
 	has_variable = oumma_career_years
 	var:oumma_career_years >= oumma_career_years_for_promotion
 	trigger_if = {
 		limit = { $AREA$ = { tier >= tier_empire } }
-		var:oumma_merit >= oumma_merit_for_high_office
+		merit_level >= merit_level_expected_empire_value
 	}
-	trigger_else = { var:oumma_merit >= oumma_merit_for_kingdom }
+	trigger_else = { merit_level >= merit_level_expected_kingdom_value }
 }
 
 # Merit opens the next rank only. $AREA$ is the civil territory of the new seat.
@@ -183,8 +182,7 @@ oumma_caliphal_can_receive_deputy_trigger = {
 }
 
 oumma_caliphal_can_extend_trigger = {
-	has_variable = oumma_merit
-	var:oumma_merit >= oumma_merit_for_extension
+	merit_level >= oumma_merit_level_for_extension
 	NOT = { has_variable = oumma_career_extended }
 	any_held_title = {
 		has_variable = oumma_caliphal_territory

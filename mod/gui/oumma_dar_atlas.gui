@@ -291,7 +291,7 @@ types OummaDarAtlas
 				datacontext = "[OummaMapCurrentOffice(Title).GetHolder]"
 				layoutpolicy_horizontal = expanding
 				autoresize = yes
-				text = "[SelectLocalization(Character.MakeScope.Var('oumma_merit').IsSet, 'oumma_map_officer_merit', 'oumma_map_officer_no_merit')]"
+				text = "[SelectLocalization(Character.HasMerit, 'oumma_map_officer_merit', 'oumma_map_officer_no_merit')]"
 			}
 			text_multi = {
 				visible = "[And3(OummaMapOfficeOpen(Title), OummaMapHasIncumbent(Title), OummaMapCurrentOffice(Title).GetHolder.MakeScope.Var('oumma_mission_type').IsSet)]"

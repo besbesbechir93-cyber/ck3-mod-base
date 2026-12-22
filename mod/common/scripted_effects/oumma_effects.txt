@@ -626,11 +626,13 @@ oumma_caliph_yearly_effect = {
 			if = {
 				limit = { var:oumma_caliph_legitimacy >= 70 }
 				add_character_modifier = { modifier = oumma_caliph_revered_modifier years = 1 }
+				add_legitimacy = miniscule_legitimacy_gain # 0.9.1
 				oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_caliph_strong }
 			}
 			else_if = {
 				limit = { var:oumma_caliph_legitimacy <= 30 }
 				add_character_modifier = { modifier = oumma_caliph_contested_modifier years = 1 }
+				add_legitimacy = miniscule_legitimacy_loss # 0.9.1
 				oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_caliph_weak }
 				if = {
 					limit = { var:oumma_caliph_legitimacy <= 15 }

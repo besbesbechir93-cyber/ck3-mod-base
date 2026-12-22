@@ -130,7 +130,7 @@ oumma_caliphal_extend_officer_interaction = {
 		scope:actor = { oumma_l01_signing_trigger = yes }
 		custom_tooltip = {
 			text = oumma_caliphal_extend_merit_tt
-			scope:recipient = { has_variable = oumma_merit var:oumma_merit >= oumma_merit_for_extension }
+			scope:recipient = { merit_level >= oumma_merit_level_for_extension }
 		}
 		custom_tooltip = {
 			text = oumma_caliphal_extend_once_tt

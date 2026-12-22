@@ -359,6 +359,15 @@ oumma_caliph_legitimacy_yearly_change = {
 		limit = { has_variable = oumma_recognitions }
 		add = var:oumma_recognitions
 	}
+	# 0.9.1 : la légitimité native du souverain pèse sur celle du calife.
+	if = {
+		limit = { legitimacy_level >= 4 }
+		add = 1
+	}
+	else_if = {
+		limit = { legitimacy_level <= 1 }
+		add = -1
+	}
 	add = -1
 	multiply = oumma_link_caliph_legitimacy_mult
 	multiply = oumma_speed_mult

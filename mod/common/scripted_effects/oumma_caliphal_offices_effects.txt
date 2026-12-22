@@ -54,6 +54,7 @@ oumma_caliphal_remove_office_holder_effect = {
 				if = {
 					limit = { NOT = { any_held_title = { has_variable = oumma_caliphal_territory } } }
 					oumma_caliphal_clear_mission_effect = yes
+					oumma_caliphal_leave_service_effect = yes
 				}
 			}
 		}
@@ -184,6 +185,7 @@ oumma_caliphal_grant_office_effect = {
 						INCOMING = scope:oumma_office_nominee
 					}
 				}
+				scope:oumma_office_nominee = { oumma_caliphal_join_service_effect = yes }
 				# An officer pushed aside by a superior's own choice resents it.
 				if = {
 					limit = {

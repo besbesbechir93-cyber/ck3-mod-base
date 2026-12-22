@@ -64,6 +64,7 @@ COVERAGE_091 = [
     ("mission réussie", "caliphal_mission_succeeded"),
     ("mission échouée", "caliphal_mission_failed"),
     ("promotion", "caliphal_officer_promoted"),
+    ("mérite natif des officiers", "caliphal_service_merit_active"),
     ("révocation", "caliphal_officer_dismissed"),
     ("compétence étendue", "caliphal_jurisdiction_extended"),
     ("vote rejeté", "caliphal_vote_rejected"),

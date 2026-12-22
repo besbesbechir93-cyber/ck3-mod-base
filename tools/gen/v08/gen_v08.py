@@ -249,6 +249,13 @@ def shared():
 				add_to_list = characters
 			}
 		}
+		every_vassal = {
+			limit = {
+				oumma_caliphal_in_service_trigger = yes
+				oumma_v06_exam_base_candidate_trigger = yes
+			}
+			add_to_list = characters
+		}
 """, "Étudiants et jeunes cavaliers", "Students and Young Riders")
     rule("activity_invite_rule_oumma_scholars", """		every_courtier_or_guest = {
 			limit = {
@@ -490,6 +497,7 @@ def exam_activity(key, track, district, first_event, scale_cat, opts, phase, ani
 	ai_will_do = {
 		value = 20
 		if = { limit = { any_courtier = { oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
+		if = { limit = { any_vassal = { oumma_caliphal_in_service_trigger = yes oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
 		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = %(gold)d } } } add = -50 }
 		add = activity_general_ai_will_do_value
 	}

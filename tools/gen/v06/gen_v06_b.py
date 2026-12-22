@@ -25,19 +25,19 @@ TRAITS = [
     ("oumma_hafiz", "lifestyle_poet_1.dds", "\tlearning = 2\n\tmonthly_piety = 0.3\n",
      ("Hafiz", "Ce personnage connaît le Coran par cœur. On l'écoute avec respect dans toutes les mosquées. Il s'obtient par une récitation brillante au majlis, ou parfois à 16 ans après une éducation en érudition."),
      ("Hafiz", "This character knows the Quran by heart, and is heard with respect in every mosque. Gained by a brilliant recitation at the majlis, or sometimes at 16 after a learning education.")),
-    ("oumma_talib", "scholarly_court_1.dds", "\tlearning = 1\n",
+    ("oumma_talib", "scholarly_court_1.dds", "\tlearning = 1\n\tcharacter_max_merit_level_add = 1\n",
      ("Talib", "Étudiant reconnu par un majlis, ce personnage a reçu sa première ijâza."),
      ("Talib", "A student recognised by a majlis, this character has received a first ijaza.")),
-    ("oumma_faqih", "scholarly_court_2.dds", "\tlearning = 2\n\tdiplomacy = 1\n\tmonthly_piety = 0.2\n",
+    ("oumma_faqih", "scholarly_court_2.dds", "\tlearning = 2\n\tdiplomacy = 1\n\tmonthly_piety = 0.2\n\tcharacter_max_merit_level_add = 2\n",
      ("Faqih", "Juriste confirmé, ce personnage peut rendre des avis de droit et siéger comme cadi."),
      ("Faqih", "An accomplished jurist, this character may issue legal opinions and sit as a qadi.")),
-    ("oumma_mujtahid", "lifestyle_scholar.dds", "\tlearning = 4\n\tdiplomacy = 2\n\tmonthly_piety = 0.5\n\tmonthly_prestige = 0.3\n",
+    ("oumma_mujtahid", "lifestyle_scholar.dds", "\tlearning = 4\n\tdiplomacy = 2\n\tmonthly_piety = 0.5\n\tmonthly_prestige = 0.3\n\tcharacter_max_merit_level_add = 4\n",
      ("Mujtahid", "Maître du droit, ce personnage a le droit de raisonner par lui-même là où les textes se taisent."),
      ("Mujtahid", "A master of the law, this character may reason independently where the texts are silent.")),
-    ("oumma_faris", "education_martial_prowess_2.dds", "\tmartial = 1\n\tprowess = 2\n",
+    ("oumma_faris", "education_martial_prowess_2.dds", "\tmartial = 1\n\tprowess = 2\n\tcharacter_max_merit_level_add = 2\n",
      ("Faris", "Ce cavalier a passé l'épreuve de furusiyya : il monte, tire et commande comme un maître le lui a appris."),
      ("Faris", "This horseman has passed the furusiyya trial: he rides, shoots and commands as a master taught him.")),
-    ("oumma_muallim", "education_martial_prowess_4.dds", "\tmartial = 2\n\tprowess = 4\n\tknight_effectiveness_mult = 0.1\n",
+    ("oumma_muallim", "education_martial_prowess_4.dds", "\tmartial = 2\n\tprowess = 4\n\tknight_effectiveness_mult = 0.1\n\tcharacter_max_merit_level_add = 4\n",
      ("Muʿallim", "Maître de furusiyya, ce personnage forme à son tour les cavaliers de la cour."),
      ("Mu'allim", "A master of furusiyya, this character now trains the court's horsemen in turn.")),
 ]
@@ -82,7 +82,11 @@ oumma_v06_exam_base_candidate_trigger = {
 	is_alive = yes
 	age >= 14
 	is_imprisoned = no
-	is_ruler = no
+	# Les officiers du Dar passent aussi les épreuves : leur rang de mérite en dépend.
+	OR = {
+		is_ruler = no
+		oumma_caliphal_in_service_trigger = yes
+	}
 	oumma_is_muslim_trigger = yes
 	NOT = { has_character_flag = oumma_exam_recent }
 }
@@ -178,6 +182,7 @@ oumma_v06_ilm_reward_effect = {
 		limit = { has_variable = oumma_exam_cheat }
 		oumma_v06_false_ijaza_effect = yes
 	}
+	oumma_ijaza_merit_effect = yes
 	if = {
 		limit = { var:oumma_exam_grade >= 2 }
 		hidden_effect = {
@@ -210,6 +215,7 @@ oumma_v06_furu_reward_effect = {
 		limit = { has_variable = oumma_exam_cheat }
 		oumma_v06_false_ijaza_effect = yes
 	}
+	oumma_ijaza_merit_effect = yes
 	oumma_v06_exam_host_reward_effect = yes
 }
 
@@ -554,6 +560,7 @@ def events():
 		if = {{ limit = {{ has_trait = oumma_talib }} remove_trait = oumma_talib }}
 		if = {{ limit = {{ has_trait = oumma_muallim }} remove_trait = oumma_muallim }}
 		if = {{ limit = {{ has_trait = oumma_faris }} remove_trait = oumma_faris }}
+		oumma_ijaza_merit_effect = yes
 		scope:oumma_exam_host ?= {{ add_prestige = -150 }}
 	}}
 }}

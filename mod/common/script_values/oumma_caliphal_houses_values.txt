@@ -9,8 +9,25 @@ oumma_phase_upkeep_reviews = 3
 oumma_caliphal_consultation_cost = {
 	value = oumma_caliphal_vote_prestige
 	if = {
-		limit = { oumma_caliphal_can_seek_investiture_trigger = yes }
+		limit = {
+			OR = {
+				oumma_caliphal_can_seek_investiture_trigger = yes
+				government_has_flag = government_has_influence
+			}
+		}
 		value = 0
+	}
+}
+
+# In an administrative realm the houses are moved by influence, not prestige.
+oumma_caliphal_consultation_influence = {
+	value = 0
+	if = {
+		limit = {
+			government_has_flag = government_has_influence
+			oumma_caliphal_can_seek_investiture_trigger = no
+		}
+		value = massive_influence_value
 	}
 }
 

@@ -1,0 +1,43 @@
+﻿# Native merit. Ranks for a seat are the vanilla ones: 5 for a kingdom, 7 for an
+# empire (merit_level_expected_*_value, matching APPOINTMENT_MERIT_TIER).
+oumma_merit_first_office = 1000
+oumma_merit_mission_success = 750
+oumma_merit_mission_failure = -300
+oumma_merit_discredited = -500
+oumma_merit_level_for_extension = 3
+
+oumma_merit_shown = { value = merit }
+
+# Character scope: what the diplomas of the majlis and of the furusiyya are worth.
+oumma_ijaza_merit = {
+	value = 0
+	if = {
+		limit = { has_trait = oumma_mujtahid }
+		add = 3500
+	}
+	else_if = {
+		limit = { has_trait = oumma_faqih }
+		add = 1500
+	}
+	else_if = {
+		limit = { has_trait = oumma_talib }
+		add = 500
+	}
+	if = {
+		limit = { has_trait = oumma_muallim }
+		add = 2750
+	}
+	else_if = {
+		limit = { has_trait = oumma_faris }
+		add = 750
+	}
+}
+
+# Difference with what was already credited. Negative once a diploma is revoked.
+oumma_ijaza_merit_due = {
+	value = oumma_ijaza_merit
+	if = {
+		limit = { has_variable = oumma_ijaza_merit_credited }
+		subtract = var:oumma_ijaza_merit_credited
+	}
+}

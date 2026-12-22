@@ -8,5 +8,17 @@
 		limit = { has_trait = just }
 		add = 4
 	}
+	if = {
+		limit = { has_trait = oumma_mujtahid }
+		add = 10
+	}
+	else_if = {
+		limit = { has_trait = oumma_faqih }
+		add = 6
+	}
+	else_if = {
+		limit = { has_trait = oumma_talib }
+		add = 3
+	}
 	add = oumma_caliphal_career_score
 }

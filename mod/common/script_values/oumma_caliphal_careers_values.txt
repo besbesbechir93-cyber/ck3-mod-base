@@ -1,11 +1,5 @@
 ﻿# Lot 3 (0.9.1). Starting points for the balance campaigns.
-oumma_merit_for_extension = 25
-oumma_merit_for_kingdom = 50
-oumma_merit_for_high_office = 75
 oumma_career_years_for_promotion = 5
-oumma_merit_mission_success = 25
-oumma_merit_mission_failure = -15
-oumma_merit_discredited = -25
 oumma_officer_yearly_prestige = 25
 oumma_mission_prestige_reward = 150
 
@@ -13,10 +7,10 @@ oumma_mission_prestige_reward = 150
 oumma_caliphal_career_score = {
 	value = 0
 	if = {
-		limit = { has_variable = oumma_merit }
+		limit = { merit_level >= 1 }
 		add = {
-			value = var:oumma_merit
-			divide = 10
+			value = merit_level
+			multiply = 5
 		}
 	}
 	if = {
@@ -41,6 +35,14 @@ oumma_caliphal_career_score = {
 
 oumma_caliphal_command_candidate_score = {
 	value = martial
+	if = {
+		limit = { has_trait = oumma_muallim }
+		add = 8
+	}
+	else_if = {
+		limit = { has_trait = oumma_faris }
+		add = 4
+	}
 	add = oumma_caliphal_career_score
 }
 
@@ -48,8 +50,8 @@ oumma_caliphal_command_candidate_score = {
 oumma_caliphal_office_holder_merit = {
 	value = 0
 	if = {
-		limit = { holder ?= { has_variable = oumma_merit } }
-		add = holder.var:oumma_merit
+		limit = { exists = holder }
+		add = holder.merit
 	}
 }
 

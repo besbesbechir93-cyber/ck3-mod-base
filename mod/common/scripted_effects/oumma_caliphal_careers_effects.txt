@@ -3,11 +3,9 @@
 
 oumma_caliphal_change_merit_effect = {
 	if = {
-		limit = { NOT = { has_variable = oumma_merit } }
-		set_variable = { name = oumma_merit value = 0 }
+		limit = { government_allows = merit }
+		change_merit = $ADD$
 	}
-	change_variable = { name = oumma_merit add = $ADD$ }
-	clamp_variable = { name = oumma_merit min = 0 max = 100 }
 }
 
 # Two timed slots: each blame is remembered for ten years.
@@ -453,6 +451,7 @@ oumma_caliphal_review_careers_effect = {
 				change_variable = { name = oumma_career_years add = 1 }
 			}
 			else = { set_variable = { name = oumma_career_years value = 1 } }
+			oumma_caliphal_join_service_effect = yes
 			add_prestige = oumma_officer_yearly_prestige
 		}
 		if = {

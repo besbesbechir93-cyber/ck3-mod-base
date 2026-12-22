@@ -1,0 +1,26 @@
+﻿on_combat_end_winner = { on_actions = { oumma_caliphal_battle_merit } }
+yearly_playable_pulse = { on_actions = { oumma_caliphal_check_former_officer } }
+
+# Root: the winning side. The vanilla rule for military governors, for commanders of the Dar.
+oumma_caliphal_battle_merit = {
+	trigger = {
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+	}
+	effect = {
+		every_side_commander = {
+			limit = {
+				government_allows = merit
+				oumma_caliphal_serves_career_trigger = { OFFICE = command }
+			}
+			change_merit = military_career_battle_commander_merit_value
+		}
+	}
+}
+
+oumma_caliphal_check_former_officer = {
+	trigger = {
+		has_government = oumma_caliphal_service_government
+		oumma_caliphal_in_service_trigger = no
+	}
+	effect = { oumma_caliphal_leave_service_effect = yes }
+}

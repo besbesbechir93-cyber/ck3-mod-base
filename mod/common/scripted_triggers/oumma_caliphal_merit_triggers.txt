@@ -1,0 +1,5 @@
+﻿# An officer of the Dar without land, from the first appointment to the last.
+oumma_caliphal_in_service_trigger = {
+	oumma_caliphal_is_officer_trigger = yes
+	NOT = { any_held_title = { is_landless_type_title = no } }
+}
