@@ -41,7 +41,6 @@
 		}
 
 		oumma_caliphal_branch_card = {
-			visible = "[Not(OummaCaliphalPickerOpen)]"
 			blockoverride "branch_icon" {
 				texture = "gfx/interface/icons/flat_icons/stewardship.dds"
 			}
@@ -65,7 +64,6 @@
 		}
 
 		oumma_caliphal_branch_card = {
-			visible = "[Not(OummaCaliphalPickerOpen)]"
 			blockoverride "branch_icon" {
 				texture = "gfx/interface/icons/flat_icons/army.dds"
 			}
@@ -107,7 +105,6 @@
 		}
 
 		oumma_caliphal_branch_card = {
-			visible = "[Not(OummaCaliphalPickerOpen)]"
 			blockoverride "branch_icon" {
 				texture = "gfx/interface/icons/flat_icons/faith.dds"
 			}
@@ -148,12 +145,7 @@
 			}
 		}
 
-		oumma_caliphal_jurisdiction_picker = {
-			visible = "[OummaCaliphalPickerOpen]"
-		}
-
 		expand = {
-			visible = "[Not(OummaCaliphalPickerOpen)]"
 			layoutpolicy_vertical = expanding
 		}
 	}
@@ -234,91 +226,11 @@
 		onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_branch', PdxGuiWidget.AccessParent.GetName)]"
 		onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_map', MapMode.GetKey)]"
 		onclick = "[OummaCaliphalPickerIndex(MapMode.GetKey).Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-	}
-
-	type oumma_caliphal_jurisdiction_picker = vbox {
-		layoutpolicy_horizontal = expanding
-		layoutpolicy_vertical = expanding
-		ignoreinvisible = yes
-		spacing = 6
-		margin = { 8 3 }
-
-		hbox = {
-			layoutpolicy_horizontal = expanding
-			spacing = 8
-
-			vbox = {
-				layoutpolicy_horizontal = expanding
-
-				text_single = {
-					text = "[OummaCaliphalPickerPrompt(GetVariableSystem.Get('oumma_caliphal_picker_map'))]"
-					using = Font_Size_Big
-				}
-				text_single = {
-					text = "[SelectLocalization(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'civil'), 'oumma_map_civil', Select_CString(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'command'), 'oumma_map_command', 'oumma_map_justice'))]"
-					using = Font_Size_Small
-				}
-			}
-			button_standard = {
-				size = { 90 32 }
-				text = "oumma_caliphal_picker_back"
-				onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_map')]"
-				onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_branch')]"
-			}
-		}
-
-		text_multi = {
-			visible = "[IsDataModelEmpty(OummaCaliphalPickerTitles)]"
-			layoutpolicy_horizontal = expanding
-			autoresize = yes
-			text = "oumma_caliphal_no_jurisdictions"
-		}
-
-		scrollbox = {
-			visible = "[Not(IsDataModelEmpty(OummaCaliphalPickerTitles))]"
-			layoutpolicy_horizontal = expanding
-			layoutpolicy_vertical = expanding
-
-			blockoverride "scrollbox_content" {
-				vbox = {
-					layoutpolicy_horizontal = expanding
-					ignoreinvisible = yes
-					spacing = 3
-					datamodel = "[OummaCaliphalPickerTitles]"
-
-					item = {
-						hbox = {
-							datacontext = "[Scope.Title]"
-							visible = "[Title.HasHolder]"
-							layoutpolicy_horizontal = expanding
-							spacing = 6
-
-							coa_title_tiny = {
-								blockoverride "coa_button" {}
-								alwaystransparent = yes
-							}
-							oumma_caliphal_open_atlas = {
-								layoutpolicy_horizontal = expanding
-								text = "[Title.GetNameNoTooltip]"
-								blockoverride "availability" {
-									enabled = "[And3(OummaCaliphalAtlasBranchAvailable(GetVariableSystem.Get('oumma_caliphal_picker_branch')), OummaCaliphalPickerJurisdiction(Title), OummaCaliphalPickerCapital(Title).IsValid)]"
-								}
-								blockoverride "atlas_destination" {
-									onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', GetVariableSystem.Get('oumma_caliphal_picker_branch'))]"
-									onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', GetVariableSystem.Get('oumma_caliphal_picker_map'))]"
-								}
-								blockoverride "select_jurisdiction" {
-									onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
-								}
-								blockoverride "pan_to_jurisdiction" {
-									onclick = "[OummaCaliphalPickerCapital(Title).PanCameraTo]"
-								}
-							}
-						}
-					}
-				}
-			}
-		}
+		onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_search')]"
+		onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_regions')]"
+		onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_region')]"
+		onclick = "[GovernmentAdministrationWindow.Close]"
+		onclick = "[OpenGameView('find_title')]"
 	}
 
 	type oumma_caliphal_open_atlas = button_standard {
@@ -341,6 +253,8 @@
 		onclick = "[GetVariableSystem.Set('oumma_dar_atlas', 'yes')]"
 		onclick = "[SetMapMode(GetVariableSystem.Get('oumma_caliphal_atlas_handoff'))]"
 		block "pan_to_jurisdiction" {}
-		onclick = "[GovernmentAdministrationWindow.Close]"
+		block "close_source_view" {
+			onclick = "[GovernmentAdministrationWindow.Close]"
+		}
 	}
 }

@@ -27,6 +27,42 @@ oumma_caliphal_map_index_empires = {
 	effect = { oumma_caliphal_map_refresh_realm_index_effect = { TIER = tier_empire LIST = oumma_caliphal_map_empires } }
 }
 
+oumma_caliphal_picker_has_counties = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		has_variable_list = oumma_caliphal_map_counties
+		is_target_in_variable_list = { name = oumma_caliphal_map_counties target = scope:oumma_map_area }
+	}
+}
+
+oumma_caliphal_picker_has_duchies = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		has_variable_list = oumma_caliphal_map_duchies
+		is_target_in_variable_list = { name = oumma_caliphal_map_duchies target = scope:oumma_map_area }
+	}
+}
+
+oumma_caliphal_picker_has_kingdoms = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		has_variable_list = oumma_caliphal_map_kingdoms
+		is_target_in_variable_list = { name = oumma_caliphal_map_kingdoms target = scope:oumma_map_area }
+	}
+}
+
+oumma_caliphal_picker_has_empires = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		has_variable_list = oumma_caliphal_map_empires
+		is_target_in_variable_list = { name = oumma_caliphal_map_empires target = scope:oumma_map_area }
+	}
+}
+
 oumma_caliphal_map_civil = {
 	scope = character
 	saved_scopes = { oumma_map_area }

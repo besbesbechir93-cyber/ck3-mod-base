@@ -1,0 +1,183 @@
+﻿types OummaCaliphalJurisdictionPicker
+{
+	type oumma_caliphal_jurisdiction_picker = vbox {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		ignoreinvisible = yes
+		spacing = 6
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 8
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				text = "[SelectLocalization(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'civil'), 'oumma_map_civil', Select_CString(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'command'), 'oumma_map_command', 'oumma_map_justice'))]"
+				using = Font_Size_Small
+			}
+			button_standard = {
+				size = { 90 32 }
+				text = "oumma_caliphal_picker_back"
+				enabled = "[OummaMapCrown.HasHolder]"
+				onclick = "[FindTitleView.Close]"
+				onclick = "[OpenGameViewData('government_administration', OummaMapCrown.GetHolder)]"
+			}
+		}
+
+		oumma_caliphal_picker_region_controls = {
+			visible = "[Or(EqualTo_string(OummaCaliphalPickerMode, 'dejure_counties'), EqualTo_string(OummaCaliphalPickerMode, 'dejure_duchies'))]"
+		}
+
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			blockoverride "scrollbox_content" {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					ignoreinvisible = yes
+					spacing = 3
+
+					vbox = {
+						name = "oumma_caliphal_picker_browse_results"
+						visible = "[OummaCaliphalPickerBrowsing]"
+						layoutpolicy_horizontal = expanding
+						ignoreinvisible = yes
+						spacing = 3
+						datamodel = "[OummaCaliphalPickerTitles]"
+
+						item = {
+							oumma_caliphal_picker_entry = {
+								datacontext = "[Scope.Title]"
+							}
+						}
+					}
+					vbox = {
+						name = "oumma_caliphal_picker_search_results"
+						visible = "[Not(OummaCaliphalPickerBrowsing)]"
+						layoutpolicy_horizontal = expanding
+						ignoreinvisible = yes
+						spacing = 3
+						datamodel = "[FindTitleView.GetTitles]"
+
+						item = {
+							oumma_caliphal_picker_entry = {
+								blockoverride "index_membership" {
+									visible = "[And3(Title.HasHolder, OummaCaliphalPickerMatchesRegion(Title), OummaCaliphalPickerHasIndexTitle(Title))]"
+								}
+							}
+						}
+					}
+					text_multi = {
+						visible = "[EqualTo_int32(PdxGuiWidget.AccessParent.FindChild(Select_CString(OummaCaliphalPickerBrowsing, 'oumma_caliphal_picker_browse_results', 'oumma_caliphal_picker_search_results')).CountVisibleChildren, '(int32)0')]"
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						text = "oumma_caliphal_picker_no_match"
+					}
+				}
+			}
+		}
+	}
+
+	type oumma_caliphal_picker_region_controls = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		spacing = 5
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 5
+			ignoreinvisible = yes
+
+			button_standard = {
+				size = { 98 30 }
+				text = "oumma_map_kingdom"
+				enabled = "[DataModelHasItems(GetPlayer.MakeScope.GetList('oumma_caliphal_picker_de_jure_kingdoms'))]"
+				down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_regions', 'kingdoms')]"
+				onclick = "[GetVariableSystem.SetOrToggle('oumma_caliphal_picker_regions', 'kingdoms')]"
+			}
+			button_standard = {
+				size = { 98 30 }
+				text = "oumma_map_duchy"
+				visible = "[EqualTo_string(OummaCaliphalPickerMode, 'dejure_counties')]"
+				enabled = "[DataModelHasItems(GetPlayer.MakeScope.GetList('oumma_caliphal_picker_de_jure_duchies'))]"
+				down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_regions', 'duchies')]"
+				onclick = "[GetVariableSystem.SetOrToggle('oumma_caliphal_picker_regions', 'duchies')]"
+			}
+			button_standard = {
+				size = { 110 30 }
+				visible = "[GetVariableSystem.Exists('oumma_caliphal_picker_region')]"
+				text = "oumma_caliphal_picker_all_regions"
+				onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_region')]"
+				onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_regions')]"
+			}
+		}
+
+		text_single = {
+			visible = "[GetVariableSystem.Exists('oumma_caliphal_picker_region')]"
+			datacontext = "[GetTitleByKey(GetVariableSystem.Get('oumma_caliphal_picker_region'))]"
+			text = "[Title.GetNameNoTooltip]"
+			using = Font_Size_Small
+			max_width = 290
+		}
+
+		scrollbox = {
+			visible = "[GetVariableSystem.Exists('oumma_caliphal_picker_regions')]"
+			size = { 0 142 }
+			layoutpolicy_horizontal = expanding
+
+			blockoverride "scrollbox_content" {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 2
+					datamodel = "[OummaCaliphalPickerRegionList]"
+
+					item = {
+						button_standard = {
+							datacontext = "[Scope.Title]"
+							layoutpolicy_horizontal = expanding
+							text = "[Title.GetNameNoTooltip]"
+							down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_region', Title.GetKey)]"
+							onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_region', Title.GetKey)]"
+							onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_regions')]"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type oumma_caliphal_picker_entry = hbox {
+		block "index_membership" {
+			visible = "[And(Title.HasHolder, OummaCaliphalPickerMatchesRegion(Title))]"
+		}
+		layoutpolicy_horizontal = expanding
+		spacing = 6
+
+		coa_title_tiny = {
+			blockoverride "coa_button" {}
+			alwaystransparent = yes
+		}
+		oumma_caliphal_open_atlas = {
+			layoutpolicy_horizontal = expanding
+			text = "[Title.GetNameNoTooltip]"
+			blockoverride "availability" {
+				enabled = "[And3(OummaCaliphalAtlasBranchAvailable(GetVariableSystem.Get('oumma_caliphal_picker_branch')), OummaCaliphalPickerJurisdiction(Title), OummaCaliphalPickerCapital(Title).IsValid)]"
+			}
+			blockoverride "atlas_destination" {
+				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', GetVariableSystem.Get('oumma_caliphal_picker_branch'))]"
+				onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', OummaCaliphalPickerMode)]"
+			}
+			blockoverride "select_jurisdiction" {
+				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
+			}
+			blockoverride "pan_to_jurisdiction" {
+				onclick = "[OummaCaliphalPickerCapital(Title).PanCameraTo]"
+			}
+			blockoverride "close_source_view" {
+				onclick = "[GetVariableSystem.Clear('oumma_caliphal_atlas_handoff')]"
+				onclick = "[FindTitleView.Close]"
+			}
+		}
+	}
+}

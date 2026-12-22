@@ -38,6 +38,14 @@ oumma_caliphal_map_refresh_realm_index_effect = {
 		limit = { has_variable_list = $LIST$ }
 		clear_variable_list = $LIST$
 	}
+	if = {
+		limit = { has_variable_list = oumma_caliphal_picker_de_jure_kingdoms }
+		clear_variable_list = oumma_caliphal_picker_de_jure_kingdoms
+	}
+	if = {
+		limit = { has_variable_list = oumma_caliphal_picker_de_jure_duchies }
+		clear_variable_list = oumma_caliphal_picker_de_jure_duchies
+	}
 	title:h_dar_al_islam.holder = {
 		oumma_caliphal_map_index_held_jurisdictions_effect = { TIER = $TIER$ LIST = $LIST$ }
 		every_vassal_or_below = {
@@ -64,5 +72,44 @@ oumma_caliphal_map_index_held_jurisdictions_effect = {
 			}
 		}
 		root = { add_to_variable_list = { name = $LIST$ target = prev days = 90 } }
+		# Offer only de jure parents represented in this tier's list.
+		if = {
+			limit = { tier = tier_county }
+			de_jure_liege ?= {
+				if = {
+					limit = { tier = tier_duchy }
+					oumma_caliphal_picker_add_region_effect = { LIST = oumma_caliphal_picker_de_jure_duchies }
+				}
+				else_if = {
+					limit = { tier = tier_kingdom }
+					oumma_caliphal_picker_add_region_effect = { LIST = oumma_caliphal_picker_de_jure_kingdoms }
+				}
+				de_jure_liege ?= {
+					if = {
+						limit = { tier = tier_kingdom }
+						oumma_caliphal_picker_add_region_effect = { LIST = oumma_caliphal_picker_de_jure_kingdoms }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { tier = tier_duchy }
+			de_jure_liege ?= {
+				if = {
+					limit = { tier = tier_kingdom }
+					oumma_caliphal_picker_add_region_effect = { LIST = oumma_caliphal_picker_de_jure_kingdoms }
+				}
+			}
+		}
+	}
+}
+
+# De jure title scope. The viewer remains the root of the index effect.
+oumma_caliphal_picker_add_region_effect = {
+	root = {
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = $LIST$ target = prev } } }
+			add_to_variable_list = { name = $LIST$ target = prev days = 90 }
+		}
 	}
 }
