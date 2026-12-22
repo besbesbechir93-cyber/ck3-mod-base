@@ -52,6 +52,11 @@ oumma_qa_timeline.0001 = {
 						}
 					}
 					oumma_qa_timeline_unify_effect = yes
+					# Le prix des votes ne doit pas bloquer la couverture des réformes.
+					if = {
+						limit = { prestige < 2000 }
+						add_prestige = 2000
+					}
 				}
 				if = {
 					limit = { global_var:oumma_qa_timeline_year = 10 }

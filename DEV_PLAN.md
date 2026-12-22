@@ -91,6 +91,8 @@ Sortie : rapport statique + runtime, limites, notes de release et archive reprod
 
 ## Reste à livrer pour la 0.9.0 et la suite
 
+**Statut au 22 décembre 2026 :** les points 2, 3 et 4 sont codés, avec les motifs de refus du point 5. Statique fait, runtime NOT_RUN. Le point 1 reste le préalable, puis [campagne-lots-0.9.1.md](tests/campagne-lots-0.9.1.md). L'activation par défaut d'« Accords négociés », les graphismes et le paquet final attendent ces essais.
+
 1. **Vérifier la 0.9.0 en jeu.** Tester à la main les clics, les motifs de refus et les droits des titulaires. Dans les deux campagnes observateur, vérifier les quatre parcours du Grand Dar, le de jure, la succession, la refondation, les quatre réformes, les trois filières, le cumul, l’historique et les sauvegardes. Comparer les règles **Accords négociés** et **Décisions historiques**. [Scénarios Grand Dar](tests/campagne-grand-dar.md) · [Scénarios 0.9.0](tests/campagne-0.9.0-dar.md).
 2. **Compléter les trois carrières.** Donner à chaque filière des missions distinctes qui changent l’état d’un ressort, des critères de progression, des pertes de mérite et des sanctions. Relier le mérite à l’accès aux grades, à la nomination et à la perte de charge. Les patrouilles, les audiences et les appels existants sont des points de départ.
 3. **Approfondir la lutte entre les maisons.** Relier les soutiens, l’influence et les intrigues aux nominations, aux destitutions et aux réformes. Donner des conséquences aux rivalités religieuses et culturelles. Faire expliquer au joueur les motifs de blocage et les prérequis des actions importantes.

@@ -1,0 +1,64 @@
+# Essais des six lots (candidat 0.9.1)
+
+Base : branche `claude/project-thread-j9x95o`. À jouer après la validation de la 0.9.0, sur une **nouvelle partie** et avec le jeu fermé pendant l'installation. Rien de ce qui suit n'a encore été joué.
+
+Règles : Accords négociés et Journal de test activés. Garder une sauvegarde avant chaque scénario. Mettre `debug.log` et `error.log` de côté après chaque partie. Les traces sont de la forme `OUMMA|v=0.9.1|event=…`.
+
+## 0. Chargement
+
+`error.log` ne doit citer aucun fichier `oumma_`, surtout les modificateurs, les intrigues et le casus belli de la couronne.
+
+## 1. Dar fragile
+
+| Action | Attendu | Trace |
+|---|---|---|
+| Perdre le socle, attendre le bilan | Tension en hausse, fondation relue | `grand_dar_foundation_lost` |
+| Rester cinq ans avec un socle incomplet après la proclamation | Proclamation perdue, unification à refaire | `grand_dar_proclamation_lost` |
+| Refuser trois demandes d'aide en cinq ans | Les membres peuvent partir | `grand_dar_help_refused` |
+| Hégémon non musulman pendant deux ans | Dissolution, sauf retour à l'islam | `grand_dar_faith_left` |
+| Différer la confirmation des chartes | Conséquence annoncée dans l'infobulle | |
+
+## 2. Réformes par étapes
+
+Avec une région du socle, puis deux, puis trois, chaque réforme s'ouvre au seuil annoncé. L'Administration califale exige toujours la proclamation. Lire les motifs de blocage avant chaque seuil.
+
+## 3. Carrières
+
+| Action | Attendu | Trace |
+|---|---|---|
+| Confier une mission à un commandant, à un cadi et à un gouverneur | Cible et progression visibles dans l'atlas | `caliphal_mission_given` |
+| Attendre trois ans | +25 de mérite, ou −15 et un blâme | `caliphal_mission_succeeded`, `caliphal_mission_failed` |
+| Promouvoir à 50 de mérite après cinq ans | Nouvelle charge reçue, ancienne vacante, jamais les deux perdues | `caliphal_officer_promoted` |
+| Révoquer sans faute | −30 d'opinion de l'officier, −15 du chef de maison, retour interdit cinq ans | `caliphal_officer_dismissed` |
+| Étendre une compétence dès 25 de mérite | Comtés voisins servis pendant cinq ans | `caliphal_jurisdiction_extended` |
+| Laisser passer deux bilans | Le même commandant garde sa charge (E-037) | |
+
+## 4. Maisons, couronne et phases
+
+| Action | Attendu | Trace |
+|---|---|---|
+| Ouvrir un vote | 250 de prestige, gratuit pour l'investiture | |
+| Perdre un vote | Trois ans avant un nouveau vote | `caliphal_vote_rejected` |
+| Courtiser une maison | Envoi impossible sans contrepartie choisie ; charge promise due sous deux ans | `caliphal_house_courted` |
+| Lancer les deux intrigues | Issue réussie, échouée et découverte | `caliphal_house_scheme_resolved`, `caliphal_officer_scheme_resolved` |
+| Revendiquer la couronne à 40 % de soutien | L'hégémon cède, dédommage ou refuse | `grand_dar_crown_transferred`, `grand_dar_crown_war` |
+| Gagner la guerre, puis la perdre, puis paix blanche | Un seul titulaire, vassaux conservés, aucune guerre orpheline | |
+| Deux déficits sur trois bilans | Phase non entretenue, poussée vers la Fragmentation ou la Crise | |
+
+Jouer la revendication avec un prétendant vassal direct et avec un prétendant indépendant.
+
+## 5. Localités
+
+Vérifier dans l'infobulle du comté les effets de chacun des cinq rangs. Après la réforme pilote, étendre le registre à un second duché (150 or, deux ans d'attente, trace `caliphal_localities_extended`), y faire monter une ville, puis dissoudre le Dar : le registre se ferme et les effets disparaissent.
+
+## 6. Interface
+
+La ligne « Priorité » de la fenêtre nomme un domaine en français et en anglais, sans clé brute. Son infobulle « En bref » donne l'âge de la phase, les déficits et la conduite à tenir. Un refus d'invitation ou d'entrée affiche chaque condition sur sa propre ligne.
+
+## 7. Cent ans d'observation
+
+1. Partie « mécaniques » de 867 à 967, avec le scénario observateur, puis `python3 tools/test/analyze_observer_log.py debug.log --campagne mecaniques`. Les absences de la section 0.9.1 sont à jouer à la main.
+2. Partie « équilibre » sans scénario ni initiative renforcée.
+3. Noter tous les dix ans la durée d'une année à vitesse 5, la taille de la sauvegarde et la mémoire. Comparer avec la même partie en 0.9.0. Un écart de plus de 10 % est à examiner.
+
+« Accords négociés » ne passe activé par défaut que si les sections 0 à 6 sont bonnes et que ces deux parties se terminent sans erreur répétée.
