@@ -1,0 +1,213 @@
+﻿# Banc de la campagne observateur « mécaniques ». Appelé seulement par oumma_qa_timeline.0001.
+
+# Portée nulle. Le plus fort souverain musulman admissible reçoit les soutiens, puis fonde.
+oumma_qa_timeline_found_effect = {
+	ordered_independent_ruler = {
+		limit = {
+			oumma_l01_sovereign_trigger = yes
+			oumma_l01_signing_trigger = yes
+			highest_held_title_tier >= tier_empire
+		}
+		order_by = max_military_strength
+		max = 1
+		save_scope_as = oumma_qa_founder
+	}
+	if = {
+		limit = { exists = scope:oumma_qa_founder }
+		scope:oumma_qa_founder = {
+			save_scope_as = actor
+			primary_title = { save_scope_as = oumma_l01_partner }
+			if = {
+				limit = { primary_title = { oumma_l01_project_active_trigger = no } }
+				oumma_l01_open_project_effect = { TITLE = scope:oumma_l01_partner }
+			}
+		}
+		every_independent_ruler = {
+			limit = {
+				this != scope:oumma_qa_founder
+				oumma_l01_sovereign_trigger = yes
+				oumma_l01_signing_trigger = yes
+				primary_title ?= {
+					oumma_l01_project_active_trigger = no
+					oumma_l01_support_active_trigger = no
+				}
+			}
+			if = {
+				limit = { scope:oumma_qa_founder = { oumma_l01_project_support_value < oumma_l02_supporters_needed } }
+				save_scope_as = recipient
+				primary_title = { save_scope_as = oumma_l01_owner }
+				oumma_l01_apply_support_effect = yes
+			}
+		}
+		scope:oumma_qa_founder = { oumma_l02_found_dar_effect = yes }
+	}
+	if = {
+		limit = { exists = title:h_dar_al_islam.holder }
+		debug_log = "OUMMA_QA|timeline=foundation|status=OK"
+	}
+	else = { debug_log = "OUMMA_QA|timeline=foundation|status=RETRY" }
+}
+
+# Portée : hégémon. L'offre et son acceptation sont supposées, la transaction est la vraie.
+oumma_qa_timeline_entry_effect = {
+	save_scope_as = actor
+	random_independent_ruler = {
+		limit = {
+			this != scope:actor
+			is_playable_character = yes
+			is_at_war = no
+			highest_held_title_tier >= tier_duchy
+			highest_held_title_tier < scope:actor.highest_held_title_tier
+			oumma_dar_has_core_land_trigger = yes
+			NOR = {
+				government_has_flag = cannot_be_vassal_or_liege
+				government_has_flag = government_is_herder
+				is_confederation_member = yes
+				is_tributary = yes
+			}
+		}
+		save_scope_as = recipient
+		primary_title = { save_scope_as = oumma_l01_owner }
+	}
+	if = {
+		limit = { exists = scope:recipient }
+		add_gold = oumma_dar_entry_gold
+		add_piety = oumma_dar_entry_piety
+		oumma_dar_complete_entry_effect = { RELIGIOUS = $RELIGIOUS$ }
+		if = {
+			limit = { scope:recipient = { liege = scope:actor } }
+			oumma_qa_timeline_$STEP$_OK_effect = yes
+		}
+		else = { oumma_qa_timeline_$STEP$_KO_effect = yes }
+	}
+	else = { oumma_qa_timeline_$STEP$_KO_effect = yes }
+}
+
+# Portée : hégémon. Transfert natif de type conquête d'un comté du socle.
+oumma_qa_timeline_conquest_effect = {
+	save_scope_as = oumma_qa_hegemon
+	random_independent_ruler = {
+		limit = {
+			this != scope:oumma_qa_hegemon
+			any_held_title = {
+				tier = tier_county
+				oumma_dar_core_county_trigger = yes
+				this != prev.capital_county
+			}
+		}
+		random_held_title = {
+			limit = {
+				tier = tier_county
+				oumma_dar_core_county_trigger = yes
+				this != prev.capital_county
+			}
+			save_scope_as = oumma_qa_county
+		}
+	}
+	if = {
+		limit = { exists = scope:oumma_qa_county }
+		oumma_qa_timeline_take_county_effect = yes
+	}
+	if = {
+		limit = { scope:oumma_qa_county ?= { holder = scope:oumma_qa_hegemon } }
+		debug_log = "OUMMA_QA|timeline=military|status=OK"
+	}
+	else = { debug_log = "OUMMA_QA|timeline=military|status=KO" }
+}
+
+# scope:oumma_qa_county et scope:oumma_qa_hegemon posés par l'appelant.
+oumma_qa_timeline_take_county_effect = {
+	create_title_and_vassal_change = {
+		type = conquest
+		save_scope_as = oumma_qa_change
+		add_claim_on_loss = no
+	}
+	scope:oumma_qa_county = {
+		change_title_holder = {
+			holder = scope:oumma_qa_hegemon
+			change = scope:oumma_qa_change
+		}
+	}
+	resolve_title_and_vassal_change = scope:oumma_qa_change
+}
+
+# Portée : hégémon. Vassalise les souverains présents dans le socle, puis prend les comtés restants.
+oumma_qa_timeline_unify_effect = {
+	save_scope_as = oumma_qa_hegemon
+	every_character_war = {
+		limit = {
+			OR = {
+				primary_attacker = scope:oumma_qa_hegemon
+				primary_defender = scope:oumma_qa_hegemon
+			}
+		}
+		end_war = white_peace
+	}
+	every_independent_ruler = {
+		limit = {
+			this != scope:oumma_qa_hegemon
+			highest_held_title_tier < scope:oumma_qa_hegemon.highest_held_title_tier
+			oumma_dar_has_core_land_trigger = yes
+			NOR = {
+				government_has_flag = cannot_be_vassal_or_liege
+				government_has_flag = government_is_herder
+			}
+		}
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = oumma_qa_change
+			add_claim_on_loss = no
+		}
+		change_liege = { liege = scope:oumma_qa_hegemon change = scope:oumma_qa_change }
+		resolve_title_and_vassal_change = scope:oumma_qa_change
+	}
+	oumma_qa_timeline_take_region_effect = { REGION = oumma_grand_dar_arabia }
+	oumma_qa_timeline_take_region_effect = { REGION = oumma_grand_dar_persia }
+	oumma_qa_timeline_take_region_effect = { REGION = oumma_grand_dar_maghreb }
+	oumma_qa_timeline_take_region_effect = { REGION = oumma_grand_dar_hispania }
+	if = {
+		limit = { oumma_dar_full_core_trigger = yes }
+		debug_log = "OUMMA_QA|timeline=full_core|status=OK"
+	}
+	else = { debug_log = "OUMMA_QA|timeline=full_core|status=RETRY" }
+}
+
+oumma_qa_timeline_take_region_effect = {
+	every_county_in_region = {
+		region = $REGION$
+		limit = {
+			exists = holder
+			holder.top_liege != scope:oumma_qa_hegemon
+		}
+		save_scope_as = oumma_qa_county
+		oumma_qa_timeline_take_county_effect = yes
+	}
+}
+
+# Portée : hégémon. Un vassal du socle devient indépendant, le socle doit être relevé incomplet.
+oumma_qa_timeline_fracture_effect = {
+	random_vassal = {
+		limit = {
+			is_landed = yes
+			highest_held_title_tier >= tier_duchy
+			oumma_dar_has_core_land_trigger = yes
+		}
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = oumma_qa_change
+			add_claim_on_loss = no
+		}
+		becomes_independent = { change = scope:oumma_qa_change }
+		resolve_title_and_vassal_change = scope:oumma_qa_change
+	}
+	if = {
+		limit = { oumma_dar_full_core_trigger = no }
+		debug_log = "OUMMA_QA|timeline=fracture|status=OK"
+	}
+	else = { debug_log = "OUMMA_QA|timeline=fracture|status=KO" }
+}
+
+oumma_qa_timeline_diplomatic_OK_effect = { debug_log = "OUMMA_QA|timeline=diplomatic|status=OK" }
+oumma_qa_timeline_diplomatic_KO_effect = { debug_log = "OUMMA_QA|timeline=diplomatic|status=KO" }
+oumma_qa_timeline_religious_OK_effect = { debug_log = "OUMMA_QA|timeline=religious|status=OK" }
+oumma_qa_timeline_religious_KO_effect = { debug_log = "OUMMA_QA|timeline=religious|status=KO" }

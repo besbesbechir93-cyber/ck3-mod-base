@@ -1,11 +1,11 @@
 # Validation de la 0.9.0 : ordre de passage
 
-Base vérifiée : `master@94ecf4c5c`, Florin 1.21.2. Rien de ce qui suit n'a encore été joué sur ce commit.
+Base vérifiée : `7d8b7219c` (réformes et Administration califale), Florin 1.21.2. Rien de ce qui suit n'a encore été joué sur ce commit. Les vérifications détaillées des réformes, des cartes et du panneau sont dans [campagne-grand-dar.md](campagne-grand-dar.md).
 
 ## Installation
 
 1. Fermer CK3 et le lanceur.
-2. Lancer `tools/install/windows/Sync_Oumma.cmd`. Le rapport doit indiquer `COMMIT=` avec le commit de `master` à valider.
+2. Installer la révision à valider. `BUILD_INFO.txt`, dans le dossier du mod, doit indiquer son commit. `Sync_Oumma.cmd` installe `master` : il ne convient que si cette révision y est fusionnée.
 3. Playset avec ce mod seul, option de lancement `-debug_mode`.
 4. Mettre de côté `debug.log` et `error.log` après chaque partie : CK3 les efface au lancement suivant.
 
@@ -31,23 +31,36 @@ Jouer l'étape 6 avant l'étape 9 : une entrée acceptée constitue un royaume, 
 
 ## B. Campagne observateur 1 : mécaniques
 
-867 à 967. Accords négociés, Journal de test et initiative d'observation renforcée activés, préparation du Dar désactivée. Console `observe`, vitesse 5.
+867 à 967. Activer Accords négociés, Journal de test, Test observateur des interactions et **Scénario observateur du Grand Dar**. Laisser la préparation des tests du Dar désactivée. Console `observe`, vitesse 5.
+
+Sans scénario, l'IA n'atteindrait presque jamais les réformes : la proclamation demande 421 comtés, et les quatre votes en dépendent. Le scénario force donc ces situations :
+
+| Vers l'année | Étape forcée |
+|---|---|
+| 868 à 872 | Fondation par le plus puissant empereur musulman |
+| 873, 874, 875 | Entrée négociée, entrée califale, conquête d'un comté |
+| 876 à 900 | Socle complet, paix et gouvernement administratif |
+| 904 | Mort de l'hégémon |
+| 911, puis 913 à 917 | Un vassal quitte le socle, puis le socle est rétabli |
+| 926, puis 929 à 933 | Destruction du titre, puis refondation |
+
+La proclamation, les votes, les nominations et les réformes restent des choix de l'IA. Le parcours dynastique vient des héritages réels.
 
 ```
 python3 tools/test/analyze_observer_log.py debug.log --accords on --campagne mecaniques --md rapport-mecaniques.md
 ```
 
-Le rapport donne une ligne de couverture par mécanique : parcours négocié, califal, dynastique et militaire, succession, chartes, proclamation, perte et rétablissement du socle, refondation. Ce que l'IA n'a pas atteint sort en « non couvert ». Les cibles d'équilibre deviennent de simples avertissements, car l'initiative de l'IA est faussée.
+Le rapport donne une ligne par étape du scénario et par mécanique. Ce qui n'est pas arrivé sort en « non couvert ». Les cibles d'équilibre deviennent des avertissements, car la partie est forcée.
 
-Limite connue : la proclamation demande les 421 comtés du socle pendant deux bilans. Une IA a peu de chances d'y arriver en cent ans, et le banc de test ne sait pas encore préparer cette situation.
+Le scénario n'a pas encore tourné dans le jeu. Faire d'abord un essai jusqu'en 880 et vérifier `OUMMA_QA|timeline=` dans `debug.log`, ainsi que `error.log`, avant de laisser courir les cent ans.
 
 ## C. Campagne observateur 2 : équilibre
 
-Deux parties 867 à 967 avec les mêmes DLC et réglages, initiative renforcée et préparation du Dar désactivées, Journal de test activé. Seule la règle des accords change.
+Deux parties 867 à 967 avec les mêmes DLC et réglages, test observateur, scénario et préparation du Dar désactivés, Journal de test activé. Seule la règle des accords change.
 
 ```
 python3 tools/test/analyze_observer_log.py debug-accords.log --accords on --campagne equilibre --md rapport-accords.md
 python3 tools/test/analyze_observer_log.py debug-historique.log --accords off --campagne equilibre --md rapport-historique.md
 ```
 
-L'analyse échoue si l'initiative renforcée était active ou si une année manque. Pendant un essai de la 0.8.6, le journal s'était arrêté après 32 ans : contrôler que `debug.log` grossit encore vers 900.
+L'analyse échoue si l'initiative renforcée ou le scénario était actif ou si une année manque. Pendant un essai de la 0.8.6, le journal s'était arrêté après 32 ans : contrôler que `debug.log` grossit encore vers 900.

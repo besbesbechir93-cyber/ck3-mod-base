@@ -8,7 +8,7 @@ oumma_dar_note_path_effect = {
 	else = { set_variable = oumma_dar_used_$PATH$ }
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = $TRACE$
+		oumma_trace_$TRACE$_effect = yes
 		debug_log_date = yes
 		debug_log_scopes = yes
 	}
@@ -228,13 +228,13 @@ oumma_dar_complete_entry_effect = {
 			limit = { always = $RELIGIOUS$ }
 			scope:actor = {
 				add_piety = { value = oumma_dar_entry_piety multiply = -1 }
-				oumma_dar_note_path_effect = { PATH = religious TRACE = "OUMMA|v=0.9.0|event=grand_dar_religious" }
+				oumma_dar_note_path_effect = { PATH = religious TRACE = grand_dar_religious }
 			}
 		}
 		else = {
 			scope:actor = {
 				pay_short_term_gold = { target = scope:recipient gold = oumma_dar_entry_gold }
-				oumma_dar_note_path_effect = { PATH = diplomatic TRACE = "OUMMA|v=0.9.0|event=grand_dar_diplomatic" }
+				oumma_dar_note_path_effect = { PATH = diplomatic TRACE = grand_dar_diplomatic }
 			}
 		}
 		oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_dar_entry_accepted }

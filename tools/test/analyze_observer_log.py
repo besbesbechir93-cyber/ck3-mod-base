@@ -47,8 +47,19 @@ COVERAGE = [
     ("proclamation", "grand_dar_proclaimed"),
     ("perte du socle", "grand_dar_fractured"),
     ("rétablissement", "grand_dar_reunited"),
+    ("mandat des Localités", "caliphal_localities_mandate_ratified"),
+    ("inscription du Diyar Rabia", "caliphal_localities_pilot_registration_completed"),
+    ("première réforme, Localités", "caliphal_localities_pilot_reform_ratified"),
+    ("deuxième réforme, civil et commandement", "caliphal_separation_ratified"),
+    ("nomination d'un commandant", "caliphal_military_commander_appointed"),
+    ("troisième réforme, Justice et cultes", "caliphal_justice_ratified"),
+    ("nomination d'un cadi", "caliphal_justice_qadi_appointed"),
+    ("quatrième réforme, Administration califale", "caliphal_constitution_ratified"),
+    ("adoption du gouvernement califal", "caliphal_government_adopted"),
+    ("investiture du successeur", "caliphal_investiture_confirmed"),
 ]
 QA_LINE = re.compile(r"OUMMA_QA_AI\|interaction=(\w+)\|stage=(\w+)")
+TIMELINE_LINE = re.compile(r"OUMMA_QA\|timeline=(\w+)\|status=(\w+)")
 L06_MIN_CIV_YEARS = 3     # hystérésis L04-1 : 3 bilans (la crise peut entrer tout de suite)
 
 
@@ -61,6 +72,11 @@ def parse(path):
             if q:
                 if cur is not None:
                     cur["qa_ai"][q.groups()] += 1
+                continue
+            t = TIMELINE_LINE.search(raw)
+            if t:
+                if cur is not None:
+                    cur["timeline"].append(t.groups())
                 continue
             m = LINE.search(raw.rstrip("\n"))
             if not m:
@@ -82,7 +98,7 @@ def parse(path):
             # Des événements peuvent précéder RUN_START dans le même journal.
             if cur is None or (ev == "RUN_START" and (cur["checks"] or cur["years"] or cur["l06"])):
                 cur = {"version": version, "checks": [], "years": [], "events": Counter(),
-                       "start_date": None, "fails": [], "l06": [], "dar_timeline": [], "qa_ai": Counter()}
+                       "start_date": None, "fails": [], "l06": [], "dar_timeline": [], "qa_ai": Counter(), "timeline": []}
                 runs.append(cur)
             if ev == "RUN_START":
                 last_event = ev
@@ -257,10 +273,18 @@ def analyse_campaign(run, campagne, out):
             (("sent", "envois"), ("accepted", "acceptations"), ("declined", "refus"))))
     if campagne == "equilibre" and run["qa_ai"]:
         out("FAIL", "initiative d'observation renforcée active : cette partie ne mesure pas l'équilibre")
+    if campagne == "equilibre" and run["timeline"]:
+        out("FAIL", "scénario observateur actif : cette partie ne mesure pas l'équilibre")
     if campagne != "mecaniques":
         return
     if not run["qa_ai"]:
         out("WARN", "aucune trace OUMMA_QA_AI : la règle d'initiative renforcée est-elle active ?")
+    if not run["timeline"]:
+        out("WARN", "aucune étape du scénario observateur : la règle est-elle active ?")
+    for step in dict.fromkeys(s for s, _ in run["timeline"]):
+        states = [state for s, state in run["timeline"] if s == step]
+        out("FAIL" if "KO" in states or "OK" not in states else "PASS",
+            f"scénario {step} : " + ("étape exécutée" if "OK" in states and "KO" not in states else "étape manquée, voir debug.log"))
     for label, event in COVERAGE:
         n = run["events"].get(event, 0)
         out("PASS" if n else "FAIL", f"couverture {label} : " + (f"{n} trace(s)" if n else "non couvert, à jouer à la main"))

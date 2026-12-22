@@ -71,6 +71,16 @@ class ObserverLogTests(unittest.TestCase):
         self.assertTrue(self.report(accords="on", campagne="equilibre")["ok"])
         self.assert_failure(self.report(accords="on", campagne="equilibre", extra=[self.QA_TRACE]), "initiative")
 
+    def test_scenario_steps_are_reported_and_excluded_from_balance(self):
+        events = [f"OUMMA|v=0.9.0|event={event}" for _, event in COVERAGE]
+        cycle = {900: [("dar_founded", "yes")], 910: [("dar_dissolved", "no")], 920: [("dar_founded", "yes")]}
+        retry, done, missed = (f"OUMMA_QA|timeline=foundation|status={s}" for s in ("RETRY", "OK", "KO"))
+        base = {"accords": "on", "campagne": "mecaniques", "transitions": cycle}
+        self.assertTrue(self.report(**base, extra=[self.QA_TRACE, retry, done, *events])["ok"])
+        self.assert_failure(self.report(**base, extra=[self.QA_TRACE, retry, *events]), "foundation")
+        self.assert_failure(self.report(**base, extra=[self.QA_TRACE, missed, *events]), "foundation")
+        self.assert_failure(self.report(accords="on", campagne="equilibre", extra=[done]), "scénario")
+
     def test_complete_negotiated_campaign_passes(self):
         for accords in (None, "on"):
             with self.subTest(accords=accords):

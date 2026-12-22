@@ -184,7 +184,7 @@ oumma_caliphal_grant_office_effect = {
 				}
 				if = {
 					limit = { oumma_test_log_on_trigger = yes }
-					debug_log = $TRACE$
+					oumma_trace_$TRACE$_effect = yes
 					debug_log_date = yes
 					debug_log_scopes = yes
 				}
