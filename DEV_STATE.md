@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Portrait du titulaire dans les listes.** Depuis la base `f1c0ccfc1`, une charge pourvue de Commandement ou de Justice et cultes affiche un petit portrait à côté du nom. Les deux boutons utilisent le même titulaire du titre d’office et ouvrent sa fiche native. Le portrait est également disponible dans les résultats de recherche. Contrôles statiques et dix tests Python réussis. Le rendu et le clic restent à vérifier en jeu. [Vérifications en jeu](tests/campagne-grand-dar.md#panneau-de-ladministration-califale).
+
 - **Fiche du titulaire.** Depuis la base `9bd83508d`, le nom du titulaire d’une charge pourvue est un bouton dans les lignes de Commandement et de Justice et cultes. Le clic ouvre la fiche native du personnage qui détient le titre d’office. Le titre du ressort conserve son propre accès à la carte. Contrôles statiques et dix tests Python réussis. L’ouverture de la fiche reste à vérifier en jeu. [Vérifications en jeu](tests/campagne-grand-dar.md#panneau-de-ladministration-califale).
 
 - **État et titulaire dans la liste.** Depuis la base `6a233091f`, les lignes de Commandement et de Justice et cultes affichent l’état de la charge. Lorsqu’elle est pourvue, elles lisent le titulaire du titre d’office de la filière sélectionnée. La liste et les résultats de recherche partagent le même affichage. Contrôles statiques de l’affichage, des références et dix tests Python réussis. Le rendu reste à vérifier en jeu. [Vérifications en jeu](tests/campagne-grand-dar.md#panneau-de-ladministration-califale).

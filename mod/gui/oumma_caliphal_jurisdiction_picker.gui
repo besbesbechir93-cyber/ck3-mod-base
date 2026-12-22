@@ -229,14 +229,32 @@
 					using = Font_Size_Small
 				}
 
-				button_standard_list = {
-					size = { 225 26 }
+				hbox = {
 					visible = "[EqualTo_string(OummaCaliphalPickerOfficeState(Title), 'filled')]"
 					datacontext = "[OummaCaliphalPickerOfficeTitle(Title).GetHolder]"
-					enabled = "[Character.IsValid]"
-					text = "[Character.GetNameNoTooltip]"
-					tooltip = "oumma_caliphal_picker_open_holder"
-					onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+					layoutpolicy_horizontal = expanding
+					spacing = 5
+
+					portrait_button = {
+						using = portrait_base
+						size = { 26 32 }
+						enabled = "[Character.IsValid]"
+						portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+						mask = "gfx/portraits/portrait_mask_head_small.dds"
+						effectname = "NoHighlight"
+						blockoverride "portrait_button_template_tooltip" {
+							tooltip = "oumma_caliphal_picker_open_holder"
+						}
+					}
+
+					button_standard_list = {
+						size = { 0 26 }
+						layoutpolicy_horizontal = expanding
+						enabled = "[Character.IsValid]"
+						text = "[Character.GetNameNoTooltip]"
+						tooltip = "oumma_caliphal_picker_open_holder"
+						onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+					}
 				}
 			}
 		}
