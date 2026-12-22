@@ -30,9 +30,13 @@ oumma_caliphal_command_candidate_trigger = {
 	$AREA$ ?= { save_temporary_scope_as = oumma_officer_evaluated_area }
 	oumma_caliphal_officer_candidate_trigger = { OFFICE = command AREA = scope:oumma_officer_evaluated_area ALLOW_DUAL = yes }
 	martial >= 10
-	# is_knight_permitted reads an army owner's roster. The officer serves the
-	# hegemon, not the holder of the area, so only the gender law is checked here.
+	# The gender law is the hegemon's, for every candidate.
 	can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = title:h_dar_al_islam.holder }
+	# The knight ban belongs to the employer: an appointed officer answers to the hegemon instead.
+	trigger_if = {
+		limit = { is_courtier_of = scope:oumma_officer_evaluated_area.holder }
+		is_knight_permitted = scope:oumma_officer_evaluated_area.holder
+	}
 }
 
 oumma_caliphal_has_valid_command_trigger = {

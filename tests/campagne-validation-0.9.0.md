@@ -54,6 +54,12 @@ Le rapport donne une ligne par étape du scénario et par mécanique. Ce qui n'e
 
 Le scénario n'a pas encore tourné dans le jeu. Faire d'abord un essai jusqu'en 880 et vérifier `OUMMA_QA|timeline=` dans `debug.log`, ainsi que `error.log`, avant de laisser courir les cent ans.
 
+L'essai jusqu'en 880 ne juge ni les charges ni les réformes : leur fenêtre va de 876 à 901 environ. Dans la partie longue, regarder aussi :
+
+- `caliphal_military_commander_appointed` : des nominations répétées chaque année pour le même ressort signalent un commandant renvoyé puis renommé (E-037) ;
+- `OUMMA_QA|vassal_limit=exceeded` : une ligne par an où l'hégémon dépasse sa limite de vassaux, car les officiers deviennent ses vassaux directs ;
+- l'absence de dissolution ne prouve pas la stabilité du Dar : une fois un royaume constitué, la tension ne le dissout plus (E-035).
+
 ## C. Campagne observateur 2 : équilibre
 
 Deux parties 867 à 967 avec les mêmes DLC et réglages, test observateur, scénario et préparation du Dar désactivés, Journal de test activé. Seule la règle des accords change.

@@ -62,6 +62,14 @@ oumma_qa_timeline.0001 = {
 					}
 					else = { debug_log = "OUMMA_QA|timeline=administrative|status=KO" }
 				}
+				# Les officiers titrés deviennent vassaux directs : relever un dépassement de la limite.
+				if = {
+					limit = {
+						global_var:oumma_qa_timeline_year > 10
+						vassal_limit_available < 0
+					}
+					debug_log = "OUMMA_QA|vassal_limit=exceeded"
+				}
 				if = {
 					limit = { global_var:oumma_qa_timeline_year = 38 }
 					debug_log = "OUMMA_QA|timeline=succession|status=OK"
