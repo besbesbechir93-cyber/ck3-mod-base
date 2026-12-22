@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Infobulle des titulaires.** Depuis la base `2e832a447`, dans les listes et les résultats de recherche, le portrait affiche la charge de la ligne, son échelon territorial et les ressorts couverts dans la filière. La liste lit les titres actuels du personnage et retrouve le vrai ressort de chaque office ouvert, y compris un second commandement ducal. Contrôles statiques, références et dix tests Python réussis. Le survol, le défilement et le clic restent à vérifier en jeu. [Vérifications en jeu](tests/campagne-grand-dar.md#panneau-de-ladministration-califale).
+
 - **Cadres des portraits par filière.** Depuis la base `526308152`, `mod/gui/oumma_caliphal_jurisdiction_picker.gui` reprend les couleurs des Cartes du Dar dans les listes et les résultats de recherche. Le Civil est doré, le Commandement rouge brique et Justice et cultes bleu-vert. Le cadre laisse passer le clic vers le portrait. Contrôles statiques, références et dix tests Python réussis. Le rendu et le clic restent à vérifier en jeu. [Vérifications en jeu](tests/campagne-grand-dar.md#panneau-de-ladministration-califale).
 
 - **Nom et portrait dans le Civil.** Depuis la base `2b59657e5`, les lignes du Civil affichent le nom et le portrait du gouverneur dans les listes et les résultats de recherche. Les deux ouvrent la fiche du titulaire du titre territorial sélectionné. Le même composant affiche les titulaires des deux autres filières. Contrôles statiques, références et dix tests Python réussis. Le rendu et le clic restent à vérifier en jeu.

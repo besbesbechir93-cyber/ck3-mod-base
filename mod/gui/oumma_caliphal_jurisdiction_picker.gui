@@ -252,6 +252,69 @@
 		alwaystransparent = yes
 	}
 
+	type oumma_caliphal_picker_holder_tooltip = scrolltip {
+		blockoverride "scrolltip_size" {
+			size = { 320 0 }
+		}
+
+		blockoverride "scrolltip_header" {
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				ignoreinvisible = yes
+				margin_top = 8
+				spacing = 4
+
+				# The enclosing picker row still supplies the territorial Title here.
+				text_multi = {
+					visible = "[Not(OummaCaliphalPickerOfficeBranch)]"
+					autoresize = yes
+					max_width = 300
+					default_format = "#T"
+					text = "oumma_caliphal_picker_civil_charge"
+				}
+				text_multi = {
+					visible = "[OummaCaliphalPickerOfficeBranch]"
+					autoresize = yes
+					max_width = 300
+					default_format = "#T"
+					text = "[OummaCaliphalPickerOfficeTitle(Title).GetNameNoTierNoTooltip]"
+				}
+				text_multi = {
+					autoresize = yes
+					max_width = 300
+					text = "oumma_caliphal_picker_charge_tier"
+				}
+				text_single = {
+					text = "oumma_caliphal_picker_covered_jurisdictions"
+				}
+			}
+		}
+
+		blockoverride "scrolltip_content" {
+			flowcontainer = {
+				direction = vertical
+				spacing = 2
+				margin = { 12 0 }
+				ignoreinvisible = yes
+				datamodel = "[Character.GetTitles]"
+
+				item = {
+					text_multi = {
+						visible = "[OummaCaliphalPickerCoverageMatches(Title)]"
+						autoresize = yes
+						max_width = 288
+						text = "[Select_CString(OummaCaliphalPickerOfficeBranch, OummaCaliphalPickerOfficeArea(Title).GetNameNoTooltip, Title.GetNameNoTooltip)]"
+					}
+				}
+			}
+		}
+
+		blockoverride "input_info_text_bottom" {
+			text = "oumma_caliphal_picker_open_holder"
+			default_format = "#weak"
+		}
+	}
+
 	type oumma_caliphal_picker_holder = hbox {
 		layoutpolicy_horizontal = expanding
 		spacing = 5
@@ -264,7 +327,10 @@
 			mask = "gfx/portraits/portrait_mask_head_small.dds"
 			effectname = "NoHighlight"
 			blockoverride "portrait_button_template_tooltip" {
-				tooltip = "oumma_caliphal_picker_open_holder"
+				tooltip_visible = "[And(Character.IsValid, Not(IsInteractionMenuOpenForCharacter(Character.GetID)))]"
+				tooltipwidget = {
+					oumma_caliphal_picker_holder_tooltip = {}
+				}
 			}
 
 			# Same palette as the corresponding tracks in the Dar atlas.

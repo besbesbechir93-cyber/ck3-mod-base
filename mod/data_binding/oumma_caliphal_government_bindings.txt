@@ -113,6 +113,23 @@ macro = {
 	replace_with = "Localize(Select_CString(EqualTo_string(State, 'filled'), 'oumma_caliphal_picker_state_filled', Select_CString(EqualTo_string(State, 'vacant'), 'oumma_caliphal_picker_state_vacant', 'oumma_caliphal_picker_state_closed')))"
 }
 
+# The tooltip only reads the incumbent's current titles. Offices point back to
+# their territorial jurisdiction, which must still point to the same open office.
+macro = {
+	definition = "OummaCaliphalPickerOfficeArea(Office)"
+	replace_with = "OummaMapOfficeTitle(Office, 'oumma_caliphal_territory')"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerHeldOfficeCovers(Office, Area)"
+	replace_with = "And3(Area.IsValid, ObjectsEqual(Office.Self, OummaCaliphalPickerOfficeTitle(Area)), EqualTo_string(OummaCaliphalPickerOfficeState(Area), 'filled'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerCoverageMatches(HeldTitle)"
+	replace_with = "Or(And(Not(OummaCaliphalPickerOfficeBranch), OummaMapCivilArea(HeldTitle)), And(OummaCaliphalPickerOfficeBranch, OummaCaliphalPickerHeldOfficeCovers(HeldTitle, OummaCaliphalPickerOfficeArea(HeldTitle))))"
+}
+
 macro = {
 	definition = "OummaCaliphalPickerMatchesFilters(Area)"
 	replace_with = "And3(Area.HasHolder, OummaCaliphalPickerMatchesRegion(Area), Or3(Not(OummaCaliphalPickerOfficeBranch), Not(GetVariableSystem.Exists('oumma_caliphal_picker_office_state')), GetVariableSystem.HasValue('oumma_caliphal_picker_office_state', OummaCaliphalPickerOfficeState(Area))))"
