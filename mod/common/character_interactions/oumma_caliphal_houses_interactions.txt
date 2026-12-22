@@ -1,0 +1,259 @@
+﻿# Lot 4 (0.9.1): politics of the houses.
+
+# The hegemon settles a vote directly: a hook, gold or a promised office.
+oumma_caliphal_court_house_interaction = {
+	category = interaction_category_vassal
+	common_interaction = yes
+	icon = hook_icon
+	desc = oumma_caliphal_court_house_interaction_desc
+	notification_text = oumma_caliphal_court_house_proposal
+	popup_on_receive = yes
+	ai_min_reply_days = 2
+	ai_max_reply_days = 8
+	cooldown_against_recipient = { months = 6 }
+
+	is_available = {
+		oumma_l02_hegemon_trigger = yes
+		oumma_l01_signing_trigger = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_consultation_open }
+	}
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = { oumma_caliphal_elector_trigger = yes }
+	}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = oumma_caliphal_house_already_supports_tt
+			scope:recipient = { NOT = { oumma_caliphal_house_on_side_trigger = { SIDE = supporters } } }
+		}
+	}
+	send_options_exclusive = yes
+	send_option = {
+		flag = hook
+		localization = SCHEME_HOOK
+		is_valid = { scope:actor = { has_usable_hook = scope:recipient } }
+	}
+	send_option = {
+		flag = oumma_house_gold
+		localization = oumma_house_gold_option
+		is_valid = { scope:actor = { gold >= oumma_caliphal_house_vote_gold } }
+		starts_enabled = { scope:actor = { gold >= oumma_caliphal_house_vote_gold } }
+	}
+	send_option = {
+		flag = oumma_house_office
+		localization = oumma_house_office_option
+		is_valid = { scope:recipient = { NOT = { has_variable = oumma_office_promised } } }
+		starts_enabled = { scope:actor = { gold < oumma_caliphal_house_vote_gold } }
+	}
+
+	auto_accept = {
+		custom_description = {
+			text = "spending_hook"
+			subject = scope:actor
+			object = scope:recipient
+			scope:hook = yes
+		}
+	}
+	on_accept = {
+		if = {
+			limit = { scope:hook = yes }
+			scope:actor = { use_hook = scope:recipient }
+		}
+		else_if = {
+			limit = { scope:oumma_house_gold = yes }
+			scope:actor = { pay_short_term_gold = { target = scope:recipient gold = oumma_caliphal_house_vote_gold } }
+		}
+		else_if = {
+			limit = { scope:oumma_house_office = yes }
+			custom_tooltip = oumma_caliphal_office_promise_tt
+			hidden_effect = {
+				scope:recipient = {
+					set_variable = { name = oumma_office_promised value = scope:actor }
+					set_variable = { name = oumma_office_promise_term value = yes years = 2 }
+				}
+			}
+		}
+		custom_tooltip = oumma_caliphal_house_supports_tt
+		hidden_effect = {
+			if = {
+				limit = { scope:recipient = { oumma_caliphal_elector_trigger = yes } }
+				scope:recipient = { oumma_caliphal_house_supports_effect = yes }
+				if = {
+					limit = { oumma_test_log_on_trigger = yes }
+					debug_log = "OUMMA|v=0.9.1|event=caliphal_house_courted"
+					debug_log_date = yes
+					debug_log_scopes = yes
+				}
+			}
+		}
+	}
+
+	ai_targets = { ai_recipients = vassals max = 15 }
+	ai_frequency = 3
+	ai_will_do = { base = 40 }
+	ai_accept = {
+		base = -30
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+		modifier = {
+			add = 40
+			desc = oumma_house_gold_option
+			scope:oumma_house_gold ?= yes
+		}
+		modifier = {
+			add = 35
+			desc = oumma_house_office_option
+			scope:oumma_house_office ?= yes
+		}
+		modifier = {
+			add = -25
+			desc = oumma_house_memory_against
+			scope:recipient.house ?= { has_variable = oumma_house_voted_against }
+		}
+	}
+}
+
+oumma_win_house_interaction = {
+	category = interaction_category_friendly
+	common_interaction = yes
+	icon = icon_scheme_challenge_status
+	send_name = START_SCHEME
+	scheme = oumma_win_house
+	ignores_pending_interaction_block = yes
+	desc = oumma_win_house_interaction_desc
+	auto_accept = yes
+
+	ai_targets = {
+		ai_recipients = peer_vassals
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 12
+		kingdom = 6
+		empire = 6
+		hegemony = 3
+	}
+
+	is_available = { oumma_l01_enabled_trigger = yes title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_consultation_open } }
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = { oumma_caliphal_elector_trigger = yes }
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			can_start_scheme = {
+				type = oumma_win_house
+				target_character = scope:recipient
+			}
+		}
+		custom_tooltip = {
+			text = oumma_win_house_side_tt
+			scope:actor = {
+				OR = {
+					oumma_caliphal_argues_for_trigger = yes
+					oumma_caliphal_argues_against_trigger = yes
+				}
+			}
+		}
+		custom_tooltip = {
+			text = oumma_win_house_other_side_tt
+			scope:recipient = { oumma_caliphal_can_be_won_over_trigger = { SCHEMER = scope:actor } }
+		}
+	}
+	on_accept = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = oumma_win_house_started_title
+				left_icon = scope:actor
+				right_icon = scope:recipient
+				begin_scheme_basic_effect = {
+					SCHEME_TYPE = oumma_win_house
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = scope:recipient
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 25
+		modifier = { add = 25 scope:actor = { has_trait = gregarious } }
+		modifier = { factor = 0 scope:actor = { scheme_generic_ai_blocker_trigger = yes } }
+	}
+}
+
+oumma_discredit_officer_interaction = {
+	category = interaction_category_hostile
+	common_interaction = yes
+	icon = icon_scheme_slander
+	send_name = START_SCHEME
+	scheme = oumma_discredit_officer
+	ignores_pending_interaction_block = yes
+	desc = oumma_discredit_officer_interaction_desc
+	auto_accept = yes
+
+	ai_targets = {
+		ai_recipients = peer_vassals
+		max = 10
+	}
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 12
+		kingdom = 6
+		empire = 6
+		hegemony = 3
+	}
+
+	is_available = { oumma_l01_enabled_trigger = yes oumma_caliphal_separation_active_trigger = yes }
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = { oumma_caliphal_is_officer_trigger = yes }
+		scope:actor = { top_liege = title:h_dar_al_islam.holder }
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			can_start_scheme = {
+				type = oumma_discredit_officer
+				target_character = scope:recipient
+			}
+		}
+		custom_tooltip = {
+			text = oumma_discredit_house_tt
+			scope:actor = { NOT = { house ?= scope:recipient.house } }
+		}
+	}
+	on_accept = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = oumma_discredit_officer_started_title
+				left_icon = scope:actor
+				right_icon = scope:recipient
+				begin_scheme_basic_effect = {
+					SCHEME_TYPE = oumma_discredit_officer
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = scope:recipient
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 20
+			scope:actor = { opinion = { target = scope:recipient value <= -20 } }
+		}
+		modifier = { add = 20 scope:actor = { has_relation_rival = scope:recipient } }
+		modifier = { factor = 0 scope:actor = { OR = { has_trait = honest has_trait = compassionate } } }
+	}
+}

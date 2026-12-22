@@ -137,7 +137,7 @@ def main():
                    "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
                    "common/buildings", "common/districts", "common/traits",
                    "common/lifestyles", "common/focuses", "common/lifestyle_perks", "common/secret_types",
-                   "common/opinion_modifiers", "common/casus_belli_types",
+                   "common/opinion_modifiers", "common/casus_belli_types", "common/schemes",
                    "common/character_interactions", "common/scripted_relations"]:
         mod_defs |= toplevel_names(files(folder))
     for p in files("common/lifestyle_perks"):

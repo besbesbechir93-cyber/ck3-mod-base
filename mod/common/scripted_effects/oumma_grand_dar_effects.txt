@@ -59,6 +59,8 @@ oumma_dar_clear_realm_effect = {
 		remove_variable = oumma_dar_refusal_1
 		remove_variable = oumma_dar_refusal_2
 		remove_variable = oumma_dar_refusal_3
+		remove_variable = oumma_caliphal_vote_rejected
+		remove_variable = oumma_dar_crown_disputed
 		remove_variable = oumma_dar_stable_years
 		remove_variable = oumma_dar_confirmation_pending
 		remove_variable = oumma_dar_succession_grace
@@ -76,6 +78,7 @@ oumma_dar_yearly_realm_effect = {
 	oumma_caliphal_review_constitution_effect = yes
 	oumma_caliphal_localities_review_pilot_effect = yes
 	oumma_caliphal_review_separation_effect = yes
+	oumma_caliphal_review_promises_effect = yes
 	title:h_dar_al_islam = {
 		if = {
 			limit = {
@@ -85,6 +88,7 @@ oumma_dar_yearly_realm_effect = {
 					holder = { oumma_caliphal_localities_sponsor_trigger = no }
 				}
 			}
+			holder = { oumma_caliphal_note_failed_vote_effect = yes }
 			oumma_caliphal_localities_clear_consultation_effect = yes
 			if = {
 				limit = { oumma_test_log_on_trigger = yes }

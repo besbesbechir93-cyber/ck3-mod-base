@@ -1,0 +1,183 @@
+﻿# Lot 4 (0.9.1). The house remembers its last position for ten years.
+
+# Character scope: the head of the house.
+oumma_caliphal_remember_vote_effect = {
+	house ?= {
+		remove_variable = oumma_house_voted_for
+		remove_variable = oumma_house_voted_against
+		set_variable = { name = oumma_house_voted_$POSITION$ value = yes years = 10 }
+	}
+}
+
+oumma_caliphal_set_house_side_effect = {
+	save_temporary_scope_as = oumma_house_moved
+	title:h_dar_al_islam = {
+		if = {
+			limit = { is_target_in_variable_list = { name = oumma_caliphal_localities_$LEFT$ target = scope:oumma_house_moved.house } }
+			remove_list_variable = { name = oumma_caliphal_localities_$LEFT$ target = scope:oumma_house_moved.house }
+		}
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = oumma_caliphal_localities_$SIDE$ target = scope:oumma_house_moved.house } } }
+			add_to_variable_list = { name = oumma_caliphal_localities_$SIDE$ target = scope:oumma_house_moved.house }
+		}
+	}
+	oumma_caliphal_remember_vote_effect = { POSITION = $POSITION$ }
+}
+
+oumma_caliphal_house_supports_effect = {
+	oumma_caliphal_set_house_side_effect = { LEFT = opponents SIDE = supporters POSITION = for }
+}
+
+oumma_caliphal_house_opposes_effect = {
+	oumma_caliphal_set_house_side_effect = { LEFT = supporters SIDE = opponents POSITION = against }
+}
+
+# Character scope: the hegemon. A vote that expired without ratification closes
+# the subject for three years, except for an investiture.
+oumma_caliphal_note_failed_vote_effect = {
+	if = {
+		limit = {
+			oumma_caliphal_localities_sponsor_trigger = yes
+			oumma_caliphal_can_seek_investiture_trigger = no
+		}
+		title:h_dar_al_islam = { set_variable = { name = oumma_caliphal_vote_rejected value = yes years = 3 } }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			debug_log = "OUMMA|v=0.9.1|event=caliphal_vote_rejected"
+			debug_log_date = yes
+		}
+	}
+}
+
+# Character scope: the hegemon, once a year. An office promised for a vote must
+# reach the house within two years.
+oumma_caliphal_review_promises_effect = {
+	save_temporary_scope_as = oumma_promise_giver
+	every_vassal_or_below = {
+		limit = { has_variable = oumma_office_promised }
+		if = {
+			limit = { oumma_caliphal_house_holds_office_trigger = yes }
+			remove_variable = oumma_office_promised
+		}
+		else_if = {
+			limit = { NOT = { has_variable = oumma_office_promise_term } }
+			if = {
+				limit = { var:oumma_office_promised = scope:oumma_promise_giver }
+				add_opinion = { target = scope:oumma_promise_giver modifier = oumma_office_promise_broken_opinion }
+				oumma_caliphal_remember_vote_effect = { POSITION = against }
+			}
+			remove_variable = oumma_office_promised
+		}
+	}
+}
+
+# Scheme scope, once the preparation is over.
+oumma_resolve_win_house_scheme_effect = {
+	save_scope_as = scheme
+	scheme_target_character = { save_scope_as = target }
+	scheme_owner = { save_scope_as = owner }
+	random = {
+		chance = scope:scheme.scheme_success_chance
+		save_scope_value_as = { name = scheme_successful value = yes }
+	}
+	if = {
+		limit = { scope:target = { oumma_caliphal_can_be_won_over_trigger = { SCHEMER = scope:owner } } }
+		if = {
+			limit = { exists = scope:scheme_successful }
+			if = {
+				limit = { scope:owner = { oumma_caliphal_argues_for_trigger = yes } }
+				scope:target = { oumma_caliphal_house_supports_effect = yes }
+			}
+			else = { scope:target = { oumma_caliphal_house_opposes_effect = yes } }
+			oumma_scheme_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_win_house_success_title }
+		}
+		else = {
+			if = {
+				limit = { scope:owner = { oumma_caliphal_argues_for_trigger = yes } }
+				scope:target = { oumma_caliphal_house_opposes_effect = yes }
+			}
+			else = { scope:target = { oumma_caliphal_house_supports_effect = yes } }
+			scope:target = { add_opinion = { target = scope:owner modifier = oumma_house_pressured_opinion } }
+			oumma_scheme_notice_effect = { TYPE = event_toast_effect_bad TITLE = oumma_win_house_failure_title }
+		}
+	}
+	else = { oumma_scheme_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_win_house_moot_title } }
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.9.1|event=caliphal_house_scheme_resolved"
+		debug_log_date = yes
+		debug_log_scopes = yes
+	}
+	scope:scheme = { end_scheme = yes }
+}
+
+oumma_resolve_discredit_officer_scheme_effect = {
+	save_scope_as = scheme
+	scheme_target_character = { save_scope_as = target }
+	scheme_owner = { save_scope_as = owner }
+	random = {
+		chance = scope:scheme.scheme_success_chance
+		save_scope_value_as = { name = scheme_successful value = yes }
+	}
+	if = {
+		limit = { scope:target = { oumma_caliphal_is_officer_trigger = yes } }
+		if = {
+			limit = { exists = scope:scheme_successful }
+			scope:target = {
+				oumma_caliphal_change_merit_effect = { ADD = oumma_merit_discredited }
+				oumma_caliphal_add_blame_effect = yes
+			}
+			oumma_scheme_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_discredit_success_title }
+		}
+		else = {
+			scope:target = { add_opinion = { target = scope:owner modifier = oumma_officer_slandered_opinion } }
+			scope:owner = { add_prestige = -100 }
+			oumma_scheme_notice_effect = { TYPE = event_toast_effect_bad TITLE = oumma_discredit_failure_title }
+		}
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.9.1|event=caliphal_officer_scheme_resolved"
+		debug_log_date = yes
+		debug_log_scopes = yes
+	}
+	scope:scheme = { end_scheme = yes }
+}
+
+oumma_scheme_notice_effect = {
+	scope:owner = {
+		send_interface_toast = {
+			type = $TYPE$
+			title = $TITLE$
+			left_icon = scope:target
+		}
+	}
+}
+
+# Front scope, after the phase has reached its minimum age. A favourable phase
+# with two needs unmet for three reviews in a row slides toward its opposite.
+oumma_phase_upkeep_effect = {
+	if = {
+		limit = {
+			oumma_phase_has_upkeep_trigger = yes
+			has_variable = oumma_l04_deficits
+			var:oumma_l04_deficits >= oumma_phase_upkeep_deficits
+		}
+		if = {
+			limit = { has_variable = oumma_phase_unpaid_years }
+			change_variable = { name = oumma_phase_unpaid_years add = 1 }
+		}
+		else = { set_variable = { name = oumma_phase_unpaid_years value = 1 } }
+		if = {
+			limit = {
+				var:oumma_phase_unpaid_years >= oumma_phase_upkeep_reviews
+				var:oumma_phase_years >= oumma_phase_min_years
+			}
+			trigger_sub_region_catalyst = oumma_catalyst_phase_unpaid
+		}
+	}
+	else_if = {
+		limit = { has_variable = oumma_phase_unpaid_years }
+		remove_variable = oumma_phase_unpaid_years
+	}
+}

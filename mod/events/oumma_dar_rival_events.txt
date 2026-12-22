@@ -1,0 +1,101 @@
+﻿namespace = oumma_dar_rival
+
+# The hegemon answers a claimant backed by the houses.
+oumma_dar_rival.0001 = {
+	type = character_event
+	title = oumma_dar_rival.0001.t
+	desc = oumma_dar_rival.0001.desc
+	theme = realm
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:oumma_dar_claimant animation = personality_bold }
+	trigger = { oumma_dar_crown_dispute_current_trigger = yes }
+
+	option = {
+		name = oumma_dar_rival.0001.a
+		custom_tooltip = oumma_dar_rival_cede_tt
+		hidden_effect = {
+			oumma_dar_transfer_crown_effect = {
+				HEGEMON = scope:oumma_dar_disputed_hegemon
+				CLAIMANT = scope:oumma_dar_claimant
+				TYPE = granted
+			}
+		}
+		ai_chance = {
+			base = 5
+			modifier = { add = 15 has_trait = craven }
+			modifier = { add = 15 has_trait = content }
+			modifier = {
+				add = 20
+				scope:oumma_dar_claimant.max_military_strength > max_military_strength
+			}
+		}
+	}
+	option = {
+		name = oumma_dar_rival.0001.b
+		trigger = { gold >= oumma_dar_crown_compensation_gold }
+		pay_short_term_gold = { target = scope:oumma_dar_claimant gold = oumma_dar_crown_compensation_gold }
+		scope:oumma_dar_claimant = {
+			add_opinion = { target = root modifier = oumma_dar_claim_settled_opinion }
+			trigger_event = { id = oumma_dar_rival.0003 days = 1 }
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.5 has_trait = greedy }
+			modifier = { add = 20 has_trait = diplomat }
+		}
+	}
+	option = {
+		name = oumma_dar_rival.0001.c
+		custom_tooltip = oumma_dar_rival_refuse_tt
+		scope:oumma_dar_claimant = { trigger_event = { id = oumma_dar_rival.0002 days = 1 } }
+		ai_chance = {
+			base = 40
+			modifier = { add = 25 has_trait = brave }
+			modifier = { add = 25 has_trait = arrogant }
+			modifier = { add = 20 has_trait = stubborn }
+		}
+	}
+}
+
+# The claimant was refused.
+oumma_dar_rival.0002 = {
+	type = character_event
+	title = oumma_dar_rival.0002.t
+	desc = oumma_dar_rival.0002.desc
+	theme = war
+	left_portrait = { character = root animation = anger }
+	right_portrait = { character = scope:oumma_dar_disputed_hegemon animation = personality_bold }
+	trigger = { oumma_dar_crown_dispute_current_trigger = yes }
+
+	option = {
+		name = oumma_dar_rival.0002.a
+		custom_tooltip = oumma_dar_rival_war_tt
+		hidden_effect = { oumma_dar_start_crown_war_effect = yes }
+		ai_chance = {
+			base = 50
+			modifier = { add = 30 has_trait = brave }
+			modifier = { add = 20 has_trait = ambitious }
+			modifier = {
+				factor = 0.1
+				max_military_strength < scope:oumma_dar_disputed_hegemon.half_max_military_strength
+			}
+		}
+	}
+	option = {
+		name = oumma_dar_rival.0002.b
+		add_prestige = -250
+		ai_chance = {
+			base = 40
+			modifier = { add = 30 has_trait = craven }
+		}
+	}
+}
+
+oumma_dar_rival.0003 = {
+	type = character_event
+	title = oumma_dar_rival.0003.t
+	desc = oumma_dar_rival.0003.desc
+	theme = realm
+	left_portrait = { character = root animation = happiness }
+	option = { name = oumma_dar_rival.0003.a }
+}

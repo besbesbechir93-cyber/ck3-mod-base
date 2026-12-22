@@ -1,0 +1,126 @@
+﻿# Lot 4 (0.9.1): the houses' votes and the rival claimant.
+
+# Title scope: the crown. A round is over once its list of voters is cleared.
+oumma_caliphal_vote_round_over_trigger = {
+	NOT = { has_variable = oumma_caliphal_localities_consultation_open }
+	NOT = { variable_list_size = { name = oumma_caliphal_localities_electorate value > 0 } }
+}
+
+# Character scope: the head of a house called to the current vote.
+oumma_caliphal_elector_trigger = {
+	exists = house
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_consultation_open }
+	oumma_caliphal_localities_house_head_trigger = yes
+	save_temporary_scope_as = oumma_elector_checked
+	title:h_dar_al_islam = {
+		is_target_in_variable_list = { name = oumma_caliphal_localities_electorate target = scope:oumma_elector_checked.house }
+	}
+}
+
+oumma_caliphal_house_on_side_trigger = {
+	exists = house
+	save_temporary_scope_as = oumma_elector_checked
+	title:h_dar_al_islam = {
+		is_target_in_variable_list = { name = oumma_caliphal_localities_$SIDE$ target = scope:oumma_elector_checked.house }
+	}
+}
+
+# The hegemon proposes, so the hegemon always argues for the proposal.
+oumma_caliphal_argues_for_trigger = {
+	OR = {
+		has_title = title:h_dar_al_islam
+		oumma_caliphal_house_on_side_trigger = { SIDE = supporters }
+	}
+}
+
+oumma_caliphal_argues_against_trigger = {
+	NOT = { has_title = title:h_dar_al_islam }
+	oumma_caliphal_house_on_side_trigger = { SIDE = opponents }
+}
+
+oumma_caliphal_can_be_won_over_trigger = {
+	save_temporary_scope_as = oumma_house_to_win
+	oumma_caliphal_elector_trigger = yes
+	OR = {
+		AND = {
+			$SCHEMER$ = { oumma_caliphal_argues_for_trigger = yes }
+			NOT = { oumma_caliphal_house_on_side_trigger = { SIDE = supporters } }
+		}
+		AND = {
+			$SCHEMER$ = { oumma_caliphal_argues_against_trigger = yes }
+			NOT = { oumma_caliphal_house_on_side_trigger = { SIDE = opponents } }
+		}
+	}
+}
+
+# Reforms already on the crown tell which one is being debated.
+oumma_caliphal_debating_justice_trigger = {
+	title:h_dar_al_islam = {
+		has_variable = oumma_caliphal_separation_ratified
+		NOT = { has_variable = oumma_caliphal_justice_ratified }
+	}
+}
+
+oumma_caliphal_debating_autonomy_trigger = {
+	title:h_dar_al_islam = {
+		has_variable = oumma_caliphal_localities_pilot_reform_completed
+		OR = {
+			NOT = { has_variable = oumma_caliphal_separation_ratified }
+			has_variable = oumma_caliphal_justice_ratified
+		}
+	}
+}
+
+oumma_caliphal_house_holds_office_trigger = {
+	house ?= {
+		any_house_member = {
+			any_held_title = { has_variable = oumma_caliphal_territory }
+			top_liege = title:h_dar_al_islam.holder
+		}
+	}
+}
+
+# Character scope: a Muslim king of the Dar, vassal or member, who can claim it.
+oumma_dar_crown_rival_trigger = {
+	oumma_l01_enabled_trigger = yes
+	has_global_variable = oumma_l02_political_dar
+	is_alive = yes
+	is_landed = yes
+	highest_held_title_tier >= tier_kingdom
+	oumma_is_muslim_trigger = yes
+	NOT = { has_title = title:h_dar_al_islam }
+	title:h_dar_al_islam.holder ?= { oumma_l02_hegemon_trigger = yes }
+	OR = {
+		is_vassal_of = title:h_dar_al_islam.holder
+		AND = {
+			is_independent_ruler = yes
+			oumma_l02_is_member_trigger = yes
+		}
+	}
+}
+
+oumma_dar_crown_dispute_current_trigger = {
+	scope:oumma_dar_claimant ?= {
+		oumma_dar_crown_rival_trigger = yes
+		is_imprisoned = no
+		is_at_war = no
+	}
+	title:h_dar_al_islam.holder ?= { this = scope:oumma_dar_disputed_hegemon }
+}
+
+# Front scope: phases that must be paid for with working institutions.
+oumma_phase_has_upkeep_trigger = {
+	OR = {
+		sub_region_current_phase = oumma_phase_caliphate
+		sub_region_current_phase = oumma_phase_coexistence
+		sub_region_current_phase = oumma_phase_renewal
+	}
+}
+
+oumma_dar_house_prefers_claimant_trigger = {
+	oumma_caliphal_localities_house_head_trigger = yes
+	this != scope:oumma_dar_claimant_seen
+	save_temporary_scope_value_as = { name = oumma_opinion_of_hegemon value = "opinion(title:h_dar_al_islam.holder)" }
+	opinion = { target = scope:oumma_dar_claimant_seen value >= 10 }
+	opinion = { target = scope:oumma_dar_claimant_seen value > scope:oumma_opinion_of_hegemon }
+}
