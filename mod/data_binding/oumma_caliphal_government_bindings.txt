@@ -87,3 +87,23 @@ macro = {
 	definition = "OummaCaliphalPickerMatchesRegion(Area)"
 	replace_with = "Or3(Not(GetVariableSystem.Exists('oumma_caliphal_picker_region')), GetVariableSystem.HasValue('oumma_caliphal_picker_region', Area.GetDeJureLiege.GetKey), GetVariableSystem.HasValue('oumma_caliphal_picker_region', Area.GetDeJureLiege.GetDeJureLiege.GetKey))"
 }
+
+macro = {
+	definition = "OummaCaliphalPickerOfficeBranch"
+	replace_with = "Or(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'command'), GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'justice'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerOfficeValue(CommandValue, JusticeValue)"
+	replace_with = "Select_CString(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'command'), CommandValue, JusticeValue)"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerOfficeState(Area)"
+	replace_with = "Select_CString(GetScriptedGui(OummaCaliphalPickerOfficeValue('oumma_caliphal_map_command_is_open', 'oumma_caliphal_map_justice_is_open')).IsShown(OummaMapPlayer(Area)), Select_CString(OummaMapOfficeTitle(Area, OummaCaliphalPickerOfficeValue('oumma_caliphal_command_title', 'oumma_caliphal_justice_title')).HasHolder, 'filled', 'vacant'), 'closed')"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerMatchesFilters(Area)"
+	replace_with = "And3(Area.HasHolder, OummaCaliphalPickerMatchesRegion(Area), Or3(Not(OummaCaliphalPickerOfficeBranch), Not(GetVariableSystem.Exists('oumma_caliphal_picker_office_state')), GetVariableSystem.HasValue('oumma_caliphal_picker_office_state', OummaCaliphalPickerOfficeState(Area))))"
+}

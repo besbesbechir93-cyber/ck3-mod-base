@@ -28,6 +28,38 @@
 			visible = "[Or(EqualTo_string(OummaCaliphalPickerMode, 'dejure_counties'), EqualTo_string(OummaCaliphalPickerMode, 'dejure_duchies'))]"
 		}
 
+		hbox = {
+			name = "oumma_caliphal_picker_state_filters"
+			visible = "[OummaCaliphalPickerOfficeBranch]"
+			layoutpolicy_horizontal = expanding
+			spacing = 4
+
+			button_standard = {
+				size = { 120 30 }
+				text = "oumma_caliphal_picker_state_all"
+				down = "[Not(GetVariableSystem.Exists('oumma_caliphal_picker_office_state'))]"
+				onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_office_state')]"
+			}
+			button_standard = {
+				size = { 74 30 }
+				text = "oumma_caliphal_picker_state_closed"
+				down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_office_state', 'closed')]"
+				onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_office_state', 'closed')]"
+			}
+			button_standard = {
+				size = { 74 30 }
+				text = "oumma_caliphal_picker_state_vacant"
+				down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_office_state', 'vacant')]"
+				onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_office_state', 'vacant')]"
+			}
+			button_standard = {
+				size = { 78 30 }
+				text = "oumma_caliphal_picker_state_filled"
+				down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_office_state', 'filled')]"
+				onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_office_state', 'filled')]"
+			}
+		}
+
 		scrollbox = {
 			layoutpolicy_horizontal = expanding
 			layoutpolicy_vertical = expanding
@@ -63,7 +95,7 @@
 						item = {
 							oumma_caliphal_picker_entry = {
 								blockoverride "index_membership" {
-									visible = "[And3(Title.HasHolder, OummaCaliphalPickerMatchesRegion(Title), OummaCaliphalPickerHasIndexTitle(Title))]"
+									visible = "[And(OummaCaliphalPickerMatchesFilters(Title), OummaCaliphalPickerHasIndexTitle(Title))]"
 								}
 							}
 						}
@@ -149,7 +181,7 @@
 
 	type oumma_caliphal_picker_entry = hbox {
 		block "index_membership" {
-			visible = "[And(Title.HasHolder, OummaCaliphalPickerMatchesRegion(Title))]"
+			visible = "[OummaCaliphalPickerMatchesFilters(Title)]"
 		}
 		layoutpolicy_horizontal = expanding
 		spacing = 6
