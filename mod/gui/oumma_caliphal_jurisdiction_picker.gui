@@ -179,6 +179,28 @@
 		}
 	}
 
+	type oumma_caliphal_picker_open_area = oumma_caliphal_open_atlas {
+		text = "[Title.GetNameNoTooltip]"
+		blockoverride "availability" {
+			enabled = "[And3(OummaCaliphalAtlasBranchAvailable(GetVariableSystem.Get('oumma_caliphal_picker_branch')), OummaCaliphalPickerJurisdiction(Title), OummaCaliphalPickerCapital(Title).IsValid)]"
+		}
+		blockoverride "atlas_destination" {
+			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', GetVariableSystem.Get('oumma_caliphal_picker_branch'))]"
+			onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', OummaCaliphalPickerAreaMapMode(Title))]"
+		}
+		blockoverride "select_jurisdiction" {
+			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
+		}
+		blockoverride "pan_to_jurisdiction" {
+			onclick = "[OummaCaliphalPickerCapital(Title).PanCameraTo]"
+		}
+		blockoverride "close_source_view" {
+			onclick = "[GetVariableSystem.Clear('oumma_caliphal_atlas_handoff')]"
+			onclick = "[FindTitleView.Close]"
+			onclick = "[CloseAllTooltips]"
+		}
+	}
+
 	type oumma_caliphal_picker_entry = hbox {
 		block "index_membership" {
 			visible = "[OummaCaliphalPickerMatchesFilters(Title)]"
@@ -195,26 +217,8 @@
 			ignoreinvisible = yes
 			spacing = 2
 
-			oumma_caliphal_open_atlas = {
+			oumma_caliphal_picker_open_area = {
 				layoutpolicy_horizontal = expanding
-				text = "[Title.GetNameNoTooltip]"
-				blockoverride "availability" {
-					enabled = "[And3(OummaCaliphalAtlasBranchAvailable(GetVariableSystem.Get('oumma_caliphal_picker_branch')), OummaCaliphalPickerJurisdiction(Title), OummaCaliphalPickerCapital(Title).IsValid)]"
-				}
-				blockoverride "atlas_destination" {
-					onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', GetVariableSystem.Get('oumma_caliphal_picker_branch'))]"
-					onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', OummaCaliphalPickerMode)]"
-				}
-				blockoverride "select_jurisdiction" {
-					onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
-				}
-				blockoverride "pan_to_jurisdiction" {
-					onclick = "[OummaCaliphalPickerCapital(Title).PanCameraTo]"
-				}
-				blockoverride "close_source_view" {
-					onclick = "[GetVariableSystem.Clear('oumma_caliphal_atlas_handoff')]"
-					onclick = "[FindTitleView.Close]"
-				}
 			}
 
 			hbox = {
@@ -299,18 +303,21 @@
 				datamodel = "[Character.GetTitles]"
 
 				item = {
-					text_multi = {
+					# Filter the title held by the character, then bind its territorial
+					# jurisdiction for the shared map button.
+					vbox = {
 						visible = "[OummaCaliphalPickerCoverageMatches(Title)]"
-						autoresize = yes
-						max_width = 288
-						text = "[Select_CString(OummaCaliphalPickerOfficeBranch, OummaCaliphalPickerOfficeArea(Title).GetNameNoTooltip, Title.GetNameNoTooltip)]"
+						oumma_caliphal_picker_open_area = {
+							datacontext = "[OummaCaliphalPickerCoverageArea(Title)]"
+							size = { 288 26 }
+						}
 					}
 				}
 			}
 		}
 
 		blockoverride "input_info_text_bottom" {
-			text = "oumma_caliphal_picker_open_holder"
+			text = "oumma_caliphal_picker_open_covered_area"
 			default_format = "#weak"
 		}
 	}

@@ -55,12 +55,19 @@ macro = {
 
 macro = {
 	definition = "OummaCaliphalPickerJurisdiction(Area)"
-	replace_with = "And(Or(Not(Area.IsCounty), GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'civil')), GetScriptedGui(Select_CString(Area.IsCounty, 'oumma_caliphal_map_civil', 'oumma_caliphal_map_command_jurisdiction')).IsShown(OummaMapRead(Area)))"
+	replace_with = "Or(And(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'civil'), OummaMapCivilArea(Area)), And(OummaCaliphalPickerOfficeBranch, GetScriptedGui('oumma_caliphal_map_command_jurisdiction').IsShown(OummaMapRead(Area))))"
 }
 
 macro = {
 	definition = "OummaCaliphalPickerCapital(Area)"
 	replace_with = "GetTitleByKey(Select_CString(Area.IsCounty, Area.GetKey, Area.GetPreferredCapital.GetKey)).GetCountyData.GetCapital"
+}
+
+# Florin's title frames are 4 for duchies and 5 for kingdoms.
+# Use the target territory's tier when a tooltip links outside the current list.
+macro = {
+	definition = "OummaCaliphalPickerAreaMapMode(Area)"
+	replace_with = "Select_CString(EqualTo_string(Area.GetKey, 'h_dar_al_islam'), 'dejure_hegemonies', Select_CString(Area.IsCounty, 'dejure_counties', Select_CString(EqualTo_int32(Area.GetTierFrame, '(int32)4'), 'dejure_duchies', Select_CString(EqualTo_int32(Area.GetTierFrame, '(int32)5'), 'dejure_kingdoms', 'dejure_empires'))))"
 }
 
 macro = {
@@ -118,6 +125,11 @@ macro = {
 macro = {
 	definition = "OummaCaliphalPickerOfficeArea(Office)"
 	replace_with = "OummaMapOfficeTitle(Office, 'oumma_caliphal_territory')"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerCoverageArea(HeldTitle)"
+	replace_with = "GetTitleByKey(Select_CString(OummaCaliphalPickerOfficeBranch, OummaCaliphalPickerOfficeArea(HeldTitle).GetKey, HeldTitle.GetKey))"
 }
 
 macro = {
