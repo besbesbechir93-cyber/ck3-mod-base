@@ -4,16 +4,17 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from analyze_observer_log import FRONTS, analyse, parse
+from analyze_observer_log import COVERAGE, FRONTS, analyse, parse
 
 
 class ObserverLogTests(unittest.TestCase):
     def report(self, years=range(867, 968), *, accords=None, l06=True,
                omit_l06=(), omit_dates=(), dar_initial="no", transitions=None,
-               omit_tallies=(), omit_base_front=(), version="0.9.0", start=867):
+               omit_tallies=(), omit_base_front=(), version="0.9.0", start=867,
+               campagne=None, extra=()):
         transitions = transitions or {}
         prefix = f"OUMMA|v={version}|"
-        lines = [prefix + "event=RUN_START", f"{start}.1.1"]
+        lines = [prefix + "event=RUN_START", f"{start}.1.1", *extra]
         state = dar_initial
         for year in years:
             phase = ("caliphate" if year < start + 34 else
@@ -44,12 +45,31 @@ class ObserverLogTests(unittest.TestCase):
             log.write_text("\n".join(lines) + "\n", encoding="utf-8")
             runs, _ = parse(log)
         self.assertEqual(len(runs), 1)
-        return analyse(runs[0], start, accords)
+        return analyse(runs[0], start, accords, campagne)
 
     def assert_failure(self, report, phrase):
         self.assertFalse(report["ok"], report["lines"])
         self.assertTrue(any(line.startswith("[FAIL]") and phrase in line for line in report["lines"]),
                         report["lines"])
+
+    QA_TRACE = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=sent"
+
+    def test_mechanics_campaign_requires_every_path_and_refoundation(self):
+        events = [f"OUMMA|v=0.9.0|event={event}" for _, event in COVERAGE]
+        cycle = {900: [("dar_founded", "yes")], 910: [("dar_dissolved", "no")], 920: [("dar_founded", "yes")]}
+        full = self.report(accords="on", campagne="mecaniques", extra=[self.QA_TRACE, *events], transitions=cycle)
+        self.assertTrue(full["ok"], full["lines"])
+        for i, (label, _) in enumerate(COVERAGE):
+            with self.subTest(missing=label):
+                self.assert_failure(self.report(accords="on", campagne="mecaniques", transitions=cycle,
+                                                extra=[self.QA_TRACE, *events[:i], *events[i + 1:]]), label)
+        once = {900: [("dar_founded", "yes")]}
+        self.assert_failure(self.report(accords="on", campagne="mecaniques", transitions=once,
+                                        extra=[self.QA_TRACE, *events]), "refondation")
+
+    def test_balance_campaign_rejects_boosted_initiative(self):
+        self.assertTrue(self.report(accords="on", campagne="equilibre")["ok"])
+        self.assert_failure(self.report(accords="on", campagne="equilibre", extra=[self.QA_TRACE]), "initiative")
 
     def test_complete_negotiated_campaign_passes(self):
         for accords in (None, "on"):
