@@ -1,6 +1,5 @@
 ﻿# Native merit. Ranks for a seat are the vanilla ones: 5 for a kingdom, 7 for an
 # empire (merit_level_expected_*_value, matching APPOINTMENT_MERIT_TIER).
-oumma_merit_first_office = 1000
 oumma_merit_mission_success = 750
 oumma_merit_mission_failure = -300
 oumma_merit_discredited = -500
@@ -39,5 +38,26 @@ oumma_ijaza_merit_due = {
 	if = {
 		limit = { has_variable = oumma_ijaza_merit_credited }
 		subtract = var:oumma_ijaza_merit_credited
+	}
+}
+
+# Character scope: merit on entering the service. A governor starts with the
+# vanilla merit of the rank already held, an officer has everything to prove.
+oumma_merit_service_start = {
+	value = 1000
+	if = {
+		limit = { oumma_caliphal_is_governor_trigger = yes }
+		if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			value = 12000
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			value = 5500
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			value = 2000
+		}
 	}
 }

@@ -16,6 +16,8 @@ oumma_caliphal_prepare_constitution_effect = {
 # Character scope. Apply only the crown-holder's government within its
 # existing administrative family. Never use the mass conversion effect.
 oumma_caliphal_sync_constitution_effect = {
+	# A governor who takes the crown leaves the service first.
+	oumma_caliphal_leave_service_effect = yes
 	if = {
 		limit = {
 			has_government = administrative_government

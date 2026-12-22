@@ -11,7 +11,7 @@ oumma_ijaza_merit_effect = {
 	}
 }
 
-# Officer scope, after a grant and at each yearly review.
+# Officer scope after a grant, and everyone in service once a year.
 oumma_caliphal_join_service_effect = {
 	if = {
 		limit = {
@@ -22,10 +22,10 @@ oumma_caliphal_join_service_effect = {
 		if = {
 			limit = {
 				government_allows = merit
-				merit < oumma_merit_first_office
+				merit < oumma_merit_service_start
 			}
 			change_merit = {
-				value = oumma_merit_first_office
+				value = oumma_merit_service_start
 				subtract = merit
 			}
 			# A purse emptied outside the service: the diploma counts again.
@@ -38,16 +38,32 @@ oumma_caliphal_join_service_effect = {
 			limit = {
 				merit_level >= 1
 				oumma_test_log_on_trigger = yes
+				OR = {
+					oumma_caliphal_is_officer_trigger = yes
+					highest_held_title_tier >= tier_kingdom
+				}
 			}
 			debug_log = "OUMMA|v=0.9.1|event=caliphal_service_merit_active"
 			debug_log_date = yes
 			debug_log_scopes = yes
 		}
+		if = {
+			limit = {
+				is_ai = no
+				has_government = oumma_caliphal_service_government
+			}
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = oumma_caliphal_service_joined_title
+				desc = oumma_caliphal_service_joined_desc
+				left_icon = this
+			}
+		}
 	}
 	oumma_ijaza_merit_effect = yes
 }
 
-# A former officer who still leads a noble family goes back to the common form.
+# Whoever leaves the service, or becomes hegemon, goes back to the common form.
 oumma_caliphal_leave_service_effect = {
 	if = {
 		limit = {

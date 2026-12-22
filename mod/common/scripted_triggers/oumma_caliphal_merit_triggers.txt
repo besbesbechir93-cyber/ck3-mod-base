@@ -1,5 +1,17 @@
-﻿# An officer of the Dar without land, from the first appointment to the last.
+﻿# Everyone who serves the Dar once the powers are separated: commanders, qadis
+# and civil governors. The hegemon is the one they serve.
 oumma_caliphal_in_service_trigger = {
-	oumma_caliphal_is_officer_trigger = yes
-	NOT = { any_held_title = { is_landless_type_title = no } }
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+	NOT = { has_title = title:h_dar_al_islam }
+	OR = {
+		AND = {
+			oumma_caliphal_is_officer_trigger = yes
+			# A feudal lord with an office keeps the government of the land.
+			OR = {
+				is_landed = no
+				oumma_caliphal_has_administrative_family_trigger = yes
+			}
+		}
+		oumma_caliphal_is_governor_trigger = yes
+	}
 }

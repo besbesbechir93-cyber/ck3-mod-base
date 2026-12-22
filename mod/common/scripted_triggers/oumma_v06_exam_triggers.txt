@@ -9,7 +9,7 @@ oumma_v06_exam_base_candidate_trigger = {
 	is_alive = yes
 	age >= 14
 	is_imprisoned = no
-	# Les officiers du Dar passent aussi les épreuves : leur rang de mérite en dépend.
+	# Les officiers et gouverneurs du Dar passent aussi les épreuves : leur rang de mérite en dépend.
 	OR = {
 		is_ruler = no
 		oumma_caliphal_in_service_trigger = yes

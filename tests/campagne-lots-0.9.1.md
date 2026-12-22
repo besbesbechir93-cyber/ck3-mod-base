@@ -34,9 +34,12 @@ Avec une région du socle, puis deux, puis trois, chaque réforme s'ouvre au seu
 | Révéler une fausse ijâza d'officier | Le trait et le mérite du diplôme disparaissent | |
 | Gagner une bataille avec un commandant du Dar | Il gagne du mérite selon la règle des gouverneurs militaires vanilla | |
 | Laisser passer un bilan sans rien faire | Le mérite de l'ijâza n'est pas versé une seconde fois | |
-| Révoquer le dernier office d'un personnage | S'il reste souverain, il reprend le gouvernement administratif | |
+| Jouer un gouverneur au moment de la séparation | Au bilan suivant, il passe au « Service du Dar », garde ses titres, ses lois, son domaine et son influence, et reçoit 1000, 2000, 5500 ou 12000 de mérite selon son rang, dans la limite de son plafond | `caliphal_service_merit_active` à partir du royaume |
+| Avec ce gouverneur, briguer un poste et soutenir un candidat | Les candidatures par influence restent ouvertes, le mérite apparaît dans le score. L'emprunt de troupes n'est plus proposé | |
+| Ce gouverneur hérite de la couronne du Dar | Il quitte le service puis retrouve le gouvernement de l'hégémon | |
+| Révoquer le dernier office d'un personnage | S'il reste souverain sans terre du Dar, il reprend le gouvernement administratif | |
 | Confier une mission à un commandant, à un cadi et à un gouverneur | La liste ne montre que les comtés en difficulté du ressort, envoi impossible sans choix. Le comté choisi et l'objectif sont visibles dans l'atlas | `caliphal_mission_given` |
-| Attendre trois ans | +750 de mérite, ou −300 et un blâme. Un gouverneur gagne de l'influence | `caliphal_mission_succeeded`, `caliphal_mission_failed` |
+| Attendre trois ans | +750 de mérite, ou −300 et un blâme. Un gouverneur gagne aussi de l'influence | `caliphal_mission_succeeded`, `caliphal_mission_failed` |
 | Promouvoir au niveau de mérite 5 (royaume) ou 7 (empire) après cinq ans | Nouvelle charge reçue, ancienne vacante, jamais les deux perdues | `caliphal_officer_promoted` |
 | Nommer à un siège de royaume alors qu'un officier est promouvable | L'atlas ne propose que les officiers promouvables. Le nommé quitte son ancien siège | `caliphal_officer_promoted` |
 | Même nomination sans aucun officier promouvable | Les courtisans éligibles sont proposés, le poste n'est jamais bloqué | `caliphal_military_commander_appointed` |

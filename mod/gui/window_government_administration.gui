@@ -1760,13 +1760,13 @@ types GovernmentAdministration
 							expand = {}
 
 							button_icon = {
-								visible = "[GetPlayer.GetGovernment.IsType( 'administrative_government' )]"
+								visible = "[Or(GetPlayer.GetGovernment.IsType( 'administrative_government' ), GetPlayer.GetGovernment.IsType( 'oumma_caliphal_service_government' ))]"
 								size = { 28 28 }
 								texture = "[HouseAspiration.GetSmallIcon]"
 							}
 
 							icon = {
-								visible = "[Not(GetPlayer.GetGovernment.IsType( 'administrative_government' ))]"
+								visible = "[Not(Or(GetPlayer.GetGovernment.IsType( 'administrative_government' ), GetPlayer.GetGovernment.IsType( 'oumma_caliphal_service_government' )))]"
 								size = { 28 28 }
 								texture = "[HouseAspiration.GetSmallIcon]"
 							}
