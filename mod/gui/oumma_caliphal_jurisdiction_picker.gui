@@ -188,6 +188,9 @@
 			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', GetVariableSystem.Get('oumma_caliphal_picker_branch'))]"
 			onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', OummaCaliphalPickerAreaMapMode(Title))]"
 		}
+		blockoverride "remember_map_mode" {
+			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_previous_mode', GetCurrentMapMode.GetKey)]"
+		}
 		blockoverride "select_jurisdiction" {
 			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
 		}
@@ -196,7 +199,7 @@
 		}
 		blockoverride "close_source_view" {
 			onclick = "[GetVariableSystem.Clear('oumma_caliphal_atlas_handoff')]"
-			onclick = "[FindTitleView.Close]"
+			onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_on_atlas', 'yes')]"
 			onclick = "[CloseAllTooltips]"
 		}
 	}

@@ -1,5 +1,16 @@
 ﻿# Mounted on the in-game HUD. The three atlas views share CK3's de jure map.
 # State in the UI is per client. Only the management buttons call script effects.
+template OummaCloseDarAtlas {
+	onclick = "[SetMapMode(GetVariableSystem.Get('oumma_dar_atlas_previous_mode'))]"
+	onclick = "[GetVariableSystem.Clear('oumma_dar_atlas')]"
+	onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_previous_mode')]"
+	onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_history')]"
+	onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
+	onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+	onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+	onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_on_atlas')]"
+}
+
 window = {
 	name = "oumma_dar_atlas_launcher"
 	parentanchor = bottom|right
@@ -58,14 +69,15 @@ window = {
 				text = "oumma_map_atlas"
 			}
 			blockoverride "button_close" {
-				onclick = "[SetMapMode(GetVariableSystem.Get('oumma_dar_atlas_previous_mode'))]"
-				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas')]"
-				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_previous_mode')]"
-				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_history')]"
-				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
-				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
-				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
+				using = OummaCloseDarAtlas
 			}
+		}
+
+		button_standard = {
+			visible = "[And(OummaCaliphalPickerOnAtlas, IsGameViewOpen('find_title'))]"
+			size = { 168 28 }
+			text = "oumma_map_return_to_picker"
+			using = OummaCloseDarAtlas
 		}
 
 		hbox = {

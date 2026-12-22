@@ -32,20 +32,22 @@ oumma_caliphal_map_candidates_effect = {
 	}
 }
 
-# Rebuild only the requested tier for the viewer.
-oumma_caliphal_map_refresh_realm_index_effect = {
+oumma_caliphal_clear_picker_list_effect = {
 	if = {
 		limit = { has_variable_list = $LIST$ }
 		clear_variable_list = $LIST$
 	}
-	if = {
-		limit = { has_variable_list = oumma_caliphal_picker_de_jure_kingdoms }
-		clear_variable_list = oumma_caliphal_picker_de_jure_kingdoms
-	}
-	if = {
-		limit = { has_variable_list = oumma_caliphal_picker_de_jure_duchies }
-		clear_variable_list = oumma_caliphal_picker_de_jure_duchies
-	}
+}
+
+# Keep one active index per viewer, rebuilt on fresh selection. Its items must
+# not expire during a visit to the atlas, because the same list is shown again.
+oumma_caliphal_map_refresh_realm_index_effect = {
+	oumma_caliphal_clear_picker_list_effect = { LIST = oumma_caliphal_map_counties }
+	oumma_caliphal_clear_picker_list_effect = { LIST = oumma_caliphal_map_duchies }
+	oumma_caliphal_clear_picker_list_effect = { LIST = oumma_caliphal_map_kingdoms }
+	oumma_caliphal_clear_picker_list_effect = { LIST = oumma_caliphal_map_empires }
+	oumma_caliphal_clear_picker_list_effect = { LIST = oumma_caliphal_picker_de_jure_kingdoms }
+	oumma_caliphal_clear_picker_list_effect = { LIST = oumma_caliphal_picker_de_jure_duchies }
 	title:h_dar_al_islam.holder = {
 		oumma_caliphal_map_index_held_jurisdictions_effect = { TIER = $TIER$ LIST = $LIST$ }
 		every_vassal_or_below = {
@@ -71,7 +73,7 @@ oumma_caliphal_map_index_held_jurisdictions_effect = {
 				}
 			}
 		}
-		root = { add_to_variable_list = { name = $LIST$ target = prev days = 90 } }
+		root = { add_to_variable_list = { name = $LIST$ target = prev } }
 		# Offer only de jure parents represented in this tier's list.
 		if = {
 			limit = { tier = tier_county }
@@ -109,7 +111,7 @@ oumma_caliphal_picker_add_region_effect = {
 	root = {
 		if = {
 			limit = { NOT = { is_target_in_variable_list = { name = $LIST$ target = prev } } }
-			add_to_variable_list = { name = $LIST$ target = prev days = 90 }
+			add_to_variable_list = { name = $LIST$ target = prev }
 		}
 	}
 }

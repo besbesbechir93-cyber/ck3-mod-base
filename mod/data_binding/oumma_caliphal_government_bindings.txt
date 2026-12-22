@@ -34,6 +34,11 @@ macro = {
 }
 
 macro = {
+	definition = "OummaCaliphalPickerOnAtlas"
+	replace_with = "And(OummaCaliphalPickerOpen, GetVariableSystem.Exists('oumma_caliphal_picker_on_atlas'))"
+}
+
+macro = {
 	definition = "OummaCaliphalPickerTier(Mode, CountyValue, DuchyValue, KingdomValue, EmpireValue)"
 	replace_with = "Select_CString(EqualTo_string(Mode, 'dejure_counties'), CountyValue, Select_CString(EqualTo_string(Mode, 'dejure_duchies'), DuchyValue, Select_CString(EqualTo_string(Mode, 'dejure_kingdoms'), KingdomValue, EmpireValue)))"
 }

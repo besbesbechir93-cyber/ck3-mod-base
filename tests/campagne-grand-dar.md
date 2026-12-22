@@ -132,6 +132,12 @@ Une fois la quatrième réforme ratifiée, ouvrir **Administration califale** de
 - Vérifier que les onglets natifs Famille, Familles et Provinces restent utilisables. Rouvrir l’onglet **Filières du Dar** après chaque passage. Vérifier également un gouvernement administratif ordinaire.
 - Dans les campagnes observateur, relever la ratification, l’investiture, un retour éventuel à l’Administratif normal et le rétablissement. Lors d’un contrôle de l’interface en prenant le rôle de l’hégémon, l’onglet doit suivre le gouvernement en vigueur. Les Cartes du Dar demeurent accessibles depuis la carte tant que leurs réformes restent actives.
 
+### Retour de la carte aux ressorts
+
+- Dans le Civil, chercher un nom, filtrer sur un royaume ou un duché et descendre au milieu d’une liste longue. Ouvrir la carte depuis une ligne puis choisir **Retour aux ressorts**. Contrôler le texte, le filtre et la même ligne à l’écran, puis refaire le trajet avec la croix de l’atlas.
+- Refaire dans Commandement et Justice et cultes avec un filtre d’état. Depuis une infobulle, ouvrir un ressort d’un autre échelon ou le deuxième duché d’un commandant. Le retour doit retrouver la filière, l’échelon et les résultats d’origine.
+- Si possible, laisser passer plus de 90 jours sur la carte lors d’un essai de navigation, puis revenir. Vérifier qu’une nouvelle sélection depuis Gouvernement repart avec ses propres critères et que le chercheur de titres ordinaire reste accessible. Ouvrir l’atlas directement depuis le HUD et vérifier que le bouton de retour reste absent.
+
 ## Références de moteur
 
 - Florin `common/scripted_effects/00_interaction_effects.txt` et `common/character_interactions/00_character_interactions.txt` : préparation, changement et résolution d’une vassalisation.
