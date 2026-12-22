@@ -3,13 +3,28 @@
 	is_shown = { oumma_caliphal_separation_active_trigger = yes }
 }
 
-oumma_caliphal_map_realm_index = {
+oumma_caliphal_map_index_counties = {
 	scope = character
-	is_valid = {
-		oumma_caliphal_separation_active_trigger = yes
-		title:h_dar_al_islam.holder ?= { has_government = oumma_caliphal_government }
-	}
-	effect = { oumma_caliphal_map_refresh_realm_index_effect = yes }
+	is_valid = { oumma_caliphal_map_picker_available_trigger = yes }
+	effect = { oumma_caliphal_map_refresh_realm_index_effect = { TIER = tier_county LIST = oumma_caliphal_map_counties } }
+}
+
+oumma_caliphal_map_index_duchies = {
+	scope = character
+	is_valid = { oumma_caliphal_map_picker_available_trigger = yes }
+	effect = { oumma_caliphal_map_refresh_realm_index_effect = { TIER = tier_duchy LIST = oumma_caliphal_map_duchies } }
+}
+
+oumma_caliphal_map_index_kingdoms = {
+	scope = character
+	is_valid = { oumma_caliphal_map_picker_available_trigger = yes }
+	effect = { oumma_caliphal_map_refresh_realm_index_effect = { TIER = tier_kingdom LIST = oumma_caliphal_map_kingdoms } }
+}
+
+oumma_caliphal_map_index_empires = {
+	scope = character
+	is_valid = { oumma_caliphal_map_picker_available_trigger = yes }
+	effect = { oumma_caliphal_map_refresh_realm_index_effect = { TIER = tier_empire LIST = oumma_caliphal_map_empires } }
 }
 
 oumma_caliphal_map_civil = {

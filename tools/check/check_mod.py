@@ -240,6 +240,18 @@ def main():
             continue
         warnings.append(f"clé inconnue à vérifier : {k} ({', '.join(sorted(ps))})")
 
+    # Les liaisons GUI peuvent référencer un texte par nom dynamique.
+    loc = {}
+    for lang in ["english", "french"]:
+        keys = set()
+        for p in glob.glob(os.path.join(MOD, "localization", lang, "**", "*.yml"), recursive=True):
+            t = read(p)
+            if not t.lstrip().startswith(f"l_{lang}:"):
+                errors.append(f"en-tête de langue incorrect : {os.path.relpath(p, ROOT)}")
+            keys |= set(re.findall(r"^\s+([\w\.\-]+):\d*\s", t, re.M))
+        loc[lang] = keys
+    localized_names = loc["english"] & loc["french"]
+
     # 3. références
     all_mod = "\n".join(strip_comments(read(p)) for p in txt)
     gui_sources = "\n".join(read(p) for p in glob.glob(os.path.join(MOD, "gui", "**", "*.gui"), recursive=True))
@@ -252,7 +264,7 @@ def main():
     rule_files = [f for f in files("common/game_rules") if not f.endswith("00_game_rules.txt")]
     for f in rule_files:
         mod_defs |= set(re.findall(r"^\t(oumma_\w+) = \{", read(f), re.M))
-    mod_defs |= set(re.findall(r"\bSAVE\s*=\s*(oumma_\w+)", all_mod))
+    mod_defs |= set(re.findall(r"\b(?:SAVE|LIST)\s*=\s*(oumma_\w+)", all_mod))
     mod_defs |= set(re.findall(r"^namespace\s*=\s*(\w+)", all_mod, re.M))
     for grp in re.findall(r"saved_scopes\s*=\s*\{([^}]*)\}", all_mod):
         mod_defs |= set(grp.split())
@@ -269,7 +281,7 @@ def main():
         if not any(pat.match(d) for d in mod_defs):
             errors.append(f"nom composé sans définition correspondante : {comp}")
     for ref in set(re.findall(r"\b(oumma_[a-z0-9_]+)\b(?!\$)", all_mod)):
-        if ref in mod_defs or ref.startswith(("oumma_phase_", "oumma_front_", "oumma_group_", "oumma_set_", "oumma_param_",
+        if ref in mod_defs or ref in localized_names or ref.startswith(("oumma_phase_", "oumma_front_", "oumma_group_", "oumma_set_", "oumma_param_",
                                               "oumma_region_", "oumma_catalyst_", "oumma_rule_", "oumma_chronicle_")):
             continue
         # variables et listes
@@ -282,15 +294,6 @@ def main():
         errors.append(f"identifiant oumma_ utilisé mais non défini : {ref}")
 
     # 4. textes
-    loc = {}
-    for lang in ["english", "french"]:
-        keys = set()
-        for p in glob.glob(os.path.join(MOD, "localization", lang, "**", "*.yml"), recursive=True):
-            t = read(p)
-            if not t.lstrip().startswith(f"l_{lang}:"):
-                errors.append(f"en-tête de langue incorrect : {os.path.relpath(p, ROOT)}")
-            keys |= set(re.findall(r"^\s+([\w\.\-]+):\d*\s", t, re.M))
-        loc[lang] = keys
     needed = set(interaction_option_loc)
     # Les copies d'objets vanilla (pont des luttes, zz_oumma_v06_bridge) gardent les textes du jeu
     defs_by_folder = lambda folder: toplevel_names([f for f in files(folder) if "zz_oumma_v06_bridge" not in f and not f.endswith("00_game_rules.txt")])

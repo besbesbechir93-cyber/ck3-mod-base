@@ -34,11 +34,31 @@ macro = {
 }
 
 macro = {
-	definition = "OummaCaliphalPickerKingdom"
-	replace_with = "GetVariableSystem.HasValue('oumma_caliphal_picker_map', 'dejure_kingdoms')"
+	definition = "OummaCaliphalPickerTier(Mode, CountyValue, DuchyValue, KingdomValue, EmpireValue)"
+	replace_with = "Select_CString(EqualTo_string(Mode, 'dejure_counties'), CountyValue, Select_CString(EqualTo_string(Mode, 'dejure_duchies'), DuchyValue, Select_CString(EqualTo_string(Mode, 'dejure_kingdoms'), KingdomValue, EmpireValue)))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerPrompt(Mode)"
+	replace_with = "Localize(OummaCaliphalPickerTier(Mode, 'oumma_caliphal_choose_county', 'oumma_caliphal_choose_duchy', 'oumma_caliphal_choose_kingdom', 'oumma_caliphal_choose_empire'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerIndex(Mode)"
+	replace_with = "GetScriptedGui(OummaCaliphalPickerTier(Mode, 'oumma_caliphal_map_index_counties', 'oumma_caliphal_map_index_duchies', 'oumma_caliphal_map_index_kingdoms', 'oumma_caliphal_map_index_empires'))"
 }
 
 macro = {
 	definition = "OummaCaliphalPickerTitles"
-	replace_with = "GetPlayer.MakeScope.GetList(Select_CString(OummaCaliphalPickerKingdom, 'oumma_caliphal_map_kingdoms', 'oumma_caliphal_map_empires'))"
+	replace_with = "GetPlayer.MakeScope.GetList(OummaCaliphalPickerTier(GetVariableSystem.Get('oumma_caliphal_picker_map'), 'oumma_caliphal_map_counties', 'oumma_caliphal_map_duchies', 'oumma_caliphal_map_kingdoms', 'oumma_caliphal_map_empires'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerJurisdiction(Area)"
+	replace_with = "And(Or(Not(Area.IsCounty), GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'civil')), GetScriptedGui(Select_CString(Area.IsCounty, 'oumma_caliphal_map_civil', 'oumma_caliphal_map_command_jurisdiction')).IsShown(OummaMapRead(Area)))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerCapital(Area)"
+	replace_with = "GetTitleByKey(Select_CString(Area.IsCounty, Area.GetKey, Area.GetPreferredCapital.GetKey)).GetCountyData.GetCapital"
 }

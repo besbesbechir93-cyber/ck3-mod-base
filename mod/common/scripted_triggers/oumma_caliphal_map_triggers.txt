@@ -13,6 +13,12 @@ oumma_caliphal_map_authority_trigger = {
 	}
 }
 
+# Opening the selector only builds a list for the viewer.
+oumma_caliphal_map_picker_available_trigger = {
+	oumma_caliphal_separation_active_trigger = yes
+	title:h_dar_al_islam.holder ?= { has_government = oumma_caliphal_government }
+}
+
 # Candidate search and nomination use the same rules, including dual commands.
 oumma_caliphal_map_nominee_trigger = {
 	this != root
