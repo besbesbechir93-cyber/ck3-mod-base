@@ -28,7 +28,7 @@ oumma_dar_native_acquisition = {
 			NOT = { this = title:h_dar_al_islam }
 			OR = {
 				AND = { tier = tier_county oumma_dar_core_county_trigger = yes }
-				capital_county ?= {
+				title_capital_county ?= {
 					oumma_dar_core_county_trigger = yes
 					holder.top_liege = root
 				}

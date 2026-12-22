@@ -310,9 +310,16 @@
 					# jurisdiction for the shared map button.
 					vbox = {
 						visible = "[OummaCaliphalPickerCoverageMatches(Title)]"
+						ignoreinvisible = yes
+						datacontext = "[OummaMapOfficeScope(Title, 'oumma_caliphal_territory')]"
 						oumma_caliphal_picker_open_area = {
-							datacontext = "[OummaCaliphalPickerCoverageArea(Title)]"
+							visible = "[Not(OummaCaliphalPickerOfficeBranch)]"
 							size = { 288 26 }
+						}
+						vbox = {
+							visible = "[OummaCaliphalPickerOfficeBranch]"
+							datacontext = "[Scope.Title]"
+							oumma_caliphal_picker_open_area = { size = { 288 26 } }
 						}
 					}
 				}

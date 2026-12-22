@@ -70,7 +70,7 @@ oumma_dar_yearly_realm_effect = {
 	title:h_dar_al_islam = {
 		if = {
 			limit = {
-				variable_list_size = { name = oumma_caliphal_localities_electorate value > 0 }
+				has_variable_list = oumma_caliphal_localities_electorate
 				OR = {
 					NOT = { has_variable = oumma_caliphal_localities_consultation_open }
 					holder = { oumma_caliphal_has_administrative_family_trigger = no }

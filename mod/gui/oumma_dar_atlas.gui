@@ -277,13 +277,17 @@ types OummaDarAtlas
 			}
 			hbox = {
 				visible = "[And(OummaMapOfficeOpen(Title), OummaMapHasIncumbent(Title))]"
-				datacontext = "[OummaMapCurrentOffice(Title)]"
-				spacing = 5
+				datacontext = "[OummaMapOfficeScope(Title, OummaMapOfficeVar('oumma_caliphal_command_title', 'oumma_caliphal_justice_title'))]"
 
-				coa_title_tiny_crown = {}
-				text_single = {
-					text = "[Title.GetHolder.GetNameNoTooltip]"
-					max_width = 275
+				hbox = {
+					datacontext = "[Scope.Title]"
+					spacing = 5
+
+					coa_title_tiny_crown = {}
+					text_single = {
+						text = "[Title.GetHolder.GetNameNoTooltip]"
+						max_width = 275
+					}
 				}
 			}
 
@@ -516,7 +520,7 @@ types OummaDarAtlas
 				parentanchor = bottom|hcenter
 				widgetanchor = bottom|hcenter
 				allow_outside = yes
-				down = "[And(GetVariableSystem.Exists('oumma_dar_atlas_area'), ObjectsEqual(Title.Self, OummaMapSelected))]"
+				down = "[GetVariableSystem.HasValue('oumma_dar_atlas_area', Title.GetKey)]"
 				tooltip = "[Title.GetNameNoTooltip]"
 				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
 				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"

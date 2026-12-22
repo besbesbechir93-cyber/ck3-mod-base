@@ -19,21 +19,26 @@ types OummaDarCounty
 			widget = {
 				size = { 74 48 }
 				visible = "[And(GetScriptedGui('oumma_caliphal_map_command_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_command_title').HasHolder)]"
-				datacontext = "[OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_command_title')]"
-				tooltip = "[Title.GetHolder.GetNameNoTooltip]"
+				datacontext = "[OummaMapOfficeScope(OummaMapCountyDuchy(Title), 'oumma_caliphal_command_title')]"
 
-				oumma_map_framed_head = {
-					parentanchor = top|hcenter
-					widgetanchor = top|hcenter
-					datacontext = "[Title.GetHolder]"
-					blockoverride "frame_color" { color = { 0.72 0.30 0.24 1 } }
-				}
-				coa_title_tiny_crown = {
-					parentanchor = bottom|right
-					widgetanchor = bottom|right
-					blockoverride "coa_button" {}
-					alwaystransparent = yes
-					filter_mouse = none
+				widget = {
+					size = { 100% 100% }
+					datacontext = "[Scope.Title]"
+					tooltip = "[Title.GetHolder.GetNameNoTooltip]"
+
+					oumma_map_framed_head = {
+						parentanchor = top|hcenter
+						widgetanchor = top|hcenter
+						datacontext = "[Title.GetHolder]"
+						blockoverride "frame_color" { color = { 0.72 0.30 0.24 1 } }
+					}
+					coa_title_tiny_crown = {
+						parentanchor = bottom|right
+						widgetanchor = bottom|right
+						blockoverride "coa_button" {}
+						alwaystransparent = yes
+						filter_mouse = none
+					}
 				}
 			}
 			text_single = {
@@ -58,21 +63,26 @@ types OummaDarCounty
 			widget = {
 				size = { 74 48 }
 				visible = "[And(GetScriptedGui('oumma_caliphal_map_justice_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_justice_title').HasHolder)]"
-				datacontext = "[OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_justice_title')]"
-				tooltip = "[Title.GetHolder.GetNameNoTooltip]"
+				datacontext = "[OummaMapOfficeScope(OummaMapCountyDuchy(Title), 'oumma_caliphal_justice_title')]"
 
-				oumma_map_framed_head = {
-					parentanchor = top|hcenter
-					widgetanchor = top|hcenter
-					datacontext = "[Title.GetHolder]"
-					blockoverride "frame_color" { color = { 0.25 0.55 0.60 1 } }
-				}
-				coa_title_tiny_crown = {
-					parentanchor = bottom|right
-					widgetanchor = bottom|right
-					blockoverride "coa_button" {}
-					alwaystransparent = yes
-					filter_mouse = none
+				widget = {
+					size = { 100% 100% }
+					datacontext = "[Scope.Title]"
+					tooltip = "[Title.GetHolder.GetNameNoTooltip]"
+
+					oumma_map_framed_head = {
+						parentanchor = top|hcenter
+						widgetanchor = top|hcenter
+						datacontext = "[Title.GetHolder]"
+						blockoverride "frame_color" { color = { 0.25 0.55 0.60 1 } }
+					}
+					coa_title_tiny_crown = {
+						parentanchor = bottom|right
+						widgetanchor = bottom|right
+						blockoverride "coa_button" {}
+						alwaystransparent = yes
+						filter_mouse = none
+					}
 				}
 			}
 			text_single = {

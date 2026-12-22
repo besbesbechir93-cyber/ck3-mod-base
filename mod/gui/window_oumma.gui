@@ -3219,7 +3219,7 @@ window = {
 				layoutpolicy_horizontal = expanding
 				margin = { 15 8 }
 				expand = {}
-				text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists') )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }
+				text_single = { raw_text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_legitimists') )] [Localize('OUMMA_V08_MEMBERS_CHARS')]" default_format = "#weak" }
 			}
 		}
 		vbox = {
@@ -3367,7 +3367,7 @@ window = {
 				layoutpolicy_horizontal = expanding
 				margin = { 15 8 }
 				expand = {}
-				text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs') )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }
+				text_single = { raw_text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_emirs') )] [Localize('OUMMA_V08_MEMBERS_CHARS')]" default_format = "#weak" }
 			}
 		}
 		vbox = {
@@ -3515,7 +3515,7 @@ window = {
 				layoutpolicy_horizontal = expanding
 				margin = { 15 8 }
 				expand = {}
-				text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis') )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }
+				text_single = { raw_text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ghazis') )] [Localize('OUMMA_V08_MEMBERS_CHARS')]" default_format = "#weak" }
 			}
 		}
 		vbox = {
@@ -3663,7 +3663,7 @@ window = {
 				layoutpolicy_horizontal = expanding
 				margin = { 15 8 }
 				expand = {}
-				text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema') )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }
+				text_single = { raw_text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_ulema') )] [Localize('OUMMA_V08_MEMBERS_CHARS')]" default_format = "#weak" }
 			}
 		}
 		vbox = {
@@ -3811,7 +3811,7 @@ window = {
 				layoutpolicy_horizontal = expanding
 				margin = { 15 8 }
 				expand = {}
-				text_single = { text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected') )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }
+				text_single = { raw_text = "[GetDataModelSize( SituationSubRegion.MakeScope.GetList('oumma_mv_members_protected') )] [Localize('OUMMA_V08_MEMBERS_CHARS')]" default_format = "#weak" }
 			}
 		}
 		}
