@@ -229,34 +229,43 @@
 					using = Font_Size_Small
 				}
 
-				hbox = {
+				oumma_caliphal_picker_holder = {
 					visible = "[EqualTo_string(OummaCaliphalPickerOfficeState(Title), 'filled')]"
 					datacontext = "[OummaCaliphalPickerOfficeTitle(Title).GetHolder]"
-					layoutpolicy_horizontal = expanding
-					spacing = 5
-
-					portrait_button = {
-						using = portrait_base
-						size = { 26 32 }
-						enabled = "[Character.IsValid]"
-						portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
-						mask = "gfx/portraits/portrait_mask_head_small.dds"
-						effectname = "NoHighlight"
-						blockoverride "portrait_button_template_tooltip" {
-							tooltip = "oumma_caliphal_picker_open_holder"
-						}
-					}
-
-					button_standard_list = {
-						size = { 0 26 }
-						layoutpolicy_horizontal = expanding
-						enabled = "[Character.IsValid]"
-						text = "[Character.GetNameNoTooltip]"
-						tooltip = "oumma_caliphal_picker_open_holder"
-						onclick = "[DefaultOnCharacterClick(Character.GetID)]"
-					}
 				}
 			}
+
+			oumma_caliphal_picker_holder = {
+				visible = "[And(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'civil'), Title.HasHolder)]"
+				datacontext = "[Title.GetHolder]"
+				margin_left = 6
+			}
+		}
+	}
+
+	type oumma_caliphal_picker_holder = hbox {
+		layoutpolicy_horizontal = expanding
+		spacing = 5
+
+		portrait_button = {
+			using = portrait_base
+			size = { 26 32 }
+			enabled = "[Character.IsValid]"
+			portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+			mask = "gfx/portraits/portrait_mask_head_small.dds"
+			effectname = "NoHighlight"
+			blockoverride "portrait_button_template_tooltip" {
+				tooltip = "oumma_caliphal_picker_open_holder"
+			}
+		}
+
+		button_standard_list = {
+			size = { 0 26 }
+			layoutpolicy_horizontal = expanding
+			enabled = "[Character.IsValid]"
+			text = "[Character.GetNameNoTooltip]"
+			tooltip = "oumma_caliphal_picker_open_holder"
+			onclick = "[DefaultOnCharacterClick(Character.GetID)]"
 		}
 	}
 }
