@@ -7,6 +7,11 @@ oumma_dar_transfer_crown_effect = {
 		limit = { scope:oumma_dar_new_hegemon = { is_independent_ruler = no } }
 		oumma_dar_break_allegiance_effect = { REBEL = scope:oumma_dar_new_hegemon }
 	}
+	else_if = {
+		limit = { scope:oumma_dar_new_hegemon = { oumma_l02_is_member_trigger = yes } }
+		scope:oumma_dar_new_hegemon.primary_title = { save_scope_as = oumma_dar_member_seat }
+		oumma_l02_end_membership_effect = { TITLE = scope:oumma_dar_member_seat SUSPEND = no }
+	}
 	create_title_and_vassal_change = {
 		type = $TYPE$
 		save_scope_as = oumma_dar_crown_change

@@ -176,8 +176,29 @@ oumma_phase_upkeep_effect = {
 			trigger_sub_region_catalyst = oumma_catalyst_phase_unpaid
 		}
 	}
-	else_if = {
-		limit = { has_variable = oumma_phase_unpaid_years }
-		remove_variable = oumma_phase_unpaid_years
+	else = { set_variable = { name = oumma_phase_unpaid_years value = 0 } }
+}
+
+# Lot 6 (0.9.1). Front scope, after the yearly balance of the six domains: the
+# weakest domain below the deficit score becomes the advice shown in the window.
+oumma_front_priority_effect = {
+	set_variable = { name = oumma_front_priority value = flag:none }
+	save_temporary_scope_value_as = { name = oumma_priority_score value = oumma_l04_deficit_score }
+	oumma_front_priority_candidate_effect = { D = adm }
+	oumma_front_priority_candidate_effect = { D = mil }
+	oumma_front_priority_candidate_effect = { D = eco }
+	oumma_front_priority_candidate_effect = { D = kno }
+	oumma_front_priority_candidate_effect = { D = rel }
+	oumma_front_priority_candidate_effect = { D = soc }
+}
+
+oumma_front_priority_candidate_effect = {
+	if = {
+		limit = {
+			has_variable = oumma_l04_score_$D$
+			var:oumma_l04_score_$D$ < scope:oumma_priority_score
+		}
+		set_variable = { name = oumma_front_priority value = flag:$D$ }
+		save_temporary_scope_value_as = { name = oumma_priority_score value = var:oumma_l04_score_$D$ }
 	}
 }

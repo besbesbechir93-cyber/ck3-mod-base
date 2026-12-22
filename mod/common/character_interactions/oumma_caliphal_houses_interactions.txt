@@ -27,6 +27,16 @@ oumma_caliphal_court_house_interaction = {
 			scope:recipient = { NOT = { oumma_caliphal_house_on_side_trigger = { SIDE = supporters } } }
 		}
 	}
+	can_send = {
+		custom_tooltip = {
+			text = oumma_caliphal_court_choice_tt
+			OR = {
+				scope:hook ?= yes
+				scope:oumma_house_gold ?= yes
+				scope:oumma_house_office ?= yes
+			}
+		}
+	}
 	send_options_exclusive = yes
 	send_option = {
 		flag = hook
@@ -56,15 +66,15 @@ oumma_caliphal_court_house_interaction = {
 	}
 	on_accept = {
 		if = {
-			limit = { scope:hook = yes }
+			limit = { scope:hook ?= yes }
 			scope:actor = { use_hook = scope:recipient }
 		}
 		else_if = {
-			limit = { scope:oumma_house_gold = yes }
+			limit = { scope:oumma_house_gold ?= yes }
 			scope:actor = { pay_short_term_gold = { target = scope:recipient gold = oumma_caliphal_house_vote_gold } }
 		}
 		else_if = {
-			limit = { scope:oumma_house_office = yes }
+			limit = { scope:oumma_house_office ?= yes }
 			custom_tooltip = oumma_caliphal_office_promise_tt
 			hidden_effect = {
 				scope:recipient = {

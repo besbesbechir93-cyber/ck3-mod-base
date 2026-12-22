@@ -8,13 +8,13 @@ oumma_caliphal_give_mission_interaction = {
 	auto_accept = yes
 	is_shown = {
 		scope:actor != scope:recipient
+		scope:actor = { oumma_caliphal_career_superior_trigger = { OFFICER = scope:recipient } }
 		scope:recipient = {
 			OR = {
 				oumma_caliphal_is_officer_trigger = yes
 				oumma_caliphal_is_governor_trigger = yes
 			}
 		}
-		scope:actor = { oumma_caliphal_career_superior_trigger = { OFFICER = scope:recipient } }
 	}
 	is_valid_showing_failures_only = {
 		scope:actor = { oumma_l01_signing_trigger = yes }

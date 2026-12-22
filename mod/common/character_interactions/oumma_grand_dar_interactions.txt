@@ -21,12 +21,67 @@
 	}
 	is_valid_showing_failures_only = {
 		custom_tooltip = {
-			text = oumma_dar_entry_requirements
-			oumma_dar_can_offer_entry_trigger = yes
+			text = oumma_dar_muslim_hegemon_tt
+			scope:actor = { oumma_l01_sovereign_trigger = yes }
 		}
-		OR = {
-			oumma_dar_can_offer_diplomatic_entry_trigger = yes
-			oumma_dar_can_offer_religious_entry_trigger = yes
+		custom_tooltip = {
+			text = oumma_req_hegemon_able_tt
+			scope:actor = { oumma_l01_signing_trigger = yes }
+		}
+		custom_tooltip = {
+			text = oumma_req_hegemon_peace_tt
+			scope:actor = { is_at_war = no }
+		}
+		custom_tooltip = {
+			text = oumma_req_vassal_room_tt
+			scope:actor = { vassal_limit_available > 0 }
+		}
+		custom_tooltip = {
+			text = oumma_req_recipient_able_tt
+			scope:recipient = { is_playable_character = yes oumma_l01_signing_trigger = yes }
+		}
+		custom_tooltip = {
+			text = oumma_req_recipient_peace_tt
+			scope:recipient = { is_at_war = no }
+		}
+		custom_tooltip = {
+			text = oumma_req_lower_tier_tt
+			scope:recipient = { highest_held_title_tier < scope:actor.highest_held_title_tier }
+		}
+		custom_tooltip = {
+			text = oumma_req_core_land_tt
+			scope:recipient = { oumma_dar_has_core_land_trigger = yes }
+		}
+		custom_tooltip = {
+			text = oumma_req_can_be_vassal_tt
+			scope:actor = {
+				NOR = {
+					government_has_flag = cannot_be_vassal_or_liege
+					government_has_flag = government_is_herder
+					is_confederation_member = yes
+				}
+			}
+			scope:recipient = {
+				NOR = {
+					is_tributary = yes
+					is_confederation_member = yes
+					government_has_flag = cannot_be_vassal_or_liege
+					government_has_flag = government_is_herder
+				}
+			}
+		}
+		custom_tooltip = {
+			text = oumma_req_not_released_tt
+			scope:recipient = {
+				NOT = { has_opinion_modifier = { modifier = granted_independence_opinion target = scope:actor } }
+			}
+		}
+		custom_tooltip = {
+			text = oumma_req_entry_path_tt
+			OR = {
+				oumma_dar_can_offer_diplomatic_entry_trigger = yes
+				oumma_dar_can_offer_religious_entry_trigger = yes
+			}
 		}
 	}
 	send_options_exclusive = yes
