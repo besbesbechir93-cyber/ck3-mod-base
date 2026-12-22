@@ -267,3 +267,36 @@ oumma_caliphal_establish_imperial_city_decision = {
 		modifier = { factor = 0 is_at_war = yes }
 	}
 }
+
+oumma_caliphal_extend_localities_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 12
+	cooldown = { years = 2 }
+
+	is_shown = {
+		oumma_caliphal_localities_has_mandate_trigger = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_pilot_reform_completed }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_caliphal_extend_localities_available_tt
+			any_sub_realm_county = { oumma_caliphal_locality_extension_county_trigger = yes }
+		}
+	}
+	is_valid_showing_failures_only = {
+		oumma_l01_signing_trigger = yes
+		is_at_war = no
+	}
+	cost = { gold = oumma_caliphal_locality_extension_cost }
+	effect = {
+		custom_tooltip = oumma_caliphal_extend_localities_effect_tt
+		hidden_effect = { oumma_caliphal_extend_localities_effect = yes }
+	}
+	ai_potential = {
+		oumma_caliphal_localities_has_mandate_trigger = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_pilot_reform_completed }
+	}
+	ai_will_do = { base = 60 }
+}

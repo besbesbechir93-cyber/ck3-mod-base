@@ -95,4 +95,91 @@ oumma_caliphal_localities_review_pilot_effect = {
 		}
 		oumma_caliphal_localities_start_pilot_clock_effect = yes
 	}
+	if = {
+		limit = { oumma_caliphal_localities_has_mandate_trigger = yes }
+		oumma_caliphal_seed_locality_duchies_effect = yes
+		title:h_dar_al_islam = {
+			every_in_list = {
+				variable = oumma_caliphal_locality_duchies
+				every_de_jure_county = {
+					limit = {
+						holder ?= {
+							OR = {
+								this = title:h_dar_al_islam.holder
+								top_liege = title:h_dar_al_islam.holder
+							}
+						}
+					}
+					every_county_province = {
+						limit = { has_province_modifier = oumma_dar_locality_registration_modifier }
+						oumma_caliphal_locality_refresh_rank_effect = yes
+						if = {
+							limit = { has_province_modifier = oumma_dar_locality_imperial_city_modifier }
+							county.holder ?= { add_prestige = oumma_caliphal_imperial_city_prestige }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# The register always starts with the pilot duchy.
+oumma_caliphal_seed_locality_duchies_effect = {
+	title:h_dar_al_islam = {
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = oumma_caliphal_locality_duchies target = title:d_diyarrabia } } }
+			add_to_variable_list = { name = oumma_caliphal_locality_duchies target = title:d_diyarrabia }
+		}
+	}
+}
+
+# Character scope: the hegemon. One duchy at a time, the one that holds the most
+# developed county. Buildings, holders and leases are never touched.
+oumma_caliphal_extend_localities_effect = {
+	oumma_caliphal_seed_locality_duchies_effect = yes
+	ordered_sub_realm_county = {
+		order_by = oumma_caliphal_locality_extension_order
+		max = 1
+		limit = { oumma_caliphal_locality_extension_county_trigger = yes }
+		de_jure_liege = {
+			save_temporary_scope_as = oumma_locality_new_duchy
+			title:h_dar_al_islam = {
+				add_to_variable_list = { name = oumma_caliphal_locality_duchies target = scope:oumma_locality_new_duchy }
+			}
+			every_de_jure_county = {
+				every_county_province = {
+					limit = { oumma_caliphal_locality_pending_registration_trigger = yes }
+					add_province_modifier = { modifier = oumma_dar_locality_registration_modifier }
+					oumma_caliphal_locality_refresh_rank_effect = yes
+				}
+			}
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				debug_log = "OUMMA|v=0.9.1|event=caliphal_localities_extended"
+				debug_log_date = yes
+				debug_log_scopes = yes
+			}
+		}
+	}
+}
+
+# Crown scope. The bonuses belong to the Dar and end with it.
+oumma_caliphal_close_locality_register_effect = {
+	oumma_caliphal_seed_locality_duchies_effect = yes
+	every_in_list = {
+		variable = oumma_caliphal_locality_duchies
+		every_de_jure_county = {
+			every_county_province = {
+				limit = { has_province_modifier = oumma_dar_locality_registration_modifier }
+				remove_province_modifier = oumma_dar_locality_registration_modifier
+				remove_province_modifier = oumma_dar_locality_village_modifier
+				remove_province_modifier = oumma_dar_locality_town_modifier
+				remove_province_modifier = oumma_dar_locality_medina_modifier
+				remove_province_modifier = oumma_dar_locality_great_medina_modifier
+				remove_province_modifier = oumma_dar_locality_imperial_city_modifier
+			}
+		}
+	}
+	clear_variable_list = oumma_caliphal_locality_duchies
 }

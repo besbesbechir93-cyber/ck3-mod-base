@@ -105,7 +105,6 @@ oumma_caliphal_localities_can_consider_imperial_city_trigger = {
 		has_title = title:h_dar_al_islam
 		top_liege = title:h_dar_al_islam.holder
 	}
-	capital_county ?= { de_jure_liege = title:d_diyarrabia }
 	capital_province ?= {
 		has_holding = yes
 		has_province_modifier = oumma_dar_locality_registration_modifier
@@ -214,5 +213,31 @@ oumma_caliphal_localities_pilot_has_pending_registration_trigger = {
 		any_de_jure_county = {
 			any_county_province = { oumma_caliphal_locality_pending_registration_trigger = yes }
 		}
+	}
+}
+
+# Title scope: a duchy whose counties all answer to the hegemon.
+oumma_caliphal_duchy_in_dar_trigger = {
+	tier = tier_duchy
+	any_de_jure_county = { }
+	any_de_jure_county = {
+		count = all
+		holder ?= {
+			OR = {
+				this = title:h_dar_al_islam.holder
+				top_liege = title:h_dar_al_islam.holder
+			}
+		}
+	}
+}
+
+# County scope: a county of a duchy that can still enter the register.
+oumma_caliphal_locality_extension_county_trigger = {
+	de_jure_liege ?= {
+		save_temporary_scope_as = oumma_locality_duchy_seen
+		title:h_dar_al_islam = {
+			NOT = { is_target_in_variable_list = { name = oumma_caliphal_locality_duchies target = scope:oumma_locality_duchy_seen } }
+		}
+		oumma_caliphal_duchy_in_dar_trigger = yes
 	}
 }
