@@ -6,6 +6,19 @@ oumma_caliphal_give_mission_interaction = {
 	icon = scroll_scales
 	desc = oumma_caliphal_give_mission_interaction_desc
 	auto_accept = yes
+	target_type = title
+	target_source = actor
+	target_filter = realm_counties
+	show_all_targets = no
+	can_be_picked_title = {
+		scope:target = { oumma_caliphal_mission_target_trigger = { OFFICER = scope:recipient } }
+	}
+	has_valid_target_showing_failures_only = {
+		custom_tooltip = {
+			text = oumma_caliphal_mission_choice_tt
+			scope:target ?= { oumma_caliphal_mission_target_trigger = { OFFICER = scope:recipient } }
+		}
+	}
 	is_shown = {
 		scope:actor != scope:recipient
 		scope:actor = { oumma_caliphal_career_superior_trigger = { OFFICER = scope:recipient } }
@@ -29,7 +42,7 @@ oumma_caliphal_give_mission_interaction = {
 	}
 	on_accept = {
 		custom_tooltip = oumma_caliphal_give_mission_effect_tt
-		hidden_effect = { scope:recipient = { oumma_caliphal_assign_mission_effect = yes } }
+		hidden_effect = { scope:recipient = { oumma_caliphal_assign_mission_to_county_effect = { COUNTY = scope:target } } }
 	}
 	ai_potential = { always = no }
 }

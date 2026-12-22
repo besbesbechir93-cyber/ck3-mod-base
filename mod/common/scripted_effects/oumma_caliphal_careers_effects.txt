@@ -92,6 +92,30 @@ oumma_caliphal_assign_mission_effect = {
 			oumma_caliphal_start_mission_effect = { TYPE = civil GOAL = oumma_caliphal_mission_prosperity_goal }
 		}
 	}
+	oumma_caliphal_announce_mission_effect = yes
+}
+
+# Character scope: the officer. A superior chose the county.
+oumma_caliphal_assign_mission_to_county_effect = {
+	save_temporary_scope_as = oumma_mission_officer
+	$COUNTY$ = {
+		if = {
+			limit = { oumma_caliphal_mission_office_target_trigger = { OFFICE = command OFFICER = scope:oumma_mission_officer } }
+			oumma_caliphal_start_mission_effect = { TYPE = command GOAL = oumma_caliphal_mission_control_goal }
+		}
+		else_if = {
+			limit = { oumma_caliphal_mission_office_target_trigger = { OFFICE = justice OFFICER = scope:oumma_mission_officer } }
+			oumma_caliphal_start_mission_effect = { TYPE = justice GOAL = oumma_caliphal_mission_opinion_goal }
+		}
+		else_if = {
+			limit = { oumma_caliphal_mission_civil_target_trigger = { OFFICER = scope:oumma_mission_officer } }
+			oumma_caliphal_start_mission_effect = { TYPE = civil GOAL = oumma_caliphal_mission_prosperity_goal }
+		}
+	}
+	oumma_caliphal_announce_mission_effect = yes
+}
+
+oumma_caliphal_announce_mission_effect = {
 	if = {
 		limit = { has_variable = oumma_mission_type is_ai = no }
 		trigger_event = oumma_caliphal_careers.0001
@@ -201,6 +225,32 @@ oumma_caliphal_promote_effect = {
 			debug_log = "OUMMA|v=0.9.1|event=caliphal_officer_promoted"
 			debug_log_date = yes
 			debug_log_scopes = yes
+		}
+	}
+}
+
+# Any scope: a named choice. An officer ready for the seat is promoted and
+# leaves the old one, anyone else is simply appointed.
+oumma_caliphal_name_officer_effect = {
+	if = {
+		limit = {
+			$AREA$ = { tier >= tier_kingdom }
+			$NOMINEE$ = { oumma_caliphal_promotable_trigger = { OFFICE = $OFFICE$ AREA = $AREA$ } }
+		}
+		$NOMINEE$ = {
+			oumma_caliphal_promote_effect = { OFFICE = $OFFICE$ AREA = $AREA$ AUTHORITY = $AUTHORITY$ TRACE = $TRACE$ }
+		}
+	}
+	else = {
+		$AREA$ = {
+			oumma_caliphal_open_office_effect = { OFFICE = $OFFICE$ }
+			oumma_caliphal_grant_office_effect = {
+				OFFICE = $OFFICE$
+				NOMINEE = $NOMINEE$
+				REASON = flag:direct_choice
+				AUTHORITY = $AUTHORITY$
+				TRACE = $TRACE$
+			}
 		}
 	}
 }

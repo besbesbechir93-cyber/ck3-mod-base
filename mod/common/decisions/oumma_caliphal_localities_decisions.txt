@@ -290,6 +290,21 @@ oumma_caliphal_extend_localities_decision = {
 		is_at_war = no
 	}
 	cost = { gold = oumma_caliphal_locality_extension_cost }
+	widget = {
+		controller = select_duchy_title
+		title_valid = {
+			trigger_if = {
+				limit = { exists = this }
+				oumma_caliphal_locality_extension_duchy_trigger = yes
+			}
+			trigger_else = {
+				custom_description = {
+					text = oumma_caliphal_extend_localities_choice_tt
+					always = no
+				}
+			}
+		}
+	}
 	effect = {
 		custom_tooltip = oumma_caliphal_extend_localities_effect_tt
 		hidden_effect = { oumma_caliphal_extend_localities_effect = yes }

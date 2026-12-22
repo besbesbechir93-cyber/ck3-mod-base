@@ -138,29 +138,38 @@ oumma_caliphal_seed_locality_duchies_effect = {
 # developed county. Buildings, holders and leases are never touched.
 oumma_caliphal_extend_localities_effect = {
 	oumma_caliphal_seed_locality_duchies_effect = yes
-	ordered_sub_realm_county = {
-		order_by = oumma_caliphal_locality_extension_order
-		max = 1
-		limit = { oumma_caliphal_locality_extension_county_trigger = yes }
-		de_jure_liege = {
-			save_temporary_scope_as = oumma_locality_new_duchy
-			title:h_dar_al_islam = {
-				add_to_variable_list = { name = oumma_caliphal_locality_duchies target = scope:oumma_locality_new_duchy }
-			}
-			every_de_jure_county = {
-				every_county_province = {
-					limit = { oumma_caliphal_locality_pending_registration_trigger = yes }
-					add_province_modifier = { modifier = oumma_dar_locality_registration_modifier }
-					oumma_caliphal_locality_refresh_rank_effect = yes
-				}
-			}
-			if = {
-				limit = { oumma_test_log_on_trigger = yes }
-				debug_log = "OUMMA|v=0.9.1|event=caliphal_localities_extended"
-				debug_log_date = yes
-				debug_log_scopes = yes
-			}
+	if = {
+		limit = { scope:title ?= { oumma_caliphal_locality_extension_duchy_trigger = yes } }
+		scope:title = { oumma_caliphal_register_locality_duchy_effect = yes }
+	}
+	else = {
+		ordered_sub_realm_county = {
+			order_by = oumma_caliphal_locality_extension_order
+			max = 1
+			limit = { oumma_caliphal_locality_extension_county_trigger = yes }
+			de_jure_liege = { oumma_caliphal_register_locality_duchy_effect = yes }
 		}
+	}
+}
+
+# Title scope: a duchy that enters the register.
+oumma_caliphal_register_locality_duchy_effect = {
+	save_temporary_scope_as = oumma_locality_new_duchy
+	title:h_dar_al_islam = {
+		add_to_variable_list = { name = oumma_caliphal_locality_duchies target = scope:oumma_locality_new_duchy }
+	}
+	every_de_jure_county = {
+		every_county_province = {
+			limit = { oumma_caliphal_locality_pending_registration_trigger = yes }
+			add_province_modifier = { modifier = oumma_dar_locality_registration_modifier }
+			oumma_caliphal_locality_refresh_rank_effect = yes
+		}
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.9.1|event=caliphal_localities_extended"
+		debug_log_date = yes
+		debug_log_scopes = yes
 	}
 }
 

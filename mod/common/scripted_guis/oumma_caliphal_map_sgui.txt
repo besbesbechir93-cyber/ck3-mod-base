@@ -166,14 +166,12 @@ oumma_caliphal_map_command_nominate = {
 	}
 	effect = {
 		save_temporary_scope_as = oumma_office_decider
-		scope:oumma_map_area = {
-			oumma_caliphal_grant_office_effect = {
-				OFFICE = command
-				NOMINEE = scope:oumma_map_candidate
-				REASON = flag:direct_choice
-				AUTHORITY = root
-				TRACE = caliphal_military_commander_appointed
-			}
+		oumma_caliphal_name_officer_effect = {
+			OFFICE = command
+			AREA = scope:oumma_map_area
+			NOMINEE = scope:oumma_map_candidate
+			AUTHORITY = root
+			TRACE = caliphal_military_commander_appointed
 		}
 	}
 }
@@ -261,14 +259,12 @@ oumma_caliphal_map_justice_nominate = {
 	}
 	effect = {
 		save_temporary_scope_as = oumma_office_decider
-		scope:oumma_map_area = {
-			oumma_caliphal_grant_office_effect = {
-				OFFICE = justice
-				NOMINEE = scope:oumma_map_candidate
-				REASON = flag:direct_choice
-				AUTHORITY = root
-				TRACE = caliphal_justice_qadi_appointed
-			}
+		oumma_caliphal_name_officer_effect = {
+			OFFICE = justice
+			AREA = scope:oumma_map_area
+			NOMINEE = scope:oumma_map_candidate
+			AUTHORITY = root
+			TRACE = caliphal_justice_qadi_appointed
 		}
 	}
 }

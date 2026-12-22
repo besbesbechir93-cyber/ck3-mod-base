@@ -231,13 +231,15 @@ oumma_caliphal_duchy_in_dar_trigger = {
 	}
 }
 
-# County scope: a county of a duchy that can still enter the register.
-oumma_caliphal_locality_extension_county_trigger = {
-	de_jure_liege ?= {
-		save_temporary_scope_as = oumma_locality_duchy_seen
-		title:h_dar_al_islam = {
-			NOT = { is_target_in_variable_list = { name = oumma_caliphal_locality_duchies target = scope:oumma_locality_duchy_seen } }
-		}
-		oumma_caliphal_duchy_in_dar_trigger = yes
+# Title scope: a duchy that can still enter the register.
+oumma_caliphal_locality_extension_duchy_trigger = {
+	save_temporary_scope_as = oumma_locality_duchy_seen
+	oumma_caliphal_duchy_in_dar_trigger = yes
+	title:h_dar_al_islam = {
+		NOT = { is_target_in_variable_list = { name = oumma_caliphal_locality_duchies target = scope:oumma_locality_duchy_seen } }
 	}
+}
+
+oumma_caliphal_locality_extension_county_trigger = {
+	de_jure_liege ?= { oumma_caliphal_locality_extension_duchy_trigger = yes }
 }

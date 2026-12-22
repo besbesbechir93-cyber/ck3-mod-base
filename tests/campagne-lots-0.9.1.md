@@ -26,9 +26,12 @@ Avec une région du socle, puis deux, puis trois, chaque réforme s'ouvre au seu
 
 | Action | Attendu | Trace |
 |---|---|---|
-| Confier une mission à un commandant, à un cadi et à un gouverneur | Cible et progression visibles dans l'atlas | `caliphal_mission_given` |
+| Confier une mission à un commandant, à un cadi et à un gouverneur | La liste ne montre que les comtés en difficulté du ressort, envoi impossible sans choix. Le comté choisi et l'objectif sont visibles dans l'atlas | `caliphal_mission_given` |
 | Attendre trois ans | +25 de mérite, ou −15 et un blâme | `caliphal_mission_succeeded`, `caliphal_mission_failed` |
 | Promouvoir à 50 de mérite après cinq ans | Nouvelle charge reçue, ancienne vacante, jamais les deux perdues | `caliphal_officer_promoted` |
+| Nommer à un siège de royaume alors qu'un officier est promouvable | L'atlas ne propose que les officiers promouvables. Le nommé quitte son ancien siège | `caliphal_officer_promoted` |
+| Même nomination sans aucun officier promouvable | Les courtisans éligibles sont proposés, le poste n'est jamais bloqué | `caliphal_military_commander_appointed` |
+| Mort du titulaire d'un siège de royaume, avec un officier promouvable | Le siège devient vacant puis revient à l'officier, pas à l'héritier natif | |
 | Révoquer sans faute | −30 d'opinion de l'officier, −15 du chef de maison, retour interdit cinq ans | `caliphal_officer_dismissed` |
 | Étendre une compétence dès 25 de mérite | Comtés voisins servis pendant cinq ans | `caliphal_jurisdiction_extended` |
 | Laisser passer deux bilans | Le même commandant garde sa charge (E-037) | |
@@ -49,7 +52,7 @@ Jouer la revendication avec un prétendant vassal direct et avec un prétendant 
 
 ## 5. Localités
 
-Vérifier dans l'infobulle du comté les effets de chacun des cinq rangs. Après la réforme pilote, étendre le registre à un second duché (150 or, deux ans d'attente, trace `caliphal_localities_extended`), y faire monter une ville, puis dissoudre le Dar : le registre se ferme et les effets disparaissent.
+Vérifier dans l'infobulle du comté les effets de chacun des cinq rangs. Après la réforme pilote, étendre le registre à un second duché choisi dans la liste de la décision (seuls les duchés entièrement tenus par le Dar et non inscrits y figurent, y compris ceux dont le titre n'est pas créé ; 150 or, deux ans d'attente, trace `caliphal_localities_extended`), y faire monter une ville, puis dissoudre le Dar : le registre se ferme et les effets disparaissent.
 
 ## 6. Interface
 

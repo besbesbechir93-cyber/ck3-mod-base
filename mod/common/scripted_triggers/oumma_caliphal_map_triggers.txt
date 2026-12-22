@@ -22,6 +22,6 @@ oumma_caliphal_map_picker_available_trigger = {
 # Candidate search and nomination use the same rules, including dual commands.
 oumma_caliphal_map_nominee_trigger = {
 	this != root
-	$CANDIDATE$ = { AREA = $AREA$ }
+	oumma_caliphal_can_be_named_trigger = { OFFICE = $OFFICE$ AREA = $AREA$ CANDIDATE = $CANDIDATE$ }
 	NOT = { $AREA$.var:oumma_caliphal_$OFFICE$_title.holder ?= { this = prev } }
 }
