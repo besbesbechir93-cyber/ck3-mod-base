@@ -1,0 +1,98 @@
+﻿# Lot 3 (0.9.1). Starting points for the balance campaigns.
+oumma_merit_for_extension = 25
+oumma_merit_for_kingdom = 50
+oumma_merit_for_high_office = 75
+oumma_career_years_for_promotion = 5
+oumma_merit_mission_success = 25
+oumma_merit_mission_failure = -15
+oumma_merit_discredited = -25
+oumma_officer_yearly_prestige = 25
+oumma_mission_prestige_reward = 150
+
+# Character scope. What merit, loyalty and the house add to a candidate's skills.
+oumma_caliphal_career_score = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_merit }
+		add = {
+			value = var:oumma_merit
+			divide = 10
+		}
+	}
+	if = {
+		limit = {
+			title:h_dar_al_islam.holder ?= { is_alive = yes }
+			NOT = { has_title = title:h_dar_al_islam }
+		}
+		add = {
+			value = "opinion(title:h_dar_al_islam.holder)"
+			multiply = 0.05
+		}
+	}
+	if = {
+		limit = { house ?= { has_variable = oumma_house_voted_for } }
+		add = 2
+	}
+	if = {
+		limit = { house ?= { has_variable = oumma_house_voted_against } }
+		add = -2
+	}
+}
+
+oumma_caliphal_command_candidate_score = {
+	value = martial
+	add = oumma_caliphal_career_score
+}
+
+# Office title scope: promotion order among the serving officers.
+oumma_caliphal_office_holder_merit = {
+	value = 0
+	if = {
+		limit = { holder ?= { has_variable = oumma_merit } }
+		add = holder.var:oumma_merit
+	}
+}
+
+# County scope: the most urgent county first.
+oumma_caliphal_mission_control_order = {
+	value = 100
+	subtract = county_control
+}
+
+oumma_caliphal_mission_opinion_order = {
+	value = 100
+	subtract = popular_opinion
+}
+
+oumma_caliphal_mission_prosperity_order = {
+	value = 100
+	subtract = prosperity_level
+}
+
+# County scope: what the officer must reach within three years.
+oumma_caliphal_mission_control_goal = {
+	value = county_control
+	add = 15
+	max = 80
+}
+
+oumma_caliphal_mission_opinion_goal = {
+	value = popular_opinion
+	add = 15
+	max = 0
+}
+
+oumma_caliphal_mission_prosperity_goal = {
+	value = prosperity_level
+	add = 8
+	max = good_prosperity_level
+}
+
+oumma_caliphal_mission_control_work = {
+	value = 2
+	add = {
+		value = scope:oumma_mission_officer.martial
+		divide = 5
+	}
+	round = yes
+}

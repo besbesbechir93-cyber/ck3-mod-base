@@ -50,6 +50,12 @@ oumma_caliphal_remove_office_holder_effect = {
 				limit = { var:oumma_caliphal_office_career = flag:justice }
 				oumma_caliphal_record_office_removal_effect = { BRANCH = justice KIND = $KIND$ REASON = $REASON$ AUTHORITY = $AUTHORITY$ }
 			}
+			scope:oumma_history_removed_holder = {
+				if = {
+					limit = { NOT = { any_held_title = { has_variable = oumma_caliphal_territory } } }
+					oumma_caliphal_clear_mission_effect = yes
+				}
+			}
 		}
 	}
 }
@@ -66,11 +72,11 @@ oumma_caliphal_remove_invalid_officer_effect = {
 			OR = {
 				AND = {
 					var:oumma_caliphal_office_career = flag:command
-					oumma_caliphal_separation_active_trigger = no
+					title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_separation_ratified } }
 				}
 				AND = {
 					var:oumma_caliphal_office_career = flag:justice
-					oumma_caliphal_justice_active_trigger = no
+					title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_justice_ratified } }
 				}
 			}
 		}
@@ -178,6 +184,21 @@ oumma_caliphal_grant_office_effect = {
 						INCOMING = scope:oumma_office_nominee
 					}
 				}
+				# An officer pushed aside by a superior's own choice resents it.
+				if = {
+					limit = {
+						scope:oumma_history_appointment_kind = flag:oumma_history_kind_replaced
+						exists = scope:oumma_office_decider
+						scope:oumma_history_previous_officer ?= {
+							is_alive = yes
+							oumma_caliphal_blamed_twice_trigger = no
+						}
+					}
+					scope:oumma_history_previous_officer = {
+						oumma_caliphal_resent_dismissal_effect = { AUTHORITY = scope:oumma_office_decider }
+						oumma_caliphal_clear_mission_effect = yes
+					}
+				}
 				if = {
 					limit = { NOT = { has_title_law = oumma_caliphal_office_succession_law } }
 					add_title_law = oumma_caliphal_office_succession_law
@@ -219,6 +240,7 @@ oumma_caliphal_fill_office_effect = {
 		limit = {
 			oumma_caliphal_office_is_open_trigger = { OFFICE = $OFFICE$ }
 			$VALID$ = no
+			NOT = { oumma_caliphal_has_deputy_trigger = { OFFICE = $OFFICE$ } }
 			NOT = {
 				has_variable = oumma_caliphal_$OFFICE$_pending_player_era
 				var:oumma_caliphal_$OFFICE$_pending_player_era = title:h_dar_al_islam.var:oumma_dar_charter_era
@@ -235,6 +257,18 @@ oumma_caliphal_fill_office_effect = {
 				var:oumma_caliphal_$OFFICE$_holder ?= { $CANDIDATE$ = { AREA = scope:oumma_candidate_area } }
 			}
 			oumma_caliphal_grant_office_effect = { OFFICE = $OFFICE$ NOMINEE = var:oumma_caliphal_$OFFICE$_holder TRACE = $TRACE$ REASON = flag:legacy_incumbent AUTHORITY = flag:oumma_history_authority_rules }
+		}
+		else_if = {
+			limit = {
+				tier >= tier_kingdom
+				title:h_dar_al_islam = {
+					any_in_list = {
+						variable = oumma_caliphal_constituted_offices
+						holder ?= { oumma_caliphal_promotable_trigger = { OFFICE = $OFFICE$ AREA = scope:oumma_candidate_area } }
+					}
+				}
+			}
+			oumma_caliphal_promote_best_effect = { OFFICE = $OFFICE$ TRACE = $TRACE$ }
 		}
 		else_if = {
 			limit = { holder = { any_courtier = { $CANDIDATE$ = { AREA = scope:oumma_candidate_area } } } }

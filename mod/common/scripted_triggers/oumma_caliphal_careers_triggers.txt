@@ -1,0 +1,216 @@
+﻿# Lot 3 (0.9.1): careers. Character scope unless noted.
+
+oumma_caliphal_is_officer_trigger = {
+	any_held_title = { has_variable = oumma_caliphal_territory }
+	top_liege = title:h_dar_al_islam.holder
+}
+
+oumma_caliphal_serves_career_trigger = {
+	any_held_title = {
+		has_variable = oumma_caliphal_territory
+		has_variable = oumma_caliphal_office_career
+		var:oumma_caliphal_office_career = flag:$OFFICE$
+	}
+	top_liege = title:h_dar_al_islam.holder
+}
+
+# A landed administrative vassal: the civil career.
+oumma_caliphal_is_governor_trigger = {
+	is_landed = yes
+	oumma_caliphal_administrative_ruler_in_dar_trigger = yes
+	NOT = { has_title = title:h_dar_al_islam }
+	NOT = { any_held_title = { has_variable = oumma_caliphal_territory } }
+}
+
+# The hegemon commands every officer. A territorial holder commands the officers
+# of that territory, and a liege commands the governors below.
+oumma_caliphal_career_superior_trigger = {
+	oumma_caliphal_separation_active_trigger = yes
+	this != $OFFICER$
+	save_temporary_scope_as = oumma_career_superior
+	OR = {
+		has_title = title:h_dar_al_islam
+		$OFFICER$ = {
+			any_held_title = {
+				has_variable = oumma_caliphal_territory
+				var:oumma_caliphal_territory = { holder ?= scope:oumma_career_superior }
+			}
+		}
+		AND = {
+			oumma_caliphal_administrative_ruler_in_dar_trigger = yes
+			$OFFICER$ = {
+				oumma_caliphal_is_governor_trigger = yes
+				is_vassal_of = scope:oumma_career_superior
+			}
+		}
+	}
+}
+
+oumma_caliphal_blamed_twice_trigger = {
+	has_variable = oumma_career_blame_1
+	has_variable = oumma_career_blame_2
+}
+
+# County scope: a county where the mission can still change something.
+oumma_caliphal_mission_county_command_trigger = {
+	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	county_control < 80
+}
+
+oumma_caliphal_mission_county_justice_trigger = {
+	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	popular_opinion < 0
+}
+
+oumma_caliphal_mission_county_civil_trigger = {
+	prosperity_level < good_prosperity_level
+}
+
+oumma_caliphal_office_mission_available_trigger = {
+	any_held_title = {
+		has_variable = oumma_caliphal_territory
+		has_variable = oumma_caliphal_office_career
+		var:oumma_caliphal_office_career = flag:$OFFICE$
+		var:oumma_caliphal_territory = {
+			any_de_jure_county = { oumma_caliphal_mission_county_$OFFICE$_trigger = yes }
+		}
+	}
+}
+
+oumma_caliphal_mission_available_trigger = {
+	OR = {
+		oumma_caliphal_office_mission_available_trigger = { OFFICE = command }
+		oumma_caliphal_office_mission_available_trigger = { OFFICE = justice }
+		AND = {
+			oumma_caliphal_is_governor_trigger = yes
+			any_sub_realm_county = { oumma_caliphal_mission_county_civil_trigger = yes }
+		}
+	}
+}
+
+oumma_caliphal_mission_succeeded_trigger = {
+	save_temporary_scope_as = oumma_mission_judged
+	var:oumma_mission_county = {
+		trigger_if = {
+			limit = { scope:oumma_mission_judged.var:oumma_mission_type = flag:command }
+			county_control >= scope:oumma_mission_judged.var:oumma_mission_goal
+		}
+		trigger_else_if = {
+			limit = { scope:oumma_mission_judged.var:oumma_mission_type = flag:justice }
+			popular_opinion >= scope:oumma_mission_judged.var:oumma_mission_goal
+		}
+		trigger_else = { prosperity_level >= scope:oumma_mission_judged.var:oumma_mission_goal }
+	}
+}
+
+# Promotion. Merit and years come from the character, the rank from $AREA$.
+oumma_caliphal_merit_allows_trigger = {
+	has_variable = oumma_merit
+	has_variable = oumma_career_years
+	var:oumma_career_years >= oumma_career_years_for_promotion
+	trigger_if = {
+		limit = { $AREA$ = { tier >= tier_empire } }
+		var:oumma_merit >= oumma_merit_for_high_office
+	}
+	trigger_else = { var:oumma_merit >= oumma_merit_for_kingdom }
+}
+
+# Merit opens the next rank only. $AREA$ is the civil territory of the new seat.
+oumma_caliphal_promotable_trigger = {
+	oumma_caliphal_serves_career_trigger = { OFFICE = $OFFICE$ }
+	is_capable_adult = yes
+	is_imprisoned = no
+	oumma_caliphal_merit_allows_trigger = { AREA = $AREA$ }
+	NOT = { any_held_title = { has_variable = oumma_caliphal_territory var:oumma_caliphal_territory = { tier >= $AREA$.tier } } }
+	any_held_title = {
+		has_variable = oumma_caliphal_territory
+		var:oumma_caliphal_territory = {
+			trigger_if = {
+				limit = { $AREA$ = { tier >= tier_empire } }
+				tier >= tier_kingdom
+			}
+			trigger_else = { tier = tier_duchy }
+		}
+	}
+}
+
+# The seat directly above the officer's own, if it is free.
+oumma_caliphal_seat_above_free_trigger = {
+	any_held_title = {
+		has_variable = oumma_caliphal_territory
+		has_variable = oumma_caliphal_office_career
+		var:oumma_caliphal_office_career = flag:$OFFICE$
+		var:oumma_caliphal_territory.de_jure_liege ?= {
+			oumma_caliphal_office_jurisdiction_trigger = yes
+			oumma_caliphal_has_valid_$OFFICE$_trigger = no
+		}
+	}
+}
+
+oumma_caliphal_merit_for_seat_above_trigger = {
+	save_temporary_scope_as = oumma_career_judged
+	any_held_title = {
+		has_variable = oumma_caliphal_territory
+		var:oumma_caliphal_territory.de_jure_liege ?= {
+			save_temporary_scope_as = oumma_career_seat_above
+			scope:oumma_career_judged = { oumma_caliphal_merit_allows_trigger = { AREA = scope:oumma_career_seat_above } }
+		}
+	}
+}
+
+# Title scope: a duchy looked after for five years by the officer next door.
+oumma_caliphal_has_deputy_trigger = {
+	has_variable = oumma_caliphal_$OFFICE$_deputy
+	oumma_caliphal_office_jurisdiction_trigger = yes
+	var:oumma_caliphal_$OFFICE$_deputy ?= {
+		is_alive = yes
+		oumma_caliphal_serves_career_trigger = { OFFICE = $OFFICE$ }
+	}
+}
+
+oumma_caliphal_has_effective_office_trigger = {
+	OR = {
+		oumma_caliphal_has_deputy_trigger = { OFFICE = $OFFICE$ }
+		oumma_caliphal_has_valid_$OFFICE$_trigger = yes
+	}
+}
+
+# Title scope: a duchy of the same de jure kingdom without its own officer.
+oumma_caliphal_can_receive_deputy_trigger = {
+	tier = tier_duchy
+	oumma_caliphal_office_jurisdiction_trigger = yes
+	NOT = { oumma_caliphal_has_effective_office_trigger = { OFFICE = $OFFICE$ } }
+}
+
+oumma_caliphal_can_extend_trigger = {
+	has_variable = oumma_merit
+	var:oumma_merit >= oumma_merit_for_extension
+	NOT = { has_variable = oumma_career_extended }
+	any_held_title = {
+		has_variable = oumma_caliphal_territory
+		has_variable = oumma_caliphal_office_career
+		var:oumma_caliphal_office_career = flag:$OFFICE$
+		var:oumma_caliphal_territory = {
+			tier = tier_duchy
+			de_jure_liege ?= {
+				any_direct_de_jure_vassal_title = { oumma_caliphal_can_receive_deputy_trigger = { OFFICE = $OFFICE$ } }
+			}
+		}
+	}
+}
+
+# County scope, read by the front balances. The crown is checked first, so a
+# world without the reforms stops at one variable.
+oumma_caliphal_county_has_qadi_trigger = {
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_justice_ratified }
+	oumma_caliphal_justice_active_trigger = yes
+	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	de_jure_liege ?= { oumma_caliphal_has_effective_office_trigger = { OFFICE = justice } }
+}
+
+oumma_caliphal_county_has_commander_trigger = {
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+	oumma_caliphal_separation_active_trigger = yes
+	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	de_jure_liege ?= { oumma_caliphal_has_effective_office_trigger = { OFFICE = command } }
+}

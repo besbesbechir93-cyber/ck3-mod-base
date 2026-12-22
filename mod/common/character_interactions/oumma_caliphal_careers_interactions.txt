@@ -1,0 +1,152 @@
+﻿# Lot 3 (0.9.1): orders given to the officers and governors of the Dar. The AI
+# takes the same decisions during the yearly review of the careers.
+
+oumma_caliphal_give_mission_interaction = {
+	category = interaction_category_vassal
+	icon = scroll_scales
+	desc = oumma_caliphal_give_mission_interaction_desc
+	auto_accept = yes
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = {
+			OR = {
+				oumma_caliphal_is_officer_trigger = yes
+				oumma_caliphal_is_governor_trigger = yes
+			}
+		}
+		scope:actor = { oumma_caliphal_career_superior_trigger = { OFFICER = scope:recipient } }
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = { oumma_l01_signing_trigger = yes }
+		custom_tooltip = {
+			text = oumma_caliphal_mission_running_tt
+			scope:recipient = { NOT = { has_variable = oumma_mission_type } }
+		}
+		custom_tooltip = {
+			text = oumma_caliphal_mission_needed_tt
+			scope:recipient = { oumma_caliphal_mission_available_trigger = yes }
+		}
+	}
+	on_accept = {
+		custom_tooltip = oumma_caliphal_give_mission_effect_tt
+		hidden_effect = { scope:recipient = { oumma_caliphal_assign_mission_effect = yes } }
+	}
+	ai_potential = { always = no }
+}
+
+oumma_caliphal_promote_officer_interaction = {
+	category = interaction_category_vassal
+	icon = support_candidacy
+	desc = oumma_caliphal_promote_officer_interaction_desc
+	auto_accept = yes
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:actor = { has_title = title:h_dar_al_islam oumma_caliphal_separation_active_trigger = yes }
+		scope:recipient = { oumma_caliphal_is_officer_trigger = yes }
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = { oumma_l01_signing_trigger = yes }
+		custom_tooltip = {
+			text = oumma_caliphal_promote_seat_tt
+			scope:recipient = {
+				OR = {
+					oumma_caliphal_seat_above_free_trigger = { OFFICE = command }
+					oumma_caliphal_seat_above_free_trigger = { OFFICE = justice }
+				}
+			}
+		}
+		custom_tooltip = {
+			text = oumma_caliphal_promote_merit_tt
+			scope:recipient = { oumma_caliphal_merit_for_seat_above_trigger = yes }
+		}
+	}
+	on_accept = {
+		custom_tooltip = oumma_caliphal_promote_officer_effect_tt
+		hidden_effect = {
+			scope:recipient = {
+				if = {
+					limit = { oumma_caliphal_seat_above_free_trigger = { OFFICE = command } }
+					oumma_caliphal_promote_to_seat_above_effect = { OFFICE = command TRACE = caliphal_military_commander_appointed }
+				}
+				else_if = {
+					limit = { oumma_caliphal_seat_above_free_trigger = { OFFICE = justice } }
+					oumma_caliphal_promote_to_seat_above_effect = { OFFICE = justice TRACE = caliphal_justice_qadi_appointed }
+				}
+			}
+		}
+	}
+	ai_potential = { always = no }
+}
+
+oumma_caliphal_dismiss_officer_interaction = {
+	category = interaction_category_vassal
+	icon = revoke_title
+	desc = oumma_caliphal_dismiss_officer_interaction_desc
+	auto_accept = yes
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = { oumma_caliphal_is_officer_trigger = yes }
+		scope:actor = { oumma_caliphal_career_superior_trigger = { OFFICER = scope:recipient } }
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = { oumma_l01_signing_trigger = yes }
+		scope:recipient = { is_alive = yes }
+	}
+	on_accept = {
+		if = {
+			limit = { scope:recipient = { oumma_caliphal_blamed_twice_trigger = yes } }
+			custom_tooltip = oumma_caliphal_dismiss_lawful_tt
+		}
+		else = { custom_tooltip = oumma_caliphal_dismiss_resented_tt }
+		hidden_effect = { scope:recipient = { oumma_caliphal_dismiss_effect = { AUTHORITY = scope:actor } } }
+	}
+	ai_potential = { always = no }
+}
+
+oumma_caliphal_extend_officer_interaction = {
+	category = interaction_category_vassal
+	icon = purchase_land_interaction
+	desc = oumma_caliphal_extend_officer_interaction_desc
+	auto_accept = yes
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = { oumma_caliphal_is_officer_trigger = yes }
+		scope:actor = { oumma_caliphal_career_superior_trigger = { OFFICER = scope:recipient } }
+	}
+	is_valid_showing_failures_only = {
+		scope:actor = { oumma_l01_signing_trigger = yes }
+		custom_tooltip = {
+			text = oumma_caliphal_extend_merit_tt
+			scope:recipient = { has_variable = oumma_merit var:oumma_merit >= oumma_merit_for_extension }
+		}
+		custom_tooltip = {
+			text = oumma_caliphal_extend_once_tt
+			scope:recipient = { NOT = { has_variable = oumma_career_extended } }
+		}
+		custom_tooltip = {
+			text = oumma_caliphal_extend_duchy_tt
+			scope:recipient = {
+				OR = {
+					oumma_caliphal_can_extend_trigger = { OFFICE = command }
+					oumma_caliphal_can_extend_trigger = { OFFICE = justice }
+				}
+			}
+		}
+	}
+	on_accept = {
+		custom_tooltip = oumma_caliphal_extend_officer_effect_tt
+		hidden_effect = {
+			scope:recipient = {
+				if = {
+					limit = { oumma_caliphal_can_extend_trigger = { OFFICE = command } }
+					oumma_caliphal_extend_jurisdiction_effect = { OFFICE = command }
+				}
+				else_if = {
+					limit = { oumma_caliphal_can_extend_trigger = { OFFICE = justice } }
+					oumma_caliphal_extend_jurisdiction_effect = { OFFICE = justice }
+				}
+			}
+		}
+	}
+	ai_potential = { always = no }
+}

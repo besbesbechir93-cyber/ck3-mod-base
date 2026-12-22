@@ -101,6 +101,34 @@ oumma_l02.0100 = {
 			desc = oumma_l02_view_strain
 		}
 		triggered_desc = {
+			trigger = {
+				exists = scope:oumma_l02_view_hegemon
+				title:h_dar_al_islam = {
+					NOR = {
+						has_variable = oumma_dar_realm_established
+						has_variable = oumma_dar_succession_grace
+					}
+				}
+			}
+			desc = oumma_dar_view_no_foundation
+		}
+		triggered_desc = {
+			trigger = { exists = scope:oumma_dar_view_fracture_left }
+			desc = oumma_dar_view_fracture_countdown
+		}
+		triggered_desc = {
+			trigger = { exists = scope:oumma_dar_view_refusals }
+			desc = oumma_dar_view_refusals
+		}
+		triggered_desc = {
+			trigger = { exists = scope:oumma_l02_view_hegemon title:h_dar_al_islam = { has_variable = oumma_dar_apostasy_years } }
+			desc = oumma_dar_view_apostasy
+		}
+		triggered_desc = {
+			trigger = { exists = scope:oumma_l02_view_hegemon title:h_dar_al_islam = { has_variable = oumma_dar_confirmation_pending } }
+			desc = oumma_dar_view_unconfirmed
+		}
+		triggered_desc = {
 			trigger = { exists = scope:oumma_l02_view_member_revision }
 			desc = oumma_l02_view_member
 		}
@@ -126,6 +154,14 @@ oumma_l02.0100 = {
 						limit = { has_variable = oumma_l02_strain }
 						save_scope_value_as = { name = oumma_l02_view_strain value = var:oumma_l02_strain }
 					}
+				}
+				if = {
+					limit = { title:h_dar_al_islam = { has_variable = oumma_dar_core_fractured } }
+					save_scope_value_as = { name = oumma_dar_view_fracture_left value = oumma_dar_fracture_years_left }
+				}
+				if = {
+					limit = { oumma_dar_refusal_count > 0 }
+					save_scope_value_as = { name = oumma_dar_view_refusals value = oumma_dar_refusal_count }
 				}
 			}
 		}

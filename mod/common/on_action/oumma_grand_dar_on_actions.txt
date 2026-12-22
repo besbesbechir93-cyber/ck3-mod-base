@@ -71,3 +71,14 @@ oumma_dar_native_acquisition = {
 		}
 	}
 }
+
+on_faith_conversion = { on_actions = { oumma_dar_hegemon_converted } }
+
+oumma_dar_hegemon_converted = {
+	trigger = {
+		oumma_l02_hegemon_trigger = yes
+		oumma_is_muslim_trigger = no
+		title:h_dar_al_islam = { NOT = { has_variable = oumma_dar_apostasy_years } }
+	}
+	effect = { oumma_dar_start_apostasy_effect = yes }
+}

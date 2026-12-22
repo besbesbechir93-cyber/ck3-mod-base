@@ -342,13 +342,7 @@ oumma_l02_call_hegemon_interaction = {
 			}
 			oumma_l02_end_membership_effect = { TITLE = scope:oumma_l01_owner SUSPEND = no }
 			scope:recipient = { add_prestige = { value = oumma_l02_refusal_prestige multiply = -1 } }
-			title:h_dar_al_islam = {
-				if = {
-					limit = { has_variable = oumma_l02_strain }
-					change_variable = { name = oumma_l02_strain add = 1 }
-				}
-				else = { set_variable = { name = oumma_l02_strain value = 1 } }
-			}
+			scope:recipient = { oumma_dar_note_refusal_effect = yes }
 			oumma_l03_front_catalyst_effect = { CHAR = scope:recipient CATALYST = oumma_catalyst_l03_pact_broken }
 			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_bad TITLE = oumma_l02_call_hegemon_refused }
 		}

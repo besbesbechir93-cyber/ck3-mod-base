@@ -64,6 +64,7 @@ oumma_caliphal_officer_candidate_trigger = {
 	is_alive = yes
 	is_capable_adult = yes
 	is_imprisoned = no
+	NOT = { has_variable = oumma_career_barred }
 	oumma_caliphal_officer_career_trigger = { OFFICE = $OFFICE$ AREA = $AREA$ ALLOW_DUAL = $ALLOW_DUAL$ }
 	OR = {
 		is_courtier_of = $AREA$.holder
@@ -87,7 +88,8 @@ oumma_caliphal_has_valid_office_trigger = {
 	}
 }
 
-# Actual title scope. Used after nomination and by the succession checks.
+# Actual title scope. Used after nomination and by the succession checks. An
+# officer keeps the title while a reform is only suspended by lost regions.
 oumma_caliphal_titled_officer_is_eligible_trigger = {
 	var:oumma_caliphal_territory ?= { oumma_caliphal_office_jurisdiction_trigger = yes }
 	holder ?= {
@@ -95,12 +97,12 @@ oumma_caliphal_titled_officer_is_eligible_trigger = {
 		OR = {
 			AND = {
 				prev.var:oumma_caliphal_office_career = flag:command
-				oumma_caliphal_separation_active_trigger = yes
+				title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
 				oumma_caliphal_command_candidate_trigger = { AREA = prev.var:oumma_caliphal_territory }
 			}
 			AND = {
 				prev.var:oumma_caliphal_office_career = flag:justice
-				oumma_caliphal_justice_active_trigger = yes
+				title:h_dar_al_islam = { has_variable = oumma_caliphal_justice_ratified }
 				oumma_caliphal_justice_candidate_trigger = { AREA = prev.var:oumma_caliphal_territory }
 			}
 		}

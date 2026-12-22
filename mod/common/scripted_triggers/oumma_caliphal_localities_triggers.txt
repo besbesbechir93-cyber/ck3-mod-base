@@ -1,8 +1,31 @@
-﻿# Character scope. The historical rule keeps its existing path.
+﻿# Reform tiers. Character scope: the hegemon. One region opens the Localities
+# under any government, two open the civil and military careers, three the
+# justice, and the proclamation opens the Caliphal Administration.
 oumma_caliphal_localities_sponsor_trigger = {
 	oumma_l02_hegemon_trigger = yes
+	oumma_is_muslim_trigger = yes
+	oumma_dar_reform_cores_trigger = { CORES = 1 }
+}
+
+oumma_caliphal_separation_sponsor_trigger = {
+	oumma_caliphal_localities_sponsor_trigger = yes
 	oumma_caliphal_has_administrative_family_trigger = yes
-	title:h_dar_al_islam = { has_variable = oumma_dar_proclaimed }
+	oumma_dar_reform_cores_trigger = { CORES = 2 }
+}
+
+oumma_caliphal_justice_sponsor_trigger = {
+	oumma_caliphal_separation_sponsor_trigger = yes
+	oumma_dar_reform_cores_trigger = { CORES = 3 }
+}
+
+# Something is left to submit to the houses.
+oumma_caliphal_reform_remaining_trigger = {
+	title:h_dar_al_islam = {
+		OR = {
+			NOT = { has_variable = oumma_caliphal_constitution_ratified }
+			has_variable = oumma_caliphal_investiture_pending
+		}
+	}
 }
 
 oumma_caliphal_localities_can_open_trigger = {
@@ -20,7 +43,10 @@ oumma_caliphal_localities_can_consider_mandate_trigger = {
 # Character scope. Each round uses a fresh electorate and vote revision.
 oumma_caliphal_localities_consultation_stage_trigger = {
 	OR = {
-		title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_localities_mandated } }
+		AND = {
+			title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_localities_mandated } }
+			oumma_caliphal_localities_pilot_in_dar_trigger = yes
+		}
 		oumma_caliphal_localities_pilot_can_be_ratified_trigger = yes
 		oumma_caliphal_separation_can_be_ratified_trigger = yes
 		oumma_caliphal_justice_can_be_ratified_trigger = yes
@@ -97,14 +123,25 @@ oumma_caliphal_localities_can_establish_imperial_city_trigger = {
 	}
 }
 
-# Character scope. The first consultation represents houses of landed
-# administrative vassals through their current heads.
+# Character scope. Under an administrative hegemon the houses of landed
+# administrative vassals vote. Under another government, the houses of powerful
+# vassals and vassal kings do. Each house votes through its current head.
 oumma_caliphal_localities_house_head_trigger = {
 	is_alive = yes
 	is_landed = yes
 	is_house_head = yes
-	oumma_caliphal_has_administrative_family_trigger = yes
 	top_liege = title:h_dar_al_islam.holder
+	trigger_if = {
+		limit = { title:h_dar_al_islam.holder = { oumma_caliphal_has_administrative_family_trigger = yes } }
+		oumma_caliphal_has_administrative_family_trigger = yes
+	}
+	trigger_else = {
+		liege = title:h_dar_al_islam.holder
+		OR = {
+			is_powerful_vassal_of = title:h_dar_al_islam.holder
+			highest_held_title_tier >= tier_kingdom
+		}
+	}
 	NOT = { has_title = title:h_dar_al_islam }
 }
 

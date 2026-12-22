@@ -32,8 +32,10 @@ oumma_caliphal_can_hold_government_trigger = {
 # Character scope: current sovereign, either in preparation or at investiture.
 oumma_caliphal_can_ratify_constitution_trigger = {
 	oumma_caliphal_localities_sponsor_trigger = yes
+	oumma_caliphal_has_administrative_family_trigger = yes
 	has_dlc_feature = admin_gov
 	title:h_dar_al_islam = {
+		has_variable = oumma_dar_proclaimed
 		oumma_caliphal_constitution_prerequisites_trigger = yes
 		has_variable = oumma_caliphal_constitution_preparation_started
 		NOT = { has_variable = oumma_caliphal_constitution_preparation_term }

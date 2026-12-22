@@ -1,6 +1,6 @@
 ﻿# Character scope: current hegemon.
 oumma_caliphal_separation_can_be_ratified_trigger = {
-	oumma_caliphal_localities_sponsor_trigger = yes
+	oumma_caliphal_separation_sponsor_trigger = yes
 	title:h_dar_al_islam = {
 		has_variable = oumma_caliphal_localities_pilot_reform_completed
 		has_variable = oumma_caliphal_separation_preparation_started
@@ -22,7 +22,7 @@ oumma_caliphal_administrative_ruler_in_dar_trigger = {
 
 oumma_caliphal_separation_active_trigger = {
 	title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
-	title:h_dar_al_islam.holder ?= { oumma_caliphal_localities_sponsor_trigger = yes }
+	title:h_dar_al_islam.holder ?= { oumma_caliphal_separation_sponsor_trigger = yes }
 }
 
 # Character scope. Military merit and eligibility are separate from civil office.
@@ -30,7 +30,9 @@ oumma_caliphal_command_candidate_trigger = {
 	$AREA$ ?= { save_temporary_scope_as = oumma_officer_evaluated_area }
 	oumma_caliphal_officer_candidate_trigger = { OFFICE = command AREA = scope:oumma_officer_evaluated_area ALLOW_DUAL = yes }
 	martial >= 10
-	is_knight_permitted = scope:oumma_officer_evaluated_area.holder
+	# is_knight_permitted reads an army owner's roster. The officer serves the
+	# hegemon, not the holder of the area, so only the gender law is checked here.
+	can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = title:h_dar_al_islam.holder }
 }
 
 oumma_caliphal_has_valid_command_trigger = {

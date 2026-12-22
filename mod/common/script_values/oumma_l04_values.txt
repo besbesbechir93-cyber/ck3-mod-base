@@ -71,7 +71,12 @@ oumma_l04_c_mil_cap = {
 			add = 0.3
 		}
 		if = {
-			limit = { oumma_l04_c_mil_building_trigger = yes }
+			limit = {
+				OR = {
+					oumma_l04_c_mil_building_trigger = yes
+					oumma_caliphal_county_has_commander_trigger = yes
+				}
+			}
 			add = 0.3
 		}
 	}
@@ -153,7 +158,12 @@ oumma_l04_c_kno_cap = {
 oumma_l04_c_rel_cap = {
 	value = 0
 	if = {
-		limit = { holder = { oumma_l04_employs_jurist_trigger = yes } }
+		limit = {
+			OR = {
+				holder = { oumma_l04_employs_jurist_trigger = yes }
+				oumma_caliphal_county_has_qadi_trigger = yes
+			}
+		}
 		add = 0.5
 	}
 	else_if = {
@@ -273,7 +283,7 @@ oumma_l04_c_gap_adm = {
 # Comté sans fortification ni bâtiment militaire.
 oumma_l04_c_gap_mil = {
 	value = 1
-	if = { limit = { oumma_l04_c_mil_building_trigger = yes } value = 0 }
+	if = { limit = { OR = { oumma_l04_c_mil_building_trigger = yes oumma_caliphal_county_has_commander_trigger = yes } } value = 0 }
 }
 # Comté sous choc ou sous la prospérité moyenne.
 oumma_l04_c_gap_eco = {

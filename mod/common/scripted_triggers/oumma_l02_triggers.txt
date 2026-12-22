@@ -80,6 +80,7 @@ oumma_l02_can_invite_trigger = {
 	scope:actor != scope:recipient
 	scope:actor = {
 		oumma_l02_hegemon_trigger = yes
+		oumma_is_muslim_trigger = yes
 		oumma_l01_signing_trigger = yes
 		NOT = { is_at_war_with = scope:recipient }
 	}

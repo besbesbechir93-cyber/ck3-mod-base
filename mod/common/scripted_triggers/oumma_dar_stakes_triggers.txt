@@ -1,0 +1,16 @@
+﻿# Character scope: hegemon. One lasting reason for the Dar to exist.
+oumma_dar_has_foundation_trigger = {
+	OR = {
+		oumma_dar_controlled_cores >= 1
+		any_vassal = { primary_title ?= { oumma_dar_has_current_charter_trigger = yes } }
+		oumma_l02_member_count >= oumma_l02_members_minimum
+	}
+}
+
+# Any scope. Reads the count stored at the last yearly review.
+oumma_dar_reform_cores_trigger = {
+	title:h_dar_al_islam = {
+		has_variable = oumma_dar_cores
+		var:oumma_dar_cores >= $CORES$
+	}
+}

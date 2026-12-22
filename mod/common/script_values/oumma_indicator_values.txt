@@ -36,6 +36,11 @@ oumma_front_jurists = {
 			OR = {
 				employs_court_position = oumma_cadi_court_position
 				employs_court_position = oumma_mufti_court_position
+				AND = { # 0.9.1: the central qadi of the Dar
+					has_title = title:h_dar_al_islam
+					oumma_caliphal_justice_active_trigger = yes
+					title:h_dar_al_islam = { oumma_caliphal_has_valid_justice_trigger = yes }
+				}
 			}
 		}
 		add = 1

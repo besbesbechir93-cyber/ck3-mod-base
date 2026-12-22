@@ -1,0 +1,435 @@
+﻿# Lot 3 (0.9.1): merit, missions, blame, promotion and dismissal. Merit belongs
+# to the character, a mission to one county. Everything moves at the yearly review.
+
+oumma_caliphal_change_merit_effect = {
+	if = {
+		limit = { NOT = { has_variable = oumma_merit } }
+		set_variable = { name = oumma_merit value = 0 }
+	}
+	change_variable = { name = oumma_merit add = $ADD$ }
+	clamp_variable = { name = oumma_merit min = 0 max = 100 }
+}
+
+# Two timed slots: each blame is remembered for ten years.
+oumma_caliphal_add_blame_effect = {
+	if = {
+		limit = { NOT = { has_variable = oumma_career_blame_1 } }
+		set_variable = { name = oumma_career_blame_1 value = yes years = 10 }
+	}
+	else = { set_variable = { name = oumma_career_blame_2 value = yes years = 10 } }
+}
+
+oumma_caliphal_clear_mission_effect = {
+	if = {
+		limit = { has_variable = oumma_mission_type }
+		remove_variable = oumma_mission_type
+		remove_variable = oumma_mission_county
+		remove_variable = oumma_mission_goal
+		remove_variable = oumma_mission_term
+	}
+}
+
+# County scope, with scope:oumma_mission_officer.
+oumma_caliphal_start_mission_effect = {
+	save_temporary_scope_as = oumma_mission_target
+	save_temporary_scope_value_as = { name = oumma_mission_goal_value value = $GOAL$ }
+	scope:oumma_mission_officer = {
+		set_variable = { name = oumma_mission_type value = flag:$TYPE$ }
+		set_variable = { name = oumma_mission_county value = scope:oumma_mission_target }
+		set_variable = { name = oumma_mission_goal value = scope:oumma_mission_goal_value }
+		set_variable = { name = oumma_mission_term value = yes years = 3 }
+	}
+}
+
+oumma_caliphal_assign_office_mission_effect = {
+	ordered_held_title = {
+		order_by = tier
+		max = 1
+		limit = {
+			has_variable = oumma_caliphal_territory
+			has_variable = oumma_caliphal_office_career
+			var:oumma_caliphal_office_career = flag:$OFFICE$
+			var:oumma_caliphal_territory = {
+				any_de_jure_county = { oumma_caliphal_mission_county_$OFFICE$_trigger = yes }
+			}
+		}
+		var:oumma_caliphal_territory = {
+			ordered_de_jure_county = {
+				order_by = $ORDER$
+				max = 1
+				limit = { oumma_caliphal_mission_county_$OFFICE$_trigger = yes }
+				oumma_caliphal_start_mission_effect = { TYPE = $OFFICE$ GOAL = $GOAL$ }
+			}
+		}
+	}
+}
+
+# Character scope: the officer. The county with the greatest need is chosen.
+oumma_caliphal_assign_mission_effect = {
+	save_temporary_scope_as = oumma_mission_officer
+	if = {
+		limit = { oumma_caliphal_office_mission_available_trigger = { OFFICE = command } }
+		oumma_caliphal_assign_office_mission_effect = {
+			OFFICE = command
+			ORDER = oumma_caliphal_mission_control_order
+			GOAL = oumma_caliphal_mission_control_goal
+		}
+	}
+	else_if = {
+		limit = { oumma_caliphal_office_mission_available_trigger = { OFFICE = justice } }
+		oumma_caliphal_assign_office_mission_effect = {
+			OFFICE = justice
+			ORDER = oumma_caliphal_mission_opinion_order
+			GOAL = oumma_caliphal_mission_opinion_goal
+		}
+	}
+	else_if = {
+		limit = { oumma_caliphal_is_governor_trigger = yes }
+		ordered_sub_realm_county = {
+			order_by = oumma_caliphal_mission_prosperity_order
+			max = 1
+			limit = { oumma_caliphal_mission_county_civil_trigger = yes }
+			oumma_caliphal_start_mission_effect = { TYPE = civil GOAL = oumma_caliphal_mission_prosperity_goal }
+		}
+	}
+	if = {
+		limit = { has_variable = oumma_mission_type is_ai = no }
+		trigger_event = oumma_caliphal_careers.0001
+	}
+	if = {
+		limit = { has_variable = oumma_mission_type oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.9.1|event=caliphal_mission_given"
+		debug_log_date = yes
+		debug_log_scopes = yes
+	}
+}
+
+# Character scope: the officer. A year of work in the county of the mission.
+oumma_caliphal_work_mission_effect = {
+	save_temporary_scope_as = oumma_mission_officer
+	var:oumma_mission_county = {
+		if = {
+			limit = { scope:oumma_mission_officer.var:oumma_mission_type = flag:command }
+			change_county_control = oumma_caliphal_mission_control_work
+		}
+		else_if = {
+			limit = { scope:oumma_mission_officer.var:oumma_mission_type = flag:justice }
+			if = {
+				limit = { has_county_modifier = oumma_caliphal_mission_court_modifier }
+				remove_county_modifier = oumma_caliphal_mission_court_modifier
+			}
+			add_county_modifier = { modifier = oumma_caliphal_mission_court_modifier years = 1 }
+		}
+		else = { change_prosperity_level = 2 }
+	}
+}
+
+oumma_caliphal_resolve_mission_effect = {
+	if = {
+		limit = { oumma_caliphal_mission_succeeded_trigger = yes }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_merit_mission_success }
+		add_prestige = oumma_mission_prestige_reward
+		if = {
+			limit = {
+				var:oumma_mission_type = flag:civil
+				government_has_flag = government_is_administrative
+			}
+			change_influence = medium_influence_gain
+		}
+		if = {
+			limit = { is_ai = no }
+			trigger_event = oumma_caliphal_careers.0002
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			debug_log = "OUMMA|v=0.9.1|event=caliphal_mission_succeeded"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+	}
+	# A county that left the Dar is nobody's failure.
+	else_if = {
+		limit = { var:oumma_mission_county.holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes } }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_merit_mission_failure }
+		oumma_caliphal_add_blame_effect = yes
+		if = {
+			limit = { is_ai = no }
+			trigger_event = oumma_caliphal_careers.0003
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			debug_log = "OUMMA|v=0.9.1|event=caliphal_mission_failed"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+	}
+	oumma_caliphal_clear_mission_effect = yes
+}
+
+# Character scope: the officer. The new seat is granted first, so the officer
+# never drops out of the Dar's service between the two titles.
+oumma_caliphal_promote_effect = {
+	save_temporary_scope_as = oumma_promoted_officer
+	$AREA$ = {
+		save_temporary_scope_as = oumma_promotion_area
+		oumma_caliphal_open_office_effect = { OFFICE = $OFFICE$ }
+		oumma_caliphal_grant_office_effect = {
+			OFFICE = $OFFICE$
+			NOMINEE = scope:oumma_promoted_officer
+			REASON = flag:promoted
+			AUTHORITY = $AUTHORITY$
+			TRACE = $TRACE$
+		}
+	}
+	if = {
+		limit = { scope:oumma_promotion_area.var:oumma_caliphal_$OFFICE$_title.holder ?= { this = scope:oumma_promoted_officer } }
+		every_held_title = {
+			limit = {
+				has_variable = oumma_caliphal_territory
+				var:oumma_caliphal_territory != scope:oumma_promotion_area
+			}
+			oumma_caliphal_remove_office_holder_effect = {
+				KIND = flag:oumma_history_kind_vacated
+				REASON = flag:promoted
+				AUTHORITY = $AUTHORITY$
+			}
+		}
+		oumma_caliphal_clear_mission_effect = yes
+		set_variable = { name = oumma_career_years value = 0 }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			debug_log = "OUMMA|v=0.9.1|event=caliphal_officer_promoted"
+			debug_log_date = yes
+			debug_log_scopes = yes
+		}
+	}
+}
+
+# Civil title scope, saved as scope:oumma_candidate_area. The most deserving
+# officer one rank below takes the seat before any courtier is considered.
+oumma_caliphal_promote_best_effect = {
+	title:h_dar_al_islam = {
+		ordered_in_list = {
+			variable = oumma_caliphal_constituted_offices
+			order_by = oumma_caliphal_office_holder_merit
+			max = 1
+			limit = {
+				holder ?= { oumma_caliphal_promotable_trigger = { OFFICE = $OFFICE$ AREA = scope:oumma_candidate_area } }
+			}
+			holder = {
+				oumma_caliphal_promote_effect = {
+					OFFICE = $OFFICE$
+					AREA = scope:oumma_candidate_area
+					AUTHORITY = title:h_dar_al_islam.holder
+					TRACE = $TRACE$
+				}
+			}
+		}
+	}
+}
+
+# Officer scope, ordered by scope:actor from the interaction.
+oumma_caliphal_promote_to_seat_above_effect = {
+	ordered_held_title = {
+		order_by = tier
+		max = 1
+		limit = {
+			has_variable = oumma_caliphal_territory
+			has_variable = oumma_caliphal_office_career
+			var:oumma_caliphal_office_career = flag:$OFFICE$
+			var:oumma_caliphal_territory.de_jure_liege ?= {
+				oumma_caliphal_office_jurisdiction_trigger = yes
+				oumma_caliphal_has_valid_$OFFICE$_trigger = no
+			}
+		}
+		var:oumma_caliphal_territory.de_jure_liege = { save_scope_as = oumma_seat_above }
+	}
+	oumma_caliphal_promote_effect = {
+		OFFICE = $OFFICE$
+		AREA = scope:oumma_seat_above
+		AUTHORITY = scope:actor
+		TRACE = $TRACE$
+	}
+}
+
+# Officer scope. Two blames make a dismissal lawful, otherwise the officer and
+# the house resent it. The officer cannot be named again for five years.
+oumma_caliphal_dismiss_effect = {
+	save_temporary_scope_as = oumma_dismissed_officer
+	save_temporary_scope_value_as = { name = oumma_dismissal_reason value = flag:dismissed_without_fault }
+	if = {
+		limit = { oumma_caliphal_blamed_twice_trigger = yes }
+		save_temporary_scope_value_as = { name = oumma_dismissal_reason value = flag:dismissed_for_blame }
+	}
+	else = { oumma_caliphal_resent_dismissal_effect = { AUTHORITY = $AUTHORITY$ } }
+	every_held_title = {
+		limit = { has_variable = oumma_caliphal_territory }
+		if = {
+			limit = {
+				$AUTHORITY$ = { is_ai = no }
+				var:oumma_caliphal_office_career = flag:command
+			}
+			var:oumma_caliphal_territory = {
+				set_variable = { name = oumma_caliphal_command_pending_player_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
+			}
+		}
+		else_if = {
+			limit = {
+				$AUTHORITY$ = { is_ai = no }
+				var:oumma_caliphal_office_career = flag:justice
+			}
+			var:oumma_caliphal_territory = {
+				set_variable = { name = oumma_caliphal_justice_pending_player_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
+			}
+		}
+		oumma_caliphal_remove_office_holder_effect = {
+			KIND = flag:oumma_history_kind_dismissed
+			REASON = scope:oumma_dismissal_reason
+			AUTHORITY = $AUTHORITY$
+		}
+	}
+	set_variable = { name = oumma_career_barred value = yes years = 5 }
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.9.1|event=caliphal_officer_dismissed"
+		debug_log_date = yes
+		debug_log_scopes = yes
+	}
+}
+
+oumma_caliphal_resent_dismissal_effect = {
+	save_temporary_scope_as = oumma_resenting_officer
+	add_opinion = { target = $AUTHORITY$ modifier = oumma_office_lost_opinion }
+	house.house_head ?= {
+		if = {
+			limit = {
+				this != scope:oumma_resenting_officer
+				this != $AUTHORITY$
+			}
+			add_opinion = { target = $AUTHORITY$ modifier = oumma_house_office_lost_opinion }
+		}
+	}
+}
+
+# Officer scope: five years over one more duchy of the same kingdom.
+oumma_caliphal_extend_jurisdiction_effect = {
+	save_temporary_scope_as = oumma_extended_officer
+	random_held_title = {
+		limit = {
+			has_variable = oumma_caliphal_territory
+			has_variable = oumma_caliphal_office_career
+			var:oumma_caliphal_office_career = flag:$OFFICE$
+			var:oumma_caliphal_territory = { tier = tier_duchy }
+		}
+		var:oumma_caliphal_territory.de_jure_liege = {
+			random_direct_de_jure_vassal_title = {
+				limit = { oumma_caliphal_can_receive_deputy_trigger = { OFFICE = $OFFICE$ } }
+				set_variable = { name = oumma_caliphal_$OFFICE$_deputy value = scope:oumma_extended_officer years = 5 }
+				save_temporary_scope_as = oumma_extended_duchy
+				scope:oumma_extended_officer = {
+					set_variable = { name = oumma_career_extended value = scope:oumma_extended_duchy years = 5 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		debug_log = "OUMMA|v=0.9.1|event=caliphal_jurisdiction_extended"
+		debug_log_date = yes
+		debug_log_scopes = yes
+	}
+}
+
+# Officer scope: choices of an AI superior. A player keeps these decisions for
+# the officers of their own territories.
+oumma_caliphal_ai_career_choices_effect = {
+	if = {
+		limit = {
+			title:h_dar_al_islam.holder = { is_ai = yes }
+			oumma_caliphal_is_officer_trigger = yes
+			oumma_caliphal_blamed_twice_trigger = yes
+		}
+		oumma_caliphal_dismiss_effect = { AUTHORITY = title:h_dar_al_islam.holder }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = oumma_mission_type }
+			OR = {
+				title:h_dar_al_islam.holder = { is_ai = yes }
+				any_held_title = {
+					has_variable = oumma_caliphal_territory
+					var:oumma_caliphal_territory = { holder ?= { is_ai = yes } }
+				}
+			}
+			oumma_caliphal_mission_available_trigger = yes
+		}
+		random = {
+			chance = 40
+			oumma_caliphal_assign_mission_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			title:h_dar_al_islam.holder = { is_ai = yes }
+			NOT = { has_variable = oumma_career_extended }
+		}
+		random = {
+			chance = 25
+			if = {
+				limit = { oumma_caliphal_can_extend_trigger = { OFFICE = command } }
+				oumma_caliphal_extend_jurisdiction_effect = { OFFICE = command }
+			}
+			else_if = {
+				limit = { oumma_caliphal_can_extend_trigger = { OFFICE = justice } }
+				oumma_caliphal_extend_jurisdiction_effect = { OFFICE = justice }
+			}
+		}
+	}
+}
+
+# Character scope: the hegemon, once a year while the careers are active.
+oumma_caliphal_review_careers_effect = {
+	every_vassal_or_below = {
+		limit = {
+			OR = {
+				has_variable = oumma_mission_type
+				any_held_title = { has_variable = oumma_caliphal_territory }
+			}
+		}
+		if = {
+			limit = { oumma_caliphal_is_officer_trigger = yes }
+			if = {
+				limit = { has_variable = oumma_career_years }
+				change_variable = { name = oumma_career_years add = 1 }
+			}
+			else = { set_variable = { name = oumma_career_years value = 1 } }
+			add_prestige = oumma_officer_yearly_prestige
+		}
+		if = {
+			limit = { has_variable = oumma_mission_type }
+			oumma_caliphal_work_mission_effect = yes
+			if = {
+				limit = { NOT = { has_variable = oumma_mission_term } }
+				oumma_caliphal_resolve_mission_effect = yes
+			}
+		}
+		if = {
+			limit = { oumma_caliphal_is_officer_trigger = yes }
+			oumma_caliphal_ai_career_choices_effect = yes
+		}
+	}
+	# Each year an AI hegemon also puts one governor to the test.
+	if = {
+		limit = { is_ai = yes }
+		random_vassal_or_below = {
+			limit = {
+				is_ai = yes
+				highest_held_title_tier >= tier_duchy
+				NOT = { has_variable = oumma_mission_type }
+				oumma_caliphal_is_governor_trigger = yes
+				any_sub_realm_county = { oumma_caliphal_mission_county_civil_trigger = yes }
+			}
+			oumma_caliphal_assign_mission_effect = yes
+		}
+	}
+}
