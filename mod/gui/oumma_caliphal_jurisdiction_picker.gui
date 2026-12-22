@@ -243,19 +243,42 @@
 		}
 	}
 
+	type oumma_caliphal_picker_portrait_frame = icon {
+		size = { 100% 100% }
+		texture = "gfx/portraits/portrait_frame.dds"
+		spriteType = Corneredstretched
+		spriteborder = { 4 5 }
+		filter_mouse = none
+		alwaystransparent = yes
+	}
+
 	type oumma_caliphal_picker_holder = hbox {
 		layoutpolicy_horizontal = expanding
 		spacing = 5
 
 		portrait_button = {
 			using = portrait_base
-			size = { 26 32 }
+			size = { 30 36 }
 			enabled = "[Character.IsValid]"
 			portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
 			mask = "gfx/portraits/portrait_mask_head_small.dds"
 			effectname = "NoHighlight"
 			blockoverride "portrait_button_template_tooltip" {
 				tooltip = "oumma_caliphal_picker_open_holder"
+			}
+
+			# Same palette as the corresponding tracks in the Dar atlas.
+			oumma_caliphal_picker_portrait_frame = {
+				visible = "[GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'civil')]"
+				color = { 0.74 0.61 0.31 1 }
+			}
+			oumma_caliphal_picker_portrait_frame = {
+				visible = "[GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'command')]"
+				color = { 0.72 0.30 0.24 1 }
+			}
+			oumma_caliphal_picker_portrait_frame = {
+				visible = "[GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'justice')]"
+				color = { 0.25 0.55 0.60 1 }
 			}
 		}
 

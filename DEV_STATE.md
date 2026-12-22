@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Cadres des portraits par filière.** Depuis la base `526308152`, `mod/gui/oumma_caliphal_jurisdiction_picker.gui` reprend les couleurs des Cartes du Dar dans les listes et les résultats de recherche. Le Civil est doré, le Commandement rouge brique et Justice et cultes bleu-vert. Le cadre laisse passer le clic vers le portrait. Contrôles statiques, références et dix tests Python réussis. Le rendu et le clic restent à vérifier en jeu. [Vérifications en jeu](tests/campagne-grand-dar.md#panneau-de-ladministration-califale).
+
 - **Nom et portrait dans le Civil.** Depuis la base `2b59657e5`, les lignes du Civil affichent le nom et le portrait du gouverneur dans les listes et les résultats de recherche. Les deux ouvrent la fiche du titulaire du titre territorial sélectionné. Le même composant affiche les titulaires des deux autres filières. Contrôles statiques, références et dix tests Python réussis. Le rendu et le clic restent à vérifier en jeu.
 
 - **Portrait du titulaire dans les listes.** Depuis la base `f1c0ccfc1`, une charge pourvue de Commandement ou de Justice et cultes affiche un petit portrait à côté du nom. Les deux boutons utilisent le même titulaire du titre d’office et ouvrent sa fiche native. Le portrait est également disponible dans les résultats de recherche. Contrôles statiques et dix tests Python réussis. Le rendu et le clic restent à vérifier en jeu. [Vérifications en jeu](tests/campagne-grand-dar.md#panneau-de-ladministration-califale).
