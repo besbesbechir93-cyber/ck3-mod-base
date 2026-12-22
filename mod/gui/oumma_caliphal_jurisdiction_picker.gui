@@ -190,25 +190,53 @@
 			blockoverride "coa_button" {}
 			alwaystransparent = yes
 		}
-		oumma_caliphal_open_atlas = {
+		vbox = {
 			layoutpolicy_horizontal = expanding
-			text = "[Title.GetNameNoTooltip]"
-			blockoverride "availability" {
-				enabled = "[And3(OummaCaliphalAtlasBranchAvailable(GetVariableSystem.Get('oumma_caliphal_picker_branch')), OummaCaliphalPickerJurisdiction(Title), OummaCaliphalPickerCapital(Title).IsValid)]"
+			ignoreinvisible = yes
+			spacing = 2
+
+			oumma_caliphal_open_atlas = {
+				layoutpolicy_horizontal = expanding
+				text = "[Title.GetNameNoTooltip]"
+				blockoverride "availability" {
+					enabled = "[And3(OummaCaliphalAtlasBranchAvailable(GetVariableSystem.Get('oumma_caliphal_picker_branch')), OummaCaliphalPickerJurisdiction(Title), OummaCaliphalPickerCapital(Title).IsValid)]"
+				}
+				blockoverride "atlas_destination" {
+					onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', GetVariableSystem.Get('oumma_caliphal_picker_branch'))]"
+					onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', OummaCaliphalPickerMode)]"
+				}
+				blockoverride "select_jurisdiction" {
+					onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
+				}
+				blockoverride "pan_to_jurisdiction" {
+					onclick = "[OummaCaliphalPickerCapital(Title).PanCameraTo]"
+				}
+				blockoverride "close_source_view" {
+					onclick = "[GetVariableSystem.Clear('oumma_caliphal_atlas_handoff')]"
+					onclick = "[FindTitleView.Close]"
+				}
 			}
-			blockoverride "atlas_destination" {
-				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', GetVariableSystem.Get('oumma_caliphal_picker_branch'))]"
-				onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', OummaCaliphalPickerMode)]"
-			}
-			blockoverride "select_jurisdiction" {
-				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
-			}
-			blockoverride "pan_to_jurisdiction" {
-				onclick = "[OummaCaliphalPickerCapital(Title).PanCameraTo]"
-			}
-			blockoverride "close_source_view" {
-				onclick = "[GetVariableSystem.Clear('oumma_caliphal_atlas_handoff')]"
-				onclick = "[FindTitleView.Close]"
+
+			hbox = {
+				visible = "[OummaCaliphalPickerOfficeBranch]"
+				layoutpolicy_horizontal = expanding
+				ignoreinvisible = yes
+				margin_left = 6
+				spacing = 9
+
+				text_single = {
+					text = "[OummaCaliphalPickerOfficeStateLabel(OummaCaliphalPickerOfficeState(Title))]"
+					using = Font_Size_Small
+				}
+
+				text_single = {
+					visible = "[EqualTo_string(OummaCaliphalPickerOfficeState(Title), 'filled')]"
+					datacontext = "[OummaCaliphalPickerOfficeTitle(Title).GetHolder]"
+					text = "[Character.GetNameNoTooltip]"
+					tooltip = "[Character.GetNameNoTooltip]"
+					using = Font_Size_Small
+					max_width = 225
+				}
 			}
 		}
 	}
