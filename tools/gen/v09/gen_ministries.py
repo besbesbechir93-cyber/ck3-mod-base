@@ -40,7 +40,7 @@ SCALE = {
 # Tâche du siège : (icône vanilla, animation du portrait, effets par point de compétence)
 TASKS = {
     "amir": ("task_lead_troops", "marshal", ("men_at_arms_recruitment_cost = -0.005", "army_maintenance_mult = -0.005")),
-    "provinces": ("task_manage_talent", "chancellor", ("vassal_opinion = 0.25", "monthly_county_control_growth_add = 0.01")),
+    "provinces": ("task_manage_talent", "chancellor", ("vassal_opinion = 0.25", "monthly_control_change_when_below_baseline_add = 0.01")),
     "justice": ("task_justify_rule", "page_flipping", ("legitimacy_gain_mult = 0.005", "tyranny_loss_mult = 0.01")),
     "works": ("task_great_project", "steward", ("build_gold_cost = -0.003", "great_project_build_speed = -0.01")),
 }
