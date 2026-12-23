@@ -255,24 +255,13 @@ types OummaDarCharges
 	# Carte des charges : cliquer un ressort ouvre le titre de sa charge, comme une région cléricale.
 	# Une charge fermée garde la fenêtre civile, où se trouve l'icône pour l'ouvrir.
 	type oumma_dar_charge_redirect_command = widget {
-		size = { 0 0 }
-		visible = "[And4(OummaMapAtlasOpen, OummaMapTrack('command'), OummaMapCivilArea(Title), OummaChargeOpen(Title, 'command'))]"
-		datacontext = "[OummaMapOfficeScope(Title, 'oumma_caliphal_command_title')]"
+		size = { 1 1 }
+		alwaystransparent = yes
 
-		widget = {
-			size = { 0 0 }
-			visible = "[Scope.IsSet]"
-
-			widget = {
-				size = { 0 0 }
-				datacontext = "[Scope.Title]"
-
-				state = {
-					name = _show
-					trigger_on_create = yes
-					on_start = "[DefaultOnCoatOfArmsClick(Title.GetID)]"
-				}
-			}
+		state = {
+			name = open_charge
+			trigger_when = "[And5(OummaMapAtlasOpen, OummaMapTrack('command'), OummaMapCivilArea(Title), OummaChargeOpen(Title, 'command'), OummaMapOfficeScope(Title, 'oumma_caliphal_command_title').IsSet)]"
+			on_finish = "[DefaultOnCoatOfArmsClick(OummaMapOfficeTitle(Title, 'oumma_caliphal_command_title').GetID)]"
 		}
 	}
 
@@ -544,24 +533,13 @@ types OummaDarCharges
 	# Carte des charges : cliquer un ressort ouvre le titre de sa charge, comme une région cléricale.
 	# Une charge fermée garde la fenêtre civile, où se trouve l'icône pour l'ouvrir.
 	type oumma_dar_charge_redirect_justice = widget {
-		size = { 0 0 }
-		visible = "[And4(OummaMapAtlasOpen, OummaMapTrack('justice'), OummaMapCivilArea(Title), OummaChargeOpen(Title, 'justice'))]"
-		datacontext = "[OummaMapOfficeScope(Title, 'oumma_caliphal_justice_title')]"
+		size = { 1 1 }
+		alwaystransparent = yes
 
-		widget = {
-			size = { 0 0 }
-			visible = "[Scope.IsSet]"
-
-			widget = {
-				size = { 0 0 }
-				datacontext = "[Scope.Title]"
-
-				state = {
-					name = _show
-					trigger_on_create = yes
-					on_start = "[DefaultOnCoatOfArmsClick(Title.GetID)]"
-				}
-			}
+		state = {
+			name = open_charge
+			trigger_when = "[And5(OummaMapAtlasOpen, OummaMapTrack('justice'), OummaMapCivilArea(Title), OummaChargeOpen(Title, 'justice'), OummaMapOfficeScope(Title, 'oumma_caliphal_justice_title').IsSet)]"
+			on_finish = "[DefaultOnCoatOfArmsClick(OummaMapOfficeTitle(Title, 'oumma_caliphal_justice_title').GetID)]"
 		}
 	}
 

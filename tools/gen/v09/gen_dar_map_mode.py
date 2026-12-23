@@ -370,24 +370,13 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 	# Carte des charges : cliquer un ressort ouvre le titre de sa charge, comme une région cléricale.
 	# Une charge fermée garde la fenêtre civile, où se trouve l'icône pour l'ouvrir.
 	type oumma_dar_charge_redirect_@B@ = widget {
-		size = { 0 0 }
-		visible = "[And4(OummaMapAtlasOpen, OummaMapTrack('@B@'), OummaMapCivilArea(Title), OummaChargeOpen(Title, '@B@'))]"
-		datacontext = "[OummaMapOfficeScope(Title, 'oumma_caliphal_@B@_title')]"
+		size = { 1 1 }
+		alwaystransparent = yes
 
-		widget = {
-			size = { 0 0 }
-			visible = "[Scope.IsSet]"
-
-			widget = {
-				size = { 0 0 }
-				datacontext = "[Scope.Title]"
-
-				state = {
-					name = _show
-					trigger_on_create = yes
-					on_start = "[DefaultOnCoatOfArmsClick(Title.GetID)]"
-				}
-			}
+		state = {
+			name = open_charge
+			trigger_when = "[And5(OummaMapAtlasOpen, OummaMapTrack('@B@'), OummaMapCivilArea(Title), OummaChargeOpen(Title, '@B@'), OummaMapOfficeScope(Title, 'oumma_caliphal_@B@_title').IsSet)]"
+			on_finish = "[DefaultOnCoatOfArmsClick(OummaMapOfficeTitle(Title, 'oumma_caliphal_@B@_title').GetID)]"
 		}
 	}
 

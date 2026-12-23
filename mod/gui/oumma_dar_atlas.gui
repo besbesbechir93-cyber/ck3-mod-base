@@ -94,15 +94,15 @@ types OummaDarAtlas
 
 			background = {
 				using = Background_Area_Dark
-				margin_left = -5
+				margin_left = -8
 				margin_bottom = 10
 				margin_top = -12
-				margin_right = -5
+				margin_right = 14
 				color = { 0.15 0.15 0.15 0.75 }
 			}
 
 			oumma_dar_map_mode_icon = {
-				position = { 15 25 }
+				position = { 22 25 }
 				size = { 50 50 }
 
 				blockoverride "dar_selected" { visible = "[OummaMapAtlasOpen]" }
@@ -116,6 +116,7 @@ types OummaDarAtlas
 					onclick = "[SetMapMode('dejure_duchies')]"
 				}
 				blockoverride "dar_icon" {
+					size = { 80% 80% }
 					down = "[OummaMapAtlasOpen]"
 					texture = "gfx/interface/icons/flat_icons/knight.dds"
 				}
