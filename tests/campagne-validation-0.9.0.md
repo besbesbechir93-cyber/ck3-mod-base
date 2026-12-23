@@ -33,7 +33,7 @@ Jouer l'étape 6 avant l'étape 9 : une entrée acceptée constitue un royaume, 
 
 867 à 967. Activer Accords négociés, Journal de test, Test observateur des interactions et **Scénario observateur du Grand Dar**. Laisser la préparation des tests du Dar désactivée. Console `observe`, vitesse 5.
 
-Sans scénario, l'IA n'atteindrait presque jamais les réformes : la proclamation demande 421 comtés, et les quatre votes en dépendent. Le scénario force donc ces situations :
+Sans scénario, l'IA n'atteindrait presque jamais les réformes : la proclamation demande 435 comtés, et les quatre votes en dépendent. Le scénario force donc ces situations :
 
 | Vers l'année | Étape forcée |
 |---|---|
