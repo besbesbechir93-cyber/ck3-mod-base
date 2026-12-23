@@ -217,12 +217,16 @@ def main_building(n, blocks, raw_assets, values):
                  ("county_modifier", "=", one("city", "county_modifier"))])
     if n == 5:
         out += dump([("character_modifier", "=", [("monthly_prestige", "=", "8")])])
-    seen = set()
+    # Le moteur refuse deux blocs de même portée et de même paramètre : leurs effets sont réunis.
+    scaled = {}
     for kind in TYPES:
         for item in src[kind]:
-            if item[0] in SCALES and flat(item) not in seen:
-                seen.add(flat(item))
-                out += dump([item])
+            if item[0] not in SCALES:
+                continue
+            conditions = [x for x in item[2] if x[0] in ("parameter", "terrain")]
+            effects = scaled.setdefault((item[0], flat(("", "=", conditions))), (item[0], "=", list(conditions)))[2]
+            effects += [x for x in item[2] if x not in effects]
+    out += dump(scaled.values())
     out += dump(merged_needs(src))
     out += [f"\tflag = {f}" for f in ("castle", "city", "temple", "oumma_locality")]
     if n == 1:

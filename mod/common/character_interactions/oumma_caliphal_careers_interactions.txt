@@ -44,7 +44,6 @@ oumma_caliphal_give_mission_interaction = {
 		custom_tooltip = oumma_caliphal_give_mission_effect_tt
 		hidden_effect = { scope:recipient = { oumma_caliphal_assign_mission_to_county_effect = { COUNTY = scope:target } } }
 	}
-	ai_potential = { always = no }
 }
 
 oumma_caliphal_promote_officer_interaction = {
@@ -88,7 +87,6 @@ oumma_caliphal_promote_officer_interaction = {
 			}
 		}
 	}
-	ai_potential = { always = no }
 }
 
 oumma_caliphal_dismiss_officer_interaction = {
@@ -112,7 +110,6 @@ oumma_caliphal_dismiss_officer_interaction = {
 		else = { custom_tooltip = oumma_caliphal_dismiss_resented_tt }
 		hidden_effect = { scope:recipient = { oumma_caliphal_dismiss_effect = { AUTHORITY = scope:actor } } }
 	}
-	ai_potential = { always = no }
 }
 
 oumma_caliphal_extend_officer_interaction = {
@@ -160,5 +157,4 @@ oumma_caliphal_extend_officer_interaction = {
 			}
 		}
 	}
-	ai_potential = { always = no }
 }
