@@ -74,15 +74,19 @@ oumma_l04_c_mil_cap = {
 	}
 }
 
-# Économie : prospérité (seuils Vanilla 00_basic_values), marchés ; rien sous choc.
+# Économie : prospérité, marchés ; rien sous choc. Les seuils Vanilla (20, 40, 60) visent la fin de
+# partie : avec eux, l'économie restait sous 20 dans toutes les régions de 867 à 897 (E-066).
+oumma_l04_prosperity_high = 20
+oumma_l04_prosperity_mid = 12
+oumma_l04_prosperity_low = 6
 oumma_l04_c_eco_cap = {
 	value = 0
 	if = {
 		limit = { oumma_l04_c_shock = 0 }
-		if = { limit = { prosperity_level >= good_prosperity_level } add = 0.8 }
-		else_if = { limit = { prosperity_level >= medium_prosperity_level } add = 0.6 }
-		else_if = { limit = { prosperity_level >= bad_prosperity_level } add = 0.35 }
-		else = { add = 0.15 }
+		if = { limit = { prosperity_level >= oumma_l04_prosperity_high } add = 0.8 }
+		else_if = { limit = { prosperity_level >= oumma_l04_prosperity_mid } add = 0.6 }
+		else_if = { limit = { prosperity_level >= oumma_l04_prosperity_low } add = 0.4 }
+		else = { add = 0.2 }
 		if = {
 			limit = {
 				any_county_province = {

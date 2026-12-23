@@ -147,6 +147,7 @@ oumma_v06_false_ijaza_effect = {
 oumma_v06_exam_cleanup_effect = {
 	every_in_list = {
 		variable = oumma_exam_cands
+		limit = { is_alive = yes }
 		add_character_flag = { flag = oumma_exam_recent years = 3 }
 		remove_variable = oumma_exam_score
 		remove_variable = oumma_exam_t1
