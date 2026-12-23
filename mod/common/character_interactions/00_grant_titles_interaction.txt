@@ -234,8 +234,8 @@ grant_titles_interaction = {
 			trigger_if = {
 				limit = { has_variable = oumma_caliphal_territory }
 				custom_tooltip = {
-					text = oumma_office_grant_not_eligible
-					scope:recipient = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:target } }
+					text = oumma_office_grant_elsewhere
+					always = no
 				}
 			}
 
@@ -1678,11 +1678,7 @@ grant_governorship_interaction = {
 				any_held_title = {
 					tier >= tier_county
 					is_noble_family_title = no
-					# Le Destin de l'Oumma
-					OR = {
-						is_landless_type_title = no
-						has_variable = oumma_caliphal_territory
-					}
+					is_landless_type_title = no
 					NOR = {
 						this = scope:puppet_or_actor.capital_county
 						this = scope:puppet_or_actor.primary_title
@@ -1854,8 +1850,8 @@ grant_governorship_interaction = {
 			trigger_if = {
 				limit = { has_variable = oumma_caliphal_territory }
 				custom_tooltip = {
-					text = oumma_office_grant_not_eligible
-					scope:recipient = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:target } }
+					text = oumma_office_grant_elsewhere
+					always = no
 				}
 			}
 

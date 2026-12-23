@@ -267,6 +267,29 @@ def dispatch():
             f"\t\toumma_caliphal_seat_minister_effect = {{ POSITION = {position} }}",
             "\t}",
         ]
+    out += [
+        "}",
+        "",
+        "# Portée : le titre d'une charge, d'un ministère ou d'un ressort. Attend scope:oumma_office_grantee.",
+        "oumma_caliphal_grant_office_title_effect = {",
+        "\tsave_scope_as = oumma_granted_office",
+    ]
+    for i, (office, *_) in enumerate(MINISTRIES):
+        out += [
+            "\tif = {" if i == 0 else "\telse_if = {",
+            f"\t\tlimit = {{ var:oumma_caliphal_office_career = flag:{office} }}",
+            "\t\tvar:oumma_caliphal_territory = {",
+            f"\t\t\toumma_caliphal_grant_office_effect = {{ OFFICE = {office} NOMINEE = scope:oumma_office_grantee "
+            "REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }",
+            "\t\t}",
+            "\t}",
+        ]
+    out += [
+        "\tif = {",
+        "\t\tlimit = { scope:oumma_granted_office.var:oumma_caliphal_territory = title:h_dar_al_islam }",
+        "\t\tscope:oumma_granted_office = { oumma_caliphal_seat_title_holder_effect = yes }",
+        "\t}",
+    ]
     out.append("}")
     write("common/scripted_effects/oumma_caliphal_ministries_dispatch_effects.txt", "\n".join(out) + "\n")
 

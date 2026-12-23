@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Charges du Dar dans les interactions vanilla « Accorder des titres » et « Accorder un gouvernorat ».
 
-Copie base/game/common/character_interactions/00_grant_titles_interaction.txt dans mod/ avec deux
-ajouts : une charge ne va qu'à une personne admissible, et une charge vacante suffit à ouvrir
-l'interaction administrative. À relancer à chaque mise à jour du jeu.
+Copie base/game/common/character_interactions/00_grant_titles_interaction.txt dans mod/ avec un ajout :
+les charges n'y sont pas proposées. Le moteur y refuse un titre sans terre à qui n'a pas de comté, elles
+passent donc par « Accorder une charge » (oumma_caliphal_office_interactions.txt). À relancer à chaque
+mise à jour du jeu.
 """
 
 import os
@@ -31,23 +32,11 @@ def main():
         "\t\t\ttrigger_if = {\n"
         "\t\t\t\tlimit = { has_variable = oumma_caliphal_territory }\n"
         "\t\t\t\tcustom_tooltip = {\n"
-        "\t\t\t\t\ttext = oumma_office_grant_not_eligible\n"
-        "\t\t\t\t\tscope:recipient = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:target } }\n"
+        "\t\t\t\t\ttext = oumma_office_grant_elsewhere\n"
+        "\t\t\t\t\talways = no\n"
         "\t\t\t\t}\n"
         "\t\t\t}\n",
         2,
-    )
-    held = "\t\t\t\t\tis_noble_family_title = no\n\t\t\t\t\tis_landless_type_title = no\n"
-    t = put(
-        t,
-        held,
-        "\t\t\t\t\tis_noble_family_title = no\n"
-        f"\t\t\t\t\t{MARK}\n"
-        "\t\t\t\t\tOR = {\n"
-        "\t\t\t\t\t\tis_landless_type_title = no\n"
-        "\t\t\t\t\t\thas_variable = oumma_caliphal_territory\n"
-        "\t\t\t\t\t}\n",
-        1,
     )
     out = os.path.join(ROOT, "mod", PATH)
     with open(out, "w", encoding="utf-8-sig", newline="\n") as f:

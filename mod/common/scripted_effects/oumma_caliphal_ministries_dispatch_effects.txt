@@ -55,3 +55,66 @@ oumma_caliphal_seat_title_holder_effect = {
 		oumma_caliphal_seat_minister_effect = { POSITION = oumma_minister_works }
 	}
 }
+
+# Portée : le titre d'une charge, d'un ministère ou d'un ressort. Attend scope:oumma_office_grantee.
+oumma_caliphal_grant_office_title_effect = {
+	save_scope_as = oumma_granted_office
+	if = {
+		limit = { var:oumma_caliphal_office_career = flag:vizier }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = vizier NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:barid }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = barid NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:amir }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = amir NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:provinces }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = provinces NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:command }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = command NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:kharaj }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = kharaj NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:justice }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = justice NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:worship }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = worship NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:works }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = works NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	if = {
+		limit = { scope:oumma_granted_office.var:oumma_caliphal_territory = title:h_dar_al_islam }
+		scope:oumma_granted_office = { oumma_caliphal_seat_title_holder_effect = yes }
+	}
+}
