@@ -66,7 +66,10 @@ oumma_caliphal_officer_candidate_trigger = {
 	is_imprisoned = no
 	oumma_caliphal_officer_career_trigger = { OFFICE = $OFFICE$ AREA = $AREA$ ALLOW_DUAL = $ALLOW_DUAL$ }
 	OR = {
-		is_courtier_of = $AREA$.holder
+		AND = {
+			exists = $AREA$.holder
+			is_courtier_of = $AREA$.holder
+		}
 		AND = {
 			top_liege = title:h_dar_al_islam.holder
 			any_held_title = { has_variable = oumma_caliphal_territory }
