@@ -306,7 +306,19 @@ oumma_l04_front_civ_catalysts_effect = {
 		trigger_sub_region_catalyst = oumma_catalyst_l04_civ_crisis
 	}
 	else_if = {
-		limit = { oumma_l04_state_is_trigger = { N = 5 } }
+		limit = {
+			OR = {
+				oumma_l04_state_is_trigger = { N = 5 }
+				# Une civilisation qui se relève pendant la Crise mène au Renouveau.
+				AND = {
+					sub_region_current_phase = oumma_phase_crisis
+					OR = {
+						oumma_l04_state_is_trigger = { N = 1 }
+						oumma_l04_state_is_trigger = { N = 2 }
+					}
+				}
+			}
+		}
 		trigger_sub_region_catalyst = oumma_catalyst_l04_civ_reconstruction
 	}
 	else_if = {
@@ -316,7 +328,7 @@ oumma_l04_front_civ_catalysts_effect = {
 				oumma_l04_state_is_trigger = { N = 2 }
 			}
 			var:oumma_l04_diversity_share >= oumma_l04_diversity_share
-			oumma_cycle_civil_war_share < oumma_cycle_civil_war_share_max
+			oumma_cycle_civil_war_share < oumma_cycle_peace_share
 		}
 		trigger_sub_region_catalyst = oumma_catalyst_l04_civ_flourish
 	}

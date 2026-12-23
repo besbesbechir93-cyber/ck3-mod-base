@@ -628,11 +628,11 @@ oumma_cycle_review_points_effect = {
 			trigger_sub_region_catalyst = oumma_catalyst_muslim_civil_war
 		}
 		if = {
-			limit = { oumma_unity >= 70 }
+			limit = { oumma_unity >= 55 }
 			trigger_sub_region_catalyst = oumma_catalyst_unity_high
 		}
 		else_if = {
-			limit = { oumma_unity <= 30 }
+			limit = { oumma_unity <= 25 }
 			trigger_sub_region_catalyst = oumma_catalyst_unity_low
 		}
 	}

@@ -20,7 +20,7 @@ CAT = {
     # Bilan annuel
     "oumma_catalyst_l03_order_caliphal": {"caliphate": 35},
     "oumma_catalyst_l03_order_sultanal": {"sultans": 35},
-    "oumma_catalyst_l03_order_emiral": {"fragmentation": 35},
+    "oumma_catalyst_l03_order_emiral": {"fragmentation": 25},
     "oumma_catalyst_l04_civ_crisis": {"crisis": 35},
     "oumma_catalyst_l04_civ_reconstruction": {"renewal": 35},
     "oumma_catalyst_l04_civ_flourish": {"coexistence": 35},

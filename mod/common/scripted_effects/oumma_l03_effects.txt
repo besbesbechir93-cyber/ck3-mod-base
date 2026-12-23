@@ -18,7 +18,7 @@ oumma_l03_front_count_effect = {
 		holder.top_liege = {
 			scope:oumma_l03_front = { change_variable = { name = oumma_l03_muslim_count add = 1 } }
 			if = {
-				limit = { oumma_l03_sultanal_ruler_trigger = yes }
+				limit = { oumma_l03_sultanal_order_trigger = yes }
 				scope:oumma_l03_front = { change_variable = { name = oumma_l03_sultanal_count add = 1 } }
 			}
 			else_if = {
