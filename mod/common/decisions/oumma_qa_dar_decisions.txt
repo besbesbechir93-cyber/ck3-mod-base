@@ -74,8 +74,11 @@ oumma_qa_succession_dar_decision = {
 		oumma_l02_hegemon_trigger = yes
 	}
 	is_valid = {
-		player_heir ?= { is_alive = yes oumma_is_muslim_trigger = yes }
-		primary_heir = player_heir
+		custom_tooltip = {
+			text = oumma_qa_succession_dar_heir_tt
+			player_heir ?= { is_alive = yes oumma_is_muslim_trigger = yes }
+			primary_heir = player_heir
+		}
 	}
 	effect = {
 		custom_tooltip = oumma_qa_succession_dar_decision_tooltip

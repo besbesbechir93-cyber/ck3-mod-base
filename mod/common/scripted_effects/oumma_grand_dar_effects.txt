@@ -158,6 +158,7 @@ oumma_dar_confirm_charters_effect = {
 	title:h_dar_al_islam = { remove_variable = oumma_dar_confirmation_pending }
 	save_temporary_scope_as = oumma_dar_confirming_ruler
 	every_vassal = {
+		custom = oumma_dar_confirmed_courts
 		limit = {
 			OR = {
 				capital_county ?= { oumma_dar_core_county_trigger = yes }
