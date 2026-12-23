@@ -3,7 +3,11 @@ on_building_completed = {
 	on_actions = { oumma_caliphal_locality_building_completed }
 }
 
+# A castle, city or temple built in a registered duchy opens as a locality.
 oumma_caliphal_locality_building_completed = {
-	trigger = { has_province_modifier = oumma_dar_locality_registration_modifier }
-	effect = { oumma_caliphal_locality_refresh_rank_effect = yes }
+	trigger = {
+		oumma_caliphal_locality_pending_registration_trigger = yes
+		oumma_caliphal_locality_registered_trigger = yes
+	}
+	effect = { oumma_caliphal_locality_convert_effect = yes }
 }

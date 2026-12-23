@@ -219,3 +219,32 @@ herder_holding = {
 		county_fertility
 	}
 }
+
+# Le Destin de l'Oumma : à la fois château, cité et temple.
+oumma_locality_holding = {
+	primary_district = oumma_locality_holding_district
+
+	can_be_inherited = yes
+
+	districts = {
+		household_district
+		manor_houses_district
+		religious_community_district
+		market_district
+		guild_district
+		port_district
+		entertainment_district
+		patrician_district
+		temple_district
+		walls_district
+		border_forts_district
+		villages_district
+		urban_housing_district
+		military_district
+		bureaucratic_district
+		oumma_madrasa_district
+		oumma_souk_district
+		oumma_waqf_district
+		oumma_ribat_district
+	}
+}
