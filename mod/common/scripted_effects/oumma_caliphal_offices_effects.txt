@@ -111,25 +111,52 @@ oumma_caliphal_make_office_title_effect = {
 	title:h_dar_al_islam = {
 		add_to_variable_list = { name = oumma_caliphal_constituted_offices target = scope:new_title }
 	}
-	oumma_caliphal_link_office_titles_effect = { OFFICE = $OFFICE$ }
 }
 
 # Offices have their own de jure ladder, beside the civil one: a ducal seat answers
-# to the seat of its kingdom, else of its empire, else to the ministry.
+# to the seat of its kingdom, and that one to its imperial seat, else to the ministry.
+# The engine only accepts the next tier as a liege, so a missing royal seat is created
+# vacant, as a kingdom without a king; it stays closed until someone opens it.
 # The ministry is an empire title too (a hegemony title could not serve the hegemon),
 # so it cannot be a de jure liege of the imperial seats: the title window links them.
+# Overwrites scope:oumma_office_area.
 oumma_caliphal_link_office_titles_effect = {
 	title:h_dar_al_islam = {
 		every_in_list = {
 			variable = oumma_caliphal_constituted_offices
-			limit = { var:oumma_caliphal_office_career = flag:$OFFICE$ }
+			limit = {
+				var:oumma_caliphal_office_career = flag:$OFFICE$
+				exists = var:oumma_caliphal_territory
+			}
 			# Offices founded before the ministries still carry their first name.
 			if = {
-				limit = {
-					NOT = { has_variable = oumma_caliphal_office_named }
-					exists = var:oumma_caliphal_territory
-				}
+				limit = { NOT = { has_variable = oumma_caliphal_office_named } }
 				oumma_caliphal_name_office_title_effect = { OFFICE = $OFFICE$ }
+			}
+			var:oumma_caliphal_territory.de_jure_liege ?= {
+				if = {
+					limit = {
+						tier = tier_kingdom
+						NOT = { exists = var:oumma_caliphal_$OFFICE$_title }
+					}
+					add_to_temporary_list = oumma_missing_$OFFICE$_seats
+				}
+			}
+		}
+	}
+	every_in_list = {
+		list = oumma_missing_$OFFICE$_seats
+		limit = { NOT = { exists = var:oumma_caliphal_$OFFICE$_title } }
+		save_scope_as = oumma_office_area
+		oumma_caliphal_make_office_title_effect = { OFFICE = $OFFICE$ TIER = kingdom }
+	}
+	title:h_dar_al_islam = {
+		every_in_list = {
+			variable = oumma_caliphal_constituted_offices
+			limit = {
+				var:oumma_caliphal_office_career = flag:$OFFICE$
+				exists = var:oumma_caliphal_territory
+				tier < tier_empire
 			}
 			save_temporary_scope_as = oumma_office_to_link
 			var:oumma_caliphal_territory.de_jure_liege ?= {
@@ -138,11 +165,10 @@ oumma_caliphal_link_office_titles_effect = {
 					oumma_caliphal_link_office_to_effect = { LIEGE = var:oumma_caliphal_$OFFICE$_title }
 				}
 				else_if = {
-					limit = { exists = de_jure_liege.var:oumma_caliphal_$OFFICE$_title }
-					oumma_caliphal_link_office_to_effect = { LIEGE = de_jure_liege.var:oumma_caliphal_$OFFICE$_title }
-				}
-				else_if = {
-					limit = { exists = title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title }
+					limit = {
+						scope:oumma_office_to_link.tier = tier_kingdom
+						exists = title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title
+					}
 					oumma_caliphal_link_office_to_effect = { LIEGE = title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title }
 				}
 			}
@@ -201,6 +227,8 @@ oumma_caliphal_grant_office_effect = {
 			oumma_caliphal_make_office_title_effect = { OFFICE = $OFFICE$ TIER = kingdom }
 		}
 		else = { oumma_caliphal_make_office_title_effect = { OFFICE = $OFFICE$ TIER = duchy } }
+		oumma_caliphal_link_office_titles_effect = { OFFICE = $OFFICE$ }
+		save_scope_as = oumma_office_area
 	}
 	var:oumma_caliphal_$OFFICE$_title ?= {
 		if = {
