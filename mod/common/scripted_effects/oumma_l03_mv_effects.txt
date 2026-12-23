@@ -14,6 +14,7 @@ oumma_l03_mv_count_effect = {
 	set_variable = { name = oumma_l03_mv_n_protected value = 0 }
 	every_situation_sub_region_participant = {
 		limit = {
+			is_alive = yes
 			has_variable = oumma_l03_mv_counties
 			exists = capital_county
 			scope:oumma_l03_mvf = { situation_sub_region_has_county = prev.capital_county }
