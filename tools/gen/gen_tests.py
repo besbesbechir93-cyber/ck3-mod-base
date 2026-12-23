@@ -26,17 +26,17 @@ def bucket(var, name, scope="global_var", step=10, top=100):
         kw = "if" if first else "else_if"
         first = False
         cond = f"{scope}:{var} < {hi}" if hi < top else f"{scope}:{var} <= {top}"
-        out.append(f"\t\t\t{kw} = {{ limit = {{ {cond} }} debug_log = \"OUMMA|v={V}|{name}={lo}\" }}\n")
-    out.append(f"\t\t\telse = {{ debug_log = \"OUMMA|v={V}|{name}=FAIL_RANGE\" }}\n")
+        out.append(f"\t\t\t{kw} = {{ limit = {{ {cond} }} error_log = \"OUMMA|v={V}|{name}={lo}\" }}\n")
+    out.append(f"\t\t\telse = {{ error_log = \"OUMMA|v={V}|{name}=FAIL_RANGE\" }}\n")
     return "".join(out)
 
 
 def counter(var, name, caps=(0, 1, 2, 3, 5, 10, 20, 50)):
-    out = [f"\t\tif = {{ limit = {{ NOT = {{ has_global_variable = {var} }} }} debug_log = \"OUMMA|v={V}|{name}=0\" }}\n"]
+    out = [f"\t\tif = {{ limit = {{ NOT = {{ has_global_variable = {var} }} }} error_log = \"OUMMA|v={V}|{name}=0\" }}\n"]
     caps = list(caps)
     for i, c in enumerate(caps[1:], 1):
-        out.append(f"\t\telse_if = {{ limit = {{ global_var:{var} < {c} }} debug_log = \"OUMMA|v={V}|{name}={caps[i-1]}+\" }}\n")
-    out.append(f"\t\telse = {{ debug_log = \"OUMMA|v={V}|{name}={caps[-1]}+\" }}\n")
+        out.append(f"\t\telse_if = {{ limit = {{ global_var:{var} < {c} }} error_log = \"OUMMA|v={V}|{name}={caps[i-1]}+\" }}\n")
+    out.append(f"\t\telse = {{ error_log = \"OUMMA|v={V}|{name}={caps[-1]}+\" }}\n")
     return "".join(out)
 
 
@@ -66,14 +66,14 @@ def main():
 		}}
 """)
     for f in FRONTS:
-        e.append(f"\t\tif = {{ limit = {{ exists = situation:oumma_situation.situation_sub_region:oumma_front_{f} }} debug_log = \"OUMMA|v={V}|check=front_{f}_exists|status=PASS\" }}\n")
-        e.append(f"\t\telse = {{ debug_log = \"OUMMA|v={V}|check=front_{f}_exists|status=FAIL\" }}\n")
+        e.append(f"\t\tif = {{ limit = {{ exists = situation:oumma_situation.situation_sub_region:oumma_front_{f} }} error_log = \"OUMMA|v={V}|check=front_{f}_exists|status=PASS\" }}\n")
+        e.append(f"\t\telse = {{ error_log = \"OUMMA|v={V}|check=front_{f}_exists|status=FAIL\" }}\n")
     for f in CORE:
-        e.append(f"\t\tif = {{ limit = {{ has_global_variable = oumma_awake_{f} }} debug_log = \"OUMMA|v={V}|check=front_{f}_awake|status=PASS\" }}\n")
-        e.append(f"\t\telse = {{ debug_log = \"OUMMA|v={V}|check=front_{f}_awake|status=FAIL\" }}\n")
+        e.append(f"\t\tif = {{ limit = {{ has_global_variable = oumma_awake_{f} }} error_log = \"OUMMA|v={V}|check=front_{f}_awake|status=PASS\" }}\n")
+        e.append(f"\t\telse = {{ error_log = \"OUMMA|v={V}|check=front_{f}_awake|status=FAIL\" }}\n")
     for f in FRONTS:
         if f not in CORE:
-            e.append(f"\t\tif = {{ limit = {{ has_global_variable = oumma_awake_{f} }} debug_log = \"OUMMA|v={V}|front={f}|awake_at_start=yes\" }}\n")
+            e.append(f"\t\tif = {{ limit = {{ has_global_variable = oumma_awake_{f} }} error_log = \"OUMMA|v={V}|front={f}|awake_at_start=yes\" }}\n")
     e.append("\t}\n}\n\n")
 
     # 0002 : journal annuel
@@ -90,15 +90,15 @@ def main():
 """)
     for f in FRONTS:
         e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_awake_%s }\n" % f)
-        e.append(f"\t\t\tdebug_log = \"OUMMA|v={V}|front={f}|awake=yes\"\n")
+        e.append(f"\t\t\terror_log = \"OUMMA|v={V}|front={f}|awake=yes\"\n")
         e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_phase_%s }\n" % f)
         first = True
         for i, p in enumerate(PHASES, 1):
             kw = "if" if first else "else_if"
             first = False
-            e.append(f"\t\t\t{kw} = {{ limit = {{ global_var:oumma_phase_{f} = {i} }} debug_log = \"OUMMA|v={V}|front={f}|phase={p}\" }}\n")
-        e.append(f"\t\t\telse = {{ debug_log = \"OUMMA|v={V}|front={f}|phase=FAIL_UNKNOWN\" }}\n\t\t}}\n")
-        e.append(f"\t\telse = {{ debug_log = \"OUMMA|v={V}|front={f}|phase=FAIL_MISSING\" }}\n")
+            e.append(f"\t\t\t{kw} = {{ limit = {{ global_var:oumma_phase_{f} = {i} }} error_log = \"OUMMA|v={V}|front={f}|phase={p}\" }}\n")
+        e.append(f"\t\t\telse = {{ error_log = \"OUMMA|v={V}|front={f}|phase=FAIL_UNKNOWN\" }}\n\t\t}}\n")
+        e.append(f"\t\telse = {{ error_log = \"OUMMA|v={V}|front={f}|phase=FAIL_MISSING\" }}\n")
         e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_stab_%s }\n" % f)
         e.append(bucket(f"oumma_stab_{f}", f"front={f}|stability"))
         e.append("\t\t}\n")
@@ -113,11 +113,11 @@ def main():
     e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_caliph_legitimacy }\n")
     e.append(bucket("oumma_caliph_legitimacy", "caliph_legitimacy"))
     e.append("\t\t}\n")
-    e.append(f"\t\tif = {{ limit = {{ has_global_variable = oumma_united }} debug_log = \"OUMMA|v={V}|united=yes\" }}\n")
-    e.append(f"\t\telse = {{ debug_log = \"OUMMA|v={V}|united=no\" }}\n")
+    e.append(f"\t\tif = {{ limit = {{ has_global_variable = oumma_united }} error_log = \"OUMMA|v={V}|united=yes\" }}\n")
+    e.append(f"\t\telse = {{ error_log = \"OUMMA|v={V}|united=no\" }}\n")
     e.append(counter("oumma_united_years", "united_years", (0, 1, 5, 10, 15, 20, 25, 50)))
-    e.append(f"\t\tif = {{ limit = {{ exists = title:h_dar_al_islam.holder }} debug_log = \"OUMMA|v={V}|dar_al_islam=held\" }}\n")
-    e.append(f"\t\telse = {{ debug_log = \"OUMMA|v={V}|dar_al_islam=none\" }}\n")
+    e.append(f"\t\tif = {{ limit = {{ exists = title:h_dar_al_islam.holder }} error_log = \"OUMMA|v={V}|dar_al_islam=held\" }}\n")
+    e.append(f"\t\telse = {{ error_log = \"OUMMA|v={V}|dar_al_islam=none\" }}\n")
     e.append(counter("oumma_phase_changes", "phase_changes_total", (0, 1, 5, 10, 20, 40, 80, 160)))
     e.append(counter("oumma_invasions_count", "invasions_total"))
     e.append(counter("oumma_fronts_woken", "fronts_woken_total", (0, 1, 2, 3, 5, 8, 12, 20)))
