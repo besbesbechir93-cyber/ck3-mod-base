@@ -119,7 +119,7 @@ EFFECTS = {
     },
 }
 
-DECISIONS = ["oumma_aid_front_decision", "oumma_join_movement_decision", "oumma_l03_call_jihad_decision",
+DECISIONS = ["oumma_aid_front_decision", "oumma_l03_call_jihad_decision",
              "oumma_l03_call_for_help_decision", "oumma_l03_union_truce_decision", "oumma_l03_hold_fair_decision"]
 
 GROUPS = """

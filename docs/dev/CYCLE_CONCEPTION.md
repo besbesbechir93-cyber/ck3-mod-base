@@ -20,7 +20,7 @@ Régions de départ : Perse, Arabie, Turan, Maghreb, Hispanie. Tout autre empire
 - **Mouvements.** Ils pèsent toutes les terres de l'Oumma.
 - **Gardien de région.** Il est désigné au bilan de la région et reçoit du prestige quand elle est stable. Il remplace le protecteur de front. Le protecteur du calife (mandat L01) est conservé.
 - **Agir.** Une terre à soi ou chez un vassal suffit. Les effets d'une phase s'appliquent une fois par souverain.
-- **Fondation du Dar.** La couverture demandée passe de la moitié des régions à deux sur cinq. L'Irak et le Levant forment maintenant une seule région : l'ancien seuil aurait demandé un empire de plus.
+- **Fondation du Dar.** La couverture demandée passe de la moitié des régions à deux sur cinq, parce qu'une région est plus grande qu'un ancien front.
 
 ## Retiré
 

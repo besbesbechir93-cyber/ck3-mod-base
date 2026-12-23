@@ -346,7 +346,7 @@ vbox = {{
 	using = Animation_Tab_Switch
 	layoutpolicy_horizontal = expanding
 	ignoreinvisible = yes
-	margin = {{ 10 8 }}
+	margin = {{ 2 8 }}
 	spacing = 8
 	{phases}
 	{frieze("OUMMA_C_NEXT", "OUMMA_TIDE_TT")}
@@ -479,7 +479,7 @@ vbox = {{
 	using = Animation_Tab_Switch
 	layoutpolicy_horizontal = expanding
 	ignoreinvisible = yes
-	margin = {{ 10 8 }}
+	margin = {{ 2 8 }}
 	spacing = 8
 	vbox = {{
 		name = "oumma_regions"
@@ -630,7 +630,7 @@ vbox = {{
 	visible = "[{tab_is('movements')}]"
 	using = Animation_Tab_Switch
 	layoutpolicy_horizontal = expanding
-	margin = {{ 10 8 }}
+	margin = {{ 2 8 }}
 	spacing = 8
 	ignoreinvisible = yes
 	hbox = {{
@@ -656,7 +656,7 @@ vbox = {{
 	visible = "[{tab_is('causes')}]"
 	using = Animation_Tab_Switch
 	layoutpolicy_horizontal = expanding
-	margin = {{ 10 8 }}
+	margin = {{ 2 8 }}
 	spacing = 8
 	ignoreinvisible = yes
 	{SUCCESSORS}
@@ -742,7 +742,7 @@ vbox = {{
 	visible = "[{tab_is('history')}]"
 	using = Animation_Tab_Switch
 	layoutpolicy_horizontal = expanding
-	margin = {{ 10 8 }}
+	margin = {{ 2 8 }}
 	spacing = 8
 	ignoreinvisible = yes
 	{frieze("OUMMA_ANNALS")}

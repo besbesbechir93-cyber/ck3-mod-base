@@ -285,20 +285,23 @@ button_tab = {{
 
 def view(key, content):
     return f"""
-type oumma_politics_{key} = scrollbox {{
+# Le défilement est un enfant : le moteur n'applique pas "scrollbox_content" sur le type lui-même.
+type oumma_politics_{key} = vbox {{
 	name = "oumma_politics_{key}"
 	visible = "[GetVariableSystem.HasValue( 'oumma_politics', '{key}' )]"
 	layoutpolicy_horizontal = expanding
 	layoutpolicy_vertical = expanding
-	blockoverride "scrollbox_content" {{
+	scrollbox = {{
 		layoutpolicy_horizontal = expanding
-		ignoreinvisible = yes
-		vbox = {{
-			layoutpolicy_horizontal = expanding
-			ignoreinvisible = yes
-			margin = {{ 6 6 }}
-			spacing = 6
-{indent(content, 3)}
+		layoutpolicy_vertical = expanding
+		blockoverride "scrollbox_content" {{
+			vbox = {{
+				layoutpolicy_horizontal = expanding
+				ignoreinvisible = yes
+				margin = {{ 2 6 }}
+				spacing = 6
+{indent(content, 4)}
+			}}
 		}}
 	}}
 }}"""
