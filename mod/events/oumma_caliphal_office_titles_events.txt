@@ -12,5 +12,12 @@ oumma_caliphal_office_titles.0001 = {
 			}
 			oumma_caliphal_remove_invalid_officer_effect = yes
 		}
+		if = {
+			limit = { NOT = { has_title = title:h_dar_al_islam } }
+			every_held_title = {
+				limit = { has_variable = oumma_caliphal_territory }
+				oumma_caliphal_settle_officer_effect = yes
+			}
+		}
 	}
 }

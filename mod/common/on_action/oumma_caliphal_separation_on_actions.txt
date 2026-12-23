@@ -24,11 +24,7 @@ oumma_caliphal_office_before_succession = {
 				has_variable = oumma_caliphal_territory
 				NOT = { oumma_caliphal_office_has_eligible_successor_trigger = yes }
 			}
-			oumma_caliphal_remove_office_holder_effect = {
-				KIND = flag:oumma_history_kind_vacated
-				REASON = flag:no_eligible_successor
-				AUTHORITY = flag:oumma_history_authority_rules
-			}
+			oumma_caliphal_return_office_effect = { REASON = flag:no_eligible_successor }
 		}
 	}
 }

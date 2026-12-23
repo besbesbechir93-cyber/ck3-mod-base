@@ -1,16 +1,6 @@
-﻿# Actual office title scope. A vacant jurisdiction goes back to nominations.
+﻿# Office title scope. Without an eligible heir the seat returns to the hegemon.
 oumma_caliphal_office_has_eligible_successor_trigger = {
 	has_title_law = oumma_caliphal_office_succession_law
-	current_heir ?= {
-		OR = {
-			AND = {
-				prev.var:oumma_caliphal_office_career = flag:command
-				oumma_caliphal_command_candidate_trigger = { AREA = prev.var:oumma_caliphal_territory }
-			}
-			AND = {
-				prev.var:oumma_caliphal_office_career = flag:justice
-				oumma_caliphal_justice_candidate_trigger = { AREA = prev.var:oumma_caliphal_territory }
-			}
-		}
-	}
+	save_temporary_scope_as = oumma_office_checked
+	current_heir ?= { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_office_checked } }
 }

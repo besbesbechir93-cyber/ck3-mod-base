@@ -1,4 +1,4 @@
-types OummaDarCounty
+﻿types OummaDarCounty
 {
 	type oumma_dar_county_offices = hbox {
 		spacing = 3
@@ -18,7 +18,7 @@ types OummaDarCounty
 			}
 			widget = {
 				size = { 74 48 }
-				visible = "[And(GetScriptedGui('oumma_caliphal_map_command_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_command_title').HasHolder)]"
+				visible = "[And(GetScriptedGui('oumma_caliphal_map_command_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_command_title')))]"
 				datacontext = "[OummaMapOfficeScope(OummaMapCountyDuchy(Title), 'oumma_caliphal_command_title')]"
 
 				widget = {
@@ -42,7 +42,7 @@ types OummaDarCounty
 				}
 			}
 			text_single = {
-				visible = "[Not(And(GetScriptedGui('oumma_caliphal_map_command_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_command_title').HasHolder))]"
+				visible = "[Not(And(GetScriptedGui('oumma_caliphal_map_command_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_command_title'))))]"
 				text = "[SelectLocalization(GetScriptedGui('oumma_caliphal_map_command_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
 				using = Font_Size_Small
 				max_width = 76
@@ -62,7 +62,7 @@ types OummaDarCounty
 			}
 			widget = {
 				size = { 74 48 }
-				visible = "[And(GetScriptedGui('oumma_caliphal_map_justice_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_justice_title').HasHolder)]"
+				visible = "[And(GetScriptedGui('oumma_caliphal_map_justice_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_justice_title')))]"
 				datacontext = "[OummaMapOfficeScope(OummaMapCountyDuchy(Title), 'oumma_caliphal_justice_title')]"
 
 				widget = {
@@ -86,7 +86,7 @@ types OummaDarCounty
 				}
 			}
 			text_single = {
-				visible = "[Not(And(GetScriptedGui('oumma_caliphal_map_justice_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_justice_title').HasHolder))]"
+				visible = "[Not(And(GetScriptedGui('oumma_caliphal_map_justice_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCountyDuchy(Title), 'oumma_caliphal_justice_title'))))]"
 				text = "[SelectLocalization(GetScriptedGui('oumma_caliphal_map_justice_is_open').IsShown(OummaMapRead(OummaMapCountyDuchy(Title))), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
 				using = Font_Size_Small
 				max_width = 76

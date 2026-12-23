@@ -91,14 +91,14 @@
 						using = Font_Size_Small
 					}
 					text_single = {
-						visible = "[And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title').HasHolder)]"
+						visible = "[And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title')))]"
 						datacontext = "[OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title').GetHolder]"
 						text = "[Character.GetTitledFirstNameNoTooltip]"
 						using = Font_Size_Small
 						max_width = 225
 					}
 					text_single = {
-						visible = "[Not(And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title').HasHolder))]"
+						visible = "[Not(And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title'))))]"
 						text = "[SelectLocalization(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
 						using = Font_Size_Small
 					}
@@ -138,14 +138,14 @@
 						using = Font_Size_Small
 					}
 					text_single = {
-						visible = "[And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title').HasHolder)]"
+						visible = "[And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title')))]"
 						datacontext = "[OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title').GetHolder]"
 						text = "[Character.GetTitledFirstNameNoTooltip]"
 						using = Font_Size_Small
 						max_width = 225
 					}
 					text_single = {
-						visible = "[Not(And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title').HasHolder))]"
+						visible = "[Not(And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title'))))]"
 						text = "[SelectLocalization(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
 						using = Font_Size_Small
 					}
@@ -181,7 +181,7 @@
 				spacing = 5
 
 				portrait_head_small = {
-					visible = "[Title.HasHolder]"
+					visible = "[OummaOfficeFilled(Title)]"
 					datacontext = "[Title.GetHolder]"
 				}
 				coa_title_small_crown = {

@@ -1,5 +1,5 @@
 ﻿oumma_caliphal_office_appointment = {
-	default_candidates = { direct_subject unlanded_noble_house_head unlanded_noble_house_member holder_close_family }
+	default_candidates = { direct_subject unlanded_noble_house_head unlanded_noble_close_family unlanded_noble_house_member holder_councilor holder_court_position holder_close_family }
 	allowed_candidate_tier = lower_or_equal
 	limit_to_de_jure = yes
 	use_investment_cap = yes
@@ -22,5 +22,7 @@
 			add = 10000
 			add = oumma_caliphal_justice_candidate_score
 		}
+		add = appointment_score_base
+		add = appointment_score_final_factors
 	}
 }

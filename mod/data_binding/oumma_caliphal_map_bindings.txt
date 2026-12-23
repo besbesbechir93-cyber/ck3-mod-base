@@ -56,11 +56,6 @@ macro = {
 }
 
 macro = {
-	definition = "OummaMapCandidate(Area, Nominee)"
-	replace_with = "GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('oumma_map_area', Area.MakeScope).AddScope('oumma_map_candidate', Nominee.MakeScope).End"
-}
-
-macro = {
 	definition = "OummaMapActive"
 	replace_with = "GetScriptedGui('oumma_caliphal_map_available').IsShown(GuiScope.SetRoot(OummaMapCrown.GetHolder.MakeScope).End)"
 }
@@ -87,7 +82,7 @@ macro = {
 
 macro = {
 	definition = "OummaMapHasIncumbent(Area)"
-	replace_with = "And(OummaMapCurrentOffice(Area).IsValid, OummaMapCurrentOffice(Area).HasHolder)"
+	replace_with = "And(OummaMapCurrentOffice(Area).IsValid, OummaOfficeFilled(OummaMapCurrentOffice(Area)))"
 }
 
 macro = {
@@ -121,14 +116,20 @@ macro = {
 	replace_with = "OummaChargeGui(Branch, '_manage').IsValid(OummaMapPlayer(Area))"
 }
 
+# Une charge vacante revient au calife, qui l'accorde : son titre a un détenteur, mais pas d'officier.
+macro = {
+	definition = "OummaOfficeFilled(Office)"
+	replace_with = "And(Office.HasHolder, Not(ObjectsEqual(Office.GetHolder.Self, GetTitleByKey('h_dar_al_islam').GetHolder.Self)))"
+}
+
 macro = {
 	definition = "OummaChargeHeld(Area, Branch)"
-	replace_with = "And(OummaChargeOpen(Area, Branch), OummaMapOfficeTitle(Area, Concatenate(Concatenate('oumma_caliphal_', Branch), '_title')).HasHolder)"
+	replace_with = "And(OummaChargeOpen(Area, Branch), OummaOfficeFilled(OummaMapOfficeTitle(Area, Concatenate(Concatenate('oumma_caliphal_', Branch), '_title'))))"
 }
 
 macro = {
 	definition = "OummaChargePanelOpen(Area)"
-	replace_with = "Or5(OummaMapHistoryOpen(Area), GetVariableSystem.HasValue('oumma_dar_candidates_command', Area.GetKey), GetVariableSystem.HasValue('oumma_dar_candidates_justice', Area.GetKey), GetVariableSystem.HasValue('oumma_dar_close_command', Area.GetKey), GetVariableSystem.HasValue('oumma_dar_close_justice', Area.GetKey))"
+	replace_with = "Or3(OummaMapHistoryOpen(Area), GetVariableSystem.HasValue('oumma_dar_close_command', Area.GetKey), GetVariableSystem.HasValue('oumma_dar_close_justice', Area.GetKey))"
 }
 
 # Vrai titre d'une charge, par opposition au titre civil de son ressort.

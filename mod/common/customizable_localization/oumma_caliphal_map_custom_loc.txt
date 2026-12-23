@@ -11,7 +11,7 @@ GetOummaCommandDuchyTooltip = {
 			county.duchy ?= {
 				oumma_caliphal_office_jurisdiction_trigger = yes
 				oumma_caliphal_office_is_open_trigger = { OFFICE = command }
-				exists = var:oumma_caliphal_command_title.holder
+				var:oumma_caliphal_command_title.holder ?= { NOT = { has_title = title:h_dar_al_islam } }
 			}
 		}
 		localization_key = oumma_map_command_held_by
@@ -39,7 +39,7 @@ GetOummaJusticeDuchyTooltip = {
 			county.duchy ?= {
 				oumma_caliphal_office_jurisdiction_trigger = yes
 				oumma_caliphal_office_is_open_trigger = { OFFICE = justice }
-				exists = var:oumma_caliphal_justice_title.holder
+				var:oumma_caliphal_justice_title.holder ?= { NOT = { has_title = title:h_dar_al_islam } }
 			}
 		}
 		localization_key = oumma_map_justice_held_by
@@ -67,7 +67,7 @@ GetOummaCommandKingdomTooltip = {
 			county.kingdom ?= {
 				oumma_caliphal_office_jurisdiction_trigger = yes
 				oumma_caliphal_office_is_open_trigger = { OFFICE = command }
-				exists = var:oumma_caliphal_command_title.holder
+				var:oumma_caliphal_command_title.holder ?= { NOT = { has_title = title:h_dar_al_islam } }
 			}
 		}
 		localization_key = oumma_map_command_held_by
@@ -95,7 +95,7 @@ GetOummaJusticeKingdomTooltip = {
 			county.kingdom ?= {
 				oumma_caliphal_office_jurisdiction_trigger = yes
 				oumma_caliphal_office_is_open_trigger = { OFFICE = justice }
-				exists = var:oumma_caliphal_justice_title.holder
+				var:oumma_caliphal_justice_title.holder ?= { NOT = { has_title = title:h_dar_al_islam } }
 			}
 		}
 		localization_key = oumma_map_justice_held_by
@@ -123,7 +123,7 @@ GetOummaCommandEmpireTooltip = {
 			county.empire ?= {
 				oumma_caliphal_office_jurisdiction_trigger = yes
 				oumma_caliphal_office_is_open_trigger = { OFFICE = command }
-				exists = var:oumma_caliphal_command_title.holder
+				var:oumma_caliphal_command_title.holder ?= { NOT = { has_title = title:h_dar_al_islam } }
 			}
 		}
 		localization_key = oumma_map_command_held_by
@@ -151,7 +151,7 @@ GetOummaJusticeEmpireTooltip = {
 			county.empire ?= {
 				oumma_caliphal_office_jurisdiction_trigger = yes
 				oumma_caliphal_office_is_open_trigger = { OFFICE = justice }
-				exists = var:oumma_caliphal_justice_title.holder
+				var:oumma_caliphal_justice_title.holder ?= { NOT = { has_title = title:h_dar_al_islam } }
 			}
 		}
 		localization_key = oumma_map_justice_held_by

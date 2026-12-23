@@ -222,7 +222,7 @@ def main():
     for p in txt:
         if os.path.relpath(p, MOD).split(os.sep)[0] in {"data_binding", "gui"}:
             continue  # déclarations Jomini de l'interface, hors des clés de gameplay
-        if "/localization/" in p or "zz_oumma_v06_bridge" in p or p.endswith("game_rules/00_game_rules.txt") or "oumma_v06_bridge_on_actions" in p:
+        if "/localization/" in p or "zz_oumma_v06_bridge" in p or p.endswith(("game_rules/00_game_rules.txt", "00_grant_titles_interaction.txt", "00_council_positions.txt")) or "oumma_v06_bridge_on_actions" in p:
             continue  # copies d'objets vanilla : leurs clés sont celles du jeu
         t = re.sub(r'"[^"\n]*"', '""', strip_comments(read(p)))
         file_fields = schema_fields.get(os.path.normcase(p), ())
@@ -320,7 +320,7 @@ def main():
     for f in rule_files:
         for s in re.findall(r"^\t(oumma_\w+) = \{", read(f), re.M):
             needed |= {"setting_" + s, "setting_" + s + "_desc"}
-    for ci in defs_by_folder("common/character_interactions"):
+    for ci in defs_by_folder("common/character_interactions") - toplevel_names(files("common/character_interactions", BASE)):
         needed |= {ci}
     needed |= title_params
     for cp in defs_by_folder("common/court_positions/types"):
