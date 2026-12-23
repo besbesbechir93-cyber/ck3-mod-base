@@ -13,7 +13,7 @@ oumma_l04_recovered_deficits = 2    # L04-2 : un déficit structurel résiduel n
 oumma_l04_decline_trend = -2
 oumma_l04_expansion_trend = 1
 oumma_l04_confirm_reviews = 3       # bilans concordants avant changement (sauf crise)
-oumma_l04_diversity_share = 0.1     # part de communautés non musulmanes pour la coexistence
+oumma_l04_diversity_share = 0.05     # part de communautés non musulmanes pour la coexistence
 oumma_l04_army_ready_ratio = 0.6
 
 # L04-2 : conséquences (coûts, risques, prérogatives).
@@ -165,15 +165,15 @@ oumma_l04_c_rel_cap = {
 				oumma_caliphal_county_has_qadi_trigger = yes
 			}
 		}
-		add = 0.5
+		add = 0.6
 	}
 	else_if = {
 		limit = { holder.liege ?= { oumma_l04_employs_jurist_trigger = yes } }
-		add = 0.4
+		add = 0.5
 	}
 	else_if = {
 		limit = { holder.top_liege = { oumma_l04_employs_jurist_trigger = yes } }
-		add = 0.25
+		add = 0.4
 	}
 	if = {
 		limit = {
@@ -225,9 +225,10 @@ oumma_l04_c_soc_need = {
 }
 oumma_l04_c_soc_cap = {
 	value = 0
-	if = { limit = { popular_opinion >= 25 } add = 1 }
-	else_if = { limit = { popular_opinion >= 0 } add = 0.7 }
-	else_if = { limit = { popular_opinion >= -25 } add = 0.4 }
+	if = { limit = { popular_opinion >= 15 } add = 1 }
+	else_if = { limit = { popular_opinion >= 0 } add = 0.8 }
+	else_if = { limit = { popular_opinion >= -20 } add = 0.6 }
+	else_if = { limit = { popular_opinion >= -50 } add = 0.35 }
 	else = { add = 0.1 }
 	# Protection effective des communautés (politique de dhimma du détenteur ou du suzerain suprême).
 	if = {
@@ -268,8 +269,8 @@ oumma_l04_army_ratio = {
 
 oumma_l04_civil_war_malus = {
 	value = oumma_cycle_civil_war_share
-	multiply = 60
-	max = 30
+	multiply = 40
+	max = 15
 }
 
 ############################

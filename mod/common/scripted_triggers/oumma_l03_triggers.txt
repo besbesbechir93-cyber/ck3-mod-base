@@ -7,6 +7,18 @@ oumma_l03_sultanal_ruler_trigger = {
 	oumma_l01_is_protector_trigger = yes
 }
 
+# Compte pour l'ordre sultanal : protecteur, ou grand royaume sans calife reconnu.
+oumma_l03_sultanal_order_trigger = {
+	OR = {
+		oumma_l03_sultanal_ruler_trigger = yes
+		AND = {
+			highest_held_title_tier >= tier_kingdom
+			realm_size >= oumma_l03_great_sultan_size
+			oumma_l03_caliphal_ruler_trigger = no
+		}
+	}
+}
+
 # Reconnaissance et coordination califales : calife, reconnaissance active,
 # membre ou hégémon du Dar politique.
 oumma_l03_caliphal_ruler_trigger = {

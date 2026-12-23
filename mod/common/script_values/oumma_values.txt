@@ -269,7 +269,6 @@ oumma_caliph_legitimacy_yearly_change = {
 		limit = { is_independent_ruler = no }
 		add = -2
 	}
-	add = oumma_l01_recognitions_value
 	# La légitimité native du souverain pèse sur celle du calife.
 	if = {
 		limit = { legitimacy_level >= 4 }
@@ -279,14 +278,16 @@ oumma_caliph_legitimacy_yearly_change = {
 		limit = { government_allows = legitimacy legitimacy_level <= 1 }
 		add = -1
 	}
-	add = -1
+	# Deux reconnaissances suffisent : au-delà, elles tenaient le calife à 90.
+	add = { value = oumma_l01_recognitions_value max = 2 }
+	add = -2
 	# Retour vers 50 : sans lui, la légitimité restait à 90 de 873 à 928.
 	if = {
 		limit = { has_variable = oumma_caliph_legitimacy }
 		add = {
 			value = 50
 			subtract = var:oumma_caliph_legitimacy
-			multiply = 0.1
+			multiply = 0.15
 		}
 	}
 	multiply = oumma_link_caliph_legitimacy_mult
