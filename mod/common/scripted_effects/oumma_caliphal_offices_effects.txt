@@ -179,6 +179,14 @@ oumma_caliphal_grant_office_effect = {
 						INCOMING = scope:oumma_office_nominee
 					}
 				}
+				# Only the hegemon may hold the caliphal government, so government_base
+				# fails once it is adopted. The office law needs an administrative holder.
+				scope:oumma_office_nominee = {
+					if = {
+						limit = { NOT = { government_has_mechanic = administrative } }
+						change_government = administrative_government
+					}
+				}
 				if = {
 					limit = { NOT = { has_title_law = oumma_caliphal_office_succession_law } }
 					add_title_law = oumma_caliphal_office_succession_law
