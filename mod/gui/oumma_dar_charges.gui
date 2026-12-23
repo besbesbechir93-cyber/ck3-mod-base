@@ -192,7 +192,7 @@ types OummaDarCharges
 					onclick = "[GetVariableSystem.Set('oumma_dar_close_command', Title.GetKey)]"
 					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/cancel.dds" }
 				}
-					oumma_dar_charge_action = {
+				oumma_dar_charge_action = {
 					tooltip = "oumma_history_open"
 					onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', 'command')]"
 					onclick = "[GetVariableSystem.Set('oumma_dar_history_area', Title.GetKey)]"
@@ -363,7 +363,7 @@ types OummaDarCharges
 					onclick = "[GetVariableSystem.Set('oumma_dar_close_justice', Title.GetKey)]"
 					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/cancel.dds" }
 				}
-					oumma_dar_charge_action = {
+				oumma_dar_charge_action = {
 					tooltip = "oumma_history_open"
 					onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', 'justice')]"
 					onclick = "[GetVariableSystem.Set('oumma_dar_history_area', Title.GetKey)]"

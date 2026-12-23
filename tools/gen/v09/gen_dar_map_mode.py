@@ -291,7 +291,7 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 					onclick = "[GetVariableSystem.Set('oumma_dar_close_@B@', Title.GetKey)]"
 					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/cancel.dds" }
 				}
-					oumma_dar_charge_action = {
+				oumma_dar_charge_action = {
 					tooltip = "oumma_history_open"
 					onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', '@B@')]"
 					onclick = "[GetVariableSystem.Set('oumma_dar_history_area', Title.GetKey)]"
