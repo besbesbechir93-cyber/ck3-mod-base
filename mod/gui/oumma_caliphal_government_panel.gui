@@ -65,7 +65,7 @@
 
 		oumma_caliphal_branch_card = {
 			blockoverride "branch_icon" {
-				texture = "gfx/interface/icons/flat_icons/army.dds"
+				texture = "gfx/interface/icons/flat_icons/knight.dds"
 			}
 			blockoverride "branch_name" {
 				text = "oumma_map_command"
@@ -80,7 +80,7 @@
 					spacing = 8
 
 					text_single = {
-						text = "oumma_caliphal_central_seat"
+						text = "oumma_caliphal_command_ministry_title_name"
 						using = Font_Size_Small
 					}
 					text_single = {
@@ -97,6 +97,12 @@
 					}
 				}
 			}
+			blockoverride "branch_ministry" {
+				oumma_caliphal_ministry = {
+					visible = "[OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open')]"
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_command_title')]"
+				}
+			}
 			blockoverride "branch_map_buttons" {
 				oumma_caliphal_map_buttons = {
 					name = "command"
@@ -106,7 +112,7 @@
 
 		oumma_caliphal_branch_card = {
 			blockoverride "branch_icon" {
-				texture = "gfx/interface/icons/flat_icons/faith.dds"
+				texture = "gfx/interface/icons/flat_icons/other_laws.dds"
 			}
 			blockoverride "branch_name" {
 				text = "oumma_map_justice"
@@ -121,7 +127,7 @@
 					spacing = 8
 
 					text_single = {
-						text = "oumma_caliphal_central_seat"
+						text = "oumma_caliphal_justice_ministry_title_name"
 						using = Font_Size_Small
 					}
 					text_single = {
@@ -138,6 +144,12 @@
 					}
 				}
 			}
+			blockoverride "branch_ministry" {
+				oumma_caliphal_ministry = {
+					visible = "[OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open')]"
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_justice_title')]"
+				}
+			}
 			blockoverride "branch_map_buttons" {
 				oumma_caliphal_map_buttons = {
 					name = "justice"
@@ -147,6 +159,26 @@
 
 		expand = {
 			layoutpolicy_vertical = expanding
+		}
+	}
+
+	# The ministry is a real title: its arms open the vanilla title window.
+	type oumma_caliphal_ministry = hbox {
+		spacing = 5
+
+		hbox = {
+			visible = "[Scope.IsSet]"
+
+			hbox = {
+				datacontext = "[Scope.Title]"
+				spacing = 5
+
+				portrait_head_small = {
+					visible = "[Title.HasHolder]"
+					datacontext = "[Title.GetHolder]"
+				}
+				coa_title_small_crown = {}
+			}
 		}
 	}
 
@@ -184,6 +216,8 @@
 				}
 				block "central_office" {}
 			}
+
+			block "branch_ministry" {}
 		}
 
 		block "branch_map_buttons" {}
