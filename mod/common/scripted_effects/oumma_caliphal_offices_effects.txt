@@ -105,6 +105,7 @@ oumma_caliphal_make_office_title_effect = {
 		set_coa = scope:oumma_office_area
 		set_variable = { name = oumma_caliphal_territory value = scope:oumma_office_area }
 		set_variable = { name = oumma_caliphal_office_career value = flag:$OFFICE$ }
+		oumma_caliphal_name_office_title_effect = { OFFICE = $OFFICE$ }
 	}
 	set_variable = { name = oumma_caliphal_$OFFICE$_title value = scope:new_title }
 	title:h_dar_al_islam = {
@@ -122,6 +123,14 @@ oumma_caliphal_link_office_titles_effect = {
 		every_in_list = {
 			variable = oumma_caliphal_constituted_offices
 			limit = { var:oumma_caliphal_office_career = flag:$OFFICE$ }
+			# Offices founded before the ministries still carry their first name.
+			if = {
+				limit = {
+					NOT = { has_variable = oumma_caliphal_office_named }
+					exists = var:oumma_caliphal_territory
+				}
+				oumma_caliphal_name_office_title_effect = { OFFICE = $OFFICE$ }
+			}
 			save_temporary_scope_as = oumma_office_to_link
 			var:oumma_caliphal_territory.de_jure_liege ?= {
 				if = {
@@ -150,23 +159,25 @@ oumma_caliphal_link_office_to_effect = {
 	}
 }
 
-# The seat of the Dar itself is the ministry of its branch.
 oumma_caliphal_create_office_at_rank_effect = {
+	create_dynamic_title = {
+		tier = $TIER$
+		name = oumma_caliphal_$OFFICE$_native_title_name
+		adj = oumma_caliphal_$OFFICE$_native_title_adj
+	}
+}
+
+# Office title scope. The seat of the Dar itself is the ministry of its branch.
+# The definite form drops the tier in front of the name ("Province of...").
+oumma_caliphal_name_office_title_effect = {
+	var:oumma_caliphal_territory = { save_scope_as = oumma_office_area }
 	if = {
 		limit = { scope:oumma_office_area = title:h_dar_al_islam }
-		create_dynamic_title = {
-			tier = $TIER$
-			name = oumma_caliphal_$OFFICE$_ministry_title_name
-			adj = oumma_caliphal_$OFFICE$_ministry_title_adj
-		}
+		set_title_name_dynamic = oumma_caliphal_$OFFICE$_ministry_title_name
 	}
-	else = {
-		create_dynamic_title = {
-			tier = $TIER$
-			name = oumma_caliphal_$OFFICE$_native_title_name
-			adj = oumma_caliphal_$OFFICE$_native_title_adj
-		}
-	}
+	else = { set_title_name_dynamic = oumma_caliphal_$OFFICE$_native_title_name }
+	set_definitive_form = yes
+	set_variable = { name = oumma_caliphal_office_named value = yes }
 }
 
 # Civil title scope, with an already vetted named candidate. The crown-level

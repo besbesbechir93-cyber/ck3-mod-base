@@ -113,6 +113,8 @@ def window_title():
     )
     main = "\t#################### TITLE VIEW ######################\n\t######################################################\n"
     t = put(t, main, main + f"\t{MARK}\n\toumma_dar_side_window = {{}}\n\n")
+    # La liste des fiefs de droit cède la place des charges quand la fenêtre est pleine.
+    t = put(t, "minimumsize = { 0 250 }", "minimumsize = { 0 165 }")
     write("gui/window_title.gui", t)
 
 
