@@ -27,20 +27,27 @@ oumma_caliphal_fill_ministry_effect = {
 				oumma_caliphal_remove_invalid_officer_effect = yes
 			}
 		}
-		oumma_caliphal_keep_vacant_office_effect = { OFFICE = $OFFICE$ }
 		var:oumma_caliphal_$OFFICE$_title = {
 			save_scope_as = oumma_ministry
 			if = {
-				limit = { holder ?= { has_title = title:h_dar_al_islam } }
+				limit = {
+					trigger_if = {
+						limit = { exists = holder }
+						holder = { has_title = title:h_dar_al_islam }
+					}
+				}
 				oumma_caliphal_choose_minister_effect = { OFFICE = $OFFICE$ POSITION = $POSITION$ SCORE = $SCORE$ }
 			}
 			set_variable = { name = oumma_caliphal_ministry_founded value = yes }
+		}
+		oumma_caliphal_keep_vacant_office_effect = { OFFICE = $OFFICE$ }
+		var:oumma_caliphal_$OFFICE$_title = {
 			oumma_caliphal_seat_minister_effect = { POSITION = $POSITION$ }
 		}
 	}
 }
 
-# Ministry title scope, held by the caliph. Expects scope:oumma_ministry.
+# Ministry title scope, without a minister. Expects scope:oumma_ministry.
 oumma_caliphal_choose_minister_effect = {
 	if = {
 		limit = {

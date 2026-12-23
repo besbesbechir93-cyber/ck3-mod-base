@@ -122,7 +122,7 @@ oumma_caliphal_return_office_effect = {
 
 oumma_caliphal_keep_office_effect = {
 	create_title_and_vassal_change = {
-		type = appointment
+		type = returned
 		save_scope_as = oumma_office_return
 		add_claim_on_loss = no
 	}
@@ -166,7 +166,11 @@ oumma_caliphal_settle_officer_effect = {
 # Civil jurisdiction scope; the first appointment provisions the real title.
 # The name and arms come from the civil title without moving any county.
 oumma_caliphal_make_office_title_effect = {
-	oumma_caliphal_create_office_at_rank_effect = { OFFICE = $OFFICE$ TIER = $TIER$ }
+	if = {
+		limit = { scope:oumma_office_area = title:h_dar_al_islam }
+		oumma_caliphal_create_office_at_rank_effect = { OFFICE = $OFFICE$ TIER = $TIER$ TYPE = title_type_oumma_ministry }
+	}
+	else = { oumma_caliphal_create_office_at_rank_effect = { OFFICE = $OFFICE$ TIER = $TIER$ TYPE = title_type_oumma_office } }
 	scope:new_title = {
 		# The engine refuses a landless title that has no capital yet.
 		set_capital_county = scope:oumma_office_area.title_capital_county
@@ -267,6 +271,7 @@ oumma_caliphal_link_office_to_effect = {
 
 oumma_caliphal_create_office_at_rank_effect = {
 	create_dynamic_title = {
+		type = $TYPE$
 		tier = $TIER$
 		name = oumma_caliphal_$OFFICE$_native_title_name
 		adj = oumma_caliphal_$OFFICE$_native_title_adj

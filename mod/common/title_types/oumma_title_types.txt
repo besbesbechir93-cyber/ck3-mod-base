@@ -1,0 +1,28 @@
+﻿# Offices of the Dar. The ministers are named after their council seat, like the
+# celestial ministers; the title turns landless once it has a capital.
+title_type_oumma_office = {
+	prefix = oummaoffice
+
+	properties = {
+		definite_form = yes
+		allow_domicile = no
+		destroy_if_invalid_heir = yes
+		no_automatic_claims = yes
+		can_be_named_after_dynasty = no
+		can_use_nomadic_naming = no
+	}
+}
+
+title_type_oumma_ministry = {
+	prefix = oummaministry
+
+	properties = {
+		definite_form = yes
+		allow_domicile = no
+		destroy_if_invalid_heir = yes
+		no_automatic_claims = yes
+		can_be_named_after_dynasty = no
+		can_use_nomadic_naming = no
+		ruler_uses_title_name = no
+	}
+}

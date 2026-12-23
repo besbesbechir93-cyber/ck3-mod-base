@@ -40,7 +40,7 @@ SCALE = {
 # Tâche du siège : (icône vanilla, animation du portrait, effets par point de compétence)
 TASKS = {
     "amir": ("task_lead_troops", "marshal", ("men_at_arms_recruitment_cost = -0.005", "army_maintenance_mult = -0.005")),
-    "provinces": ("task_manage_talent", "chancellor", ("vassal_opinion = 0.25", "monthly_county_control_growth_factor = 0.01")),
+    "provinces": ("task_manage_talent", "chancellor", ("vassal_opinion = 0.25", "monthly_county_control_growth_add = 0.01")),
     "justice": ("task_justify_rule", "page_flipping", ("legitimacy_gain_mult = 0.005", "tyranny_loss_mult = 0.01")),
     "works": ("task_great_project", "steward", ("build_gold_cost = -0.003", "great_project_build_speed = -0.01")),
 }
@@ -379,6 +379,27 @@ def councillor_names():
     write("common/customizable_localization/00_councillor_custom_loc.txt", t)
 
 
+def flavorization():
+    """Un ministre porte le nom de son siège, pas celui d'un empereur."""
+    out = ["# Écrit par tools/gen/v09/gen_ministries.py.\n"]
+    for office, position, *_ in MINISTRIES:
+        for gender in ("male", "female"):
+            out.append(f"""oumma_minister_{office}_{gender} = {{
+	type = character
+	gender = {gender}
+	priority = 500
+	flavourization_rules = {{
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}}
+	council_position = {position}
+	title_laws = {{ oumma_caliphal_office_succession_law }}
+}}
+""")
+    write("common/flavorization/oumma_ministers.txt", "\n".join(out))
+
+
 def main():
     vanilla_positions()
     own_positions()
@@ -387,6 +408,7 @@ def main():
     dispatch()
     council_window()
     councillor_names()
+    flavorization()
 
 
 if __name__ == "__main__":
