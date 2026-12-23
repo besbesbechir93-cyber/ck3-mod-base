@@ -77,6 +77,10 @@ oumma_caliphal_officer_candidate_trigger = {
 
 # Character scope: checked when the title is granted and by its succession.
 oumma_caliphal_can_hold_office_title_trigger = {
+	trigger_if = {
+		limit = { $TITLE$.var:oumma_caliphal_territory = title:h_dar_al_islam }
+		oumma_caliphal_can_sit_as_minister_trigger = yes
+	}
 	OR = {
 		AND = {
 			$TITLE$.var:oumma_caliphal_office_career = flag:command

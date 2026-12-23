@@ -22,6 +22,11 @@ oumma_caliphal_minister_candidate_trigger = {
 		top_liege ?= title:h_dar_al_islam.holder
 		court_owner.top_liege ?= title:h_dar_al_islam.holder
 	}
+}
+
+# Character scope: the vanilla council rules that every ministry keeps.
+oumma_caliphal_can_sit_as_minister_trigger = {
+	NOT = { has_council_position = councillor_spouse }
 	can_be_councillor_gender_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
 }
 

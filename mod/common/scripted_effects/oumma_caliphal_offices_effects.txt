@@ -359,7 +359,13 @@ oumma_caliphal_grant_office_effect = {
 			}
 			scope:oumma_office_nominee = {
 				if = {
-					limit = { NOT = { liege = scope:oumma_office_sovereign } }
+					# A courtier becomes a ruler here: without this they would be independent.
+					limit = {
+						OR = {
+							is_ruler = no
+							NOT = { liege = scope:oumma_office_sovereign }
+						}
+					}
 					change_liege = { liege = scope:oumma_office_sovereign change = scope:oumma_office_transaction }
 				}
 			}
