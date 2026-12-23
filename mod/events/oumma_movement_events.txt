@@ -17,7 +17,6 @@ oumma_mv.0001 = {
 		}
 		set_variable = { name = oumma_movement value = flag:legitimists }
 		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
-		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.legitimists.tt
 	}
 	option = {
@@ -29,7 +28,6 @@ oumma_mv.0001 = {
 		}
 		set_variable = { name = oumma_movement value = flag:emirs }
 		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
-		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.emirs.tt
 	}
 	option = {
@@ -40,7 +38,6 @@ oumma_mv.0001 = {
 		}
 		set_variable = { name = oumma_movement value = flag:ghazis }
 		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
-		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.ghazis.tt
 	}
 	option = {
@@ -51,7 +48,6 @@ oumma_mv.0001 = {
 		}
 		set_variable = { name = oumma_movement value = flag:ulema }
 		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
-		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.ulema.tt
 	}
 	option = {
@@ -62,7 +58,6 @@ oumma_mv.0001 = {
 		}
 		set_variable = { name = oumma_movement value = flag:protected }
 		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
-		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 		custom_tooltip = oumma_mv.0001.protected.tt
 	}
 	option = {
@@ -70,9 +65,10 @@ oumma_mv.0001 = {
 		trigger = { has_variable = oumma_movement }
 		remove_variable = oumma_movement
 		oumma_l03_mv_changed_effect = yes # L03-2 : délai de 5 ans
-		oumma_v07_mv_refresh_player_effect = yes # 0.7.1
 	}
 	option = {
 		name = oumma_mv.0001.stay
 	}
+	# Hors des options : leur infobulle évaluait le classement sans ses variables.
+	after = { oumma_v07_mv_refresh_player_effect = yes }
 }
