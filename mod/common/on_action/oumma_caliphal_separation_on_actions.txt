@@ -63,7 +63,7 @@ oumma_caliphal_record_native_transfer = {
 		save_temporary_scope_value_as = { name = oumma_history_native_reason value = flag:other_transfer }
 		if = {
 			limit = { exists = scope:transfer_type }
-			save_temporary_scope_value_as = { name = oumma_history_native_reason value = scope:transfer_type }
+			scope:transfer_type = { save_temporary_scope_as = oumma_history_native_reason }
 		}
 
 		save_temporary_scope_value_as = { name = oumma_history_native_kind value = flag:oumma_history_kind_transferred }
