@@ -74,6 +74,7 @@ COVERAGE_LOTS = [
     ("maison courtisée", "caliphal_house_courted"),
     ("intrigue de maison", "caliphal_house_scheme_resolved"),
     ("intrigue contre un officier", "caliphal_officer_scheme_resolved"),
+    ("conversion en Localités", "locality_converted"),
     ("extension des Localités", "caliphal_localities_extended"),
     ("refus d'aide mémorisé", "grand_dar_help_refused"),
     ("proclamation perdue", "grand_dar_proclamation_lost"),

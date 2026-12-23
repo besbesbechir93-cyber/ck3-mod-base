@@ -65,15 +65,26 @@ Avec une région du socle, puis deux, puis trois, chaque réforme s'ouvre au seu
 | Lancer les deux intrigues | Issue réussie, échouée et découverte | `caliphal_house_scheme_resolved`, `caliphal_officer_scheme_resolved` |
 | Revendiquer la couronne à 40 % de soutien | L'hégémon cède, dédommage ou refuse | `grand_dar_crown_transferred`, `grand_dar_crown_war` |
 | Gagner la guerre, puis la perdre, puis paix blanche | Un seul titulaire, vassaux conservés, aucune guerre orpheline | |
-| Deux domaines en déficit pour toute l'Oumma pendant trois bilans, en Califat, Coexistence ou Renouveau après dix ans de phase | Cause « Besoins négligés » dans l'onglet Causes, poussée vers la Fragmentation ou la Crise | |
+| Deux domaines en déficit pour toute l'Oumma pendant trois bilans, en Califat, Coexistence ou Renouveau après cinq ans de phase | Cause « Besoins négligés » dans l'onglet Causes, poussée vers la Fragmentation ou la Crise | |
 
 Jouer la revendication avec un prétendant vassal direct et avec un prétendant indépendant.
 
 ## 5. Localités
 
-Avec un gouvernement administratif, une consultation des maisons coûte 150 d'influence, et la ville impériale comme l'extension puisent dans le trésor. L'investiture reste gratuite.
+La Localité est un type de propriété du mod (`oumma_locality_holding`), à la fois château, cité et temple. Avec un gouvernement administratif, une consultation des maisons coûte 150 d'influence, et l'extension puise dans le trésor. L'investiture reste gratuite.
 
-Vérifier dans l'infobulle du comté les effets de chacun des cinq rangs. Après la réforme pilote, étendre le registre à un second duché choisi dans la liste de la décision (seuls les duchés entièrement tenus par le Dar et non inscrits y figurent, y compris ceux dont le titre n'est pas créé ; 150 or, deux ans d'attente, trace `caliphal_localities_extended`), y faire monter une ville, puis dissoudre le Dar : le registre se ferme et les effets disparaissent.
+| Action | Attendu | Trace |
+|---|---|---|
+| Inscrire le Diyar Rabia après le mandat. Noter avant les bâtiments, quartiers et détenteurs de Mossoul (4840, château), Aïn al-Qayyara (4836, cité) et Al-Hadr (4837, temple) | Les trois deviennent des Localités du même niveau. Mêmes bâtiments et niveaux, mêmes quartiers, mêmes détenteurs et vassaux. Le bail du temple prend fin | `locality_converted` par possession |
+| Regarder si un niveau a été perdu puis reconstruit | Aucune trace. Sinon, un bâtiment n'a pas été reconnu : relever la province et le bâtiment | `locality_building_levels_rebuilt` |
+| Ouvrir la vue de la propriété | Onglet et icône de la Localité, liste réunie des bâtiments sans doublon, quartiers des trois types | |
+| Comparer impôts, levées et garnison du détenteur, avant et après, avec un féodal, un clan et un administratif | Aucun malus de type de propriété. Le baron ou maire garde un gouvernement valide | |
+| Améliorer le bâtiment principal | Village, Bourg, Médina, Grande médina | |
+| Capitale de l'hégémon ou d'un empereur administratif du Dar, niveau IV, Quartier administratif | Cité impériale constructible pour 500 or | |
+| Construire un château, une cité ou un temple dans un duché inscrit | Il ouvre comme Localité à la fin des travaux | `locality_converted` |
+| Construire directement une Localité sur un emplacement vide, joueur et IA | Proposée dans les comtés qui en ont déjà une, les duchés inscrits et les domaines califaux | |
+| Étendre à un second duché, comme hégémon puis comme duc vassal pour ses propres duchés | 150 or, deux ans d'attente, conversion immédiate | `caliphal_localities_extended` |
+| Dissoudre le Dar | Le registre se ferme, les Localités restent et fonctionnent | |
 
 ## 6. Interface
 

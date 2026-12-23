@@ -50,7 +50,7 @@ Le versement est unique : seule la différence avec le diplôme précédent est 
 | Communautés dhimmies | Une province vanilla n'a qu'une foi |
 | Coup des mamelouks | Aucun équivalent sans faction |
 | Missions, blâmes | Les contrats vanilla visent les aventuriers sans terres |
-| Rangs de Localités | Effets portés par des modificateurs natifs, seul le registre est maison |
+| Localités | Type de propriété, bâtiment principal et quartiers natifs, produits depuis les fichiers vanilla. Seul le registre des duchés est maison |
 
 ## Choix à connaître
 
