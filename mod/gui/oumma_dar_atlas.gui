@@ -81,32 +81,43 @@ types OummaDarAtlas
 		}
 	}
 
-	# Entry button, after the duchy, kingdom and empire map modes. It only exists
-	# while the hegemon has the caliphal government.
-	type oumma_dar_map_mode_button = flowcontainer {
+	# Offices map button: same size and frame as the vanilla realms button, on its
+	# left. It only exists while the hegemon has the caliphal government.
+	type oumma_dar_charges_map_button = flowcontainer {
 		ignoreinvisible = yes
+		parentanchor = vcenter
+		visible = "[And(CanChangeMapMode, OummaMapCrown.HasHolder)]"
 
 		widget = {
-			visible = "[And(OummaMapCrown.HasHolder, Not(IsGameViewOpen('lobby_helper_window')))]"
-			size = { 32 32 }
+			visible = "[And(OummaMapActive, OummaCaliphalGovernment(OummaMapCrown.GetHolder))]"
+			size = { 80 95 }
+
+			background = {
+				using = Background_Area_Dark
+				margin_left = -5
+				margin_bottom = 10
+				margin_top = -12
+				margin_right = -5
+				color = { 0.15 0.15 0.15 0.75 }
+			}
 
 			oumma_dar_map_mode_icon = {
-				visible = "[And(OummaMapActive, OummaCaliphalGovernment(OummaMapCrown.GetHolder))]"
-				size = { 100% 100% }
+				position = { 15 25 }
+				size = { 50 50 }
 
 				blockoverride "dar_selected" { visible = "[OummaMapAtlasOpen]" }
 				blockoverride "dar_button" {
-					name = "map_mode_oumma_dar_button"
+					name = "map_mode_oumma_charges_button"
 					using = tooltip_nw
 					down = "[OummaMapAtlasOpen]"
 					tooltip = "oumma_map_atlas_tt"
 					onclick = "[GetVariableSystem.Set('oumma_dar_atlas', 'yes')]"
-					onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'civil')]"
+					onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'command')]"
 					onclick = "[SetMapMode('dejure_duchies')]"
 				}
 				blockoverride "dar_icon" {
 					down = "[OummaMapAtlasOpen]"
-					texture = "gfx/interface/icons/flat_icons/map_modes/dejure_hegemonies.dds"
+					texture = "gfx/interface/icons/flat_icons/knight.dds"
 				}
 			}
 		}
@@ -116,18 +127,6 @@ types OummaDarAtlas
 		visible = "[OummaMapAtlasOpen]"
 		using = OummaDarMapModeStrip
 
-		oumma_dar_map_mode_icon = {
-			blockoverride "dar_selected" { visible = "[OummaMapTrack('civil')]" }
-			blockoverride "dar_button" {
-				down = "[OummaMapTrack('civil')]"
-				tooltip = "oumma_map_mode_civil_tt"
-				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'civil')]"
-			}
-			blockoverride "dar_icon" {
-				down = "[OummaMapTrack('civil')]"
-				texture = "gfx/interface/icons/flat_icons/stewardship.dds"
-			}
-		}
 		oumma_dar_map_mode_icon = {
 			blockoverride "dar_selected" { visible = "[OummaMapTrack('command')]" }
 			blockoverride "dar_button" {

@@ -47,14 +47,6 @@ def mapmodes():
             f"visible = \"[And(IsMapMode('dejure_{tier}'), Not(OummaMapAtlasOpen))]\"\n\t\t\t\ttext = \"{header}\"",
         )
     t = t.replace('" \n', '"\n')
-    # Bouton du Dar, à la suite de Duchés / Royaumes / Empires.
-    empires = "\t\t\t\ticon_button_mapmode_dejure_empires = {\n\t\t\t\t\tsize = { 38 38 }\n"
-    # Quatre icônes de 32 au lieu de trois de 38, sinon la rangée recouvre l'écu des royaumes.
-    row = t.index("\t\t\t## De Jure\n")
-    start = t.index(empires)
-    end = t.index("\n\t\t\t\t}\n", start) + len("\n\t\t\t\t}\n")
-    t = t[:end] + f"\n\t\t\t\t{MARK}\n\t\t\t\toumma_dar_map_mode_button = {{}}\n" + t[end:]
-    t = t[:row] + put(t[row:end], "size = { 38 38 }", "size = { 32 32 }", 3) + t[end:]
     # Nom de la filière et de l'échelon dans le bandeau.
     t = put(
         t,
@@ -273,6 +265,9 @@ types OummaDarCharges
 
 		oumma_dar_side_panel = {}
 
+		oumma_dar_charge_redirect_command = {}
+		oumma_dar_charge_redirect_justice = {}
+
 		widget = {
 			size = { 100% 100% }
 			visible = "[OummaIsOffice(Title)]"
@@ -367,6 +362,30 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 						parentanchor = right|vcenter
 						position = { -20 0 }
 					}
+				}
+			}
+		}
+	}
+
+	# Carte des charges : cliquer un ressort ouvre le titre de sa charge, comme une région cléricale.
+	# Une charge fermée garde la fenêtre civile, où se trouve l'icône pour l'ouvrir.
+	type oumma_dar_charge_redirect_@B@ = widget {
+		size = { 0 0 }
+		visible = "[And4(OummaMapAtlasOpen, OummaMapTrack('@B@'), OummaMapCivilArea(Title), OummaChargeOpen(Title, '@B@'))]"
+		datacontext = "[OummaMapOfficeScope(Title, 'oumma_caliphal_@B@_title')]"
+
+		widget = {
+			size = { 0 0 }
+			visible = "[Scope.IsSet]"
+
+			widget = {
+				size = { 0 0 }
+				datacontext = "[Scope.Title]"
+
+				state = {
+					name = _show
+					trigger_on_create = yes
+					on_start = "[DefaultOnCoatOfArmsClick(Title.GetID)]"
 				}
 			}
 		}
