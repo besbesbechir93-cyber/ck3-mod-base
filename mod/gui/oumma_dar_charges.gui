@@ -11,8 +11,8 @@ types OummaDarCharges
 			visible = "[OummaMapCivilArea(Title)]"
 			layoutpolicy_horizontal = expanding
 			ignoreinvisible = yes
-			margin = { 10 5 }
-			spacing = 6
+			margin = { 10 0 }
+			spacing = 4
 
 			hbox = {
 				visible = "[Not(OummaChargePanelOpen(Title))]"
@@ -29,8 +29,10 @@ types OummaDarCharges
 			oumma_dar_charge_justice_panel = {}
 			oumma_map_history = {}
 
+			# Un comté n'a pas de charge propre, donc pas d'icône d'historique au-dessus.
 			button_standard = {
 				size = { 215 30 }
+				visible = "[Or(OummaMapHistoryOpen(Title), Not(OummaChargeGui('command', '_jurisdiction').IsShown(OummaMapRead(Title))))]"
 				text = "oumma_history_open"
 				down = "[OummaMapHistoryOpen(Title)]"
 				onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', 'civil')]"
@@ -163,19 +165,18 @@ types OummaDarCharges
 			}
 
 			vbox = {
-				visible = "[And(Not(IsObserver), GetPlayer.IsValid)]"
 				ignoreinvisible = yes
 				spacing = 6
 
 				oumma_dar_charge_action = {
-					visible = "[Not(OummaChargeOpen(Title, 'command'))]"
+					visible = "[And3(Not(IsObserver), GetPlayer.IsValid, Not(OummaChargeOpen(Title, 'command')))]"
 					enabled = "[OummaChargeGui('command', '_open').IsValid(OummaMapPlayer(Title))]"
 					tooltip = "[SelectLocalization(OummaChargeManaged(Title, 'command'), 'oumma_map_open', 'oumma_map_no_authority')]"
 					onclick = "[OummaChargeGui('command', '_open').Execute(OummaMapPlayer(Title))]"
 					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/plus.dds" }
 				}
 				oumma_dar_charge_action = {
-					visible = "[OummaChargeOpen(Title, 'command')]"
+					visible = "[And3(Not(IsObserver), GetPlayer.IsValid, OummaChargeOpen(Title, 'command'))]"
 					enabled = "[OummaChargeGui('command', '_candidates').IsValid(OummaMapPlayer(Title))]"
 					tooltip = "[SelectLocalization(OummaChargeManaged(Title, 'command'), Select_CString(OummaChargeHeld(Title, 'command'), 'oumma_map_replace', 'oumma_map_nominate'), 'oumma_map_no_authority')]"
 					onclick = "[OummaChargeGui('command', '_candidates').Execute(OummaMapPlayer(Title))]"
@@ -184,12 +185,19 @@ types OummaDarCharges
 					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/add_character.dds" }
 				}
 				oumma_dar_charge_action = {
-					visible = "[OummaChargeOpen(Title, 'command')]"
+					visible = "[And3(Not(IsObserver), GetPlayer.IsValid, OummaChargeOpen(Title, 'command'))]"
 					enabled = "[OummaChargeGui('command', '_close').IsValid(OummaMapPlayer(Title))]"
 					tooltip = "[SelectLocalization(OummaChargeManaged(Title, 'command'), 'oumma_map_close_seat', 'oumma_map_no_authority')]"
 					using = OummaCloseChargePanels
 					onclick = "[GetVariableSystem.Set('oumma_dar_close_command', Title.GetKey)]"
 					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/cancel.dds" }
+				}
+					oumma_dar_charge_action = {
+					tooltip = "oumma_history_open"
+					onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', 'command')]"
+					onclick = "[GetVariableSystem.Set('oumma_dar_history_area', Title.GetKey)]"
+					using = OummaCloseChargePanels
+					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/history.dds" }
 				}
 			}
 		}
@@ -241,8 +249,8 @@ types OummaDarCharges
 			scrollbox = {
 				visible = "[OummaChargeGui('command', '_candidates').IsShown(OummaMapPlayer(Title))]"
 				layoutpolicy_horizontal = expanding
-				minimumsize = { 0 210 }
-				maximumsize = { -1 210 }
+				minimumsize = { 0 165 }
+				maximumsize = { -1 165 }
 
 				blockoverride "scrollbox_content" {
 					vbox = {
@@ -328,19 +336,18 @@ types OummaDarCharges
 			}
 
 			vbox = {
-				visible = "[And(Not(IsObserver), GetPlayer.IsValid)]"
 				ignoreinvisible = yes
 				spacing = 6
 
 				oumma_dar_charge_action = {
-					visible = "[Not(OummaChargeOpen(Title, 'justice'))]"
+					visible = "[And3(Not(IsObserver), GetPlayer.IsValid, Not(OummaChargeOpen(Title, 'justice')))]"
 					enabled = "[OummaChargeGui('justice', '_open').IsValid(OummaMapPlayer(Title))]"
 					tooltip = "[SelectLocalization(OummaChargeManaged(Title, 'justice'), 'oumma_map_open', 'oumma_map_no_authority')]"
 					onclick = "[OummaChargeGui('justice', '_open').Execute(OummaMapPlayer(Title))]"
 					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/plus.dds" }
 				}
 				oumma_dar_charge_action = {
-					visible = "[OummaChargeOpen(Title, 'justice')]"
+					visible = "[And3(Not(IsObserver), GetPlayer.IsValid, OummaChargeOpen(Title, 'justice'))]"
 					enabled = "[OummaChargeGui('justice', '_candidates').IsValid(OummaMapPlayer(Title))]"
 					tooltip = "[SelectLocalization(OummaChargeManaged(Title, 'justice'), Select_CString(OummaChargeHeld(Title, 'justice'), 'oumma_map_replace', 'oumma_map_nominate'), 'oumma_map_no_authority')]"
 					onclick = "[OummaChargeGui('justice', '_candidates').Execute(OummaMapPlayer(Title))]"
@@ -349,12 +356,19 @@ types OummaDarCharges
 					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/add_character.dds" }
 				}
 				oumma_dar_charge_action = {
-					visible = "[OummaChargeOpen(Title, 'justice')]"
+					visible = "[And3(Not(IsObserver), GetPlayer.IsValid, OummaChargeOpen(Title, 'justice'))]"
 					enabled = "[OummaChargeGui('justice', '_close').IsValid(OummaMapPlayer(Title))]"
 					tooltip = "[SelectLocalization(OummaChargeManaged(Title, 'justice'), 'oumma_map_close_seat', 'oumma_map_no_authority')]"
 					using = OummaCloseChargePanels
 					onclick = "[GetVariableSystem.Set('oumma_dar_close_justice', Title.GetKey)]"
 					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/cancel.dds" }
+				}
+					oumma_dar_charge_action = {
+					tooltip = "oumma_history_open"
+					onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', 'justice')]"
+					onclick = "[GetVariableSystem.Set('oumma_dar_history_area', Title.GetKey)]"
+					using = OummaCloseChargePanels
+					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/history.dds" }
 				}
 			}
 		}
@@ -406,8 +420,8 @@ types OummaDarCharges
 			scrollbox = {
 				visible = "[OummaChargeGui('justice', '_candidates').IsShown(OummaMapPlayer(Title))]"
 				layoutpolicy_horizontal = expanding
-				minimumsize = { 0 210 }
-				maximumsize = { -1 210 }
+				minimumsize = { 0 165 }
+				maximumsize = { -1 165 }
 
 				blockoverride "scrollbox_content" {
 					vbox = {
