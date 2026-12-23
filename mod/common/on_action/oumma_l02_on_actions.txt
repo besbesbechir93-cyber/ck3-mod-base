@@ -9,7 +9,12 @@ oumma_l02_title_destroyed = {
 		scope:landed_title ?= { this = title:h_dar_al_islam }
 		has_global_variable = oumma_l02_political_dar
 	}
-	effect = { oumma_l02_clear_dar_effect = yes }
+	# Racine : dernier détenteur. Le crochet natif ne reçoit pas les scopes
+	# enregistrés avant destroy_title, dont l'annonce a besoin.
+	effect = {
+		save_scope_as = oumma_l02_hegemon
+		oumma_l02_clear_dar_effect = yes
+	}
 }
 
 oumma_l02_yearly = {
