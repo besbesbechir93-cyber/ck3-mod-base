@@ -15,7 +15,7 @@ window = {
 	name = "oumma_dar_atlas_launcher"
 	parentanchor = bottom|right
 	widgetanchor = bottom|right
-	position = { -24 -124 }
+	position = { -24 -220 }
 	size = { 176 34 }
 	layer = middle
 	movable = no
@@ -168,6 +168,7 @@ window = {
 		}
 
 		text_multi = {
+			max_width = 370
 			layoutpolicy_horizontal = expanding
 			autoresize = yes
 			using = Font_Size_Small
@@ -242,6 +243,7 @@ types OummaDarAtlas
 			text = "oumma_map_no_governor"
 		}
 		text_multi = {
+			max_width = 370
 			autoresize = yes
 			layoutpolicy_horizontal = expanding
 			text = "oumma_map_civil_required"
@@ -299,6 +301,7 @@ types OummaDarAtlas
 				spacing = 5
 
 				text_multi = {
+					max_width = 370
 					visible = "[Not(OummaMapOfficeGui('oumma_caliphal_map_command_manage', 'oumma_caliphal_map_justice_manage').IsValid(OummaMapPlayer(Title)))]"
 					layoutpolicy_horizontal = expanding
 					autoresize = yes
@@ -348,6 +351,7 @@ types OummaDarAtlas
 						spacing = 4
 
 						text_multi = {
+							max_width = 370
 							text = "oumma_map_close_confirmation"
 							autoresize = yes
 							layoutpolicy_horizontal = expanding
@@ -377,6 +381,7 @@ types OummaDarAtlas
 						spacing = 4
 
 						text_multi = {
+							max_width = 370
 							visible = "[Not(OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').IsShown(OummaMapPlayer(Title)))]"
 							text = "oumma_map_no_candidates"
 							layoutpolicy_horizontal = expanding
@@ -422,6 +427,7 @@ types OummaDarAtlas
 		spacing = 6
 
 		text_multi = {
+			max_width = 370
 			visible = "[Not(OummaMapHistoryField(Title, '1', 'year').IsSet)]"
 			autoresize = yes
 			layoutpolicy_horizontal = expanding
@@ -463,11 +469,13 @@ types OummaDarAtlas
 		}
 
 		text_multi = {
+			max_width = 330
 			layoutpolicy_horizontal = expanding
 			autoresize = yes
 			text = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'day').GetValue|0]/[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'month').GetValue|0]/[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'year').GetValue|0]  ·  [Localize(OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'kind').GetFlagKey)]"
 		}
 		text_multi = {
+			max_width = 330
 			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'authority').GetCharacter]"
 			visible = "[Character.IsValid]"
 			layoutpolicy_horizontal = expanding
@@ -475,6 +483,7 @@ types OummaDarAtlas
 			text = "oumma_history_named_authority"
 		}
 		text_multi = {
+			max_width = 330
 			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'authority')]"
 			visible = "[Not(Scope.GetCharacter.IsValid)]"
 			layoutpolicy_horizontal = expanding
@@ -482,6 +491,7 @@ types OummaDarAtlas
 			text = "[Localize(Select_CString(EqualTo_string(Scope.GetFlagKey, ''), 'oumma_history_authority_unknown', Scope.GetFlagKey))]"
 		}
 		text_multi = {
+			max_width = 330
 			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'outgoing').GetCharacter]"
 			visible = "[Character.IsValid]"
 			layoutpolicy_horizontal = expanding
@@ -489,6 +499,7 @@ types OummaDarAtlas
 			text = "oumma_history_outgoing"
 		}
 		text_multi = {
+			max_width = 330
 			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'incoming').GetCharacter]"
 			visible = "[Character.IsValid]"
 			layoutpolicy_horizontal = expanding
@@ -496,6 +507,7 @@ types OummaDarAtlas
 			text = "oumma_history_incoming"
 		}
 		text_multi = {
+			max_width = 330
 			layoutpolicy_horizontal = expanding
 			autoresize = yes
 			text = "[Concatenate(Localize('oumma_history_reason_label'), Localize(Concatenate('oumma_history_reason_', OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'reason').GetFlagKey)))]"
