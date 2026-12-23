@@ -6,6 +6,22 @@ oumma_politics_refresh = {
 	scope = character
 	effect = {
 		save_scope_as = oumma_l02_founder
+		# Calife que la vue du cycle propose de rencontrer : le chef de la foi du joueur, sinon le calife sunnite
+		if = { limit = { has_variable = oumma_view_caliph } remove_variable = oumma_view_caliph }
+		if = {
+			limit = {
+				exists = faith.religious_head
+				NOT = { faith.religious_head = root }
+			}
+			set_variable = { name = oumma_view_caliph value = faith.religious_head }
+		}
+		else_if = {
+			limit = {
+				exists = title:d_sunni.holder
+				NOT = { title:d_sunni.holder = root }
+			}
+			set_variable = { name = oumma_view_caliph value = title:d_sunni.holder }
+		}
 		set_variable = { name = oumma_politics_covered value = 0 }
 		set_variable = { name = oumma_politics_needed value = 0 }
 		set_variable = { name = oumma_politics_cores value = 0 }
@@ -27,13 +43,6 @@ oumma_politics_refresh = {
 				set_variable = { name = oumma_politics_members value = scope:oumma_politics_members_now }
 			}
 		}
-	}
-}
-
-oumma_politics_tabs = {
-	scope = character
-	is_shown = {
-		oumma_l01_enabled_trigger = yes
 	}
 }
 

@@ -79,7 +79,7 @@ oumma_dar_yearly_realm_effect = {
 			oumma_caliphal_localities_clear_consultation_effect = yes
 			if = {
 				limit = { oumma_test_log_on_trigger = yes }
-				error_log = "OUMMA|v=0.9.0|event=caliphal_localities_consultation_closed"
+				error_log = "OUMMA|v=0.10.0|event=caliphal_localities_consultation_closed"
 				oumma_log_date_effect = yes
 			}
 		}
@@ -111,7 +111,7 @@ oumma_dar_yearly_realm_effect = {
 			trigger_event = oumma_grand_dar.0004
 			if = {
 				limit = { oumma_test_log_on_trigger = yes }
-				error_log = "OUMMA|v=0.9.0|event=grand_dar_reunited"
+				error_log = "OUMMA|v=0.10.0|event=grand_dar_reunited"
 				oumma_log_date_effect = yes
 			}
 		}
@@ -129,7 +129,7 @@ oumma_dar_yearly_realm_effect = {
 			trigger_event = oumma_grand_dar.0003
 			if = {
 				limit = { oumma_test_log_on_trigger = yes }
-				error_log = "OUMMA|v=0.9.0|event=grand_dar_fractured"
+				error_log = "OUMMA|v=0.10.0|event=grand_dar_fractured"
 				oumma_log_date_effect = yes
 			}
 		}
@@ -148,7 +148,7 @@ oumma_dar_begin_succession_effect = {
 	trigger_event = { id = oumma_grand_dar.0002 days = 1 }
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		error_log = "OUMMA|v=0.9.0|event=grand_dar_succession"
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_succession"
 		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
@@ -169,7 +169,7 @@ oumma_dar_confirm_charters_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		error_log = "OUMMA|v=0.9.0|event=grand_dar_charters_confirmed"
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_charters_confirmed"
 		oumma_log_date_effect = yes
 	}
 }

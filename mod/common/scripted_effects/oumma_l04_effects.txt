@@ -1,5 +1,5 @@
-﻿# L04 — Couche civilisationnelle (règle « Accords négociés »).
-# Écrivain unique des variables oumma_l04_* des fronts. Recalcul complet à
+﻿# L04 — Couche civilisationnelle.
+# Écrivain unique des variables oumma_l04_* des sous-régions. Recalcul complet à
 # chaque bilan annuel : aucun stock incrémental, donc construction, démolition,
 # nomination, décès, transfert, guerre, conversion ou changement de capitale sont
 # réconciliés au bilan suivant sans crochet dédié.
@@ -10,6 +10,7 @@ oumma_l04_dim_reset_effect = {
 	set_variable = { name = oumma_l04_need_$D$ value = 0 }
 }
 
+# Capacité rapportée au besoin, plus la poussée des mouvements et le reste des actions récentes.
 oumma_l04_dim_score_effect = {
 	set_variable = {
 		name = oumma_l04_score_$D$
@@ -17,6 +18,8 @@ oumma_l04_dim_score_effect = {
 			value = var:oumma_l04_cap_$D$
 			multiply = 100
 			divide = { value = var:oumma_l04_need_$D$ min = 0.01 }
+			add = oumma_cycle_push_$D$
+			add = oumma_region_bonus_$D$
 			min = 0
 			max = 100
 		}
@@ -130,35 +133,7 @@ oumma_l04_front_civ_effect = {
 		oumma_l04_dim_score_effect = { D = soc }
 		set_variable = { name = oumma_l04_shock_share value = { value = var:oumma_l04_shock divide = var:oumma_l04_n } }
 		set_variable = { name = oumma_l04_diversity_share value = { value = var:oumma_l04_diversity divide = var:oumma_l04_n } }
-		set_variable = {
-			name = oumma_l04_index
-			value = {
-				value = var:oumma_l04_score_adm
-				add = var:oumma_l04_score_mil
-				add = var:oumma_l04_score_eco
-				add = var:oumma_l04_score_kno
-				add = var:oumma_l04_score_rel
-				add = var:oumma_l04_score_soc
-				divide = 6
-			}
-		}
-		# Tendance glissante (moitié ancienne, moitié variation de l'année).
-		if = {
-			limit = { has_variable = oumma_l04_index_prev }
-			set_variable = {
-				name = oumma_l04_trend
-				value = {
-					value = var:oumma_l04_index
-					subtract = var:oumma_l04_index_prev
-					add = var:oumma_l04_trend
-					multiply = 0.5
-				}
-			}
-		}
-		else = {
-			set_variable = { name = oumma_l04_trend value = 0 }
-		}
-		set_variable = { name = oumma_l04_index_prev value = var:oumma_l04_index }
+		oumma_l04_index_effect = yes
 		oumma_l04_front_state_effect = yes
 		# L04-2 : paliers, causes et conséquences du bilan.
 		oumma_l04_dim_tier_effect = { D = adm }
@@ -179,6 +154,39 @@ oumma_l04_front_civ_effect = {
 		}
 		oumma_l04_front_consequences_effect = yes
 	}
+}
+
+# scope = région ou cycle : indice moyen des six domaines, tendance glissante.
+oumma_l04_index_effect = {
+	set_variable = {
+		name = oumma_l04_index
+		value = {
+			value = var:oumma_l04_score_adm
+			add = var:oumma_l04_score_mil
+			add = var:oumma_l04_score_eco
+			add = var:oumma_l04_score_kno
+			add = var:oumma_l04_score_rel
+			add = var:oumma_l04_score_soc
+			divide = 6
+		}
+	}
+	# Tendance glissante (moitié ancienne, moitié variation de l'année).
+	if = {
+		limit = { has_variable = oumma_l04_index_prev }
+		set_variable = {
+			name = oumma_l04_trend
+			value = {
+				value = var:oumma_l04_index
+				subtract = var:oumma_l04_index_prev
+				add = var:oumma_l04_trend
+				multiply = 0.5
+			}
+		}
+	}
+	else = {
+		set_variable = { name = oumma_l04_trend value = 0 }
+	}
+	set_variable = { name = oumma_l04_index_prev value = var:oumma_l04_index }
 }
 
 # Front scope : état candidat puis établi (trois bilans concordants, crise immédiate).
@@ -291,8 +299,7 @@ oumma_l04_front_state_effect = {
 }
 
 # Front scope : points vers les phases natives selon l'état établi (âge de
-# phase vérifié par l'appelant). Remplace, sous la règle, les conditions
-# statistiques de crise, renouveau et coexistence.
+# phase vérifié par l'appelant). Vaut pour le cycle.
 oumma_l04_front_civ_catalysts_effect = {
 	if = {
 		limit = { oumma_l04_state_is_trigger = { N = 4 } }
@@ -309,7 +316,7 @@ oumma_l04_front_civ_catalysts_effect = {
 				oumma_l04_state_is_trigger = { N = 2 }
 			}
 			var:oumma_l04_diversity_share >= oumma_l04_diversity_share
-			oumma_front_muslim_civil_wars = 0
+			oumma_cycle_civil_war_share < oumma_cycle_civil_war_share_max
 		}
 		trigger_sub_region_catalyst = oumma_catalyst_l04_civ_flourish
 	}

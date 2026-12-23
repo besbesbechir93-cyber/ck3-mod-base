@@ -27,7 +27,7 @@ oumma_caliphal_sync_constitution_effect = {
 				has_government = oumma_caliphal_government
 				oumma_test_log_on_trigger = yes
 			}
-			error_log = "OUMMA|v=0.9.0|event=caliphal_government_adopted"
+			error_log = "OUMMA|v=0.10.0|event=caliphal_government_adopted"
 			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
@@ -43,7 +43,7 @@ oumma_caliphal_sync_constitution_effect = {
 				has_government = administrative_government
 				oumma_test_log_on_trigger = yes
 			}
-			error_log = "OUMMA|v=0.9.0|event=caliphal_government_suspended"
+			error_log = "OUMMA|v=0.10.0|event=caliphal_government_suspended"
 			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
@@ -56,9 +56,9 @@ oumma_caliphal_ratify_constitution_effect = {
 		limit = { oumma_test_log_on_trigger = yes }
 		if = {
 			limit = { title:h_dar_al_islam = { has_variable = oumma_caliphal_constitution_ratified } }
-			error_log = "OUMMA|v=0.9.0|event=caliphal_investiture_confirmed"
+			error_log = "OUMMA|v=0.10.0|event=caliphal_investiture_confirmed"
 		}
-		else = { error_log = "OUMMA|v=0.9.0|event=caliphal_constitution_ratified" }
+		else = { error_log = "OUMMA|v=0.10.0|event=caliphal_constitution_ratified" }
 		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
@@ -94,7 +94,7 @@ oumma_caliphal_suspend_investiture_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		error_log = "OUMMA|v=0.9.0|event=caliphal_administrative_basis_lost"
+		error_log = "OUMMA|v=0.10.0|event=caliphal_administrative_basis_lost"
 		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}

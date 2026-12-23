@@ -89,7 +89,7 @@ oumma_caliphal_mandate_localities_decision = {
 				oumma_caliphal_prepare_separation_effect = yes
 				if = {
 					limit = { oumma_test_log_on_trigger = yes }
-					error_log = "OUMMA|v=0.9.0|event=caliphal_localities_pilot_reform_ratified"
+					error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_reform_ratified"
 					oumma_log_date_effect = yes
 					debug_log_scopes = yes
 				}
@@ -101,7 +101,7 @@ oumma_caliphal_mandate_localities_decision = {
 				title:h_dar_al_islam = { set_variable = oumma_caliphal_localities_mandated }
 				if = {
 					limit = { oumma_test_log_on_trigger = yes }
-					error_log = "OUMMA|v=0.9.0|event=caliphal_localities_mandate_ratified"
+					error_log = "OUMMA|v=0.10.0|event=caliphal_localities_mandate_ratified"
 					oumma_log_date_effect = yes
 					debug_log_scopes = yes
 				}
@@ -186,7 +186,7 @@ oumma_caliphal_establish_imperial_city_decision = {
 				oumma_caliphal_locality_set_rank_effect = { RANK = oumma_dar_locality_imperial_city_modifier }
 				if = {
 					limit = { oumma_test_log_on_trigger = yes }
-					error_log = "OUMMA|v=0.9.0|event=caliphal_localities_imperial_city_established"
+					error_log = "OUMMA|v=0.10.0|event=caliphal_localities_imperial_city_established"
 					oumma_log_date_effect = yes
 					debug_log_scopes = yes
 				}

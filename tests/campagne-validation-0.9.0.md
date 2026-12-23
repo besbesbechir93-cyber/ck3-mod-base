@@ -1,5 +1,7 @@
 # Validation de la 0.9.0 : ordre de passage
 
+> **0.10.0 :** la règle « Accords négociés » n'existe plus, ce mode est le jeu normal. Une seule campagne d'équilibre reste à jouer. Les étapes sur les fronts et leur protecteur sont remplacées par le cycle unique (`docs/dev/CYCLE_CONCEPTION.md`).
+
 Base vérifiée : `7d8b7219c` (réformes et Administration califale), Florin 1.21.2. Rien de ce qui suit n'a encore été joué sur ce commit. Les vérifications détaillées des réformes, des cartes et du panneau sont dans [campagne-grand-dar.md](campagne-grand-dar.md).
 
 ## Installation

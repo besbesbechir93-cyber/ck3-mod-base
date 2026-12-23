@@ -66,7 +66,7 @@ oumma_v06_ilm_reward_effect = {
 	if = {
 		limit = { var:oumma_exam_grade >= 2 }
 		hidden_effect = {
-			scope:oumma_exam_host = { oumma_front_bonus_effect = { IND = authority VALUE = oumma_v06_exam_front_points } }
+			scope:oumma_exam_host = { oumma_front_bonus_effect = { D = kno VALUE = oumma_v06_exam_front_points } }
 		}
 	}
 	oumma_v06_exam_host_reward_effect = yes
@@ -88,7 +88,7 @@ oumma_v06_furu_reward_effect = {
 		limit = { var:oumma_exam_grade >= 2 }
 		oumma_v06_commander_trait_effect = yes
 		hidden_effect = {
-			scope:oumma_exam_host = { oumma_front_bonus_effect = { IND = pressure VALUE = oumma_v06_exam_front_points_negative } }
+			scope:oumma_exam_host = { oumma_front_bonus_effect = { D = mil VALUE = oumma_v06_exam_front_points } }
 		}
 	}
 	if = {

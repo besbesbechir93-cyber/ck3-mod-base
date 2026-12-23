@@ -1,7 +1,7 @@
 """L06 — journal d'observation des couches L01 à L05 (campagne observateur).
 
 Écrit mod/events/oumma_l06_observer_events.txt et mod/common/on_action/oumma_l06_on_actions.txt.
-Actif seulement si les règles « Journal de test » et « Accords négociés » sont toutes deux actives.
+Actif seulement si la règle « Journal de test » est active.
 Le moteur n'écrit que des chaînes littérales dans debug.log : les valeurs sont donc rangées par
 paliers (comme le journal 0.8.8 de oumma_test.0002). Lecture : tools/test/analyze_observer_log.py.
 
@@ -10,8 +10,8 @@ Lignes produites chaque année (après « event=L06_YEAR » et la date) :
   OUMMA|v=…|l06|dar_members=0|1+|3+|5+|10+
   OUMMA|v=…|l06|signers=0|1+|3+|5+|10+|20+   titres du registre L01 (accords vivants ou suspendus)
   OUMMA|v=…|l06|kind=<recognition|protection|support|dar_member>|titles=0|1+|3+|5+|10+  (accords vivants)
-  OUMMA|v=…|l06|front=<clé>|order=<caliphal|sultanal|emiral|mixed|none>
-  OUMMA|v=…|l06|front=<clé>|civ=<expansion|apogee|decline|crisis|reconstruction|none>
+  OUMMA|v=…|l06|front=cycle|order=<caliphal|sultanal|emiral|mixed|none>
+  OUMMA|v=…|l06|front=<cycle ou région>|civ=<expansion|apogee|decline|crisis|reconstruction|none>
   OUMMA|v=…|l06|front=<clé>|links=0|1+|3+|6+|10+   (liens L05 comptés)
 Événements ponctuels (écrits par les effets L02) : event=dar_founded, event=dar_dissolved.
 Relancer après tout ajout de front : python3 tools/gen/l06/gen_l06_observer.py
@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools" / "gen"))
 from fronts import FRONTS  # noqa: E402
 
-VERSION = "0.9.0"
+VERSION = "0.10.0"
 P = f"OUMMA|v={VERSION}|l06"
 EVENTS = ROOT / "mod" / "events" / "oumma_l06_observer_events.txt"
 ON_ACTIONS = ROOT / "mod" / "common" / "on_action" / "oumma_l06_on_actions.txt"
@@ -44,15 +44,17 @@ def buckets(lhs, steps, label, indent):
 
 
 def front_block(key):
+    """Une région, ou le cycle commun (clé « cycle »), seul à porter l'ordre politique."""
     lab = f"{P}|front={key}"
-    lines = [f"\t\tsituation:oumma_situation.situation_sub_region:oumma_front_{key} ?= {{",
-             "\t\t\tif = {",
-             "\t\t\t\tlimit = { has_variable = oumma_l03_order }"]
-    for n, o in enumerate(ORDERS):
-        kw = "if" if n == 0 else "else_if"
-        lines.append(f'\t\t\t\t{kw} = {{ limit = {{ var:oumma_l03_order = flag:{o} }} error_log = "{lab}|order={o}" }}')
-    lines.append(f'\t\t\t\telse = {{ error_log = "{lab}|order=FAIL_UNKNOWN" }}')
-    lines.append("\t\t\t}")
+    region = "oumma_cycle" if key == "cycle" else f"oumma_front_{key}"
+    lines = [f"\t\tsituation:oumma_situation.situation_sub_region:{region} ?= {{"]
+    if key == "cycle":
+        lines += ["\t\t\tif = {", "\t\t\t\tlimit = { has_variable = oumma_l03_order }"]
+        for n, o in enumerate(ORDERS):
+            kw = "if" if n == 0 else "else_if"
+            lines.append(f'\t\t\t\t{kw} = {{ limit = {{ var:oumma_l03_order = flag:{o} }} error_log = "{lab}|order={o}" }}')
+        lines.append(f'\t\t\t\telse = {{ error_log = "{lab}|order=FAIL_UNKNOWN" }}')
+        lines.append("\t\t\t}")
     lines.append("\t\t\tif = {")
     lines.append("\t\t\t\tlimit = { has_variable = oumma_l04_state }")
     for n, c in enumerate(CIV):
@@ -80,7 +82,6 @@ def main():
          "\tscope = none",
          "\ttrigger = {",
          "\t\toumma_test_log_on_trigger = yes",
-         "\t\toumma_l01_enabled_trigger = yes",
          "\t\texists = situation:oumma_situation",
          "\t}",
          "\timmediate = {",
@@ -102,14 +103,14 @@ def main():
     for kind, trig in active.items():
         e.append(buckets(lambda s, t=trig: f"any_in_global_list = {{ variable = oumma_l01_titles count >= {s} {t} = yes }}",
                          [1, 3, 5, 10], f"{P}|kind={kind}|titles", 2))
-    for k in keys:
+    for k in ["cycle"] + keys:
         e.append(front_block(k))
     e += ["\t}", "}", ""]
     EVENTS.write_text("\n".join(e), encoding="utf-8")
 
     ON_ACTIONS.write_text("\n".join([
         "\ufeff# FICHIER GÉNÉRÉ par tools/gen/l06/gen_l06_observer.py : ne pas modifier à la main.",
-        "# L06 — journal annuel des couches L01–L05 (règles « Journal de test » et « Accords négociés »).",
+        "# L06 — journal annuel des couches L01–L05 (règle « Journal de test »).",
         "yearly_global_pulse = { on_actions = { oumma_l06_observer } }",
         "",
         "oumma_l06_observer = {",

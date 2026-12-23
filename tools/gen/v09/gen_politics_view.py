@@ -265,12 +265,12 @@ def pacts_view():
 
 
 def tab(key, label):
-    active = ("Not( GetVariableSystem.Exists( 'oumma_politics' ) )" if key == "fronts"
+    active = ("Not( GetVariableSystem.Exists( 'oumma_politics' ) )" if key == "cycle"
               else f"GetVariableSystem.HasValue( 'oumma_politics', '{key}' )")
-    click = ("GetVariableSystem.Clear( 'oumma_politics' )" if key == "fronts"
+    click = ("GetVariableSystem.Clear( 'oumma_politics' )" if key == "cycle"
              else f"GetVariableSystem.Set( 'oumma_politics', '{key}' )")
     visible = f'\n\tvisible = "[{shown("pacts_tab")}]"' if key == "pacts" else ""
-    refresh = "" if key == "fronts" else (
+    refresh = "" if key == "cycle" else (
         f"\n\tonclick = \"[GetScriptedGui( 'oumma_politics_refresh' ).Execute( {PLAYER} )]\"")
     return f"""
 button_tab = {{
@@ -305,13 +305,12 @@ type oumma_politics_{key} = scrollbox {{
 
 
 COMMON = f"""
-# Rangée du haut de la fenêtre : les fronts, le Dar, les accords du joueur.
+# Rangée du haut de la fenêtre : le cycle, le Dar, les accords du joueur.
 type oumma_politics_tabs = hbox {{
-	visible = "[{shown('tabs')}]"
 	layoutpolicy_horizontal = expanding
 	ignoreinvisible = yes
 	spacing = 2
-{indent(tab("fronts", "OUMMA_POL_TAB_FRONTS") + tab("dar", "OUMMA_POL_TAB_DAR") + tab("pacts", "OUMMA_POL_TAB_PACTS"), 1)}
+{indent(tab("cycle", "OUMMA_POL_TAB_CYCLE") + tab("dar", "OUMMA_POL_TAB_DAR") + tab("pacts", "OUMMA_POL_TAB_PACTS"), 1)}
 }}
 
 type oumma_politics_row_text = text_multi {{

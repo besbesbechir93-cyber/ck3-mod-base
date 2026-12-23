@@ -16,7 +16,6 @@ oumma_l01_recognize_interaction = {
 	target_source = recipient
 	target_filter = recipient_domain_titles
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_sovereign_trigger = yes
 		oumma_l01_signing_trigger = yes
 	}
@@ -106,7 +105,6 @@ oumma_l01_invest_interaction = {
 	target_source = recipient
 	target_filter = recipient_domain_titles
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_sovereign_trigger = yes
 		oumma_l01_signing_trigger = yes
 	}
@@ -202,7 +200,6 @@ oumma_l01_protect_interaction = {
 	target_source = recipient
 	target_filter = recipient_domain_titles
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_sovereign_trigger = yes
 		oumma_l01_signing_trigger = yes
 	}
@@ -293,7 +290,6 @@ oumma_l01_renew_protection_interaction = {
 	target_filter = actor_domain_titles
 
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_caliph_trigger = yes
 		oumma_l01_signing_trigger = yes
 	}
@@ -385,7 +381,6 @@ oumma_l01_call_defender_interaction = {
 	target_filter = actor_domain_titles
 
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_caliph_trigger = yes
 		oumma_l01_signing_trigger = yes
 		is_at_war = yes
@@ -511,7 +506,6 @@ oumma_l01_request_support_interaction = {
 	cooldown_against_recipient = { years = 1 }
 
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_signing_trigger = yes
 		primary_title ?= { oumma_l01_project_active_trigger = yes }
 	}

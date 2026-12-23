@@ -16,8 +16,11 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-# Générateurs gelés depuis la 0.5.4 (gen_fronts, gen_situation, gen_movements, gen_loc, gen_tests) : exclus.
+# Générateurs gelés depuis la 0.5.4 (gen_movements, gen_loc) : exclus.
 GENERATORS = [
+    "tools/gen/gen_fronts.py",
+    "tools/gen/gen_situation.py",
+    "tools/gen/gen_tests.py",
     "tools/gen/v06/gen_struggle_bridge.py",
     "tools/gen/v06/gen_v06_a.py",
     "tools/gen/v06/gen_v06_b.py",
@@ -32,6 +35,7 @@ GENERATORS = [
     "tools/gen/v09/gen_grant_titles.py",
     "tools/gen/v09/gen_ministries.py",
     "tools/gen/v09/gen_politics_view.py",
+    "tools/gen/v10/gen_cycle_window.py",
     "tools/gen/l05/gen_l05.py",
     "tools/gen/l06/gen_l06_observer.py",
 ]

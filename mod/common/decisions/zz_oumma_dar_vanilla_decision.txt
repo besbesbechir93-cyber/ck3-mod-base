@@ -1,5 +1,5 @@
 ﻿# Florin 1.21.2, 80_major_decisions_middle_east.txt : seule cette décision est surchargée.
-# Sous Accords négociés, le Dar se fonde par la décision politique L02.
+# Le Dar se fonde par la décision politique L02.
 create_dar_al_islam_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds"
@@ -12,7 +12,7 @@ create_dar_al_islam_decision = {
 	sort_order = 1000 # Should be at the very top
 
 	is_shown = {
-		oumma_l01_enabled_trigger = no
+		always = no # 0.10 : le Dar se fonde par la coalition (oumma_l02_decisions.txt)
 		is_landed = yes
 		faith.religion ?= religion:islam_religion
 		# And only if it hasn't been created yet

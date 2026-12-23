@@ -6,7 +6,6 @@ oumma_l02_found_dar_decision = {
 	ai_check_interval = 24
 
 	is_shown = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_sovereign_trigger = yes
 		highest_held_title_tier >= tier_kingdom
 		NOT = { exists = title:h_dar_al_islam.holder }
@@ -57,11 +56,8 @@ oumma_l02_found_dar_decision = {
 		hidden_effect = {
 			oumma_l02_found_dar_effect = yes
 			remove_global_variable = oumma_hegemon_lost_done
+			oumma_cycle_major_catalyst_effect = { CATALYST = oumma_catalyst_dar_al_islam_founded }
 			situation:oumma_situation ?= {
-				every_situation_sub_region = {
-					limit = { has_variable = oumma_awake }
-					trigger_sub_region_catalyst = oumma_catalyst_dar_al_islam_founded
-				}
 				record_situation_special_event = {
 					key = oumma_chronicle_dar_al_islam
 					phase = oumma_phase_caliphate

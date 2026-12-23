@@ -181,7 +181,7 @@ oumma_v06_ilm_reward_effect = {
 	if = {
 		limit = { var:oumma_exam_grade >= 2 }
 		hidden_effect = {
-			scope:oumma_exam_host = { oumma_front_bonus_effect = { IND = authority VALUE = oumma_v06_exam_front_points } }
+			scope:oumma_exam_host = { oumma_front_bonus_effect = { D = kno VALUE = oumma_v06_exam_front_points } }
 		}
 	}
 	oumma_v06_exam_host_reward_effect = yes
@@ -203,7 +203,7 @@ oumma_v06_furu_reward_effect = {
 		limit = { var:oumma_exam_grade >= 2 }
 		oumma_v06_commander_trait_effect = yes
 		hidden_effect = {
-			scope:oumma_exam_host = { oumma_front_bonus_effect = { IND = pressure VALUE = oumma_v06_exam_front_points_negative } }
+			scope:oumma_exam_host = { oumma_front_bonus_effect = { D = mil VALUE = oumma_v06_exam_front_points } }
 		}
 	}
 	if = {
@@ -279,15 +279,11 @@ oumma_v06_exam_cleanup_effect = {
            C1=TRACKS["furu"]["commanders"][0], C2=TRACKS["furu"]["commanders"][1], C3=TRACKS["furu"]["commanders"][2])]
     (MOD / "common" / "scripted_effects" / "oumma_v06_exam_effects.txt").write_text("\ufeff" + "".join(o), encoding="utf-8")
     sv = [HEAD, """
-# Points d'indicateur gagnés par diplômé (mention bien ou mieux), doublés au grand majlis du calife
+# Points de domaine (Savoir ou Défense) gagnés par diplômé (mention bien ou mieux), doublés au grand majlis du calife
 oumma_v06_exam_front_points = {
 	value = 1
 	if = { limit = { scope:oumma_exam_c.var:oumma_exam_grade >= 3 } add = 1 }
 	if = { limit = { scope:oumma_exam_host = { has_variable = oumma_exam_grand } } multiply = 2 }
-}
-oumma_v06_exam_front_points_negative = {
-	value = oumma_v06_exam_front_points
-	multiply = -1
 }
 # Récitation : un hafiz gagne 3 points (scope = candidat)
 oumma_v06_exam_hafiz_bonus = {
@@ -599,16 +595,16 @@ def texts():
     L.add("oumma_v06_hold_majlis_decision_tooltip", "Jusqu'à 5 candidats, 3 épreuves : récitation, droit, débat.", "Up to 5 candidates, 3 trials: recitation, law, debate.")
     L.add("oumma_v06_hold_majlis_decision_confirm", "Ouvrir le majlis", "Open the majlis")
     L.add("oumma_v06_hold_majlis_decision_effect_tt",
-          f"Jusqu'à 5 courtisans passent 3 épreuves. Mention bien : Talib puis Faqih ; excellent : Mujtahid. Chaque mention bien ou mieux renforce l'#V Autorité#! du front.",
-          f"Up to 5 courtiers sit 3 trials. Good grade: Talib then Faqih; excellent: Mujtahid. Each good or better grade strengthens the front's #V Authority#!.")
+          f"Jusqu'à 5 courtisans passent 3 épreuves. Mention bien : Talib puis Faqih ; excellent : Mujtahid. Chaque mention bien ou mieux renforce le #V Savoir#! de la région.",
+          f"Up to 5 courtiers sit 3 trials. Good grade: Talib then Faqih; excellent: Mujtahid. Each good or better grade strengthens the region's #V Learning#!.")
     L.add("oumma_v06_hold_furusiyya_decision", "Tenir une épreuve de furusiyya", "Hold a Furusiyya Trial")
     L.add("oumma_v06_hold_furusiyya_decision_desc", "Sur le maydân, les jeunes cavaliers de la cour montrent ce que leurs maîtres leur ont appris.",
           "On the maydan, the court's young horsemen show what their masters have taught them.")
     L.add("oumma_v06_hold_furusiyya_decision_tooltip", "Jusqu'à 5 candidats, 3 épreuves : équitation, tir à l'arc, tactique.", "Up to 5 candidates, 3 trials: riding, archery, tactics.")
     L.add("oumma_v06_hold_furusiyya_decision_confirm", "Ouvrir l'épreuve", "Open the trial")
     L.add("oumma_v06_hold_furusiyya_decision_effect_tt",
-          "Jusqu'à 5 courtisans passent 3 épreuves. Passable : Faris ; bien : un trait de commandant ; excellent : Muʿallim. Chaque mention bien ou mieux fait baisser la #V Pression#! du front.",
-          "Up to 5 courtiers sit 3 trials. Pass: Faris; good: a commander trait; excellent: Mu'allim. Each good or better grade lowers the front's #V Pressure#!.")
+          "Jusqu'à 5 courtisans passent 3 épreuves. Passable : Faris ; bien : un trait de commandant ; excellent : Muʿallim. Chaque mention bien ou mieux renforce la #V Défense#! de la région.",
+          "Up to 5 courtiers sit 3 trials. Pass: Faris; good: a commander trait; excellent: Mu'allim. Each good or better grade strengthens the region's #V Defence#!.")
     L.add("oumma_v06_grand_majlis_decision", "Tenir le grand majlis du calife", "Hold the Caliph's Grand Majlis")
     L.add("oumma_v06_grand_majlis_decision_desc", "Le calife convoque les savants de tout le monde musulman dans sa grande madrasa.",
           "The caliph summons scholars from the whole Muslim world to his great madrasa.")

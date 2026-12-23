@@ -1,19 +1,18 @@
 ﻿# Généré par tools/gen/v09/gen_politics_view.py. Ne pas modifier à la main.
 types OummaPoliticsView
 {
-	# Rangée du haut de la fenêtre : les fronts, le Dar, les accords du joueur.
+	# Rangée du haut de la fenêtre : le cycle, le Dar, les accords du joueur.
 	type oumma_politics_tabs = hbox {
-		visible = "[GetScriptedGui( 'oumma_politics_tabs' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 		layoutpolicy_horizontal = expanding
 		ignoreinvisible = yes
 		spacing = 2
 		button_tab = {
-			name = "oumma_politics_tab_fronts"
+			name = "oumma_politics_tab_cycle"
 			layoutpolicy_horizontal = expanding
 			down = "[Not( GetVariableSystem.Exists( 'oumma_politics' ) )]"
 			onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
 			onclick = "[GetVariableSystem.Clear( 'oumma_politics' )]"
-			blockoverride "tab_label" { text = "OUMMA_POL_TAB_FRONTS" }
+			blockoverride "tab_label" { text = "OUMMA_POL_TAB_CYCLE" }
 		}
 		button_tab = {
 			name = "oumma_politics_tab_dar"

@@ -1,7 +1,7 @@
 ﻿# Le Destin de l'Oumma : décisions du joueur et de l'IA.
 
 #################################################
-# Rayonnement entre fronts (SIT-07)
+# Aide entre régions (SIT-07, 0.10)
 #################################################
 
 oumma_aid_front_decision = {
@@ -17,18 +17,12 @@ oumma_aid_front_decision = {
 		highest_held_title_tier >= tier_duchy
 	}
 	is_valid = {
-		custom_tooltip = {
-			text = oumma_rayonnement_needed_aid_tt
-			oumma_rayonnement >= oumma_aid_cost
-		}
-		gold >= 100
+		gold >= oumma_aid_gold_cost
+		prestige >= oumma_aid_prestige_cost
 		custom_tooltip = {
 			text = oumma_aid_front_needs_target_tt
-			situation:oumma_situation = {
-				any_situation_sub_region = {
-					has_variable = oumma_awake
-					oumma_front_stability < 50
-				}
+			situation:oumma_situation ?= {
+				any_situation_sub_region = { oumma_region_needs_aid_trigger = yes }
 			}
 		}
 	}
@@ -36,299 +30,27 @@ oumma_aid_front_decision = {
 		is_imprisoned = no
 		is_capable_adult = yes
 	}
-	cost = { gold = 100 }
+	cost = {
+		gold = oumma_aid_gold_cost
+		prestige = oumma_aid_prestige_cost
+	}
 	effect = {
 		custom_tooltip = oumma_aid_front_decision_effect_tt
-		oumma_change_rayonnement_effect = { VALUE = oumma_aid_cost_neg }
 		trigger_event = oumma_sit.0100
 	}
 	ai_potential = { highest_held_title_tier >= tier_kingdom }
 	ai_will_do = {
 		base = 25
-		modifier = { add = 25 oumma_rayonnement >= 70 }
-		modifier = { factor = 0 gold < 300 }
+		modifier = { add = 25 oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		modifier = { factor = 0 gold < 400 }
 		modifier = { factor = 0 is_at_war = yes }
 	}
 }
 
-oumma_become_patron_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_supremacy.dds" }
-	decision_group_type = oumma
-	sort_order = 89
-	ai_check_interval = 120
 
-	is_shown = {
-		oumma_situation_active_trigger = yes
-		oumma_muslim_ruler_trigger = yes
-		highest_held_title_tier >= tier_kingdom
-		NOT = { has_variable = oumma_patron_front }
-	}
-	is_valid = {
-		custom_tooltip = {
-			text = oumma_rayonnement_needed_patron_tt
-			oumma_rayonnement >= oumma_patron_cost
-		}
-		custom_tooltip = {
-			text = oumma_patron_needs_front_tt
-			situation:oumma_situation ?= {
-				any_situation_sub_region = { oumma_front_open_to_patron_trigger = { RULER = root } }
-			}
-		}
-		is_independent_ruler = yes
-	}
-	is_valid_showing_failures_only = {
-		is_imprisoned = no
-		is_capable_adult = yes
-		is_at_war = no
-	}
-	effect = {
-		custom_tooltip = oumma_become_patron_decision_effect_tt
-		oumma_change_rayonnement_effect = { VALUE = oumma_patron_cost_neg }
-		trigger_event = oumma_sit.0110
-	}
-	ai_potential = { highest_held_title_tier >= tier_kingdom }
-	ai_will_do = {
-		base = 20
-		modifier = { add = 20 oumma_rayonnement >= 80 }
-	}
-}
 
-oumma_stop_patron_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
-	decision_group_type = oumma
-	sort_order = 88
-	ai_check_interval = 0
 
-	is_shown = { has_variable = oumma_patron_front }
-	is_valid = { always = yes }
-	effect = { oumma_stop_patron_effect = yes }
-	ai_will_do = { base = 0 }
-}
 
-oumma_arbitrate_front_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
-	decision_group_type = oumma
-	sort_order = 87
-	ai_check_interval = 60
-	cooldown = { years = 5 }
-
-	is_shown = {
-		always = no # 0.8.0 : remplacée par l'activité Conseil de réconciliation
-		oumma_situation_active_trigger = yes
-		oumma_muslim_ruler_trigger = yes
-		highest_held_title_tier >= tier_duchy
-	}
-	is_valid = {
-		custom_tooltip = {
-			text = oumma_rayonnement_needed_arbitration_tt
-			oumma_rayonnement >= oumma_arbitration_cost
-		}
-		piety >= 100
-		custom_tooltip = {
-			text = oumma_arbitrate_needs_civil_war_tt
-			save_temporary_scope_as = oumma_arbiter
-			situation:oumma_situation = {
-				any_situation_sub_region = {
-					oumma_front_muslim_civil_wars >= 1
-					OR = {
-						situation_sub_region_has_county = scope:oumma_arbiter.capital_county
-						scope:oumma_arbiter = { oumma_is_patron_of_sub_region_trigger = { SUB_REGION = prev } }
-					}
-				}
-			}
-		}
-	}
-	is_valid_showing_failures_only = {
-		is_imprisoned = no
-		is_capable_adult = yes
-	}
-	cost = { piety = 100 }
-	effect = {
-		oumma_change_rayonnement_effect = { VALUE = oumma_arbitration_cost_neg }
-		add_character_modifier = { modifier = oumma_arbiter_modifier years = 10 }
-		save_scope_as = oumma_arbiter
-		situation:oumma_situation = {
-			every_situation_sub_region = {
-				limit = {
-					oumma_front_muslim_civil_wars >= 1
-					OR = {
-						situation_sub_region_has_county = scope:oumma_arbiter.capital_county
-						scope:oumma_arbiter = { oumma_is_patron_of_sub_region_trigger = { SUB_REGION = prev } }
-					}
-				}
-				trigger_sub_region_catalyst = oumma_catalyst_arbitration
-				change_variable = { name = oumma_stability add = 5 }
-				clamp_variable = { name = oumma_stability min = 0 max = 100 }
-			}
-		}
-	}
-	ai_potential = { highest_held_title_tier >= tier_duchy }
-	ai_will_do = {
-		base = 30
-		modifier = { factor = 0 is_at_war = yes }
-	}
-}
-
-#################################################
-# Dar al-Islam par l'unité (SIT-05)
-#################################################
-
-oumma_found_dar_al_islam_unity_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
-	decision_group_type = major
-	sort_order = 999
-	ai_check_interval_by_tier = {
-		barony = 0
-		county = 0
-		duchy = 0
-		kingdom = 0
-		empire = 24
-		hegemony = 0
-	}
-
-	is_shown = {
-		oumma_l01_enabled_trigger = no
-		has_game_rule = oumma_unity_path_on
-		oumma_situation_active_trigger = yes
-		oumma_muslim_ruler_trigger = yes
-		highest_held_title_tier >= tier_kingdom
-		OR = {
-			NOT = { has_global_variable = created_dar_al_islam }
-			NOT = { exists = title:h_dar_al_islam.holder }
-		}
-	}
-	is_valid = {
-		is_independent_ruler = yes
-		highest_held_title_tier >= tier_empire
-		prestige_level >= 3
-		piety_level >= 4
-		custom_tooltip = {
-			text = oumma_dar_al_islam_united_years_tt
-			oumma_united_trigger = yes
-			global_var:oumma_united_years >= oumma_unity_years_needed
-		}
-		custom_tooltip = {
-			text = oumma_dar_al_islam_rayonnement_tt
-			oumma_rayonnement >= oumma_dar_al_islam_rayonnement_needed
-		}
-		custom_tooltip = {
-			text = oumma_dar_al_islam_fronts_tt
-			save_temporary_scope_as = oumma_founder
-			situation:oumma_situation = {
-				any_situation_sub_region = {
-					count = all
-					OR = {
-						NOT = { has_variable = oumma_awake }
-						oumma_front_muslim_share < 0.5
-						any_situation_sub_region_county = {
-							percent >= 0.33
-							holder.top_liege = scope:oumma_founder
-						}
-						scope:oumma_founder = { oumma_is_patron_of_sub_region_trigger = { SUB_REGION = prev } }
-					}
-				}
-			}
-		}
-	}
-	is_valid_showing_failures_only = {
-		is_capable_adult = yes
-		is_imprisoned = no
-		is_at_war = no
-	}
-	cost = { piety = 1000 }
-	effect = {
-		show_as_tooltip = { create_dar_al_islam_effect = yes }
-		save_scope_as = dar_al_islam_ruler
-		religion:islam_religion = {
-			every_faith = {
-				if = {
-					limit = {
-						exists = religious_head
-						faith_hostility_level = {
-							target = root.faith
-							value < faith_hostile_level
-						}
-					}
-					religious_head_title = { add_to_list = old_hof_title }
-					religious_head = { add_to_list = former_islamic_hofs }
-				}
-			}
-		}
-		trigger_event = middle_east_decisions.1100
-		every_player = {
-			limit = {
-				this != root
-				NOT = { is_in_list = former_islamic_hofs }
-			}
-			trigger_event = middle_east_decisions.1101
-		}
-		every_in_list = {
-			list = former_islamic_hofs
-			limit = { this != root }
-			trigger_event = { id = middle_east_decisions.1102 days = 1 }
-		}
-		remove_global_variable = oumma_hegemon_lost_done
-		situation:oumma_situation = {
-			every_situation_sub_region = {
-				limit = { has_variable = oumma_awake }
-				trigger_sub_region_catalyst = oumma_catalyst_dar_al_islam_founded
-			}
-			record_situation_special_event = {
-				key = oumma_chronicle_dar_al_islam
-				phase = oumma_phase_caliphate
-			}
-		}
-	}
-	ai_potential = { highest_held_title_tier >= tier_empire }
-	ai_will_do = { base = 1000 }
-}
-
-#################################################
-# Califat vivant (CAL-01)
-#################################################
-
-oumma_recognize_caliph_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
-	decision_group_type = oumma
-	sort_order = 80
-	ai_check_interval = 60
-	cooldown = { years = 10 }
-
-	is_shown = {
-		oumma_l01_enabled_trigger = no
-		oumma_muslim_ruler_trigger = yes
-		oumma_is_caliph_trigger = no
-		has_global_variable = oumma_main_caliph
-		exists = global_var:oumma_main_caliph
-	}
-	is_valid = {
-		prestige >= 100
-		custom_tooltip = {
-			text = oumma_recognize_caliph_alive_tt
-			global_var:oumma_main_caliph = { is_alive = yes oumma_is_muslim_trigger = yes }
-		}
-	}
-	cost = { prestige = 100 }
-	effect = {
-		global_var:oumma_main_caliph = {
-			save_scope_as = oumma_caliph
-			if = {
-				limit = { NOT = { has_variable = oumma_recognitions } }
-				set_variable = { name = oumma_recognitions value = 0 }
-			}
-			change_variable = { name = oumma_recognitions add = 1 }
-			add_opinion = { target = root modifier = respect_opinion opinion = 15 }
-		}
-		add_character_modifier = { modifier = oumma_recognized_caliph_modifier years = 10 }
-		add_piety = 50
-	}
-	ai_potential = { is_independent_ruler = yes }
-	ai_will_do = {
-		base = 15
-		modifier = { add = 20 ai_zeal >= 25 }
-		modifier = { factor = 0 is_at_war_with = global_var:oumma_main_caliph }
-	}
-}
 
 #################################################
 # Waqfs (WAQ-01)

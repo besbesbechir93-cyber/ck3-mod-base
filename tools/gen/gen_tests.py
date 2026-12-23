@@ -2,7 +2,7 @@
 
     python3 tools/gen/gen_tests.py
 
-debug_log écrit des chaînes fixes dans logs/debug.log : les valeurs sont donc écrites par tranches
+error_log écrit des chaînes fixes dans logs/error.log : les valeurs sont donc écrites par tranches
 (une branche par valeur possible). Format d'une ligne : OUMMA|v=<version>|<clé>=<valeur>|...
 """
 import pathlib
@@ -12,7 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fronts import FRONTS as FRONT_TABLE  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-V = "0.4.10"
+V = "0.10.0"
 FRONTS = [f["key"] for f in FRONT_TABLE]
 CORE = [f["key"] for f in FRONT_TABLE if f["core"]]
 PHASES = ["caliphate", "coexistence", "fragmentation", "sultans", "crisis", "renewal"]
@@ -31,6 +31,9 @@ def bucket(var, name, scope="global_var", step=10, top=100):
     return "".join(out)
 
 
+DOMAINS = ["adm", "mil", "eco", "kno", "rel", "soc"]
+
+
 def counter(var, name, caps=(0, 1, 2, 3, 5, 10, 20, 50)):
     out = [f"\t\tif = {{ limit = {{ NOT = {{ has_global_variable = {var} }} }} error_log = \"OUMMA|v={V}|{name}=0\" }}\n"]
     caps = list(caps)
@@ -43,7 +46,7 @@ def counter(var, name, caps=(0, 1, 2, 3, 5, 10, 20, 50)):
 def main():
     e = ["﻿namespace = oumma_test\n\n"
          "# FICHIER GÉNÉRÉ par tools/gen/gen_tests.py : ne pas modifier à la main.\n"
-         "# Campagne de tests 2 (mécaniques en observateur) : journal dans logs/debug.log.\n"
+         "# Campagne de tests 2 (mécaniques en observateur) : journal dans logs/error.log.\n"
          "# Campagne de tests 1 (interface) : événements des décisions de débogage.\n\n"]
     # 0001 : en-tête
     e.append(f"""oumma_test.0001 = {{
@@ -88,25 +91,25 @@ def main():
 		error_log = "OUMMA|v={V}|event=YEAR"
 		oumma_log_date_effect = yes
 """)
+    # Phase commune, lue sur le cycle
+    for i, p in enumerate(PHASES):
+        kw = "else_if" if i else "if"
+        e.append(f"\t\t{kw} = {{ limit = {{ oumma_cycle_in_phase_trigger = {{ PHASE = oumma_phase_{p} }} }} error_log = \"OUMMA|v={V}|front=cycle|phase={p}\" }}\n")
+    e.append(f"\t\telse = {{ error_log = \"OUMMA|v={V}|front=cycle|phase=FAIL_UNKNOWN\" }}\n")
+    # Régions du cycle : stabilité, six domaines, gardien
     for f in FRONTS:
-        e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_awake_%s }\n" % f)
+        e.append(f"\t\tsituation:oumma_situation.situation_sub_region:oumma_front_{f} ?= {{\n\t\t\tif = {{\n\t\t\tlimit = {{ has_variable = oumma_awake }}\n")
         e.append(f"\t\t\terror_log = \"OUMMA|v={V}|front={f}|awake=yes\"\n")
-        e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_phase_%s }\n" % f)
-        first = True
-        for i, p in enumerate(PHASES, 1):
-            kw = "if" if first else "else_if"
-            first = False
-            e.append(f"\t\t\t{kw} = {{ limit = {{ global_var:oumma_phase_{f} = {i} }} error_log = \"OUMMA|v={V}|front={f}|phase={p}\" }}\n")
-        e.append(f"\t\t\telse = {{ error_log = \"OUMMA|v={V}|front={f}|phase=FAIL_UNKNOWN\" }}\n\t\t}}\n")
-        e.append(f"\t\telse = {{ error_log = \"OUMMA|v={V}|front={f}|phase=FAIL_MISSING\" }}\n")
-        e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_stab_%s }\n" % f)
-        e.append(bucket(f"oumma_stab_{f}", f"front={f}|stability"))
-        e.append("\t\t}\n")
-        for ind in ("cohesion", "authority", "prosperity", "pressure"):
-            e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_%s_%s }\n" % (ind, f))
-            e.append(bucket(f"oumma_{ind}_{f}", f"front={f}|{ind}", step=20))
-            e.append("\t\t}\n")
-        e.append("\t\t}\n")
+        e.append("\t\t\tif = {\n\t\t\tlimit = { has_variable = oumma_stability }\n")
+        e.append(bucket("oumma_stability", f"front={f}|stability", scope="var"))
+        e.append("\t\t\t}\n")
+        for d in DOMAINS:
+            e.append("\t\t\tif = {\n\t\t\tlimit = { has_variable = oumma_l04_score_%s }\n" % d)
+            e.append(bucket(f"oumma_l04_score_{d}", f"front={f}|{d}", scope="var", step=20))
+            e.append("\t\t\t}\n")
+        e.append(f"\t\t\tif = {{ limit = {{ exists = var:oumma_guardian }} error_log = \"OUMMA|v={V}|front={f}|guardian=yes\" }}\n")
+        e.append(f"\t\t\telse = {{ error_log = \"OUMMA|v={V}|front={f}|guardian=no\" }}\n")
+        e.append("\t\t\t}\n\t\t}\n")
     e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_unity }\n")
     e.append(bucket("oumma_unity", "unity"))
     e.append("\t\t}\n")
@@ -132,7 +135,7 @@ def main():
         ("rulers_with_mamluks", "has_variable = oumma_mamluk_market"),
         ("rulers_with_madhhab", "has_variable = oumma_madhhab"),
         ("rulers_with_waqf", "has_variable = oumma_waqf_count"),
-        ("patrons", "has_variable = oumma_patron_front"),
+        ("guardians", "has_character_modifier = oumma_guardian_modifier"),
         ("mv_legitimists", "var:oumma_movement ?= flag:legitimists"),
         ("mv_emirs", "var:oumma_movement ?= flag:emirs"),
         ("mv_ghazis", "var:oumma_movement ?= flag:ghazis"),
@@ -154,39 +157,21 @@ def main():
     e.append("\t}\n}\n\n")
 
     # 0100+ : campagne 1, décisions de débogage
-    e.append("""# Forcer la phase du front du joueur
+    e.append("""# Forcer la phase du cycle
 oumma_test.0100 = {
 	type = character_event
 	title = oumma_test.0100.t
 	desc = oumma_test.0100.desc
 	theme = realm
 	left_portrait = { character = root animation = thinking }
-	immediate = {
-		save_scope_as = oumma_tester
-	}
 """)
     for p in PHASES:
         e.append(f"""	option = {{
 		name = oumma_test.0100.{p}
-		situation:oumma_situation ?= {{
-			every_situation_sub_region = {{
-				limit = {{ situation_sub_region_has_county = scope:oumma_tester.capital_county }}
-				change_phase = oumma_phase_{p}
-			}}
-		}}
+		situation:oumma_situation.situation_sub_region:oumma_cycle ?= {{ change_phase = oumma_phase_{p} }}
 	}}
 """)
-    e.append("""	option = {
-		name = oumma_test.0100.all_caliphate
-		situation:oumma_situation ?= {
-			every_situation_sub_region = { change_phase = oumma_phase_caliphate }
-		}
-	}
-	option = {
-		name = oumma_test.0100.history
-		situation:oumma_situation ?= { oumma_set_historical_phases_effect = yes }
-	}
-}
+    e.append("""}
 
 # Régler l'Unité
 oumma_test.0110 = {
@@ -217,7 +202,7 @@ oumma_test.0110 = {
 	}
 }
 
-# Réveiller ou endormir le front de sa capitale
+# Faire entrer ou sortir du cycle la région de sa capitale
 oumma_test.0130 = {
 	type = character_event
 	title = oumma_test.0130.t
@@ -258,7 +243,10 @@ oumma_test.0130 = {
 		name = oumma_test.0130.c
 		situation:oumma_situation ?= {
 			every_situation_sub_region = {
-				limit = { NOT = { has_variable = oumma_core } }
+				limit = {
+					NOT = { has_variable = oumma_core }
+					NOT = { has_variable = oumma_is_cycle }
+				}
 				oumma_front_banner_check_effect = yes
 			}
 			oumma_mirror_globals_effect = yes
@@ -275,9 +263,7 @@ oumma_test.0130 = {
     decs = [
         ("oumma_debug_force_phase_decision", "trigger_event = oumma_test.0100"),
         ("oumma_debug_set_unity_decision", "trigger_event = oumma_test.0110"),
-        ("oumma_debug_dashboard_decision", "trigger_event = oumma_sit.0200"),
         ("oumma_debug_wake_front_decision", "trigger_event = oumma_test.0130"),
-        ("oumma_debug_rayonnement_decision", "oumma_change_rayonnement_effect = { VALUE = 50 }"),
         ("oumma_debug_yearly_tick_decision", "situation:oumma_situation ?= { oumma_situation_yearly_effect = yes }\n\t\toumma_caliph_yearly_effect = yes"),
         ("oumma_debug_invasion_decision",
          "save_scope_as = oumma_tester\n\t\tsituation:oumma_situation ?= {\n\t\t\tevery_situation_sub_region = {\n"

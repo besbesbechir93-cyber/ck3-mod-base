@@ -5,36 +5,24 @@
 # Valeur ajoutée : scope:oumma_l05_v (sauvegardée par l'appelant).
 oumma_l05_put_by_flag_effect = {
 	if = {
-		limit = { $FLAG$ = flag:iberia }
-		oumma_l05_put_effect = { K = iberia V = $V$ }
+		limit = { $FLAG$ = flag:persia }
+		oumma_l05_put_effect = { K = persia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:arabia }
+		oumma_l05_put_effect = { K = arabia V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:turan }
+		oumma_l05_put_effect = { K = turan V = $V$ }
 	}
 	else_if = {
 		limit = { $FLAG$ = flag:maghreb }
 		oumma_l05_put_effect = { K = maghreb V = $V$ }
 	}
 	else_if = {
-		limit = { $FLAG$ = flag:levant }
-		oumma_l05_put_effect = { K = levant V = $V$ }
-	}
-	else_if = {
-		limit = { $FLAG$ = flag:anatolia }
-		oumma_l05_put_effect = { K = anatolia V = $V$ }
-	}
-	else_if = {
-		limit = { $FLAG$ = flag:iraq }
-		oumma_l05_put_effect = { K = iraq V = $V$ }
-	}
-	else_if = {
-		limit = { $FLAG$ = flag:iran }
-		oumma_l05_put_effect = { K = iran V = $V$ }
-	}
-	else_if = {
-		limit = { $FLAG$ = flag:transoxiana }
-		oumma_l05_put_effect = { K = transoxiana V = $V$ }
-	}
-	else_if = {
-		limit = { $FLAG$ = flag:balkans }
-		oumma_l05_put_effect = { K = balkans V = $V$ }
+		limit = { $FLAG$ = flag:spain }
+		oumma_l05_put_effect = { K = spain V = $V$ }
 	}
 	else_if = {
 		limit = { $FLAG$ = flag:britannia }
@@ -43,6 +31,10 @@ oumma_l05_put_by_flag_effect = {
 	else_if = {
 		limit = { $FLAG$ = flag:germany }
 		oumma_l05_put_effect = { K = germany V = $V$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:byzantium }
+		oumma_l05_put_effect = { K = byzantium V = $V$ }
 	}
 	else_if = {
 		limit = { $FLAG$ = flag:italy }
@@ -189,36 +181,24 @@ oumma_l05_put_by_flag_effect = {
 # Retrouve la sous-région d'un flag de front et la sauvegarde sous $SAVE$ (portée temporaire).
 oumma_l05_front_by_flag_effect = {
 	if = {
-		limit = { $FLAG$ = flag:iberia }
-		situation:oumma_situation.situation_sub_region:oumma_front_iberia ?= { save_temporary_scope_as = $SAVE$ }
+		limit = { $FLAG$ = flag:persia }
+		situation:oumma_situation.situation_sub_region:oumma_front_persia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:arabia }
+		situation:oumma_situation.situation_sub_region:oumma_front_arabia ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:turan }
+		situation:oumma_situation.situation_sub_region:oumma_front_turan ?= { save_temporary_scope_as = $SAVE$ }
 	}
 	else_if = {
 		limit = { $FLAG$ = flag:maghreb }
 		situation:oumma_situation.situation_sub_region:oumma_front_maghreb ?= { save_temporary_scope_as = $SAVE$ }
 	}
 	else_if = {
-		limit = { $FLAG$ = flag:levant }
-		situation:oumma_situation.situation_sub_region:oumma_front_levant ?= { save_temporary_scope_as = $SAVE$ }
-	}
-	else_if = {
-		limit = { $FLAG$ = flag:anatolia }
-		situation:oumma_situation.situation_sub_region:oumma_front_anatolia ?= { save_temporary_scope_as = $SAVE$ }
-	}
-	else_if = {
-		limit = { $FLAG$ = flag:iraq }
-		situation:oumma_situation.situation_sub_region:oumma_front_iraq ?= { save_temporary_scope_as = $SAVE$ }
-	}
-	else_if = {
-		limit = { $FLAG$ = flag:iran }
-		situation:oumma_situation.situation_sub_region:oumma_front_iran ?= { save_temporary_scope_as = $SAVE$ }
-	}
-	else_if = {
-		limit = { $FLAG$ = flag:transoxiana }
-		situation:oumma_situation.situation_sub_region:oumma_front_transoxiana ?= { save_temporary_scope_as = $SAVE$ }
-	}
-	else_if = {
-		limit = { $FLAG$ = flag:balkans }
-		situation:oumma_situation.situation_sub_region:oumma_front_balkans ?= { save_temporary_scope_as = $SAVE$ }
+		limit = { $FLAG$ = flag:spain }
+		situation:oumma_situation.situation_sub_region:oumma_front_spain ?= { save_temporary_scope_as = $SAVE$ }
 	}
 	else_if = {
 		limit = { $FLAG$ = flag:britannia }
@@ -227,6 +207,10 @@ oumma_l05_front_by_flag_effect = {
 	else_if = {
 		limit = { $FLAG$ = flag:germany }
 		situation:oumma_situation.situation_sub_region:oumma_front_germany ?= { save_temporary_scope_as = $SAVE$ }
+	}
+	else_if = {
+		limit = { $FLAG$ = flag:byzantium }
+		situation:oumma_situation.situation_sub_region:oumma_front_byzantium ?= { save_temporary_scope_as = $SAVE$ }
 	}
 	else_if = {
 		limit = { $FLAG$ = flag:italy }
@@ -372,16 +356,14 @@ oumma_l05_front_by_flag_effect = {
 
 # Front scope : met à jour chaque lien existant (45 tests de variable, pas de parcours).
 oumma_l05_front_links_effect = {
-	if = { limit = { has_variable = oumma_l05_last_iberia } oumma_l05_link_update_effect = { K = iberia } }
+	if = { limit = { has_variable = oumma_l05_last_persia } oumma_l05_link_update_effect = { K = persia } }
+	if = { limit = { has_variable = oumma_l05_last_arabia } oumma_l05_link_update_effect = { K = arabia } }
+	if = { limit = { has_variable = oumma_l05_last_turan } oumma_l05_link_update_effect = { K = turan } }
 	if = { limit = { has_variable = oumma_l05_last_maghreb } oumma_l05_link_update_effect = { K = maghreb } }
-	if = { limit = { has_variable = oumma_l05_last_levant } oumma_l05_link_update_effect = { K = levant } }
-	if = { limit = { has_variable = oumma_l05_last_anatolia } oumma_l05_link_update_effect = { K = anatolia } }
-	if = { limit = { has_variable = oumma_l05_last_iraq } oumma_l05_link_update_effect = { K = iraq } }
-	if = { limit = { has_variable = oumma_l05_last_iran } oumma_l05_link_update_effect = { K = iran } }
-	if = { limit = { has_variable = oumma_l05_last_transoxiana } oumma_l05_link_update_effect = { K = transoxiana } }
-	if = { limit = { has_variable = oumma_l05_last_balkans } oumma_l05_link_update_effect = { K = balkans } }
+	if = { limit = { has_variable = oumma_l05_last_spain } oumma_l05_link_update_effect = { K = spain } }
 	if = { limit = { has_variable = oumma_l05_last_britannia } oumma_l05_link_update_effect = { K = britannia } }
 	if = { limit = { has_variable = oumma_l05_last_germany } oumma_l05_link_update_effect = { K = germany } }
+	if = { limit = { has_variable = oumma_l05_last_byzantium } oumma_l05_link_update_effect = { K = byzantium } }
 	if = { limit = { has_variable = oumma_l05_last_italy } oumma_l05_link_update_effect = { K = italy } }
 	if = { limit = { has_variable = oumma_l05_last_scandinavia } oumma_l05_link_update_effect = { K = scandinavia } }
 	if = { limit = { has_variable = oumma_l05_last_wendish_empire } oumma_l05_link_update_effect = { K = wendish_empire } }

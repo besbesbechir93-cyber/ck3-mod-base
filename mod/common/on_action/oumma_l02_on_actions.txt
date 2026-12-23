@@ -5,7 +5,6 @@ on_title_destroyed = { on_actions = { oumma_l02_title_destroyed } }
 
 oumma_l02_title_destroyed = {
 	trigger = {
-		oumma_l01_enabled_trigger = yes
 		scope:landed_title ?= { this = title:h_dar_al_islam }
 		has_global_variable = oumma_l02_political_dar
 	}
@@ -19,7 +18,6 @@ oumma_l02_title_destroyed = {
 
 oumma_l02_yearly = {
 	trigger = {
-		oumma_l01_enabled_trigger = yes
 		OR = {
 			has_global_variable = oumma_l02_political_dar
 			AND = { # Ancienne 0.9.0 : le Dar politique était déjà dissous.

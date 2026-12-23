@@ -636,7 +636,7 @@ def exams():
             dict(name="Majlis al-ʿilm",
                  desc="Les maîtres de la madrasa interrogent les étudiants venus de toute la région. Les meilleurs reçoivent une ijâza qui les autorise à enseigner.",
                  dest="Un majlis se tient dans votre [capital|E] ou dans une province de votre domaine qui a un quartier des madrasas.",
-                 sel="Ouvrir la madrasa aux candidats\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Diplômes (ijâza) pour les candidats : Talib, Faqih, Mujtahid, Hafiz\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] et autorité sur le front",
+                 sel="Ouvrir la madrasa aux candidats\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Diplômes (ijâza) pour les candidats : Talib, Faqih, Mujtahid, Hafiz\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] et savoir dans la région",
                  host="$BULLET_WITH_TAB$Les invités qui choisissent « Passer l'examen » affrontent trois épreuves : récitation, droit, débat\n$BULLET_WITH_TAB$Chaque diplômé vous rapporte du [prestige|E]",
                  guest="$BULLET_WITH_TAB$Les candidats peuvent gagner une ijâza\n$BULLET_WITH_TAB$Les auditeurs gagnent de la [piety|E] et de l'expérience d'érudition",
                  cost="Le coût d'un majlis est fixe ; le grand majlis du calife coûte plus cher.",
@@ -644,7 +644,7 @@ def exams():
             dict(name="Majlis al-'Ilm",
                  desc="The masters of the madrasa examine students who come from the whole region. The best receive an ijaza that allows them to teach.",
                  dest="A majlis is held in your [capital|E] or in a province of your domain with a Madrasa Quarter.",
-                 sel="Open the madrasa to candidates\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$Diplomas (ijaza) for the candidates: Talib, Faqih, Mujtahid, Hafiz\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] and authority on your front",
+                 sel="Open the madrasa to candidates\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$Diplomas (ijaza) for the candidates: Talib, Faqih, Mujtahid, Hafiz\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] and knowledge in your region",
                  host="$BULLET_WITH_TAB$Guests who choose \"Sit the Examination\" face three trials: recitation, law, debate\n$BULLET_WITH_TAB$Each graduate earns you [prestige|E]",
                  guest="$BULLET_WITH_TAB$Candidates may earn an ijaza\n$BULLET_WITH_TAB$Listeners gain [piety|E] and learning experience",
                  cost="A majlis has a fixed cost; the Caliph's Grand Majlis costs more.",
@@ -798,10 +798,6 @@ def sulh():
 		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 		piety >= 100
 		custom_tooltip = {
-			text = oumma_rayonnement_needed_arbitration_tt
-			oumma_rayonnement >= oumma_arbitration_cost
-		}
-		custom_tooltip = {
 			text = oumma_sulh_needs_war_tt
 			save_temporary_scope_as = oumma_arbiter
 			any_ruler = {
@@ -919,7 +915,7 @@ def sulh():
             dict(name="Conseil de réconciliation",
                  desc="Vous invitez les souverains musulmans en guerre à votre cour pour les réconcilier, au nom de la paix entre croyants.",
                  dest="Le conseil se tient dans votre [capital|E].",
-                 sel="Réconcilier les musulmans en guerre\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Paix blanche entre les camps présents\n$BULLET_WITH_TAB$Stabilité du front et rayonnement",
+                 sel="Réconcilier les musulmans en guerre\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Paix blanche entre les camps présents\n$BULLET_WITH_TAB$Cohésion de votre région",
                  host="$BULLET_WITH_TAB$Si les deux camps d'une guerre viennent (le chef ou son envoyé : chancelier, héritier ou conjoint), vous tentez une paix blanche\n$BULLET_WITH_TAB$Chances selon votre [diplomacy|E], votre niveau de [piety|E] et les intentions des invités\n$BULLET_WITH_TAB$Un échec vous coûte du [prestige|E]",
                  guest="$BULLET_WITH_TAB$« Chercher la paix » augmente les chances\n$BULLET_WITH_TAB$« Exiger des conditions » les baisse, mais une paix vous rapporte du [prestige|E]",
                  cost="Le conseil coûte de la [piety|E] ; la version solennelle coûte aussi de l'or.",
@@ -927,7 +923,7 @@ def sulh():
             dict(name="Reconciliation Council",
                  desc="You invite the Muslim rulers at war to your court to reconcile them, in the name of peace between believers.",
                  dest="The council is held in your [capital|E].",
-                 sel="Reconcile the Muslims at war\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$White peace between the sides present\n$BULLET_WITH_TAB$Front stability and influence",
+                 sel="Reconcile the Muslims at war\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$White peace between the sides present\n$BULLET_WITH_TAB$Region stability and influence",
                  host="$BULLET_WITH_TAB$If both sides of a war attend (the leader or their envoy: chancellor, heir or spouse), you attempt a white peace\n$BULLET_WITH_TAB$Chances depend on your [diplomacy|E], your [piety|E] level and the guests' intents\n$BULLET_WITH_TAB$Failure costs you [prestige|E]",
                  guest="$BULLET_WITH_TAB$\"Seek Peace\" raises the chances\n$BULLET_WITH_TAB$\"Demand Terms\" lowers them, but a peace earns you [prestige|E]",
                  cost="The council costs [piety|E]; the solemn version also costs gold.",
@@ -1090,24 +1086,11 @@ oumma_v08_sulh_chance = {
 		}
 		add_prestige = 150
 		add_piety = 100
-		oumma_change_rayonnement_effect = { VALUE = oumma_arbitration_cost_neg }
 		add_character_modifier = { modifier = oumma_arbiter_modifier years = 10 }
 		oumma_v07_change_ulema_effect = { VALUE = 5 }
 		hidden_effect = {
-			save_scope_as = oumma_arbiter
-			situation:oumma_situation ?= {
-				every_situation_sub_region = {
-					limit = {
-						OR = {
-							situation_sub_region_has_county = scope:oumma_arbiter.capital_county
-							scope:oumma_arbiter = { oumma_is_patron_of_sub_region_trigger = { SUB_REGION = prev } }
-						}
-					}
-					trigger_sub_region_catalyst = oumma_catalyst_arbitration
-					change_variable = { name = oumma_stability add = 5 }
-					clamp_variable = { name = oumma_stability min = 0 max = 100 }
-				}
-			}
+			oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_arbitration }
+			oumma_front_bonus_effect = { D = soc VALUE = 10 }
 		}
 	}
 	option = { # Échec
@@ -1382,11 +1365,7 @@ def khutba():
 				limit = { oumma_l01_khutba_protector_current_trigger = yes }
 				custom_tooltip = %(ns)s.0001.tt_ulema_2
 				oumma_v07_change_ulema_effect = { VALUE = 2 }
-				if = {
-					limit = { oumma_l01_enabled_trigger = yes }
-					scope:oumma_khutba_protector ?= { add_prestige = 50 }
-				}
-				else = { global_var:oumma_v07_protector ?= { add_prestige = 50 } }
+				scope:oumma_khutba_protector ?= { add_prestige = 50 }
 			}
 		}
 		else_if = {
