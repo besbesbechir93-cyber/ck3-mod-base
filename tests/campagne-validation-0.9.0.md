@@ -7,7 +7,7 @@ Base vérifiée : `7d8b7219c` (réformes et Administration califale), Florin 1.2
 1. Fermer CK3 et le lanceur.
 2. Installer la révision à valider. `BUILD_INFO.txt`, dans le dossier du mod, doit indiquer son commit. `Sync_Oumma.cmd` installe `master` : il ne convient que si cette révision y est fusionnée.
 3. Playset avec ce mod seul, option de lancement `-debug_mode`.
-4. Mettre de côté `debug.log` et `error.log` après chaque partie : CK3 les efface au lancement suivant.
+4. Mettre de côté `debug.log` et `error.log` après chaque partie (les traces `OUMMA` sont dans les deux : elles passent par `error_log` depuis E-049) : CK3 les efface au lancement suivant.
 
 ## A. Clics à la main
 

@@ -49,8 +49,8 @@
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		oumma_l01_capture_request_effect = {
@@ -62,16 +62,16 @@
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {

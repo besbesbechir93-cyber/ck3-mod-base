@@ -47,7 +47,7 @@ oumma_act.0101 = {
 				save_scope_as = oumma_sulh_guest
 			}
 		}
-		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=sulh_verdict" debug_log_scopes = yes }
+		if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=sulh_verdict" debug_log_scopes = yes }
 	}
 	option = { # Personne à réconcilier
 		name = oumma_act.0101.a
@@ -149,7 +149,7 @@ oumma_act.0001 = {
 		scope:activity.activity_location ?= { save_scope_as = oumma_khutba_province }
 		global_var:oumma_main_caliph ?= { save_scope_as = oumma_khutba_caliph }
 		oumma_l01_save_main_caliph_protector_effect = yes
-		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=khutba_sermon" debug_log_scopes = yes }
+		if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=khutba_sermon" debug_log_scopes = yes }
 	}
 	option = {
 		name = oumma_act.0001.a
@@ -167,7 +167,7 @@ oumma_act.0001 = {
 			oumma_v07_change_ulema_effect = { VALUE = 5 }
 			global_var:oumma_main_caliph ?= {
 				if = {
-					limit = { this != root }
+					limit = { is_alive = yes this != root }
 					add_opinion = { target = root modifier = oumma_v08_heard_khutba_opinion }
 				}
 			}
@@ -218,7 +218,7 @@ oumma_act.0201 = {
 	theme = pilgrimage_destination
 	left_portrait = { character = root animation = admiration }
 	immediate = {
-		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=caravan_arafat" debug_log_scopes = yes }
+		if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=caravan_arafat" debug_log_scopes = yes }
 	}
 	option = { # Prier pour l'Oumma
 		name = oumma_act.0201.a

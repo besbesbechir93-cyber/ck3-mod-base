@@ -38,8 +38,8 @@ def buckets(lhs, steps, label, indent):
     out = []
     for n, s in enumerate(sorted(steps, reverse=True)):
         kw = "if" if n == 0 else "else_if"
-        out.append(f'{t}{kw} = {{ limit = {{ {lhs(s)} }} debug_log = "{label}={s}+" }}')
-    out.append(f'{t}else = {{ debug_log = "{label}=0" }}')
+        out.append(f'{t}{kw} = {{ limit = {{ {lhs(s)} }} error_log = "{label}={s}+" }}')
+    out.append(f'{t}else = {{ error_log = "{label}=0" }}')
     return "\n".join(out)
 
 
@@ -50,15 +50,15 @@ def front_block(key):
              "\t\t\t\tlimit = { has_variable = oumma_l03_order }"]
     for n, o in enumerate(ORDERS):
         kw = "if" if n == 0 else "else_if"
-        lines.append(f'\t\t\t\t{kw} = {{ limit = {{ var:oumma_l03_order = flag:{o} }} debug_log = "{lab}|order={o}" }}')
-    lines.append(f'\t\t\t\telse = {{ debug_log = "{lab}|order=FAIL_UNKNOWN" }}')
+        lines.append(f'\t\t\t\t{kw} = {{ limit = {{ var:oumma_l03_order = flag:{o} }} error_log = "{lab}|order={o}" }}')
+    lines.append(f'\t\t\t\telse = {{ error_log = "{lab}|order=FAIL_UNKNOWN" }}')
     lines.append("\t\t\t}")
     lines.append("\t\t\tif = {")
     lines.append("\t\t\t\tlimit = { has_variable = oumma_l04_state }")
     for n, c in enumerate(CIV):
         kw = "if" if n == 0 else "else_if"
-        lines.append(f'\t\t\t\t{kw} = {{ limit = {{ var:oumma_l04_state = flag:{c} }} debug_log = "{lab}|civ={c}" }}')
-    lines.append(f'\t\t\t\telse = {{ debug_log = "{lab}|civ=FAIL_UNKNOWN" }}')
+        lines.append(f'\t\t\t\t{kw} = {{ limit = {{ var:oumma_l04_state = flag:{c} }} error_log = "{lab}|civ={c}" }}')
+    lines.append(f'\t\t\t\telse = {{ error_log = "{lab}|civ=FAIL_UNKNOWN" }}')
     lines.append("\t\t\t}")
     lines.append("\t\t\tif = {")
     lines.append("\t\t\t\tlimit = { has_variable = oumma_l05_links }")
@@ -84,16 +84,16 @@ def main():
          "\t\texists = situation:oumma_situation",
          "\t}",
          "\timmediate = {",
-         f'\t\tdebug_log = "OUMMA|v={VERSION}|event=L06_YEAR"',
-         "\t\tdebug_log_date = yes",
+         f'\t\terror_log = "OUMMA|v={VERSION}|event=L06_YEAR"',
+         "\t\toumma_log_date_effect = yes",
          "\t\tif = {",
          "\t\t\tlimit = { oumma_l02_political_dar_trigger = yes }",
-         f'\t\t\tdebug_log = "{P}|dar=yes"',
+         f'\t\t\terror_log = "{P}|dar=yes"',
          "\t\t\ttitle:h_dar_al_islam.holder = {",
          buckets(lambda s: f"oumma_l02_member_count >= {s}", [1, 3, 5, 10], f"{P}|dar_members", 4),
          "\t\t\t}",
          "\t\t}",
-         f'\t\telse = {{ debug_log = "{P}|dar=no" }}',
+         f'\t\telse = {{ error_log = "{P}|dar=no" }}',
          buckets(lambda s: f"any_in_global_list = {{ variable = oumma_l01_titles count >= {s} }}",
                  [1, 3, 5, 10, 20], f"{P}|signers", 2)]
     # Accords vivants par nature, lus sur les titres du registre (variables canon, voir oumma_l01_agreement_effects).

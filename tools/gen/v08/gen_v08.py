@@ -41,7 +41,7 @@ def put(rel, text):
 
 
 def log(event):
-    return ('if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=%s|event=%s" debug_log_scopes = yes }'
+    return ('if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=%s|event=%s" debug_log_scopes = yes }'
             % (V, event))
 
 
@@ -1371,7 +1371,7 @@ def khutba():
 			oumma_v07_change_ulema_effect = { VALUE = 5 }
 			global_var:oumma_main_caliph ?= {
 				if = {
-					limit = { this != root }
+					limit = { is_alive = yes this != root }
 					add_opinion = { target = root modifier = oumma_v08_heard_khutba_opinion }
 				}
 			}

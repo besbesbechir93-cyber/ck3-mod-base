@@ -28,28 +28,28 @@ oumma_caliphal_localities_open_consultation_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_consultation_opened"
+		error_log = "OUMMA|v=0.9.0|event=caliphal_localities_consultation_opened"
 		if = {
 			limit = { oumma_caliphal_can_seek_investiture_trigger = yes }
-			debug_log = "OUMMA|v=0.9.0|event=caliphal_investiture_consultation_opened"
+			error_log = "OUMMA|v=0.9.0|event=caliphal_investiture_consultation_opened"
 		}
 		else_if = {
 			limit = { oumma_caliphal_can_ratify_constitution_trigger = yes }
-			debug_log = "OUMMA|v=0.9.0|event=caliphal_constitution_consultation_opened"
+			error_log = "OUMMA|v=0.9.0|event=caliphal_constitution_consultation_opened"
 		}
 		else_if = {
 			limit = { oumma_caliphal_justice_can_be_ratified_trigger = yes }
-			debug_log = "OUMMA|v=0.9.0|event=caliphal_justice_consultation_opened"
+			error_log = "OUMMA|v=0.9.0|event=caliphal_justice_consultation_opened"
 		}
 		else_if = {
 			limit = { oumma_caliphal_separation_can_be_ratified_trigger = yes }
-			debug_log = "OUMMA|v=0.9.0|event=caliphal_separation_consultation_opened"
+			error_log = "OUMMA|v=0.9.0|event=caliphal_separation_consultation_opened"
 		}
 		else_if = {
 			limit = { oumma_caliphal_localities_pilot_can_be_ratified_trigger = yes }
-			debug_log = "OUMMA|v=0.9.0|event=caliphal_localities_pilot_review_opened"
+			error_log = "OUMMA|v=0.9.0|event=caliphal_localities_pilot_review_opened"
 		}
-		debug_log_date = yes
+		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
 }

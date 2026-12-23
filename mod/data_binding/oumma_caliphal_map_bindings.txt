@@ -1,6 +1,6 @@
 ﻿macro = {
 	definition = "OummaMapAtlasOpen"
-	replace_with = "GetVariableSystem.Exists('oumma_dar_atlas')"
+	replace_with = "And(GetVariableSystem.Exists('oumma_dar_atlas'), GetTitleByKey('h_dar_al_islam').HasHolder)"
 }
 
 macro = {

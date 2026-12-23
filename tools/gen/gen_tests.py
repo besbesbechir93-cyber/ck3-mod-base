@@ -51,18 +51,18 @@ def main():
 	scope = none
 	trigger = {{ oumma_test_log_on_trigger = yes }}
 	immediate = {{
-		debug_log = "OUMMA|v={V}|event=RUN_START"
-		debug_log_date = yes
-		if = {{ limit = {{ exists = situation:oumma_situation }} debug_log = "OUMMA|v={V}|check=situation_started|status=PASS" }}
-		else_if = {{ limit = {{ has_game_rule = oumma_situation_off }} debug_log = "OUMMA|v={V}|check=situation_started|status=SKIP_RULE_OFF" }}
-		else = {{ debug_log = "OUMMA|v={V}|check=situation_started|status=FAIL" }}
+		error_log = "OUMMA|v={V}|event=RUN_START"
+		oumma_log_date_effect = yes
+		if = {{ limit = {{ exists = situation:oumma_situation }} error_log = "OUMMA|v={V}|check=situation_started|status=PASS" }}
+		else_if = {{ limit = {{ has_game_rule = oumma_situation_off }} error_log = "OUMMA|v={V}|check=situation_started|status=SKIP_RULE_OFF" }}
+		else = {{ error_log = "OUMMA|v={V}|check=situation_started|status=FAIL" }}
 		if = {{
 			limit = {{ has_global_variable = oumma_struggles_merged }}
 			if = {{
 				limit = {{ OR = {{ exists = struggle:iberian_struggle exists = struggle:persian_struggle }} }}
-				debug_log = "OUMMA|v={V}|check=struggles_stopped|status=FAIL"
+				error_log = "OUMMA|v={V}|check=struggles_stopped|status=FAIL"
 			}}
-			else = {{ debug_log = "OUMMA|v={V}|check=struggles_stopped|status=PASS" }}
+			else = {{ error_log = "OUMMA|v={V}|check=struggles_stopped|status=PASS" }}
 		}}
 """)
     for f in FRONTS:
@@ -85,8 +85,8 @@ def main():
 		exists = situation:oumma_situation
 	}}
 	immediate = {{
-		debug_log = "OUMMA|v={V}|event=YEAR"
-		debug_log_date = yes
+		error_log = "OUMMA|v={V}|event=YEAR"
+		oumma_log_date_effect = yes
 """)
     for f in FRONTS:
         e.append("\t\tif = {\n\t\t\tlimit = { has_global_variable = oumma_awake_%s }\n" % f)
@@ -143,13 +143,13 @@ def main():
     ]:
         e.append(f"""		if = {{
 			limit = {{ any_ruler = {{ count >= 10 {cond} }} }}
-			debug_log = "OUMMA|v={V}|{key}=10+"
+			error_log = "OUMMA|v={V}|{key}=10+"
 		}}
 		else_if = {{
 			limit = {{ any_ruler = {{ count >= 1 {cond} }} }}
-			debug_log = "OUMMA|v={V}|{key}=1+"
+			error_log = "OUMMA|v={V}|{key}=1+"
 		}}
-		else = {{ debug_log = "OUMMA|v={V}|{key}=0" }}
+		else = {{ error_log = "OUMMA|v={V}|{key}=0" }}
 """)
     e.append("\t}\n}\n\n")
 

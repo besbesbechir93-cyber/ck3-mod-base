@@ -11,1259 +11,1259 @@ oumma_l06.0001 = {
 		exists = situation:oumma_situation
 	}
 	immediate = {
-		debug_log = "OUMMA|v=0.9.0|event=L06_YEAR"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.9.0|event=L06_YEAR"
+		oumma_log_date_effect = yes
 		if = {
 			limit = { oumma_l02_political_dar_trigger = yes }
-			debug_log = "OUMMA|v=0.9.0|l06|dar=yes"
+			error_log = "OUMMA|v=0.9.0|l06|dar=yes"
 			title:h_dar_al_islam.holder = {
-				if = { limit = { oumma_l02_member_count >= 10 } debug_log = "OUMMA|v=0.9.0|l06|dar_members=10+" }
-				else_if = { limit = { oumma_l02_member_count >= 5 } debug_log = "OUMMA|v=0.9.0|l06|dar_members=5+" }
-				else_if = { limit = { oumma_l02_member_count >= 3 } debug_log = "OUMMA|v=0.9.0|l06|dar_members=3+" }
-				else_if = { limit = { oumma_l02_member_count >= 1 } debug_log = "OUMMA|v=0.9.0|l06|dar_members=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|dar_members=0" }
+				if = { limit = { oumma_l02_member_count >= 10 } error_log = "OUMMA|v=0.9.0|l06|dar_members=10+" }
+				else_if = { limit = { oumma_l02_member_count >= 5 } error_log = "OUMMA|v=0.9.0|l06|dar_members=5+" }
+				else_if = { limit = { oumma_l02_member_count >= 3 } error_log = "OUMMA|v=0.9.0|l06|dar_members=3+" }
+				else_if = { limit = { oumma_l02_member_count >= 1 } error_log = "OUMMA|v=0.9.0|l06|dar_members=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|dar_members=0" }
 			}
 		}
-		else = { debug_log = "OUMMA|v=0.9.0|l06|dar=no" }
-		if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 20 } } debug_log = "OUMMA|v=0.9.0|l06|signers=20+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 10 } } debug_log = "OUMMA|v=0.9.0|l06|signers=10+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 5 } } debug_log = "OUMMA|v=0.9.0|l06|signers=5+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 3 } } debug_log = "OUMMA|v=0.9.0|l06|signers=3+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 1 } } debug_log = "OUMMA|v=0.9.0|l06|signers=1+" }
-		else = { debug_log = "OUMMA|v=0.9.0|l06|signers=0" }
-		if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 10 oumma_l01_recognition_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=recognition|titles=10+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 5 oumma_l01_recognition_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=recognition|titles=5+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 3 oumma_l01_recognition_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=recognition|titles=3+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 1 oumma_l01_recognition_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=recognition|titles=1+" }
-		else = { debug_log = "OUMMA|v=0.9.0|l06|kind=recognition|titles=0" }
-		if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 10 oumma_l01_protection_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=protection|titles=10+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 5 oumma_l01_protection_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=protection|titles=5+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 3 oumma_l01_protection_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=protection|titles=3+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 1 oumma_l01_protection_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=protection|titles=1+" }
-		else = { debug_log = "OUMMA|v=0.9.0|l06|kind=protection|titles=0" }
-		if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 10 oumma_l01_support_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=support|titles=10+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 5 oumma_l01_support_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=support|titles=5+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 3 oumma_l01_support_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=support|titles=3+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 1 oumma_l01_support_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=support|titles=1+" }
-		else = { debug_log = "OUMMA|v=0.9.0|l06|kind=support|titles=0" }
-		if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 10 oumma_l02_member_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=dar_member|titles=10+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 5 oumma_l02_member_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=dar_member|titles=5+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 3 oumma_l02_member_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=dar_member|titles=3+" }
-		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 1 oumma_l02_member_active_trigger = yes } } debug_log = "OUMMA|v=0.9.0|l06|kind=dar_member|titles=1+" }
-		else = { debug_log = "OUMMA|v=0.9.0|l06|kind=dar_member|titles=0" }
+		else = { error_log = "OUMMA|v=0.9.0|l06|dar=no" }
+		if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 20 } } error_log = "OUMMA|v=0.9.0|l06|signers=20+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 10 } } error_log = "OUMMA|v=0.9.0|l06|signers=10+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 5 } } error_log = "OUMMA|v=0.9.0|l06|signers=5+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 3 } } error_log = "OUMMA|v=0.9.0|l06|signers=3+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 1 } } error_log = "OUMMA|v=0.9.0|l06|signers=1+" }
+		else = { error_log = "OUMMA|v=0.9.0|l06|signers=0" }
+		if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 10 oumma_l01_recognition_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=recognition|titles=10+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 5 oumma_l01_recognition_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=recognition|titles=5+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 3 oumma_l01_recognition_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=recognition|titles=3+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 1 oumma_l01_recognition_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=recognition|titles=1+" }
+		else = { error_log = "OUMMA|v=0.9.0|l06|kind=recognition|titles=0" }
+		if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 10 oumma_l01_protection_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=protection|titles=10+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 5 oumma_l01_protection_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=protection|titles=5+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 3 oumma_l01_protection_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=protection|titles=3+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 1 oumma_l01_protection_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=protection|titles=1+" }
+		else = { error_log = "OUMMA|v=0.9.0|l06|kind=protection|titles=0" }
+		if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 10 oumma_l01_support_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=support|titles=10+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 5 oumma_l01_support_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=support|titles=5+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 3 oumma_l01_support_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=support|titles=3+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 1 oumma_l01_support_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=support|titles=1+" }
+		else = { error_log = "OUMMA|v=0.9.0|l06|kind=support|titles=0" }
+		if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 10 oumma_l02_member_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=dar_member|titles=10+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 5 oumma_l02_member_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=dar_member|titles=5+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 3 oumma_l02_member_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=dar_member|titles=3+" }
+		else_if = { limit = { any_in_global_list = { variable = oumma_l01_titles count >= 1 oumma_l02_member_active_trigger = yes } } error_log = "OUMMA|v=0.9.0|l06|kind=dar_member|titles=1+" }
+		else = { error_log = "OUMMA|v=0.9.0|l06|kind=dar_member|titles=0" }
 		situation:oumma_situation.situation_sub_region:oumma_front_iberia ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=iberia|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=iberia|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=iberia|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=iberia|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=iberia|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=iberia|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=iberia|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=iberia|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=iberia|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=iberia|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=iberia|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=iberia|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=iberia|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=iberia|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_maghreb ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=maghreb|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=maghreb|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=maghreb|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=maghreb|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=maghreb|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_levant ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=levant|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=levant|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=levant|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=levant|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=levant|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=levant|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=levant|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=levant|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=levant|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=levant|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=levant|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=levant|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=levant|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=levant|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=levant|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=levant|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=levant|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=levant|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=levant|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=levant|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=levant|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=levant|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=levant|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=levant|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=levant|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=levant|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=levant|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=levant|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=levant|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=levant|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=levant|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=levant|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_anatolia ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=anatolia|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=anatolia|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=anatolia|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=anatolia|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=anatolia|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_iraq ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=iraq|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=iraq|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=iraq|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=iraq|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=iraq|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=iraq|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=iraq|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=iraq|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=iraq|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=iraq|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=iraq|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=iraq|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=iraq|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=iraq|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_iran ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=iran|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=iran|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=iran|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=iran|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=iran|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=iran|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=iran|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=iran|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=iran|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=iran|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=iran|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=iran|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=iran|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=iran|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=iran|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=iran|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=iran|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=iran|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=iran|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=iran|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=iran|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=iran|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=iran|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=iran|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=iran|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=iran|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=iran|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=iran|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=iran|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=iran|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=iran|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=iran|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_transoxiana ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=transoxiana|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=transoxiana|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_balkans ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=balkans|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=balkans|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=balkans|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=balkans|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=balkans|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=balkans|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=balkans|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=balkans|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=balkans|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=balkans|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=balkans|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=balkans|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=balkans|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=balkans|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_britannia ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=britannia|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=britannia|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=britannia|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=britannia|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=britannia|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=britannia|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=britannia|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=britannia|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=britannia|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=britannia|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=britannia|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=britannia|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=britannia|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=britannia|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_germany ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=germany|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=germany|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=germany|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=germany|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=germany|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=germany|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=germany|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=germany|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=germany|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=germany|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=germany|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=germany|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=germany|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=germany|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=germany|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=germany|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=germany|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=germany|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=germany|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=germany|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=germany|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=germany|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=germany|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=germany|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=germany|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=germany|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=germany|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=germany|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=germany|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=germany|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=germany|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=germany|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_italy ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=italy|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=italy|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=italy|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=italy|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=italy|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=italy|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=italy|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=italy|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=italy|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=italy|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=italy|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=italy|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=italy|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=italy|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=italy|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=italy|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=italy|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=italy|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=italy|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=italy|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=italy|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=italy|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=italy|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=italy|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=italy|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=italy|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=italy|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=italy|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=italy|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=italy|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=italy|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=italy|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_scandinavia ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=scandinavia|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=scandinavia|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_wendish_empire ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=wendish_empire|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_west_slavia ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=west_slavia|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=west_slavia|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_russia ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=russia|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=russia|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=russia|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=russia|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=russia|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=russia|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=russia|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=russia|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=russia|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=russia|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=russia|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=russia|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=russia|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=russia|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=russia|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=russia|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=russia|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=russia|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=russia|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=russia|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=russia|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=russia|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=russia|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=russia|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=russia|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=russia|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=russia|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=russia|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=russia|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=russia|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=russia|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=russia|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_caspian_pontic_steppe ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=caspian_pontic_steppe|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_volga_ural ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=volga_ural|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=volga_ural|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_siberia ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=siberia|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=siberia|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=siberia|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=siberia|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=siberia|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=siberia|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=siberia|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=siberia|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=siberia|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=siberia|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=siberia|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=siberia|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=siberia|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=siberia|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_mongolia ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=mongolia|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=mongolia|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=mongolia|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=mongolia|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=mongolia|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_tartaria ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=tartaria|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=tartaria|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=tartaria|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=tartaria|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=tartaria|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_carpathia ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=carpathia|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=carpathia|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=carpathia|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=carpathia|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=carpathia|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_france ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=france|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=france|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=france|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=france|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=france|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=france|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=france|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=france|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=france|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=france|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=france|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=france|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=france|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=france|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=france|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=france|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=france|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=france|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=france|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=france|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=france|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=france|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=france|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=france|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=france|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=france|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=france|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=france|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=france|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=france|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=france|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=france|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_abyssinia ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=abyssinia|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=abyssinia|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_azania ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=azania|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=azania|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=azania|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=azania|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=azania|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=azania|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=azania|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=azania|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=azania|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=azania|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=azania|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=azania|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=azania|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=azania|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=azania|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=azania|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=azania|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=azania|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=azania|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=azania|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=azania|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=azania|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=azania|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=azania|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=azania|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=azania|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=azania|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=azania|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=azania|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=azania|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=azania|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=azania|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_kanem_bornu ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=kanem_bornu|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_mali ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=mali|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=mali|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=mali|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=mali|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=mali|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=mali|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=mali|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=mali|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=mali|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=mali|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=mali|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=mali|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=mali|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=mali|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=mali|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=mali|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=mali|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=mali|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=mali|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=mali|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=mali|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=mali|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=mali|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=mali|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=mali|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=mali|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=mali|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=mali|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=mali|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=mali|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=mali|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=mali|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_guinea ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=guinea|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=guinea|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=guinea|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=guinea|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=guinea|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=guinea|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=guinea|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=guinea|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=guinea|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=guinea|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=guinea|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=guinea|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=guinea|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=guinea|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_rajastan ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=rajastan|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=rajastan|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=rajastan|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=rajastan|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=rajastan|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_bengal ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=bengal|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=bengal|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=bengal|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=bengal|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=bengal|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=bengal|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=bengal|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=bengal|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=bengal|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=bengal|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=bengal|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=bengal|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=bengal|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=bengal|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_deccan ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=deccan|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=deccan|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=deccan|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=deccan|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=deccan|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=deccan|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=deccan|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=deccan|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=deccan|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=deccan|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=deccan|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=deccan|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=deccan|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=deccan|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_tibet ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=tibet|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=tibet|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=tibet|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=tibet|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=tibet|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=tibet|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=tibet|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=tibet|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=tibet|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=tibet|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=tibet|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=tibet|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=tibet|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=tibet|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_andong ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=andong|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=andong|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=andong|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=andong|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=andong|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=andong|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=andong|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=andong|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=andong|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=andong|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=andong|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=andong|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=andong|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=andong|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=andong|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=andong|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=andong|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=andong|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=andong|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=andong|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=andong|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=andong|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=andong|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=andong|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=andong|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=andong|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=andong|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=andong|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=andong|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=andong|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=andong|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=andong|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_amur ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=amur|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=amur|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=amur|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=amur|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=amur|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=amur|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=amur|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=amur|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=amur|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=amur|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=amur|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=amur|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=amur|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=amur|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=amur|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=amur|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=amur|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=amur|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=amur|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=amur|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=amur|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=amur|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=amur|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=amur|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=amur|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=amur|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=amur|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=amur|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=amur|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=amur|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=amur|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=amur|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_srivijaya ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=srivijaya|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=srivijaya|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_japan ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=japan|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=japan|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=japan|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=japan|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=japan|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=japan|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=japan|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=japan|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=japan|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=japan|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=japan|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=japan|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=japan|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=japan|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=japan|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=japan|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=japan|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=japan|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=japan|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=japan|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=japan|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=japan|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=japan|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=japan|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=japan|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=japan|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=japan|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=japan|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=japan|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=japan|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=japan|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=japan|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_zhongyuan ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=zhongyuan|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_yongliang ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=yongliang|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=yongliang|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=yongliang|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=yongliang|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=yongliang|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_jingyang ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=jingyang|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=jingyang|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=jingyang|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=jingyang|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=jingyang|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_liangyi ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=liangyi|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=liangyi|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=liangyi|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=liangyi|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=liangyi|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_lingnan ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=lingnan|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=lingnan|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=lingnan|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=lingnan|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=lingnan|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_suvarnabhumi ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=suvarnabhumi|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_brunei ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=brunei|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=brunei|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=brunei|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=brunei|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=brunei|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=brunei|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=brunei|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=brunei|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=brunei|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=brunei|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=brunei|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=brunei|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=brunei|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=brunei|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_kambuja ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=kambuja|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=kambuja|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=kambuja|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=kambuja|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=kambuja|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_goryeo ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=goryeo|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=goryeo|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=goryeo|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=goryeo|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=goryeo|links=0" }
 			}
 		}
 		situation:oumma_situation.situation_sub_region:oumma_front_nusantara ?= {
 			if = {
 				limit = { has_variable = oumma_l03_order }
-				if = { limit = { var:oumma_l03_order = flag:caliphal } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|order=caliphal" }
-				else_if = { limit = { var:oumma_l03_order = flag:sultanal } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|order=sultanal" }
-				else_if = { limit = { var:oumma_l03_order = flag:emiral } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|order=emiral" }
-				else_if = { limit = { var:oumma_l03_order = flag:mixed } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|order=mixed" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|order=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l03_order = flag:caliphal } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|order=caliphal" }
+				else_if = { limit = { var:oumma_l03_order = flag:sultanal } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|order=sultanal" }
+				else_if = { limit = { var:oumma_l03_order = flag:emiral } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|order=emiral" }
+				else_if = { limit = { var:oumma_l03_order = flag:mixed } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|order=mixed" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=nusantara|order=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l04_state }
-				if = { limit = { var:oumma_l04_state = flag:expansion } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=expansion" }
-				else_if = { limit = { var:oumma_l04_state = flag:apogee } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=apogee" }
-				else_if = { limit = { var:oumma_l04_state = flag:decline } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=decline" }
-				else_if = { limit = { var:oumma_l04_state = flag:crisis } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=crisis" }
-				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=reconstruction" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=FAIL_UNKNOWN" }
+				if = { limit = { var:oumma_l04_state = flag:expansion } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=expansion" }
+				else_if = { limit = { var:oumma_l04_state = flag:apogee } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=apogee" }
+				else_if = { limit = { var:oumma_l04_state = flag:decline } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=decline" }
+				else_if = { limit = { var:oumma_l04_state = flag:crisis } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=crisis" }
+				else_if = { limit = { var:oumma_l04_state = flag:reconstruction } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=reconstruction" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=nusantara|civ=FAIL_UNKNOWN" }
 			}
 			if = {
 				limit = { has_variable = oumma_l05_links }
-				if = { limit = { var:oumma_l05_links >= 10 } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|links=10+" }
-				else_if = { limit = { var:oumma_l05_links >= 6 } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|links=6+" }
-				else_if = { limit = { var:oumma_l05_links >= 3 } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|links=3+" }
-				else_if = { limit = { var:oumma_l05_links >= 1 } debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|links=1+" }
-				else = { debug_log = "OUMMA|v=0.9.0|l06|front=nusantara|links=0" }
+				if = { limit = { var:oumma_l05_links >= 10 } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|links=10+" }
+				else_if = { limit = { var:oumma_l05_links >= 6 } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|links=6+" }
+				else_if = { limit = { var:oumma_l05_links >= 3 } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|links=3+" }
+				else_if = { limit = { var:oumma_l05_links >= 1 } error_log = "OUMMA|v=0.9.0|l06|front=nusantara|links=1+" }
+				else = { error_log = "OUMMA|v=0.9.0|l06|front=nusantara|links=0" }
 			}
 		}
 	}

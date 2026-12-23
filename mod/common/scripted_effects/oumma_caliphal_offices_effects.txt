@@ -194,14 +194,14 @@ oumma_caliphal_grant_office_effect = {
 				if = {
 					limit = { oumma_test_log_on_trigger = yes }
 					oumma_trace_$TRACE$_effect = yes
-					debug_log_date = yes
+					oumma_log_date_effect = yes
 					debug_log_scopes = yes
 				}
 			}
 			else_if = {
 				limit = { oumma_test_log_on_trigger = yes }
-				debug_log = "OUMMA|v=0.9.0|event=caliphal_appointment_failed"
-				debug_log_date = yes
+				error_log = "OUMMA|v=0.9.0|event=caliphal_appointment_failed"
+				oumma_log_date_effect = yes
 				debug_log_scopes = yes
 			}
 		}

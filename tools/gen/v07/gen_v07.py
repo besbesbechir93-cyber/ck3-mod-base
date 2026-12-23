@@ -32,7 +32,7 @@ def put(rel, text):
 
 
 def log(event):
-    return ('if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=%s|event=%s" debug_log_scopes = yes }'
+    return ('if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=%s|event=%s" debug_log_scopes = yes }'
             % (V, event))
 
 
@@ -263,7 +263,7 @@ oumma_v07_change_legitimacy_effect = {
 	if = {
 		limit = {
 			has_global_variable = oumma_main_caliph
-			global_var:oumma_main_caliph ?= { has_variable = oumma_caliph_legitimacy }
+			global_var:oumma_main_caliph ?= { is_alive = yes has_variable = oumma_caliph_legitimacy }
 		}
 		global_var:oumma_main_caliph = {
 			change_variable = { name = oumma_caliph_legitimacy add = $VALUE$ }
@@ -2228,8 +2228,8 @@ oumma_v07_change_allegiance_interaction = {
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
@@ -2237,8 +2237,8 @@ oumma_v07_change_allegiance_interaction = {
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
@@ -2268,8 +2268,8 @@ oumma_v07_change_allegiance_interaction = {
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		scope:recipient = {

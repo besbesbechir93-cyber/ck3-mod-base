@@ -19,8 +19,8 @@ oumma_caliphal_ratify_justice_effect = {
 	oumma_caliphal_fill_realm_justice_effect = yes
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=caliphal_justice_ratified"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.9.0|event=caliphal_justice_ratified"
+		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
 }
@@ -89,7 +89,7 @@ oumma_caliphal_record_justice_case_effect = {
 			oumma_test_log_on_trigger = yes
 		}
 		oumma_trace_$TRACE$_effect = yes
-		debug_log_date = yes
+		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
 }

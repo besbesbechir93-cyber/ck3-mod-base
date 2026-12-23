@@ -281,7 +281,7 @@ oumma_l04_front_state_effect = {
 		oumma_l04_set_state_flag_effect = yes
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
-			debug_log = "OUMMA|l04|event=civ_state_change"
+			error_log = "OUMMA|l04|event=civ_state_change"
 			debug_log_scopes = yes
 		}
 	}
@@ -507,7 +507,7 @@ oumma_l04_front_consequences_effect = {
 		}
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
-			debug_log = "OUMMA|l04|event=risk_adm_corruption"
+			error_log = "OUMMA|l04|event=risk_adm_corruption"
 			debug_log_scopes = yes
 		}
 	}

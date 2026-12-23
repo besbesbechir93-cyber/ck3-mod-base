@@ -58,9 +58,9 @@ oumma_qa_timeline.0001 = {
 					convert_to_administrative_from_feudalism_game_start_effect = yes
 					if = {
 						limit = { oumma_caliphal_has_administrative_family_trigger = yes }
-						debug_log = "OUMMA_QA|timeline=administrative|status=OK"
+						error_log = "OUMMA_QA|timeline=administrative|status=OK"
 					}
-					else = { debug_log = "OUMMA_QA|timeline=administrative|status=KO" }
+					else = { error_log = "OUMMA_QA|timeline=administrative|status=KO" }
 				}
 				# Les officiers titrés deviennent vassaux directs : relever un dépassement de la limite.
 				if = {
@@ -68,11 +68,11 @@ oumma_qa_timeline.0001 = {
 						global_var:oumma_qa_timeline_year > 10
 						vassal_limit_available < 0
 					}
-					debug_log = "OUMMA_QA|vassal_limit=exceeded"
+					error_log = "OUMMA_QA|vassal_limit=exceeded"
 				}
 				if = {
 					limit = { global_var:oumma_qa_timeline_year = 48 }
-					debug_log = "OUMMA_QA|timeline=succession|status=OK"
+					error_log = "OUMMA_QA|timeline=succession|status=OK"
 					death = { death_reason = death_natural_causes }
 				}
 			}
@@ -92,9 +92,9 @@ oumma_qa_timeline.0001 = {
 			title:h_dar_al_islam.holder = { destroy_title = title:h_dar_al_islam }
 			if = {
 				limit = { NOT = { exists = title:h_dar_al_islam.holder } }
-				debug_log = "OUMMA_QA|timeline=destruction|status=OK"
+				error_log = "OUMMA_QA|timeline=destruction|status=OK"
 			}
-			else = { debug_log = "OUMMA_QA|timeline=destruction|status=KO" }
+			else = { error_log = "OUMMA_QA|timeline=destruction|status=KO" }
 		}
 	}
 }

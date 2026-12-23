@@ -25,6 +25,7 @@ FRONTS = [f["key"] for f in _TABLE if f["core"]]
 ALL_FRONTS = [f["key"] for f in _TABLE]
 PHASES = ["caliphate", "coexistence", "fragmentation", "sultans", "crisis", "renewal"]
 LINE = re.compile(r"OUMMA\|v=([\d.]+)\|(.*)$")
+ERROR_DATE = re.compile(r"OUMMA_DATE\|year=(\d+)")  # traces par error_log (E-049)
 DATE = re.compile(r"\b(\d{3,4})\.(\d{1,2})\.(\d{1,2})\b")
 
 # Cibles (plan, EQU-01)
@@ -80,10 +81,11 @@ def parse(path):
                 continue
             m = LINE.search(raw.rstrip("\n"))
             if not m:
-                # Ligne de date écrite par debug_log_date juste après un événement.
-                d = DATE.search(raw)
-                if d and last_event in ("YEAR", "RUN_START", "L06_YEAR") and cur is not None:
-                    y = int(d.group(1))
+                # Ligne de date écrite par oumma_log_date_effect (ou debug_log_date, anciens journaux) juste après un événement.
+                e = ERROR_DATE.search(raw)
+                d = None if e else DATE.search(raw)
+                if (e or d) and last_event in ("YEAR", "RUN_START", "L06_YEAR") and cur is not None:
+                    y = int((e or d).group(1))
                     if last_event == "YEAR" and cur["years"]:
                         cur["years"][-1]["date"] = y
                     elif last_event == "L06_YEAR" and cur["l06"]:
