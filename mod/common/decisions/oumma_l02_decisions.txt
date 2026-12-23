@@ -18,7 +18,14 @@ oumma_l02_found_dar_decision = {
 		OR = {
 			custom_tooltip = {
 				text = oumma_dar_found_diplomatic
-				oumma_dar_diplomatic_foundation_trigger = yes
+				OR = {
+					oumma_dar_diplomatic_foundation_trigger = yes
+					AND = {
+						oumma_qa_prepared_dar_trigger = yes
+						primary_title ?= { oumma_l01_project_active_trigger = yes }
+						oumma_l01_project_support_value >= oumma_l02_supporters_needed
+					}
+				}
 			}
 			custom_tooltip = {
 				text = oumma_dar_found_religious
@@ -27,11 +34,6 @@ oumma_l02_found_dar_decision = {
 			custom_tooltip = {
 				text = oumma_dar_found_territorial
 				oumma_dar_territorial_foundation_trigger = yes
-			}
-			AND = {
-				oumma_qa_prepared_dar_trigger = yes
-				primary_title ?= { oumma_l01_project_active_trigger = yes }
-				oumma_l01_project_support_value >= oumma_l02_supporters_needed
 			}
 		}
 		custom_tooltip = {

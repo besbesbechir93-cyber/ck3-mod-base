@@ -100,11 +100,17 @@ oumma_qa_prepare_dissolution_decision = {
 		oumma_l02_hegemon_trigger = yes
 	}
 	is_valid = {
-		oumma_l02_member_count < oumma_l02_members_minimum
-		title:h_dar_al_islam = {
-			NOR = {
-				has_variable = oumma_dar_realm_established
-				has_variable = oumma_dar_succession_grace
+		custom_tooltip = {
+			text = oumma_qa_dissolution_members_tt
+			oumma_l02_member_count < oumma_l02_members_minimum
+		}
+		custom_tooltip = {
+			text = oumma_qa_dissolution_realm_tt
+			title:h_dar_al_islam = {
+				NOR = {
+					has_variable = oumma_dar_realm_established
+					has_variable = oumma_dar_succession_grace
+				}
 			}
 		}
 	}
@@ -135,9 +141,12 @@ oumma_qa_destroy_dar_decision = {
 	is_valid = {
 		oumma_l01_signing_trigger = yes
 		is_at_war = no
-		any_held_title = {
-			this != title:h_dar_al_islam
-			tier >= tier_empire
+		custom_tooltip = {
+			text = oumma_qa_destruction_empire_tt
+			any_held_title = {
+				this != title:h_dar_al_islam
+				tier >= tier_empire
+			}
 		}
 	}
 	effect = {
