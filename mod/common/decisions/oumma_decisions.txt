@@ -389,7 +389,7 @@ oumma_found_waqf_decision = {
 		change_variable = { name = oumma_waqf_count add = 1 }
 		add_piety = 75
 		if = { # 0.6.3
-			limit = { var:oumma_waqf_count >= 3 NOT = { has_trait = oumma_waqf_patron } }
+			limit = { has_variable = oumma_waqf_count var:oumma_waqf_count >= 3 NOT = { has_trait = oumma_waqf_patron } }
 			add_trait = oumma_waqf_patron
 		}
 		hidden_effect = {
