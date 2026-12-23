@@ -289,7 +289,7 @@ def _members_window():
 				layoutpolicy_horizontal = expanding
 				margin = {{ 15 8 }}
 				expand = {{}}
-				text_single = {{ text = "[GetDataModelSize( {lst} )] $OUMMA_V08_MEMBERS_CHARS$" default_format = "#weak" }}
+				text_single = {{ raw_text = "[GetDataModelSize( {lst} )] [Localize('OUMMA_V08_MEMBERS_CHARS')]" default_format = "#weak" }}
 			}}
 		}}''')
     return '''	# 0.8.5 : fenêtre des membres d'un mouvement, façon « Mouvements politiques » du cycle dynastique

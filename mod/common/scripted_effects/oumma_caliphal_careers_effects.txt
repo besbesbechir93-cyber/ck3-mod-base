@@ -120,8 +120,8 @@ oumma_caliphal_announce_mission_effect = {
 	}
 	if = {
 		limit = { has_variable = oumma_mission_type oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.1|event=caliphal_mission_given"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=caliphal_mission_given"
+		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
 }
@@ -164,8 +164,8 @@ oumma_caliphal_resolve_mission_effect = {
 		}
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
-			debug_log = "OUMMA|v=0.9.1|event=caliphal_mission_succeeded"
-			debug_log_date = yes
+			error_log = "OUMMA|v=0.10.0|event=caliphal_mission_succeeded"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
@@ -180,20 +180,18 @@ oumma_caliphal_resolve_mission_effect = {
 		}
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
-			debug_log = "OUMMA|v=0.9.1|event=caliphal_mission_failed"
-			debug_log_date = yes
+			error_log = "OUMMA|v=0.10.0|event=caliphal_mission_failed"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
 	oumma_caliphal_clear_mission_effect = yes
 }
 
-# Character scope: the officer. The new seat is granted first, so the officer
-# never drops out of the Dar's service between the two titles.
+# Character scope: the officer. The grant itself makes them leave the lower seats.
 oumma_caliphal_promote_effect = {
 	save_temporary_scope_as = oumma_promoted_officer
 	$AREA$ = {
-		save_temporary_scope_as = oumma_promotion_area
 		oumma_caliphal_open_office_effect = { OFFICE = $OFFICE$ }
 		oumma_caliphal_grant_office_effect = {
 			OFFICE = $OFFICE$
@@ -203,53 +201,36 @@ oumma_caliphal_promote_effect = {
 			TRACE = $TRACE$
 		}
 	}
+}
+
+# Character scope: whoever has just taken a seat, by grant, council or succession.
+# The new seat comes first, so the officer never drops out of the service. The
+# lower ones return to the hegemon, who fills them like any vacancy.
+oumma_caliphal_leave_lower_seats_effect = {
 	if = {
-		limit = { scope:oumma_promotion_area.var:oumma_caliphal_$OFFICE$_title.holder ?= { this = scope:oumma_promoted_officer } }
+		limit = { oumma_caliphal_has_lower_seat_trigger = yes }
+		save_temporary_scope_as = oumma_promoted_officer
 		every_held_title = {
-			limit = {
-				has_variable = oumma_caliphal_territory
-				var:oumma_caliphal_territory != scope:oumma_promotion_area
-			}
-			oumma_caliphal_remove_office_holder_effect = {
-				KIND = flag:oumma_history_kind_vacated
-				REASON = flag:promoted
-				AUTHORITY = $AUTHORITY$
-			}
+			limit = { oumma_caliphal_is_lower_seat_trigger = { OFFICER = scope:oumma_promoted_officer } }
+			oumma_caliphal_return_office_effect = { REASON = flag:promoted }
 		}
 		oumma_caliphal_clear_mission_effect = yes
 		set_variable = { name = oumma_career_years value = 0 }
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
-			debug_log = "OUMMA|v=0.9.1|event=caliphal_officer_promoted"
-			debug_log_date = yes
+			error_log = "OUMMA|v=0.10.0|event=caliphal_officer_promoted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
 }
 
-# Any scope: a named choice. An officer ready for the seat is promoted and
-# leaves the old one, anyone else is simply appointed.
-oumma_caliphal_name_officer_effect = {
+# Character scope: the former holder of an office.
+oumma_caliphal_after_office_effect = {
 	if = {
-		limit = {
-			$AREA$ = { tier >= tier_kingdom }
-			$NOMINEE$ = { oumma_caliphal_promotable_trigger = { OFFICE = $OFFICE$ AREA = $AREA$ } }
-		}
-		$NOMINEE$ = {
-			oumma_caliphal_promote_effect = { OFFICE = $OFFICE$ AREA = $AREA$ AUTHORITY = $AUTHORITY$ TRACE = $TRACE$ }
-		}
-	}
-	else = {
-		$AREA$ = {
-			oumma_caliphal_open_office_effect = { OFFICE = $OFFICE$ }
-			oumma_caliphal_grant_office_effect = {
-				OFFICE = $OFFICE$
-				NOMINEE = $NOMINEE$
-				REASON = flag:direct_choice
-				AUTHORITY = $AUTHORITY$
-				TRACE = $TRACE$
-			}
-		}
+		limit = { NOT = { any_held_title = { has_variable = oumma_caliphal_territory } } }
+		oumma_caliphal_clear_mission_effect = yes
+		oumma_caliphal_leave_service_effect = yes
 	}
 }
 
@@ -310,37 +291,27 @@ oumma_caliphal_dismiss_effect = {
 		save_temporary_scope_value_as = { name = oumma_dismissal_reason value = flag:dismissed_for_blame }
 	}
 	else = { oumma_caliphal_resent_dismissal_effect = { AUTHORITY = $AUTHORITY$ } }
+	set_variable = { name = oumma_career_barred value = yes years = 5 }
+	# As for a celestial minister, the heir of the seat takes over at once.
 	every_held_title = {
 		limit = { has_variable = oumma_caliphal_territory }
 		if = {
-			limit = {
-				$AUTHORITY$ = { is_ai = no }
-				var:oumma_caliphal_office_career = flag:command
-			}
-			var:oumma_caliphal_territory = {
-				set_variable = { name = oumma_caliphal_command_pending_player_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
-			}
+			limit = { oumma_caliphal_office_has_eligible_successor_trigger = yes }
+			current_heir = { save_scope_as = oumma_office_grantee }
+			oumma_caliphal_grant_office_title_effect = yes
 		}
-		else_if = {
-			limit = {
-				$AUTHORITY$ = { is_ai = no }
-				var:oumma_caliphal_office_career = flag:justice
+		else = {
+			oumma_caliphal_return_office_effect = { REASON = scope:oumma_dismissal_reason }
+			if = {
+				limit = { var:oumma_caliphal_territory ?= title:h_dar_al_islam }
+				oumma_caliphal_seat_title_holder_effect = yes
 			}
-			var:oumma_caliphal_territory = {
-				set_variable = { name = oumma_caliphal_justice_pending_player_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
-			}
-		}
-		oumma_caliphal_remove_office_holder_effect = {
-			KIND = flag:oumma_history_kind_dismissed
-			REASON = scope:oumma_dismissal_reason
-			AUTHORITY = $AUTHORITY$
 		}
 	}
-	set_variable = { name = oumma_career_barred value = yes years = 5 }
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.1|event=caliphal_officer_dismissed"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=caliphal_officer_dismissed"
+		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
 }
@@ -382,8 +353,8 @@ oumma_caliphal_extend_jurisdiction_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.1|event=caliphal_jurisdiction_extended"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=caliphal_jurisdiction_extended"
+		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
 }

@@ -134,7 +134,7 @@ def main():
     mod_defs = government_defs | law_defs | toplevel_names(appointment_files)
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
-                   "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
+                   "common/men_at_arms_types", "common/on_action", "common/coat_of_arms", "common/title_types", "common/flavorization", "common/council_positions", "common/council_tasks", "common/decision_group_types", "map_data", "common/scripted_guis",
                    "common/buildings", "common/districts", "common/traits",
                    "common/lifestyles", "common/focuses", "common/lifestyle_perks", "common/secret_types",
                    "common/opinion_modifiers", "common/casus_belli_types", "common/schemes",
@@ -222,7 +222,7 @@ def main():
     for p in txt:
         if os.path.relpath(p, MOD).split(os.sep)[0] in {"data_binding", "gui"}:
             continue  # déclarations Jomini de l'interface, hors des clés de gameplay
-        if "/localization/" in p or "zz_oumma_v06_bridge" in p or p.endswith("game_rules/00_game_rules.txt") or "oumma_v06_bridge_on_actions" in p:
+        if "/localization/" in p or "zz_oumma_v06_bridge" in p or p.endswith(("game_rules/00_game_rules.txt", "00_grant_titles_interaction.txt", "00_council_positions.txt")) or "oumma_v06_bridge_on_actions" in p:
             continue  # copies d'objets vanilla : leurs clés sont celles du jeu
         t = re.sub(r'"[^"\n]*"', '""', strip_comments(read(p)))
         file_fields = schema_fields.get(os.path.normcase(p), ())
@@ -268,6 +268,10 @@ def main():
     mod_defs |= set(re.findall(r"^namespace\s*=\s*(\w+)", all_mod, re.M))
     for grp in re.findall(r"saved_scopes\s*=\s*\{([^}]*)\}", all_mod):
         mod_defs |= set(grp.split())
+    # Variables dont le nom passe par KEY, entier ou composé (KEY = oumma_l01_$KIND$_revision)
+    for key in set(re.findall(r"\bKEY\s*=\s*(oumma_[\w$]+)", all_mod)):
+        pat = re.sub(r"\\\$\w+\\\$", r"\\w+", re.escape(key))
+        mod_defs |= set(re.findall(r"\b" + pat + r"\b", all_mod))
     # Textes passés par paramètre (TITLE = clé de toast) : définis par la localisation, contrôlés en 4.
     title_params = set(re.findall(r"\bTITLE\s*=\s*(oumma_\w+)", all_mod))
     mod_defs |= title_params
@@ -320,7 +324,7 @@ def main():
     for f in rule_files:
         for s in re.findall(r"^\t(oumma_\w+) = \{", read(f), re.M):
             needed |= {"setting_" + s, "setting_" + s + "_desc"}
-    for ci in defs_by_folder("common/character_interactions"):
+    for ci in defs_by_folder("common/character_interactions") - toplevel_names(files("common/character_interactions", BASE)):
         needed |= {ci}
     needed |= title_params
     for cp in defs_by_folder("common/court_positions/types"):

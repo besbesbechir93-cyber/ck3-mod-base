@@ -18,27 +18,27 @@ oumma_situation_active_trigger = {
 	exists = situation:oumma_situation
 }
 
-# Le personnage est Protecteur du front donné (scope de sous-région).
-oumma_is_patron_of_sub_region_trigger = {
-	is_alive = yes  # 0.8.8 : les participants peuvent être morts
-	has_variable = oumma_patron_front
-	$SUB_REGION$ = {
-		exists = var:oumma_front
-		var:oumma_front = prev.var:oumma_patron_front
+# Phase commune du cycle. Aucun scope requis.
+oumma_cycle_in_phase_trigger = {
+	situation:oumma_situation ?= {
+		situation_sub_region:oumma_cycle ?= { sub_region_current_phase = $PHASE$ }
 	}
 }
 
-# La capitale du personnage (scope courant) est dans un front dans la phase donnée.
+# Personnage qui vit le cycle (souverain musulman, ou capitale dans une région du cycle), dans la phase donnée.
 oumma_character_front_in_phase_trigger = {
 	exists = capital_county
-	save_temporary_scope_as = oumma_phase_char
-	situation:oumma_situation ?= {
-		any_situation_sub_region = {
-			has_variable = oumma_awake
-			situation_sub_region_has_county = scope:oumma_phase_char.capital_county
-			sub_region_current_phase = $PHASE$
-		}
+	OR = {
+		oumma_is_muslim_trigger = yes
+		oumma_character_in_awake_front_trigger = yes
 	}
+	oumma_cycle_in_phase_trigger = { PHASE = $PHASE$ }
+}
+
+# Région du cycle qui a besoin d'aide (scope : sous-région).
+oumma_region_needs_aid_trigger = {
+	has_variable = oumma_awake
+	oumma_front_stability < 50
 }
 
 oumma_character_in_any_front_trigger = {
@@ -63,15 +63,21 @@ oumma_character_in_awake_front_trigger = {
 	}
 }
 
-# Phase d'un comté (scope : comté).
-oumma_county_front_in_phase_trigger = {
+# Comté d'une région du cycle (scope : comté).
+oumma_county_in_cycle_trigger = {
 	save_temporary_scope_as = oumma_phase_county
 	situation:oumma_situation ?= {
 		any_situation_sub_region = {
+			has_variable = oumma_awake
 			situation_sub_region_has_county = scope:oumma_phase_county
-			sub_region_current_phase = $PHASE$
 		}
 	}
+}
+
+# Même chose, dans la phase donnée.
+oumma_county_front_in_phase_trigger = {
+	oumma_county_in_cycle_trigger = yes
+	oumma_cycle_in_phase_trigger = { PHASE = $PHASE$ }
 }
 
 # Souverain musulman qui peut utiliser les mécaniques du mod.

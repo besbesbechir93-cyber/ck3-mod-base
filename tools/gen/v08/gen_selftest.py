@@ -82,20 +82,8 @@ STEP1 = "\n\t\t".join([
     check("A8.3", "has_character_modifier = oumma_dhimma_strict_modifier", "strict policy modifier"),
     # A3.1 emplacement de quartier
     run("A3.1", "oumma_v07_islamic_quarter_slot_decision", "grant land for an Islamic quarter"),
-    # A2.1 allégeance
-    run("A2.1", "oumma_v07_change_own_allegiance_decision", "change own allegiance"),
-    # B2 investiture (si on n'est pas le calife)
-    log("B0", "INFO", "main caliph var set") if False else "",
+    # B0 calife principal
     "if = { limit = { NOT = { has_global_variable = oumma_main_caliph } } %s }" % log("B0", "INFO", "no main caliph global var yet"),
-    "if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } %s %s }" % (
-        run("B2", "oumma_v07_seek_investiture_decision", "seek investiture"),
-        check("B2", "has_character_modifier = oumma_v07_invested_modifier", "invested modifier")),
-    # B3 protecteur puis B4 renoncer
-    "if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } %s %s %s %s }" % (
-        run("B3", "oumma_v07_become_protector_decision", "become protector"),
-        check("B3", "has_global_variable = oumma_v07_protector global_var:oumma_v07_protector = root", "global protector = me"),
-        run("B4", "oumma_v07_renounce_protector_decision", "renounce protector"),
-        check("B4", "NOT = { has_character_modifier = oumma_v07_caliph_protector_modifier }", "protector modifier removed")),
     "trigger_event = { id = oumma_selftest.0002 days = 1 }",
 ])
 

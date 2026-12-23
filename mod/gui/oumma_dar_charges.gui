@@ -1,0 +1,631 @@
+﻿# Généré par tools/gen/v09/gen_dar_map_mode.py. Ne pas modifier à la main.
+# Charges du Dar dans la fenêtre vanilla du titre. Chaque charge est un vrai titre : son blason ouvre
+# la même fenêtre, avec son titulaire et sa succession. Les actions rejoignent la rangée d'icônes
+# vanilla, les listes s'ouvrent à droite comme les prétendants.
+types OummaDarCharges
+{
+	type oumma_dar_charges = vbox {
+		visible = "[Title.HasHolder]"
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+
+		hbox = {
+			visible = "[OummaMapCivilArea(Title)]"
+			layoutpolicy_horizontal = expanding
+			ignoreinvisible = yes
+			margin = { 10 0 }
+			spacing = 10
+
+			oumma_dar_charge_command = {}
+			oumma_dar_charge_justice = {}
+			expand = {}
+		}
+
+		# Carrière du titulaire : mérite, années dans la charge, mission.
+		vbox = {
+			visible = "[And(OummaIsOffice(Title), OummaOfficeFilled(Title))]"
+			datacontext = "[Title.GetHolder]"
+			layoutpolicy_horizontal = expanding
+			ignoreinvisible = yes
+			margin = { 10 5 }
+
+			text_single = {
+				visible = "[And(Character.HasMerit, Character.MakeScope.Var('oumma_career_years').IsSet)]"
+				layoutpolicy_horizontal = expanding
+				align = left|nobaseline
+				max_width = 560
+				text = "oumma_map_officer_merit"
+			}
+			text_single = {
+				visible = "[Character.MakeScope.Var('oumma_mission_type').IsSet]"
+				layoutpolicy_horizontal = expanding
+				align = left|nobaseline
+				max_width = 560
+				text = "oumma_map_officer_mission"
+			}
+		}
+
+		hbox = {
+			visible = "[OummaIsOffice(Title)]"
+			ignoreinvisible = yes
+			margin = { 10 5 }
+
+			oumma_dar_ministry_command = {}
+			oumma_dar_ministry_justice = {}
+		}
+	}
+
+	# Blason du ministère, à la suite des supérieurs de droit vanilla.
+	type oumma_dar_ministry_link = hbox {
+		visible = "[OummaIsOffice(Title)]"
+		ignoreinvisible = yes
+
+		oumma_dar_ministry_link_command = {}
+		oumma_dar_ministry_link_justice = {}
+	}
+
+	# Même fond et même cadrage que le titulaire actuel (vbox_title_current_holder).
+	type oumma_dar_charge_column = vbox {
+		ignoreinvisible = yes
+		minimumsize = { 285 -1 }
+
+		background = {
+			texture = "gfx/interface/component_masks/patterns/mask_pattern_06.dds"
+			using = Color_Blue
+			spriteType = Corneredtiled
+			alpha = 0.3
+
+			modify_texture = {
+				texture = "gfx/interface/component_masks/mask_fade_corner.dds"
+				blend_mode = alphamultiply
+				mirror = horizontal|vertical
+			}
+
+			modify_texture = {
+				texture = "gfx/interface/component_masks/mask_rough_edges.dds"
+				spriteType = Corneredtiled
+				spriteborder = { 20 20 }
+				texture_density = 2
+				blend_mode = alphamultiply
+			}
+		}
+	}
+
+	type oumma_dar_charge_portrait = widget {
+		size = { 165 185 }
+		allow_outside = no
+
+		portrait_torso = {
+			blockoverride "portrait_button_size" {
+				size = { 300 280 }
+			}
+
+			blockoverride "portrait_mask" {
+				mask = "gfx/portraits/portrait_mask_body.dds"
+			}
+
+			blockoverride "portrait_texture" {
+				portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_character_view_main', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+			}
+
+			blockoverride "portrait_status_icons" {
+				portrait_status_icons = {
+					parentanchor = bottom|right
+					position = { -15 -5 }
+					scale = 0.85
+
+					background = {
+						using = Background_Area_Dark
+						margin = { 2 3 }
+						alpha = 0.8
+					}
+				}
+			}
+		}
+	}
+
+	# Rangée d'actions du titre, à côté de Détruire ou Usurper.
+	type oumma_dar_title_actions = hbox {
+		datacontext = "[TitleViewWindow.GetTitle]"
+		ignoreinvisible = yes
+		visible = "[And(Not(IsObserver), GetPlayer.IsValid)]"
+
+		hbox = {
+			visible = "[OummaIsOffice(Title)]"
+			ignoreinvisible = yes
+
+			oumma_dar_office_command_actions = {}
+			oumma_dar_office_justice_actions = {}
+		}
+
+		hbox = {
+			visible = "[And(Title.HasHolder, Not(OummaIsOffice(Title)))]"
+			ignoreinvisible = yes
+			spacing = 3
+
+			oumma_dar_area_command_actions = {}
+			oumma_dar_area_justice_actions = {}
+		}
+	}
+
+	# Sous « Historique du titre ».
+	type oumma_dar_history_link = widget {
+		size = { 120 24 }
+		datacontext = "[TitleViewWindow.GetTitle]"
+
+		button_sidepanel_right = {
+			visible = "[And3(Title.HasHolder, Not(OummaIsOffice(Title)), OummaMapCivilArea(Title))]"
+			parentanchor = right
+			tooltip = "oumma_history_open"
+			using = OummaCloseChargePanels
+			onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', 'civil')]"
+			onclick = "[GetVariableSystem.Set('oumma_dar_history_area', Title.GetKey)]"
+
+			blockoverride "button_text" {
+				text = "oumma_history_open"
+				max_width = 90
+			}
+		}
+	}
+
+	# Fenêtre latérale, à la place et à la taille de celle de l'historique vanilla.
+	type oumma_dar_side_window = widget {
+		position = { 630 80 }
+		size = { 580 90% }
+		datacontext = "[TitleViewWindow.GetTitle]"
+		alwaystransparent = yes
+
+		oumma_dar_side_panel = {}
+
+		oumma_dar_charge_redirect_command = {}
+		oumma_dar_charge_redirect_justice = {}
+
+		widget = {
+			size = { 100% 100% }
+			visible = "[OummaIsOffice(Title)]"
+			alwaystransparent = yes
+
+			widget = {
+				size = { 100% 100% }
+				datacontext = "[Title.MakeScope.GetVariable('oumma_caliphal_territory')]"
+				alwaystransparent = yes
+
+				widget = {
+					size = { 100% 100% }
+					datacontext = "[Scope.Title]"
+					alwaystransparent = yes
+
+					oumma_dar_side_panel = {}
+				}
+			}
+		}
+	}
+
+	type oumma_dar_side_panel = widget {
+		size = { 100% 100% }
+		visible = "[OummaChargePanelOpen(Title)]"
+
+		using = Window_Decoration
+		using = Window_Background
+
+		vbox = {
+			using = Window_Margins
+			ignoreinvisible = yes
+			spacing = 10
+
+			header_pattern = {
+				layoutpolicy_horizontal = expanding
+
+				blockoverride "header_text" {
+					text = "[Title.GetNameNoTooltip]"
+				}
+
+				blockoverride "button_close" {
+					using = OummaCloseChargePanels
+				}
+			}
+
+			oumma_dar_charge_command_panel = {}
+			oumma_dar_charge_justice_panel = {}
+			oumma_map_history = {}
+
+			expand = {}
+		}
+	}
+
+	type oumma_dar_charge_command = oumma_dar_charge_column {
+		visible = "[OummaChargeGui('command', '_jurisdiction').IsShown(OummaMapRead(Title))]"
+
+		text_label_center = {
+			layoutpolicy_horizontal = expanding
+			text = "[SelectLocalization(EqualTo_string(Title.GetKey, 'h_dar_al_islam'), 'oumma_caliphal_command_ministry_title_name', 'oumma_map_command')]"
+			max_width = 250
+		}
+
+		widget = {
+			size = { 285 185 }
+			datacontext = "[OummaMapOfficeScope(Title, 'oumma_caliphal_command_title')]"
+
+			text_single = {
+				visible = "[Not(OummaChargeHeld(Title, 'command'))]"
+				parentanchor = left|vcenter
+				position = { 50 0 }
+				text = "[SelectLocalization(OummaChargeOpen(Title, 'command'), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
+				default_format = "#weak"
+			}
+
+			widget = {
+				size = { 100% 100% }
+				visible = "[Scope.IsSet]"
+
+				widget = {
+					size = { 100% 100% }
+					datacontext = "[Scope.Title]"
+
+					oumma_dar_charge_portrait = {
+						visible = "[OummaOfficeFilled(Title)]"
+						datacontext = "[Title.GetHolder]"
+					}
+
+					coa_title_medium_crown = {
+						parentanchor = right|vcenter
+						position = { -20 0 }
+					}
+				}
+			}
+		}
+	}
+
+	# Carte des charges : cliquer un ressort ouvre le titre de sa charge, comme une région cléricale.
+	# Une charge fermée garde la fenêtre civile, où se trouve l'icône pour l'ouvrir.
+	type oumma_dar_charge_redirect_command = widget {
+		size = { 1 1 }
+		alwaystransparent = yes
+
+		state = {
+			name = open_charge
+			trigger_when = "[And5(OummaMapAtlasOpen, OummaMapTrack('command'), OummaMapCivilArea(Title), OummaChargeOpen(Title, 'command'), OummaMapOfficeScope(Title, 'oumma_caliphal_command_title').IsSet)]"
+			on_finish = "[OpenGameViewData('title_view_window', OummaMapOfficeTitle(Title, 'oumma_caliphal_command_title').GetID)]"
+		}
+	}
+
+	type oumma_dar_ministry_link_command = hbox {
+		visible = "[And3(OummaOfficeBranch(Title, 'command'), Not(OummaIsMinistry(Title)), Not(Title.GetDeJureLiege.IsValid))]"
+		datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_command_title')]"
+
+		hbox = {
+			visible = "[Scope.IsSet]"
+			spacing = 5
+
+			text_single = {
+				text = "TITLE_VIEW_DE_JURE_PART_OF"
+				max_width = 180
+				align = nobaseline
+			}
+
+			widget = {
+				size = { 40 50 }
+
+				coa_title_tiny_crown = {
+					datacontext = "[Scope.Title]"
+					parentanchor = center
+					using = tooltip_se
+				}
+			}
+		}
+	}
+
+	# Sièges impériaux : même rang que le ministère, donc sans supérieur de droit possible.
+	# Cadre à largeur fixe : la rangée ne doit jamais élargir la fenêtre.
+	type oumma_dar_ministry_command = vbox {
+		visible = "[And3(OummaOfficeBranch(Title, 'command'), OummaIsMinistry(Title), OummaChargeGui('command', '_has_imperial_seats').IsShown(OummaMapRead(Title)))]"
+		ignoreinvisible = yes
+
+		text_label_center = {
+			text = "oumma_ministry_seats"
+			max_width = 500
+		}
+
+		widget = {
+			size = { 580 60 }
+			allow_outside = no
+
+			hbox = {
+				ignoreinvisible = yes
+				spacing = 5
+				datamodel = "[OummaMapCrown.MakeScope.GetList('oumma_caliphal_constituted_offices')]"
+
+				item = {
+					hbox = {
+						datacontext = "[Scope.Title]"
+						visible = "[And3(OummaOfficeBranch(Title, 'command'), Not(OummaIsMinistry(Title)), Not(Title.GetDeJureLiege.IsValid))]"
+
+						widget = {
+							size = { 50 60 }
+
+							coa_title_small_crown = {
+								parentanchor = center
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Fenêtre du ressort : ouvrir la charge. Le calife l'accorde ensuite comme un titre vanilla.
+	type oumma_dar_area_command_actions = hbox {
+		visible = "[OummaChargeGui('command', '_jurisdiction').IsShown(OummaMapRead(Title))]"
+		ignoreinvisible = yes
+		spacing = 3
+
+		button_round = {
+			visible = "[OummaChargeGui('command', '_open').IsValid(OummaMapPlayer(Title))]"
+			onclick = "[OummaChargeGui('command', '_open').Execute(OummaMapPlayer(Title))]"
+			tooltip = "oumma_map_open_command"
+
+			button_plus = {
+				parentanchor = center
+				alwaystransparent = yes
+			}
+		}
+	}
+
+	# Fenêtre de la charge : la fermer.
+	type oumma_dar_office_command_actions = widget {
+		size = { 45 45 }
+		visible = "[OummaOfficeBranch(Title, 'command')]"
+
+		widget = {
+			size = { 100% 100% }
+			datacontext = "[Title.MakeScope.GetVariable('oumma_caliphal_territory')]"
+
+			hbox = {
+				datacontext = "[Scope.Title]"
+				ignoreinvisible = yes
+				spacing = 3
+
+				button_round = {
+					visible = "[OummaChargeGui('command', '_close').IsValid(OummaMapPlayer(Title))]"
+					using = OummaCloseChargePanels
+					onclick = "[GetVariableSystem.Set('oumma_dar_close_command', Title.GetKey)]"
+					tooltip = "oumma_map_close_seat"
+
+					button_destroy_title = {
+						parentanchor = center
+						alwaystransparent = yes
+					}
+				}
+			}
+		}
+	}
+
+	type oumma_dar_charge_command_panel = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		visible = "[GetVariableSystem.HasValue('oumma_dar_close_command', Title.GetKey)]"
+		spacing = 5
+
+		text_label_center = {
+			layoutpolicy_horizontal = expanding
+			text = "oumma_map_command"
+			max_width = 250
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 10
+
+			text_multi = {
+				max_width = 480
+				autoresize = yes
+				text = "oumma_map_close_confirmation"
+			}
+			button_standard = {
+				size = { 215 33 }
+				text = "oumma_map_confirm"
+				enabled = "[OummaChargeGui('command', '_close').IsValid(OummaMapPlayer(Title))]"
+				onclick = "[OummaChargeGui('command', '_close').Execute(OummaMapPlayer(Title))]"
+				using = OummaCloseChargePanels
+			}
+		}
+	}
+
+	type oumma_dar_charge_justice = oumma_dar_charge_column {
+		visible = "[OummaChargeGui('justice', '_jurisdiction').IsShown(OummaMapRead(Title))]"
+
+		text_label_center = {
+			layoutpolicy_horizontal = expanding
+			text = "[SelectLocalization(EqualTo_string(Title.GetKey, 'h_dar_al_islam'), 'oumma_caliphal_justice_ministry_title_name', 'oumma_map_justice')]"
+			max_width = 250
+		}
+
+		widget = {
+			size = { 285 185 }
+			datacontext = "[OummaMapOfficeScope(Title, 'oumma_caliphal_justice_title')]"
+
+			text_single = {
+				visible = "[Not(OummaChargeHeld(Title, 'justice'))]"
+				parentanchor = left|vcenter
+				position = { 50 0 }
+				text = "[SelectLocalization(OummaChargeOpen(Title, 'justice'), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
+				default_format = "#weak"
+			}
+
+			widget = {
+				size = { 100% 100% }
+				visible = "[Scope.IsSet]"
+
+				widget = {
+					size = { 100% 100% }
+					datacontext = "[Scope.Title]"
+
+					oumma_dar_charge_portrait = {
+						visible = "[OummaOfficeFilled(Title)]"
+						datacontext = "[Title.GetHolder]"
+					}
+
+					coa_title_medium_crown = {
+						parentanchor = right|vcenter
+						position = { -20 0 }
+					}
+				}
+			}
+		}
+	}
+
+	# Carte des charges : cliquer un ressort ouvre le titre de sa charge, comme une région cléricale.
+	# Une charge fermée garde la fenêtre civile, où se trouve l'icône pour l'ouvrir.
+	type oumma_dar_charge_redirect_justice = widget {
+		size = { 1 1 }
+		alwaystransparent = yes
+
+		state = {
+			name = open_charge
+			trigger_when = "[And5(OummaMapAtlasOpen, OummaMapTrack('justice'), OummaMapCivilArea(Title), OummaChargeOpen(Title, 'justice'), OummaMapOfficeScope(Title, 'oumma_caliphal_justice_title').IsSet)]"
+			on_finish = "[OpenGameViewData('title_view_window', OummaMapOfficeTitle(Title, 'oumma_caliphal_justice_title').GetID)]"
+		}
+	}
+
+	type oumma_dar_ministry_link_justice = hbox {
+		visible = "[And3(OummaOfficeBranch(Title, 'justice'), Not(OummaIsMinistry(Title)), Not(Title.GetDeJureLiege.IsValid))]"
+		datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_justice_title')]"
+
+		hbox = {
+			visible = "[Scope.IsSet]"
+			spacing = 5
+
+			text_single = {
+				text = "TITLE_VIEW_DE_JURE_PART_OF"
+				max_width = 180
+				align = nobaseline
+			}
+
+			widget = {
+				size = { 40 50 }
+
+				coa_title_tiny_crown = {
+					datacontext = "[Scope.Title]"
+					parentanchor = center
+					using = tooltip_se
+				}
+			}
+		}
+	}
+
+	# Sièges impériaux : même rang que le ministère, donc sans supérieur de droit possible.
+	# Cadre à largeur fixe : la rangée ne doit jamais élargir la fenêtre.
+	type oumma_dar_ministry_justice = vbox {
+		visible = "[And3(OummaOfficeBranch(Title, 'justice'), OummaIsMinistry(Title), OummaChargeGui('justice', '_has_imperial_seats').IsShown(OummaMapRead(Title)))]"
+		ignoreinvisible = yes
+
+		text_label_center = {
+			text = "oumma_ministry_seats"
+			max_width = 500
+		}
+
+		widget = {
+			size = { 580 60 }
+			allow_outside = no
+
+			hbox = {
+				ignoreinvisible = yes
+				spacing = 5
+				datamodel = "[OummaMapCrown.MakeScope.GetList('oumma_caliphal_constituted_offices')]"
+
+				item = {
+					hbox = {
+						datacontext = "[Scope.Title]"
+						visible = "[And3(OummaOfficeBranch(Title, 'justice'), Not(OummaIsMinistry(Title)), Not(Title.GetDeJureLiege.IsValid))]"
+
+						widget = {
+							size = { 50 60 }
+
+							coa_title_small_crown = {
+								parentanchor = center
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Fenêtre du ressort : ouvrir la charge. Le calife l'accorde ensuite comme un titre vanilla.
+	type oumma_dar_area_justice_actions = hbox {
+		visible = "[OummaChargeGui('justice', '_jurisdiction').IsShown(OummaMapRead(Title))]"
+		ignoreinvisible = yes
+		spacing = 3
+
+		button_round = {
+			visible = "[OummaChargeGui('justice', '_open').IsValid(OummaMapPlayer(Title))]"
+			onclick = "[OummaChargeGui('justice', '_open').Execute(OummaMapPlayer(Title))]"
+			tooltip = "oumma_map_open_justice"
+
+			button_plus = {
+				parentanchor = center
+				alwaystransparent = yes
+			}
+		}
+	}
+
+	# Fenêtre de la charge : la fermer.
+	type oumma_dar_office_justice_actions = widget {
+		size = { 45 45 }
+		visible = "[OummaOfficeBranch(Title, 'justice')]"
+
+		widget = {
+			size = { 100% 100% }
+			datacontext = "[Title.MakeScope.GetVariable('oumma_caliphal_territory')]"
+
+			hbox = {
+				datacontext = "[Scope.Title]"
+				ignoreinvisible = yes
+				spacing = 3
+
+				button_round = {
+					visible = "[OummaChargeGui('justice', '_close').IsValid(OummaMapPlayer(Title))]"
+					using = OummaCloseChargePanels
+					onclick = "[GetVariableSystem.Set('oumma_dar_close_justice', Title.GetKey)]"
+					tooltip = "oumma_map_close_seat"
+
+					button_destroy_title = {
+						parentanchor = center
+						alwaystransparent = yes
+					}
+				}
+			}
+		}
+	}
+
+	type oumma_dar_charge_justice_panel = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		visible = "[GetVariableSystem.HasValue('oumma_dar_close_justice', Title.GetKey)]"
+		spacing = 5
+
+		text_label_center = {
+			layoutpolicy_horizontal = expanding
+			text = "oumma_map_justice"
+			max_width = 250
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 10
+
+			text_multi = {
+				max_width = 480
+				autoresize = yes
+				text = "oumma_map_close_confirmation"
+			}
+			button_standard = {
+				size = { 215 33 }
+				text = "oumma_map_confirm"
+				enabled = "[OummaChargeGui('justice', '_close').IsValid(OummaMapPlayer(Title))]"
+				onclick = "[OummaChargeGui('justice', '_close').Execute(OummaMapPlayer(Title))]"
+				using = OummaCloseChargePanels
+			}
+		}
+	}
+}

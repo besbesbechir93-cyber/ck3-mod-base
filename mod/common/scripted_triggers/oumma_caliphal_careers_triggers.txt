@@ -116,10 +116,15 @@ oumma_caliphal_merit_allows_trigger = {
 
 # Merit opens the next rank only. $AREA$ is the civil territory of the new seat.
 oumma_caliphal_promotable_trigger = {
+	has_variable = oumma_career_years
 	oumma_caliphal_serves_career_trigger = { OFFICE = $OFFICE$ }
 	is_capable_adult = yes
 	is_imprisoned = no
 	oumma_caliphal_merit_allows_trigger = { AREA = $AREA$ }
+	trigger_if = {
+		limit = { $AREA$ = title:h_dar_al_islam }
+		oumma_caliphal_can_sit_as_minister_trigger = yes
+	}
 	NOT = { any_held_title = { has_variable = oumma_caliphal_territory var:oumma_caliphal_territory = { tier >= $AREA$.tier } } }
 	any_held_title = {
 		has_variable = oumma_caliphal_territory
@@ -225,18 +230,40 @@ oumma_caliphal_seat_reserved_trigger = {
 	}
 }
 
-# Character scope: a free choice, or a promotion one rank up.
+# Character scope: a free choice, or a promotion one rank up. $TITLE$ is the office.
 oumma_caliphal_can_be_named_trigger = {
 	OR = {
 		AND = {
-			$AREA$ ?= { tier >= tier_kingdom }
-			oumma_caliphal_promotable_trigger = { OFFICE = $OFFICE$ AREA = $AREA$ }
+			$CANDIDATE$ = { AREA = $TITLE$.var:oumma_caliphal_territory }
+			OR = {
+				has_title = $TITLE$
+				NOT = { oumma_caliphal_seat_reserved_trigger = { OFFICE = $OFFICE$ AREA = $TITLE$.var:oumma_caliphal_territory } }
+			}
 		}
 		AND = {
-			$CANDIDATE$ = { AREA = $AREA$ }
-			NOT = { oumma_caliphal_seat_reserved_trigger = { OFFICE = $OFFICE$ AREA = $AREA$ } }
+			$TITLE$ = { tier >= tier_kingdom }
+			oumma_caliphal_promotable_trigger = { OFFICE = $OFFICE$ AREA = $TITLE$.var:oumma_caliphal_territory }
 		}
 	}
+}
+
+# Office title scope: another seat of the same officer covers a higher rank.
+oumma_caliphal_is_lower_seat_trigger = {
+	has_variable = oumma_caliphal_territory
+	save_temporary_scope_as = oumma_seat_compared
+	$OFFICER$ = {
+		any_held_title = {
+			has_variable = oumma_caliphal_territory
+			var:oumma_caliphal_territory = { tier > scope:oumma_seat_compared.var:oumma_caliphal_territory.tier }
+		}
+	}
+}
+
+# The hegemon also holds the vacant seats, which are nobody's career.
+oumma_caliphal_has_lower_seat_trigger = {
+	NOT = { has_title = title:h_dar_al_islam }
+	save_temporary_scope_as = oumma_seat_owner
+	any_held_title = { oumma_caliphal_is_lower_seat_trigger = { OFFICER = scope:oumma_seat_owner } }
 }
 
 # County scope: this county can be the mission of $OFFICER$.

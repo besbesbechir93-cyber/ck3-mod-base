@@ -32,7 +32,7 @@ def put(rel, text):
 
 
 def log(event):
-    return ('if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=%s|event=%s" debug_log_scopes = yes }'
+    return ('if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=%s|event=%s" debug_log_scopes = yes }'
             % (V, event))
 
 
@@ -243,14 +243,7 @@ oumma_v07_caliph_exists_trigger = {
 }
 
 oumma_v07_is_protector_trigger = {
-	trigger_if = {
-		limit = { oumma_l01_enabled_trigger = yes }
-		oumma_l01_is_protector_trigger = yes
-	}
-	trigger_else = {
-		has_global_variable = oumma_v07_protector
-		global_var:oumma_v07_protector ?= { this = root }
-	}
+	oumma_l01_is_protector_trigger = yes
 }
 """)
     put("common/scripted_effects/oumma_v07_effects.txt", """
@@ -263,7 +256,7 @@ oumma_v07_change_legitimacy_effect = {
 	if = {
 		limit = {
 			has_global_variable = oumma_main_caliph
-			global_var:oumma_main_caliph ?= { has_variable = oumma_caliph_legitimacy }
+			global_var:oumma_main_caliph ?= { is_alive = yes has_variable = oumma_caliph_legitimacy }
 		}
 		global_var:oumma_main_caliph = {
 			change_variable = { name = oumma_caliph_legitimacy add = $VALUE$ }
@@ -283,34 +276,8 @@ oumma_v07_end_anticaliph_effect = {
 	remove_character_modifier = oumma_v07_anticaliph_modifier
 }
 
-# Une fois par an : contrôle du protecteur et des anti-califes devenus califes.
+# Une fois par an : contrôle des anti-califes devenus califes.
 oumma_v07_caliphate_yearly_effect = {
-	if = {
-		limit = {
-			has_global_variable = oumma_v07_protector
-			NOT = { global_var:oumma_v07_protector ?= { is_alive = yes } }
-		}
-		remove_global_variable = oumma_v07_protector
-	}
-	else_if = {
-		limit = {
-			has_global_variable = oumma_v07_protector
-			oumma_v07_caliph_exists_trigger = yes
-			global_var:oumma_v07_protector = {
-				OR = {
-					is_at_war_with = global_var:oumma_main_caliph
-					NOT = { faith = global_var:oumma_main_caliph.faith }
-					is_independent_ruler = no
-				}
-			}
-		}
-		global_var:oumma_v07_protector = {
-			remove_character_modifier = oumma_v07_caliph_protector_modifier
-			oumma_v07_change_ulema_effect = { VALUE = -30 }
-			trigger_event = oumma_cal.0001
-		}
-		remove_global_variable = oumma_v07_protector
-	}
 	every_living_character = {
 		limit = { has_variable = oumma_v07_anticaliph oumma_is_caliph_trigger = yes }
 		oumma_v07_end_anticaliph_effect = yes
@@ -369,123 +336,6 @@ oumma_v07_legitimacy_war_end_effect = {
     common_shown = ("\t\toumma_muslim_ruler_trigger = yes\n\t\toumma_is_caliph_trigger = no\n"
                     "\t\tis_independent_ruler = yes\n\t\toumma_v07_caliph_exists_trigger = yes\n")
     failures = "\tis_valid_showing_failures_only = {\n\t\tis_imprisoned = no\n\t\tis_capable_adult = yes\n\t}\n"
-    same_faith = ("\t\tcustom_tooltip = {\n\t\t\ttext = oumma_v07_same_faith_caliph_tt\n"
-                  "\t\t\tfaith = global_var:oumma_main_caliph.faith\n\t\t}\n")
-    no_war = ("\t\tcustom_tooltip = {\n\t\t\ttext = oumma_v07_not_at_war_caliph_tt\n"
-              "\t\t\tNOT = { is_at_war_with = global_var:oumma_main_caliph }\n\t\t}\n")
-
-    decision("oumma_v07_seek_investiture_decision", """	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
-	decision_group_type = oumma
-	sort_order = 79
-	ai_check_interval = 60
-	is_shown = {
-		oumma_l01_enabled_trigger = no
-%s		highest_held_title_tier >= tier_duchy
-		NOT = { has_character_modifier = oumma_v07_invested_modifier }
-	}
-	is_valid = {
-		gold >= oumma_v07_investiture_gold
-%s%s		custom_tooltip = {
-			text = oumma_v07_caliph_opinion_tt
-			global_var:oumma_main_caliph = { opinion = { target = root value >= -25 } }
-		}
-	}
-%s	effect = {
-		global_var:oumma_main_caliph = { save_scope_as = oumma_v07_caliph }
-		pay_short_term_gold = { target = scope:oumma_v07_caliph gold = oumma_v07_investiture_gold }
-		add_character_modifier = { modifier = oumma_v07_invested_modifier years = 20 }
-		scope:oumma_v07_caliph = {
-			add_prestige = 100
-			add_opinion = { target = root modifier = respect_opinion opinion = 20 }
-		}
-		oumma_v07_change_legitimacy_effect = { VALUE = 2 }
-		oumma_v07_change_ulema_effect = { VALUE = 5 }
-		custom_tooltip = oumma_v07_seek_investiture_decision_effect_tt
-		hidden_effect = { %s }
-	}
-	ai_potential = { is_independent_ruler = yes }
-	ai_will_do = {
-		base = 15
-		modifier = { add = 20 ai_zeal >= 25 }
-		modifier = { add = 15 oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
-		modifier = { factor = 0 gold < 250 }
-	}
-""" % (common_shown, same_faith, no_war, failures, log("investiture")),
-        ("Demander l'investiture du calife", "Ask the Caliph for Investiture"),
-        ("Le calife envoie un diplôme et une robe d'honneur : vos titres sont reconnus au nom de la communauté des croyants. Le calife y gagne de l'or et de la légitimité.",
-         "The Caliph sends a diploma and a robe of honour: your titles are recognised in the name of the community of believers. The Caliph gains gold and legitimacy."),
-        ("Souverain musulman indépendant, duc ou plus, de la foi du calife.", "Independent Muslim ruler, duke or above, of the Caliph's faith."),
-        ("Demander l'investiture", "Ask for investiture"))
-    L.add("oumma_v07_seek_investiture_decision_effect_tt",
-          "Vous versez #V 100#! or au calife. Il gagne #V 100#! prestige et #V +2#! légitimité. Oulémas #V +5#!.",
-          "You pay #V 100#! gold to the Caliph. He gains #V 100#! prestige and #V +2#! legitimacy. Ulema #V +5#!.")
-
-    decision("oumma_v07_become_protector_decision", """	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
-	decision_group_type = oumma
-	sort_order = 78
-	ai_check_interval = 120
-	is_shown = {
-		oumma_l01_enabled_trigger = no
-%s		highest_held_title_tier >= tier_kingdom
-		NOT = { global_var:oumma_v07_protector ?= { is_alive = yes } }
-	}
-	is_valid = {
-		prestige >= oumma_v07_protector_prestige
-%s%s		custom_tooltip = {
-			text = oumma_v07_stronger_than_caliph_tt
-			max_military_strength > global_var:oumma_main_caliph.max_military_strength
-		}
-	}
-%s	cost = { prestige = oumma_v07_protector_prestige }
-	effect = {
-		set_global_variable = { name = oumma_v07_protector value = root }
-		add_character_modifier = { modifier = oumma_v07_caliph_protector_modifier }
-		if = {
-			limit = { NOT = { has_character_modifier = oumma_v07_invested_modifier } }
-			add_character_modifier = { modifier = oumma_v07_invested_modifier years = 20 }
-		}
-		oumma_v07_change_legitimacy_effect = { VALUE = -10 }
-		custom_tooltip = oumma_v07_become_protector_decision_effect_tt
-		save_scope_as = oumma_v07_rival
-		hidden_effect = {
-			global_var:oumma_main_caliph = { trigger_event = oumma_cal.0003 }
-			%s
-		}
-	}
-	ai_potential = { highest_held_title_tier >= tier_kingdom }
-	ai_will_do = {
-		base = 10
-		modifier = { add = 20 ai_ambition? = 0 }
-		modifier = { factor = 0 is_at_war = yes }
-	}
-""".replace("		modifier = { add = 20 ai_ambition? = 0 }\n", "		modifier = { add = 20 ai_greed >= 25 }\n")
-        % (common_shown, same_faith, no_war, failures, log("protector")),
-        ("Devenir protecteur du calife", "Become Protector of the Caliph"),
-        ("Le calife règne, mais c'est votre épée qui le garde. Les croyants vous voient comme le bras du califat, au prix de son autorité.",
-         "The Caliph reigns, but your sword guards him. The faithful see you as the arm of the Caliphate, at the cost of his authority."),
-        ("Roi ou plus, indépendant, plus fort que le calife. Un seul protecteur à la fois.", "King or above, independent, stronger than the Caliph. One protector at a time."),
-        ("Prendre le calife sous ma garde", "Take the Caliph under my guard"))
-    L.add("oumma_v07_become_protector_decision_effect_tt",
-          "Vous recevez l'investiture si vous ne l'avez pas. Légitimité du calife #N -10#!. Si vous attaquez le calife, vous perdez ce statut et #N 30#! d'approbation des oulémas.",
-          "You receive investiture if you lack it. Caliph legitimacy #N -10#!. If you attack the Caliph, you lose this status and #N 30#! ulema approval.")
-
-    decision("oumma_v07_renounce_protector_decision", """	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
-	decision_group_type = oumma
-	sort_order = 77
-	ai_check_interval = 0
-	is_shown = { oumma_l01_enabled_trigger = no oumma_v07_is_protector_trigger = yes }
-	is_valid = { always = yes }
-	effect = {
-		remove_character_modifier = oumma_v07_caliph_protector_modifier
-		remove_global_variable = oumma_v07_protector
-	}
-	ai_will_do = { base = 0 }
-""",
-        ("Renoncer à la protection du calife", "Renounce the Caliph's Protection"),
-        ("Vous rendez au calife la garde de sa personne.", "You hand the Caliph back the keeping of his person."),
-        ("Vous êtes protecteur du calife.", "You are Protector of the Caliph."),
-        ("Renoncer", "Renounce"))
-
     decision("oumma_v07_proclaim_anticaliph_decision", """	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
 	decision_group_type = oumma
 	sort_order = 76
@@ -536,7 +386,7 @@ oumma_v07_legitimacy_war_end_effect = {
         ("Se proclamer calife", "Proclaim Yourself Caliph"),
         ("Le calife de Bagdad n'est plus qu'une ombre. Vous montez en chaire et faites dire la khutba en votre nom : un second calife se dresse face au premier.",
          "The Caliph in Baghdad is but a shadow. You climb the minbar and have the khutba said in your name: a second Caliph rises against the first."),
-        ("Roi ou plus, indépendant, pendant une Fragmentation ou une Crise de votre front.", "King or above, independent, while your front is in Fragmentation or Crisis."),
+        ("Roi ou plus, indépendant, pendant une Fragmentation ou une Crise.", "King or above, independent, during a Fragmentation or a Crisis."),
         ("Je suis le commandeur des croyants", "I am the Commander of the Faithful"))
     L.add("oumma_v07_proclaim_anticaliph_decision_effect_tt",
           "Unité de l'Oumma #N -15#!, années d'unité remises à zéro, légitimité du calife #N -15#!. Vous et le calife pouvez vous déclarer une #V guerre de légitimité#!. Oulémas #N -15#! tant que dure votre titre.",
@@ -563,20 +413,13 @@ oumma_v07_legitimacy_war_end_effect = {
         ("Se soumettre", "Submit"))
 
     for k, fr, en in [
-        ("oumma_v07_same_faith_caliph_tt", "Vous partagez la foi du calife", "You share the Caliph's faith"),
-        ("oumma_v07_not_at_war_caliph_tt", "Vous n'êtes pas en guerre contre le calife", "You are not at war with the Caliph"),
-        ("oumma_v07_caliph_opinion_tt", "Le calife ne vous déteste pas (opinion d'au moins -25)", "The Caliph does not hate you (opinion of at least -25)"),
-        ("oumma_v07_stronger_than_caliph_tt", "Votre armée est plus forte que celle du calife", "Your army is stronger than the Caliph's"),
-        ("oumma_v07_anticaliph_phase_tt", "Votre front est en Fragmentation ou en Crise", "Your front is in Fragmentation or Crisis"),
+        ("oumma_v07_anticaliph_phase_tt", "L'Oumma est en Fragmentation ou en Crise", "The Ummah is in Fragmentation or Crisis"),
     ]:
         L.add(k, fr, en)
 
     modifier("oumma_v07_invested_modifier", "\ticon = prestige_positive\n\tvassal_opinion = 10\n\tmonthly_legitimacy_add = 0.3\n",
              ("Investi par le calife", "Le diplôme du calife confirme vos titres. Vos vassaux le savent."),
              ("Invested by the Caliph", "The Caliph's diploma confirms your titles. Your vassals know it."))
-    modifier("oumma_v07_caliph_protector_modifier", "\ticon = martial_positive\n\tmonthly_prestige = 1\n\tvassal_opinion = 10\n",
-             ("Protecteur du calife", "Votre épée garde le commandeur des croyants."),
-             ("Protector of the Caliph", "Your sword guards the Commander of the Faithful."))
     modifier("oumma_v07_anticaliph_modifier", "\ticon = piety_positive\n\tmonthly_piety = 1\n\tsame_faith_opinion = -5\n",
              ("Anti-calife", "Vous vous dites commandeur des croyants. Une partie de la communauté vous suit, l'autre vous maudit."),
              ("Anti-Caliph", "You claim to be Commander of the Faithful. Part of the community follows you, the rest curses you."))
@@ -584,12 +427,8 @@ oumma_v07_legitimacy_war_end_effect = {
     # Événements de notification
     ev = []
     for eid, theme, anim, fr, en in [
-        ("0001", "faith", "anger", ("Le protecteur déchu", "Vous avez porté les armes contre le calife que vous deviez protéger. Les oulémas parlent de trahison et votre titre de protecteur vous est retiré.", "Le serment est rompu."),
-         ("The Fallen Protector", "You took up arms against the Caliph you swore to protect. The ulema speak of treason and your title of protector is withdrawn.", "The oath is broken.")),
         ("0002", "faith", "anger", ("Un second calife", "[oumma_v07_rival.GetTitledFirstName] fait dire la khutba en son nom et se dit commandeur des croyants. La communauté se déchire.", "Il paiera cette insolence."),
          ("A Second Caliph", "[oumma_v07_rival.GetTitledFirstName] has the khutba said in their name and claims to be Commander of the Faithful. The community is torn.", "They will pay for this insolence.")),
-        ("0003", "faith", "worry", ("Un protecteur à la cour", "[oumma_v07_rival.GetTitledFirstName] se déclare protecteur du califat. Sa garde entoure désormais votre palais.", "Que Dieu nous garde de nos gardiens."),
-         ("A Protector at Court", "[oumma_v07_rival.GetTitledFirstName] declares themselves protector of the Caliphate. Their guard now surrounds your palace.", "May God guard us from our guardians.")),
     ]:
         rival = ""
         ev.append("""oumma_cal.%s = {
@@ -1592,7 +1431,7 @@ oumma_hajj.0010 = {
 	left_portrait = { character = root animation = happiness }
 	immediate = {
 		oumma_v07_change_ulema_effect = { VALUE = 5 }
-		oumma_change_rayonnement_effect = { VALUE = 3 }
+		add_prestige = 100
 		random = {
 			chance = 25
 			oumma_v07_hajj_scholar_effect = yes
@@ -1612,8 +1451,8 @@ oumma_hajj.0010 = {
           "La ville entière est sortie pour accueillir le pèlerin. Les oulémas vous saluent du titre de hajji, et l'on raconte déjà votre voyage dans les souks.",
           "The whole city has come out to greet the pilgrim. The ulema hail you as hajji, and the souks already tell the tale of your journey.")
     L.add("oumma_hajj.0010.a", "Louange à Dieu.", "Praise be to God.")
-    L.add("oumma_hajj.0010.tt", "Oulémas #V +5#!, rayonnement #V +3#!. Un savant rencontré en chemin vous suit parfois jusqu'à votre cour.",
-          "Ulema #V +5#!, influence #V +3#!. A scholar met on the way sometimes follows you to your court.")
+    L.add("oumma_hajj.0010.tt", "Oulémas #V +5#!, prestige #V +100#!. Un savant rencontré en chemin vous suit parfois jusqu'à votre cour.",
+          "Ulema #V +5#!, prestige #V +100#!. A scholar met on the way sometimes follows you to your court.")
     put("events/oumma_v07_hajj_events.txt", "".join(ev))
 
     put("common/on_action/oumma_v07_on_actions.txt", """
@@ -1928,66 +1767,18 @@ def district_slot():
 
 
 ###############################################################################
-# 7. Mouvements : membres visibles (0.7.1) et allégeance au calife sans DLC
+# 7. Mouvements : membres visibles (0.7.1)
 ###############################################################################
-MOVEMENTS = ["legitimists", "emirs", "ghazis", "ulema", "protected"]
-
-
-def movements_allegiance():
-    blocks = []
-    for m in MOVEMENTS:
-        blocks.append("""	clear_variable_list = oumma_mv_members_%(m)s
-	clear_variable_list = oumma_mv_tmp_%(m)s
-	every_situation_sub_region_participant = {
-		limit = {
-			highest_held_title_tier >= tier_county
-			var:oumma_movement ?= flag:%(m)s
-			exists = capital_county
-			scope:oumma_v07_mv_front = { situation_sub_region_has_county = prev.capital_county }
-		}
-		scope:oumma_v07_mv_front = { add_to_variable_list = { name = oumma_mv_tmp_%(m)s target = prev } }
-	}
-	# 0.8.5 : liste triée par puissance, comme la fenêtre des mouvements du cycle dynastique
-	set_variable = { name = oumma_mv_rank value = 0 }
-	while = {
-		limit = { has_variable_list = oumma_mv_tmp_%(m)s }
-		ordered_in_list = {
-			variable = oumma_mv_tmp_%(m)s
-			order_by = oumma_v08_mv_power
-			max = 1
-			save_scope_as = oumma_mv_next
-		}
-		add_to_variable_list = { name = oumma_mv_members_%(m)s target = scope:oumma_mv_next }
-		remove_list_variable = { name = oumma_mv_tmp_%(m)s target = scope:oumma_mv_next }
-		change_variable = { name = oumma_mv_rank add = 1 }
-		if = { limit = { var:oumma_mv_rank = 1 } set_variable = { name = oumma_leader_%(m)s value = scope:oumma_mv_next } }
-		if = { limit = { var:oumma_mv_rank = 2 } set_variable = { name = oumma_top2_%(m)s value = scope:oumma_mv_next } }
-		if = { limit = { var:oumma_mv_rank = 3 } set_variable = { name = oumma_top3_%(m)s value = scope:oumma_mv_next } }
-	}
-	if = { limit = { var:oumma_mv_rank < 1 exists = var:oumma_leader_%(m)s } remove_variable = oumma_leader_%(m)s }
-	if = { limit = { var:oumma_mv_rank < 2 exists = var:oumma_top2_%(m)s } remove_variable = oumma_top2_%(m)s }
-	if = { limit = { var:oumma_mv_rank < 3 exists = var:oumma_top3_%(m)s } remove_variable = oumma_top3_%(m)s }
-	remove_variable = oumma_mv_rank
-""" % {"m": m})
+def movements():
     put("common/script_values/oumma_v07_values.txt", """
 # 0.8.5 : puissance d'un membre dans son mouvement (tri, chef, affichage)
 oumma_v08_mv_power = {
 	value = 0
-	if = { # L03-2 : comtés attribués au membre, sans double comptage
-		limit = {
-			oumma_l01_enabled_trigger = yes
-			has_variable = oumma_l03_mv_counties
-		}
+	if = { # comtés attribués au membre, sans double comptage (oumma_cycle_effects.txt)
+		limit = { has_variable = oumma_l03_mv_counties }
 		add = {
 			value = var:oumma_l03_mv_counties
 			desc = OUMMA_L03_POWER_COUNTIES
-		}
-	}
-	else_if = {
-		limit = { oumma_l01_enabled_trigger = no }
-		add = {
-			value = realm_size
-			desc = OUMMA_V08_POWER_REALM
 		}
 	}
 	add = {
@@ -2009,363 +1800,33 @@ oumma_v08_mv_power = {
 """)
     put("common/scripted_effects/oumma_v07_effects.txt", """
 ############################
-# Mouvements : membres et chefs (0.7.1)
+# Mouvements : membres et chefs (0.7.1, cycle unique 0.10)
 ############################
 
-# scope = front. Liste des membres de chaque mouvement triée par puissance (0.8.5) ; chef = le plus puissant.
-oumma_v07_mv_refresh_effect = {
-	save_scope_as = oumma_v07_mv_front
-%s}
-
-# scope = personnage : rafraîchit le front de sa capitale (appelé quand on rejoint ou quitte un mouvement).
+# Un joueur rejoint ou quitte un mouvement : les listes et les parts de l'Oumma sont recomptées.
 oumma_v07_mv_refresh_player_effect = {
-	# 0.8.7 : caché, sinon l'infobulle lit oumma_mv_rank avant qu'il soit posé (milliers d'erreurs)
 	hidden_effect = {
-		if = {
-			limit = { exists = capital_county }
-			capital_county = { save_scope_as = oumma_v07_mv_county }
-			situation:oumma_situation ?= {
-				every_situation_sub_region = {
-					limit = { has_variable = oumma_awake situation_sub_region_has_county = scope:oumma_v07_mv_county }
-					oumma_v07_mv_refresh_effect = yes
-				}
-			}
+		situation:oumma_situation ?= {
+			situation_sub_region:oumma_cycle ?= { oumma_cycle_mv_recount_effect = yes }
 		}
-	}
-}
-
-############################
-# Allégeance au calife (0.7.1), sans DLC : traits partisan et détracteur du jeu
-############################
-
-oumma_v07_become_supporter_effect = {
-	if = {
-		limit = { has_trait = fp3_struggle_detractor }
-		remove_trait = fp3_struggle_detractor
-	}
-	add_trait_force_tooltip = fp3_struggle_supporter
-}
-
-oumma_v07_become_detractor_effect = {
-	if = {
-		limit = { has_trait = fp3_struggle_supporter }
-		remove_trait = fp3_struggle_supporter
-	}
-	add_trait_force_tooltip = fp3_struggle_detractor
-}
-""" % "".join(blocks))
-
-    put("common/scripted_guis/oumma_v07_scripted_guis.txt", """
-# Bouton « Membres » des cartes de mouvement : recalcule la liste avant de l'afficher.
-oumma_v07_refresh_members_sgui = {
-	scope = character
-	saved_scopes = { oumma_view }
-	effect = {
-		scope:oumma_view ?= { oumma_v07_mv_refresh_effect = yes }
 	}
 }
 """)
     L.add("OUMMA_V07_MEMBERS_BUTTON", "Membres", "Members")
-    L.add("OUMMA_V07_MEMBERS_TT", "Ouvrir la liste des membres de ce mouvement sur ce front, triés par puissance. Le chef est le plus puissant.",
-          "Open the list of this movement's members on this front, sorted by power. The leader is the most powerful.")
+    L.add("OUMMA_V07_MEMBERS_TT", "Ouvrir la liste des membres de ce mouvement dans toute l'Oumma, triés par puissance. Le chef est le plus puissant.",
+          "Open the list of this movement's members across the Ummah, sorted by power. The leader is the most powerful.")
     L.add("OUMMA_V08_MEMBERS_SORT", "Trié par : #high Puissance du mouvement#!", "Sorted by: #high Movement Power#!")
     L.add("OUMMA_V08_MEMBER_POWER", "Puissance : #V [Character.MakeScope.ScriptValue('oumma_v08_mv_power')|0]#!", "Power: #V [Character.MakeScope.ScriptValue('oumma_v08_mv_power')|0]#!")
     L.add("OUMMA_V08_TOP_POWER", "#V [Character.MakeScope.ScriptValue('oumma_v08_mv_power')|0]#!", "#V [Character.MakeScope.ScriptValue('oumma_v08_mv_power')|0]#!")
     L.add("OUMMA_V08_MEMBERS_CHARS", "personnages", "Characters")
     L.add("OUMMA_V08_MOVEMENT_LEADER", "Chef du mouvement", "Movement Leader")
-    L.add("OUMMA_V08_POWER_REALM", "Taille du royaume", "Realm size")
     L.add("OUMMA_V08_POWER_TIER", "Rang du titre principal", "Primary title rank")
     L.add("OUMMA_V08_POWER_PRESTIGE", "Niveau de prestige", "Prestige level")
     L.add("OUMMA_V08_POWER_PIETY", "Niveau de piété", "Piety level")
     L.add("OUMMA_V07_YOU_ARE_MEMBER", "Vous êtes membre de ce mouvement", "You are a member of this movement")
     L.add("OUMMA_V07_YOU_ARE_NOT_MEMBER", "Vous n'êtes pas membre", "You are not a member")
-    L.add("OUMMA_V07_NO_MEMBERS", "Aucun membre sur ce front.", "No members on this front.")
+    L.add("OUMMA_V07_NO_MEMBERS", "Aucun membre.", "No members.")
 
-    # Interaction « Changer d'allégeance »
-    put("common/character_interactions/oumma_v07_interactions.txt", """
-# Comme l'interaction du jeu de base (DLC Legacy of Persia, lutte persane active), mais sans DLC :
-# entre musulmans d'un front éveillé, convaincre un souverain de rejoindre votre camp envers le calife.
-oumma_v07_change_allegiance_interaction = {
-	interface_priority = 30
-	category = interaction_category_diplomacy
-	common_interaction = yes
-	desc = oumma_v07_change_allegiance_interaction_desc
-	icon = change_allegiance
-	greeting = positive
-	notification_text = oumma_v07_change_allegiance_notification
-	send_options_exclusive = no
-	ai_maybe = yes
-
-	is_shown = {
-		scope:recipient != scope:actor
-		oumma_v07_caliph_exists_trigger = yes
-		scope:actor = {
-			oumma_is_muslim_trigger = yes
-			OR = {
-				has_trait = fp3_struggle_supporter
-				has_trait = fp3_struggle_detractor
-			}
-		}
-		scope:recipient = {
-			is_ruler = yes
-			oumma_is_muslim_trigger = yes
-			oumma_character_in_awake_front_trigger = yes
-			NOT = { this = global_var:oumma_main_caliph }
-		}
-		OR = {
-			AND = {
-				scope:actor = { has_trait = fp3_struggle_detractor }
-				scope:recipient = { NOT = { has_trait = fp3_struggle_detractor } }
-			}
-			AND = {
-				scope:actor = { has_trait = fp3_struggle_supporter }
-				scope:recipient = { NOT = { has_trait = fp3_struggle_supporter } }
-			}
-		}
-	}
-
-	is_valid_showing_failures_only = {
-		scope:recipient = {
-			is_at_war = no
-			custom_tooltip = {
-				text = oumma_v07_change_allegiance_recent_tt
-				NOT = { has_character_flag = oumma_v07_allegiance_cooldown }
-			}
-			custom_tooltip = {
-				text = oumma_v07_change_allegiance_refused_tt
-				NOT = { has_character_flag = oumma_v07_allegiance_refused }
-			}
-			trigger_if = {
-				limit = { has_trait = fp3_struggle_supporter }
-				NOT = { is_allied_to = global_var:oumma_main_caliph }
-			}
-		}
-		scope:actor = { is_available_adult = yes }
-	}
-
-	auto_accept = {
-		custom_description = {
-			text = "spending_hook"
-			subject = scope:actor
-			object = scope:recipient
-			scope:hook = yes
-		}
-	}
-
-	ai_accept = {
-		base = 0
-		modifier = {
-			add = -25
-			scope:actor = { has_trait = fp3_struggle_supporter }
-			scope:recipient = { has_trait = fp3_struggle_detractor }
-			desc = INTERACTION_DETRACTOR
-		}
-		modifier = {
-			add = -25
-			scope:actor = { has_trait = fp3_struggle_detractor }
-			scope:recipient = { has_trait = fp3_struggle_supporter }
-			desc = INTERACTION_SUPPORTER
-		}
-		opinion_modifier = {
-			who = scope:recipient
-			opinion_target = scope:actor
-		}
-		opinion_modifier = {
-			who = scope:recipient
-			opinion_target = global_var:oumma_main_caliph
-			multiplier = {
-				value = 0.5
-				if = {
-					limit = { scope:actor = { has_trait = fp3_struggle_detractor } }
-					multiply = -1
-				}
-			}
-		}
-		modifier = {
-			add = 25
-			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_ZEALOUS
-			scope:actor = { has_trait = fp3_struggle_supporter }
-			scope:recipient = { has_trait = zealous }
-		}
-		modifier = {
-			add = 25
-			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_CYNICAL
-			scope:actor = { has_trait = fp3_struggle_detractor }
-			scope:recipient = { has_trait = cynical }
-		}
-		modifier = {
-			add = 25
-			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_FICKLE
-			scope:recipient = { has_trait = fickle }
-		}
-		modifier = {
-			add = -25
-			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_STUBBORN
-			scope:recipient = { has_trait = stubborn }
-		}
-		modifier = {
-			add = { value = scope:actor.diplomacy multiply = 5 }
-			desc = INTERACTION_DIPLOMACY_ACTOR
-		}
-		modifier = {
-			add = { value = scope:recipient.diplomacy multiply = -3 }
-			desc = INTERACTION_DIPLOMACY_RECIPIENT
-		}
-	}
-
-	cost = {
-		prestige = 100
-	}
-
-	send_option = {
-		flag = hook
-		is_valid = {
-			scope:actor = { has_usable_hook = scope:recipient }
-		}
-		localization = GENERIC_SPEND_A_HOOK
-	}
-
-	on_send = {
-		if = {
-			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=sent"
-			debug_log_date = yes
-			debug_log_scopes = yes
-		}
-	}
-
-	on_accept = {
-		if = {
-			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=accepted"
-			debug_log_date = yes
-			debug_log_scopes = yes
-		}
-		if = {
-			limit = { always = scope:hook }
-			scope:actor = { use_hook = scope:recipient }
-		}
-		scope:recipient = {
-			add_character_flag = { flag = oumma_v07_allegiance_cooldown years = 5 }
-			if = {
-				limit = { scope:actor = { has_trait = fp3_struggle_detractor } }
-				oumma_v07_become_detractor_effect = yes
-			}
-			else = {
-				oumma_v07_become_supporter_effect = yes
-			}
-		}
-		scope:actor = {
-			send_interface_toast = {
-				type = event_toast_effect_good
-				title = oumma_v07_change_allegiance_accepted
-				left_icon = scope:recipient
-			}
-		}
-		hidden_effect = { %s }
-	}
-
-	on_decline = {
-		if = {
-			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_v07_change_allegiance_interaction|stage=declined"
-			debug_log_date = yes
-			debug_log_scopes = yes
-		}
-		scope:recipient = {
-			add_character_flag = { flag = oumma_v07_allegiance_refused years = 2 }
-		}
-		scope:actor = {
-			send_interface_toast = {
-				type = event_toast_effect_bad
-				title = oumma_v07_change_allegiance_declined
-				left_icon = scope:recipient
-			}
-		}
-	}
-
-	ai_frequency = 24
-	ai_potential = {
-		highest_held_title_tier >= tier_duchy
-		OR = {
-			has_trait = fp3_struggle_supporter
-			has_trait = fp3_struggle_detractor
-		}
-	}
-	ai_targets = { ai_recipients = neighboring_rulers }
-	ai_will_do = {
-		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
-		base = 10
-		modifier = { add = 20 oumma_is_caliph_trigger = yes }
-	}
-}
-""" % log("change_allegiance"))
-    for k, fr, en in [
-        ("oumma_v07_change_allegiance_interaction", "Changer d'allégeance", "Change Allegiance"),
-        ("oumma_v07_change_allegiance_interaction_desc",
-         "Convaincre [recipient.GetTitledFirstName] de rejoindre votre camp envers le calife : partisan si vous l'êtes, détracteur si vous l'êtes.",
-         "Convince [recipient.GetTitledFirstName] to join your side towards the Caliph: supporter if you are one, detractor if you are one."),
-        ("oumma_v07_change_allegiance_notification", "[actor.GetTitledFirstName] vous demande de changer de camp envers le calife.",
-         "[actor.GetTitledFirstName] asks you to change sides towards the Caliph."),
-        ("oumma_v07_change_allegiance_recent_tt", "A changé de camp il y a moins de 5 ans", "Changed sides less than 5 years ago"),
-        ("oumma_v07_change_allegiance_refused_tt", "A refusé une demande il y a moins de 2 ans", "Refused a request less than 2 years ago"),
-        ("oumma_v07_change_allegiance_accepted", "Il rejoint votre camp", "They join your side"),
-        ("oumma_v07_change_allegiance_declined", "Il refuse de changer de camp", "They refuse to change sides"),
-    ]:
-        L.add(k, fr, en)
-
-    decision("oumma_v07_change_own_allegiance_decision", """	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
-	decision_group_type = oumma
-	sort_order = 81
-	ai_check_interval = 120
-	cooldown = { years = 10 }
-	is_shown = {
-		oumma_muslim_ruler_trigger = yes
-		oumma_is_caliph_trigger = no
-		oumma_v07_caliph_exists_trigger = yes
-		oumma_character_in_awake_front_trigger = yes
-	}
-	is_valid = {
-		is_at_war = no
-		trigger_if = {
-			limit = { has_trait = fp3_struggle_detractor }
-			piety >= 150
-		}
-		trigger_else = {
-			prestige >= 150
-		}
-	}
-	is_valid_showing_failures_only = {
-		is_imprisoned = no
-		is_capable_adult = yes
-	}
-	effect = {
-		if = {
-			limit = { has_trait = fp3_struggle_detractor }
-			add_piety = -150
-			oumma_v07_become_supporter_effect = yes
-			global_var:oumma_main_caliph = { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }
-		}
-		else = {
-			add_prestige = -150
-			oumma_v07_become_detractor_effect = yes
-			global_var:oumma_main_caliph = { add_opinion = { target = root modifier = angry_opinion opinion = -15 } }
-		}
-		hidden_effect = { %s }
-	}
-	ai_potential = { highest_held_title_tier >= tier_duchy }
-	ai_will_do = {
-		base = 0
-		modifier = { add = 10 has_trait = fp3_struggle_supporter global_var:oumma_main_caliph = { opinion = { target = root value <= -25 } } }
-		modifier = { add = 10 has_trait = fp3_struggle_detractor global_var:oumma_main_caliph = { opinion = { target = root value >= 40 } } }
-	}
-""" % log("change_own_allegiance"),
-        ("Changer de camp envers le calife", "Change Sides towards the Caliph"),
-        ("Partisan, vous rompez avec le calife ; détracteur, vous faites dire la prière du vendredi en son nom.",
-         "As a supporter you break with the Caliph; as a detractor you have the Friday prayer said in his name."),
-        ("Détracteur : 150 piété pour devenir partisan. Partisan ou sans camp : 150 prestige pour devenir détracteur.",
-         "Detractor: 150 piety to become a supporter. Supporter or neutral: 150 prestige to become a detractor."),
-        ("Changer de camp", "Change sides"))
 
 
 ###############################################################################
@@ -2428,13 +1889,13 @@ oumma_v07_yearly_playable = {
          ("Test: coup certain at my death", "For 30 days, your heir will suffer a mamluk coup if you die (an adult mamluk is needed at court).")),
         ("oumma_v07_debug_piety_decision",
          "add_piety = 1000\n\t\tadd_prestige = 1000\n\t\tadd_gold = 500",
-         ("Test : 1000 piété, 1000 prestige, 500 or", "Pour tester l'investiture, le protecteur et l'anti-calife."),
-         ("Test: 1000 piety, 1000 prestige, 500 gold", "To test investiture, protector and anti-caliph.")),
+         ("Test : 1000 piété, 1000 prestige, 500 or", "Pour tester les accords et l'anti-calife."),
+         ("Test: 1000 piety, 1000 prestige, 500 gold", "To test agreements and the anti-caliph.")),
         # 0.8.4 : préparation des tests (demande de Malek)
         ("oumma_v08_debug_prepare_all_decision",
-         "add_gold = 5000\n\t\tadd_piety = 2000\n\t\tadd_prestige = 2000\n\t\toumma_change_rayonnement_effect = { VALUE = 60 }\n\t\tset_variable = { name = oumma_mamluk_market value = yes }\n\t\tadd_oumma_din_lifestyle_perk_points = 9\n\t\tculture = { join_era = culture_era_early_medieval join_era = culture_era_high_medieval }",
-         ("Test : tout préparer", "5000 or, 2000 piété, 2000 prestige, 60 de rayonnement, marché aux mamelouks ouvert, 9 points Dîn, et votre culture passe au Haut Moyen Âge (château III et madrasa III constructibles)."),
-         ("Test: prepare everything", "5000 gold, 2000 piety, 2000 prestige, 60 influence, mamluk market open, 9 Din perk points, and your culture enters the High Medieval era (castle III and madrasa III can be built).")),
+         "add_gold = 5000\n\t\tadd_piety = 2000\n\t\tadd_prestige = 2000\n\t\tset_variable = { name = oumma_mamluk_market value = yes }\n\t\tadd_oumma_din_lifestyle_perk_points = 9\n\t\tculture = { join_era = culture_era_early_medieval join_era = culture_era_high_medieval }",
+         ("Test : tout préparer", "5000 or, 2000 piété, 2000 prestige, marché aux mamelouks ouvert, 9 points Dîn, et votre culture passe au Haut Moyen Âge (château III et madrasa III constructibles)."),
+         ("Test: prepare everything", "5000 gold, 2000 piety, 2000 prestige, mamluk market open, 9 Din perk points, and your culture enters the High Medieval era (castle III and madrasa III can be built).")),
         ("oumma_v08_debug_yearly_now_decision",
          "oumma_v07_ulema_yearly_effect = yes\n\t\toumma_v07_mamluk_training_effect = yes\n\t\toumma_v07_caliphate_yearly_effect = yes\n\t\tevery_county = {\n\t\t\tlimit = { has_variable = oumma_dhimmi_share }\n\t\t\toumma_v07_dhimmi_yearly_effect = yes\n\t\t}",
          ("Test : bilan annuel maintenant", "Lance tout de suite le bilan annuel : oulémas, formation des mamelouks, califat et communautés protégées."),
@@ -2496,6 +1957,6 @@ if __name__ == "__main__":
     dhimmis()
     waqf_links()
     district_slot()
-    movements_allegiance()
+    movements()
     hooks()
     write()

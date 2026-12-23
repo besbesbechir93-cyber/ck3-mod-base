@@ -1,4 +1,4 @@
-﻿# L04 — Couche civilisationnelle (règle « Accords négociés »).
+﻿# L04 — Couche civilisationnelle .
 # Six domaines par front : capacité / besoin, comté par comté (chaque comté
 # compte une seule fois, quel que soit le nombre de suzerains au-dessus).
 # Paramètres de prototype, à régler après les campagnes.
@@ -21,10 +21,7 @@ oumma_l04_strong_score = 75         # un domaine à ce score ou plus ouvre sa pr
 oumma_l04_chronic_reviews = 5       # bilans consécutifs en déficit avant aggravation
 # Délai du risque administratif (5 ans) et durée des marques (400 jours) : littéraux dans oumma_l04_effects.txt.
 
-# Points vers les phases natives (même échelle que oumma_catalyst_values.txt).
-oumma_cat_l04_civ_crisis_to_crisis = { value = 35 multiply = oumma_speed_mult }
-oumma_cat_l04_civ_reconstruction_to_renewal = { value = 35 multiply = oumma_speed_mult }
-oumma_cat_l04_civ_flourish_to_coexistence = { value = 35 multiply = oumma_speed_mult }
+# Points vers les phases : oumma_catalyst_values.txt (tools/gen/gen_situation.py).
 
 ############################
 # Comté (scope : titre de comté tenu par un souverain suprême musulman)
@@ -266,8 +263,8 @@ oumma_l04_army_ratio = {
 ############################
 
 oumma_l04_civil_war_malus = {
-	value = oumma_front_muslim_civil_wars
-	multiply = 10
+	value = oumma_cycle_civil_war_share
+	multiply = 60
 	max = 30
 }
 

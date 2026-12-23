@@ -1,0 +1,639 @@
+﻿# 0.10 — Cycle unique de l'Oumma (docs/dev/CYCLE_CONCEPTION.md).
+# La sous-région sans terre oumma_cycle porte la phase, les points, les mouvements, l'ordre
+# politique, l'état et l'histoire. Les régions (oumma_front_<empire>) portent leur stabilité,
+# leurs six domaines et leur gardien ; leur phase est une copie de celle du cycle.
+# Écrivain unique des variables oumma_cycle_*, oumma_guardian*, oumma_stability et oumma_mv_*.
+
+############################
+# Points de phase
+############################
+
+# $CATALYST$ donne ses points au cycle : une fois par an et par cause, et au plus
+# oumma_cycle_events_max causes par an. Une série de guerres ne change pas la phase d'un coup.
+oumma_cycle_catalyst_effect = {
+	situation:oumma_situation ?= {
+		situation_sub_region:oumma_cycle ?= {
+			if = {
+				limit = {
+					NOT = { has_variable = oumma_cap_$CATALYST$ }
+					oumma_cycle_events < oumma_cycle_events_max
+				}
+				set_variable = { name = oumma_cap_$CATALYST$ value = yes years = 1 }
+				set_variable = { name = oumma_cycle_events value = { value = oumma_cycle_events add = 1 } }
+				trigger_sub_region_catalyst = $CATALYST$
+			}
+		}
+	}
+}
+
+# Fait majeur (fondation ou perte du Dar) : hors plafond.
+oumma_cycle_major_catalyst_effect = {
+	situation:oumma_situation ?= {
+		situation_sub_region:oumma_cycle ?= { trigger_sub_region_catalyst = $CATALYST$ }
+	}
+}
+
+############################
+# Phase commune
+############################
+
+# scope = cycle. Phase de départ (partie qui commence) : pas d'annonce ni d'archive.
+oumma_cycle_start_phase_effect = {
+	set_variable = { name = oumma_last_phase value = flag:$KEY$ }
+	set_variable = { name = oumma_phase_years value = 0 }
+	if = {
+		limit = { NOT = { sub_region_current_phase = oumma_phase_$KEY$ } }
+		change_phase = oumma_phase_$KEY$
+	}
+	situation:oumma_situation ?= { oumma_cycle_sync_phase_effect = { KEY = $KEY$ } }
+}
+
+# root = situation. Les régions prennent la phase du cycle.
+oumma_cycle_sync_phase_effect = {
+	every_situation_sub_region = {
+		limit = {
+			NOT = { has_variable = oumma_is_cycle }
+			NOT = { sub_region_current_phase = oumma_phase_$KEY$ }
+		}
+		change_phase = oumma_phase_$KEY$
+	}
+}
+
+# scope = situation. Filet annuel : une région qui aurait changé seule reprend la phase du cycle.
+oumma_cycle_resync_effect = {
+	if = {
+		limit = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
+		oumma_cycle_sync_phase_effect = { KEY = caliphate }
+	}
+	else_if = {
+		limit = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
+		oumma_cycle_sync_phase_effect = { KEY = coexistence }
+	}
+	else_if = {
+		limit = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
+		oumma_cycle_sync_phase_effect = { KEY = fragmentation }
+	}
+	else_if = {
+		limit = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+		oumma_cycle_sync_phase_effect = { KEY = sultans }
+	}
+	else_if = {
+		limit = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+		oumma_cycle_sync_phase_effect = { KEY = crisis }
+	}
+	else_if = {
+		limit = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_renewal } }
+		oumma_cycle_sync_phase_effect = { KEY = renewal }
+	}
+}
+
+# root = situation, scope:situation_sub_region = sous-région dont la phase commence.
+# Seul le cycle agit ; il entraîne ensuite les régions.
+oumma_on_phase_start_effect = {
+	if = {
+		limit = {
+			has_global_variable = oumma_setup_done
+			scope:situation_sub_region = {
+				has_variable = oumma_is_cycle
+				NOT = { var:oumma_last_phase ?= flag:$PHASE$ }
+			}
+		}
+		change_global_variable = { name = oumma_phase_changes add = 1 }
+		scope:situation_sub_region = {
+			save_scope_as = oumma_cycle_scope
+			oumma_cycle_archive_effect = { NEXT = flag:$PHASE$ }
+			set_variable = { name = oumma_last_phase value = flag:$PHASE$ }
+			set_variable = { name = oumma_phase_years value = 0 }
+			oumma_cycle_mv_rewards_effect = yes
+		}
+		oumma_cycle_sync_phase_effect = { KEY = $PHASE$ }
+		every_player = {
+			limit = {
+				exists = capital_county
+				OR = {
+					oumma_is_muslim_trigger = yes
+					oumma_character_in_awake_front_trigger = yes
+				}
+			}
+			set_variable = { name = oumma_notify_phase value = flag:$PHASE$ days = 30 }
+			trigger_event = oumma_sit.0001
+		}
+		oumma_mirror_globals_effect = yes
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.10.0|event=phase_change"
+			debug_log_scopes = yes
+		}
+	}
+}
+
+# scope = cycle. Les huit dernières phases, la plus récente en 1.
+oumma_cycle_archive_effect = {
+	oumma_cycle_archive_shift_effect = { A = 7 B = 8 }
+	oumma_cycle_archive_shift_effect = { A = 6 B = 7 }
+	oumma_cycle_archive_shift_effect = { A = 5 B = 6 }
+	oumma_cycle_archive_shift_effect = { A = 4 B = 5 }
+	oumma_cycle_archive_shift_effect = { A = 3 B = 4 }
+	oumma_cycle_archive_shift_effect = { A = 2 B = 3 }
+	oumma_cycle_archive_shift_effect = { A = 1 B = 2 }
+	set_variable = { name = oumma_soc_year1 value = current_year }
+	set_variable = { name = oumma_soc_from1 value = var:oumma_last_phase }
+	set_variable = { name = oumma_soc_to1 value = $NEXT$ }
+}
+
+oumma_cycle_archive_shift_effect = {
+	if = {
+		limit = { has_variable = oumma_soc_year$A$ }
+		set_variable = { name = oumma_soc_year$B$ value = var:oumma_soc_year$A$ }
+		set_variable = { name = oumma_soc_from$B$ value = var:oumma_soc_from$A$ }
+		set_variable = { name = oumma_soc_to$B$ value = var:oumma_soc_to$A$ }
+	}
+}
+
+############################
+# Régions : bilan annuel, gardien
+############################
+
+# scope = région du cycle.
+oumma_region_yearly_effect = {
+	oumma_l03_front_count_effect = yes
+	oumma_l04_front_civ_effect = yes
+	set_variable = { name = oumma_stability value = oumma_region_stability_value }
+	set_variable = { name = oumma_banner_share value = oumma_front_banner_share }
+	oumma_region_guardian_effect = yes
+	oumma_region_bonus_decay_effect = { D = adm }
+	oumma_region_bonus_decay_effect = { D = mil }
+	oumma_region_bonus_decay_effect = { D = eco }
+	oumma_region_bonus_decay_effect = { D = kno }
+	oumma_region_bonus_decay_effect = { D = rel }
+	oumma_region_bonus_decay_effect = { D = soc }
+}
+
+# scope = région. Le détenteur musulman du titre d'empire ; à défaut, le souverain suprême
+# musulman qui y tient le plus de comtés.
+oumma_region_guardian_effect = {
+	save_scope_as = oumma_guarded
+	if = {
+		limit = {
+			var:oumma_coa.holder ?= {
+				oumma_is_muslim_trigger = yes
+				any_realm_county = { scope:oumma_guarded = { situation_sub_region_has_county = prev } }
+			}
+		}
+		var:oumma_coa.holder = { save_scope_as = oumma_new_guardian }
+	}
+	else = {
+		every_situation_sub_region_county = {
+			limit = {
+				exists = holder
+				holder.top_liege = { oumma_is_muslim_trigger = yes }
+			}
+			holder.top_liege = {
+				if = {
+					limit = { NOT = { is_in_list = oumma_guardian_candidates } }
+					set_variable = { name = oumma_guardian_n value = 0 }
+					add_to_temporary_list = oumma_guardian_candidates
+				}
+				change_variable = { name = oumma_guardian_n add = 1 }
+			}
+		}
+		ordered_in_list = {
+			list = oumma_guardian_candidates
+			order_by = var:oumma_guardian_n
+			max = 1
+			save_scope_as = oumma_new_guardian
+		}
+		every_in_list = {
+			list = oumma_guardian_candidates
+			remove_variable = oumma_guardian_n
+			remove_from_list = oumma_guardian_candidates
+		}
+	}
+	# Changement de gardien
+	if = {
+		limit = {
+			exists = var:oumma_guardian
+			NOT = { var:oumma_guardian ?= scope:oumma_new_guardian }
+		}
+		remove_variable = oumma_guardian
+	}
+	if = {
+		limit = { exists = scope:oumma_new_guardian }
+		if = {
+			limit = { NOT = { exists = var:oumma_guardian } }
+			set_variable = { name = oumma_guardian value = scope:oumma_new_guardian }
+			var:oumma_coa = { save_scope_as = oumma_guarded_title }
+			scope:oumma_new_guardian = {
+				if = {
+					limit = { is_ai = no has_global_variable = oumma_setup_done }
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = oumma_guardian_named_toast
+						left_icon = this
+					}
+				}
+			}
+		}
+		scope:oumma_new_guardian = {
+			add_character_modifier = { modifier = oumma_guardian_modifier days = 400 }
+			if = {
+				limit = { scope:oumma_guarded = { oumma_front_stability >= oumma_guardian_good_stability } }
+				add_prestige = oumma_guardian_prestige
+			}
+			else_if = {
+				limit = { scope:oumma_guarded = { oumma_front_stability <= oumma_guardian_bad_stability } }
+				add_prestige = { value = oumma_guardian_prestige multiply = -1 }
+			}
+		}
+		clear_saved_scope = oumma_new_guardian
+	}
+}
+
+# scope = région. Les bonus laissés par les actions s'estompent de 3 par an.
+oumma_region_bonus_decay_effect = {
+	if = {
+		limit = { exists = var:oumma_bonus_$D$ }
+		if = {
+			limit = { var:oumma_bonus_$D$ > 3 }
+			change_variable = { name = oumma_bonus_$D$ subtract = 3 }
+		}
+		else_if = {
+			limit = { var:oumma_bonus_$D$ < -3 }
+			change_variable = { name = oumma_bonus_$D$ add = 3 }
+		}
+		else = { remove_variable = oumma_bonus_$D$ }
+	}
+}
+
+# scope = région. Points temporaires sur le domaine $D$ (adm, mil, eco, kno, rel, soc).
+oumma_region_bonus_effect = {
+	if = {
+		limit = { NOT = { exists = var:oumma_bonus_$D$ } }
+		set_variable = { name = oumma_bonus_$D$ value = 0 }
+	}
+	change_variable = { name = oumma_bonus_$D$ add = $VALUE$ }
+	clamp_variable = { name = oumma_bonus_$D$ min = -30 max = 30 }
+}
+
+# scope = personnage. Même chose sur la région de sa capitale.
+oumma_front_bonus_effect = {
+	if = {
+		limit = { exists = capital_county }
+		save_scope_as = oumma_bonus_actor
+		situation:oumma_situation ?= {
+			every_situation_sub_region = {
+				limit = {
+					has_variable = oumma_awake
+					situation_sub_region_has_county = scope:oumma_bonus_actor.capital_county
+				}
+				oumma_region_bonus_effect = { D = $D$ VALUE = $VALUE$ }
+			}
+		}
+	}
+}
+
+# scope = personnage. Aide à la région $FRONT$ : l'or relève l'économie, l'envoi d'hommes et de juges la société.
+oumma_aid_region_effect = {
+	custom_tooltip = oumma_aid_region_tt
+	hidden_effect = {
+		situation:oumma_situation.situation_sub_region:oumma_front_$FRONT$ ?= {
+			oumma_region_bonus_effect = { D = eco VALUE = 15 }
+			oumma_region_bonus_effect = { D = soc VALUE = 15 }
+			oumma_region_bonus_effect = { D = adm VALUE = 10 }
+		}
+		oumma_cycle_catalyst_effect = { CATALYST = oumma_catalyst_front_aided }
+	}
+}
+
+oumma_aid_refund_effect = {
+	add_gold = oumma_aid_gold_cost
+	add_prestige = oumma_aid_prestige_cost
+}
+
+############################
+# Mouvements : cinq pour toute l'Oumma (scope = cycle)
+############################
+
+# Bilan annuel : l'IA choisit ou quitte, puis tout est recompté.
+oumma_cycle_mv_update_effect = {
+	situation:oumma_situation = {
+		every_situation_participant = {
+			limit = {
+				is_ai = yes
+				oumma_cycle_mv_eligible_trigger = yes
+			}
+			if = {
+				limit = { has_variable = oumma_movement }
+				oumma_l03_mv_ai_review_effect = yes
+			}
+			else_if = {
+				limit = { NOT = { has_variable = oumma_l03_mv_cooldown } }
+				random = { chance = 25 oumma_mv_ai_pick_effect = yes }
+			}
+		}
+	}
+	oumma_cycle_mv_recount_effect = yes
+}
+
+# Membres, comtés, parts et chefs. Rejoué quand un joueur rejoint ou quitte un mouvement.
+oumma_cycle_mv_recount_effect = {
+	save_scope_as = oumma_cycle_scope
+	set_variable = { name = oumma_mv_total value = 0 }
+	oumma_cycle_mv_reset_effect = { MV = legitimists }
+	oumma_cycle_mv_reset_effect = { MV = emirs }
+	oumma_cycle_mv_reset_effect = { MV = ghazis }
+	oumma_cycle_mv_reset_effect = { MV = ulema }
+	oumma_cycle_mv_reset_effect = { MV = protected }
+	situation:oumma_situation = {
+		# Listes des membres
+		every_situation_participant = {
+			limit = { oumma_cycle_mv_eligible_trigger = yes }
+			set_variable = { name = oumma_l03_mv_counties value = 0 }
+			oumma_cycle_mv_list_effect = { MV = legitimists }
+			oumma_cycle_mv_list_effect = { MV = emirs }
+			oumma_cycle_mv_list_effect = { MV = ghazis }
+			oumma_cycle_mv_list_effect = { MV = ulema }
+			oumma_cycle_mv_list_effect = { MV = protected }
+		}
+		# Un comté compte une fois, pour le membre le plus proche en remontant vassal -> suzerain
+		every_situation_sub_region = {
+			limit = { has_variable = oumma_awake }
+			every_situation_sub_region_county = {
+				limit = { exists = holder }
+				scope:oumma_cycle_scope = { change_variable = { name = oumma_mv_total add = 1 } }
+				holder = {
+					if = {
+						limit = { oumma_cycle_mv_member_trigger = yes }
+						oumma_cycle_mv_attribute_effect = yes
+					}
+					else_if = {
+						limit = { liege ?= { oumma_cycle_mv_member_trigger = yes } }
+						liege = { oumma_cycle_mv_attribute_effect = yes }
+					}
+					else_if = {
+						limit = { liege.liege ?= { oumma_cycle_mv_member_trigger = yes } }
+						liege.liege = { oumma_cycle_mv_attribute_effect = yes }
+					}
+					else_if = {
+						limit = { liege.liege.liege ?= { oumma_cycle_mv_member_trigger = yes } }
+						liege.liege.liege = { oumma_cycle_mv_attribute_effect = yes }
+					}
+					else_if = {
+						limit = { liege.liege.liege.liege ?= { oumma_cycle_mv_member_trigger = yes } }
+						liege.liege.liege.liege = { oumma_cycle_mv_attribute_effect = yes }
+					}
+				}
+			}
+		}
+	}
+	oumma_cycle_mv_apply_effect = { MV = legitimists }
+	oumma_cycle_mv_apply_effect = { MV = emirs }
+	oumma_cycle_mv_apply_effect = { MV = ghazis }
+	oumma_cycle_mv_apply_effect = { MV = ulema }
+	oumma_cycle_mv_apply_effect = { MV = protected }
+}
+
+oumma_cycle_mv_reset_effect = {
+	set_variable = { name = oumma_mv_n_$MV$ value = 0 }
+	clear_variable_list = oumma_mv_all_$MV$
+	clear_variable_list = oumma_mv_members_$MV$
+}
+
+# scope = personnage
+oumma_cycle_mv_list_effect = {
+	if = {
+		limit = { var:oumma_movement ?= flag:$MV$ }
+		save_temporary_scope_as = oumma_mv_member
+		scope:oumma_cycle_scope = {
+			add_to_variable_list = { name = oumma_mv_all_$MV$ target = scope:oumma_mv_member }
+		}
+	}
+}
+
+# scope = personnage membre
+oumma_cycle_mv_attribute_effect = {
+	if = {
+		limit = { NOT = { has_variable = oumma_l03_mv_counties } }
+		set_variable = { name = oumma_l03_mv_counties value = 0 }
+	}
+	change_variable = { name = oumma_l03_mv_counties add = 1 }
+	oumma_cycle_mv_count_effect = { MV = legitimists }
+	oumma_cycle_mv_count_effect = { MV = emirs }
+	oumma_cycle_mv_count_effect = { MV = ghazis }
+	oumma_cycle_mv_count_effect = { MV = ulema }
+	oumma_cycle_mv_count_effect = { MV = protected }
+}
+
+oumma_cycle_mv_count_effect = {
+	if = {
+		limit = { var:oumma_movement ?= flag:$MV$ }
+		scope:oumma_cycle_scope = { change_variable = { name = oumma_mv_n_$MV$ add = 1 } }
+	}
+}
+
+# scope = cycle. Part, variation, chef et trois délégués du mouvement.
+oumma_cycle_mv_apply_effect = {
+	set_variable = { name = oumma_soc_mv_change_$MV$ value = 0 }
+	if = {
+		limit = { has_variable = oumma_mv_share_$MV$ }
+		set_variable = { name = oumma_soc_mv_change_$MV$ value = { value = 0 subtract = var:oumma_mv_share_$MV$ } }
+	}
+	set_variable = {
+		name = oumma_mv_share_$MV$
+		value = { value = var:oumma_mv_n_$MV$ divide = { value = var:oumma_mv_total min = 1 } }
+	}
+	change_variable = { name = oumma_soc_mv_change_$MV$ add = var:oumma_mv_share_$MV$ }
+	if = { limit = { exists = var:oumma_leader_$MV$ } remove_variable = oumma_leader_$MV$ }
+	if = { limit = { exists = var:oumma_soc_delegate_$MV$_1 } remove_variable = oumma_soc_delegate_$MV$_1 }
+	if = { limit = { exists = var:oumma_soc_delegate_$MV$_2 } remove_variable = oumma_soc_delegate_$MV$_2 }
+	if = { limit = { exists = var:oumma_soc_delegate_$MV$_3 } remove_variable = oumma_soc_delegate_$MV$_3 }
+	if = {
+		limit = { has_variable_list = oumma_mv_all_$MV$ }
+		ordered_in_list = {
+			variable = oumma_mv_all_$MV$
+			order_by = oumma_v08_mv_power
+			max = 25 # la fenêtre montre les 25 plus puissants
+			check_range_bounds = no
+			save_temporary_scope_as = oumma_mv_ranked
+			scope:oumma_cycle_scope = {
+				add_to_variable_list = { name = oumma_mv_members_$MV$ target = scope:oumma_mv_ranked }
+				if = {
+					limit = { NOT = { has_variable = oumma_leader_$MV$ } }
+					set_variable = { name = oumma_leader_$MV$ value = scope:oumma_mv_ranked }
+				}
+				else_if = {
+					limit = { NOT = { has_variable = oumma_soc_delegate_$MV$_1 } }
+					set_variable = { name = oumma_soc_delegate_$MV$_1 value = scope:oumma_mv_ranked }
+				}
+				else_if = {
+					limit = { NOT = { has_variable = oumma_soc_delegate_$MV$_2 } }
+					set_variable = { name = oumma_soc_delegate_$MV$_2 value = scope:oumma_mv_ranked }
+				}
+				else_if = {
+					limit = { NOT = { has_variable = oumma_soc_delegate_$MV$_3 } }
+					set_variable = { name = oumma_soc_delegate_$MV$_3 value = scope:oumma_mv_ranked }
+				}
+			}
+		}
+	}
+}
+
+# scope = cycle, var:oumma_last_phase = phase qui commence. Les membres du mouvement qui la visait,
+# et qui lui ont rendu service, sont récompensés.
+oumma_cycle_mv_rewards_effect = {
+	oumma_cycle_mv_reward_effect = { MV = legitimists KEY = caliphate GAIN = add_piety }
+	oumma_cycle_mv_reward_effect = { MV = emirs KEY = fragmentation GAIN = add_prestige }
+	oumma_cycle_mv_reward_effect = { MV = ghazis KEY = sultans GAIN = add_prestige }
+	oumma_cycle_mv_reward_effect = { MV = ulema KEY = renewal GAIN = add_piety }
+	oumma_cycle_mv_reward_effect = { MV = protected KEY = coexistence GAIN = add_prestige }
+}
+
+oumma_cycle_mv_reward_effect = {
+	if = {
+		limit = {
+			var:oumma_last_phase ?= flag:$KEY$
+			has_variable_list = oumma_mv_all_$MV$
+		}
+		every_in_list = {
+			variable = oumma_mv_all_$MV$
+			limit = {
+				is_alive = yes
+				var:oumma_movement ?= flag:$MV$
+				has_variable = oumma_l03_mv_service
+			}
+			add_character_modifier = { modifier = oumma_mv_$MV$_victory_modifier years = 15 }
+			$GAIN$ = oumma_mv_reward_value
+			if = {
+				limit = { is_ai = no }
+				send_interface_toast = {
+					title = oumma_mv_victory_toast_$MV$
+					left_icon = this
+				}
+			}
+		}
+	}
+}
+
+############################
+# Bilan du cycle (scope = cycle), après les bilans des régions
+############################
+
+# Additionne sur les régions du cycle : comtés, ordre politique, guerres entre musulmans, domaines.
+oumma_cycle_measures_effect = {
+	save_scope_as = oumma_cycle_scope
+	oumma_cycle_zero_effect = { V = oumma_l03_muslim_count }
+	oumma_cycle_zero_effect = { V = oumma_l03_caliphal_count }
+	oumma_cycle_zero_effect = { V = oumma_l03_sultanal_count }
+	oumma_cycle_zero_effect = { V = oumma_l03_emiral_count }
+	oumma_cycle_zero_effect = { V = oumma_l03_civil_war_count }
+	oumma_cycle_zero_effect = { V = oumma_l04_shock }
+	oumma_cycle_zero_effect = { V = oumma_l04_diversity }
+	oumma_cycle_zero_effect = { V = oumma_l04_n }
+	oumma_cycle_zero_effect = { V = oumma_cycle_counties }
+	oumma_cycle_zero_effect = { V = oumma_l04_score_adm }
+	oumma_cycle_zero_effect = { V = oumma_l04_score_mil }
+	oumma_cycle_zero_effect = { V = oumma_l04_score_eco }
+	oumma_cycle_zero_effect = { V = oumma_l04_score_kno }
+	oumma_cycle_zero_effect = { V = oumma_l04_score_rel }
+	oumma_cycle_zero_effect = { V = oumma_l04_score_soc }
+	situation:oumma_situation = {
+		every_situation_sub_region = {
+			limit = { has_variable = oumma_awake }
+			save_temporary_scope_as = oumma_summed
+			scope:oumma_cycle_scope = {
+				change_variable = { name = oumma_cycle_counties add = scope:oumma_summed.oumma_front_county_count }
+				oumma_cycle_sum_effect = { V = oumma_l03_muslim_count }
+				oumma_cycle_sum_effect = { V = oumma_l03_caliphal_count }
+				oumma_cycle_sum_effect = { V = oumma_l03_sultanal_count }
+				oumma_cycle_sum_effect = { V = oumma_l03_emiral_count }
+				oumma_cycle_sum_effect = { V = oumma_l03_civil_war_count }
+				if = {
+					limit = { scope:oumma_summed = { exists = var:oumma_l04_index var:oumma_l04_n > 0 } }
+					oumma_cycle_sum_effect = { V = oumma_l04_shock }
+					oumma_cycle_sum_effect = { V = oumma_l04_diversity }
+					oumma_cycle_sum_effect = { V = oumma_l04_n }
+					oumma_cycle_sum_score_effect = { D = adm }
+					oumma_cycle_sum_score_effect = { D = mil }
+					oumma_cycle_sum_score_effect = { D = eco }
+					oumma_cycle_sum_score_effect = { D = kno }
+					oumma_cycle_sum_score_effect = { D = rel }
+					oumma_cycle_sum_score_effect = { D = soc }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { var:oumma_l04_n > 0 }
+		set_variable = { name = oumma_l04_deficits value = 0 }
+		oumma_cycle_score_effect = { D = adm }
+		oumma_cycle_score_effect = { D = mil }
+		oumma_cycle_score_effect = { D = eco }
+		oumma_cycle_score_effect = { D = kno }
+		oumma_cycle_score_effect = { D = rel }
+		oumma_cycle_score_effect = { D = soc }
+		set_variable = { name = oumma_l04_shock_share value = { value = var:oumma_l04_shock divide = var:oumma_l04_n } }
+		set_variable = { name = oumma_l04_diversity_share value = { value = var:oumma_l04_diversity divide = var:oumma_l04_n } }
+		oumma_l04_index_effect = yes
+		oumma_l04_front_state_effect = yes
+	}
+	set_variable = {
+		name = oumma_cycle_held_share
+		value = { value = var:oumma_l03_muslim_count divide = { value = var:oumma_cycle_counties min = 1 } }
+	}
+	oumma_l03_front_order_effect = yes
+}
+
+oumma_cycle_zero_effect = {
+	set_variable = { name = $V$ value = 0 }
+}
+
+# scope = cycle, scope:oumma_summed = région
+oumma_cycle_sum_effect = {
+	if = {
+		limit = { scope:oumma_summed = { has_variable = $V$ } }
+		change_variable = { name = $V$ add = scope:oumma_summed.var:$V$ }
+	}
+}
+
+oumma_cycle_sum_score_effect = {
+	change_variable = {
+		name = oumma_l04_score_$D$
+		add = { value = scope:oumma_summed.var:oumma_l04_score_$D$ multiply = scope:oumma_summed.var:oumma_l04_n }
+	}
+}
+
+oumma_cycle_score_effect = {
+	set_variable = {
+		name = oumma_l04_score_$D$
+		value = { value = var:oumma_l04_score_$D$ divide = var:oumma_l04_n }
+	}
+	if = {
+		limit = { var:oumma_l04_score_$D$ < oumma_l04_deficit_score }
+		change_variable = { name = oumma_l04_deficits add = 1 }
+	}
+}
+
+# scope = cycle. Points du bilan, seulement quand la phase a l'âge minimal.
+oumma_cycle_review_points_effect = {
+	if = {
+		limit = { var:oumma_phase_years >= oumma_phase_min_years }
+		oumma_l03_front_order_catalysts_effect = yes
+		oumma_l04_front_civ_catalysts_effect = yes
+		if = {
+			limit = { var:oumma_cycle_held_share <= oumma_cycle_lost_share }
+			trigger_sub_region_catalyst = oumma_catalyst_infidel_pressure
+		}
+		if = {
+			limit = { oumma_cycle_civil_war_share >= oumma_cycle_civil_war_share_max }
+			trigger_sub_region_catalyst = oumma_catalyst_muslim_civil_war
+		}
+		if = {
+			limit = { oumma_unity >= 70 }
+			trigger_sub_region_catalyst = oumma_catalyst_unity_high
+		}
+		else_if = {
+			limit = { oumma_unity <= 30 }
+			trigger_sub_region_catalyst = oumma_catalyst_unity_low
+		}
+	}
+}

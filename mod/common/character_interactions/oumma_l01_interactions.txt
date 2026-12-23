@@ -16,7 +16,6 @@ oumma_l01_recognize_interaction = {
 	target_source = recipient
 	target_filter = recipient_domain_titles
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_sovereign_trigger = yes
 		oumma_l01_signing_trigger = yes
 	}
@@ -34,8 +33,8 @@ oumma_l01_recognize_interaction = {
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_recognize_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_recognize_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		oumma_l01_capture_request_effect = {
@@ -47,8 +46,8 @@ oumma_l01_recognize_interaction = {
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_recognize_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_recognize_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
@@ -56,8 +55,8 @@ oumma_l01_recognize_interaction = {
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_recognize_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_recognize_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
@@ -106,7 +105,6 @@ oumma_l01_invest_interaction = {
 	target_source = recipient
 	target_filter = recipient_domain_titles
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_sovereign_trigger = yes
 		oumma_l01_signing_trigger = yes
 	}
@@ -124,8 +122,8 @@ oumma_l01_invest_interaction = {
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_invest_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_invest_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		oumma_l01_capture_request_effect = {
@@ -141,8 +139,8 @@ oumma_l01_invest_interaction = {
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_invest_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_invest_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
@@ -150,8 +148,8 @@ oumma_l01_invest_interaction = {
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_invest_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_invest_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
@@ -202,7 +200,6 @@ oumma_l01_protect_interaction = {
 	target_source = recipient
 	target_filter = recipient_domain_titles
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_sovereign_trigger = yes
 		oumma_l01_signing_trigger = yes
 	}
@@ -220,8 +217,8 @@ oumma_l01_protect_interaction = {
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_protect_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_protect_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		oumma_l01_capture_request_effect = {
@@ -233,8 +230,8 @@ oumma_l01_protect_interaction = {
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_protect_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_protect_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
@@ -242,8 +239,8 @@ oumma_l01_protect_interaction = {
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_protect_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_protect_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
@@ -293,7 +290,6 @@ oumma_l01_renew_protection_interaction = {
 	target_filter = actor_domain_titles
 
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_caliph_trigger = yes
 		oumma_l01_signing_trigger = yes
 	}
@@ -312,8 +308,8 @@ oumma_l01_renew_protection_interaction = {
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_renew_protection_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_renew_protection_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		oumma_l01_capture_request_effect = {
@@ -325,8 +321,8 @@ oumma_l01_renew_protection_interaction = {
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_renew_protection_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_renew_protection_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
@@ -334,8 +330,8 @@ oumma_l01_renew_protection_interaction = {
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_renew_protection_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_renew_protection_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
@@ -385,7 +381,6 @@ oumma_l01_call_defender_interaction = {
 	target_filter = actor_domain_titles
 
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_caliph_trigger = yes
 		oumma_l01_signing_trigger = yes
 		is_at_war = yes
@@ -405,8 +400,8 @@ oumma_l01_call_defender_interaction = {
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_call_defender_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_call_defender_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		oumma_l01_capture_request_effect = {
@@ -429,8 +424,8 @@ oumma_l01_call_defender_interaction = {
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_call_defender_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_call_defender_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
@@ -457,8 +452,8 @@ oumma_l01_call_defender_interaction = {
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_call_defender_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_call_defender_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
@@ -511,7 +506,6 @@ oumma_l01_request_support_interaction = {
 	cooldown_against_recipient = { years = 1 }
 
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_signing_trigger = yes
 		primary_title ?= { oumma_l01_project_active_trigger = yes }
 	}
@@ -525,12 +519,17 @@ oumma_l01_request_support_interaction = {
 			oumma_l01_can_request_support_trigger = yes
 		}
 	}
-	can_send = { oumma_l01_can_request_support_trigger = yes }
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l01_request_support_requirements
+			oumma_l01_can_request_support_trigger = yes
+		}
+	}
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_request_support_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_request_support_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		oumma_l01_capture_request_effect = {
@@ -543,8 +542,8 @@ oumma_l01_request_support_interaction = {
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_request_support_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_request_support_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
@@ -552,8 +551,8 @@ oumma_l01_request_support_interaction = {
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l01_request_support_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_request_support_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {

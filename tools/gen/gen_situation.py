@@ -8,7 +8,6 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fronts import FRONTS  # noqa: E402
-from movements import ACTIONS  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PHASES = ["oumma_phase_caliphate", "oumma_phase_coexistence", "oumma_phase_fragmentation",
@@ -16,30 +15,34 @@ PHASES = ["oumma_phase_caliphate", "oumma_phase_coexistence", "oumma_phase_fragm
 SHORT = {p: p.replace("oumma_phase_", "") for p in PHASES}
 
 # Points de bascule apportés par chaque catalyseur, par phase visée (avant le réglage de vitesse).
+# Le bilan annuel du cycle (oumma_cycle_effects.txt) et les faits des souverains sont les seules sources.
 CAT = {
-    # Conditions de phase tenues (indicateurs, tools/gen/movements.py) : le moteur principal des passages
-    "oumma_catalyst_cond_caliphate": {"caliphate": 35},
-    "oumma_catalyst_cond_coexistence": {"coexistence": 35},
-    "oumma_catalyst_cond_fragmentation": {"fragmentation": 35},
-    "oumma_catalyst_cond_sultans": {"sultans": 35},
-    "oumma_catalyst_cond_crisis": {"crisis": 35},
-    "oumma_catalyst_cond_renewal": {"renewal": 35},
-    "oumma_catalyst_front_consolidated": {"caliphate": 20, "renewal": 20, "coexistence": 10, "sultans": 5},
-    "oumma_catalyst_front_divided": {"fragmentation": 25, "crisis": 10},
+    # Bilan annuel
+    "oumma_catalyst_l03_order_caliphal": {"caliphate": 35},
+    "oumma_catalyst_l03_order_sultanal": {"sultans": 35},
+    "oumma_catalyst_l03_order_emiral": {"fragmentation": 35},
+    "oumma_catalyst_l04_civ_crisis": {"crisis": 35},
+    "oumma_catalyst_l04_civ_reconstruction": {"renewal": 35},
+    "oumma_catalyst_l04_civ_flourish": {"coexistence": 35},
+    # Phase favorable (Califat, Coexistence, Renouveau) avec deux domaines en déficit trois bilans de suite
+    "oumma_catalyst_phase_unpaid": {"fragmentation": 25, "crisis": 25},
     "oumma_catalyst_infidel_pressure": {"sultans": 25, "crisis": 10},
-    "oumma_catalyst_peaceful_exchange": {"coexistence": 25, "renewal": 10},
-    "oumma_catalyst_front_collapse": {"crisis": 40, "fragmentation": 15},
     "oumma_catalyst_unity_high": {"caliphate": 25, "renewal": 15},
     "oumma_catalyst_unity_low": {"fragmentation": 15, "crisis": 10},
     "oumma_catalyst_muslim_civil_war": {"fragmentation": 20, "crisis": 10},
+    # Accords
+    "oumma_catalyst_l03_pact_sealed": {"caliphate": 15, "coexistence": 5},
+    "oumma_catalyst_l03_pact_defended": {"sultans": 15},
+    "oumma_catalyst_l03_pact_broken": {"fragmentation": 20, "crisis": 10},
+    # Faits
     "oumma_catalyst_holy_war_won": {"sultans": 20, "caliphate": 10},
     "oumma_catalyst_holy_war_lost": {"crisis": 20, "sultans": 15},
     "oumma_catalyst_conquest_by_outsider": {"crisis": 25, "sultans": 20},
     "oumma_catalyst_caliph_strong": {"caliphate": 25, "coexistence": 5},
     "oumma_catalyst_caliph_weak": {"fragmentation": 15, "sultans": 10},
     "oumma_catalyst_caliph_died": {"fragmentation": 10},
-    "oumma_catalyst_dar_al_islam_founded": {"caliphate": 100},
-    "oumma_catalyst_hegemon_lost": {"crisis": 60},
+    "oumma_catalyst_dar_al_islam_founded": {"caliphate": 200},
+    "oumma_catalyst_hegemon_lost": {"crisis": 120},
     "oumma_catalyst_waqf_founded": {"coexistence": 8, "renewal": 8},
     "oumma_catalyst_scholar_patronage": {"renewal": 10, "coexistence": 5},
     "oumma_catalyst_dhimmi_unrest": {"crisis": 10, "sultans": 10},
@@ -51,12 +54,9 @@ CAT = {
     "oumma_catalyst_front_aided": {"renewal": 15, "caliphate": 5},
     "oumma_catalyst_arbitration": {"coexistence": 10, "renewal": 10},
 }
-TAKEOVER = 100
+TAKEOVER = 200
 MAX_DAYS = {"caliphate": 14600, "coexistence": 12775, "fragmentation": 10950,
             "sultans": 10950, "crisis": 5475, "renewal": 9125}
-# Suite naturelle du cycle quand une phase arrive au bout de sa durée sans bascule.
-NATURAL = {"caliphate": "coexistence", "coexistence": "fragmentation", "fragmentation": "sultans",
-           "sultans": "crisis", "crisis": "renewal", "renewal": "caliphate"}
 ICON = {  # icônes peintes des luttes ibérique et perse (jeu de base), une par phase
     "caliphate": "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds",
     "coexistence": "gfx/interface/icons/struggle_types/struggle_iberia_phase_compromise.dds",
@@ -69,16 +69,16 @@ ICON = {  # icônes peintes des luttes ibérique et perse (jeu de base), une par
 ILLU = {
     "caliphate": "gfx/interface/illustrations/event_scenes/throneroom_east.dds",
     "coexistence": "gfx/interface/illustrations/event_scenes/market_east.dds",
-    "fragmentation": "gfx/interface/illustrations/event_scenes/councilchamber.dds",
-    "sultans": "gfx/interface/illustrations/event_scenes/battlefield.dds",
+    "fragmentation": "gfx/interface/illustrations/event_scenes/fp3_courtyard_night.dds",
+    "sultans": "gfx/interface/illustrations/event_scenes/ep3_military_tent.dds",
     "crisis": "gfx/interface/illustrations/event_scenes/raid_burning.dds",
-    "renewal": "gfx/interface/illustrations/event_scenes/mosque.dds",
+    "renewal": "gfx/interface/illustrations/event_scenes/fp4_study_physician_mena.dds",
 }
 
 # Effets de chaque phase : (groupe, type, {modificateur: valeur})
 M = "character_modifier"
 C = "county_modifier"
-MUS = ["oumma_group_hegemon", "oumma_group_caliph", "oumma_group_sultans", "oumma_group_emirs", "oumma_group_patrons"]
+MUS = ["oumma_group_hegemon", "oumma_group_caliph", "oumma_group_sultans", "oumma_group_emirs"]
 NONMUS = ["oumma_group_byzantium", "oumma_group_christians"]
 EFFECTS = {
     "caliphate": {
@@ -121,6 +121,9 @@ EFFECTS = {
     },
 }
 
+DECISIONS = ["oumma_aid_front_decision", "oumma_l03_call_jihad_decision",
+             "oumma_l03_call_for_help_decision", "oumma_l03_union_truce_decision", "oumma_l03_hold_fair_decision"]
+
 GROUPS = """
 	participant_groups = {
 		oumma_group_hegemon = {
@@ -148,17 +151,6 @@ GROUPS = """
 			is_character_valid = {
 				oumma_is_muslim_trigger = yes
 				highest_held_title_tier >= tier_county
-			}
-		}
-		oumma_group_patrons = {
-			icon = "gfx/interface/icons/situations/situation_modifier_diplomacy.dds"
-			map_color = { 140 230 191 }
-			auto_add_rulers = no
-			auto_add_landless_rulers = no
-			require_realm_in_sub_region = no
-			is_character_valid = {
-				oumma_is_muslim_trigger = yes
-				oumma_is_patron_of_sub_region_trigger = { SUB_REGION = scope:situation_sub_region }
 			}
 		}
 		oumma_group_protected = {
@@ -189,7 +181,9 @@ GROUPS = """
 		oumma_group_interlopers = {
 			icon = "gfx/interface/icons/situations/situation_modifier_herd.dds"
 			map_color = { 140 140 140 }
-			is_character_valid = { highest_held_title_tier >= tier_county }
+			is_character_valid = {
+				highest_held_title_tier >= tier_county
+			}
 		}
 	}
 """
@@ -209,7 +203,7 @@ def phase_block(p):
     out.append(f"\t\t\tparameters = {{ oumma_param_{s} = yes }}\n")
     out.append(f"\t\t\tmax_duration = {{ days = {MAX_DAYS[s]} }}  # littéral : valeur scriptée non prouvée ici (vitesse = points)\n")
     out.append("\t\t\tmax_duration_next_phase = highest_points\n")
-    out.append("\t\t\ton_start = { oumma_on_phase_start_effect = { PHASE = flag:" + s + " } }\n")
+    out.append("\t\t\ton_start = { oumma_on_phase_start_effect = { PHASE = " + s + " } }\n")
     out.append("\t\t\tfuture_phases = {\n")
     for q in PHASES:
         if q == p:
@@ -222,8 +216,6 @@ def phase_block(p):
         out.append("\t\t\t\t\tcatalysts = {\n")
         for c, val in cats.items():
             out.append(f"\t\t\t\t\t\t{c} = {val}\n")
-        if NATURAL[s] == t:
-            out.append(f"\t\t\t\t\t\toumma_catalyst_phase_fatigue = oumma_cat_phase_fatigue_natural\n")
         out.append("\t\t\t\t\t}\n\t\t\t\t}\n")
     out.append("\t\t\t}\n")
     out.append("\t\t\tmodifier_sets = {\n")
@@ -247,10 +239,12 @@ def phase_block(p):
 
 
 def main():
-    subs = "".join(
+    # Le cycle : sous-région sans terre, en tête. Elle porte la phase, les points, les mouvements et l'histoire.
+    subs = ("\t\toumma_cycle = {\n\t\t\ticon = \"gfx/interface/icons/situations/situation_modifier_faith.dds\"\n\t\t}\n"
+            + "".join(
         f"\t\toumma_front_{f['key']} = {{\n\t\t\tmap_color = {{ {' '.join(map(str, f['color']))} }}\n"
         f"\t\t\ticon = \"gfx/interface/icons/situations/situation_modifier_{'faith' if f['core'] else 'subject'}.dds\"\n"
-        f"\t\t\tgeographical_regions = {{ oumma_region_{f['key']} }}\n\t\t}}\n" for f in FRONTS)
+        f"\t\t\tgeographical_regions = {{ oumma_region_{f['key']} }}\n\t\t}}\n" for f in FRONTS))
     txt = "﻿# FICHIER GÉNÉRÉ par tools/gen/gen_situation.py : ne pas modifier à la main.\n"
     txt += "# Le Destin de l'Oumma : situation cyclique ; fronts de base et fronts en sommeil (table tools/gen/fronts.py).\n\n"
     txt += "oumma_situation = {\n"
@@ -260,16 +254,17 @@ def main():
     txt += "\tmap_mode = sub_regions\n\tis_unique = yes\n\tkeep_full_history = yes\n"
     txt += "\tstart_phase = oumma_phase_fragmentation\n\n"
     txt += "\tsub_regions = {\n" + subs + "\t}\n"
-    # Fronts en sommeil : aucun participant tant que le front n'est pas réveillé
-    txt += GROUPS.replace("is_character_valid = {",
-                          "is_character_valid = {\n\t\t\t\tscope:situation_sub_region ?= { has_variable = oumma_awake }\n\t\t\t\t")
+    # Un souverain n'appartient qu'à la région de sa capitale : il reçoit les effets de phase une seule fois.
+    # Les souverains musulmans suivent le cycle partout ; les autres seulement dans une région du cycle.
+    groups = GROUPS.replace("is_character_valid = {", "require_capital_in_sub_region = yes\n\t\t\tis_character_valid = {")
+    head, sep, tail = groups.partition("\t\toumma_group_protected = {")
+    txt += head + sep + tail.replace(
+        "is_character_valid = {", "is_character_valid = {\n\t\t\t\tscope:situation_sub_region ?= { has_variable = oumma_awake }")
     txt += "\n\ton_start = { oumma_on_situation_start_effect = yes }\n"
     txt += "\ton_yearly = { oumma_situation_yearly_effect = yes }\n"
     txt += "\n\tphases = {\n" + "".join(phase_block(p) for p in PHASES) + "\t}\n"
     txt += "\n\tsituation_decisions = {\n"
-    for d in (["oumma_aid_front_decision", "oumma_become_patron_decision", "oumma_arbitrate_front_decision",
-               "oumma_found_dar_al_islam_unity_decision", "oumma_join_movement_decision"]
-              + [f"oumma_{a['key']}_decision" for a in ACTIONS]):
+    for d in DECISIONS:
         txt += f"\t\t{d}\n"
     txt += "\t}\n}\n"
     (ROOT / "mod/common/situation/situations/oumma_situation.txt").write_text(txt, encoding="utf-8")
@@ -279,7 +274,7 @@ def main():
     for c, v in CAT.items():
         for t, pts in v.items():
             sv += f"oumma_cat_{c.replace('oumma_catalyst_', '')}_to_{t} = {{ value = {pts} multiply = oumma_speed_mult }}\n"
-    sv += "oumma_cat_phase_fatigue_natural = { value = 15 multiply = oumma_speed_mult }\n\n"
+    sv += "\n"
     for s, d in MAX_DAYS.items():
         sv += f"oumma_phase_max_days_{s} = {{ value = {d} divide = oumma_speed_mult }}\n"
     (ROOT / "mod/common/script_values/oumma_catalyst_values.txt").write_text(sv, encoding="utf-8")

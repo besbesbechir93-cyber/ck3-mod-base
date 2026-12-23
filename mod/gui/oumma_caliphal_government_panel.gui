@@ -6,6 +6,7 @@
 		layoutpolicy_vertical = expanding
 		ignoreinvisible = yes
 		spacing = 8
+		margin_right = 30
 		margin_top = 10
 
 		hbox = {
@@ -20,7 +21,13 @@
 				using = Background_Header_Pattern
 			}
 
-			coa_title_small_crown = {}
+			coa_title_small_crown = {
+				blockoverride "coa_onclick" {
+					onclick = "[OpenGameViewData('title_view_window', Title.GetID)]"
+					onrightclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
+					button_ignore = none
+				}
+			}
 			vbox = {
 				layoutpolicy_horizontal = expanding
 				spacing = 3
@@ -37,6 +44,53 @@
 			}
 			portrait_head_small = {
 				datacontext = "[Title.GetHolder]"
+			}
+		}
+
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 5
+			margin = { 12 9 }
+
+			background = {
+				using = Background_Area_Dark
+			}
+
+			text_single = {
+				text = "oumma_council_ministries"
+				using = Font_Size_Big
+			}
+			hbox = {
+				ignoreinvisible = yes
+				spacing = 4
+
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_vizier_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_barid_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_amir_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_provinces_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_command_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_kharaj_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_justice_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_worship_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_works_title')]"
+				}
 			}
 		}
 
@@ -65,7 +119,7 @@
 
 		oumma_caliphal_branch_card = {
 			blockoverride "branch_icon" {
-				texture = "gfx/interface/icons/flat_icons/army.dds"
+				texture = "gfx/interface/icons/flat_icons/knight.dds"
 			}
 			blockoverride "branch_name" {
 				text = "oumma_map_command"
@@ -80,21 +134,27 @@
 					spacing = 8
 
 					text_single = {
-						text = "oumma_caliphal_central_seat"
+						text = "oumma_caliphal_command_ministry_title_name"
 						using = Font_Size_Small
 					}
 					text_single = {
-						visible = "[And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title').HasHolder)]"
+						visible = "[And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title')))]"
 						datacontext = "[OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title').GetHolder]"
-						text = "[Character.GetNameNoTooltip]"
+						text = "[Character.GetTitledFirstNameNoTooltip]"
 						using = Font_Size_Small
 						max_width = 225
 					}
 					text_single = {
-						visible = "[Not(And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title').HasHolder))]"
+						visible = "[Not(And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_command_title'))))]"
 						text = "[SelectLocalization(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open'), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
 						using = Font_Size_Small
 					}
+				}
+			}
+			blockoverride "branch_ministry" {
+				oumma_caliphal_ministry = {
+					visible = "[OummaCaliphalCentralSeatOpen('oumma_caliphal_map_command_is_open')]"
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_command_title')]"
 				}
 			}
 			blockoverride "branch_map_buttons" {
@@ -106,7 +166,7 @@
 
 		oumma_caliphal_branch_card = {
 			blockoverride "branch_icon" {
-				texture = "gfx/interface/icons/flat_icons/faith.dds"
+				texture = "gfx/interface/icons/flat_icons/other_laws.dds"
 			}
 			blockoverride "branch_name" {
 				text = "oumma_map_justice"
@@ -121,21 +181,27 @@
 					spacing = 8
 
 					text_single = {
-						text = "oumma_caliphal_central_seat"
+						text = "oumma_caliphal_justice_ministry_title_name"
 						using = Font_Size_Small
 					}
 					text_single = {
-						visible = "[And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title').HasHolder)]"
+						visible = "[And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title')))]"
 						datacontext = "[OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title').GetHolder]"
-						text = "[Character.GetNameNoTooltip]"
+						text = "[Character.GetTitledFirstNameNoTooltip]"
 						using = Font_Size_Small
 						max_width = 225
 					}
 					text_single = {
-						visible = "[Not(And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title').HasHolder))]"
+						visible = "[Not(And(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), OummaOfficeFilled(OummaMapOfficeTitle(OummaMapCrown, 'oumma_caliphal_justice_title'))))]"
 						text = "[SelectLocalization(OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open'), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
 						using = Font_Size_Small
 					}
+				}
+			}
+			blockoverride "branch_ministry" {
+				oumma_caliphal_ministry = {
+					visible = "[OummaCaliphalCentralSeatOpen('oumma_caliphal_map_justice_is_open')]"
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_justice_title')]"
 				}
 			}
 			blockoverride "branch_map_buttons" {
@@ -147,6 +213,45 @@
 
 		expand = {
 			layoutpolicy_vertical = expanding
+		}
+	}
+
+	type oumma_caliphal_ministry_arms = hbox {
+		visible = "[Scope.IsSet]"
+
+		coa_title_small_crown = {
+			datacontext = "[Scope.Title]"
+			blockoverride "coa_onclick" {
+				onclick = "[OpenGameViewData('title_view_window', Title.GetID)]"
+				onrightclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
+				button_ignore = none
+			}
+		}
+	}
+
+	# The ministry is a real title: its arms open the vanilla title window.
+	type oumma_caliphal_ministry = hbox {
+		spacing = 5
+
+		hbox = {
+			visible = "[Scope.IsSet]"
+
+			hbox = {
+				datacontext = "[Scope.Title]"
+				spacing = 5
+
+				portrait_head_small = {
+					visible = "[OummaOfficeFilled(Title)]"
+					datacontext = "[Title.GetHolder]"
+				}
+				coa_title_small_crown = {
+					blockoverride "coa_onclick" {
+						onclick = "[OpenGameViewData('title_view_window', Title.GetID)]"
+						onrightclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
+						button_ignore = none
+					}
+				}
+			}
 		}
 	}
 
@@ -164,7 +269,7 @@
 			layoutpolicy_horizontal = expanding
 			spacing = 12
 
-			icon = {
+			icon_flat_standard_gold = {
 				size = { 36 36 }
 				block "branch_icon" {}
 			}
@@ -184,6 +289,8 @@
 				}
 				block "central_office" {}
 			}
+
+			block "branch_ministry" {}
 		}
 
 		block "branch_map_buttons" {}
@@ -247,13 +354,8 @@
 			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', PdxGuiWidget.AccessParent.GetName)]"
 			onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', MapMode.GetKey)]"
 		}
-		block "remember_map_mode" {
-			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_previous_mode', 'realms')]"
-		}
 		onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
 		block "select_jurisdiction" {}
-		onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
-		onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
 		onclick = "[GetVariableSystem.Set('oumma_dar_atlas', 'yes')]"
 		onclick = "[SetMapMode(GetVariableSystem.Get('oumma_caliphal_atlas_handoff'))]"
 		block "pan_to_jurisdiction" {}

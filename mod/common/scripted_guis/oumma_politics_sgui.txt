@@ -1,0 +1,380 @@
+﻿# Vues « Dar al-Islam » et « Mes accords » de la fenêtre de l'Oumma (gui/oumma_politics_view.gui).
+# is_shown dit si la ligne existe, effect est la rupture demandée par le joueur. Racine : le joueur.
+
+# Comptages trop lourds pour être refaits à chaque image : relevés à l'ouverture de la fenêtre ou de la vue.
+oumma_politics_refresh = {
+	scope = character
+	effect = {
+		save_scope_as = oumma_l02_founder
+		# Calife que la vue du cycle propose de rencontrer : le chef de la foi du joueur, sinon le calife sunnite
+		if = { limit = { has_variable = oumma_view_caliph } remove_variable = oumma_view_caliph }
+		if = {
+			limit = {
+				exists = faith.religious_head
+				NOT = { faith.religious_head = root }
+			}
+			set_variable = { name = oumma_view_caliph value = faith.religious_head }
+		}
+		else_if = {
+			limit = {
+				exists = title:d_sunni.holder
+				NOT = { title:d_sunni.holder = root }
+			}
+			set_variable = { name = oumma_view_caliph value = title:d_sunni.holder }
+		}
+		set_variable = { name = oumma_politics_covered value = 0 }
+		set_variable = { name = oumma_politics_needed value = 0 }
+		set_variable = { name = oumma_politics_cores value = 0 }
+		set_variable = { name = oumma_politics_members value = 0 }
+		situation:oumma_situation ?= {
+			oumma_mirror_globals_effect = yes
+			save_scope_value_as = { name = oumma_politics_covered_now value = oumma_l02_covered_front_count }
+			save_scope_value_as = { name = oumma_politics_needed_now value = oumma_l02_coverage_fronts_needed }
+			root = {
+				set_variable = { name = oumma_politics_covered value = scope:oumma_politics_covered_now }
+				set_variable = { name = oumma_politics_needed value = scope:oumma_politics_needed_now }
+			}
+		}
+		title:h_dar_al_islam.holder ?= {
+			save_scope_value_as = { name = oumma_politics_cores_now value = oumma_dar_controlled_cores }
+			save_scope_value_as = { name = oumma_politics_members_now value = oumma_l02_member_count }
+			root = {
+				set_variable = { name = oumma_politics_cores value = scope:oumma_politics_cores_now }
+				set_variable = { name = oumma_politics_members value = scope:oumma_politics_members_now }
+			}
+		}
+	}
+}
+
+oumma_politics_pacts_tab = {
+	scope = character
+	is_shown = {
+		OR = {
+			oumma_l01_sovereign_trigger = yes
+			oumma_l01_caliph_trigger = yes
+		}
+	}
+}
+
+# --- Le Dar
+
+oumma_politics_dar_founded = {
+	scope = character
+	is_shown = {
+		has_global_variable = oumma_l02_political_dar
+		exists = title:h_dar_al_islam.holder
+	}
+}
+
+oumma_politics_dar_proclaimed = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		title:h_dar_al_islam = { has_variable = oumma_dar_proclaimed }
+		var:oumma_politics_cores ?= 4
+	}
+}
+
+oumma_politics_dar_fractured = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		title:h_dar_al_islam = { has_variable = oumma_dar_proclaimed }
+		has_variable = oumma_politics_cores
+		var:oumma_politics_cores < 4
+	}
+}
+
+# Ce qui menace le Dar
+oumma_politics_dar_no_footing = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		has_global_variable = oumma_l02_political_dar
+		title:h_dar_al_islam = {
+			NOR = {
+				has_variable = oumma_dar_realm_established
+				has_variable = oumma_dar_succession_grace
+			}
+		}
+	}
+}
+
+oumma_politics_dar_fracture_left = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		has_global_variable = oumma_l02_political_dar
+		title:h_dar_al_islam = {
+			has_variable = oumma_dar_proclaimed
+			has_variable = oumma_dar_core_fractured
+		}
+	}
+}
+
+oumma_politics_dar_refusals = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		has_global_variable = oumma_l02_political_dar
+		oumma_dar_refusal_count > 0
+	}
+}
+
+oumma_politics_dar_apostasy = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		has_global_variable = oumma_l02_political_dar
+		title:h_dar_al_islam = { has_variable = oumma_dar_apostasy_years }
+	}
+}
+
+oumma_politics_dar_unconfirmed = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		has_global_variable = oumma_l02_political_dar
+		title:h_dar_al_islam = { has_variable = oumma_dar_confirmation_pending }
+	}
+}
+
+oumma_politics_dar_project = {
+	scope = character
+	is_shown = {
+		NOT = { exists = title:h_dar_al_islam.holder }
+		primary_title ?= { oumma_l01_project_active_trigger = yes }
+	}
+}
+
+oumma_politics_dar_hegemon = {
+	scope = character
+	is_shown = {
+		oumma_l02_hegemon_trigger = yes
+	}
+}
+
+oumma_politics_dar_has_members = {
+	scope = character
+	is_shown = {
+		has_variable = oumma_politics_members
+		var:oumma_politics_members > 0
+	}
+}
+
+oumma_politics_member = {
+	scope = character
+	is_shown = {
+		oumma_l02_is_member_trigger = yes
+	}
+	effect = {
+		if = {
+			limit = { oumma_l02_is_member_trigger = yes }
+			oumma_l02_leave_effect = yes
+		}
+	}
+}
+
+oumma_politics_member_suspended = {
+	scope = character
+	is_shown = {
+		primary_title ?= { oumma_l02_renewable_member_title_trigger = yes }
+	}
+}
+
+oumma_politics_dar_member_active = {
+	scope = character
+	saved_scopes = { oumma_row_title }
+	is_shown = {
+		scope:oumma_row_title ?= {
+			oumma_l02_member_active_trigger = yes
+		}
+	}
+}
+
+oumma_politics_dar_member_row = {
+	scope = character
+	saved_scopes = { oumma_row_title }
+	is_shown = {
+		scope:oumma_row_title ?= {
+			OR = {
+				oumma_l02_member_active_trigger = yes
+				oumma_l02_renewable_member_title_trigger = yes
+			}
+		}
+	}
+}
+
+# --- Les accords du joueur
+
+oumma_politics_recognition = {
+	scope = character
+	is_shown = {
+		primary_title ?= { oumma_l01_recognition_active_trigger = yes }
+	}
+	effect = {
+		primary_title = { save_scope_as = oumma_politics_title }
+		oumma_l01_end_recognition_effect = { TITLE = scope:oumma_politics_title SUSPEND = no }
+	}
+}
+
+oumma_politics_recognition_suspended = {
+	scope = character
+	is_shown = {
+		primary_title ?= { has_variable = oumma_l01_recognition_suspended }
+	}
+}
+
+oumma_politics_investiture = {
+	scope = character
+	is_shown = {
+		primary_title ?= { oumma_l01_investiture_active_trigger = yes }
+	}
+	effect = {
+		primary_title = { oumma_l01_end_investiture_effect = yes }
+	}
+}
+
+oumma_politics_mandate = {
+	scope = character
+	is_shown = {
+		primary_title.var:oumma_l01_protected_seat ?= {
+			oumma_l01_protection_active_trigger = yes
+			var:oumma_l01_protection_signer = root
+		}
+	}
+	effect = {
+		primary_title.var:oumma_l01_protected_seat = { save_scope_as = oumma_politics_title }
+		oumma_l01_end_protection_effect = { TITLE = scope:oumma_politics_title SUSPEND = no }
+	}
+}
+
+oumma_politics_mandate_suspended = {
+	scope = character
+	is_shown = {
+		primary_title.var:oumma_l01_suspended_seat ?= {
+			has_variable = oumma_l01_protection_suspended
+			has_variable = oumma_l01_protection_term
+		}
+	}
+}
+
+oumma_politics_sunni = {
+	scope = character
+	is_shown = {
+		title:d_sunni ?= { holder = root oumma_l01_protection_active_trigger = yes }
+	}
+	effect = {
+		oumma_l01_end_protection_effect = { TITLE = title:d_sunni SUSPEND = no }
+	}
+}
+
+oumma_politics_sunni_suspended = {
+	scope = character
+	is_shown = {
+		title:d_sunni ?= { holder = root has_variable = oumma_l01_protection_suspended }
+	}
+}
+
+oumma_politics_shiite = {
+	scope = character
+	is_shown = {
+		title:d_shiite ?= { holder = root oumma_l01_protection_active_trigger = yes }
+	}
+	effect = {
+		oumma_l01_end_protection_effect = { TITLE = title:d_shiite SUSPEND = no }
+	}
+}
+
+oumma_politics_shiite_suspended = {
+	scope = character
+	is_shown = {
+		title:d_shiite ?= { holder = root has_variable = oumma_l01_protection_suspended }
+	}
+}
+
+oumma_politics_support = {
+	scope = character
+	is_shown = {
+		primary_title ?= { oumma_l01_support_active_trigger = yes }
+	}
+	effect = {
+		primary_title = { save_scope_as = oumma_politics_title }
+		oumma_l01_end_support_effect = { TITLE = scope:oumma_politics_title }
+	}
+}
+
+oumma_politics_project = {
+	scope = character
+	is_shown = {
+		primary_title ?= { oumma_l01_project_active_trigger = yes }
+	}
+	effect = {
+		primary_title = { save_scope_as = oumma_politics_title }
+		oumma_l01_close_project_effect = { TITLE = scope:oumma_politics_title }
+	}
+}
+
+oumma_politics_has_pact = {
+	scope = character
+	is_shown = {
+		OR = {
+			primary_title ?= {
+				OR = {
+					oumma_l01_recognition_active_trigger = yes
+					has_variable = oumma_l01_recognition_suspended
+					oumma_l01_support_active_trigger = yes
+					oumma_l01_project_active_trigger = yes
+					exists = var:oumma_l01_protected_seat
+					exists = var:oumma_l01_suspended_seat
+				}
+			}
+			title:d_sunni ?= { holder = root has_variable = oumma_l01_protection_term }
+			title:d_shiite ?= { holder = root has_variable = oumma_l01_protection_term }
+		}
+	}
+}
+
+oumma_politics_supporter_row = {
+	scope = character
+	saved_scopes = { oumma_row_title }
+	is_shown = {
+		scope:oumma_row_title ?= {
+			oumma_l01_support_active_trigger = yes
+			var:oumma_l01_support_partner.holder = root
+		}
+	}
+}
+
+oumma_politics_has_supporters = {
+	scope = character
+	is_shown = {
+		any_in_list = {
+			variable = oumma_l01_support_titles
+			oumma_l01_support_active_trigger = yes
+			var:oumma_l01_support_partner.holder = root
+		}
+	}
+}
+
+oumma_politics_recognizer_row = {
+	scope = character
+	saved_scopes = { oumma_row_title }
+	is_shown = {
+		scope:oumma_row_title ?= {
+			oumma_l01_recognition_active_trigger = yes
+			var:oumma_l01_recognition_signer = root
+		}
+	}
+}
+
+oumma_politics_has_recognizers = {
+	scope = character
+	is_shown = {
+		any_in_list = {
+			variable = oumma_l01_recognition_titles
+			oumma_l01_recognition_active_trigger = yes
+			var:oumma_l01_recognition_signer = root
+		}
+	}
+}

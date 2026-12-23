@@ -13,11 +13,6 @@ oumma_caliphal_separation_sponsor_trigger = {
 	oumma_dar_reform_cores_trigger = { CORES = 2 }
 }
 
-oumma_caliphal_justice_sponsor_trigger = {
-	oumma_caliphal_separation_sponsor_trigger = yes
-	oumma_dar_reform_cores_trigger = { CORES = 3 }
-}
-
 # Something is left to submit to the houses.
 oumma_caliphal_reform_remaining_trigger = {
 	title:h_dar_al_islam = {
@@ -71,7 +66,7 @@ oumma_caliphal_localities_pilot_can_be_ratified_trigger = {
 	title:d_diyarrabia = {
 		any_de_jure_county = {
 			percent >= 0.5
-			capital_barony.title_province ?= {
+			title_province ?= {
 				has_holding = yes
 				has_province_modifier = oumma_dar_locality_registration_modifier
 				OR = {

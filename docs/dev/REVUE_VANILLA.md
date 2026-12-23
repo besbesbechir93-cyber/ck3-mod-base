@@ -6,9 +6,9 @@ Principe : reprendre un objet vanilla quand il existe, ne garder un système mai
 
 | Partie | Objet vanilla utilisé |
 |---|---|
-| Fronts et phases | Struggles, catalyseurs, phases |
+| Cycle et phases | Situations, catalyseurs, phases |
 | Examens, majlis, khutba, sulh, caravane du hajj | Activités |
-| Offices | Titres sans terres, succession par nomination |
+| Charges et ministères | Titres sans terres, succession par nomination, conseil |
 | Hégémon | Gouvernement administratif, influence, trésor |
 | Quartiers, waqf, madrasas | Districts et bâtiments |
 | Intrigues, revendications, guerres | Schemes, casus belli, secrets |
@@ -44,7 +44,7 @@ Le versement est unique : seule la différence avec le diplôme précédent est 
 
 | Partie | Raison |
 |---|---|
-| Accords, Dar fondateur, socle de 421 comtés | Les confédérations vanilla ne couvrent pas une union de souverains de rangs différents |
+| Accords, Dar fondateur, socle de 435 comtés | Les confédérations vanilla ne couvrent pas une union de souverains de rangs différents |
 | Approbation des oulémas | Aucun corps savant équivalent hors du clergé |
 | Mouvements | Ceux du cycle dynastique dépendent d'un DLC et d'une hégémonie |
 | Communautés dhimmies | Une province vanilla n'a qu'une foi |
@@ -60,4 +60,4 @@ Le versement est unique : seule la différence avec le diplôme précédent est 
 - Un faqih qui est aussi faris atteint le rang 7 : les deux diplômes s'additionnent.
 - `mod/common/governments/00_government_types.txt` est une copie vanilla avec une ligne ajoutée. Un autre mod qui remplace ce fichier entre en conflit avec le nôtre.
 - Le drapeau `government_has_merit` n'est pas posé : il ferme les candidatures par influence, retire des lois de succession et change le conseil.
-- Un siège de royaume ou d'empire reste libre d'accès si aucun officier n'est promouvable.
+- Un siège de royaume, d'empire ou de ministère militaire ou judiciaire reste libre d'accès si aucun officier n'est promouvable.

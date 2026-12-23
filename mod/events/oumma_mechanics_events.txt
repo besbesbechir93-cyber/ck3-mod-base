@@ -319,9 +319,9 @@ oumma_mech.0601 = {
 		add_character_modifier = { modifier = oumma_madhhab_hanafi_modifier }
 		ai_chance = {
 			base = 10
-			modifier = { add = 20 capital_province = { geographical_region = oumma_region_iran } }
-			modifier = { add = 20 capital_province = { geographical_region = oumma_region_anatolia } }
-			modifier = { add = 20 capital_province = { geographical_region = oumma_region_transoxiana } }
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_persia } }
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_byzantium } }
+			modifier = { add = 20 capital_province = { geographical_region = oumma_region_turan } }
 		}
 	}
 	option = {
@@ -332,7 +332,7 @@ oumma_mech.0601 = {
 		ai_chance = {
 			base = 10
 			modifier = { add = 30 capital_province = { geographical_region = oumma_region_maghreb } }
-			modifier = { add = 30 capital_province = { geographical_region = oumma_region_iberia } }
+			modifier = { add = 30 capital_province = { geographical_region = oumma_region_spain } }
 		}
 	}
 	option = {
@@ -342,7 +342,7 @@ oumma_mech.0601 = {
 		add_character_modifier = { modifier = oumma_madhhab_shafii_modifier }
 		ai_chance = {
 			base = 10
-			modifier = { add = 20 capital_province = { geographical_region = oumma_region_levant } }
+			modifier = { add = 20 OR = { capital_county.kingdom = title:k_egypt capital_county.kingdom = title:k_syria capital_county.kingdom = title:k_israel } }
 		}
 	}
 	option = {
@@ -352,7 +352,7 @@ oumma_mech.0601 = {
 		add_character_modifier = { modifier = oumma_madhhab_hanbali_modifier }
 		ai_chance = {
 			base = 5
-			modifier = { add = 20 capital_province = { geographical_region = oumma_region_iraq } }
+			modifier = { add = 20 capital_county.kingdom = title:k_mesopotamia }
 		}
 	}
 	option = {

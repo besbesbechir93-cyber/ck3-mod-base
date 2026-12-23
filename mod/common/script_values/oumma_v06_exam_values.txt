@@ -1,14 +1,10 @@
 ﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_b.py : ne pas modifier à la main.
 
-# Points d'indicateur gagnés par diplômé (mention bien ou mieux), doublés au grand majlis du calife
+# Points de domaine (Savoir ou Défense) gagnés par diplômé (mention bien ou mieux), doublés au grand majlis du calife
 oumma_v06_exam_front_points = {
 	value = 1
 	if = { limit = { scope:oumma_exam_c.var:oumma_exam_grade >= 3 } add = 1 }
 	if = { limit = { scope:oumma_exam_host = { has_variable = oumma_exam_grand } } multiply = 2 }
-}
-oumma_v06_exam_front_points_negative = {
-	value = oumma_v06_exam_front_points
-	multiply = -1
 }
 # Récitation : un hafiz gagne 3 points (scope = candidat)
 oumma_v06_exam_hafiz_bonus = {

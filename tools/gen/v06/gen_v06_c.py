@@ -15,21 +15,19 @@ from loc import Loc, write_loc
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MOD = ROOT / "mod"
 HEAD = "# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_c.py : ne pas modifier à la main.\n"
-POINTS_PER_LEVELS = 3  # 3 niveaux construits = 1 point d'indicateur
-CAP = 15
 
 # Les modificateurs ont été vérifiés dans l'export moteur 1.21.0 et dans les bâtiments vanilla.
 # "x" = valeur multipliée par le niveau ; (bloc, nom, valeur par niveau)
 DISTRICTS = [
-    dict(key="madrasa", indicator="authority", track="urban",
+    dict(key="madrasa", track="urban",
          icon="special_buildings/al-azhar_university.dds",
          bg="gfx/interface/illustrations/event_scenes/bp2_university_mena.dds",
          ai="ai_pious_building_preference_modifier",
          pb=[("character", "monthly_piety", 0.1), ("province", "control_baseline_add", 2)],
          fr=("Quartier des madrasas", "Madrasa", "Les étudiants viennent de loin écouter les maîtres : leurs ijâzas portent le nom de la ville dans toute l'Oumma.",
-             "l'#V Autorité#! du front"),
+             "le #V Savoir#!"),
          en=("Madrasa Quarter", "Madrasa", "Students travel from afar to hear the masters: their ijazas carry the city's name across the Ummah.",
-             "the front's #V Authority#!"),
+             "#V Learning#!"),
          buildings=[
              dict(key="oumma_madrasa_hall", icon="special_buildings/al_qarawiyyin_university.dds",
                   mods=[("character", "monthly_piety", 0.1), ("province", "control_baseline_add", 1)],
@@ -44,16 +42,16 @@ DISTRICTS = [
                   fr=("Observatoire", "Les astronomes y fixent l'heure des prières et la direction de la qibla, et dressent des tables que l'on recopie jusqu'en Occident."),
                   en=("Observatory", "Astronomers fix the hours of prayer and the direction of the qibla here, and draw up tables that are copied as far as the West.")),
          ]),
-    dict(key="souk", indicator="prosperity", track="urban",
+    dict(key="souk", track="urban",
          icon="district_buildings/market_district.dds",
          bg="gfx/interface/illustrations/event_scenes/market_east_crowd.dds",
          ai="ai_economical_building_preference_modifier",
          pb=[("province", "monthly_commerce_tax", 0.4), ("province", "commerce_tax_mult", 0.02),
              ("province", "prosperity_per_province_size_level", 0.01)],
          fr=("Quartier du souk", "Souk", "Sous les voûtes du souk, chaque métier a sa rue et le muhtasib veille sur les poids et les prix.",
-             "la #V Prospérité#! du front"),
+             "l'#V Économie#!"),
          en=("Souk Quarter", "Souk", "Beneath the vaults of the souk, every trade has its street and the muhtasib watches over weights and prices.",
-             "the front's #V Prosperity#!"),
+             "#V Economy#!"),
          buildings=[
              dict(key="oumma_qaysariyya", icon="regular_buildings/wholesale_market.dds",
                   mods=[("province", "monthly_artisan_tax", 0.3), ("province", "artisan_tax_mult", 0.02)],
@@ -68,15 +66,15 @@ DISTRICTS = [
                   fr=("Dâr al-darb", "L'atelier monétaire frappe dinars et dirhams au nom du souverain : une monnaie sûre attire le commerce."),
                   en=("Dar al-Darb", "The mint strikes dinars and dirhams in the ruler's name: sound coin draws trade.")),
          ]),
-    dict(key="waqf", indicator="cohesion", track="urban",
+    dict(key="waqf", track="urban",
          icon="special_buildings/the_friday_mosque.dds",
          bg="gfx/interface/illustrations/event_scenes/mosque.dds",
          ai="ai_pious_building_preference_modifier",
          pb=[("province", "popular_opinion_add", 3), ("character", "monthly_piety", 0.1)],
          fr=("Quartier de la mosquée et des waqfs", "Mosquée du vendredi", "Autour de la grande mosquée, les fondations pieuses nourrissent, soignent et instruisent les croyants.",
-             "la #V Cohésion#! du front"),
+             "la #V Religion et la justice#!"),
          en=("Mosque and Waqf Quarter", "Friday Mosque", "Around the great mosque, pious foundations feed, heal and teach the faithful.",
-             "the front's #V Cohesion#!"),
+             "#V Faith and Justice#!"),
          buildings=[
              dict(key="oumma_bimaristan", icon="resource_buildings/local_hospital.dds",
                   mods=[("county", "epidemic_resistance", 2.5)],
@@ -91,15 +89,15 @@ DISTRICTS = [
                   fr=("Sabil et hammam", "Une fontaine publique et des bains : offrir de l'eau au passant est une aumône qui ne s'épuise pas."),
                   en=("Sabil and Hammam", "A public fountain and baths: offering water to passers-by is a charity that never runs dry.")),
          ]),
-    dict(key="ribat", indicator="pressure", track="standard",
+    dict(key="ribat", track="standard",
          icon="district_buildings/barracks_district.dds",
          bg="gfx/interface/illustrations/event_scenes/armory.dds",
          ai="ai_general_building_modifier",
          pb=[("province", "levy_size", 0.05), ("province", "garrison_size", 0.05)],
          fr=("Quartier du ribat et des casernes", "Ribat", "Mi-couvent, mi-forteresse, le ribat accueille les volontaires qui gardent la frontière de l'Islam.",
-             "la #V Pression#! du front"),
+             "la #V Défense#!"),
          en=("Ribat and Barracks Quarter", "Ribat", "Half convent, half fortress, the ribat houses the volunteers who guard the frontier of Islam.",
-             "the front's #V Pressure#!"),
+             "#V Defence#!"),
          buildings=[
              dict(key="oumma_barracks", icon="regular_buildings/barracks.dds",
                   mods=[("province", "levy_size", 0.05)],
@@ -203,50 +201,15 @@ def buildings():
     (MOD / "common" / "buildings" / "oumma_v06_buildings.txt").write_text("\ufeff" + "".join(o), encoding="utf-8")
 
 
-def values():
-    """Niveaux construits dans un front (scope : sous-région), puis points d'indicateur."""
-    o = [HEAD, f"# Un quartier complet compte 4 + 3 x 3 = 13 niveaux. {POINTS_PER_LEVELS} niveaux = 1 point, au plus {CAP}.\n\n"]
-    for d in DISTRICTS:
-        k = d["key"]
-        checks = [f"pb_oumma_{k}_0{t}" for t in range(1, 5)]
-        for b in d["buildings"]:
-            checks += [f"{b['key']}_{lv}" for lv in range(1, 4)]
-        o.append(f"oumma_v06_district_levels_{k} = {{\n\tvalue = 0\n\tevery_situation_sub_region_county = {{\n"
-                 f"\t\tevery_county_province = {{\n\t\t\tlimit = {{ province_has_district = oumma_{k}_district }}\n")
-        for c in checks:
-            o.append(f"\t\t\tif = {{ limit = {{ has_building_or_higher = {c} }} add = 1 }}\n")
-        o.append("\t\t}\n\t}\n}\n\n")
-        o.append(f"oumma_v06_district_points_{k} = {{\n\tvalue = oumma_v06_district_levels_{k}\n"
-                 f"\tdivide = {POINTS_PER_LEVELS}\n\tfloor = yes\n\tmax = {CAP}\n}}\n\n")
-    (MOD / "common" / "script_values" / "oumma_v06_district_values.txt").write_text("\ufeff" + "".join(o), encoding="utf-8")
-
-
-def effects():
-    o = [HEAD, "# Chaque année : les quartiers de chaque front éveillé poussent la cible de leur indicateur.\n",
-         "# Lu par oumma_front_<indicateur>_target (retouche patch_054.py) : var oumma_dist_<indicateur>.\n",
-         "oumma_v06_district_tally_effect = {\n\tsituation:oumma_situation ?= {\n\t\tevery_situation_sub_region = {\n"
-         "\t\t\tlimit = { has_variable = oumma_awake }\n"]
-    for d in DISTRICTS:
-        o.append(f"\t\t\tset_variable = {{ name = oumma_dist_{d['indicator']} value = oumma_v06_district_points_{d['key']} }}\n")
-    o.append("\t\t}\n\t}\n}\n")
-    (MOD / "common" / "scripted_effects" / "oumma_v06_district_effects.txt").write_text("\ufeff" + "".join(o), encoding="utf-8")
-    on = [HEAD, "\nyearly_global_pulse = {\n\ton_actions = { oumma_v06_c_yearly_global }\n}\n\n",
-          "oumma_v06_c_yearly_global = {\n\teffect = {\n\t\toumma_v06_district_tally_effect = yes\n\t}\n}\n"]
-    (MOD / "common" / "on_action" / "oumma_v06_c_on_actions.txt").write_text("\ufeff" + "".join(on), encoding="utf-8")
-
-
 def texts():
     for d in DISTRICTS:
         k = d["key"]
         dk = f"oumma_{k}_district"
         fr_name, fr_pb, fr_flavor, fr_ind = d["fr"]
         en_name, en_pb, en_flavor, en_ind = d["en"]
-        verb_fr = "fait baisser" if d["indicator"] == "pressure" else "renforce"
-        verb_en = "lowers" if d["indicator"] == "pressure" else "strengthens"
-        L.add(dk, fr_name, en_name)
         L.add(dk + "_desc",
-              f"$DISTRICT_FOCUS_HEADING$#indent_newline:6 $BULLET_WITH_TAB$Chaque année, {verb_fr} {fr_ind} : 1 point pour {POINTS_PER_LEVELS} niveaux construits dans le front, au plus {CAP}#!",
-              f"$DISTRICT_FOCUS_HEADING$#indent_newline:6 $BULLET_WITH_TAB$Every year, {verb_en} {en_ind}: 1 point per {POINTS_PER_LEVELS} levels built in the front, up to {CAP}#!")
+              f"$DISTRICT_FOCUS_HEADING$#indent_newline:6 $BULLET_WITH_TAB$Chaque année, renforce {fr_ind} de la région#!",
+              f"$DISTRICT_FOCUS_HEADING$#indent_newline:6 $BULLET_WITH_TAB$Every year, strengthens the region's {en_ind}#!")
         L.add(dk + "_desc_flavor", fr_flavor, en_flavor)
         for t in range(1, 5):
             pk = f"pb_oumma_{k}_0{t}"
@@ -265,7 +228,5 @@ def texts():
 if __name__ == "__main__":
     districts()
     buildings()
-    values()
-    effects()
     texts()
     print("chantier C écrit :", len(DISTRICTS), "quartiers,", sum(len(d["buildings"]) for d in DISTRICTS) * 3 + 16, "bâtiments")

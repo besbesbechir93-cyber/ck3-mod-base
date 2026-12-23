@@ -118,8 +118,7 @@ oumma_caliphal_map_command_open = {
 	}
 	effect = {
 		scope:oumma_map_area = {
-			oumma_caliphal_open_office_effect = { OFFICE = command }
-			set_variable = { name = oumma_caliphal_command_pending_player_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
+			oumma_caliphal_open_vacant_office_effect = { OFFICE = command }
 		}
 	}
 }
@@ -129,50 +128,12 @@ oumma_caliphal_map_command_close = {
 	saved_scopes = { oumma_map_area }
 	is_valid = {
 		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger }
+		# The ministries are council seats: they stay open.
+		scope:oumma_map_area != title:h_dar_al_islam
 		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = command } }
 	}
 	effect = {
 		scope:oumma_map_area = { oumma_caliphal_close_office_effect = { OFFICE = command AUTHORITY = root } }
-	}
-}
-
-oumma_caliphal_map_command_candidates = {
-	scope = character
-	saved_scopes = { oumma_map_area }
-	is_shown = {
-		var:oumma_caliphal_map_candidate_area ?= { this = scope:oumma_map_area }
-		has_variable = oumma_caliphal_map_candidate_branch
-		var:oumma_caliphal_map_candidate_branch = flag:command
-		has_variable_list = oumma_caliphal_map_candidates
-	}
-	is_valid = {
-		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger }
-		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = command } }
-	}
-	effect = {
-		oumma_caliphal_map_candidates_effect = { OFFICE = command CANDIDATE = oumma_caliphal_command_candidate_trigger SCORE = oumma_caliphal_command_candidate_score }
-	}
-}
-
-oumma_caliphal_map_command_nominate = {
-	scope = character
-	saved_scopes = { oumma_map_area oumma_map_candidate }
-	is_valid = {
-		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger }
-		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = command } }
-		scope:oumma_map_candidate ?= {
-			oumma_caliphal_map_nominee_trigger = { OFFICE = command AREA = scope:oumma_map_area CANDIDATE = oumma_caliphal_command_candidate_trigger }
-		}
-	}
-	effect = {
-		save_temporary_scope_as = oumma_office_decider
-		oumma_caliphal_name_officer_effect = {
-			OFFICE = command
-			AREA = scope:oumma_map_area
-			NOMINEE = scope:oumma_map_candidate
-			AUTHORITY = root
-			TRACE = caliphal_military_commander_appointed
-		}
 	}
 }
 
@@ -211,8 +172,7 @@ oumma_caliphal_map_justice_open = {
 	}
 	effect = {
 		scope:oumma_map_area = {
-			oumma_caliphal_open_office_effect = { OFFICE = justice }
-			set_variable = { name = oumma_caliphal_justice_pending_player_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
+			oumma_caliphal_open_vacant_office_effect = { OFFICE = justice }
 		}
 	}
 }
@@ -222,6 +182,8 @@ oumma_caliphal_map_justice_close = {
 	saved_scopes = { oumma_map_area }
 	is_valid = {
 		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger }
+		# The ministries are council seats: they stay open.
+		scope:oumma_map_area != title:h_dar_al_islam
 		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } }
 	}
 	effect = {
@@ -229,42 +191,41 @@ oumma_caliphal_map_justice_close = {
 	}
 }
 
-oumma_caliphal_map_justice_candidates = {
+# Ministry window: imperial seats share the rank of the ministry and need their own row.
+
+oumma_caliphal_map_command_has_imperial_seats = {
 	scope = character
 	saved_scopes = { oumma_map_area }
 	is_shown = {
-		var:oumma_caliphal_map_candidate_area ?= { this = scope:oumma_map_area }
-		has_variable = oumma_caliphal_map_candidate_branch
-		var:oumma_caliphal_map_candidate_branch = flag:justice
-		has_variable_list = oumma_caliphal_map_candidates
-	}
-	is_valid = {
-		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger }
-		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } }
-	}
-	effect = {
-		oumma_caliphal_map_candidates_effect = { OFFICE = justice CANDIDATE = oumma_caliphal_justice_candidate_trigger SCORE = oumma_caliphal_justice_candidate_score }
+		title:h_dar_al_islam = {
+			any_in_list = {
+				variable = oumma_caliphal_constituted_offices
+				tier = tier_empire
+				var:oumma_caliphal_office_career = flag:command
+				var:oumma_caliphal_territory != title:h_dar_al_islam
+			}
+		}
 	}
 }
 
-oumma_caliphal_map_justice_nominate = {
+oumma_caliphal_map_justice_has_imperial_seats = {
 	scope = character
-	saved_scopes = { oumma_map_area oumma_map_candidate }
-	is_valid = {
-		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger }
-		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } }
-		scope:oumma_map_candidate ?= {
-			oumma_caliphal_map_nominee_trigger = { OFFICE = justice AREA = scope:oumma_map_area CANDIDATE = oumma_caliphal_justice_candidate_trigger }
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		title:h_dar_al_islam = {
+			any_in_list = {
+				variable = oumma_caliphal_constituted_offices
+				tier = tier_empire
+				var:oumma_caliphal_office_career = flag:justice
+				var:oumma_caliphal_territory != title:h_dar_al_islam
+			}
 		}
 	}
-	effect = {
-		save_temporary_scope_as = oumma_office_decider
-		oumma_caliphal_name_officer_effect = {
-			OFFICE = justice
-			AREA = scope:oumma_map_area
-			NOMINEE = scope:oumma_map_candidate
-			AUTHORITY = root
-			TRACE = caliphal_justice_qadi_appointed
-		}
+}
+
+# Council window: the caliph's council follows the nine ministries.
+oumma_caliphal_ministries_gui = {
+	is_valid = {
+		scope:owner ?= { oumma_caliphal_has_ministries_trigger = yes }
 	}
 }

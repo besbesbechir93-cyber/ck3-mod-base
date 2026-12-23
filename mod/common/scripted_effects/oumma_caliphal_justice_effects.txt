@@ -16,11 +16,12 @@ oumma_caliphal_prepare_justice_effect = {
 oumma_caliphal_ratify_justice_effect = {
 	title:h_dar_al_islam = { set_variable = oumma_caliphal_justice_ratified }
 	oumma_caliphal_prepare_constitution_effect = yes
+	oumma_caliphal_fill_ministries_effect = yes
 	oumma_caliphal_fill_realm_justice_effect = yes
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=caliphal_justice_ratified"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=caliphal_justice_ratified"
+		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
 }
@@ -89,7 +90,7 @@ oumma_caliphal_record_justice_case_effect = {
 			oumma_test_log_on_trigger = yes
 		}
 		oumma_trace_$TRACE$_effect = yes
-		debug_log_date = yes
+		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
 }

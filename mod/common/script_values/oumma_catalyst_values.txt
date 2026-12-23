@@ -1,36 +1,27 @@
 ﻿# FICHIER GÉNÉRÉ par tools/gen/gen_situation.py : ne pas modifier à la main.
 # Points de bascule des catalyseurs, multipliés par la règle de vitesse (root = situation).
 
-oumma_cat_holy_war_won_command_to_sultans = { value = 25 multiply = oumma_speed_mult }
-oumma_cat_holy_war_won_command_to_caliphate = { value = 10 multiply = oumma_speed_mult }
-oumma_cat_holy_war_won_accord_to_sultans = { value = 15 multiply = oumma_speed_mult }
-oumma_cat_holy_war_won_accord_to_caliphate = { value = 10 multiply = oumma_speed_mult }
-oumma_cat_muslim_civil_war_accord_to_fragmentation = { value = 15 multiply = oumma_speed_mult }
-oumma_cat_muslim_civil_war_accord_to_crisis = { value = 10 multiply = oumma_speed_mult }
-oumma_cat_cond_caliphate_to_caliphate = { value = 35 multiply = oumma_speed_mult }
-oumma_cat_cond_coexistence_to_coexistence = { value = 35 multiply = oumma_speed_mult }
-oumma_cat_cond_fragmentation_to_fragmentation = { value = 35 multiply = oumma_speed_mult }
-oumma_cat_cond_sultans_to_sultans = { value = 35 multiply = oumma_speed_mult }
-oumma_cat_cond_crisis_to_crisis = { value = 35 multiply = oumma_speed_mult }
-oumma_cat_cond_renewal_to_renewal = { value = 35 multiply = oumma_speed_mult }
-oumma_cat_front_consolidated_to_caliphate = { value = 20 multiply = oumma_speed_mult }
-oumma_cat_front_consolidated_to_renewal = { value = 20 multiply = oumma_speed_mult }
-oumma_cat_front_consolidated_to_coexistence = { value = 10 multiply = oumma_speed_mult }
-oumma_cat_front_consolidated_to_sultans = { value = 5 multiply = oumma_speed_mult }
-oumma_cat_front_divided_to_fragmentation = { value = 25 multiply = oumma_speed_mult }
-oumma_cat_front_divided_to_crisis = { value = 10 multiply = oumma_speed_mult }
+oumma_cat_l03_order_caliphal_to_caliphate = { value = 35 multiply = oumma_speed_mult }
+oumma_cat_l03_order_sultanal_to_sultans = { value = 35 multiply = oumma_speed_mult }
+oumma_cat_l03_order_emiral_to_fragmentation = { value = 35 multiply = oumma_speed_mult }
+oumma_cat_l04_civ_crisis_to_crisis = { value = 35 multiply = oumma_speed_mult }
+oumma_cat_l04_civ_reconstruction_to_renewal = { value = 35 multiply = oumma_speed_mult }
+oumma_cat_l04_civ_flourish_to_coexistence = { value = 35 multiply = oumma_speed_mult }
+oumma_cat_phase_unpaid_to_fragmentation = { value = 25 multiply = oumma_speed_mult }
+oumma_cat_phase_unpaid_to_crisis = { value = 25 multiply = oumma_speed_mult }
 oumma_cat_infidel_pressure_to_sultans = { value = 25 multiply = oumma_speed_mult }
 oumma_cat_infidel_pressure_to_crisis = { value = 10 multiply = oumma_speed_mult }
-oumma_cat_peaceful_exchange_to_coexistence = { value = 25 multiply = oumma_speed_mult }
-oumma_cat_peaceful_exchange_to_renewal = { value = 10 multiply = oumma_speed_mult }
-oumma_cat_front_collapse_to_crisis = { value = 40 multiply = oumma_speed_mult }
-oumma_cat_front_collapse_to_fragmentation = { value = 15 multiply = oumma_speed_mult }
 oumma_cat_unity_high_to_caliphate = { value = 25 multiply = oumma_speed_mult }
 oumma_cat_unity_high_to_renewal = { value = 15 multiply = oumma_speed_mult }
 oumma_cat_unity_low_to_fragmentation = { value = 15 multiply = oumma_speed_mult }
 oumma_cat_unity_low_to_crisis = { value = 10 multiply = oumma_speed_mult }
 oumma_cat_muslim_civil_war_to_fragmentation = { value = 20 multiply = oumma_speed_mult }
 oumma_cat_muslim_civil_war_to_crisis = { value = 10 multiply = oumma_speed_mult }
+oumma_cat_l03_pact_sealed_to_caliphate = { value = 15 multiply = oumma_speed_mult }
+oumma_cat_l03_pact_sealed_to_coexistence = { value = 5 multiply = oumma_speed_mult }
+oumma_cat_l03_pact_defended_to_sultans = { value = 15 multiply = oumma_speed_mult }
+oumma_cat_l03_pact_broken_to_fragmentation = { value = 20 multiply = oumma_speed_mult }
+oumma_cat_l03_pact_broken_to_crisis = { value = 10 multiply = oumma_speed_mult }
 oumma_cat_holy_war_won_to_sultans = { value = 20 multiply = oumma_speed_mult }
 oumma_cat_holy_war_won_to_caliphate = { value = 10 multiply = oumma_speed_mult }
 oumma_cat_holy_war_lost_to_crisis = { value = 20 multiply = oumma_speed_mult }
@@ -42,8 +33,8 @@ oumma_cat_caliph_strong_to_coexistence = { value = 5 multiply = oumma_speed_mult
 oumma_cat_caliph_weak_to_fragmentation = { value = 15 multiply = oumma_speed_mult }
 oumma_cat_caliph_weak_to_sultans = { value = 10 multiply = oumma_speed_mult }
 oumma_cat_caliph_died_to_fragmentation = { value = 10 multiply = oumma_speed_mult }
-oumma_cat_dar_al_islam_founded_to_caliphate = { value = 100 multiply = oumma_speed_mult }
-oumma_cat_hegemon_lost_to_crisis = { value = 60 multiply = oumma_speed_mult }
+oumma_cat_dar_al_islam_founded_to_caliphate = { value = 200 multiply = oumma_speed_mult }
+oumma_cat_hegemon_lost_to_crisis = { value = 120 multiply = oumma_speed_mult }
 oumma_cat_waqf_founded_to_coexistence = { value = 8 multiply = oumma_speed_mult }
 oumma_cat_waqf_founded_to_renewal = { value = 8 multiply = oumma_speed_mult }
 oumma_cat_scholar_patronage_to_renewal = { value = 10 multiply = oumma_speed_mult }
@@ -63,7 +54,6 @@ oumma_cat_front_aided_to_renewal = { value = 15 multiply = oumma_speed_mult }
 oumma_cat_front_aided_to_caliphate = { value = 5 multiply = oumma_speed_mult }
 oumma_cat_arbitration_to_coexistence = { value = 10 multiply = oumma_speed_mult }
 oumma_cat_arbitration_to_renewal = { value = 10 multiply = oumma_speed_mult }
-oumma_cat_phase_fatigue_natural = { value = 15 multiply = oumma_speed_mult }
 
 oumma_phase_max_days_caliphate = { value = 14600 divide = oumma_speed_mult }
 oumma_phase_max_days_coexistence = { value = 12775 divide = oumma_speed_mult }

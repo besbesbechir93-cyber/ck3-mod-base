@@ -65,7 +65,7 @@ oumma_v07_mamluk_revolt_war = {
 			remove_variable = oumma_v07_revolt_title
 			remove_variable = oumma_v07_revolt_county
 		}
-		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=mamluk_revolt_won" debug_log_scopes = yes }
+		if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=mamluk_revolt_won" debug_log_scopes = yes }
 	}
 
 	on_white_peace_desc = oumma_v07_mamluk_revolt_war_white_peace_desc
@@ -100,7 +100,7 @@ oumma_v07_mamluk_revolt_war = {
 			}
 		}
 		resolve_title_and_vassal_change = scope:change
-		if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=mamluk_revolt_lost" debug_log_scopes = yes }
+		if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=mamluk_revolt_lost" debug_log_scopes = yes }
 	}
 
 	transfer_behavior = transfer

@@ -7,6 +7,7 @@ oumma_qa_timeline_found_effect = {
 			oumma_l01_sovereign_trigger = yes
 			oumma_l01_signing_trigger = yes
 			highest_held_title_tier >= tier_empire
+			oumma_dar_has_core_land_trigger = yes
 		}
 		order_by = max_military_strength
 		max = 1
@@ -43,9 +44,11 @@ oumma_qa_timeline_found_effect = {
 	}
 	if = {
 		limit = { exists = title:h_dar_al_islam.holder }
-		debug_log = "OUMMA_QA|timeline=foundation|status=OK"
+		error_log = "OUMMA_QA|timeline=foundation|status=OK"
+		oumma_log_date_effect = yes
+		debug_log_scopes = yes
 	}
-	else = { debug_log = "OUMMA_QA|timeline=foundation|status=RETRY" }
+	else = { error_log = "OUMMA_QA|timeline=foundation|status=RETRY" }
 }
 
 # Portée : hégémon. L'offre et son acceptation sont supposées, la transaction est la vraie.
@@ -110,9 +113,9 @@ oumma_qa_timeline_conquest_effect = {
 	}
 	if = {
 		limit = { scope:oumma_qa_county ?= { holder = scope:oumma_qa_hegemon } }
-		debug_log = "OUMMA_QA|timeline=military|status=OK"
+		error_log = "OUMMA_QA|timeline=military|status=OK"
 	}
-	else = { debug_log = "OUMMA_QA|timeline=military|status=KO" }
+	else = { error_log = "OUMMA_QA|timeline=military|status=KO" }
 }
 
 # scope:oumma_qa_county et scope:oumma_qa_hegemon posés par l'appelant.
@@ -167,9 +170,9 @@ oumma_qa_timeline_unify_effect = {
 	oumma_qa_timeline_take_region_effect = { REGION = oumma_grand_dar_hispania }
 	if = {
 		limit = { oumma_dar_full_core_trigger = yes }
-		debug_log = "OUMMA_QA|timeline=full_core|status=OK"
+		error_log = "OUMMA_QA|timeline=full_core|status=OK"
 	}
-	else = { debug_log = "OUMMA_QA|timeline=full_core|status=RETRY" }
+	else = { error_log = "OUMMA_QA|timeline=full_core|status=RETRY" }
 }
 
 oumma_qa_timeline_take_region_effect = {
@@ -202,12 +205,12 @@ oumma_qa_timeline_fracture_effect = {
 	}
 	if = {
 		limit = { oumma_dar_full_core_trigger = no }
-		debug_log = "OUMMA_QA|timeline=fracture|status=OK"
+		error_log = "OUMMA_QA|timeline=fracture|status=OK"
 	}
-	else = { debug_log = "OUMMA_QA|timeline=fracture|status=KO" }
+	else = { error_log = "OUMMA_QA|timeline=fracture|status=KO" }
 }
 
-oumma_qa_timeline_diplomatic_OK_effect = { debug_log = "OUMMA_QA|timeline=diplomatic|status=OK" }
-oumma_qa_timeline_diplomatic_KO_effect = { debug_log = "OUMMA_QA|timeline=diplomatic|status=KO" }
-oumma_qa_timeline_religious_OK_effect = { debug_log = "OUMMA_QA|timeline=religious|status=OK" }
-oumma_qa_timeline_religious_KO_effect = { debug_log = "OUMMA_QA|timeline=religious|status=KO" }
+oumma_qa_timeline_diplomatic_OK_effect = { error_log = "OUMMA_QA|timeline=diplomatic|status=OK" }
+oumma_qa_timeline_diplomatic_KO_effect = { error_log = "OUMMA_QA|timeline=diplomatic|status=KO" }
+oumma_qa_timeline_religious_OK_effect = { error_log = "OUMMA_QA|timeline=religious|status=OK" }
+oumma_qa_timeline_religious_KO_effect = { error_log = "OUMMA_QA|timeline=religious|status=KO" }

@@ -4,7 +4,6 @@
 	sort_order = 81
 	ai_check_interval = 60
 	is_shown = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_sovereign_trigger = yes
 		primary_title ?= {
 			tier >= tier_kingdom
@@ -25,20 +24,3 @@
 	}
 }
 
-oumma_l01_view_agreements_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
-	decision_group_type = oumma
-	sort_order = 96
-	ai_check_interval = 0
-	is_shown = {
-		is_ai = no
-		oumma_l01_enabled_trigger = yes
-		OR = {
-			oumma_l01_sovereign_trigger = yes
-			oumma_l01_caliph_trigger = yes
-		}
-	}
-	is_valid = { always = yes }
-	effect = { trigger_event = oumma_l01.0100 }
-	ai_will_do = { base = 0 }
-}

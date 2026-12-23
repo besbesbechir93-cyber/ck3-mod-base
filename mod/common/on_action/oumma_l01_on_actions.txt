@@ -9,7 +9,7 @@ on_vassal_gained = { on_actions = { oumma_l01_liege_changed } }
 on_war_started = { on_actions = { oumma_l01_war_started } }
 
 oumma_l01_reconcile = {
-	trigger = { oumma_l01_enabled_trigger = yes has_global_variable_list = oumma_l01_titles }
+	trigger = { has_global_variable_list = oumma_l01_titles }
 	effect = {
 		every_in_global_list = {
 			variable = oumma_l01_titles
@@ -25,7 +25,6 @@ oumma_l01_reconcile = {
 
 oumma_l01_title_lost = {
 	trigger = {
-		oumma_l01_enabled_trigger = yes
 		scope:title ?= { has_variable = oumma_l01_tenure }
 	}
 	effect = {
@@ -40,7 +39,6 @@ oumma_l01_title_lost = {
 
 oumma_l01_title_gained = {
 	trigger = {
-		oumma_l01_enabled_trigger = yes
 		scope:title ?= { has_variable = oumma_l01_tenure }
 	}
 	effect = {
@@ -50,7 +48,6 @@ oumma_l01_title_gained = {
 
 oumma_l01_title_destroyed = {
 	trigger = {
-		oumma_l01_enabled_trigger = yes
 		scope:landed_title ?= { has_variable = oumma_l01_tenure }
 	}
 	effect = {
@@ -69,7 +66,6 @@ oumma_l01_title_destroyed = {
 
 oumma_l01_primary_changed = {
 	trigger = {
-		oumma_l01_enabled_trigger = yes
 		scope:previous_title ?= { has_variable = oumma_l01_tenure }
 	}
 	effect = {
@@ -83,7 +79,7 @@ oumma_l01_primary_changed = {
 }
 
 oumma_l01_signer_died = {
-	trigger = { oumma_l01_enabled_trigger = yes oumma_l01_tracked_signer_trigger = yes }
+	trigger = { oumma_l01_tracked_signer_trigger = yes }
 	effect = {
 		primary_title ?= {
 			save_scope_as = oumma_l01_departing_title
@@ -94,7 +90,7 @@ oumma_l01_signer_died = {
 }
 
 oumma_l01_signer_converted = {
-	trigger = { oumma_l01_enabled_trigger = yes oumma_l01_tracked_signer_trigger = yes }
+	trigger = { oumma_l01_tracked_signer_trigger = yes }
 	effect = {
 		if = {
 			limit = { oumma_is_muslim_trigger = no }
@@ -109,7 +105,6 @@ oumma_l01_signer_converted = {
 
 oumma_l01_liege_changed = {
 	trigger = {
-		oumma_l01_enabled_trigger = yes
 		scope:vassal ?= { oumma_l01_tracked_signer_trigger = yes }
 	}
 	effect = {
@@ -127,7 +122,6 @@ oumma_l01_liege_changed = {
 }
 
 oumma_l01_war_started = {
-	trigger = { oumma_l01_enabled_trigger = yes }
 	effect = {
 		scope:attacker ?= { oumma_l01_review_signer_effect = { TITLE_CHANGED = no FORCE = no SUSPEND = no } }
 		scope:defender ?= { oumma_l01_review_signer_effect = { TITLE_CHANGED = no FORCE = no SUSPEND = no } }

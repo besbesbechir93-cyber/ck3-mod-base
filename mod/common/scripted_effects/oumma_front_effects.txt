@@ -2,54 +2,42 @@
 
 # root = situation. Identité et état de départ de chaque front.
 oumma_init_fronts_effect = {
-	situation_sub_region:oumma_front_iberia ?= {
-		set_variable = { name = oumma_front value = flag:iberia }
+	situation_sub_region:oumma_front_persia ?= {
+		set_variable = { name = oumma_front value = flag:persia }
 		set_variable = { name = oumma_core value = yes }
 		set_variable = { name = oumma_awake value = yes }
+		set_variable = { name = oumma_steppe value = yes }
+	}
+	situation_sub_region:oumma_front_arabia ?= {
+		set_variable = { name = oumma_front value = flag:arabia }
+		set_variable = { name = oumma_core value = yes }
+		set_variable = { name = oumma_awake value = yes }
+	}
+	situation_sub_region:oumma_front_turan ?= {
+		set_variable = { name = oumma_front value = flag:turan }
+		set_variable = { name = oumma_core value = yes }
+		set_variable = { name = oumma_awake value = yes }
+		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_maghreb ?= {
 		set_variable = { name = oumma_front value = flag:maghreb }
 		set_variable = { name = oumma_core value = yes }
 		set_variable = { name = oumma_awake value = yes }
-		set_variable = { name = oumma_steppe value = yes }
 	}
-	situation_sub_region:oumma_front_levant ?= {
-		set_variable = { name = oumma_front value = flag:levant }
+	situation_sub_region:oumma_front_spain ?= {
+		set_variable = { name = oumma_front value = flag:spain }
 		set_variable = { name = oumma_core value = yes }
 		set_variable = { name = oumma_awake value = yes }
-	}
-	situation_sub_region:oumma_front_anatolia ?= {
-		set_variable = { name = oumma_front value = flag:anatolia }
-		set_variable = { name = oumma_core value = yes }
-		set_variable = { name = oumma_awake value = yes }
-		set_variable = { name = oumma_steppe value = yes }
-	}
-	situation_sub_region:oumma_front_iraq ?= {
-		set_variable = { name = oumma_front value = flag:iraq }
-		set_variable = { name = oumma_core value = yes }
-		set_variable = { name = oumma_awake value = yes }
-		set_variable = { name = oumma_steppe value = yes }
-	}
-	situation_sub_region:oumma_front_iran ?= {
-		set_variable = { name = oumma_front value = flag:iran }
-		set_variable = { name = oumma_core value = yes }
-		set_variable = { name = oumma_awake value = yes }
-		set_variable = { name = oumma_steppe value = yes }
-	}
-	situation_sub_region:oumma_front_transoxiana ?= {
-		set_variable = { name = oumma_front value = flag:transoxiana }
-		set_variable = { name = oumma_core value = yes }
-		set_variable = { name = oumma_awake value = yes }
-		set_variable = { name = oumma_steppe value = yes }
-	}
-	situation_sub_region:oumma_front_balkans ?= {
-		set_variable = { name = oumma_front value = flag:balkans }
 	}
 	situation_sub_region:oumma_front_britannia ?= {
 		set_variable = { name = oumma_front value = flag:britannia }
 	}
 	situation_sub_region:oumma_front_germany ?= {
 		set_variable = { name = oumma_front value = flag:germany }
+	}
+	situation_sub_region:oumma_front_byzantium ?= {
+		set_variable = { name = oumma_front value = flag:byzantium }
+		set_variable = { name = oumma_steppe value = yes }
 	}
 	situation_sub_region:oumma_front_italy ?= {
 		set_variable = { name = oumma_front value = flag:italy }
@@ -167,52 +155,34 @@ oumma_init_fronts_effect = {
 
 # root = situation. Blason affiché sur le médaillon de chaque front.
 oumma_set_front_coa_effect = {
-	situation_sub_region:oumma_front_iberia ?= {
+	situation_sub_region:oumma_front_persia ?= {
 		if = {
-			limit = { NOT = { has_variable = oumma_coa } exists = title:k_andalusia }
-			set_variable = { name = oumma_coa value = title:k_andalusia }
+			limit = { NOT = { has_variable = oumma_coa } exists = title:e_persia }
+			set_variable = { name = oumma_coa value = title:e_persia }
+		}
+	}
+	situation_sub_region:oumma_front_arabia ?= {
+		if = {
+			limit = { NOT = { has_variable = oumma_coa } exists = title:e_arabia }
+			set_variable = { name = oumma_coa value = title:e_arabia }
+		}
+	}
+	situation_sub_region:oumma_front_turan ?= {
+		if = {
+			limit = { NOT = { has_variable = oumma_coa } exists = title:e_turan }
+			set_variable = { name = oumma_coa value = title:e_turan }
 		}
 	}
 	situation_sub_region:oumma_front_maghreb ?= {
 		if = {
-			limit = { NOT = { has_variable = oumma_coa } exists = title:k_maghreb }
-			set_variable = { name = oumma_coa value = title:k_maghreb }
+			limit = { NOT = { has_variable = oumma_coa } exists = title:e_maghreb }
+			set_variable = { name = oumma_coa value = title:e_maghreb }
 		}
 	}
-	situation_sub_region:oumma_front_levant ?= {
+	situation_sub_region:oumma_front_spain ?= {
 		if = {
-			limit = { NOT = { has_variable = oumma_coa } exists = title:k_egypt }
-			set_variable = { name = oumma_coa value = title:k_egypt }
-		}
-	}
-	situation_sub_region:oumma_front_anatolia ?= {
-		if = {
-			limit = { NOT = { has_variable = oumma_coa } exists = title:k_rum }
-			set_variable = { name = oumma_coa value = title:k_rum }
-		}
-	}
-	situation_sub_region:oumma_front_iraq ?= {
-		if = {
-			limit = { NOT = { has_variable = oumma_coa } exists = title:k_mesopotamia }
-			set_variable = { name = oumma_coa value = title:k_mesopotamia }
-		}
-	}
-	situation_sub_region:oumma_front_iran ?= {
-		if = {
-			limit = { NOT = { has_variable = oumma_coa } exists = title:k_persia }
-			set_variable = { name = oumma_coa value = title:k_persia }
-		}
-	}
-	situation_sub_region:oumma_front_transoxiana ?= {
-		if = {
-			limit = { NOT = { has_variable = oumma_coa } exists = title:k_transoxiana }
-			set_variable = { name = oumma_coa value = title:k_transoxiana }
-		}
-	}
-	situation_sub_region:oumma_front_balkans ?= {
-		if = {
-			limit = { NOT = { has_variable = oumma_coa } exists = title:e_byzantium }
-			set_variable = { name = oumma_coa value = title:e_byzantium }
+			limit = { NOT = { has_variable = oumma_coa } exists = title:e_spain }
+			set_variable = { name = oumma_coa value = title:e_spain }
 		}
 	}
 	situation_sub_region:oumma_front_britannia ?= {
@@ -225,6 +195,12 @@ oumma_set_front_coa_effect = {
 		if = {
 			limit = { NOT = { has_variable = oumma_coa } exists = title:e_germany }
 			set_variable = { name = oumma_coa value = title:e_germany }
+		}
+	}
+	situation_sub_region:oumma_front_byzantium ?= {
+		if = {
+			limit = { NOT = { has_variable = oumma_coa } exists = title:e_byzantium }
+			set_variable = { name = oumma_coa value = title:e_byzantium }
 		}
 	}
 	situation_sub_region:oumma_front_italy ?= {
@@ -439,76 +415,57 @@ oumma_set_front_coa_effect = {
 	}
 }
 
-# root = situation. Phases de départ selon la date pour les fronts dont l'histoire est connue,
-# sinon selon la stabilité. Les fronts en sommeil gardent leur phase jusqu'au réveil.
-oumma_set_historical_phases_effect = {
+# scope = cycle. Phase de départ selon la date (0.10 : une seule phase pour toute l'Oumma).
+oumma_set_historical_phase_effect = {
 	if = {
 		limit = { current_date < 900.1.1 }
-		situation_sub_region:oumma_front_iberia ?= { change_phase = oumma_phase_coexistence }
-		situation_sub_region:oumma_front_maghreb ?= { change_phase = oumma_phase_fragmentation }
-		situation_sub_region:oumma_front_levant ?= { change_phase = oumma_phase_fragmentation }
-		situation_sub_region:oumma_front_anatolia ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_iraq ?= { change_phase = oumma_phase_fragmentation }
-		situation_sub_region:oumma_front_iran ?= { change_phase = oumma_phase_fragmentation }
-		situation_sub_region:oumma_front_transoxiana ?= { change_phase = oumma_phase_renewal }
-		every_situation_sub_region = {
-			limit = { has_variable = oumma_awake NOT = { has_variable = oumma_core } }
-			oumma_front_phase_by_stability_effect = yes
-		}
+		oumma_cycle_start_phase_effect = { KEY = fragmentation }
 	}
 	else_if = {
 		limit = { current_date < 1100.1.1 }
-		situation_sub_region:oumma_front_iberia ?= { change_phase = oumma_phase_fragmentation }
-		situation_sub_region:oumma_front_maghreb ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_levant ?= { change_phase = oumma_phase_crisis }
-		situation_sub_region:oumma_front_anatolia ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_iraq ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_iran ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_transoxiana ?= { change_phase = oumma_phase_sultans }
-		every_situation_sub_region = {
-			limit = { has_variable = oumma_awake NOT = { has_variable = oumma_core } }
-			oumma_front_phase_by_stability_effect = yes
-		}
+		oumma_cycle_start_phase_effect = { KEY = sultans }
 	}
 	else_if = {
 		limit = { current_date < 1250.1.1 }
-		situation_sub_region:oumma_front_iberia ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_maghreb ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_levant ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_anatolia ?= { change_phase = oumma_phase_sultans }
-		situation_sub_region:oumma_front_iraq ?= { change_phase = oumma_phase_renewal }
-		situation_sub_region:oumma_front_iran ?= { change_phase = oumma_phase_fragmentation }
-		situation_sub_region:oumma_front_transoxiana ?= { change_phase = oumma_phase_sultans }
-		every_situation_sub_region = {
-			limit = { has_variable = oumma_awake NOT = { has_variable = oumma_core } }
-			oumma_front_phase_by_stability_effect = yes
-		}
+		oumma_cycle_start_phase_effect = { KEY = sultans }
 	}
-	else = {
-		every_situation_sub_region = {
-			limit = { has_variable = oumma_awake }
-			oumma_front_phase_by_stability_effect = yes
-		}
-	}
+	else = { oumma_cycle_start_phase_effect = { KEY = crisis } }
 }
 
 # Copie de l'état de chaque front dans des variables globales : textes et journal de test.
 oumma_mirror_globals_effect = {
 	situation:oumma_situation ?= {
-		situation_sub_region:oumma_front_iberia ?= {
+		situation_sub_region:oumma_front_persia ?= {
 			if = {
 				limit = { has_variable = oumma_awake }
-				set_global_variable = { name = oumma_awake_iberia value = yes }
-				set_global_variable = { name = oumma_stab_iberia value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_iberia value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_iberia value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_iberia value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_iberia value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_iberia value = oumma_front_pressure }
+				set_global_variable = { name = oumma_awake_persia value = yes }
+				set_global_variable = { name = oumma_stab_persia value = oumma_front_stability }
 			}
 			else_if = {
-				limit = { has_global_variable = oumma_awake_iberia }
-				remove_global_variable = oumma_awake_iberia
+				limit = { has_global_variable = oumma_awake_persia }
+				remove_global_variable = oumma_awake_persia
+			}
+		}
+		situation_sub_region:oumma_front_arabia ?= {
+			if = {
+				limit = { has_variable = oumma_awake }
+				set_global_variable = { name = oumma_awake_arabia value = yes }
+				set_global_variable = { name = oumma_stab_arabia value = oumma_front_stability }
+			}
+			else_if = {
+				limit = { has_global_variable = oumma_awake_arabia }
+				remove_global_variable = oumma_awake_arabia
+			}
+		}
+		situation_sub_region:oumma_front_turan ?= {
+			if = {
+				limit = { has_variable = oumma_awake }
+				set_global_variable = { name = oumma_awake_turan value = yes }
+				set_global_variable = { name = oumma_stab_turan value = oumma_front_stability }
+			}
+			else_if = {
+				limit = { has_global_variable = oumma_awake_turan }
+				remove_global_variable = oumma_awake_turan
 			}
 		}
 		situation_sub_region:oumma_front_maghreb ?= {
@@ -516,111 +473,21 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_maghreb value = yes }
 				set_global_variable = { name = oumma_stab_maghreb value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_maghreb value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_maghreb value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_maghreb value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_maghreb value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_maghreb value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_maghreb }
 				remove_global_variable = oumma_awake_maghreb
 			}
 		}
-		situation_sub_region:oumma_front_levant ?= {
+		situation_sub_region:oumma_front_spain ?= {
 			if = {
 				limit = { has_variable = oumma_awake }
-				set_global_variable = { name = oumma_awake_levant value = yes }
-				set_global_variable = { name = oumma_stab_levant value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_levant value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_levant value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_levant value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_levant value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_levant value = oumma_front_pressure }
+				set_global_variable = { name = oumma_awake_spain value = yes }
+				set_global_variable = { name = oumma_stab_spain value = oumma_front_stability }
 			}
 			else_if = {
-				limit = { has_global_variable = oumma_awake_levant }
-				remove_global_variable = oumma_awake_levant
-			}
-		}
-		situation_sub_region:oumma_front_anatolia ?= {
-			if = {
-				limit = { has_variable = oumma_awake }
-				set_global_variable = { name = oumma_awake_anatolia value = yes }
-				set_global_variable = { name = oumma_stab_anatolia value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_anatolia value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_anatolia value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_anatolia value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_anatolia value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_anatolia value = oumma_front_pressure }
-			}
-			else_if = {
-				limit = { has_global_variable = oumma_awake_anatolia }
-				remove_global_variable = oumma_awake_anatolia
-			}
-		}
-		situation_sub_region:oumma_front_iraq ?= {
-			if = {
-				limit = { has_variable = oumma_awake }
-				set_global_variable = { name = oumma_awake_iraq value = yes }
-				set_global_variable = { name = oumma_stab_iraq value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_iraq value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_iraq value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_iraq value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_iraq value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_iraq value = oumma_front_pressure }
-			}
-			else_if = {
-				limit = { has_global_variable = oumma_awake_iraq }
-				remove_global_variable = oumma_awake_iraq
-			}
-		}
-		situation_sub_region:oumma_front_iran ?= {
-			if = {
-				limit = { has_variable = oumma_awake }
-				set_global_variable = { name = oumma_awake_iran value = yes }
-				set_global_variable = { name = oumma_stab_iran value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_iran value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_iran value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_iran value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_iran value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_iran value = oumma_front_pressure }
-			}
-			else_if = {
-				limit = { has_global_variable = oumma_awake_iran }
-				remove_global_variable = oumma_awake_iran
-			}
-		}
-		situation_sub_region:oumma_front_transoxiana ?= {
-			if = {
-				limit = { has_variable = oumma_awake }
-				set_global_variable = { name = oumma_awake_transoxiana value = yes }
-				set_global_variable = { name = oumma_stab_transoxiana value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_transoxiana value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_transoxiana value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_transoxiana value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_transoxiana value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_transoxiana value = oumma_front_pressure }
-			}
-			else_if = {
-				limit = { has_global_variable = oumma_awake_transoxiana }
-				remove_global_variable = oumma_awake_transoxiana
-			}
-		}
-		situation_sub_region:oumma_front_balkans ?= {
-			if = {
-				limit = { has_variable = oumma_awake }
-				set_global_variable = { name = oumma_awake_balkans value = yes }
-				set_global_variable = { name = oumma_stab_balkans value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_balkans value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_balkans value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_balkans value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_balkans value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_balkans value = oumma_front_pressure }
-			}
-			else_if = {
-				limit = { has_global_variable = oumma_awake_balkans }
-				remove_global_variable = oumma_awake_balkans
+				limit = { has_global_variable = oumma_awake_spain }
+				remove_global_variable = oumma_awake_spain
 			}
 		}
 		situation_sub_region:oumma_front_britannia ?= {
@@ -628,11 +495,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_britannia value = yes }
 				set_global_variable = { name = oumma_stab_britannia value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_britannia value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_britannia value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_britannia value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_britannia value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_britannia value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_britannia }
@@ -644,15 +506,21 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_germany value = yes }
 				set_global_variable = { name = oumma_stab_germany value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_germany value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_germany value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_germany value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_germany value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_germany value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_germany }
 				remove_global_variable = oumma_awake_germany
+			}
+		}
+		situation_sub_region:oumma_front_byzantium ?= {
+			if = {
+				limit = { has_variable = oumma_awake }
+				set_global_variable = { name = oumma_awake_byzantium value = yes }
+				set_global_variable = { name = oumma_stab_byzantium value = oumma_front_stability }
+			}
+			else_if = {
+				limit = { has_global_variable = oumma_awake_byzantium }
+				remove_global_variable = oumma_awake_byzantium
 			}
 		}
 		situation_sub_region:oumma_front_italy ?= {
@@ -660,11 +528,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_italy value = yes }
 				set_global_variable = { name = oumma_stab_italy value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_italy value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_italy value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_italy value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_italy value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_italy value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_italy }
@@ -676,11 +539,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_scandinavia value = yes }
 				set_global_variable = { name = oumma_stab_scandinavia value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_scandinavia value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_scandinavia value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_scandinavia value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_scandinavia value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_scandinavia value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_scandinavia }
@@ -692,11 +550,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_wendish_empire value = yes }
 				set_global_variable = { name = oumma_stab_wendish_empire value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_wendish_empire value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_wendish_empire value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_wendish_empire value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_wendish_empire value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_wendish_empire value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_wendish_empire }
@@ -708,11 +561,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_west_slavia value = yes }
 				set_global_variable = { name = oumma_stab_west_slavia value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_west_slavia value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_west_slavia value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_west_slavia value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_west_slavia value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_west_slavia value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_west_slavia }
@@ -724,11 +572,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_russia value = yes }
 				set_global_variable = { name = oumma_stab_russia value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_russia value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_russia value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_russia value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_russia value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_russia value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_russia }
@@ -740,11 +583,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_caspian_pontic_steppe value = yes }
 				set_global_variable = { name = oumma_stab_caspian_pontic_steppe value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_caspian_pontic_steppe value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_caspian_pontic_steppe value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_caspian_pontic_steppe value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_caspian_pontic_steppe value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_caspian_pontic_steppe value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_caspian_pontic_steppe }
@@ -756,11 +594,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_volga_ural value = yes }
 				set_global_variable = { name = oumma_stab_volga_ural value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_volga_ural value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_volga_ural value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_volga_ural value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_volga_ural value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_volga_ural value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_volga_ural }
@@ -772,11 +605,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_siberia value = yes }
 				set_global_variable = { name = oumma_stab_siberia value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_siberia value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_siberia value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_siberia value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_siberia value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_siberia value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_siberia }
@@ -788,11 +616,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_mongolia value = yes }
 				set_global_variable = { name = oumma_stab_mongolia value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_mongolia value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_mongolia value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_mongolia value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_mongolia value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_mongolia value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_mongolia }
@@ -804,11 +627,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_tartaria value = yes }
 				set_global_variable = { name = oumma_stab_tartaria value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_tartaria value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_tartaria value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_tartaria value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_tartaria value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_tartaria value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_tartaria }
@@ -820,11 +638,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_carpathia value = yes }
 				set_global_variable = { name = oumma_stab_carpathia value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_carpathia value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_carpathia value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_carpathia value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_carpathia value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_carpathia value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_carpathia }
@@ -836,11 +649,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_france value = yes }
 				set_global_variable = { name = oumma_stab_france value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_france value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_france value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_france value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_france value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_france value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_france }
@@ -852,11 +660,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_abyssinia value = yes }
 				set_global_variable = { name = oumma_stab_abyssinia value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_abyssinia value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_abyssinia value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_abyssinia value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_abyssinia value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_abyssinia value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_abyssinia }
@@ -868,11 +671,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_azania value = yes }
 				set_global_variable = { name = oumma_stab_azania value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_azania value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_azania value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_azania value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_azania value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_azania value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_azania }
@@ -884,11 +682,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_kanem_bornu value = yes }
 				set_global_variable = { name = oumma_stab_kanem_bornu value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_kanem_bornu value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_kanem_bornu value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_kanem_bornu value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_kanem_bornu value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_kanem_bornu value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_kanem_bornu }
@@ -900,11 +693,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_mali value = yes }
 				set_global_variable = { name = oumma_stab_mali value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_mali value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_mali value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_mali value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_mali value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_mali value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_mali }
@@ -916,11 +704,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_guinea value = yes }
 				set_global_variable = { name = oumma_stab_guinea value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_guinea value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_guinea value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_guinea value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_guinea value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_guinea value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_guinea }
@@ -932,11 +715,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_rajastan value = yes }
 				set_global_variable = { name = oumma_stab_rajastan value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_rajastan value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_rajastan value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_rajastan value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_rajastan value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_rajastan value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_rajastan }
@@ -948,11 +726,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_bengal value = yes }
 				set_global_variable = { name = oumma_stab_bengal value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_bengal value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_bengal value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_bengal value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_bengal value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_bengal value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_bengal }
@@ -964,11 +737,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_deccan value = yes }
 				set_global_variable = { name = oumma_stab_deccan value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_deccan value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_deccan value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_deccan value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_deccan value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_deccan value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_deccan }
@@ -980,11 +748,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_tibet value = yes }
 				set_global_variable = { name = oumma_stab_tibet value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_tibet value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_tibet value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_tibet value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_tibet value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_tibet value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_tibet }
@@ -996,11 +759,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_andong value = yes }
 				set_global_variable = { name = oumma_stab_andong value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_andong value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_andong value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_andong value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_andong value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_andong value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_andong }
@@ -1012,11 +770,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_amur value = yes }
 				set_global_variable = { name = oumma_stab_amur value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_amur value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_amur value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_amur value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_amur value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_amur value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_amur }
@@ -1028,11 +781,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_srivijaya value = yes }
 				set_global_variable = { name = oumma_stab_srivijaya value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_srivijaya value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_srivijaya value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_srivijaya value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_srivijaya value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_srivijaya value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_srivijaya }
@@ -1044,11 +792,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_japan value = yes }
 				set_global_variable = { name = oumma_stab_japan value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_japan value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_japan value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_japan value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_japan value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_japan value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_japan }
@@ -1060,11 +803,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_zhongyuan value = yes }
 				set_global_variable = { name = oumma_stab_zhongyuan value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_zhongyuan value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_zhongyuan value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_zhongyuan value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_zhongyuan value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_zhongyuan value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_zhongyuan }
@@ -1076,11 +814,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_yongliang value = yes }
 				set_global_variable = { name = oumma_stab_yongliang value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_yongliang value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_yongliang value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_yongliang value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_yongliang value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_yongliang value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_yongliang }
@@ -1092,11 +825,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_jingyang value = yes }
 				set_global_variable = { name = oumma_stab_jingyang value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_jingyang value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_jingyang value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_jingyang value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_jingyang value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_jingyang value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_jingyang }
@@ -1108,11 +836,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_liangyi value = yes }
 				set_global_variable = { name = oumma_stab_liangyi value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_liangyi value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_liangyi value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_liangyi value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_liangyi value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_liangyi value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_liangyi }
@@ -1124,11 +847,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_lingnan value = yes }
 				set_global_variable = { name = oumma_stab_lingnan value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_lingnan value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_lingnan value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_lingnan value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_lingnan value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_lingnan value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_lingnan }
@@ -1140,11 +858,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_suvarnabhumi value = yes }
 				set_global_variable = { name = oumma_stab_suvarnabhumi value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_suvarnabhumi value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_suvarnabhumi value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_suvarnabhumi value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_suvarnabhumi value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_suvarnabhumi value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_suvarnabhumi }
@@ -1156,11 +869,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_brunei value = yes }
 				set_global_variable = { name = oumma_stab_brunei value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_brunei value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_brunei value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_brunei value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_brunei value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_brunei value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_brunei }
@@ -1172,11 +880,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_kambuja value = yes }
 				set_global_variable = { name = oumma_stab_kambuja value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_kambuja value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_kambuja value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_kambuja value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_kambuja value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_kambuja value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_kambuja }
@@ -1188,11 +891,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_goryeo value = yes }
 				set_global_variable = { name = oumma_stab_goryeo value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_goryeo value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_goryeo value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_goryeo value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_goryeo value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_goryeo value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_goryeo }
@@ -1204,11 +902,6 @@ oumma_mirror_globals_effect = {
 				limit = { has_variable = oumma_awake }
 				set_global_variable = { name = oumma_awake_nusantara value = yes }
 				set_global_variable = { name = oumma_stab_nusantara value = oumma_front_stability }
-				set_global_variable = { name = oumma_phase_nusantara value = oumma_front_phase_number }
-				set_global_variable = { name = oumma_cohesion_nusantara value = oumma_front_cohesion }
-				set_global_variable = { name = oumma_authority_nusantara value = oumma_front_authority }
-				set_global_variable = { name = oumma_prosperity_nusantara value = oumma_front_prosperity }
-				set_global_variable = { name = oumma_pressure_nusantara value = oumma_front_pressure }
 			}
 			else_if = {
 				limit = { has_global_variable = oumma_awake_nusantara }

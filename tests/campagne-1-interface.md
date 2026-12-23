@@ -73,7 +73,7 @@ Ouvrir le menu Décisions.
 | 3.1 | Groupe « Décisions de l'Oumma ». | Le groupe apparaît en gros boutons. |
 | 3.2 | Pour chaque décision visible : survoler, lire coût, conditions, effets. | Textes FR complets, image présente, coûts chiffrés. Liste : Aider un autre front, Devenir Protecteur d'un front, Renoncer à la protection, Arbitrer entre musulmans, Fonder Dar al-Islam par l'unité, Reconnaître le calife, Fonder un waqf, Ouvrir le marché des mamelouks, Récompenser les mamelouks, Financer la caravane du hajj, Inviter un savant, Accorder la charte de la dhimma, Appliquer strictement la dhimma, Choisir une école juridique, Protéger les caravanes, Demander une fatwa. |
 | 3.3 | Groupe « Oumma : tests » (visible car `-debug_mode`). Prendre **Test : ressources**. | Or, prestige et piété ajoutés. |
-| 3.4 | **Test : +50 Rayonnement** deux fois, puis **Consulter l'état de l'Oumma**. | Votre Rayonnement affiché passe à 100 (plafond). Il apparaît aussi dans les conditions de « Aider un autre front » (« Votre Rayonnement : 100 / 25 requis »). |
+| 3.4 | **Test : +50 Rayonnement** deux fois, puis ouvrir la fenêtre de l'Oumma et survoler « Votre rayonnement ». | Votre Rayonnement affiché passe à 100 (plafond). Il apparaît aussi dans les conditions de « Aider un autre front » (« Votre Rayonnement : 100 / 25 requis »). |
 | 3.5 | Prendre **Aider un autre front**. | Un événement s'ouvre avec 6 choix de front + « aucun ». Choisir l'Ibérie. Rayonnement baisse de 25. |
 | 3.6 | Prendre **Devenir Protecteur d'un front**, choisir le Maghreb. | Événement de choix, puis vous apparaissez dans le groupe **Protecteurs** de la situation (onglet participants). *Point de faisabilité F6 : si vous n'y êtes pas, KO à me signaler.* |
 | 3.7 | Après 3.6 seulement (la décision n'apparaît que si vous êtes Protecteur) : prendre **Renoncer à la protection**. | Vous quittez le groupe Protecteurs, et « Devenir Protecteur » réapparaît. |
@@ -101,7 +101,6 @@ Utiliser les décisions de test pour déclencher chaque événement :
 | 5.4 | **Test : calife contesté** | Événement du calife contesté, options lisibles. |
 | 5.5 | **Test : mutinerie mamelouke** (après 4.3) | Événement de mutinerie. |
 | 5.6 | **Test : agitation des dhimmis** | Événement d'agitation, modificateur sur le comté. |
-| 5.7 | **Test : tableau de bord** | Fenêtre avec toutes les valeurs chiffrées : Unité, calife, Rayonnement, loyauté mamelouke, stabilité des 6 fronts. |
 | 5.8 | Pour chaque événement : portraits, animation, fond, texte. | Rien de vide, pas de clé brute, texte qui ne déborde pas. |
 
 ## 6. Anglais (10 min)

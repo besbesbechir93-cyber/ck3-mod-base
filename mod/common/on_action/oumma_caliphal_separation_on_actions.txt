@@ -6,6 +6,7 @@ oumma_caliphal_office_transferred = {
 	trigger = {
 		OR = {
 			scope:title ?= { has_variable = oumma_caliphal_territory }
+			scope:title ?= title:h_dar_al_islam
 			AND = {
 				scope:title ?= { is_landless_type_title = no }
 				any_held_title = { has_variable = oumma_caliphal_territory }
@@ -24,11 +25,7 @@ oumma_caliphal_office_before_succession = {
 				has_variable = oumma_caliphal_territory
 				NOT = { oumma_caliphal_office_has_eligible_successor_trigger = yes }
 			}
-			oumma_caliphal_remove_office_holder_effect = {
-				KIND = flag:oumma_history_kind_vacated
-				REASON = flag:no_eligible_successor
-				AUTHORITY = flag:oumma_history_authority_rules
-			}
+			oumma_caliphal_return_office_effect = { REASON = flag:no_eligible_successor }
 		}
 	}
 }
@@ -63,7 +60,7 @@ oumma_caliphal_record_native_transfer = {
 		save_temporary_scope_value_as = { name = oumma_history_native_reason value = flag:other_transfer }
 		if = {
 			limit = { exists = scope:transfer_type }
-			save_temporary_scope_value_as = { name = oumma_history_native_reason value = scope:transfer_type }
+			scope:transfer_type = { save_temporary_scope_as = oumma_history_native_reason }
 		}
 
 		save_temporary_scope_value_as = { name = oumma_history_native_kind value = flag:oumma_history_kind_transferred }

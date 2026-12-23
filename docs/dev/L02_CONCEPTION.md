@@ -18,7 +18,7 @@ Bechir (carte de décision du 19/12/2026) : **hégémonie politique seule**. La 
 | Maintien | Pulse annuel : au moins 2 membres actifs, sinon tension ; 3 ans de tension = dissolution | `oumma_l02_yearly_effect` |
 | Succession | Engagements suspendus (hooks L01) ; le nouvel hégémon doit réinviter, le membre accepte ou non | lifecycle L01 étendu |
 | Perte et refondation | Destruction par manque de membres ou héritier invalide : nettoyage commun des engagements, de la tension et du marqueur L02, puis crise des fronts et refondation possible | `oumma_l02_dissolve_effect` |
-| Lecture | Décision `oumma_l02_view_dar_decision` → événement `oumma_l02.0100` (progression, membres, tension, sortie volontaire) | `events/oumma_l02_events.txt` |
+| Lecture | Fenêtre de l'Oumma, vue « Dar al-Islam » (progression, membres, tension, sortie volontaire) ; vue « Mes accords » pour les accords L01 | `gui/oumma_politics_view.gui` (généré), `common/scripted_guis/oumma_politics_sgui.txt` |
 
 ## Conditions de fondation (paramètres de prototype, `script_values/oumma_l02_values.txt`)
 - Souverain musulman indépendant, rang empire, prestige niveau 3, en paix, capable, libre.

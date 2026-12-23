@@ -2,6 +2,7 @@
 # portrait. The other seat keeps its separate selectable heraldic marker.
 oumma_caliphal_map_command_portrait_value = {
 	value = 0
+	save_temporary_scope_as = oumma_map_command_seat
 	holder = {
 		ordered_held_title = {
 			order_by = tier
@@ -15,7 +16,7 @@ oumma_caliphal_map_command_portrait_value = {
 				}
 			}
 			if = {
-				limit = { this = prev.prev }
+				limit = { this = scope:oumma_map_command_seat }
 				add = 1
 			}
 		}

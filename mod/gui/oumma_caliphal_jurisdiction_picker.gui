@@ -101,6 +101,7 @@
 						}
 					}
 					text_multi = {
+						max_width = 370
 						visible = "[EqualTo_int32(PdxGuiWidget.AccessParent.FindChild(Select_CString(OummaCaliphalPickerBrowsing, 'oumma_caliphal_picker_browse_results', 'oumma_caliphal_picker_search_results')).CountVisibleChildren, '(int32)0')]"
 						layoutpolicy_horizontal = expanding
 						autoresize = yes
@@ -187,9 +188,6 @@
 		blockoverride "atlas_destination" {
 			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', GetVariableSystem.Get('oumma_caliphal_picker_branch'))]"
 			onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', OummaCaliphalPickerAreaMapMode(Title))]"
-		}
-		blockoverride "remember_map_mode" {
-			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_previous_mode', GetCurrentMapMode.GetKey)]"
 		}
 		blockoverride "select_jurisdiction" {
 			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
@@ -310,9 +308,16 @@
 					# jurisdiction for the shared map button.
 					vbox = {
 						visible = "[OummaCaliphalPickerCoverageMatches(Title)]"
+						ignoreinvisible = yes
+						datacontext = "[OummaMapOfficeScope(Title, 'oumma_caliphal_territory')]"
 						oumma_caliphal_picker_open_area = {
-							datacontext = "[OummaCaliphalPickerCoverageArea(Title)]"
+							visible = "[Not(OummaCaliphalPickerOfficeBranch)]"
 							size = { 288 26 }
+						}
+						vbox = {
+							visible = "[OummaCaliphalPickerOfficeBranch]"
+							datacontext = "[Scope.Title]"
+							oumma_caliphal_picker_open_area = { size = { 288 26 } }
 						}
 					}
 				}

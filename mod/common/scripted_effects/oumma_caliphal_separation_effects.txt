@@ -20,11 +20,12 @@ oumma_caliphal_prepare_separation_effect = {
 oumma_caliphal_ratify_separation_effect = {
 	title:h_dar_al_islam = { set_variable = oumma_caliphal_separation_ratified }
 	oumma_caliphal_prepare_justice_effect = yes
+	oumma_caliphal_fill_ministries_effect = yes
 	oumma_caliphal_fill_realm_commands_effect = yes
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=caliphal_separation_ratified"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=caliphal_separation_ratified"
+		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
 }
@@ -69,7 +70,7 @@ oumma_caliphal_review_county_offices_effect = {
 				de_jure_liege = title:d_diyarrabia
 				oumma_test_log_on_trigger = yes
 			}
-			debug_log = "OUMMA|v=0.9.0|event=caliphal_civil_county_reviewed"
+			error_log = "OUMMA|v=0.10.0|event=caliphal_civil_county_reviewed"
 			debug_log_scopes = yes
 		}
 	}
@@ -96,7 +97,7 @@ oumma_caliphal_review_county_offices_effect = {
 				de_jure_liege = title:d_diyarrabia
 				oumma_test_log_on_trigger = yes
 			}
-			debug_log = "OUMMA|v=0.9.0|event=caliphal_military_patrols"
+			error_log = "OUMMA|v=0.10.0|event=caliphal_military_patrols"
 			debug_log_scopes = yes
 		}
 	}
@@ -110,6 +111,9 @@ oumma_caliphal_review_separation_effect = {
 		if = {
 			limit = { oumma_caliphal_separation_active_trigger = yes }
 			title:h_dar_al_islam = { oumma_caliphal_check_office_titles_effect = yes }
+			oumma_caliphal_link_office_titles_effect = { OFFICE = command }
+			oumma_caliphal_link_office_titles_effect = { OFFICE = justice }
+			oumma_caliphal_fill_ministries_effect = yes
 			oumma_caliphal_fill_realm_commands_effect = yes
 			oumma_caliphal_prepare_justice_effect = yes
 			if = {

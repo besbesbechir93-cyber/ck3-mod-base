@@ -1485,7 +1485,7 @@ fp3_request_turkic_invasion_interaction = {
 			if = {
 				limit = {
 					scope:recipient = { has_title = title:d_sunni }
-					OR = { struggle:persian_struggle = { has_struggle_phase_parameter = cheaper_incursions_vs_caliph } AND = { oumma_sp_any_cheaper_incursions_vs_caliph = yes } }
+					OR = { struggle:persian_struggle ?= { has_struggle_phase_parameter = cheaper_incursions_vs_caliph } AND = { oumma_sp_any_cheaper_incursions_vs_caliph = yes } }
 				}
 				divide = 2
 			}
@@ -1639,7 +1639,7 @@ fp3_request_turkic_invasion_interaction = {
 					if = {
 						limit = {
 							scope:recipient = { has_title = title:d_sunni }
-							OR = { struggle:persian_struggle = { has_struggle_phase_parameter = cheaper_incursions_vs_caliph } AND = { oumma_sp_any_cheaper_incursions_vs_caliph = yes } }
+							OR = { struggle:persian_struggle ?= { has_struggle_phase_parameter = cheaper_incursions_vs_caliph } AND = { oumma_sp_any_cheaper_incursions_vs_caliph = yes } }
 						}
 						divide = 2
 					}
@@ -11697,7 +11697,7 @@ execute_prisoner_interaction = {
 					if = {
 						limit = {
 							scope:recipient = { has_trait = fp3_struggle_detractor }
-							struggle:persian_struggle = {
+							struggle:persian_struggle ?= {
 								activate_struggle_catalyst_secondary_character_involvement_either_trigger = {
 									CATALYST = catalyst_execute_detractor
 									CHAR = scope:recipient

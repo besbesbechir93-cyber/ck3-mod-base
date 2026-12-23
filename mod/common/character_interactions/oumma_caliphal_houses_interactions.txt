@@ -52,7 +52,12 @@ oumma_caliphal_court_house_interaction = {
 	send_option = {
 		flag = oumma_house_office
 		localization = oumma_house_office_option
-		is_valid = { scope:recipient = { NOT = { has_variable = oumma_office_promised } } }
+		is_valid = {
+			custom_tooltip = {
+				text = oumma_house_office_promised_tt
+				scope:recipient = { NOT = { has_variable = oumma_office_promised } }
+			}
+		}
 		starts_enabled = { scope:actor = { gold < oumma_caliphal_house_vote_gold } }
 	}
 
@@ -90,8 +95,8 @@ oumma_caliphal_court_house_interaction = {
 				scope:recipient = { oumma_caliphal_house_supports_effect = yes }
 				if = {
 					limit = { oumma_test_log_on_trigger = yes }
-					debug_log = "OUMMA|v=0.9.1|event=caliphal_house_courted"
-					debug_log_date = yes
+					error_log = "OUMMA|v=0.10.0|event=caliphal_house_courted"
+					oumma_log_date_effect = yes
 					debug_log_scopes = yes
 				}
 			}
@@ -149,7 +154,7 @@ oumma_win_house_interaction = {
 		hegemony = 3
 	}
 
-	is_available = { oumma_l01_enabled_trigger = yes title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_consultation_open } }
+	is_available = { title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_consultation_open } }
 	is_shown = {
 		scope:actor != scope:recipient
 		scope:recipient = { oumma_caliphal_elector_trigger = yes }
@@ -224,7 +229,7 @@ oumma_discredit_officer_interaction = {
 		hegemony = 3
 	}
 
-	is_available = { oumma_l01_enabled_trigger = yes oumma_caliphal_separation_active_trigger = yes }
+	is_available = { oumma_caliphal_separation_active_trigger = yes }
 	is_shown = {
 		scope:actor != scope:recipient
 		scope:recipient = { oumma_caliphal_is_officer_trigger = yes }

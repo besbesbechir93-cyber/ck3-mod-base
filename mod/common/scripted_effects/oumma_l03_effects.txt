@@ -1,14 +1,15 @@
-﻿# L03 — Ordre politique par front (règle « Accords négociés »).
-# Écrivain unique des variables oumma_l03_* des fronts ; lu par l'interface
+﻿# L03 — Ordre politique. Chaque région compte ses comtés ; le cycle en déduit l'ordre de l'Oumma.
+# Écrivain unique des variables oumma_l03_* des sous-régions ; lu par l'interface
 # et par les catalyseurs annuels. Aucune phase forcée.
 
-# Front scope, une passe sur les comtés par an.
-oumma_l03_front_order_effect = {
+# scope = région, une passe sur les comtés par an.
+oumma_l03_front_count_effect = {
 	save_scope_as = oumma_l03_front
 	set_variable = { name = oumma_l03_muslim_count value = 0 }
 	set_variable = { name = oumma_l03_caliphal_count value = 0 }
 	set_variable = { name = oumma_l03_sultanal_count value = 0 }
 	set_variable = { name = oumma_l03_emiral_count value = 0 }
+	set_variable = { name = oumma_l03_civil_war_count value = 0 }
 	every_situation_sub_region_county = {
 		limit = {
 			exists = holder
@@ -27,8 +28,16 @@ oumma_l03_front_order_effect = {
 			else = {
 				scope:oumma_l03_front = { change_variable = { name = oumma_l03_emiral_count add = 1 } }
 			}
+			if = {
+				limit = { oumma_v07_muslim_war_trigger = yes }
+				scope:oumma_l03_front = { change_variable = { name = oumma_l03_civil_war_count add = 1 } }
+			}
 		}
 	}
+}
+
+# scope = cycle, après la somme des régions (oumma_cycle_measures_effect).
+oumma_l03_front_order_effect = {
 	# Ordre candidat de l'année.
 	if = {
 		limit = {
@@ -71,8 +80,7 @@ oumma_l03_front_order_effect = {
 	set_variable = { name = oumma_l03_previous_candidate value = var:oumma_l03_candidate }
 }
 
-# Front scope : points de phase issus de l'ordre établi (âge de phase vérifié
-# par l'appelant). Remplace les conditions statistiques califat/sultans/fragmentation.
+# scope = cycle : points de phase issus de l'ordre établi (âge de phase vérifié par l'appelant).
 oumma_l03_front_order_catalysts_effect = {
 	if = {
 		limit = { var:oumma_l03_order ?= flag:caliphal }
@@ -88,26 +96,14 @@ oumma_l03_front_order_catalysts_effect = {
 	}
 }
 
-# Un accord conclu, honoré ou rompu marque le front éveillé de la capitale de $CHAR$.
+# Un accord conclu, honoré ou rompu par $CHAR$ pèse sur le cycle, et sert son mouvement.
 oumma_l03_front_catalyst_effect = {
 	if = {
 		limit = {
-			oumma_l01_enabled_trigger = yes
 			exists = $CHAR$
-			exists = $CHAR$.capital_county
 			exists = situation:oumma_situation
 		}
-		$CHAR$ = { save_scope_as = oumma_l03_actor }
-		situation:oumma_situation = {
-			every_situation_sub_region = {
-				limit = {
-					has_variable = oumma_awake
-					situation_sub_region_has_county = scope:oumma_l03_actor.capital_county
-				}
-				trigger_sub_region_catalyst = $CATALYST$
-			}
-		}
-		# L03-2 : service rendu au mouvement de l'acteur
+		oumma_cycle_catalyst_effect = { CATALYST = $CATALYST$ }
 		$CHAR$ = { oumma_l03_mv_service_$CATALYST$_effect = yes }
 	}
 }

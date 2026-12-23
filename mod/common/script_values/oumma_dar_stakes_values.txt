@@ -18,11 +18,3 @@ oumma_dar_fracture_years_left = {
 	}
 	min = 0
 }
-
-oumma_dar_strain_level = {
-	value = 0
-	if = {
-		limit = { title:h_dar_al_islam = { has_variable = oumma_l02_strain } }
-		add = title:h_dar_al_islam.var:oumma_l02_strain
-	}
-}

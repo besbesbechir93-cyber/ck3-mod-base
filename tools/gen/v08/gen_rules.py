@@ -31,27 +31,6 @@ oumma_v08_pre_lobby_start = {
 		}
 	}
 }
-
-# Front de la capitale du joueur retenu dès le début, pour que la fenêtre s'ouvre dessus
-# (le scripted gui de la fenêtre s'exécute un tick trop tard pour la première ouverture)
-on_game_start_after_lobby = { on_actions = { oumma_v08_my_front_start } }
-
-oumma_v08_my_front_start = {
-	effect = {
-		every_player = {
-			save_scope_as = oumma_me
-			if = {
-				limit = { exists = capital_county }
-				situation:oumma_situation ?= {
-					random_situation_sub_region = {
-						limit = { has_variable = oumma_awake situation_sub_region_has_county = scope:oumma_me.capital_county }
-						scope:oumma_me = { set_variable = { name = oumma_my_front value = prev } }
-					}
-				}
-			}
-		}
-	}
-}
 """, encoding="utf-8")
 (HIST / "situations").mkdir(parents=True, exist_ok=True)
 (HIST / "situations/oumma_situation_history.txt").write_text("""\ufeff# Le Destin de l'Oumma 0.8.6 : le cycle démarre pendant le chargement, avant le choix du personnage

@@ -2,7 +2,7 @@
 """Analyse du journal de la campagne 2 (observateur) du mod « Le Destin de l'Oumma ».
 
 Usage :
-    python3 tools/test/analyze_observer_log.py chemin/vers/debug.log [--start 867] [--accords on|off]
+    python3 tools/test/analyze_observer_log.py chemin/vers/debug.log [--start 867]
                                                [--campagne mecaniques|equilibre] [--md rapport.md]
 
 Le mod écrit des lignes « OUMMA|v=0.4.10|clé=valeur » dans logs/debug.log quand la règle
@@ -20,20 +20,23 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "gen"))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # copie autonome : fronts.py à côté
 from fronts import FRONTS as _TABLE  # noqa: E402
 
-# Fronts de base : toujours éveillés, donc toujours journalisés. Les fronts réveillés sont listés à part.
+# Régions de base : toujours dans le cycle, donc toujours journalisées. Les régions entrées en cours de partie sont listées à part.
 FRONTS = [f["key"] for f in _TABLE if f["core"]]
 ALL_FRONTS = [f["key"] for f in _TABLE]
+CYCLE = "cycle"  # la phase, l'ordre et l'état communs sont écrits sous front=cycle
+DOMAINS = ("adm", "mil", "eco", "kno", "rel", "soc")
 PHASES = ["caliphate", "coexistence", "fragmentation", "sultans", "crisis", "renewal"]
 LINE = re.compile(r"OUMMA\|v=([\d.]+)\|(.*)$")
+ERROR_DATE = re.compile(r"OUMMA_DATE\|year=(\d+)")  # traces par error_log (E-049)
 DATE = re.compile(r"\b(\d{3,4})\.(\d{1,2})\.(\d{1,2})\b")
 
 # Cibles (plan, EQU-01)
 CAMPAIGN_YEARS = 100
-MIN_PHASES_PER_FRONT = 3
-MAX_PHASE_YEARS = 80
-MIN_AVG_PHASE_YEARS = 8  # 0.8.8 : une phase doit durer, pas basculer chaque année
+MIN_PHASES = 4
+MAX_PHASE_YEARS = 45
+MIN_AVG_PHASE_YEARS = 10  # 0.8.8 : une phase doit durer, pas basculer chaque année
 UNITED_MIN, UNITED_MAX = 0, 2
-# L06 : couches L01–L05 (règle « Accords négociés »), lignes « OUMMA|v=…|l06|… »
+# L06 : couches L01–L05, lignes « OUMMA|v=…|l06|… »
 L06_MIN_ORDER_YEARS = 2   # hystérésis L03-1 : 2 bilans concordants
 # Grand Dar : traces attendues dans la campagne « mécaniques ». Une trace d'envoi ou d'acceptation
 # d'offre ne prouve pas l'entrée ; seules les traces écrites après l'effet réel comptent ici.
@@ -58,8 +61,8 @@ COVERAGE = [
     ("adoption du gouvernement califal", "caliphal_government_adopted"),
     ("investiture du successeur", "caliphal_investiture_confirmed"),
 ]
-# Lots de la 0.9.1 : l'IA choisit seule ces actions, leur absence est un avertissement, pas un échec.
-COVERAGE_091 = [
+# Six lots de la PR 14 : l'IA choisit seule ces actions, leur absence est un avertissement, pas un échec.
+COVERAGE_LOTS = [
     ("mission confiée", "caliphal_mission_given"),
     ("mission réussie", "caliphal_mission_succeeded"),
     ("mission échouée", "caliphal_mission_failed"),
@@ -101,10 +104,11 @@ def parse(path):
                 continue
             m = LINE.search(raw.rstrip("\n"))
             if not m:
-                # Ligne de date écrite par debug_log_date juste après un événement.
-                d = DATE.search(raw)
-                if d and last_event in ("YEAR", "RUN_START", "L06_YEAR") and cur is not None:
-                    y = int(d.group(1))
+                # Ligne de date écrite par oumma_log_date_effect (ou debug_log_date, anciens journaux) juste après un événement.
+                e = ERROR_DATE.search(raw)
+                d = None if e else DATE.search(raw)
+                if (e or d) and last_event in ("YEAR", "RUN_START", "L06_YEAR") and cur is not None:
+                    y = int((e or d).group(1))
                     if last_event == "YEAR" and cur["years"]:
                         cur["years"][-1]["date"] = y
                     elif last_event == "L06_YEAR" and cur["l06"]:
@@ -162,8 +166,8 @@ def parse(path):
             snap = cur["years"][-1]
             if "front" in kv and "phase" in kv:
                 snap["phase"][kv["front"]] = kv["phase"]
-            elif "front" in kv and any(i in kv for i in ("cohesion", "authority", "prosperity", "pressure")):
-                for i in ("cohesion", "authority", "prosperity", "pressure"):
+            elif "front" in kv and any(i in kv for i in DOMAINS):
+                for i in DOMAINS:
                     if i in kv:
                         snap.setdefault("ind", {}).setdefault(kv["front"], {})[i] = kv[i]
             elif "front" in kv and "stability" in kv:
@@ -173,7 +177,7 @@ def parse(path):
     return runs, version
 
 
-def analyse(run, start, accords=None, campagne=None):
+def analyse(run, start, campagne=None):
     res = {"ok": True, "lines": []}
 
     def out(status, text):
@@ -201,30 +205,33 @@ def analyse(run, start, accords=None, campagne=None):
             or dates[-1] < first + CAMPAIGN_YEARS
             or any(b != a + 1 for a, b in zip(dates, dates[1:]))):
         out("FAIL", f"couverture YEAR incomplète : relevés datés et consécutifs attendus de {first} (ou {first + 1}) à {first + CAMPAIGN_YEARS} au moins")
-    if any(not set(FRONTS).issubset(y["phase"]) for y in run["years"]):
-        out("FAIL", "au moins un relevé YEAR ne contient pas les phases de tous les fronts de base")
+    if any(CYCLE not in y["phase"] for y in run["years"]):
+        out("FAIL", "au moins un relevé YEAR ne contient pas la phase du cycle")
+    if any(not set(FRONTS).issubset(y["stability"]) for y in run["years"]):
+        out("FAIL", "au moins un relevé YEAR ne contient pas la stabilité de toutes les régions de base")
     # Les dates estimées servent à afficher les tendances d'un journal incomplet.
     years = [dict(y, date=y["date"] if y["date"] is not None else first + i)
              for i, y in enumerate(run["years"])]
     res["lines"].append(f"[INFO] {len(years)} photos annuelles, de {years[0]['date']} à {years[-1]['date']}")
 
-    # Indicateurs : plage observée par front de base (tranches de 20)
+    # Stabilité et domaines : plage observée par région de base
     for fr in FRONTS:
-        rng = []
-        for i in ("cohesion", "authority", "prosperity", "pressure"):
+        stab = [int(y["stability"][fr]) for y in years if y["stability"].get(fr, "").isdigit()]
+        rng = [f"stabilité {min(stab)}-{max(stab)}" if stab else "stabilité absente"]
+        for i in DOMAINS:
             vals = [int(y["ind"][fr][i]) for y in years if y.get("ind", {}).get(fr, {}).get(i, "").isdigit()]
             rng.append(f"{i} {min(vals)}-{max(vals)}" if vals else f"{i} absent")
-        res["lines"].append(f"[INFO] front {fr} : " + ", ".join(rng))
+        res["lines"].append(f"[INFO] région {fr} : " + ", ".join(rng))
 
-    # Fronts réveillés en cours de partie (fronts en sommeil)
-    woken = sorted({k for y in years for k in y["phase"] if k not in FRONTS})
-    res["lines"].append(f"[INFO] fronts réveillés pendant la partie : {', '.join(woken) if woken else 'aucun'}")
+    # Régions entrées en cours de partie
+    woken = sorted({k for y in years for k in y["stability"] if k not in FRONTS})
+    res["lines"].append(f"[INFO] régions entrées pendant la partie : {', '.join(woken) if woken else 'aucune'}")
 
-    # Phases par front
-    for fr in FRONTS:
+    # Phases du cycle commun
+    for fr in (CYCLE,):
         seq = [(y["date"], y["phase"].get(fr)) for y in years if y["phase"].get(fr)]
         if not seq:
-            out("FAIL", f"front {fr} : aucune phase journalisée")
+            out("FAIL", "cycle : aucune phase journalisée")
             continue
         visited, spans = [], []
         start_y, prev = seq[0]
@@ -238,20 +245,20 @@ def analyse(run, start, accords=None, campagne=None):
                 visited.append(p)
         longest = max(spans, key=lambda s: s[2] - s[1])
         txt = " → ".join(f"{p} ({b - a} a)" for p, a, b in spans)
-        tune("PASS" if len(set(visited)) >= MIN_PHASES_PER_FRONT else "FAIL",
-             f"front {fr} : {len(set(visited))} phases distinctes (cible ≥ {MIN_PHASES_PER_FRONT}) : {txt}")
+        tune("PASS" if len(set(visited)) >= MIN_PHASES else "FAIL",
+             f"cycle : {len(set(visited))} phases distinctes (cible ≥ {MIN_PHASES}) : {txt}")
         dur = longest[2] - longest[1]
         # La dernière période peut être tronquée par la fin du test : on ne la compte que si elle dépasse déjà la limite.
         tune("PASS" if dur <= MAX_PHASE_YEARS else "FAIL",
-             f"front {fr} : phase la plus longue {longest[0]} = {dur} ans (cible ≤ {MAX_PHASE_YEARS})")
+             f"cycle : phase la plus longue {longest[0]} = {dur} ans (cible ≤ {MAX_PHASE_YEARS})")
         done = spans[:-1]  # la dernière phase est encore en cours
         if done:
             avg = sum(b - a for _, a, b in done) / len(done)
             tune("PASS" if avg >= MIN_AVG_PHASE_YEARS else "FAIL",
-                 f"front {fr} : durée moyenne d'une phase terminée = {avg:.1f} ans (cible ≥ {MIN_AVG_PHASE_YEARS})")
+                 f"cycle : durée moyenne d'une phase terminée = {avg:.1f} ans (cible ≥ {MIN_AVG_PHASE_YEARS})")
         bad = [p for _, p in seq if p not in PHASES]
         if bad:
-            out("FAIL", f"front {fr} : phases inconnues {sorted(set(bad))}")
+            out("FAIL", f"cycle : phases inconnues {sorted(set(bad))}")
 
     # Unité
     united = [y["vals"].get("united") for y in years]
@@ -282,7 +289,7 @@ def analyse(run, start, accords=None, campagne=None):
             out("WARN", f"l'IA n'utilise pas {k.replace('rulers_with_', '')} (dernière photo : {v})")
     for ev, n in sorted(run["events"].items()):
         res["lines"].append(f"[INFO] événements {ev} : {n}")
-    analyse_l06(run, first, dates, accords, out, res)
+    analyse_l06(run, first, dates, out, res)
     return res
 
 
@@ -306,12 +313,15 @@ def analyse_campaign(run, campagne, out):
         states = [state for s, state in run["timeline"] if s == step]
         out("FAIL" if "KO" in states or "OK" not in states else "PASS",
             f"scénario {step} : " + ("étape exécutée" if "OK" in states and "KO" not in states else "étape manquée, voir debug.log"))
+    failed = run["events"].get("caliphal_appointment_failed", 0)
+    if failed:
+        out("FAIL", f"nominations refusées par le moteur : {failed}")
     for label, event in COVERAGE:
         n = run["events"].get(event, 0)
         out("PASS" if n else "FAIL", f"couverture {label} : " + (f"{n} trace(s)" if n else "non couvert, à jouer à la main"))
-    for label, event in COVERAGE_091:
+    for label, event in COVERAGE_LOTS:
         n = run["events"].get(event, 0)
-        out("PASS" if n else "WARN", f"couverture 0.9.1 {label} : " + (f"{n} trace(s)" if n else "non couvert, à jouer à la main"))
+        out("PASS" if n else "WARN", f"couverture des lots {label} : " + (f"{n} trace(s)" if n else "non couvert, à jouer à la main"))
     dissolved = refounded = False
     for item in run["dar_timeline"]:
         if item == "dar_dissolved":
@@ -335,21 +345,11 @@ def spans_of(seq):
     return spans
 
 
-def analyse_l06(run, first, dates, accords, out, res):
+def analyse_l06(run, first, dates, out, res):
     """L06 : ordre politique (L03), état civilisationnel (L04), liens (L05), Dar (L02), accords (L01)."""
     snapshots = run["l06"]
-    if accords == "off":
-        if snapshots or run["dar_timeline"]:
-            out("FAIL", "traces d'Accords négociés présentes malgré --accords off")
-        else:
-            out("INFO", "L01–L05 : campagne déclarée sans Accords négociés")
-        return
     if not snapshots:
-        version = tuple(map(int, run["version"].split(".")))
-        if accords == "on" or version >= (0, 9) or run["dar_timeline"]:
-            out("FAIL", "aucun relevé L06 : vérifier la collecte avec Accords négociés, ou indiquer --accords off pour la campagne sans la règle")
-        else:
-            out("INFO", "L01–L05 : journal d'une version antérieure à la 0.9.0")
+        out("FAIL", "aucun relevé L06 : vérifier la collecte annuelle")
         return
 
     if [y["date"] for y in snapshots] != dates or None in dates:
@@ -360,9 +360,9 @@ def analyse_l06(run, first, dates, accords, out, res):
            or (y["vals"].get("dar") == "yes" and "dar_members" not in y["vals"])
            for y in snapshots):
         out("FAIL", "au moins un relevé L06 est incomplet pour le Dar ou les accords")
-    if any(not any(key in y["front"].get(front, {}) for y in snapshots)
-           for front in FRONTS for key in ("order", "civ")):
-        out("FAIL", "données L06 d'ordre ou de civilisation absentes pour au moins un front de base")
+    if (any(not any("civ" in y["front"].get(front, {}) for y in snapshots) for front in [CYCLE, *FRONTS])
+            or not any("order" in y["front"].get(CYCLE, {}) for y in snapshots)):
+        out("FAIL", "données L06 d'ordre ou de civilisation absentes pour le cycle ou une région de base")
     years = [dict(y, date=y["date"] if y["date"] is not None else first + i)
              for i, y in enumerate(snapshots)]
     res["lines"].append(f"[INFO] L01–L05 : {len(years)} relevés, de {years[0]['date']} à {years[-1]['date']}")
@@ -406,26 +406,25 @@ def analyse_l06(run, first, dates, accords, out, res):
             parts.append(f"{label} " + " → ".join(f"{v} ({b - a} a)" for v, a, b in sp))
             short = [(v, b - a) for v, a, b in sp[:-1] if b - a < mini and not (key == "civ" and v == "crisis")]
             if short:
-                out("WARN", f"front {fr} : {label} tenu moins de {mini} ans hors fin de partie {short} (hystérésis ?)")
+                out("WARN", f"{fr} : {label} tenu moins de {mini} ans hors fin de partie {short} (hystérésis ?)")
         links = Counter(y["front"][fr]["links"] for y in years if y["front"].get(fr, {}).get("links"))
         if links:
             parts.append(f"liens {dict(sorted(links.items()))}")
         if parts:
-            res["lines"].append(f"[INFO] front {fr} : " + " ; ".join(parts))
+            res["lines"].append(f"[INFO] {fr} : " + " ; ".join(parts))
     crisis = sum(1 for y in years for f in y["front"].values() if f.get("civ") == "crisis")
     total = sum(1 for y in years for f in y["front"].values() if f.get("civ"))
     if total:
         share = crisis / total
-        res["lines"].append(f"[INFO] part des années-fronts en crise L04 : {share:.0%}")
+        res["lines"].append(f"[INFO] part des années-régions en crise L04 : {share:.0%}")
         if share > 0.5:
-            out("WARN", "plus de la moitié des années-fronts en crise L04 : seuils à régler (E-008)")
+            out("WARN", "plus de la moitié des années-régions en crise L04 : seuils à régler (E-008)")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("log")
     ap.add_argument("--start", type=int, default=867, help="année de départ en l'absence d'une date RUN_START")
-    ap.add_argument("--accords", choices=("on", "off"), help="état attendu de la règle Accords négociés")
     ap.add_argument("--campagne", choices=("mecaniques", "equilibre"),
                     help="mecaniques : couverture du Grand Dar ; equilibre : refuse l'initiative renforcée")
     ap.add_argument("--md", help="écrire aussi le rapport en Markdown")
@@ -436,7 +435,7 @@ def main():
         return 2
     report, ok = [f"# Rapport campagne 2 (mod v{version})", ""], True
     for i, run in enumerate(runs, 1):
-        r = analyse(run, a.start, a.accords, a.campagne)
+        r = analyse(run, a.start, a.campagne)
         ok &= r["ok"]
         report += [f"## Partie {i} : {'RÉUSSIE' if r['ok'] else 'ÉCHEC'}", ""] + [f"- {l}" for l in r["lines"]] + [""]
     report.append(f"**Bilan : {'tous les critères passent' if ok else 'au moins un critère échoue'}.**")

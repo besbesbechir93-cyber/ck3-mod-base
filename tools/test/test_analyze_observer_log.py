@@ -4,25 +4,27 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from analyze_observer_log import COVERAGE, FRONTS, analyse, parse
+from analyze_observer_log import COVERAGE, CYCLE, FRONTS, analyse, parse
 
 
 class ObserverLogTests(unittest.TestCase):
-    def report(self, years=range(867, 968), *, accords=None, l06=True,
+    def report(self, years=range(867, 968), *, l06=True,
                omit_l06=(), omit_dates=(), dar_initial="no", transitions=None,
-               omit_tallies=(), omit_base_front=(), version="0.9.0", start=867,
+               omit_tallies=(), omit_base_front=(), omit_phase=(), version="0.10.0", start=867,
                campagne=None, extra=()):
         transitions = transitions or {}
         prefix = f"OUMMA|v={version}|"
         lines = [prefix + "event=RUN_START", f"{start}.1.1", *extra]
         state = dar_initial
         for year in years:
-            phase = ("caliphate" if year < start + 34 else
-                     "coexistence" if year < start + 67 else "sultans")
+            phase = ("caliphate" if year < start + 25 else "coexistence" if year < start + 50 else
+                     "sultans" if year < start + 75 else "crisis")
             lines.append(prefix + "event=YEAR")
             if year not in omit_dates:
                 lines.append(f"{year}.1.1")
-            lines.extend(prefix + f"front={front}|phase={phase}"
+            if year not in omit_phase:
+                lines.append(prefix + f"front={CYCLE}|phase={phase}")
+            lines.extend(prefix + f"front={front}|stability=50"
                          for front in FRONTS
                          if year not in omit_base_front or front != FRONTS[0])
             for event, state in transitions.get(year, []):
@@ -36,8 +38,9 @@ class ObserverLogTests(unittest.TestCase):
             for kind in ("recognition", "protection", "support", "dar_member"):
                 if year not in omit_tallies or kind != "support":
                     lines.append(prefix + f"l06|kind={kind}|titles=0")
+            lines.append(prefix + f"l06|front={CYCLE}|order=caliphal")
+            lines.append(prefix + f"l06|front={CYCLE}|civ=apogee")
             for front in FRONTS:
-                lines.append(prefix + f"l06|front={front}|order=caliphal")
                 lines.append(prefix + f"l06|front={front}|civ=apogee")
                 lines.append(prefix + f"l06|front={front}|links=0")
         with TemporaryDirectory() as folder:
@@ -45,7 +48,7 @@ class ObserverLogTests(unittest.TestCase):
             log.write_text("\n".join(lines) + "\n", encoding="utf-8")
             runs, _ = parse(log)
         self.assertEqual(len(runs), 1)
-        return analyse(runs[0], start, accords, campagne)
+        return analyse(runs[0], start, campagne)
 
     def assert_failure(self, report, phrase):
         self.assertFalse(report["ok"], report["lines"])
@@ -55,36 +58,34 @@ class ObserverLogTests(unittest.TestCase):
     QA_TRACE = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=sent"
 
     def test_mechanics_campaign_requires_every_path_and_refoundation(self):
-        events = [f"OUMMA|v=0.9.0|event={event}" for _, event in COVERAGE]
+        events = [f"OUMMA|v=0.10.0|event={event}" for _, event in COVERAGE]
         cycle = {900: [("dar_founded", "yes")], 910: [("dar_dissolved", "no")], 920: [("dar_founded", "yes")]}
-        full = self.report(accords="on", campagne="mecaniques", extra=[self.QA_TRACE, *events], transitions=cycle)
+        full = self.report(campagne="mecaniques", extra=[self.QA_TRACE, *events], transitions=cycle)
         self.assertTrue(full["ok"], full["lines"])
         for i, (label, _) in enumerate(COVERAGE):
             with self.subTest(missing=label):
-                self.assert_failure(self.report(accords="on", campagne="mecaniques", transitions=cycle,
+                self.assert_failure(self.report(campagne="mecaniques", transitions=cycle,
                                                 extra=[self.QA_TRACE, *events[:i], *events[i + 1:]]), label)
         once = {900: [("dar_founded", "yes")]}
-        self.assert_failure(self.report(accords="on", campagne="mecaniques", transitions=once,
+        self.assert_failure(self.report(campagne="mecaniques", transitions=once,
                                         extra=[self.QA_TRACE, *events]), "refondation")
 
     def test_balance_campaign_rejects_boosted_initiative(self):
-        self.assertTrue(self.report(accords="on", campagne="equilibre")["ok"])
-        self.assert_failure(self.report(accords="on", campagne="equilibre", extra=[self.QA_TRACE]), "initiative")
+        self.assertTrue(self.report(campagne="equilibre")["ok"])
+        self.assert_failure(self.report(campagne="equilibre", extra=[self.QA_TRACE]), "initiative")
 
     def test_scenario_steps_are_reported_and_excluded_from_balance(self):
-        events = [f"OUMMA|v=0.9.0|event={event}" for _, event in COVERAGE]
+        events = [f"OUMMA|v=0.10.0|event={event}" for _, event in COVERAGE]
         cycle = {900: [("dar_founded", "yes")], 910: [("dar_dissolved", "no")], 920: [("dar_founded", "yes")]}
         retry, done, missed = (f"OUMMA_QA|timeline=foundation|status={s}" for s in ("RETRY", "OK", "KO"))
-        base = {"accords": "on", "campagne": "mecaniques", "transitions": cycle}
+        base = {"campagne": "mecaniques", "transitions": cycle}
         self.assertTrue(self.report(**base, extra=[self.QA_TRACE, retry, done, *events])["ok"])
         self.assert_failure(self.report(**base, extra=[self.QA_TRACE, retry, *events]), "foundation")
         self.assert_failure(self.report(**base, extra=[self.QA_TRACE, missed, *events]), "foundation")
-        self.assert_failure(self.report(accords="on", campagne="equilibre", extra=[done]), "scénario")
+        self.assert_failure(self.report(campagne="equilibre", extra=[done]), "scénario")
 
     def test_complete_negotiated_campaign_passes(self):
-        for accords in (None, "on"):
-            with self.subTest(accords=accords):
-                self.assertTrue(self.report(accords=accords)["ok"])
+        self.assertTrue(self.report()["ok"])
 
     def test_first_annual_pulse_can_be_year_after_start(self):
         self.assertTrue(self.report(years=range(868, 968))["ok"])
@@ -98,20 +99,15 @@ class ObserverLogTests(unittest.TestCase):
             with self.subTest(count=len(years)):
                 self.assert_failure(self.report(years=years), "couverture YEAR incomplète")
 
-    def test_missing_date_or_core_phase_cannot_pass(self):
+    def test_missing_date_phase_or_region_cannot_pass(self):
         self.assert_failure(self.report(omit_dates={901}), "couverture YEAR incomplète")
-        self.assert_failure(self.report(omit_base_front={901}), "phases de tous les fronts")
+        self.assert_failure(self.report(omit_phase={901}), "phase du cycle")
+        self.assert_failure(self.report(omit_base_front={901}), "stabilité de toutes les régions")
 
     def test_missing_or_partial_negotiated_telemetry_cannot_pass(self):
         self.assert_failure(self.report(l06=False), "aucun relevé L06")
-        self.assert_failure(self.report(l06=False, accords="on"), "aucun relevé L06")
         self.assert_failure(self.report(omit_l06={901}), "couverture L06 incomplète")
         self.assert_failure(self.report(omit_tallies={901}), "relevé L06 est incomplet")
-
-    def test_historical_campaign_and_explicitly_disabled_rule_pass(self):
-        self.assertTrue(self.report(l06=False, version="0.8.8")["ok"])
-        self.assertTrue(self.report(l06=False, accords="off")["ok"])
-        self.assert_failure(self.report(accords="off"), "malgré --accords off")
 
     def test_resumed_dar_can_dissolve_without_a_foundation_in_the_log(self):
         for year in (867, 901):

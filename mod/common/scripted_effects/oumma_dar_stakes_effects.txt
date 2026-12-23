@@ -57,8 +57,8 @@ oumma_dar_note_refusal_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.1|event=grand_dar_help_refused"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_help_refused"
+		oumma_log_date_effect = yes
 	}
 }
 
@@ -75,8 +75,8 @@ oumma_dar_lose_proclamation_effect = {
 	trigger_event = oumma_grand_dar.0006
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.1|event=grand_dar_proclamation_lost"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_proclamation_lost"
+		oumma_log_date_effect = yes
 	}
 }
 
@@ -85,8 +85,8 @@ oumma_dar_start_apostasy_effect = {
 	trigger_event = oumma_grand_dar.0007
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.1|event=grand_dar_faith_left"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_faith_left"
+		oumma_log_date_effect = yes
 	}
 }
 

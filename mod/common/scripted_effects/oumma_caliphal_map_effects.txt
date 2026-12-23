@@ -1,38 +1,4 @@
-﻿# Actor scope. A short-lived shortlist is tied to one jurisdiction and branch.
-# The candidate is checked again at appointment, even if the menu stays open.
-oumma_caliphal_map_candidates_effect = {
-	if = {
-		limit = { has_variable_list = oumma_caliphal_map_candidates }
-		clear_variable_list = oumma_caliphal_map_candidates
-	}
-	set_variable = { name = oumma_caliphal_map_candidate_area value = scope:oumma_map_area days = 7 }
-	set_variable = { name = oumma_caliphal_map_candidate_branch value = flag:$OFFICE$ days = 7 }
-	scope:oumma_map_area.holder = {
-		ordered_courtier = {
-			order_by = $SCORE$
-			limit = {
-				oumma_caliphal_map_nominee_trigger = { OFFICE = $OFFICE$ AREA = scope:oumma_map_area CANDIDATE = $CANDIDATE$ }
-			}
-			root = {
-				add_to_variable_list = { name = oumma_caliphal_map_candidates target = prev days = 7 }
-			}
-		}
-	}
-	title:h_dar_al_islam.holder = {
-		ordered_vassal = {
-			order_by = $SCORE$
-			limit = {
-				oumma_caliphal_map_nominee_trigger = { OFFICE = $OFFICE$ AREA = scope:oumma_map_area CANDIDATE = $CANDIDATE$ }
-				NOT = { root = { is_target_in_variable_list = { name = oumma_caliphal_map_candidates target = prev } } }
-			}
-			root = {
-				add_to_variable_list = { name = oumma_caliphal_map_candidates target = prev days = 7 }
-			}
-		}
-	}
-}
-
-oumma_caliphal_clear_picker_list_effect = {
+﻿oumma_caliphal_clear_picker_list_effect = {
 	if = {
 		limit = { has_variable_list = $LIST$ }
 		clear_variable_list = $LIST$
@@ -69,7 +35,7 @@ oumma_caliphal_map_index_held_jurisdictions_effect = {
 				}
 				AND = {
 					oumma_caliphal_office_jurisdiction_trigger = yes
-					exists = capital_county
+					exists = title_capital_county
 				}
 			}
 		}
