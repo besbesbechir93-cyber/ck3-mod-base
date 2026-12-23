@@ -100,12 +100,12 @@ Après le vote sur **Justice et cultes**, attendre deux ans. Une partie qui a va
 
 ## Cartes du Dar
 
-**Dans les deux campagnes observateur**, ouvrir **Cartes du Dar**, au-dessus des boutons de carte. Passer par Civil, Commandement et Justice et cultes après leurs réformes respectives. Examiner chaque échelon jusqu’au Dar et zoomer pour voir les comtés. Vérifier que les noms, les blasons et les portraits suivent les vrais titres après une nomination de l’IA et une succession.
+**Dans les deux campagnes observateur**, ouvrir la carte du Dar par son bouton dans les modes de carte, en bas à droite (il n'existe que sous l'Administration califale). Les filières et les échelons sont les deux rangées d'icônes au-dessus du bandeau, comme sur la carte des fois. Cliquer sur un territoire ou un blason ouvre la fenêtre du titre, qui porte la charge et ses commandes. Passer par Civil, Commandement et Justice et cultes après leurs réformes respectives. Examiner chaque échelon jusqu’au Dar et zoomer pour voir les comtés. Vérifier que les noms, les blasons et les portraits suivent les vrais titres après une nomination de l’IA et une succession.
 
 - Si un officier obtient deux commandements ducaux dans un même royaume, il doit avoir un portrait sur un seul des repères. Les deux blasons doivent ouvrir chacun leur ressort. À la perte d’un commandement, le portrait doit rester sur le repère de l’autre.
 - Dans la fiche d’un comté du Diyar Rabia, contrôler le gouverneur et les charges relevant de son duché de droit. Vérifier les états occupé, vacant et fermé au fil de la campagne.
 - En mode observation, les cartes permettent de consulter les décisions de l’IA. Pour vérifier les clics de gestion, prendre brièvement le rôle de l’hégémon ou du titulaire du ressort lors d’un contrôle en partie. Ouvrir un siège fermé, vérifier qu’il reste vacant, choisir un candidat, puis fermer le siège en confirmant. Répéter avec un titre secondaire. Vérifier qu’un vassal sans autorité sur ce ressort peut le consulter et que la fermeture conserve les autres charges.
-- Vérifier le retour au mode de carte précédent en fermant les Cartes du Dar. Contrôler aussi les repères à deux niveaux de zoom distincts et les deux cadres dans la fiche du comté.
+- Fermer par la croix du bandeau : retour à la carte des royaumes. Choisir un mode Vanilla (duchés, fois) doit aussi quitter la carte du Dar, et le bouton doit disparaître hors Administration califale ainsi que dans l'écran de choix du personnage. Contrôler aussi les repères à deux niveaux de zoom distincts et les deux cadres dans la fiche du comté.
 
 ## Historique des charges
 

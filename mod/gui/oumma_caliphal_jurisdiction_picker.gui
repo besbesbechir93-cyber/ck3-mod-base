@@ -189,9 +189,6 @@
 			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', GetVariableSystem.Get('oumma_caliphal_picker_branch'))]"
 			onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', OummaCaliphalPickerAreaMapMode(Title))]"
 		}
-		blockoverride "remember_map_mode" {
-			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_previous_mode', GetCurrentMapMode.GetKey)]"
-		}
 		blockoverride "select_jurisdiction" {
 			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
 		}

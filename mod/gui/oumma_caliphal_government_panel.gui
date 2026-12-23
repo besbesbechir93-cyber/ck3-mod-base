@@ -247,9 +247,6 @@
 			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', PdxGuiWidget.AccessParent.GetName)]"
 			onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', MapMode.GetKey)]"
 		}
-		block "remember_map_mode" {
-			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_previous_mode', 'realms')]"
-		}
 		onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
 		block "select_jurisdiction" {}
 		onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"

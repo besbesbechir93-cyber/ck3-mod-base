@@ -28,6 +28,7 @@ GENERATORS = [
     "tools/gen/v08/gen_rules.py",
     "tools/gen/v08/gen_selftest.py",
     "tools/gen/v08/gen_v08.py",
+    "tools/gen/v09/gen_dar_map_mode.py",
     "tools/gen/l05/gen_l05.py",
     "tools/gen/l06/gen_l06_observer.py",
 ]

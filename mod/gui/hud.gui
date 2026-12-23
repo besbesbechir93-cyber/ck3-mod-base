@@ -6413,12 +6413,14 @@ types HUD
 		}
 
 		button_normal = {
+			onclick = "[GetVariableSystem.Clear('oumma_dar_atlas')]" # Oumma
 			onclick = "[SetMapMode('dejure_duchies')]"
 			shortcut = "map_mode_dejure_duchies"
 			shortcut = "mapmode_duchies_secondary"
 		}
 
 		button_normal = {
+			onclick = "[GetVariableSystem.Clear('oumma_dar_atlas')]" # Oumma
 			onclick = "[SetMapMode('dejure_kingdoms')]"
 			shortcut = "map_mode_dejure_kingdoms"
 			shortcut = "mapmode_kingdoms_secondary"
@@ -6426,6 +6428,7 @@ types HUD
 		}
 
 		button_normal = {
+			onclick = "[GetVariableSystem.Clear('oumma_dar_atlas')]" # Oumma
 			onclick = "[SetMapMode('dejure_empires')]"
 			shortcut = "map_mode_dejure_empires"
 			shortcut = "mapmode_empires_secondary"

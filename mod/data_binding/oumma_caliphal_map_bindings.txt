@@ -1,6 +1,6 @@
 ﻿macro = {
 	definition = "OummaMapAtlasOpen"
-	replace_with = "And(GetVariableSystem.Exists('oumma_dar_atlas'), GetTitleByKey('h_dar_al_islam').HasHolder)"
+	replace_with = "And3(GetVariableSystem.Exists('oumma_dar_atlas'), GetTitleByKey('h_dar_al_islam').HasHolder, Or5(IsMapMode('dejure_counties'), IsMapMode('dejure_duchies'), IsMapMode('dejure_kingdoms'), IsMapMode('dejure_empires'), IsMapMode('dejure_hegemonies')))"
 }
 
 macro = {
@@ -16,11 +16,6 @@ macro = {
 macro = {
 	definition = "OummaMapCountyDuchy(CountyTitle)"
 	replace_with = "CountyTitle.GetDeJureLiege"
-}
-
-macro = {
-	definition = "OummaMapSelected"
-	replace_with = "GetTitleByKey(Select_CString(GetVariableSystem.Exists('oumma_dar_atlas_area'), GetVariableSystem.Get('oumma_dar_atlas_area'), 'h_dar_al_islam'))"
 }
 
 macro = {
