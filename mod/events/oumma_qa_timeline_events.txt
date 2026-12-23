@@ -24,6 +24,8 @@ oumma_qa_timeline.0001 = {
 				OR = {
 					AND = { global_var:oumma_qa_timeline_year >= 2 global_var:oumma_qa_timeline_year <= 6 }
 					AND = { global_var:oumma_qa_timeline_year >= 73 global_var:oumma_qa_timeline_year <= 77 }
+					# Deuxième refondation si la première n'a pas tenu (961 à 965).
+					AND = { global_var:oumma_qa_timeline_year >= 95 global_var:oumma_qa_timeline_year <= 99 }
 				}
 			}
 			oumma_qa_timeline_found_effect = yes

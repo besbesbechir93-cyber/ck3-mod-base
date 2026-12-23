@@ -44,6 +44,13 @@ oumma_qa_timeline_found_effect = {
 	if = {
 		limit = { exists = title:h_dar_al_islam.holder }
 		error_log = "OUMMA_QA|timeline=foundation|status=OK"
+		oumma_log_date_effect = yes
+		error_log = "OUMMA_QA|founder=[oumma_qa_founder.GetLogName]"
+		if = {
+			limit = { scope:oumma_qa_founder = { oumma_dar_has_core_land_trigger = yes } }
+			error_log = "OUMMA_QA|founder_core_land=yes"
+		}
+		else = { error_log = "OUMMA_QA|founder_core_land=no" }
 	}
 	else = { error_log = "OUMMA_QA|timeline=foundation|status=RETRY" }
 }
