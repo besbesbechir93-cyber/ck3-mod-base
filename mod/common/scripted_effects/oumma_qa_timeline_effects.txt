@@ -7,6 +7,7 @@ oumma_qa_timeline_found_effect = {
 			oumma_l01_sovereign_trigger = yes
 			oumma_l01_signing_trigger = yes
 			highest_held_title_tier >= tier_empire
+			oumma_dar_has_core_land_trigger = yes
 		}
 		order_by = max_military_strength
 		max = 1
@@ -45,12 +46,7 @@ oumma_qa_timeline_found_effect = {
 		limit = { exists = title:h_dar_al_islam.holder }
 		error_log = "OUMMA_QA|timeline=foundation|status=OK"
 		oumma_log_date_effect = yes
-		error_log = "OUMMA_QA|founder=[oumma_qa_founder.GetLogName]"
-		if = {
-			limit = { scope:oumma_qa_founder = { oumma_dar_has_core_land_trigger = yes } }
-			error_log = "OUMMA_QA|founder_core_land=yes"
-		}
-		else = { error_log = "OUMMA_QA|founder_core_land=no" }
+		debug_log_scopes = yes
 	}
 	else = { error_log = "OUMMA_QA|timeline=foundation|status=RETRY" }
 }
