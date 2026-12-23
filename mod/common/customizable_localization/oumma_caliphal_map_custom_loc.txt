@@ -167,3 +167,67 @@ GetOummaJusticeEmpireTooltip = {
 		localization_key = oumma_map_justice_vacant_line
 	}
 }
+
+GetOummaCivilCountyTooltip = {
+	type = province
+
+	text = {
+		setup_scope = {
+			county.holder ?= { save_scope_as = oumma_charge_holder }
+		}
+		trigger = {
+			exists = title:h_dar_al_islam.holder
+			title:h_dar_al_islam.holder = { oumma_caliphal_separation_active_trigger = yes }
+			county.holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+		}
+		localization_key = oumma_map_civil_held_by
+	}
+}
+
+GetOummaCivilDuchyTooltip = {
+	type = province
+
+	text = {
+		setup_scope = {
+			county.duchy.holder ?= { save_scope_as = oumma_charge_holder }
+		}
+		trigger = {
+			exists = title:h_dar_al_islam.holder
+			title:h_dar_al_islam.holder = { oumma_caliphal_separation_active_trigger = yes }
+			county.duchy.holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+		}
+		localization_key = oumma_map_civil_held_by
+	}
+}
+
+GetOummaCivilKingdomTooltip = {
+	type = province
+
+	text = {
+		setup_scope = {
+			county.kingdom.holder ?= { save_scope_as = oumma_charge_holder }
+		}
+		trigger = {
+			exists = title:h_dar_al_islam.holder
+			title:h_dar_al_islam.holder = { oumma_caliphal_separation_active_trigger = yes }
+			county.kingdom.holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+		}
+		localization_key = oumma_map_civil_held_by
+	}
+}
+
+GetOummaCivilEmpireTooltip = {
+	type = province
+
+	text = {
+		setup_scope = {
+			county.empire.holder ?= { save_scope_as = oumma_charge_holder }
+		}
+		trigger = {
+			exists = title:h_dar_al_islam.holder
+			title:h_dar_al_islam.holder = { oumma_caliphal_separation_active_trigger = yes }
+			county.empire.holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+		}
+		localization_key = oumma_map_civil_held_by
+	}
+}

@@ -112,7 +112,7 @@ types OummaDarAtlas
 					down = "[OummaMapAtlasOpen]"
 					tooltip = "oumma_map_atlas_tt"
 					onclick = "[GetVariableSystem.Set('oumma_dar_atlas', 'yes')]"
-					onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'command')]"
+					onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'civil')]"
 					onclick = "[SetMapMode('dejure_duchies')]"
 				}
 				blockoverride "dar_icon" {
@@ -127,6 +127,18 @@ types OummaDarAtlas
 		visible = "[OummaMapAtlasOpen]"
 		using = OummaDarMapModeStrip
 
+		oumma_dar_map_mode_icon = {
+			blockoverride "dar_selected" { visible = "[OummaMapTrack('civil')]" }
+			blockoverride "dar_button" {
+				down = "[OummaMapTrack('civil')]"
+				tooltip = "oumma_map_mode_civil_tt"
+				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', 'civil')]"
+			}
+			blockoverride "dar_icon" {
+				down = "[OummaMapTrack('civil')]"
+				texture = "gfx/interface/icons/flat_icons/stewardship.dds"
+			}
+		}
 		oumma_dar_map_mode_icon = {
 			blockoverride "dar_selected" { visible = "[OummaMapTrack('command')]" }
 			blockoverride "dar_button" {
