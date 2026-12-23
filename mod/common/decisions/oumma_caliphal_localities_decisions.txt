@@ -13,9 +13,12 @@
 	}
 	is_valid_showing_failures_only = {
 		oumma_l01_signing_trigger = yes
-		OR = {
-			is_at_war = no
-			oumma_caliphal_can_seek_investiture_trigger = yes
+		custom_tooltip = {
+			text = oumma_caliphal_localities_peace_or_investiture_tt
+			OR = {
+				is_at_war = no
+				oumma_caliphal_can_seek_investiture_trigger = yes
+			}
 		}
 	}
 	effect = {

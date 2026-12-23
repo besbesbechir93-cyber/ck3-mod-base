@@ -31,7 +31,12 @@ oumma_l02_invite_member_interaction = {
 			oumma_l02_can_invite_trigger = yes
 		}
 	}
-	can_send = { oumma_l02_can_invite_trigger = yes }
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l02_invite_member_requirements
+			oumma_l02_can_invite_trigger = yes
+		}
+	}
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }

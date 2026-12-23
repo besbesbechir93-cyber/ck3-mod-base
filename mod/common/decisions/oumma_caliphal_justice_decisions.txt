@@ -10,8 +10,11 @@
 		primary_title ?= { oumma_caliphal_office_jurisdiction_trigger = yes }
 	}
 	is_valid = {
-		primary_title ?= {
-			oumma_caliphal_has_valid_justice_trigger = no
+		custom_tooltip = {
+			text = oumma_caliphal_justice_seat_vacant_tt
+			primary_title ?= {
+				oumma_caliphal_has_valid_justice_trigger = no
+			}
 		}
 	}
 	is_valid_showing_failures_only = { oumma_l01_signing_trigger = yes }

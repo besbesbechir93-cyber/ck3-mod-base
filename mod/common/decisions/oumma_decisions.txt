@@ -311,7 +311,10 @@ oumma_recognize_caliph_decision = {
 	}
 	is_valid = {
 		prestige >= 100
-		global_var:oumma_main_caliph = { is_alive = yes oumma_is_muslim_trigger = yes }
+		custom_tooltip = {
+			text = oumma_recognize_caliph_alive_tt
+			global_var:oumma_main_caliph = { is_alive = yes oumma_is_muslim_trigger = yes }
+		}
 	}
 	cost = { prestige = 100 }
 	effect = {

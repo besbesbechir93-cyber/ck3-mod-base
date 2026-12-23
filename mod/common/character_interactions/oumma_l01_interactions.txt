@@ -525,7 +525,12 @@ oumma_l01_request_support_interaction = {
 			oumma_l01_can_request_support_trigger = yes
 		}
 	}
-	can_send = { oumma_l01_can_request_support_trigger = yes }
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l01_request_support_requirements
+			oumma_l01_can_request_support_trigger = yes
+		}
+	}
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }

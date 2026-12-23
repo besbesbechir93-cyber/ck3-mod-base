@@ -25,27 +25,48 @@
 			oumma_dar_can_offer_entry_trigger = yes
 		}
 		OR = {
-			oumma_dar_can_offer_diplomatic_entry_trigger = yes
-			oumma_dar_can_offer_religious_entry_trigger = yes
+			custom_tooltip = {
+				text = oumma_dar_diplomatic_entry_requirements
+				oumma_dar_can_offer_diplomatic_entry_trigger = yes
+			}
+			custom_tooltip = {
+				text = oumma_dar_religious_entry_requirements
+				oumma_dar_can_offer_religious_entry_trigger = yes
+			}
 		}
 	}
 	send_options_exclusive = yes
 	send_option = {
 		flag = oumma_dar_diplomatic_offer
 		localization = oumma_dar_diplomatic_offer_option
-		is_valid = { oumma_dar_can_offer_diplomatic_entry_trigger = yes }
+		is_valid = {
+			custom_tooltip = {
+				text = oumma_dar_diplomatic_entry_requirements
+				oumma_dar_can_offer_diplomatic_entry_trigger = yes
+			}
+		}
 		starts_enabled = { oumma_dar_can_offer_diplomatic_entry_trigger = yes }
 	}
 	send_option = {
 		flag = oumma_dar_religious_offer
 		localization = oumma_dar_religious_offer_option
-		is_valid = { oumma_dar_can_offer_religious_entry_trigger = yes }
+		is_valid = {
+			custom_tooltip = {
+				text = oumma_dar_religious_entry_requirements
+				oumma_dar_can_offer_religious_entry_trigger = yes
+			}
+		}
 		starts_enabled = {
 			oumma_dar_can_offer_religious_entry_trigger = yes
 			oumma_dar_can_offer_diplomatic_entry_trigger = no
 		}
 	}
-	can_send = { oumma_dar_entry_offer_current_trigger = yes }
+	can_send = {
+		custom_tooltip = {
+			text = oumma_dar_entry_option_requirements
+			oumma_dar_entry_offer_current_trigger = yes
+		}
+	}
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
