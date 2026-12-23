@@ -48,9 +48,12 @@ def mapmodes():
     t = t.replace('" \n', '"\n')
     # Bouton du Dar, à la suite de Duchés / Royaumes / Empires.
     empires = "\t\t\t\ticon_button_mapmode_dejure_empires = {\n\t\t\t\t\tsize = { 38 38 }\n"
+    # Quatre icônes de 32 au lieu de trois de 38, sinon la rangée recouvre l'écu des royaumes.
+    row = t.index("\t\t\t## De Jure\n")
     start = t.index(empires)
     end = t.index("\n\t\t\t\t}\n", start) + len("\n\t\t\t\t}\n")
     t = t[:end] + f"\n\t\t\t\t{MARK}\n\t\t\t\toumma_dar_map_mode_button = {{}}\n" + t[end:]
+    t = t[:row] + put(t[row:end], "size = { 38 38 }", "size = { 32 32 }", 3) + t[end:]
     # Nom de la filière et de l'échelon dans le bandeau.
     t = put(
         t,
