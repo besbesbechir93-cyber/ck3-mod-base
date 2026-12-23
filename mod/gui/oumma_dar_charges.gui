@@ -261,7 +261,7 @@ types OummaDarCharges
 		state = {
 			name = open_charge
 			trigger_when = "[And5(OummaMapAtlasOpen, OummaMapTrack('command'), OummaMapCivilArea(Title), OummaChargeOpen(Title, 'command'), OummaMapOfficeScope(Title, 'oumma_caliphal_command_title').IsSet)]"
-			on_finish = "[DefaultOnCoatOfArmsClick(OummaMapOfficeTitle(Title, 'oumma_caliphal_command_title').GetID)]"
+			on_finish = "[OpenGameViewData('title_view_window', OummaMapOfficeTitle(Title, 'oumma_caliphal_command_title').GetID)]"
 		}
 	}
 
@@ -539,7 +539,7 @@ types OummaDarCharges
 		state = {
 			name = open_charge
 			trigger_when = "[And5(OummaMapAtlasOpen, OummaMapTrack('justice'), OummaMapCivilArea(Title), OummaChargeOpen(Title, 'justice'), OummaMapOfficeScope(Title, 'oumma_caliphal_justice_title').IsSet)]"
-			on_finish = "[DefaultOnCoatOfArmsClick(OummaMapOfficeTitle(Title, 'oumma_caliphal_justice_title').GetID)]"
+			on_finish = "[OpenGameViewData('title_view_window', OummaMapOfficeTitle(Title, 'oumma_caliphal_justice_title').GetID)]"
 		}
 	}
 

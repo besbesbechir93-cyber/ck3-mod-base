@@ -107,6 +107,17 @@ def window_title():
     t = put(t, main, main + f"\t{MARK}\n\toumma_dar_side_window = {{}}\n\n")
     # La liste des fiefs de droit cède la place des charges quand la fenêtre est pleine.
     t = put(t, "minimumsize = { 0 250 }", "minimumsize = { 0 165 }")
+    # Une charge porte déjà son nom complet : pas de « Empire de Ministère... » au-dessus de la liste.
+    label = '\t\t\t\t\ttext_label_center = {\n\t\t\t\t\t\ttext = "[TitleViewWindow.GetDeJureDescription]"\n'
+    office = "OummaIsOffice(TitleViewWindow.GetTitle)"
+    t = put(
+        t,
+        label,
+        f"\t\t\t\t\t{MARK}\n"
+        f"\t\t\t\t\ttext_label_center = {{\n\t\t\t\t\t\tvisible = \"[{office}]\"\n"
+        "\t\t\t\t\t\ttext = \"oumma_office_de_jure_titles\"\n\t\t\t\t\t}\n\n"
+        + label.replace("{\n", f"{{\n\t\t\t\t\t\tvisible = \"[Not({office})]\"\n", 1),
+    )
     write("gui/window_title.gui", t)
 
 
@@ -376,7 +387,7 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 		state = {
 			name = open_charge
 			trigger_when = "[And5(OummaMapAtlasOpen, OummaMapTrack('@B@'), OummaMapCivilArea(Title), OummaChargeOpen(Title, '@B@'), OummaMapOfficeScope(Title, 'oumma_caliphal_@B@_title').IsSet)]"
-			on_finish = "[DefaultOnCoatOfArmsClick(OummaMapOfficeTitle(Title, 'oumma_caliphal_@B@_title').GetID)]"
+			on_finish = "[OpenGameViewData('title_view_window', OummaMapOfficeTitle(Title, 'oumma_caliphal_@B@_title').GetID)]"
 		}
 	}
 

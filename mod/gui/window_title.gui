@@ -233,7 +233,14 @@ window = {
 					margin_top = 15
 					spacing = 10
 
+					# Le Destin de l'Oumma
 					text_label_center = {
+						visible = "[OummaIsOffice(TitleViewWindow.GetTitle)]"
+						text = "oumma_office_de_jure_titles"
+					}
+
+					text_label_center = {
+						visible = "[Not(OummaIsOffice(TitleViewWindow.GetTitle))]"
 						text = "[TitleViewWindow.GetDeJureDescription]"
 						max_width = 565
 					}
