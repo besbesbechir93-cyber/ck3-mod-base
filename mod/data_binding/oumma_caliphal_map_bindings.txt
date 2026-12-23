@@ -96,11 +96,37 @@ macro = {
 }
 
 macro = {
-	definition = "OummaMapHistoryOpen"
-	replace_with = "GetVariableSystem.Exists('oumma_dar_atlas_history')"
+	definition = "OummaMapHistoryOpen(Area)"
+	replace_with = "GetVariableSystem.HasValue('oumma_dar_history_area', Area.GetKey)"
 }
 
 macro = {
 	definition = "OummaMapHistoryField(Area, Slot, Field)"
-	replace_with = "Area.MakeScope.GetVariable(Concatenate(Concatenate('oumma_history_', GetVariableSystem.Get('oumma_dar_atlas_track')), Concatenate(Concatenate('_', Slot), Concatenate('_', Field))))"
+	replace_with = "Area.MakeScope.GetVariable(Concatenate(Concatenate('oumma_history_', GetVariableSystem.Get('oumma_dar_history_branch')), Concatenate(Concatenate('_', Slot), Concatenate('_', Field))))"
+}
+
+# Charges de la fenêtre du titre. Branch vaut 'command' ou 'justice'.
+macro = {
+	definition = "OummaChargeGui(Branch, Action)"
+	replace_with = "GetScriptedGui(Concatenate(Concatenate('oumma_caliphal_map_', Branch), Action))"
+}
+
+macro = {
+	definition = "OummaChargeOpen(Area, Branch)"
+	replace_with = "OummaChargeGui(Branch, '_is_open').IsShown(OummaMapRead(Area))"
+}
+
+macro = {
+	definition = "OummaChargeManaged(Area, Branch)"
+	replace_with = "OummaChargeGui(Branch, '_manage').IsValid(OummaMapPlayer(Area))"
+}
+
+macro = {
+	definition = "OummaChargeHeld(Area, Branch)"
+	replace_with = "And(OummaChargeOpen(Area, Branch), OummaMapOfficeTitle(Area, Concatenate(Concatenate('oumma_caliphal_', Branch), '_title')).HasHolder)"
+}
+
+macro = {
+	definition = "OummaChargePanelOpen(Area)"
+	replace_with = "Or5(OummaMapHistoryOpen(Area), GetVariableSystem.HasValue('oumma_dar_candidates_command', Area.GetKey), GetVariableSystem.HasValue('oumma_dar_candidates_justice', Area.GetKey), GetVariableSystem.HasValue('oumma_dar_close_command', Area.GetKey), GetVariableSystem.HasValue('oumma_dar_close_justice', Area.GetKey))"
 }

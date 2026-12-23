@@ -109,7 +109,7 @@ Après le vote sur **Justice et cultes**, attendre deux ans. Une partie qui a va
 
 ## Historique des charges
 
-**Dans les deux campagnes observateur**, sélectionner un ressort dans **Cartes du Dar**, puis ouvrir **Historique des charges**. Comparer le jour, l’autorité, le motif et les titulaires avec les changements vus sur la carte.
+**Dans les deux campagnes observateur**, ouvrir la fenêtre d’un titre du Dar : le commandement et la justice y suivent le titulaire actuel, portraits compris. Ouvrir ensuite **Historique des charges** et choisir la filière. Comparer le jour, l’autorité, le motif et les titulaires avec les changements vus sur la carte.
 
 - En Commandement et en Justice et cultes, relever une nomination automatique près de la ratification. Distinguer reconduction, sélection à la cour du ressort et choix parmi les vassaux directs du Dar. Comparer avec les traces de nomination si le Journal de test est activé.
 - Pour un titulaire de deux commandements, suivre chaque ressort séparément. En cas de contrôle manuel, remplacer le titulaire d’une charge pourvue et vérifier qu’une seule entrée affiche les deux titulaires et le signataire.

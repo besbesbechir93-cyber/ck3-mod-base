@@ -3,11 +3,16 @@
 # State in the UI is per client. Only the management buttons call script effects.
 template OummaCloseDarAtlas {
 	onclick = "[GetVariableSystem.Clear('oumma_dar_atlas')]"
-	onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_history')]"
 	onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_area')]"
-	onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
-	onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
 	onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_on_atlas')]"
+}
+
+# One panel at a time under the portraits of the title window.
+template OummaCloseChargePanels {
+	onclick = "[GetVariableSystem.Clear('oumma_dar_candidates_command')]"
+	onclick = "[GetVariableSystem.Clear('oumma_dar_candidates_justice')]"
+	onclick = "[GetVariableSystem.Clear('oumma_dar_close_command')]"
+	onclick = "[GetVariableSystem.Clear('oumma_dar_close_justice')]"
 }
 
 template OummaDarMapModeStrip {
@@ -243,250 +248,20 @@ types OummaDarAtlas
 		}
 	}
 
-	# Section of the title window shown while the Dar map mode is on.
-	type oumma_dar_title_office = vbox {
-		visible = "[OummaMapAtlasOpen]"
-		layoutpolicy_horizontal = expanding
-		ignoreinvisible = yes
-		margin = { 15 10 }
-		spacing = 8
-
-		background = {
-			using = Background_Area_Dark
-			alpha = 0.6
-		}
-
-		hbox = {
-			layoutpolicy_horizontal = expanding
-
-			text_single = {
-				text = "[Localize(Concatenate('oumma_map_', GetVariableSystem.Get('oumma_dar_atlas_track')))]"
-				default_format = "#high"
-				align = nobaseline
-				max_width = 300
-			}
-			expand = {}
-			button_standard = {
-				size = { 215 30 }
-				text = "oumma_history_open"
-				down = "[OummaMapHistoryOpen]"
-				onclick = "[GetVariableSystem.SetOrToggle('oumma_dar_atlas_history', 'yes')]"
-				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
-				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
-			}
-		}
-
-		oumma_map_civil_details = {}
-		oumma_map_office_details = {}
-		oumma_map_history = {}
-	}
-
-	# First name only: the full name repeats the title, which this window shows.
-	type oumma_dar_office_holder = hbox {
-		spacing = 8
-
-		portrait_head_small = {}
-		text_single = {
-			text = "[Character.GetFirstNameNoTooltip]"
-			max_width = 300
-		}
-	}
-
-	type oumma_map_civil_details = vbox {
-		visible = "[And(OummaMapTrack('civil'), Not(OummaMapHistoryOpen))]"
-		ignoreinvisible = yes
-		layoutpolicy_horizontal = expanding
-
-		oumma_dar_office_holder = {
-			visible = "[Title.HasHolder]"
-			datacontext = "[Title.GetHolder]"
-		}
-		text_single = {
-			visible = "[Not(Title.HasHolder)]"
-			text = "oumma_map_no_governor"
-		}
-		text_multi = {
-			max_width = 540
-			autoresize = yes
-			layoutpolicy_horizontal = expanding
-			text = "oumma_map_civil_required"
-		}
-	}
-
-	type oumma_map_office_details = vbox {
-		visible = "[Not(Or(OummaMapTrack('civil'), OummaMapHistoryOpen))]"
-		ignoreinvisible = yes
-		layoutpolicy_horizontal = expanding
-		spacing = 7
-
-		text_single = {
-			visible = "[Not(OummaMapOfficeArea(Title))]"
-			text = "oumma_map_outside"
-		}
-
-		vbox = {
-			visible = "[OummaMapOfficeArea(Title)]"
-			ignoreinvisible = yes
-			layoutpolicy_horizontal = expanding
-			spacing = 7
-
-			text_single = {
-				visible = "[Not(OummaMapOfficeOpen(Title))]"
-				text = "oumma_map_closed"
-			}
-			text_single = {
-				visible = "[And(OummaMapOfficeOpen(Title), Not(OummaMapHasIncumbent(Title)))]"
-				text = "oumma_map_vacant"
-			}
-			hbox = {
-				visible = "[And(OummaMapOfficeOpen(Title), OummaMapHasIncumbent(Title))]"
-				datacontext = "[OummaMapOfficeScope(Title, OummaMapOfficeVar('oumma_caliphal_command_title', 'oumma_caliphal_justice_title'))]"
-
-				hbox = {
-					datacontext = "[Scope.Title]"
-					spacing = 5
-
-					coa_title_tiny_crown = {}
-					oumma_dar_office_holder = {
-						datacontext = "[Title.GetHolder]"
-					}
-				}
-			}
-
-			vbox = {
-				visible = "[And(Not(IsObserver), GetPlayer.IsValid)]"
-				ignoreinvisible = yes
-				layoutpolicy_horizontal = expanding
-				spacing = 5
-
-				text_multi = {
-					max_width = 540
-					visible = "[Not(OummaMapOfficeGui('oumma_caliphal_map_command_manage', 'oumma_caliphal_map_justice_manage').IsValid(OummaMapPlayer(Title)))]"
-					layoutpolicy_horizontal = expanding
-					autoresize = yes
-					text = "oumma_map_no_authority"
-				}
-
-				vbox = {
-					visible = "[OummaMapOfficeGui('oumma_caliphal_map_command_manage', 'oumma_caliphal_map_justice_manage').IsValid(OummaMapPlayer(Title))]"
-					ignoreinvisible = yes
-					layoutpolicy_horizontal = expanding
-					spacing = 5
-
-					hbox = {
-						spacing = 6
-						ignoreinvisible = yes
-
-						button_standard = {
-							visible = "[OummaMapOfficeGui('oumma_caliphal_map_command_open', 'oumma_caliphal_map_justice_open').IsValid(OummaMapPlayer(Title))]"
-							enabled = "[OummaMapOfficeGui('oumma_caliphal_map_command_open', 'oumma_caliphal_map_justice_open').IsValid(OummaMapPlayer(Title))]"
-							text = "oumma_map_open"
-							onclick = "[OummaMapOfficeGui('oumma_caliphal_map_command_open', 'oumma_caliphal_map_justice_open').Execute(OummaMapPlayer(Title))]"
-							onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
-							onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
-						}
-						button_standard = {
-							visible = "[OummaMapOfficeOpen(Title)]"
-							enabled = "[OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').IsValid(OummaMapPlayer(Title))]"
-							text = "[SelectLocalization(OummaMapHasIncumbent(Title), 'oumma_map_replace', 'oumma_map_nominate')]"
-							onclick = "[OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').Execute(OummaMapPlayer(Title))]"
-							onclick = "[GetVariableSystem.Set('oumma_dar_atlas_candidates', Title.GetKey)]"
-							onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
-						}
-						button_standard = {
-							visible = "[OummaMapOfficeOpen(Title)]"
-							enabled = "[OummaMapOfficeGui('oumma_caliphal_map_command_close', 'oumma_caliphal_map_justice_close').IsValid(OummaMapPlayer(Title))]"
-							text = "oumma_map_close_seat"
-							onclick = "[GetVariableSystem.Set('oumma_dar_atlas_close_seat', Title.GetKey)]"
-							onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
-						}
-					}
-
-					vbox = {
-						visible = "[And(GetVariableSystem.HasValue('oumma_dar_atlas_close_seat', Title.GetKey), OummaMapOfficeGui('oumma_caliphal_map_command_close', 'oumma_caliphal_map_justice_close').IsValid(OummaMapPlayer(Title)))]"
-						ignoreinvisible = yes
-						layoutpolicy_horizontal = expanding
-						spacing = 4
-
-						text_multi = {
-							max_width = 540
-							text = "oumma_map_close_confirmation"
-							autoresize = yes
-							layoutpolicy_horizontal = expanding
-						}
-						hbox = {
-							spacing = 6
-
-							button_standard = {
-								text = "oumma_map_confirm"
-								enabled = "[OummaMapOfficeGui('oumma_caliphal_map_command_close', 'oumma_caliphal_map_justice_close').IsValid(OummaMapPlayer(Title))]"
-								onclick = "[OummaMapOfficeGui('oumma_caliphal_map_command_close', 'oumma_caliphal_map_justice_close').Execute(OummaMapPlayer(Title))]"
-								onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
-								onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
-							}
-							button_standard = {
-								text = "oumma_map_cancel"
-								onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
-							}
-						}
-					}
-
-					vbox = {
-						visible = "[And(GetVariableSystem.HasValue('oumma_dar_atlas_candidates', Title.GetKey), OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').IsValid(OummaMapPlayer(Title)))]"
-						ignoreinvisible = yes
-						layoutpolicy_horizontal = expanding
-						spacing = 4
-
-						text_multi = {
-							max_width = 540
-							visible = "[Not(OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').IsShown(OummaMapPlayer(Title)))]"
-							text = "oumma_map_no_candidates"
-							layoutpolicy_horizontal = expanding
-							autoresize = yes
-						}
-						scrollbox = {
-							visible = "[OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').IsShown(OummaMapPlayer(Title))]"
-							layoutpolicy_horizontal = expanding
-							minimumsize = { 0 210 }
-							maximumsize = { -1 210 }
-
-							blockoverride "scrollbox_content" {
-								vbox = {
-									layoutpolicy_horizontal = expanding
-									ignoreinvisible = yes
-									spacing = 2
-									datamodel = "[GetPlayer.MakeScope.GetList('oumma_caliphal_map_candidates')]"
-									item = {
-										button_standard = {
-											datacontext = "[Scope.Char]"
-											layoutpolicy_horizontal = expanding
-											visible = "[Character.IsValid]"
-											enabled = "[OummaMapOfficeGui('oumma_caliphal_map_command_nominate', 'oumma_caliphal_map_justice_nominate').IsValid(OummaMapCandidate(Title, Character))]"
-											minimumsize = { -1 96 }
-											tooltip = "oumma_map_appoint_this"
-											onclick = "[OummaMapOfficeGui('oumma_caliphal_map_command_nominate', 'oumma_caliphal_map_justice_nominate').Execute(OummaMapCandidate(Title, Character))]"
-											onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
-
-											oumma_dar_office_holder = {
-												position = { 6 0 }
-												parentanchor = left|vcenter
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	}
-
 	type oumma_map_history = vbox {
-		visible = "[OummaMapHistoryOpen]"
+		visible = "[OummaMapHistoryOpen(Title)]"
 		layoutpolicy_horizontal = expanding
 		ignoreinvisible = yes
 		spacing = 6
+
+		hbox = {
+			spacing = 6
+			ignoreinvisible = yes
+
+			oumma_map_history_branch = { name = "civil" }
+			oumma_map_history_branch = { name = "command" }
+			oumma_map_history_branch = { name = "justice" visible = "[OummaMapJusticeActive]" }
+		}
 
 		text_multi = {
 			max_width = 540
@@ -519,6 +294,13 @@ types OummaDarAtlas
 				}
 			}
 		}
+	}
+
+	type oumma_map_history_branch = button_standard {
+		size = { 170 30 }
+		text = "[Localize(Concatenate('oumma_map_', PdxGuiWidget.GetName))]"
+		down = "[GetVariableSystem.HasValue('oumma_dar_history_branch', PdxGuiWidget.GetName)]"
+		onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', PdxGuiWidget.GetName)]"
 	}
 
 	type oumma_map_history_entry = vbox {
@@ -599,8 +381,6 @@ types OummaDarAtlas
 				tooltip = "[Title.GetNameNoTooltip]"
 				onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
 				onclick = "[DefaultOnCoatOfArmsClick(Title.GetID)]"
-				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
-				onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_close_seat')]"
 
 				coa_title_tiny_crown = {
 					parentanchor = center

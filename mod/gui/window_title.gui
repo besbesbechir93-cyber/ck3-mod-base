@@ -90,9 +90,6 @@ window = {
 			### HEADER ###
 			hbox_window_title_header = {}
 
-			# Le Destin de l'Oumma
-			oumma_dar_title_office = {}
-
 			### Rulers in region label and portraits
 			vbox = {
 				visible = "[And( DataModelHasItems( TitleViewWindow.GetRealmsInRegion ), Title.HasHolder )]"
@@ -1309,6 +1306,9 @@ window = {
 					visible = "[TitleViewWindow.GetTitle.HasHolder]"
 					layoutpolicy_horizontal = expanding
 				}
+
+				# Le Destin de l'Oumma
+				oumma_dar_charges = {}
 
 				### Hire Buttons
 				vbox = {
