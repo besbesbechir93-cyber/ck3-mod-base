@@ -34,8 +34,8 @@ TEXTS = {
     "OUMMA_C_ALL_DECISIONS": ("Toutes les décisions de l'Oumma", "All Decisions of the Ummah"),
     "OUMMA_C_HELD": (f"Terres tenues par des musulmans  #V {_HELD}#!", f"Counties held by Muslims  #V {_HELD}#!"),
     "OUMMA_C_CAUSES_RULE": (
-        "La première issue à 200 points l'emporte. Un même événement compte une fois par an, et trois événements au plus par an. Les bilans annuels ne donnent des points qu'après dix ans de phase.",
-        "The first outcome to reach 200 points prevails. The same event counts once a year, and at most three events count each year. Yearly reviews only give points once the phase is ten years old."),
+        "La première issue à 300 points l'emporte. Un même événement compte une fois par an, et deux événements au plus par an. Les bilans annuels ne donnent des points qu'après cinq ans de phase.",
+        "The first outcome to reach 300 points prevails. The same event counts once a year, and at most two events count each year. Yearly reviews only give points once the phase is five years old."),
     "OUMMA_C_GOAL_fragmentation": ("Rallier les souverains qui ne suivent aucun accord.",
                                    "Rally the rulers who follow no agreement."),
     "OUMMA_C_MEASURE_fragmentation": (f"Comtés musulmans sans allégeance : #V {_SH % 'emiral'}#! (à ramener sous 50 %)",

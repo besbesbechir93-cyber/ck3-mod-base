@@ -200,7 +200,7 @@ oumma_l04_front_state_effect = {
 				var:oumma_l04_index < oumma_l04_crisis_index
 				AND = {
 					var:oumma_l04_deficits >= oumma_l04_crisis_deficits
-					var:oumma_l04_trend < 0
+					var:oumma_l04_trend <= oumma_l04_decline_trend
 				}
 				var:oumma_l04_shock_share >= oumma_l04_shock_share
 			}

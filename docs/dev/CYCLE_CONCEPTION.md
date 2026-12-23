@@ -15,7 +15,8 @@ Régions de départ : Perse, Arabie, Turan, Maghreb, Hispanie. Tout autre empire
 
 ## Règles
 
-- **Points de phase.** 200 points pour changer de phase. Chaque cause compte une fois par an, avec trois causes d'événement au plus par an. La fondation du Dar (200) et la perte de l'hégémon (120) sont hors plafond.
+- **Points de phase.** 300 points pour changer de phase. Chaque cause compte une fois par an, avec deux causes d'événement au plus par an. Les bilans annuels donnent des points à partir de la cinquième année. La fondation du Dar (300) et la perte de l'hégémon (180) sont hors plafond.
+- **Premier réglage** (observation 867-928, commit 38709ebd). Six changements en 61 ans, tous vers la dixième année, et seulement entre Fragmentation, Crise et Sultans. De 899 à 904, l'ordre était califal et la civilisation en reconstruction, mais les guerres avaient déjà rempli la Crise. Les événements pèsent donc moins et les bilans plus tôt. L'état de crise ne vient plus d'une baisse d'un seul point.
 - **Mesures.** Les six domaines font la stabilité de la région, moins 40 points multipliés par la part de terres perdues. L'unité suit la stabilité des régions, pondérée par leur taille.
 - **Mouvements.** Ils pèsent toutes les terres de l'Oumma.
 - **Gardien de région.** Il est désigné au bilan de la région et reçoit du prestige quand elle est stable. Il remplace le protecteur de front. Le protecteur du calife (mandat L01) est conservé.
