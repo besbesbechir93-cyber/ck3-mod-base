@@ -447,8 +447,8 @@ types OummaDarAtlas
 						scrollbox = {
 							visible = "[OummaMapOfficeGui('oumma_caliphal_map_command_candidates', 'oumma_caliphal_map_justice_candidates').IsShown(OummaMapPlayer(Title))]"
 							layoutpolicy_horizontal = expanding
-							minimumsize = { 0 180 }
-							maximumsize = { -1 180 }
+							minimumsize = { 0 210 }
+							maximumsize = { -1 210 }
 
 							blockoverride "scrollbox_content" {
 								vbox = {
@@ -462,10 +462,15 @@ types OummaDarAtlas
 											layoutpolicy_horizontal = expanding
 											visible = "[Character.IsValid]"
 											enabled = "[OummaMapOfficeGui('oumma_caliphal_map_command_nominate', 'oumma_caliphal_map_justice_nominate').IsValid(OummaMapCandidate(Title, Character))]"
-											text = "[Character.GetNameNoTooltip]"
+											minimumsize = { -1 96 }
 											tooltip = "oumma_map_appoint_this"
 											onclick = "[OummaMapOfficeGui('oumma_caliphal_map_command_nominate', 'oumma_caliphal_map_justice_nominate').Execute(OummaMapCandidate(Title, Character))]"
 											onclick = "[GetVariableSystem.Clear('oumma_dar_atlas_candidates')]"
+
+											oumma_dar_office_holder = {
+												position = { 6 0 }
+												parentanchor = left|vcenter
+											}
 										}
 									}
 								}
