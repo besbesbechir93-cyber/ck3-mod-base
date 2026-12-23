@@ -53,10 +53,7 @@ oumma_caliphal_remove_invalid_officer_effect = {
 	else_if = {
 		limit = {
 			OR = {
-				AND = {
-					var:oumma_caliphal_office_career = flag:command
-					oumma_caliphal_separation_active_trigger = no
-				}
+				oumma_caliphal_separation_active_trigger = no
 				AND = {
 					var:oumma_caliphal_office_career = flag:justice
 					oumma_caliphal_justice_active_trigger = no
@@ -108,7 +105,8 @@ oumma_caliphal_return_office_effect = {
 				limit = { var:oumma_caliphal_office_career = flag:command }
 				oumma_caliphal_record_office_removal_effect = { BRANCH = command KIND = flag:oumma_history_kind_vacated REASON = $REASON$ AUTHORITY = flag:oumma_history_authority_rules }
 			}
-			else = {
+			else_if = {
+				limit = { var:oumma_caliphal_office_career = flag:justice }
 				oumma_caliphal_record_office_removal_effect = { BRANCH = justice KIND = flag:oumma_history_kind_vacated REASON = $REASON$ AUTHORITY = flag:oumma_history_authority_rules }
 			}
 		}
@@ -363,14 +361,23 @@ oumma_caliphal_grant_office_effect = {
 			resolve_title_and_vassal_change = scope:oumma_office_transaction
 			if = {
 				limit = { holder ?= { this = scope:oumma_office_nominee } }
-				scope:oumma_office_area = {
-					oumma_caliphal_record_history_effect = {
-						BRANCH = $OFFICE$
-						KIND = scope:oumma_history_appointment_kind
-						REASON = $REASON$
-						AUTHORITY = $AUTHORITY$
-						OUTGOING = scope:oumma_history_previous_officer
-						INCOMING = scope:oumma_office_nominee
+				# The jurisdiction window keeps the history of these two branches.
+				if = {
+					limit = {
+						OR = {
+							var:oumma_caliphal_office_career = flag:command
+							var:oumma_caliphal_office_career = flag:justice
+						}
+					}
+					scope:oumma_office_area = {
+						oumma_caliphal_record_history_effect = {
+							BRANCH = $OFFICE$
+							KIND = scope:oumma_history_appointment_kind
+							REASON = $REASON$
+							AUTHORITY = $AUTHORITY$
+							OUTGOING = scope:oumma_history_previous_officer
+							INCOMING = scope:oumma_office_nominee
+						}
 					}
 				}
 				# Only the hegemon may hold the caliphal government, so government_base

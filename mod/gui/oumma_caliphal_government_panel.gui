@@ -47,6 +47,53 @@
 			}
 		}
 
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 5
+			margin = { 12 9 }
+
+			background = {
+				using = Background_Area_Dark
+			}
+
+			text_single = {
+				text = "oumma_council_ministries"
+				using = Font_Size_Big
+			}
+			hbox = {
+				ignoreinvisible = yes
+				spacing = 4
+
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_vizier_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_barid_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_amir_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_provinces_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_command_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_kharaj_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_justice_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_worship_title')]"
+				}
+				oumma_caliphal_ministry_arms = {
+					datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_works_title')]"
+				}
+			}
+		}
+
 		oumma_caliphal_branch_card = {
 			blockoverride "branch_icon" {
 				texture = "gfx/interface/icons/flat_icons/stewardship.dds"
@@ -166,6 +213,19 @@
 
 		expand = {
 			layoutpolicy_vertical = expanding
+		}
+	}
+
+	type oumma_caliphal_ministry_arms = hbox {
+		visible = "[Scope.IsSet]"
+
+		coa_title_small_crown = {
+			datacontext = "[Scope.Title]"
+			blockoverride "coa_onclick" {
+				onclick = "[OpenGameViewData('title_view_window', Title.GetID)]"
+				onrightclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
+				button_ignore = none
+			}
 		}
 	}
 

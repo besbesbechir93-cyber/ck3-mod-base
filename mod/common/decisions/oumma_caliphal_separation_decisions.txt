@@ -6,6 +6,7 @@
 	is_shown = {
 		oumma_caliphal_separation_active_trigger = yes
 		oumma_caliphal_administrative_ruler_in_dar_trigger = yes
+		NOT = { has_title = title:h_dar_al_islam }
 		primary_title ?= { oumma_caliphal_office_jurisdiction_trigger = yes }
 	}
 	is_valid = {
@@ -34,6 +35,7 @@ oumma_caliphal_close_command_decision = {
 	is_shown = {
 		oumma_caliphal_separation_active_trigger = yes
 		oumma_caliphal_administrative_ruler_in_dar_trigger = yes
+		NOT = { has_title = title:h_dar_al_islam }
 		primary_title ?= {
 			oumma_caliphal_office_jurisdiction_trigger = yes
 			oumma_caliphal_office_is_open_trigger = { OFFICE = command }

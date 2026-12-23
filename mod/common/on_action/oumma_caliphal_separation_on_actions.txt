@@ -6,6 +6,7 @@ oumma_caliphal_office_transferred = {
 	trigger = {
 		OR = {
 			scope:title ?= { has_variable = oumma_caliphal_territory }
+			scope:title ?= title:h_dar_al_islam
 			AND = {
 				scope:title ?= { is_landless_type_title = no }
 				any_held_title = { has_variable = oumma_caliphal_territory }

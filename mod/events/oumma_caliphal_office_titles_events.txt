@@ -19,5 +19,17 @@ oumma_caliphal_office_titles.0001 = {
 				oumma_caliphal_settle_officer_effect = yes
 			}
 		}
+		every_held_title = {
+			limit = { var:oumma_caliphal_territory ?= title:h_dar_al_islam }
+			oumma_caliphal_seat_title_holder_effect = yes
+		}
+		# A new caliph takes over the ministries.
+		if = {
+			limit = {
+				oumma_caliphal_has_ministries_trigger = yes
+				scope:title ?= title:h_dar_al_islam
+			}
+			oumma_caliphal_fill_ministries_effect = yes
+		}
 	}
 }

@@ -134,7 +134,7 @@ def main():
     mod_defs = government_defs | law_defs | toplevel_names(appointment_files)
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
-                   "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
+                   "common/men_at_arms_types", "common/on_action", "common/coat_of_arms", "common/council_positions", "common/council_tasks", "common/decision_group_types", "map_data", "common/scripted_guis",
                    "common/buildings", "common/districts", "common/traits",
                    "common/lifestyles", "common/focuses", "common/lifestyle_perks", "common/secret_types",
                    "common/opinion_modifiers", "common/casus_belli_types",

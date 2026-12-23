@@ -118,6 +118,10 @@ def window_title():
         "\t\t\t\t\t\ttext = \"oumma_office_de_jure_titles\"\n\t\t\t\t\t}\n\n"
         + label.replace("{\n", f"{{\n\t\t\t\t\t\tvisible = \"[Not({office})]\"\n", 1),
     )
+    # Une charge s'ouvre et s'accorde : elle ne se crée pas contre de l'or.
+    create = "visible = \"[Or( Not( IsRepublican( GetPlayer ) ), Not( LessThanOrEqualTo_int32( GetPlayer.GetPrimaryTitle.GetTierFrame, Title.GetTierFrame ) ) )]\""
+    office = "Not( Title.MakeScope.GetVariable('oumma_caliphal_territory').IsSet )"
+    t = put(t, create, create.replace("[Or(", f"[And( {office}, Or(").replace(")]", ") )]"))
     write("gui/window_title.gui", t)
 
 

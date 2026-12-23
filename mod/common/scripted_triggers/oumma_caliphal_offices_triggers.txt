@@ -88,21 +88,25 @@ oumma_caliphal_can_hold_office_title_trigger = {
 			oumma_caliphal_justice_active_trigger = yes
 			oumma_caliphal_justice_candidate_trigger = { AREA = $TITLE$.var:oumma_caliphal_territory }
 		}
+		# The other ministries of the Dar.
+		AND = {
+			NOR = {
+				$TITLE$.var:oumma_caliphal_office_career = flag:command
+				$TITLE$.var:oumma_caliphal_office_career = flag:justice
+			}
+			oumma_caliphal_separation_active_trigger = yes
+			oumma_caliphal_minister_candidate_trigger = { TITLE = $TITLE$ }
+		}
 	}
 }
 
 # Office title scope: the reform and the jurisdiction still call for this seat.
 oumma_caliphal_office_seat_is_current_trigger = {
 	var:oumma_caliphal_territory ?= { oumma_caliphal_office_jurisdiction_trigger = yes }
-	OR = {
-		AND = {
-			var:oumma_caliphal_office_career = flag:command
-			oumma_caliphal_separation_active_trigger = yes
-		}
-		AND = {
-			var:oumma_caliphal_office_career = flag:justice
-			oumma_caliphal_justice_active_trigger = yes
-		}
+	oumma_caliphal_separation_active_trigger = yes
+	trigger_if = {
+		limit = { var:oumma_caliphal_office_career = flag:justice }
+		oumma_caliphal_justice_active_trigger = yes
 	}
 }
 

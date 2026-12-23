@@ -128,6 +128,8 @@ oumma_caliphal_map_command_close = {
 	saved_scopes = { oumma_map_area }
 	is_valid = {
 		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger }
+		# The ministries are council seats: they stay open.
+		scope:oumma_map_area != title:h_dar_al_islam
 		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = command } }
 	}
 	effect = {
@@ -180,6 +182,8 @@ oumma_caliphal_map_justice_close = {
 	saved_scopes = { oumma_map_area }
 	is_valid = {
 		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger }
+		# The ministries are council seats: they stay open.
+		scope:oumma_map_area != title:h_dar_al_islam
 		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } }
 	}
 	effect = {
@@ -216,5 +220,12 @@ oumma_caliphal_map_justice_has_imperial_seats = {
 				var:oumma_caliphal_territory != title:h_dar_al_islam
 			}
 		}
+	}
+}
+
+# Council window: the caliph's council follows the nine ministries.
+oumma_caliphal_ministries_gui = {
+	is_valid = {
+		scope:owner ?= { oumma_caliphal_has_ministries_trigger = yes }
 	}
 }

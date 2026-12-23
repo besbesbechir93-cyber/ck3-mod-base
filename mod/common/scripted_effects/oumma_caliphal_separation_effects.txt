@@ -20,6 +20,7 @@ oumma_caliphal_prepare_separation_effect = {
 oumma_caliphal_ratify_separation_effect = {
 	title:h_dar_al_islam = { set_variable = oumma_caliphal_separation_ratified }
 	oumma_caliphal_prepare_justice_effect = yes
+	oumma_caliphal_fill_ministries_effect = yes
 	oumma_caliphal_fill_realm_commands_effect = yes
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
@@ -112,6 +113,7 @@ oumma_caliphal_review_separation_effect = {
 			title:h_dar_al_islam = { oumma_caliphal_check_office_titles_effect = yes }
 			oumma_caliphal_link_office_titles_effect = { OFFICE = command }
 			oumma_caliphal_link_office_titles_effect = { OFFICE = justice }
+			oumma_caliphal_fill_ministries_effect = yes
 			oumma_caliphal_fill_realm_commands_effect = yes
 			oumma_caliphal_prepare_justice_effect = yes
 			if = {

@@ -151,3 +151,8 @@ macro = {
 	definition = "OummaCaliphalPickerMatchesFilters(Area)"
 	replace_with = "And3(Area.HasHolder, OummaCaliphalPickerMatchesRegion(Area), Or3(Not(OummaCaliphalPickerOfficeBranch), Not(GetVariableSystem.Exists('oumma_caliphal_picker_office_state')), GetVariableSystem.HasValue('oumma_caliphal_picker_office_state', OummaCaliphalPickerOfficeState(Area))))"
 }
+
+macro = {
+	definition = "OummaCaliphalMinistries(Ruler)"
+	replace_with = "GetScriptedGui('oumma_caliphal_ministries_gui').IsValid(GuiScope.AddScope('owner', Ruler.MakeScope).End)"
+}

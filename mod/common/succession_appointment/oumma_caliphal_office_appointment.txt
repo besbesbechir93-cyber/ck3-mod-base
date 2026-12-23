@@ -7,20 +7,44 @@
 	candidate_score = {
 		value = -10000
 		if = {
-			limit = {
-				scope:title.var:oumma_caliphal_office_career = flag:command
-				oumma_caliphal_command_candidate_trigger = { AREA = scope:title.var:oumma_caliphal_territory }
-			}
+			limit = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:title } }
 			add = 10000
-			add = martial
-		}
-		else_if = {
-			limit = {
-				scope:title.var:oumma_caliphal_office_career = flag:justice
-				oumma_caliphal_justice_candidate_trigger = { AREA = scope:title.var:oumma_caliphal_territory }
+			if = {
+				limit = { scope:title.var:oumma_caliphal_office_career = flag:justice }
+				add = oumma_caliphal_justice_candidate_score
 			}
-			add = 10000
-			add = oumma_caliphal_justice_candidate_score
+			else_if = {
+				limit = {
+					OR = {
+						scope:title.var:oumma_caliphal_office_career = flag:amir
+						scope:title.var:oumma_caliphal_office_career = flag:command
+					}
+				}
+				add = martial
+			}
+			else_if = {
+				limit = {
+					OR = {
+						scope:title.var:oumma_caliphal_office_career = flag:vizier
+						scope:title.var:oumma_caliphal_office_career = flag:provinces
+					}
+				}
+				add = diplomacy
+			}
+			else_if = {
+				limit = {
+					OR = {
+						scope:title.var:oumma_caliphal_office_career = flag:kharaj
+						scope:title.var:oumma_caliphal_office_career = flag:works
+					}
+				}
+				add = stewardship
+			}
+			else_if = {
+				limit = { scope:title.var:oumma_caliphal_office_career = flag:worship }
+				add = learning
+			}
+			else = { add = intrigue }
 		}
 		add = appointment_score_base
 		add = appointment_score_final_factors

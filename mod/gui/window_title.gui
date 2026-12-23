@@ -1004,7 +1004,7 @@ window = {
 					}
 
 					button_primary = {
-						visible = "[Or( Not( IsRepublican( GetPlayer ) ), Not( LessThanOrEqualTo_int32( GetPlayer.GetPrimaryTitle.GetTierFrame, Title.GetTierFrame ) ) )]"
+						visible = "[And( Not( Title.MakeScope.GetVariable('oumma_caliphal_territory').IsSet ), Or( Not( IsRepublican( GetPlayer ) ), Not( LessThanOrEqualTo_int32( GetPlayer.GetPrimaryTitle.GetTierFrame, Title.GetTierFrame ) ) ) )]"
 						enabled = "[IsValidCommand( TitleViewWindow.GetCreateTitle )]"
 						onclick = "[CreateCommandPopup( TitleViewWindow.GetCreateTitle )]"
 						tooltip = "[TitleViewWindow.GetCreateTitleButtonTooltip]"
