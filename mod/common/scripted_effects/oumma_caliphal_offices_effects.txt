@@ -115,7 +115,7 @@ oumma_caliphal_make_office_title_effect = {
 }
 
 # Offices have their own de jure ladder, beside the civil one: a ducal seat answers
-# to the seat of its kingdom, or of its empire while the kingdom has none.
+# to the seat of its kingdom, else of its empire, else to the ministry.
 # The ministry is an empire title too (a hegemony title could not serve the hegemon),
 # so it cannot be a de jure liege of the imperial seats: the title window links them.
 oumma_caliphal_link_office_titles_effect = {
@@ -140,6 +140,10 @@ oumma_caliphal_link_office_titles_effect = {
 				else_if = {
 					limit = { exists = de_jure_liege.var:oumma_caliphal_$OFFICE$_title }
 					oumma_caliphal_link_office_to_effect = { LIEGE = de_jure_liege.var:oumma_caliphal_$OFFICE$_title }
+				}
+				else_if = {
+					limit = { exists = title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title }
+					oumma_caliphal_link_office_to_effect = { LIEGE = title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title }
 				}
 			}
 		}

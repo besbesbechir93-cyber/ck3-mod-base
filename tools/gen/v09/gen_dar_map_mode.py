@@ -372,24 +372,34 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 		}
 	}
 
-	type oumma_dar_ministry_link_@B@ = widget {
-		size = { 40 50 }
-		visible = "[And(OummaOfficeBranch(Title, '@B@'), Not(OummaIsMinistry(Title)))]"
+	type oumma_dar_ministry_link_@B@ = hbox {
+		visible = "[And3(OummaOfficeBranch(Title, '@B@'), Not(OummaIsMinistry(Title)), Not(Title.GetDeJureLiege.IsValid))]"
 		datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_@B@_title')]"
 
-		widget = {
-			size = { 100% 100% }
+		hbox = {
 			visible = "[Scope.IsSet]"
+			spacing = 5
 
-			coa_title_tiny_crown = {
-				datacontext = "[Scope.Title]"
-				parentanchor = center
-				using = tooltip_se
+			text_single = {
+				text = "TITLE_VIEW_DE_JURE_PART_OF"
+				max_width = 180
+				align = nobaseline
+			}
+
+			widget = {
+				size = { 40 50 }
+
+				coa_title_tiny_crown = {
+					datacontext = "[Scope.Title]"
+					parentanchor = center
+					using = tooltip_se
+				}
 			}
 		}
 	}
 
-	# Sièges sans supérieur de droit : l'empire, ou un ressort dont les échelons supérieurs sont fermés.
+	# Sièges impériaux : même rang que le ministère, donc sans supérieur de droit possible.
+	# Cadre à largeur fixe : la rangée ne doit jamais élargir la fenêtre.
 	type oumma_dar_ministry_@B@ = vbox {
 		visible = "[And(OummaOfficeBranch(Title, '@B@'), OummaIsMinistry(Title))]"
 		ignoreinvisible = yes
@@ -399,22 +409,26 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 			max_width = 500
 		}
 
-		flowcontainer = {
-			ignoreinvisible = yes
-			spacing = 5
-			datamodel = "[OummaMapCrown.MakeScope.GetList('oumma_caliphal_constituted_offices')]"
+		widget = {
+			size = { 580 60 }
+			allow_outside = no
 
-			item = {
-				flowcontainer = {
-					datacontext = "[Scope.Title]"
-					ignoreinvisible = yes
+			hbox = {
+				ignoreinvisible = yes
+				spacing = 5
+				datamodel = "[OummaMapCrown.MakeScope.GetList('oumma_caliphal_constituted_offices')]"
 
-					widget = {
-						size = { 50 60 }
+				item = {
+					hbox = {
+						datacontext = "[Scope.Title]"
 						visible = "[And3(OummaOfficeBranch(Title, '@B@'), Not(OummaIsMinistry(Title)), Not(Title.GetDeJureLiege.IsValid))]"
 
-						coa_title_small_crown = {
-							parentanchor = center
+						widget = {
+							size = { 50 60 }
+
+							coa_title_small_crown = {
+								parentanchor = center
+							}
 						}
 					}
 				}

@@ -249,24 +249,34 @@ types OummaDarCharges
 		}
 	}
 
-	type oumma_dar_ministry_link_command = widget {
-		size = { 40 50 }
-		visible = "[And(OummaOfficeBranch(Title, 'command'), Not(OummaIsMinistry(Title)))]"
+	type oumma_dar_ministry_link_command = hbox {
+		visible = "[And3(OummaOfficeBranch(Title, 'command'), Not(OummaIsMinistry(Title)), Not(Title.GetDeJureLiege.IsValid))]"
 		datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_command_title')]"
 
-		widget = {
-			size = { 100% 100% }
+		hbox = {
 			visible = "[Scope.IsSet]"
+			spacing = 5
 
-			coa_title_tiny_crown = {
-				datacontext = "[Scope.Title]"
-				parentanchor = center
-				using = tooltip_se
+			text_single = {
+				text = "TITLE_VIEW_DE_JURE_PART_OF"
+				max_width = 180
+				align = nobaseline
+			}
+
+			widget = {
+				size = { 40 50 }
+
+				coa_title_tiny_crown = {
+					datacontext = "[Scope.Title]"
+					parentanchor = center
+					using = tooltip_se
+				}
 			}
 		}
 	}
 
-	# Sièges sans supérieur de droit : l'empire, ou un ressort dont les échelons supérieurs sont fermés.
+	# Sièges impériaux : même rang que le ministère, donc sans supérieur de droit possible.
+	# Cadre à largeur fixe : la rangée ne doit jamais élargir la fenêtre.
 	type oumma_dar_ministry_command = vbox {
 		visible = "[And(OummaOfficeBranch(Title, 'command'), OummaIsMinistry(Title))]"
 		ignoreinvisible = yes
@@ -276,22 +286,26 @@ types OummaDarCharges
 			max_width = 500
 		}
 
-		flowcontainer = {
-			ignoreinvisible = yes
-			spacing = 5
-			datamodel = "[OummaMapCrown.MakeScope.GetList('oumma_caliphal_constituted_offices')]"
+		widget = {
+			size = { 580 60 }
+			allow_outside = no
 
-			item = {
-				flowcontainer = {
-					datacontext = "[Scope.Title]"
-					ignoreinvisible = yes
+			hbox = {
+				ignoreinvisible = yes
+				spacing = 5
+				datamodel = "[OummaMapCrown.MakeScope.GetList('oumma_caliphal_constituted_offices')]"
 
-					widget = {
-						size = { 50 60 }
+				item = {
+					hbox = {
+						datacontext = "[Scope.Title]"
 						visible = "[And3(OummaOfficeBranch(Title, 'command'), Not(OummaIsMinistry(Title)), Not(Title.GetDeJureLiege.IsValid))]"
 
-						coa_title_small_crown = {
-							parentanchor = center
+						widget = {
+							size = { 50 60 }
+
+							coa_title_small_crown = {
+								parentanchor = center
+							}
 						}
 					}
 				}
@@ -500,24 +514,34 @@ types OummaDarCharges
 		}
 	}
 
-	type oumma_dar_ministry_link_justice = widget {
-		size = { 40 50 }
-		visible = "[And(OummaOfficeBranch(Title, 'justice'), Not(OummaIsMinistry(Title)))]"
+	type oumma_dar_ministry_link_justice = hbox {
+		visible = "[And3(OummaOfficeBranch(Title, 'justice'), Not(OummaIsMinistry(Title)), Not(Title.GetDeJureLiege.IsValid))]"
 		datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_justice_title')]"
 
-		widget = {
-			size = { 100% 100% }
+		hbox = {
 			visible = "[Scope.IsSet]"
+			spacing = 5
 
-			coa_title_tiny_crown = {
-				datacontext = "[Scope.Title]"
-				parentanchor = center
-				using = tooltip_se
+			text_single = {
+				text = "TITLE_VIEW_DE_JURE_PART_OF"
+				max_width = 180
+				align = nobaseline
+			}
+
+			widget = {
+				size = { 40 50 }
+
+				coa_title_tiny_crown = {
+					datacontext = "[Scope.Title]"
+					parentanchor = center
+					using = tooltip_se
+				}
 			}
 		}
 	}
 
-	# Sièges sans supérieur de droit : l'empire, ou un ressort dont les échelons supérieurs sont fermés.
+	# Sièges impériaux : même rang que le ministère, donc sans supérieur de droit possible.
+	# Cadre à largeur fixe : la rangée ne doit jamais élargir la fenêtre.
 	type oumma_dar_ministry_justice = vbox {
 		visible = "[And(OummaOfficeBranch(Title, 'justice'), OummaIsMinistry(Title))]"
 		ignoreinvisible = yes
@@ -527,22 +551,26 @@ types OummaDarCharges
 			max_width = 500
 		}
 
-		flowcontainer = {
-			ignoreinvisible = yes
-			spacing = 5
-			datamodel = "[OummaMapCrown.MakeScope.GetList('oumma_caliphal_constituted_offices')]"
+		widget = {
+			size = { 580 60 }
+			allow_outside = no
 
-			item = {
-				flowcontainer = {
-					datacontext = "[Scope.Title]"
-					ignoreinvisible = yes
+			hbox = {
+				ignoreinvisible = yes
+				spacing = 5
+				datamodel = "[OummaMapCrown.MakeScope.GetList('oumma_caliphal_constituted_offices')]"
 
-					widget = {
-						size = { 50 60 }
+				item = {
+					hbox = {
+						datacontext = "[Scope.Title]"
 						visible = "[And3(OummaOfficeBranch(Title, 'justice'), Not(OummaIsMinistry(Title)), Not(Title.GetDeJureLiege.IsValid))]"
 
-						coa_title_small_crown = {
-							parentanchor = center
+						widget = {
+							size = { 50 60 }
+
+							coa_title_small_crown = {
+								parentanchor = center
+							}
 						}
 					}
 				}
