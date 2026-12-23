@@ -44,6 +44,13 @@ oumma_l02_covered_front_count = {
 	}
 }
 
+# Fronts à couvrir pour fonder : la part requise, arrondie au-dessus.
+oumma_l02_coverage_fronts_needed = {
+	value = oumma_l02_eligible_front_count
+	multiply = oumma_l02_coverage_needed
+	ceiling = yes
+}
+
 oumma_l02_coverage_ratio = {
 	value = oumma_l02_covered_front_count
 	divide = { value = oumma_l02_eligible_front_count min = 1 }

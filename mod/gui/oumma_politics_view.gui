@@ -1,0 +1,767 @@
+﻿# Généré par tools/gen/v09/gen_politics_view.py. Ne pas modifier à la main.
+types OummaPoliticsView
+{
+	# Rangée du haut de la fenêtre : les fronts, le Dar, les accords du joueur.
+	type oumma_politics_tabs = hbox {
+		visible = "[GetScriptedGui( 'oumma_politics_tabs' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		spacing = 2
+		button_tab = {
+			name = "oumma_politics_tab_fronts"
+			layoutpolicy_horizontal = expanding
+			down = "[Not( GetVariableSystem.Exists( 'oumma_politics' ) )]"
+			onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+			onclick = "[GetVariableSystem.Clear( 'oumma_politics' )]"
+			blockoverride "tab_label" { text = "OUMMA_POL_TAB_FRONTS" }
+		}
+		button_tab = {
+			name = "oumma_politics_tab_dar"
+			layoutpolicy_horizontal = expanding
+			down = "[GetVariableSystem.HasValue( 'oumma_politics', 'dar' )]"
+			onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+			onclick = "[GetVariableSystem.Set( 'oumma_politics', 'dar' )]"
+			onclick = "[GetScriptedGui( 'oumma_politics_refresh' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			blockoverride "tab_label" { text = "OUMMA_POL_TAB_DAR" }
+		}
+		button_tab = {
+			name = "oumma_politics_tab_pacts"
+			visible = "[GetScriptedGui( 'oumma_politics_pacts_tab' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			layoutpolicy_horizontal = expanding
+			down = "[GetVariableSystem.HasValue( 'oumma_politics', 'pacts' )]"
+			onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+			onclick = "[GetVariableSystem.Set( 'oumma_politics', 'pacts' )]"
+			onclick = "[GetScriptedGui( 'oumma_politics_refresh' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			blockoverride "tab_label" { text = "OUMMA_POL_TAB_PACTS" }
+		}
+	}
+
+	type oumma_politics_row_text = text_multi {
+		max_width = 235
+		autoresize = yes
+		align = left|nobaseline
+		using = Font_Size_Small
+	}
+
+	# Une ligne : titulaire, intitulé, texte, action et blason du titre concerné.
+	type oumma_politics_row = widget {
+		layoutpolicy_horizontal = expanding
+		size = { 0 100 }
+		background = { using = Background_Area }
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			ignoreinvisible = yes
+			margin = { 5 4 }
+			spacing = 8
+			portrait_head_small = { visible = "[Title.HasHolder]" datacontext = "[Title.GetHolder]" }
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+				ignoreinvisible = yes
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 5 3 }
+					background = { using = Background_Area_Dark }
+					text_single = { align = left|nobaseline max_width = 330 fontsize_min = 13 block "row_heading" {} }
+					expand = {}
+				}
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					ignoreinvisible = yes
+					margin = { 5 2 }
+					block "row_text" {}
+					expand = {}
+					block "row_actions" {}
+				}
+			}
+			coa_title_small = {}
+		}
+	}
+
+	type oumma_politics_dar = scrollbox {
+		name = "oumma_politics_dar"
+		visible = "[GetVariableSystem.HasValue( 'oumma_politics', 'dar' )]"
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		blockoverride "scrollbox_content" {
+			layoutpolicy_horizontal = expanding
+			ignoreinvisible = yes
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				ignoreinvisible = yes
+				margin = { 6 6 }
+				spacing = 6
+				widget = {
+					name = "oumma_politics_dar_banner"
+					layoutpolicy_horizontal = expanding
+					size = { 0 112 }
+					background = { using = Background_Area }
+					background = {
+						texture = "gfx/interface/colors/gold.dds"
+						alpha = 0.15
+						using = Mask_Rough_Edges
+						modify_texture = { texture = "gfx/interface/component_masks/patterns/mask_pattern_mena.dds" spriteType = Corneredtiled blend_mode = alphamultiply }
+						modify_texture = { texture = "gfx/interface/component_masks/mask_fade_horizontal_right.dds" blend_mode = alphamultiply }
+					}
+					coa_title_big = { parentanchor = left|vcenter position = { 8 0 } datacontext = "[GetTitleByKey( 'h_dar_al_islam' )]" }
+					text_single = { position = { 122 14 } max_width = 300 text = "OUMMA_POL_DAR" align = left|nobaseline using = Font_Type_Flavor fontsize = 22 }
+					text_multi = { visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" position = { 122 44 } size = { 310 60 } align = left|nobaseline datacontext = "[GetTitleByKey( 'h_dar_al_islam' ).GetHolder]" text = "OUMMA_POL_DAR_RULED" }
+					text_multi = { visible = "[Not( GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" position = { 122 44 } size = { 310 60 } align = left|nobaseline text = "OUMMA_POL_DAR_NONE" }
+					portrait_head_small = { parentanchor = right|vcenter position = { -10 0 } visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" datacontext = "[GetTitleByKey( 'h_dar_al_islam' ).GetHolder]" }
+				}
+				text_multi = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_proclaimed' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					layoutpolicy_horizontal = expanding
+					max_width = 520
+					autoresize = yes
+					align = left|nobaseline
+					text = "OUMMA_POL_DAR_PROCLAIMED"
+				}
+				text_multi = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_fractured' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					layoutpolicy_horizontal = expanding
+					max_width = 520
+					autoresize = yes
+					align = left|nobaseline
+					text = "OUMMA_POL_DAR_FRACTURED"
+				}
+				text_multi = {
+					visible = "[Not( Or( GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui( 'oumma_politics_dar_project' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
+					layoutpolicy_horizontal = expanding
+					max_width = 520
+					autoresize = yes
+					align = left|nobaseline
+					text = "OUMMA_POL_DAR_HOW"
+				}
+				hbox = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_project' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 3 }
+					background = { using = Background_Area_Dark }
+					text_single = { text = "OUMMA_POL_DAR_PROJECT" align = left|nobaseline using = Font_Size_Medium default_format = "#high" }
+					expand = {}
+				}
+				hbox = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_project' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					tooltip = "oumma_l02_found_supporters_tt"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 2 }
+					spacing = 10
+					text_single = { text = "OUMMA_POL_SUPPORTERS" align = left|nobaseline max_width = 330 }
+					expand = {}
+					progressbar_standard = {
+						size = { 180 16 }
+						min = 0
+						max = "[GetPlayer.MakeScope.ScriptValue( 'oumma_l02_supporters_needed' )]"
+						value = "[GetPlayer.MakeScope.ScriptValue( 'oumma_l01_project_support_value' )]"
+					}
+				}
+				hbox = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_project' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					tooltip = "oumma_l02_found_coverage_tt"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 2 }
+					spacing = 10
+					text_single = { text = "OUMMA_POL_COVERED" align = left|nobaseline max_width = 330 }
+					expand = {}
+					progressbar_standard = {
+						size = { 180 16 }
+						min = 0
+						max = "[GetPlayer.MakeScope.Var( 'oumma_politics_needed' ).GetValue]"
+						value = "[GetPlayer.MakeScope.Var( 'oumma_politics_covered' ).GetValue]"
+					}
+				}
+				hbox = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 3 }
+					background = { using = Background_Area_Dark }
+					text_single = { text = "OUMMA_POL_DAR_STATE" align = left|nobaseline using = Font_Size_Medium default_format = "#high" }
+					expand = {}
+				}
+				hbox = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					tooltip = "OUMMA_POL_CORES_TT"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 2 }
+					spacing = 10
+					text_single = { text = "OUMMA_POL_CORES" align = left|nobaseline max_width = 330 }
+					expand = {}
+					progressbar_standard = {
+						size = { 180 16 }
+						min = 0
+						max = 4
+						value = "[GetPlayer.MakeScope.Var( 'oumma_politics_cores' ).GetValue]"
+					}
+				}
+				hbox = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					tooltip = "OUMMA_POL_MEMBERS_TT"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 2 }
+					spacing = 10
+					text_single = { text = "OUMMA_POL_MEMBERS" align = left|nobaseline max_width = 330 }
+					expand = {}
+					progressbar_standard = {
+						size = { 180 16 }
+						min = 0
+						max = "[GetPlayer.MakeScope.ScriptValue( 'oumma_l02_members_minimum' )]"
+						value = "[GetPlayer.MakeScope.Var( 'oumma_politics_members' ).GetValue]"
+					}
+				}
+				hbox = {
+					visible = "[And( GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_l02_strain' ).IsSet )]"
+					tooltip = "OUMMA_POL_STRAIN_TT"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 2 }
+					spacing = 10
+					text_single = { text = "OUMMA_POL_STRAIN" align = left|nobaseline max_width = 330 }
+					expand = {}
+					progressbar_standard = {
+						size = { 180 16 }
+						min = 0
+						max = "[GetPlayer.MakeScope.ScriptValue( 'oumma_l02_strain_years_max' )]"
+						value = "[GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_l02_strain' ).GetValue]"
+					}
+				}
+				hbox = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 3 }
+					background = { using = Background_Area_Dark }
+					text_single = { text = "OUMMA_POL_PATHS" align = left|nobaseline using = Font_Size_Medium default_format = "#high" }
+					expand = {}
+				}
+				vbox = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					layoutpolicy_horizontal = expanding
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						ignoreinvisible = yes
+						margin = { 8 1 }
+						spacing = 6
+						tooltip = "OUMMA_POL_PATH_RELIGIOUS_TT"
+						icon = { size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_check.dds" alpha = "[Select_float( GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_religious' ).IsSet, '(float)1.0', '(float)0.15' )]" }
+						text_single = { visible = "[GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_religious' ).IsSet]" text = "OUMMA_POL_PATH_RELIGIOUS" align = left|nobaseline }
+						text_single = { visible = "[Not( GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_religious' ).IsSet )]" text = "OUMMA_POL_PATH_RELIGIOUS" align = left|nobaseline default_format = "#weak" }
+						expand = {}
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						ignoreinvisible = yes
+						margin = { 8 1 }
+						spacing = 6
+						tooltip = "OUMMA_POL_PATH_DIPLOMATIC_TT"
+						icon = { size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_check.dds" alpha = "[Select_float( GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_diplomatic' ).IsSet, '(float)1.0', '(float)0.15' )]" }
+						text_single = { visible = "[GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_diplomatic' ).IsSet]" text = "OUMMA_POL_PATH_DIPLOMATIC" align = left|nobaseline }
+						text_single = { visible = "[Not( GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_diplomatic' ).IsSet )]" text = "OUMMA_POL_PATH_DIPLOMATIC" align = left|nobaseline default_format = "#weak" }
+						expand = {}
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						ignoreinvisible = yes
+						margin = { 8 1 }
+						spacing = 6
+						tooltip = "OUMMA_POL_PATH_MILITARY_TT"
+						icon = { size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_check.dds" alpha = "[Select_float( GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_military' ).IsSet, '(float)1.0', '(float)0.15' )]" }
+						text_single = { visible = "[GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_military' ).IsSet]" text = "OUMMA_POL_PATH_MILITARY" align = left|nobaseline }
+						text_single = { visible = "[Not( GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_military' ).IsSet )]" text = "OUMMA_POL_PATH_MILITARY" align = left|nobaseline default_format = "#weak" }
+						expand = {}
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						ignoreinvisible = yes
+						margin = { 8 1 }
+						spacing = 6
+						tooltip = "OUMMA_POL_PATH_DYNASTIC_TT"
+						icon = { size = { 20 20 } texture = "gfx/interface/icons/symbols/icon_check.dds" alpha = "[Select_float( GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_dynastic' ).IsSet, '(float)1.0', '(float)0.15' )]" }
+						text_single = { visible = "[GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_dynastic' ).IsSet]" text = "OUMMA_POL_PATH_DYNASTIC" align = left|nobaseline }
+						text_single = { visible = "[Not( GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_dar_used_dynastic' ).IsSet )]" text = "OUMMA_POL_PATH_DYNASTIC" align = left|nobaseline default_format = "#weak" }
+						expand = {}
+					}
+				}
+				hbox = {
+					visible = "[Or( GetScriptedGui( 'oumma_politics_dar_hegemon' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Or( GetScriptedGui( 'oumma_politics_member' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui( 'oumma_politics_member_suspended' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 3 }
+					background = { using = Background_Area_Dark }
+					text_single = { text = "OUMMA_POL_MY_PLACE" align = left|nobaseline using = Font_Size_Medium default_format = "#high" }
+					expand = {}
+				}
+				text_multi = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_hegemon' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					layoutpolicy_horizontal = expanding
+					max_width = 520
+					autoresize = yes
+					align = left|nobaseline
+					text = "OUMMA_POL_HEGEMON_SELF"
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_member"
+					visible = "[GetScriptedGui( 'oumma_politics_member' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetTitleByKey( 'h_dar_al_islam' )]"
+					blockoverride "row_heading" { text = "OUMMA_POL_MEMBER" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'member' ) )]" text = "OUMMA_POL_MEMBER_DESC" }
+						oumma_politics_row_text = { visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'member' )]" text = "OUMMA_POL_MEMBER_END_TT" default_format = "#high" }
+					}
+					blockoverride "row_actions" {
+						vbox = {
+							ignoreinvisible = yes
+							spacing = 4
+							button_standard_small = {
+								name = "oumma_politics_end_member"
+								visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'member' ) )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_END"
+								tooltip = "OUMMA_POL_MEMBER_END_TT"
+								onclick = "[GetVariableSystem.Set( 'oumma_politics_confirm', 'member' )]"
+							}
+							button_standard_small = {
+								name = "oumma_politics_confirm_member"
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'member' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CONFIRM"
+								tooltip = "OUMMA_POL_MEMBER_END_TT"
+								onclick = "[GetScriptedGui( 'oumma_politics_member' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+							button_standard_small = {
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'member' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CANCEL"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+						}
+					}
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_member_suspended"
+					visible = "[GetScriptedGui( 'oumma_politics_member_suspended' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetTitleByKey( 'h_dar_al_islam' )]"
+					blockoverride "row_heading" { text = "OUMMA_POL_MEMBER_SUSPENDED" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { text = "OUMMA_POL_MEMBER_SUSPENDED_DESC" }
+					}
+				}
+				hbox = {
+					visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 3 }
+					background = { using = Background_Area_Dark }
+					text_single = { text = "OUMMA_POL_SIGNATORIES" align = left|nobaseline using = Font_Size_Medium default_format = "#high" }
+					expand = {}
+				}
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					ignoreinvisible = yes
+					spacing = 4
+					datamodel = "[GetTitleByKey( 'h_dar_al_islam' ).GetHolder.MakeScope.GetList( 'oumma_l01_dar_member_titles' )]"
+					item = {
+						oumma_politics_row = {
+							datacontext = "[Scope.Title]"
+							visible = "[GetScriptedGui( 'oumma_politics_dar_member_row' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_row_title', Title.MakeScope ).End )]"
+							blockoverride "row_heading" { text = "[Title.GetNameNoTooltip]" }
+							blockoverride "row_text" { oumma_politics_row_text = { text = "[SelectLocalization( GetScriptedGui( 'oumma_politics_dar_member_active' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_row_title', Title.MakeScope ).End ), 'OUMMA_POL_SIGNATORY_ACTIVE', 'OUMMA_POL_SIGNATORY_SUSPENDED' )]" } }
+						}
+					}
+				}
+				text_multi = {
+					visible = "[And( GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), Not( GetScriptedGui( 'oumma_politics_dar_has_members' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) )]"
+					layoutpolicy_horizontal = expanding
+					max_width = 520
+					autoresize = yes
+					align = left|nobaseline
+					text = "OUMMA_POL_SIGNATORIES_NONE"
+				}
+			}
+		}
+	}
+
+	type oumma_politics_pacts = scrollbox {
+		name = "oumma_politics_pacts"
+		visible = "[GetVariableSystem.HasValue( 'oumma_politics', 'pacts' )]"
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		blockoverride "scrollbox_content" {
+			layoutpolicy_horizontal = expanding
+			ignoreinvisible = yes
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				ignoreinvisible = yes
+				margin = { 6 6 }
+				spacing = 6
+				text_multi = {
+					visible = "[GetPlayer.IsValid]"
+					layoutpolicy_horizontal = expanding
+					max_width = 520
+					autoresize = yes
+					align = left|nobaseline
+					text = "OUMMA_POL_PACTS_HOW"
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_recognition"
+					visible = "[GetScriptedGui( 'oumma_politics_recognition' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetPlayer.GetPrimaryTitle.MakeScope.Var( 'oumma_l01_recognition_partner' ).Title]"
+					blockoverride "row_heading" { text = "OUMMA_POL_RECOGNITION" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'recognition' ) )]" text = "OUMMA_POL_RECOGNITION_DESC" }
+						oumma_politics_row_text = { visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'recognition' )]" text = "OUMMA_POL_RECOGNITION_END_TT" default_format = "#high" }
+					}
+					blockoverride "row_actions" {
+						vbox = {
+							ignoreinvisible = yes
+							spacing = 4
+							button_standard_small = {
+								name = "oumma_politics_end_recognition"
+								visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'recognition' ) )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_END"
+								tooltip = "OUMMA_POL_RECOGNITION_END_TT"
+								onclick = "[GetVariableSystem.Set( 'oumma_politics_confirm', 'recognition' )]"
+							}
+							button_standard_small = {
+								name = "oumma_politics_confirm_recognition"
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'recognition' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CONFIRM"
+								tooltip = "OUMMA_POL_RECOGNITION_END_TT"
+								onclick = "[GetScriptedGui( 'oumma_politics_recognition' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+							button_standard_small = {
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'recognition' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CANCEL"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+						}
+					}
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_recognition_suspended"
+					visible = "[GetScriptedGui( 'oumma_politics_recognition_suspended' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetPlayer.GetPrimaryTitle]"
+					blockoverride "row_heading" { text = "OUMMA_POL_RECOGNITION_SUSPENDED" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { text = "OUMMA_POL_RECOGNITION_SUSPENDED_DESC" }
+					}
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_investiture"
+					visible = "[GetScriptedGui( 'oumma_politics_investiture' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetPlayer.GetPrimaryTitle.MakeScope.Var( 'oumma_l01_recognition_partner' ).Title]"
+					blockoverride "row_heading" { text = "OUMMA_POL_INVESTITURE" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'investiture' ) )]" text = "OUMMA_POL_INVESTITURE_DESC" }
+						oumma_politics_row_text = { visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'investiture' )]" text = "OUMMA_POL_INVESTITURE_END_TT" default_format = "#high" }
+					}
+					blockoverride "row_actions" {
+						vbox = {
+							ignoreinvisible = yes
+							spacing = 4
+							button_standard_small = {
+								name = "oumma_politics_end_investiture"
+								visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'investiture' ) )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_END"
+								tooltip = "OUMMA_POL_INVESTITURE_END_TT"
+								onclick = "[GetVariableSystem.Set( 'oumma_politics_confirm', 'investiture' )]"
+							}
+							button_standard_small = {
+								name = "oumma_politics_confirm_investiture"
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'investiture' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CONFIRM"
+								tooltip = "OUMMA_POL_INVESTITURE_END_TT"
+								onclick = "[GetScriptedGui( 'oumma_politics_investiture' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+							button_standard_small = {
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'investiture' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CANCEL"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+						}
+					}
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_mandate"
+					visible = "[GetScriptedGui( 'oumma_politics_mandate' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetPlayer.GetPrimaryTitle.MakeScope.Var( 'oumma_l01_protected_seat' ).Title]"
+					blockoverride "row_heading" { text = "OUMMA_POL_MANDATE" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'mandate' ) )]" text = "OUMMA_POL_MANDATE_DESC" }
+						oumma_politics_row_text = { visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'mandate' )]" text = "OUMMA_POL_MANDATE_END_TT" default_format = "#high" }
+					}
+					blockoverride "row_actions" {
+						vbox = {
+							ignoreinvisible = yes
+							spacing = 4
+							button_standard_small = {
+								name = "oumma_politics_end_mandate"
+								visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'mandate' ) )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_END"
+								tooltip = "OUMMA_POL_MANDATE_END_TT"
+								onclick = "[GetVariableSystem.Set( 'oumma_politics_confirm', 'mandate' )]"
+							}
+							button_standard_small = {
+								name = "oumma_politics_confirm_mandate"
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'mandate' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CONFIRM"
+								tooltip = "OUMMA_POL_MANDATE_END_TT"
+								onclick = "[GetScriptedGui( 'oumma_politics_mandate' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+							button_standard_small = {
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'mandate' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CANCEL"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+						}
+					}
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_mandate_suspended"
+					visible = "[GetScriptedGui( 'oumma_politics_mandate_suspended' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetPlayer.GetPrimaryTitle.MakeScope.Var( 'oumma_l01_suspended_seat' ).Title]"
+					blockoverride "row_heading" { text = "OUMMA_POL_MANDATE_SUSPENDED" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { text = "OUMMA_POL_MANDATE_SUSPENDED_DESC" }
+					}
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_sunni"
+					visible = "[GetScriptedGui( 'oumma_politics_sunni' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetTitleByKey( 'd_sunni' ).MakeScope.Var( 'oumma_l01_protection_partner' ).Title]"
+					blockoverride "row_heading" { text = "OUMMA_POL_SUNNI" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'sunni' ) )]" text = "OUMMA_POL_SUNNI_DESC" }
+						oumma_politics_row_text = { visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'sunni' )]" text = "OUMMA_POL_SUNNI_END_TT" default_format = "#high" }
+					}
+					blockoverride "row_actions" {
+						vbox = {
+							ignoreinvisible = yes
+							spacing = 4
+							button_standard_small = {
+								name = "oumma_politics_end_sunni"
+								visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'sunni' ) )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_END"
+								tooltip = "OUMMA_POL_SUNNI_END_TT"
+								onclick = "[GetVariableSystem.Set( 'oumma_politics_confirm', 'sunni' )]"
+							}
+							button_standard_small = {
+								name = "oumma_politics_confirm_sunni"
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'sunni' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CONFIRM"
+								tooltip = "OUMMA_POL_SUNNI_END_TT"
+								onclick = "[GetScriptedGui( 'oumma_politics_sunni' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+							button_standard_small = {
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'sunni' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CANCEL"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+						}
+					}
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_sunni_suspended"
+					visible = "[GetScriptedGui( 'oumma_politics_sunni_suspended' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetTitleByKey( 'd_sunni' )]"
+					blockoverride "row_heading" { text = "OUMMA_POL_SUNNI_SUSPENDED" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { text = "OUMMA_POL_SUNNI_SUSPENDED_DESC" }
+					}
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_shiite"
+					visible = "[GetScriptedGui( 'oumma_politics_shiite' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetTitleByKey( 'd_shiite' ).MakeScope.Var( 'oumma_l01_protection_partner' ).Title]"
+					blockoverride "row_heading" { text = "OUMMA_POL_SHIITE" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'shiite' ) )]" text = "OUMMA_POL_SHIITE_DESC" }
+						oumma_politics_row_text = { visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'shiite' )]" text = "OUMMA_POL_SHIITE_END_TT" default_format = "#high" }
+					}
+					blockoverride "row_actions" {
+						vbox = {
+							ignoreinvisible = yes
+							spacing = 4
+							button_standard_small = {
+								name = "oumma_politics_end_shiite"
+								visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'shiite' ) )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_END"
+								tooltip = "OUMMA_POL_SHIITE_END_TT"
+								onclick = "[GetVariableSystem.Set( 'oumma_politics_confirm', 'shiite' )]"
+							}
+							button_standard_small = {
+								name = "oumma_politics_confirm_shiite"
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'shiite' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CONFIRM"
+								tooltip = "OUMMA_POL_SHIITE_END_TT"
+								onclick = "[GetScriptedGui( 'oumma_politics_shiite' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+							button_standard_small = {
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'shiite' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CANCEL"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+						}
+					}
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_shiite_suspended"
+					visible = "[GetScriptedGui( 'oumma_politics_shiite_suspended' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetTitleByKey( 'd_shiite' )]"
+					blockoverride "row_heading" { text = "OUMMA_POL_SHIITE_SUSPENDED" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { text = "OUMMA_POL_SHIITE_SUSPENDED_DESC" }
+					}
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_support"
+					visible = "[GetScriptedGui( 'oumma_politics_support' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetPlayer.GetPrimaryTitle.MakeScope.Var( 'oumma_l01_support_partner' ).Title]"
+					blockoverride "row_heading" { text = "OUMMA_POL_SUPPORT" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'support' ) )]" text = "OUMMA_POL_SUPPORT_DESC" }
+						oumma_politics_row_text = { visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'support' )]" text = "OUMMA_POL_SUPPORT_END_TT" default_format = "#high" }
+					}
+					blockoverride "row_actions" {
+						vbox = {
+							ignoreinvisible = yes
+							spacing = 4
+							button_standard_small = {
+								name = "oumma_politics_end_support"
+								visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'support' ) )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_END"
+								tooltip = "OUMMA_POL_SUPPORT_END_TT"
+								onclick = "[GetVariableSystem.Set( 'oumma_politics_confirm', 'support' )]"
+							}
+							button_standard_small = {
+								name = "oumma_politics_confirm_support"
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'support' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CONFIRM"
+								tooltip = "OUMMA_POL_SUPPORT_END_TT"
+								onclick = "[GetScriptedGui( 'oumma_politics_support' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+							button_standard_small = {
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'support' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CANCEL"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+						}
+					}
+				}
+				oumma_politics_row = {
+					name = "oumma_politics_row_project"
+					visible = "[GetScriptedGui( 'oumma_politics_project' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetPlayer.GetPrimaryTitle]"
+					blockoverride "row_heading" { text = "OUMMA_POL_PROJECT" }
+					blockoverride "row_text" {
+						oumma_politics_row_text = { visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'project' ) )]" text = "OUMMA_POL_PROJECT_DESC" }
+						oumma_politics_row_text = { visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'project' )]" text = "OUMMA_POL_PROJECT_END_TT" default_format = "#high" }
+					}
+					blockoverride "row_actions" {
+						vbox = {
+							ignoreinvisible = yes
+							spacing = 4
+							button_standard_small = {
+								name = "oumma_politics_end_project"
+								visible = "[Not( GetVariableSystem.HasValue( 'oumma_politics_confirm', 'project' ) )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_END"
+								tooltip = "OUMMA_POL_PROJECT_END_TT"
+								onclick = "[GetVariableSystem.Set( 'oumma_politics_confirm', 'project' )]"
+							}
+							button_standard_small = {
+								name = "oumma_politics_confirm_project"
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'project' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CONFIRM"
+								tooltip = "OUMMA_POL_PROJECT_END_TT"
+								onclick = "[GetScriptedGui( 'oumma_politics_project' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+							button_standard_small = {
+								visible = "[GetVariableSystem.HasValue( 'oumma_politics_confirm', 'project' )]"
+								size = { 112 26 }
+								text = "OUMMA_POL_CANCEL"
+								onclick = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
+							}
+						}
+					}
+				}
+				text_multi = {
+					visible = "[Not( GetScriptedGui( 'oumma_politics_has_pact' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					layoutpolicy_horizontal = expanding
+					max_width = 520
+					autoresize = yes
+					align = left|nobaseline
+					text = "OUMMA_POL_PACTS_NONE"
+				}
+				hbox = {
+					visible = "[GetScriptedGui( 'oumma_politics_has_supporters' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 3 }
+					background = { using = Background_Area_Dark }
+					text_single = { text = "OUMMA_POL_SUPPORT_RECEIVED" align = left|nobaseline using = Font_Size_Medium default_format = "#high" }
+					expand = {}
+				}
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					ignoreinvisible = yes
+					spacing = 4
+					datamodel = "[GetPlayer.MakeScope.GetList( 'oumma_l01_support_titles' )]"
+					item = {
+						oumma_politics_row = {
+							datacontext = "[Scope.Title]"
+							visible = "[GetScriptedGui( 'oumma_politics_supporter_row' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_row_title', Title.MakeScope ).End )]"
+							blockoverride "row_heading" { text = "[Title.GetNameNoTooltip]" }
+							blockoverride "row_text" { oumma_politics_row_text = { text = "OUMMA_POL_SUPPORTER_DESC" } }
+						}
+					}
+				}
+				hbox = {
+					visible = "[GetScriptedGui( 'oumma_politics_has_recognizers' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					layoutpolicy_horizontal = expanding
+					margin = { 8 3 }
+					background = { using = Background_Area_Dark }
+					text_single = { text = "OUMMA_POL_RECOGNITION_RECEIVED" align = left|nobaseline using = Font_Size_Medium default_format = "#high" }
+					expand = {}
+				}
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					ignoreinvisible = yes
+					spacing = 4
+					datamodel = "[GetPlayer.MakeScope.GetList( 'oumma_l01_recognition_titles' )]"
+					item = {
+						oumma_politics_row = {
+							datacontext = "[Scope.Title]"
+							visible = "[GetScriptedGui( 'oumma_politics_recognizer_row' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'oumma_row_title', Title.MakeScope ).End )]"
+							blockoverride "row_heading" { text = "[Title.GetNameNoTooltip]" }
+							blockoverride "row_text" { oumma_politics_row_text = { text = "OUMMA_POL_RECOGNIZER_DESC" } }
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -268,6 +268,10 @@ def main():
     mod_defs |= set(re.findall(r"^namespace\s*=\s*(\w+)", all_mod, re.M))
     for grp in re.findall(r"saved_scopes\s*=\s*\{([^}]*)\}", all_mod):
         mod_defs |= set(grp.split())
+    # Variables dont le nom passe par KEY, entier ou composé (KEY = oumma_l01_$KIND$_revision)
+    for key in set(re.findall(r"\bKEY\s*=\s*(oumma_[\w$]+)", all_mod)):
+        pat = re.sub(r"\\\$\w+\\\$", r"\\w+", re.escape(key))
+        mod_defs |= set(re.findall(r"\b" + pat + r"\b", all_mod))
     # Textes passés par paramètre (TITLE = clé de toast) : définis par la localisation, contrôlés en 4.
     title_params = set(re.findall(r"\bTITLE\s*=\s*(oumma_\w+)", all_mod))
     mod_defs |= title_params

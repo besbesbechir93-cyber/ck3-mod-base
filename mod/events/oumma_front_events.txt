@@ -873,8 +873,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.iberia
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_iberia } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_iberia ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_iberia ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:iberia }
 		ai_chance = {
@@ -888,8 +887,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.maghreb
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_maghreb } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_maghreb ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_maghreb ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:maghreb }
 		ai_chance = {
@@ -903,8 +901,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.levant
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_levant } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_levant ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_levant ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:levant }
 		ai_chance = {
@@ -918,8 +915,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.anatolia
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_anatolia } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_anatolia ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_anatolia ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:anatolia }
 		ai_chance = {
@@ -933,8 +929,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.iraq
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_iraq } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_iraq ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_iraq ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:iraq }
 		ai_chance = {
@@ -948,8 +943,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.iran
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_iran } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_iran ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_iran ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:iran }
 		ai_chance = {
@@ -963,8 +957,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.transoxiana
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_transoxiana } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_transoxiana ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_transoxiana ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:transoxiana }
 		ai_chance = {
@@ -978,8 +971,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.balkans
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_balkans } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_balkans ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_balkans ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:balkans }
 		ai_chance = {
@@ -993,8 +985,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.britannia
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_britannia } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_britannia ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_britannia ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:britannia }
 		ai_chance = {
@@ -1008,8 +999,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.germany
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_germany } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_germany ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_germany ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:germany }
 		ai_chance = {
@@ -1023,8 +1013,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.italy
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_italy } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_italy ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_italy ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:italy }
 		ai_chance = {
@@ -1038,8 +1027,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.scandinavia
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_scandinavia } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_scandinavia ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_scandinavia ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:scandinavia }
 		ai_chance = {
@@ -1053,8 +1041,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.wendish_empire
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_wendish_empire } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_wendish_empire ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_wendish_empire ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:wendish_empire }
 		ai_chance = {
@@ -1068,8 +1055,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.west_slavia
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_west_slavia } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_west_slavia ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_west_slavia ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:west_slavia }
 		ai_chance = {
@@ -1083,8 +1069,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.russia
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_russia } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_russia ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_russia ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:russia }
 		ai_chance = {
@@ -1098,8 +1083,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.caspian_pontic_steppe
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_caspian_pontic_steppe } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_caspian_pontic_steppe ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_caspian_pontic_steppe ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:caspian_pontic_steppe }
 		ai_chance = {
@@ -1113,8 +1097,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.volga_ural
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_volga_ural } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_volga_ural ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_volga_ural ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:volga_ural }
 		ai_chance = {
@@ -1128,8 +1111,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.siberia
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_siberia } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_siberia ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_siberia ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:siberia }
 		ai_chance = {
@@ -1143,8 +1125,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.mongolia
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_mongolia } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_mongolia ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_mongolia ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:mongolia }
 		ai_chance = {
@@ -1158,8 +1139,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.tartaria
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_tartaria } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_tartaria ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_tartaria ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:tartaria }
 		ai_chance = {
@@ -1173,8 +1153,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.carpathia
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_carpathia } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_carpathia ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_carpathia ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:carpathia }
 		ai_chance = {
@@ -1188,8 +1167,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.france
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_france } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_france ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_france ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:france }
 		ai_chance = {
@@ -1203,8 +1181,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.abyssinia
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_abyssinia } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_abyssinia ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_abyssinia ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:abyssinia }
 		ai_chance = {
@@ -1218,8 +1195,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.azania
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_azania } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_azania ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_azania ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:azania }
 		ai_chance = {
@@ -1233,8 +1209,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.kanem_bornu
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_kanem_bornu } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_kanem_bornu ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_kanem_bornu ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:kanem_bornu }
 		ai_chance = {
@@ -1248,8 +1223,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.mali
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_mali } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_mali ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_mali ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:mali }
 		ai_chance = {
@@ -1263,8 +1237,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.guinea
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_guinea } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_guinea ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_guinea ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:guinea }
 		ai_chance = {
@@ -1278,8 +1251,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.rajastan
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_rajastan } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_rajastan ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_rajastan ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:rajastan }
 		ai_chance = {
@@ -1293,8 +1265,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.bengal
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_bengal } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_bengal ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_bengal ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:bengal }
 		ai_chance = {
@@ -1308,8 +1279,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.deccan
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_deccan } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_deccan ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_deccan ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:deccan }
 		ai_chance = {
@@ -1323,8 +1293,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.tibet
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_tibet } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_tibet ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_tibet ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:tibet }
 		ai_chance = {
@@ -1338,8 +1307,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.andong
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_andong } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_andong ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_andong ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:andong }
 		ai_chance = {
@@ -1353,8 +1321,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.amur
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_amur } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_amur ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_amur ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:amur }
 		ai_chance = {
@@ -1368,8 +1335,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.srivijaya
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_srivijaya } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_srivijaya ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_srivijaya ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:srivijaya }
 		ai_chance = {
@@ -1383,8 +1349,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.japan
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_japan } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_japan ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_japan ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:japan }
 		ai_chance = {
@@ -1398,8 +1363,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.zhongyuan
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_zhongyuan } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_zhongyuan ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_zhongyuan ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:zhongyuan }
 		ai_chance = {
@@ -1413,8 +1377,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.yongliang
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_yongliang } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_yongliang ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_yongliang ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:yongliang }
 		ai_chance = {
@@ -1428,8 +1391,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.jingyang
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_jingyang } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_jingyang ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_jingyang ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:jingyang }
 		ai_chance = {
@@ -1443,8 +1405,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.liangyi
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_liangyi } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_liangyi ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_liangyi ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:liangyi }
 		ai_chance = {
@@ -1458,8 +1419,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.lingnan
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_lingnan } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_lingnan ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_lingnan ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:lingnan }
 		ai_chance = {
@@ -1473,8 +1433,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.suvarnabhumi
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_suvarnabhumi } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_suvarnabhumi ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_suvarnabhumi ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:suvarnabhumi }
 		ai_chance = {
@@ -1488,8 +1447,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.brunei
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_brunei } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_brunei ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_brunei ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:brunei }
 		ai_chance = {
@@ -1503,8 +1461,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.kambuja
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_kambuja } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_kambuja ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_kambuja ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:kambuja }
 		ai_chance = {
@@ -1518,8 +1475,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.goryeo
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_goryeo } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_goryeo ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_goryeo ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:goryeo }
 		ai_chance = {
@@ -1533,8 +1489,7 @@ oumma_sit.0110 = {
 	option = {
 		name = oumma_sit.0110.nusantara
 		trigger = {
-			NOT = { capital_province = { geographical_region = oumma_region_nusantara } }
-			situation:oumma_situation ?= { situation_sub_region:oumma_front_nusantara ?= { has_variable = oumma_awake } }
+			situation:oumma_situation ?= { situation_sub_region:oumma_front_nusantara ?= { oumma_front_open_to_patron_trigger = { RULER = root } } }
 		}
 		oumma_become_patron_effect = { FRONT = flag:nusantara }
 		ai_chance = {
@@ -1545,64 +1500,4 @@ oumma_sit.0110 = {
 			}
 		}
 	}
-}
-
-# Tableau de l'état de l'Oumma (une ligne par front éveillé)
-oumma_sit.0200 = {
-	type = character_event
-	title = oumma_sit.0200.t
-	desc = {
-		desc = oumma_sit.0200.desc
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_iberia } desc = oumma_front_line_iberia }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_maghreb } desc = oumma_front_line_maghreb }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_levant } desc = oumma_front_line_levant }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_anatolia } desc = oumma_front_line_anatolia }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_iraq } desc = oumma_front_line_iraq }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_iran } desc = oumma_front_line_iran }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_transoxiana } desc = oumma_front_line_transoxiana }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_balkans } desc = oumma_front_line_balkans }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_britannia } desc = oumma_front_line_britannia }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_germany } desc = oumma_front_line_germany }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_italy } desc = oumma_front_line_italy }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_scandinavia } desc = oumma_front_line_scandinavia }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_wendish_empire } desc = oumma_front_line_wendish_empire }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_west_slavia } desc = oumma_front_line_west_slavia }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_russia } desc = oumma_front_line_russia }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_caspian_pontic_steppe } desc = oumma_front_line_caspian_pontic_steppe }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_volga_ural } desc = oumma_front_line_volga_ural }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_siberia } desc = oumma_front_line_siberia }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_mongolia } desc = oumma_front_line_mongolia }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_tartaria } desc = oumma_front_line_tartaria }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_carpathia } desc = oumma_front_line_carpathia }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_france } desc = oumma_front_line_france }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_abyssinia } desc = oumma_front_line_abyssinia }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_azania } desc = oumma_front_line_azania }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_kanem_bornu } desc = oumma_front_line_kanem_bornu }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_mali } desc = oumma_front_line_mali }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_guinea } desc = oumma_front_line_guinea }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_rajastan } desc = oumma_front_line_rajastan }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_bengal } desc = oumma_front_line_bengal }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_deccan } desc = oumma_front_line_deccan }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_tibet } desc = oumma_front_line_tibet }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_andong } desc = oumma_front_line_andong }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_amur } desc = oumma_front_line_amur }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_srivijaya } desc = oumma_front_line_srivijaya }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_japan } desc = oumma_front_line_japan }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_zhongyuan } desc = oumma_front_line_zhongyuan }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_yongliang } desc = oumma_front_line_yongliang }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_jingyang } desc = oumma_front_line_jingyang }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_liangyi } desc = oumma_front_line_liangyi }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_lingnan } desc = oumma_front_line_lingnan }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_suvarnabhumi } desc = oumma_front_line_suvarnabhumi }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_brunei } desc = oumma_front_line_brunei }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_kambuja } desc = oumma_front_line_kambuja }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_goryeo } desc = oumma_front_line_goryeo }
-		triggered_desc = { trigger = { has_global_variable = oumma_awake_nusantara } desc = oumma_front_line_nusantara }
-	}
-	theme = realm
-	left_portrait = { character = root animation = personality_rational }
-	immediate = {
-		situation:oumma_situation ?= { oumma_mirror_globals_effect = yes }
-	}
-	option = { name = oumma_sit.0200.a }
 }

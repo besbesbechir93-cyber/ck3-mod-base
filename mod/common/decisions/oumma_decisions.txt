@@ -4,20 +4,6 @@
 # Rayonnement entre fronts (SIT-07)
 #################################################
 
-oumma_view_state_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
-	decision_group_type = oumma
-	sort_order = 95
-	ai_check_interval = 0
-	is_shown = {
-		is_ai = no
-		oumma_situation_active_trigger = yes
-	}
-	is_valid = { always = yes }
-	effect = { trigger_event = oumma_sit.0200 }
-	ai_will_do = { base = 0 }
-}
-
 oumma_aid_front_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
 	decision_group_type = oumma
@@ -81,6 +67,12 @@ oumma_become_patron_decision = {
 		custom_tooltip = {
 			text = oumma_rayonnement_needed_patron_tt
 			oumma_rayonnement >= oumma_patron_cost
+		}
+		custom_tooltip = {
+			text = oumma_patron_needs_front_tt
+			situation:oumma_situation ?= {
+				any_situation_sub_region = { oumma_front_open_to_patron_trigger = { RULER = root } }
+			}
 		}
 		is_independent_ruler = yes
 	}

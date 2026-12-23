@@ -74,20 +74,3 @@ oumma_l02_found_dar_decision = {
 	ai_will_do = { base = 1000 }
 }
 
-oumma_l02_view_dar_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
-	decision_group_type = oumma
-	sort_order = 95
-	ai_check_interval = 0
-	is_shown = {
-		is_ai = no
-		oumma_l01_enabled_trigger = yes
-		OR = {
-			oumma_l01_sovereign_trigger = yes
-			has_title = title:h_dar_al_islam
-		}
-	}
-	is_valid = { always = yes }
-	effect = { trigger_event = oumma_l02.0100 }
-	ai_will_do = { base = 0 }
-}

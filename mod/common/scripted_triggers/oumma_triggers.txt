@@ -28,6 +28,12 @@ oumma_is_patron_of_sub_region_trigger = {
 	}
 }
 
+# Sous-région : front éveillé où $RULER$ n'a encore rien (toute terre du royaume y fait déjà participer).
+oumma_front_open_to_patron_trigger = {
+	has_variable = oumma_awake
+	NOT = { any_situation_sub_region_participant = { this = $RULER$ } }
+}
+
 # La capitale du personnage (scope courant) est dans un front dans la phase donnée.
 oumma_character_front_in_phase_trigger = {
 	exists = capital_county

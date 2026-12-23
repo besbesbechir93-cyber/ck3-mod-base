@@ -15,6 +15,8 @@ window = {
 		trigger_on_create = yes
 		on_start = "[GetVariableSystem.Set( 'oumma_bloc', 'legitimists' )]"
 		on_start = "[GetVariableSystem.Set( 'oumma_tab', 'front' )]"
+		on_start = "[GetVariableSystem.Clear( 'oumma_politics' )]"
+		on_start = "[GetVariableSystem.Clear( 'oumma_politics_confirm' )]"
 	}
 	state = {
 		name = _show
@@ -23,6 +25,7 @@ window = {
 		using = Window_Position_MainTab
 		on_start = "[SetMapMode( 'situation' )]"
 		on_start = "[GetScriptedGui( 'oumma_refresh_coa_sgui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+		on_start = "[GetScriptedGui( 'oumma_politics_refresh' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 		on_start = "[GetScriptedGui( 'oumma_v08_my_front_sgui' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 		on_start = "[SituationWindow.SetSelectedSubRegion( GetPlayer.MakeScope.Var('oumma_my_front').SituationSubRegion )]"
 	}
@@ -148,6 +151,7 @@ window = {
 						position = { 69 12 }
 						max_width = 257
 						text = "OUMMA_UI_CALIPH"
+						tooltip = "OUMMA_UI_CALIPH_TT"
 						align = left|nobaseline
 						using = Font_Size_Small
 					}
@@ -156,14 +160,16 @@ window = {
 						position = { -18 12 }
 						max_width = 205
 						text = "OUMMA_UI_RADIANCE"
+						tooltip = "OUMMA_UI_RADIANCE_TT"
 						align = right|nobaseline
 						using = Font_Size_Small
 					}
 				}
+				oumma_politics_tabs = {}
 				### FRONTS ÉVEILLÉS : bandeau de médaillons qui défile, s'adapte au nombre de fronts ###
 				scrollarea = {
 					name = "oumma_fronts"
-					visible = "[Not( GetVariableSystem.Exists( 'oumma_compact' ) )]"
+					visible = "[Not( Or( GetVariableSystem.Exists( 'oumma_compact' ), GetVariableSystem.Exists( 'oumma_politics' ) ) )]"
 					layoutpolicy_horizontal = expanding
 					layoutpolicy_vertical = fixed
 					size = { 0 104 }
@@ -228,6 +234,8 @@ window = {
 						}
 					}
 				}
+				oumma_politics_dar = {}
+				oumma_politics_pacts = {}
 				### FRONT CHOISI ###
 				vbox = {
 					name = "oumma_selected_front"
@@ -236,7 +244,7 @@ window = {
 					layoutpolicy_vertical = expanding
 					datacontext = "[SituationWindow.GetSelectedSubRegion]"
 					datacontext = "[SituationSubRegion.GetCurrentPhase]"
-					visible = "[SituationSubRegion.IsValid]"
+					visible = "[And( SituationSubRegion.IsValid, Not( GetVariableSystem.Exists( 'oumma_politics' ) ) )]"
 					### Front actif : dégradé local pour préserver les couleurs de la scène
 					widget = {
 						visible = "[Not( And( SituationWindow.GetSelectedFuturePhaseType.IsValid, Or( GetVariableSystem.HasValue( 'oumma_tab', 'details' ), GetVariableSystem.HasValue( 'oumma_tab', 'catalysts' ) ) ) )]"
