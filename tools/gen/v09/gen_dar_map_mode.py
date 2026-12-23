@@ -46,13 +46,11 @@ def mapmodes():
             f"visible = \"[And(IsMapMode('dejure_{tier}'), Not(OummaMapAtlasOpen))]\"\n\t\t\t\ttext = \"{header}\"",
         )
     t = t.replace('" \n', '"\n')
-    # Bouton du Dar, dans la rangée Religions / Cultures / Maisons.
-    t = put(
-        t,
-        "\t\t\t\twidget = {\n\t\t\t\t\tparentanchor = vcenter\n\t\t\t\t\tsize = {32 32}\n",
-        f"\t\t\t\t{MARK}\n\t\t\t\toumma_dar_map_mode_button = {{ parentanchor = vcenter }}\n\n"
-        "\t\t\t\twidget = {\n\t\t\t\t\tparentanchor = vcenter\n\t\t\t\t\tsize = {32 32}\n",
-    )
+    # Bouton du Dar, à la suite de Duchés / Royaumes / Empires.
+    empires = "\t\t\t\ticon_button_mapmode_dejure_empires = {\n\t\t\t\t\tsize = { 38 38 }\n"
+    start = t.index(empires)
+    end = t.index("\n\t\t\t\t}\n", start) + len("\n\t\t\t\t}\n")
+    t = t[:end] + f"\n\t\t\t\t{MARK}\n\t\t\t\toumma_dar_map_mode_button = {{}}\n" + t[end:]
     # Nom de la filière et de l'échelon dans le bandeau.
     t = put(
         t,

@@ -10,6 +10,8 @@ oumma_caliphal_map_candidates_effect = {
 	scope:oumma_map_area.holder = {
 		ordered_courtier = {
 			order_by = $SCORE$
+			max = 10
+			check_range_bounds = no
 			limit = {
 				oumma_caliphal_map_nominee_trigger = { OFFICE = $OFFICE$ AREA = scope:oumma_map_area CANDIDATE = $CANDIDATE$ }
 			}
@@ -21,6 +23,8 @@ oumma_caliphal_map_candidates_effect = {
 	title:h_dar_al_islam.holder = {
 		ordered_vassal = {
 			order_by = $SCORE$
+			max = 10
+			check_range_bounds = no
 			limit = {
 				oumma_caliphal_map_nominee_trigger = { OFFICE = $OFFICE$ AREA = scope:oumma_map_area CANDIDATE = $CANDIDATE$ }
 				NOT = { root = { is_target_in_variable_list = { name = oumma_caliphal_map_candidates target = prev } } }

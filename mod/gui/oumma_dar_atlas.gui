@@ -75,14 +75,14 @@ types OummaDarAtlas
 		}
 	}
 
-	# Entry button, next to the faith, culture and house map modes. It only exists
+	# Entry button, after the duchy, kingdom and empire map modes. It only exists
 	# while the hegemon has the caliphal government.
 	type oumma_dar_map_mode_button = flowcontainer {
 		ignoreinvisible = yes
 
 		widget = {
 			visible = "[And(OummaMapCrown.HasHolder, Not(IsGameViewOpen('lobby_helper_window')))]"
-			size = { 32 32 }
+			size = { 38 38 }
 
 			oumma_dar_map_mode_icon = {
 				visible = "[And(OummaMapActive, OummaCaliphalGovernment(OummaMapCrown.GetHolder))]"
@@ -281,15 +281,25 @@ types OummaDarAtlas
 		oumma_map_history = {}
 	}
 
+	# First name only: the full name repeats the title, which this window shows.
+	type oumma_dar_office_holder = hbox {
+		spacing = 8
+
+		portrait_head_small = {}
+		text_single = {
+			text = "[Character.GetFirstNameNoTooltip]"
+			max_width = 300
+		}
+	}
+
 	type oumma_map_civil_details = vbox {
 		visible = "[And(OummaMapTrack('civil'), Not(OummaMapHistoryOpen))]"
 		ignoreinvisible = yes
 		layoutpolicy_horizontal = expanding
 
-		text_single = {
+		oumma_dar_office_holder = {
 			visible = "[Title.HasHolder]"
-			text = "[Title.GetHolder.GetNameNoTooltip]"
-			max_width = 540
+			datacontext = "[Title.GetHolder]"
 		}
 		text_single = {
 			visible = "[Not(Title.HasHolder)]"
@@ -337,9 +347,8 @@ types OummaDarAtlas
 					spacing = 5
 
 					coa_title_tiny_crown = {}
-					text_single = {
-						text = "[Title.GetHolder.GetNameNoTooltip]"
-						max_width = 480
+					oumma_dar_office_holder = {
+						datacontext = "[Title.GetHolder]"
 					}
 				}
 			}
