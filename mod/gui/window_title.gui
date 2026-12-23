@@ -23,6 +23,12 @@ window = {
 		name = _hide
 		position_x = -60
 		on_start = "[GetVariableSystem.Clear( 'hide_bottom_left_HUD' )]"
+		# Le Destin de l'Oumma
+		on_start = "[GetVariableSystem.Clear('oumma_dar_candidates_command')]"
+		on_start = "[GetVariableSystem.Clear('oumma_dar_candidates_justice')]"
+		on_start = "[GetVariableSystem.Clear('oumma_dar_close_command')]"
+		on_start = "[GetVariableSystem.Clear('oumma_dar_close_justice')]"
+		on_start = "[GetVariableSystem.Clear('oumma_dar_history_area')]"
 
 		using = Animation_FadeOut_Quick
 		using = Sound_WindowHide_Standard
@@ -31,6 +37,9 @@ window = {
 	######################################################
 	#################### TITLE VIEW ######################
 	######################################################
+	# Le Destin de l'Oumma
+	oumma_dar_side_window = {}
+
 	vbox = {
 		datacontext = "[TitleViewWindow.GetTitle]"
 
@@ -232,7 +241,7 @@ window = {
 					scrollbox = {
 						layoutpolicy_horizontal = expanding
 						layoutpolicy_vertical = expanding
-						minimumsize = { 0 200 }
+						minimumsize = { 0 250 }
 
 						background = {
 							using = Background_Area_Holding
@@ -713,6 +722,9 @@ window = {
 							datacontext = "[TitleViewWindow.GetTitle]"
 							datacontext = "[Title.GetHolder]"
 						}
+
+						# Le Destin de l'Oumma
+						oumma_dar_title_actions = {}
 
 						button_round = {
 							name = "toggle_find_vassal"
@@ -2828,6 +2840,11 @@ types Title
 							}
 						}
 
+						# Le Destin de l'Oumma
+						oumma_dar_history_link = {
+							parentanchor = right
+						}
+
 						text_single = {
 							visible = "[Not(Title.CanHaveClaim)]"
 							parentanchor = right
@@ -2883,6 +2900,9 @@ types Title
 								}
 							}
 						}
+
+						# Le Destin de l'Oumma
+						oumma_dar_ministry_link = {}
 					}
 
 					expand = {}

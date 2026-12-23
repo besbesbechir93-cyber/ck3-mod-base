@@ -130,3 +130,19 @@ macro = {
 	definition = "OummaChargePanelOpen(Area)"
 	replace_with = "Or5(OummaMapHistoryOpen(Area), GetVariableSystem.HasValue('oumma_dar_candidates_command', Area.GetKey), GetVariableSystem.HasValue('oumma_dar_candidates_justice', Area.GetKey), GetVariableSystem.HasValue('oumma_dar_close_command', Area.GetKey), GetVariableSystem.HasValue('oumma_dar_close_justice', Area.GetKey))"
 }
+
+# Vrai titre d'une charge, par opposition au titre civil de son ressort.
+macro = {
+	definition = "OummaIsOffice(Area)"
+	replace_with = "Area.MakeScope.GetVariable('oumma_caliphal_territory').IsSet"
+}
+
+macro = {
+	definition = "OummaOfficeBranch(Area, Branch)"
+	replace_with = "EqualTo_string(Area.MakeScope.GetVariable('oumma_caliphal_office_career').GetFlagKey, Branch)"
+}
+
+macro = {
+	definition = "OummaIsMinistry(Area)"
+	replace_with = "EqualTo_string(Area.MakeScope.GetVariable('oumma_caliphal_territory').GetLandedTitle.GetKey, 'h_dar_al_islam')"
+}

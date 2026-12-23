@@ -89,13 +89,37 @@ def window_title():
         "\t\t\t\t}\n"
     )
     t = put(t, anchor, anchor + f"\n\t\t\t\t{MARK}\n\t\t\t\toumma_dar_charges = {{}}\n")
-    # La liste des fiefs de droit cède la place des charges quand la fenêtre est pleine.
-    t = put(t, "minimumsize = { 0 250 }", "minimumsize = { 0 200 }")
+    shared = (
+        "\t\t\t\t\t\thbox_title_shared_buttons = {\n"
+        "\t\t\t\t\t\t\tdatacontext = \"[TitleViewWindow.GetTitle]\"\n"
+        "\t\t\t\t\t\t\tdatacontext = \"[Title.GetHolder]\"\n"
+        "\t\t\t\t\t\t}\n"
+    )
+    t = put(t, shared, shared + f"\n\t\t\t\t\t\t{MARK}\n\t\t\t\t\t\toumma_dar_title_actions = {{}}\n")
+    history = '\t\t\t\t\t\t\t\ttext = "TITLE_HISTORY"\n\t\t\t\t\t\t\t\tmax_width = 90\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n'
+    t = put(t, history, history + f"\n\t\t\t\t\t\t{MARK}\n\t\t\t\t\t\toumma_dar_history_link = {{\n\t\t\t\t\t\t\tparentanchor = right\n\t\t\t\t\t\t}}\n")
+    lieges = "\t\t\t\t\t\t\t\t\t\tusing = tooltip_se\n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n"
+    t = put(t, lieges, lieges + f"\n\t\t\t\t\t\t{MARK}\n\t\t\t\t\t\toumma_dar_ministry_link = {{}}\n")
+    hide = "\t\ton_start = \"[GetVariableSystem.Clear( 'hide_bottom_left_HUD' )]\"\n"
+    t = put(
+        t,
+        hide,
+        hide
+        + f"\t\t{MARK}\n"
+        + "".join(
+            f"\t\ton_start = \"[GetVariableSystem.Clear('oumma_dar_{v}')]\"\n"
+            for v in ("candidates_command", "candidates_justice", "close_command", "close_justice", "history_area")
+        ),
+    )
+    main = "\t#################### TITLE VIEW ######################\n\t######################################################\n"
+    t = put(t, main, main + f"\t{MARK}\n\toumma_dar_side_window = {{}}\n\n")
     write("gui/window_title.gui", t)
 
 
 CHARGES = """# Généré par tools/gen/v09/gen_dar_map_mode.py. Ne pas modifier à la main.
-# Charges du Dar dans la fenêtre du titre, sous le titulaire actuel et avec la même présentation.
+# Charges du Dar dans la fenêtre vanilla du titre. Chaque charge est un vrai titre : son blason ouvre
+# la même fenêtre, avec son titulaire et sa succession. Les actions rejoignent la rangée d'icônes
+# vanilla, les listes s'ouvrent à droite comme les prétendants.
 types OummaDarCharges
 {
 	type oumma_dar_charges = vbox {
@@ -103,47 +127,41 @@ types OummaDarCharges
 		layoutpolicy_horizontal = expanding
 		ignoreinvisible = yes
 
-		vbox = {
+		hbox = {
 			visible = "[OummaMapCivilArea(Title)]"
 			layoutpolicy_horizontal = expanding
 			ignoreinvisible = yes
 			margin = { 10 0 }
-			spacing = 4
+			spacing = 10
 
-			hbox = {
-				visible = "[Not(OummaChargePanelOpen(Title))]"
-				layoutpolicy_horizontal = expanding
-				ignoreinvisible = yes
-				spacing = 10
+			oumma_dar_charge_command = {}
+			oumma_dar_charge_justice = {}
+			expand = {}
+		}
 
-				oumma_dar_charge_command = {}
-				oumma_dar_charge_justice = {}
-				expand = {}
-			}
+		hbox = {
+			visible = "[OummaIsOffice(Title)]"
+			ignoreinvisible = yes
+			margin = { 10 5 }
 
-			oumma_dar_charge_command_panel = {}
-			oumma_dar_charge_justice_panel = {}
-			oumma_map_history = {}
-
-			# Un comté n'a pas de charge propre, donc pas d'icône d'historique au-dessus.
-			button_standard = {
-				size = { 215 30 }
-				visible = "[Or(OummaMapHistoryOpen(Title), Not(OummaChargeGui('command', '_jurisdiction').IsShown(OummaMapRead(Title))))]"
-				text = "oumma_history_open"
-				down = "[OummaMapHistoryOpen(Title)]"
-				onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', 'civil')]"
-				onclick = "[GetVariableSystem.Set('oumma_dar_history_area', Select_CString(OummaMapHistoryOpen(Title), '', Title.GetKey))]"
-				using = OummaCloseChargePanels
-			}
+			oumma_dar_ministry_command = {}
+			oumma_dar_ministry_justice = {}
 		}
 	}
 
-	# Fond des portraits de la fenêtre vanilla (vbox_title_current_holder).
+	# Blason du ministère, à la suite des supérieurs de droit vanilla.
+	type oumma_dar_ministry_link = hbox {
+		visible = "[OummaIsOffice(Title)]"
+		ignoreinvisible = yes
+
+		oumma_dar_ministry_link_command = {}
+		oumma_dar_ministry_link_justice = {}
+	}
+
+	# Même fond et même cadrage que le titulaire actuel (vbox_title_current_holder).
 	type oumma_dar_charge_column = vbox {
-		layoutpolicy_vertical = expanding
 		ignoreinvisible = yes
 		minimumsize = { 285 -1 }
-		spacing = 4
 
 		background = {
 			texture = "gfx/interface/component_masks/patterns/mask_pattern_06.dds"
@@ -167,57 +185,142 @@ types OummaDarCharges
 		}
 	}
 
-	# Même cadrage que le titulaire actuel.
-	type oumma_dar_charge_portrait = vbox {
-		widget = {
-			size = { 165 150 }
-			allow_outside = no
+	type oumma_dar_charge_portrait = widget {
+		size = { 165 185 }
+		allow_outside = no
 
-			portrait_torso = {
-				blockoverride "portrait_button_size" {
-					size = { 300 280 }
-				}
+		portrait_torso = {
+			blockoverride "portrait_button_size" {
+				size = { 300 280 }
+			}
 
-				blockoverride "portrait_mask" {
-					mask = "gfx/portraits/portrait_mask_body.dds"
-				}
+			blockoverride "portrait_mask" {
+				mask = "gfx/portraits/portrait_mask_body.dds"
+			}
 
-				blockoverride "portrait_texture" {
-					portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_character_view_main', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
-				}
+			blockoverride "portrait_texture" {
+				portrait_texture = "[Character.GetPortrait('environment_torso', 'camera_character_view_main', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+			}
 
-				blockoverride "portrait_status_icons" {
-					portrait_status_icons = {
-						parentanchor = bottom|right
-						position = { -15 -5 }
-						scale = 0.85
+			blockoverride "portrait_status_icons" {
+				portrait_status_icons = {
+					parentanchor = bottom|right
+					position = { -15 -5 }
+					scale = 0.85
 
-						background = {
-							using = Background_Area_Dark
-							margin = { 2 3 }
-							alpha = 0.8
-						}
+					background = {
+						using = Background_Area_Dark
+						margin = { 2 3 }
+						alpha = 0.8
 					}
 				}
 			}
 		}
+	}
 
-		# Le nom complet répète le titre de la charge.
-		text_single = {
-			text = "[Character.GetFirstNameNoTooltip]"
-			max_width = 165
+	# Rangée d'actions du titre, à côté de Détruire ou Usurper.
+	type oumma_dar_title_actions = hbox {
+		datacontext = "[TitleViewWindow.GetTitle]"
+		ignoreinvisible = yes
+		visible = "[And(Not(IsObserver), GetPlayer.IsValid)]"
+
+		hbox = {
+			visible = "[OummaIsOffice(Title)]"
+			ignoreinvisible = yes
+
+			oumma_dar_office_command_actions = {}
+			oumma_dar_office_justice_actions = {}
+		}
+
+		hbox = {
+			visible = "[And(Title.HasHolder, Not(OummaIsOffice(Title)))]"
+			ignoreinvisible = yes
+			spacing = 3
+
+			oumma_dar_area_command_actions = {}
+			oumma_dar_area_justice_actions = {}
 		}
 	}
 
-	type oumma_dar_charge_action = button_round {
-		size = { 40 40 }
+	# Sous « Historique du titre ».
+	type oumma_dar_history_link = widget {
+		size = { 120 24 }
+		datacontext = "[TitleViewWindow.GetTitle]"
 
-		button_icon = {
-			parentanchor = center
-			size = { 25 25 }
+		button_sidepanel_right = {
+			visible = "[And3(Title.HasHolder, Not(OummaIsOffice(Title)), OummaMapCivilArea(Title))]"
+			parentanchor = right
+			tooltip = "oumma_history_open"
+			using = OummaCloseChargePanels
+			onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', 'civil')]"
+			onclick = "[GetVariableSystem.Set('oumma_dar_history_area', Title.GetKey)]"
+
+			blockoverride "button_text" {
+				text = "oumma_history_open"
+				max_width = 90
+			}
+		}
+	}
+
+	# Fenêtre latérale, à la place et à la taille de celle de l'historique vanilla.
+	type oumma_dar_side_window = widget {
+		position = { 630 80 }
+		size = { 580 90% }
+		datacontext = "[TitleViewWindow.GetTitle]"
+		alwaystransparent = yes
+
+		oumma_dar_side_panel = {}
+
+		widget = {
+			size = { 100% 100% }
+			visible = "[OummaIsOffice(Title)]"
 			alwaystransparent = yes
 
-			block "charge_icon" {}
+			widget = {
+				size = { 100% 100% }
+				datacontext = "[Title.MakeScope.GetVariable('oumma_caliphal_territory')]"
+				alwaystransparent = yes
+
+				widget = {
+					size = { 100% 100% }
+					datacontext = "[Scope.Title]"
+					alwaystransparent = yes
+
+					oumma_dar_side_panel = {}
+				}
+			}
+		}
+	}
+
+	type oumma_dar_side_panel = widget {
+		size = { 100% 100% }
+		visible = "[OummaChargePanelOpen(Title)]"
+
+		using = Window_Decoration
+		using = Window_Background
+
+		vbox = {
+			using = Window_Margins
+			ignoreinvisible = yes
+			spacing = 10
+
+			header_pattern = {
+				layoutpolicy_horizontal = expanding
+
+				blockoverride "header_text" {
+					text = "[Title.GetNameNoTooltip]"
+				}
+
+				blockoverride "button_close" {
+					using = OummaCloseChargePanels
+				}
+			}
+
+			oumma_dar_charge_command_panel = {}
+			oumma_dar_charge_justice_panel = {}
+			oumma_map_history = {}
+
+			expand = {}
 		}
 	}
 
@@ -229,80 +332,167 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 
 		text_label_center = {
 			layoutpolicy_horizontal = expanding
-			text = "oumma_map_@B@"
+			text = "[SelectLocalization(EqualTo_string(Title.GetKey, 'h_dar_al_islam'), 'oumma_caliphal_@B@_ministry_title_name', 'oumma_map_@B@')]"
 			max_width = 250
 		}
 
-		hbox = {
-			ignoreinvisible = yes
-			spacing = 8
+		widget = {
+			size = { 285 185 }
+			datacontext = "[OummaMapOfficeScope(Title, 'oumma_caliphal_@B@_title')]"
+
+			text_single = {
+				visible = "[Not(OummaChargeHeld(Title, '@B@'))]"
+				parentanchor = left|vcenter
+				position = { 50 0 }
+				text = "[SelectLocalization(OummaChargeOpen(Title, '@B@'), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
+				default_format = "#weak"
+			}
 
 			widget = {
-				size = { 165 175 }
-				visible = "[OummaChargeHeld(Title, '@B@')]"
-				datacontext = "[OummaMapOfficeScope(Title, 'oumma_caliphal_@B@_title')]"
+				size = { 100% 100% }
+				visible = "[Scope.IsSet]"
 
 				widget = {
 					size = { 100% 100% }
 					datacontext = "[Scope.Title]"
 
 					oumma_dar_charge_portrait = {
+						visible = "[Title.HasHolder]"
 						datacontext = "[Title.GetHolder]"
 					}
-				}
-			}
 
-			widget = {
-				size = { 165 175 }
-				visible = "[Not(OummaChargeHeld(Title, '@B@'))]"
-
-				text_single = {
-					parentanchor = center
-					text = "[SelectLocalization(OummaChargeOpen(Title, '@B@'), 'oumma_map_vacant_short', 'oumma_map_closed_short')]"
-					default_format = "#weak"
-				}
-			}
-
-			vbox = {
-				ignoreinvisible = yes
-				spacing = 6
-
-				oumma_dar_charge_action = {
-					visible = "[And3(Not(IsObserver), GetPlayer.IsValid, Not(OummaChargeOpen(Title, '@B@')))]"
-					enabled = "[OummaChargeGui('@B@', '_open').IsValid(OummaMapPlayer(Title))]"
-					tooltip = "[SelectLocalization(OummaChargeManaged(Title, '@B@'), 'oumma_map_open', 'oumma_map_no_authority')]"
-					onclick = "[OummaChargeGui('@B@', '_open').Execute(OummaMapPlayer(Title))]"
-					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/plus.dds" }
-				}
-				oumma_dar_charge_action = {
-					visible = "[And3(Not(IsObserver), GetPlayer.IsValid, OummaChargeOpen(Title, '@B@'))]"
-					enabled = "[OummaChargeGui('@B@', '_candidates').IsValid(OummaMapPlayer(Title))]"
-					tooltip = "[SelectLocalization(OummaChargeManaged(Title, '@B@'), Select_CString(OummaChargeHeld(Title, '@B@'), 'oumma_map_replace', 'oumma_map_nominate'), 'oumma_map_no_authority')]"
-					onclick = "[OummaChargeGui('@B@', '_candidates').Execute(OummaMapPlayer(Title))]"
-					using = OummaCloseChargePanels
-					onclick = "[GetVariableSystem.Set('oumma_dar_candidates_@B@', Title.GetKey)]"
-					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/add_character.dds" }
-				}
-				oumma_dar_charge_action = {
-					visible = "[And3(Not(IsObserver), GetPlayer.IsValid, OummaChargeOpen(Title, '@B@'))]"
-					enabled = "[OummaChargeGui('@B@', '_close').IsValid(OummaMapPlayer(Title))]"
-					tooltip = "[SelectLocalization(OummaChargeManaged(Title, '@B@'), 'oumma_map_close_seat', 'oumma_map_no_authority')]"
-					using = OummaCloseChargePanels
-					onclick = "[GetVariableSystem.Set('oumma_dar_close_@B@', Title.GetKey)]"
-					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/cancel.dds" }
-				}
-				oumma_dar_charge_action = {
-					tooltip = "oumma_history_open"
-					onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', '@B@')]"
-					onclick = "[GetVariableSystem.Set('oumma_dar_history_area', Title.GetKey)]"
-					using = OummaCloseChargePanels
-					blockoverride "charge_icon" { texture = "gfx/interface/icons/flat_icons/history.dds" }
+					coa_title_medium_crown = {
+						parentanchor = right|vcenter
+						position = { -20 0 }
+					}
 				}
 			}
 		}
 	}
 
-	# Candidats ou confirmation de fermeture, à la place des portraits.
+	type oumma_dar_ministry_link_@B@ = widget {
+		size = { 40 50 }
+		visible = "[And(OummaOfficeBranch(Title, '@B@'), Not(OummaIsMinistry(Title)))]"
+		datacontext = "[OummaMapOfficeScope(OummaMapCrown, 'oumma_caliphal_@B@_title')]"
+
+		widget = {
+			size = { 100% 100% }
+			visible = "[Scope.IsSet]"
+
+			coa_title_tiny_crown = {
+				datacontext = "[Scope.Title]"
+				parentanchor = center
+				using = tooltip_se
+			}
+		}
+	}
+
+	# Sièges sans supérieur de droit : l'empire, ou un ressort dont les échelons supérieurs sont fermés.
+	type oumma_dar_ministry_@B@ = vbox {
+		visible = "[And(OummaOfficeBranch(Title, '@B@'), OummaIsMinistry(Title))]"
+		ignoreinvisible = yes
+
+		text_label_center = {
+			text = "oumma_ministry_seats"
+			max_width = 500
+		}
+
+		flowcontainer = {
+			ignoreinvisible = yes
+			spacing = 5
+			datamodel = "[OummaMapCrown.MakeScope.GetList('oumma_caliphal_constituted_offices')]"
+
+			item = {
+				flowcontainer = {
+					datacontext = "[Scope.Title]"
+					ignoreinvisible = yes
+
+					widget = {
+						size = { 50 60 }
+						visible = "[And3(OummaOfficeBranch(Title, '@B@'), Not(OummaIsMinistry(Title)), Not(Title.GetDeJureLiege.IsValid))]"
+
+						coa_title_small_crown = {
+							parentanchor = center
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Fenêtre du ressort : ouvrir la charge, ou pourvoir une vacance.
+	type oumma_dar_area_@B@_actions = hbox {
+		visible = "[OummaChargeGui('@B@', '_jurisdiction').IsShown(OummaMapRead(Title))]"
+		ignoreinvisible = yes
+		spacing = 3
+
+		button_round = {
+			visible = "[OummaChargeGui('@B@', '_open').IsValid(OummaMapPlayer(Title))]"
+			onclick = "[OummaChargeGui('@B@', '_open').Execute(OummaMapPlayer(Title))]"
+			tooltip = "oumma_map_open_@B@"
+
+			button_plus = {
+				parentanchor = center
+				alwaystransparent = yes
+			}
+		}
+
+		button_round = {
+			visible = "[And(Not(OummaChargeHeld(Title, '@B@')), OummaChargeGui('@B@', '_candidates').IsValid(OummaMapPlayer(Title)))]"
+			using = OummaCloseChargePanels
+			onclick = "[OummaChargeGui('@B@', '_candidates').Execute(OummaMapPlayer(Title))]"
+			onclick = "[GetVariableSystem.Set('oumma_dar_candidates_@B@', Title.GetKey)]"
+			tooltip = "oumma_map_nominate_@B@"
+
+			button_add_character = {
+				parentanchor = center
+				alwaystransparent = yes
+			}
+		}
+	}
+
+	# Fenêtre de la charge : remplacer son titulaire ou la fermer.
+	type oumma_dar_office_@B@_actions = widget {
+		size = { 90 45 }
+		visible = "[OummaOfficeBranch(Title, '@B@')]"
+
+		widget = {
+			size = { 100% 100% }
+			datacontext = "[Title.MakeScope.GetVariable('oumma_caliphal_territory')]"
+
+			hbox = {
+				datacontext = "[Scope.Title]"
+				ignoreinvisible = yes
+				spacing = 3
+
+				button_round = {
+					visible = "[OummaChargeGui('@B@', '_candidates').IsValid(OummaMapPlayer(Title))]"
+					using = OummaCloseChargePanels
+					onclick = "[OummaChargeGui('@B@', '_candidates').Execute(OummaMapPlayer(Title))]"
+					onclick = "[GetVariableSystem.Set('oumma_dar_candidates_@B@', Title.GetKey)]"
+					tooltip = "[SelectLocalization(OummaChargeHeld(Title, '@B@'), 'oumma_map_replace', 'oumma_map_nominate')]"
+
+					button_add_character = {
+						parentanchor = center
+						alwaystransparent = yes
+					}
+				}
+
+				button_round = {
+					visible = "[OummaChargeGui('@B@', '_close').IsValid(OummaMapPlayer(Title))]"
+					using = OummaCloseChargePanels
+					onclick = "[GetVariableSystem.Set('oumma_dar_close_@B@', Title.GetKey)]"
+					tooltip = "oumma_map_close_seat"
+
+					button_destroy_title = {
+						parentanchor = center
+						alwaystransparent = yes
+					}
+				}
+			}
+		}
+	}
+
 	type oumma_dar_charge_@B@_panel = vbox {
 		layoutpolicy_horizontal = expanding
 		ignoreinvisible = yes
@@ -318,15 +508,15 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 		vbox = {
 			visible = "[GetVariableSystem.HasValue('oumma_dar_close_@B@', Title.GetKey)]"
 			layoutpolicy_horizontal = expanding
-			spacing = 5
+			spacing = 10
 
 			text_multi = {
-				max_width = 540
+				max_width = 480
 				autoresize = yes
 				text = "oumma_map_close_confirmation"
 			}
 			button_standard = {
-				size = { 215 30 }
+				size = { 215 33 }
 				text = "oumma_map_confirm"
 				enabled = "[OummaChargeGui('@B@', '_close').IsValid(OummaMapPlayer(Title))]"
 				onclick = "[OummaChargeGui('@B@', '_close').Execute(OummaMapPlayer(Title))]"
@@ -340,7 +530,7 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 			ignoreinvisible = yes
 
 			text_multi = {
-				max_width = 540
+				max_width = 480
 				autoresize = yes
 				visible = "[Not(OummaChargeGui('@B@', '_candidates').IsShown(OummaMapPlayer(Title)))]"
 				text = "oumma_map_no_candidates"
@@ -348,21 +538,20 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 			scrollbox = {
 				visible = "[OummaChargeGui('@B@', '_candidates').IsShown(OummaMapPlayer(Title))]"
 				layoutpolicy_horizontal = expanding
-				minimumsize = { 0 165 }
-				maximumsize = { -1 165 }
+				minimumsize = { 0 600 }
 
 				blockoverride "scrollbox_content" {
 					vbox = {
 						layoutpolicy_horizontal = expanding
 						ignoreinvisible = yes
-						spacing = 2
+						spacing = 3
 						datamodel = "[GetPlayer.MakeScope.GetList('oumma_caliphal_map_candidates')]"
 
 						item = {
 							button_standard = {
 								datacontext = "[Scope.Char]"
 								layoutpolicy_horizontal = expanding
-								minimumsize = { -1 96 }
+								minimumsize = { 480 100 }
 								visible = "[Character.IsValid]"
 								enabled = "[OummaChargeGui('@B@', '_nominate').IsValid(OummaMapCandidate(Title, Character))]"
 								tooltip = "oumma_map_appoint_this"
@@ -386,12 +575,6 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 					}
 				}
 			}
-		}
-
-		button_standard = {
-			size = { 215 30 }
-			text = "oumma_map_cancel"
-			using = OummaCloseChargePanels
 		}
 	}
 

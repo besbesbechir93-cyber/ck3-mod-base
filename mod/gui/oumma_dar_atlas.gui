@@ -13,6 +13,7 @@ template OummaCloseChargePanels {
 	onclick = "[GetVariableSystem.Clear('oumma_dar_candidates_justice')]"
 	onclick = "[GetVariableSystem.Clear('oumma_dar_close_command')]"
 	onclick = "[GetVariableSystem.Clear('oumma_dar_close_justice')]"
+	onclick = "[GetVariableSystem.Clear('oumma_dar_history_area')]"
 }
 
 template OummaDarMapModeStrip {
@@ -264,7 +265,7 @@ types OummaDarAtlas
 		}
 
 		text_multi = {
-			max_width = 540
+			max_width = 480
 			visible = "[Not(OummaMapHistoryField(Title, '1', 'year').IsSet)]"
 			autoresize = yes
 			layoutpolicy_horizontal = expanding
@@ -274,8 +275,7 @@ types OummaDarAtlas
 		scrollbox = {
 			visible = "[OummaMapHistoryField(Title, '1', 'year').IsSet]"
 			layoutpolicy_horizontal = expanding
-			minimumsize = { 0 165 }
-			maximumsize = { -1 165 }
+			minimumsize = { 0 600 }
 			blockoverride "scrollbox_content" {
 				vbox = {
 					layoutpolicy_horizontal = expanding
@@ -297,7 +297,7 @@ types OummaDarAtlas
 	}
 
 	type oumma_map_history_branch = button_standard {
-		size = { 170 30 }
+		size = { 160 30 }
 		text = "[Localize(Concatenate('oumma_map_', PdxGuiWidget.GetName))]"
 		down = "[GetVariableSystem.HasValue('oumma_dar_history_branch', PdxGuiWidget.GetName)]"
 		onclick = "[GetVariableSystem.Set('oumma_dar_history_branch', PdxGuiWidget.GetName)]"
@@ -314,13 +314,13 @@ types OummaDarAtlas
 		}
 
 		text_multi = {
-			max_width = 510
+			max_width = 450
 			layoutpolicy_horizontal = expanding
 			autoresize = yes
 			text = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'day').GetValue|0]/[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'month').GetValue|0]/[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'year').GetValue|0]  ·  [Localize(OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'kind').GetFlagKey)]"
 		}
 		text_multi = {
-			max_width = 510
+			max_width = 450
 			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'authority').GetCharacter]"
 			visible = "[Character.IsValid]"
 			layoutpolicy_horizontal = expanding
@@ -328,7 +328,7 @@ types OummaDarAtlas
 			text = "oumma_history_named_authority"
 		}
 		text_multi = {
-			max_width = 510
+			max_width = 450
 			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'authority')]"
 			visible = "[Not(Scope.GetCharacter.IsValid)]"
 			layoutpolicy_horizontal = expanding
@@ -336,7 +336,7 @@ types OummaDarAtlas
 			text = "[Localize(Select_CString(EqualTo_string(Scope.GetFlagKey, ''), 'oumma_history_authority_unknown', Scope.GetFlagKey))]"
 		}
 		text_multi = {
-			max_width = 510
+			max_width = 450
 			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'outgoing').GetCharacter]"
 			visible = "[Character.IsValid]"
 			layoutpolicy_horizontal = expanding
@@ -344,7 +344,7 @@ types OummaDarAtlas
 			text = "oumma_history_outgoing"
 		}
 		text_multi = {
-			max_width = 510
+			max_width = 450
 			datacontext = "[OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'incoming').GetCharacter]"
 			visible = "[Character.IsValid]"
 			layoutpolicy_horizontal = expanding
@@ -352,7 +352,7 @@ types OummaDarAtlas
 			text = "oumma_history_incoming"
 		}
 		text_multi = {
-			max_width = 510
+			max_width = 450
 			layoutpolicy_horizontal = expanding
 			autoresize = yes
 			text = "[Concatenate(Localize('oumma_history_reason_label'), Localize(Concatenate('oumma_history_reason_', OummaMapHistoryField(Title, PdxGuiWidget.AccessParent.GetName, 'reason').GetFlagKey)))]"

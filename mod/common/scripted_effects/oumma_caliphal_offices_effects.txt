@@ -110,13 +110,62 @@ oumma_caliphal_make_office_title_effect = {
 	title:h_dar_al_islam = {
 		add_to_variable_list = { name = oumma_caliphal_constituted_offices target = scope:new_title }
 	}
+	oumma_caliphal_link_office_titles_effect = { OFFICE = $OFFICE$ }
 }
 
+# Offices have their own de jure ladder, beside the civil one: a ducal seat answers
+# to the seat of its kingdom, or of its empire while the kingdom has none.
+# The ministry is an empire title too (a hegemony title could not serve the hegemon),
+# so it cannot be a de jure liege of the imperial seats: the title window links them.
+oumma_caliphal_link_office_titles_effect = {
+	title:h_dar_al_islam = {
+		every_in_list = {
+			variable = oumma_caliphal_constituted_offices
+			limit = { var:oumma_caliphal_office_career = flag:$OFFICE$ }
+			save_temporary_scope_as = oumma_office_to_link
+			var:oumma_caliphal_territory.de_jure_liege ?= {
+				if = {
+					limit = { exists = var:oumma_caliphal_$OFFICE$_title }
+					oumma_caliphal_link_office_to_effect = { LIEGE = var:oumma_caliphal_$OFFICE$_title }
+				}
+				else_if = {
+					limit = { exists = de_jure_liege.var:oumma_caliphal_$OFFICE$_title }
+					oumma_caliphal_link_office_to_effect = { LIEGE = de_jure_liege.var:oumma_caliphal_$OFFICE$_title }
+				}
+			}
+		}
+	}
+}
+
+oumma_caliphal_link_office_to_effect = {
+	$LIEGE$ = {
+		if = {
+			limit = {
+				tier > scope:oumma_office_to_link.tier
+				NOT = { scope:oumma_office_to_link.de_jure_liege ?= { this = prev } }
+			}
+			save_temporary_scope_as = oumma_office_liege
+			scope:oumma_office_to_link = { set_de_jure_liege_title = scope:oumma_office_liege }
+		}
+	}
+}
+
+# The seat of the Dar itself is the ministry of its branch.
 oumma_caliphal_create_office_at_rank_effect = {
-	create_dynamic_title = {
-		tier = $TIER$
-		name = oumma_caliphal_$OFFICE$_native_title_name
-		adj = oumma_caliphal_$OFFICE$_native_title_adj
+	if = {
+		limit = { scope:oumma_office_area = title:h_dar_al_islam }
+		create_dynamic_title = {
+			tier = $TIER$
+			name = oumma_caliphal_$OFFICE$_ministry_title_name
+			adj = oumma_caliphal_$OFFICE$_ministry_title_adj
+		}
+	}
+	else = {
+		create_dynamic_title = {
+			tier = $TIER$
+			name = oumma_caliphal_$OFFICE$_native_title_name
+			adj = oumma_caliphal_$OFFICE$_native_title_adj
+		}
 	}
 }
 
