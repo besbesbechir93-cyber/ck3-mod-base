@@ -270,3 +270,35 @@ oumma_caliphal_map_justice_nominate = {
 		}
 	}
 }
+
+# Ministry window: imperial seats share the rank of the ministry and need their own row.
+
+oumma_caliphal_map_command_has_imperial_seats = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		title:h_dar_al_islam = {
+			any_in_list = {
+				variable = oumma_caliphal_constituted_offices
+				tier = tier_empire
+				var:oumma_caliphal_office_career = flag:command
+				var:oumma_caliphal_territory != title:h_dar_al_islam
+			}
+		}
+	}
+}
+
+oumma_caliphal_map_justice_has_imperial_seats = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		title:h_dar_al_islam = {
+			any_in_list = {
+				variable = oumma_caliphal_constituted_offices
+				tier = tier_empire
+				var:oumma_caliphal_office_career = flag:justice
+				var:oumma_caliphal_territory != title:h_dar_al_islam
+			}
+		}
+	}
+}

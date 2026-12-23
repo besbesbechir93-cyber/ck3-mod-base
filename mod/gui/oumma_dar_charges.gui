@@ -278,7 +278,7 @@ types OummaDarCharges
 	# Sièges impériaux : même rang que le ministère, donc sans supérieur de droit possible.
 	# Cadre à largeur fixe : la rangée ne doit jamais élargir la fenêtre.
 	type oumma_dar_ministry_command = vbox {
-		visible = "[And(OummaOfficeBranch(Title, 'command'), OummaIsMinistry(Title))]"
+		visible = "[And3(OummaOfficeBranch(Title, 'command'), OummaIsMinistry(Title), OummaChargeGui('command', '_has_imperial_seats').IsShown(OummaMapRead(Title)))]"
 		ignoreinvisible = yes
 
 		text_label_center = {
@@ -543,7 +543,7 @@ types OummaDarCharges
 	# Sièges impériaux : même rang que le ministère, donc sans supérieur de droit possible.
 	# Cadre à largeur fixe : la rangée ne doit jamais élargir la fenêtre.
 	type oumma_dar_ministry_justice = vbox {
-		visible = "[And(OummaOfficeBranch(Title, 'justice'), OummaIsMinistry(Title))]"
+		visible = "[And3(OummaOfficeBranch(Title, 'justice'), OummaIsMinistry(Title), OummaChargeGui('justice', '_has_imperial_seats').IsShown(OummaMapRead(Title)))]"
 		ignoreinvisible = yes
 
 		text_label_center = {

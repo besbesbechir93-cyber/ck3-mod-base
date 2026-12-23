@@ -401,7 +401,7 @@ BRANCH = """	type oumma_dar_charge_@B@ = oumma_dar_charge_column {
 	# Sièges impériaux : même rang que le ministère, donc sans supérieur de droit possible.
 	# Cadre à largeur fixe : la rangée ne doit jamais élargir la fenêtre.
 	type oumma_dar_ministry_@B@ = vbox {
-		visible = "[And(OummaOfficeBranch(Title, '@B@'), OummaIsMinistry(Title))]"
+		visible = "[And3(OummaOfficeBranch(Title, '@B@'), OummaIsMinistry(Title), OummaChargeGui('@B@', '_has_imperial_seats').IsShown(OummaMapRead(Title)))]"
 		ignoreinvisible = yes
 
 		text_label_center = {
