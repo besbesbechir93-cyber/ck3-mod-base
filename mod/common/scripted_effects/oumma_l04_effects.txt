@@ -306,6 +306,10 @@ oumma_l04_front_civ_catalysts_effect = {
 		trigger_sub_region_catalyst = oumma_catalyst_l04_civ_crisis
 	}
 	else_if = {
+		limit = { oumma_l04_state_is_trigger = { N = 3 } }
+		trigger_sub_region_catalyst = oumma_catalyst_l04_civ_decline
+	}
+	else_if = {
 		limit = {
 			OR = {
 				oumma_l04_state_is_trigger = { N = 5 }

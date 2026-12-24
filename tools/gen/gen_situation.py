@@ -22,6 +22,7 @@ CAT = {
     "oumma_catalyst_l03_order_sultanal": {"sultans": 35},
     "oumma_catalyst_l03_order_emiral": {"fragmentation": 25},
     "oumma_catalyst_l04_civ_crisis": {"crisis": 35},
+    "oumma_catalyst_l04_civ_decline": {"crisis": 30},
     "oumma_catalyst_l04_civ_reconstruction": {"renewal": 35},
     "oumma_catalyst_l04_civ_flourish": {"coexistence": 35},
     "oumma_catalyst_infidel_pressure": {"sultans": 25, "crisis": 10},
@@ -39,20 +40,20 @@ CAT = {
     "oumma_catalyst_caliph_strong": {"caliphate": 10, "coexistence": 5},
     "oumma_catalyst_caliph_weak": {"fragmentation": 15, "sultans": 10},
     "oumma_catalyst_caliph_died": {"fragmentation": 10},
-    "oumma_catalyst_dar_al_islam_founded": {"caliphate": 300},
-    "oumma_catalyst_hegemon_lost": {"crisis": 180},
+    "oumma_catalyst_dar_al_islam_founded": {"caliphate": 600},
+    "oumma_catalyst_hegemon_lost": {"crisis": 360},
     "oumma_catalyst_waqf_founded": {"coexistence": 8, "renewal": 8},
     "oumma_catalyst_scholar_patronage": {"renewal": 10, "coexistence": 5},
     "oumma_catalyst_dhimmi_unrest": {"crisis": 5, "sultans": 5},
     "oumma_catalyst_dhimmi_charter": {"coexistence": 15},
-    "oumma_catalyst_steppe_invasion": {"crisis": 30, "sultans": 10},
+    "oumma_catalyst_steppe_invasion": {"crisis": 60, "sultans": 10},
     "oumma_catalyst_mamluk_revolt": {"fragmentation": 15, "sultans": 15},
     "oumma_catalyst_hajj_caravan": {"renewal": 8, "caliphate": 5},
     "oumma_catalyst_trade_flourish": {"coexistence": 10, "caliphate": 5},
     "oumma_catalyst_front_aided": {"renewal": 15, "caliphate": 5},
     "oumma_catalyst_arbitration": {"coexistence": 10, "renewal": 10},
 }
-TAKEOVER = 300
+TAKEOVER = 600
 MAX_DAYS = {"caliphate": 14600, "coexistence": 12775, "fragmentation": 10950,
             "sultans": 10950, "crisis": 5475, "renewal": 9125}
 ICON = {  # icônes peintes des luttes ibérique et perse (jeu de base), une par phase
