@@ -187,6 +187,54 @@ oumma_l02_yearly_effect = {
 		scope:oumma_l02_hegemon = { add_prestige = oumma_l02_member_prestige_value }
 	}
 	title:h_dar_al_islam.holder ?= { oumma_dar_yearly_stakes_effect = yes }
+	title:h_dar_al_islam.holder ?= {
+		if = {
+			limit = {
+				is_ai = yes
+				oumma_is_muslim_trigger = yes
+				oumma_l01_signing_trigger = yes
+				oumma_l02_member_count < oumma_l02_members_minimum
+			}
+			oumma_l02_ai_seek_members_effect = yes
+		}
+	}
+}
+
+# Portée : hégémon IA qui manque de membres. Un hégémon calife est seul dans
+# son groupe de la situation : ses cibles natives se limitent à ses voisins.
+# Chacun répond librement.
+oumma_l02_ai_seek_members_effect = {
+	save_scope_as = oumma_l02_inviter
+	every_independent_ruler = {
+		limit = {
+			this != scope:oumma_l02_inviter
+			oumma_l01_sovereign_trigger = yes
+			oumma_l01_signing_trigger = yes
+			primary_title = {
+				oumma_l02_member_active_trigger = no
+				oumma_l01_project_active_trigger = no
+			}
+			in_diplomatic_range = scope:oumma_l02_inviter
+			NOT = { is_at_war_with = scope:oumma_l02_inviter }
+		}
+		save_scope_as = oumma_l02_invited_ruler
+		if = {
+			limit = {
+				scope:oumma_l02_inviter = {
+					is_character_interaction_valid = {
+						recipient = scope:oumma_l02_invited_ruler
+						interaction = oumma_l02_invite_member_interaction
+					}
+				}
+			}
+			run_interaction = {
+				interaction = oumma_l02_invite_member_interaction
+				actor = scope:oumma_l02_inviter
+				recipient = scope:oumma_l02_invited_ruler
+				send_threshold = maybe
+			}
+		}
+	}
 }
 
 # Sortie volontaire d'un membre (racine : membre).
@@ -237,11 +285,21 @@ oumma_l02_ai_seek_coverage_effect = {
 					}
 				}
 				save_scope_as = oumma_l02_asked_ruler
-				run_interaction = {
-					interaction = oumma_l01_request_support_interaction
-					actor = scope:oumma_l02_founder
-					recipient = scope:oumma_l02_asked_ruler
-					send_threshold = maybe
+				if = {
+					limit = {
+						scope:oumma_l02_founder = {
+							is_character_interaction_valid = {
+								recipient = scope:oumma_l02_asked_ruler
+								interaction = oumma_l01_request_support_interaction
+							}
+						}
+					}
+					run_interaction = {
+						interaction = oumma_l01_request_support_interaction
+						actor = scope:oumma_l02_founder
+						recipient = scope:oumma_l02_asked_ruler
+						send_threshold = maybe
+					}
 				}
 			}
 		}
