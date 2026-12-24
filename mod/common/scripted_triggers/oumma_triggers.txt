@@ -26,13 +26,14 @@ oumma_cycle_in_phase_trigger = {
 }
 
 # Personnage qui vit le cycle (souverain musulman, ou capitale dans une région du cycle), dans la phase donnée.
+# La phase d'abord : c'est le test le moins cher, et l'IA lit cette condition des milliers de fois par jour.
 oumma_character_front_in_phase_trigger = {
+	oumma_cycle_in_phase_trigger = { PHASE = $PHASE$ }
 	exists = capital_county
 	OR = {
 		oumma_is_muslim_trigger = yes
 		oumma_character_in_awake_front_trigger = yes
 	}
-	oumma_cycle_in_phase_trigger = { PHASE = $PHASE$ }
 }
 
 # Région du cycle qui a besoin d'aide (scope : sous-région).
@@ -76,8 +77,8 @@ oumma_county_in_cycle_trigger = {
 
 # Même chose, dans la phase donnée.
 oumma_county_front_in_phase_trigger = {
-	oumma_county_in_cycle_trigger = yes
 	oumma_cycle_in_phase_trigger = { PHASE = $PHASE$ }
+	oumma_county_in_cycle_trigger = yes
 }
 
 # Souverain musulman qui peut utiliser les mécaniques du mod.
