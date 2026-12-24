@@ -11,13 +11,24 @@ oumma_ijaza_merit_effect = {
 	}
 }
 
-# Officer scope after a grant, and everyone in service once a year.
+# Officer scope after a grant, and everyone in service once a year. The engine
+# refuses the government to a few rulers: after a second attempt they are left
+# alone for five years, and the test log says who they are.
 oumma_caliphal_join_service_effect = {
 	if = {
 		limit = {
 			oumma_caliphal_in_service_trigger = yes
-			NOT = { has_government = oumma_caliphal_service_government }
+			NOR = {
+				has_government = oumma_caliphal_service_government
+				has_variable = oumma_caliphal_service_refused
+			}
 		}
+		if = {
+			limit = { has_variable = oumma_caliphal_service_tried }
+			set_variable = { name = oumma_caliphal_service_refused value = yes years = 5 }
+			oumma_caliphal_log_service_refused_effect = yes
+		}
+		else = { set_variable = { name = oumma_caliphal_service_tried value = yes years = 3 } }
 		change_government = oumma_caliphal_service_government
 		if = {
 			limit = {
@@ -72,5 +83,48 @@ oumma_caliphal_leave_service_effect = {
 			oumma_caliphal_in_service_trigger = no
 		}
 		change_government = administrative_government
+		remove_variable = oumma_caliphal_service_tried
+	}
+}
+
+# Character scope. Test log only.
+oumma_caliphal_log_service_refused_effect = {
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]|government=[THIS.Char.GetGovernment.GetNameNoTooltip]"
+		oumma_log_date_effect = yes
+		if = {
+			limit = { is_landed = no }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_landless"
+		}
+		else_if = {
+			limit = { capital_province ?= { has_holding_type = oumma_locality_holding } }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_seat_locality"
+		}
+		else_if = {
+			limit = { capital_province ?= { has_holding_type = castle_holding } }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_seat_castle"
+		}
+		else_if = {
+			limit = { capital_province ?= { has_holding_type = city_holding } }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_seat_city"
+		}
+		else_if = {
+			limit = { capital_province ?= { has_holding_type = church_holding } }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_seat_temple"
+		}
+		else = { error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_seat_other" }
+		if = {
+			limit = { oumma_caliphal_is_officer_trigger = yes }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_officer"
+		}
+		if = {
+			limit = { highest_held_title_tier <= tier_county }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_county_or_less"
+		}
+		if = {
+			limit = { NOT = { exists = dynasty } }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_lowborn"
+		}
 	}
 }
