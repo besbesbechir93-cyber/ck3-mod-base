@@ -1,6 +1,4 @@
-﻿oumma_l01_enabled_trigger = {
-	has_game_rule = oumma_l01_on
-}
+﻿# Accords politiques entre souverains (jeu normal depuis la 0.10).
 
 oumma_l01_sovereign_trigger = {
 	is_alive = yes
@@ -112,7 +110,6 @@ oumma_l01_support_active_trigger = {
 }
 
 oumma_l01_caliphal_offer_trigger = {
-	oumma_l01_enabled_trigger = yes
 	exists = $SEAT$
 	$SEAT$ = {
 		oumma_l01_caliphate_title_trigger = yes
@@ -156,7 +153,6 @@ oumma_l01_can_invest_trigger = {
 }
 
 oumma_l01_can_protect_trigger = {
-	oumma_l01_enabled_trigger = yes
 	exists = $SEAT$
 	$SEAT$ = {
 		oumma_l01_caliphate_title_trigger = yes
@@ -195,7 +191,6 @@ oumma_l01_can_renew_protection_trigger = {
 }
 
 oumma_l01_can_request_support_trigger = {
-	oumma_l01_enabled_trigger = yes
 	scope:actor != scope:recipient
 	scope:actor = {
 		oumma_l01_signing_trigger = yes
@@ -230,7 +225,6 @@ oumma_l01_matching_protection_trigger = {
 }
 
 oumma_l01_request_current_trigger = {
-	oumma_l01_enabled_trigger = yes
 	exists = scope:oumma_l01_owner
 	exists = scope:oumma_l01_partner
 	exists = scope:oumma_l01_owner_tenure
@@ -248,7 +242,6 @@ oumma_l01_request_current_trigger = {
 }
 
 oumma_l01_can_call_defender_trigger = {
-	oumma_l01_enabled_trigger = yes
 	exists = $SEAT$
 	$SEAT$ = {
 		oumma_l01_matching_protection_trigger = { CALIPH = scope:actor PROTECTOR = scope:recipient }
@@ -279,21 +272,17 @@ oumma_l01_call_current_trigger = {
 }
 
 oumma_l01_main_caliph_protector_exists_trigger = {
-	trigger_if = {
-		limit = { oumma_l01_enabled_trigger = yes }
-		exists = global_var:oumma_main_caliph
-		OR = {
-			title:d_sunni ?= {
-				oumma_l01_protection_active_trigger = yes
-				holder = global_var:oumma_main_caliph
-			}
-			title:d_shiite ?= {
-				oumma_l01_protection_active_trigger = yes
-				holder = global_var:oumma_main_caliph
-			}
+	exists = global_var:oumma_main_caliph
+	OR = {
+		title:d_sunni ?= {
+			oumma_l01_protection_active_trigger = yes
+			holder = global_var:oumma_main_caliph
+		}
+		title:d_shiite ?= {
+			oumma_l01_protection_active_trigger = yes
+			holder = global_var:oumma_main_caliph
 		}
 	}
-	trigger_else = { exists = global_var:oumma_v07_protector }
 }
 
 oumma_l01_is_protector_trigger = {
@@ -306,14 +295,11 @@ oumma_l01_is_protector_trigger = {
 }
 
 oumma_l01_khutba_protector_current_trigger = {
-	trigger_if = {
-		limit = { oumma_l01_enabled_trigger = yes }
-		exists = scope:oumma_khutba_mandate_revision
-		scope:oumma_khutba_mandate ?= {
-			oumma_l01_protection_active_trigger = yes
-			holder = scope:oumma_khutba_caliph
-			var:oumma_l01_protection_signer = scope:oumma_khutba_protector
-			var:oumma_l01_protection_revision = scope:oumma_khutba_mandate_revision
-		}
+	exists = scope:oumma_khutba_mandate_revision
+	scope:oumma_khutba_mandate ?= {
+		oumma_l01_protection_active_trigger = yes
+		holder = scope:oumma_khutba_caliph
+		var:oumma_l01_protection_signer = scope:oumma_khutba_protector
+		var:oumma_l01_protection_revision = scope:oumma_khutba_mandate_revision
 	}
 }

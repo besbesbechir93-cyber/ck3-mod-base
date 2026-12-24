@@ -1,10 +1,22 @@
-﻿# L03 — Ordre politique des fronts, lu depuis les accords réels L01/L02.
+﻿# L03 — Ordre politique, lu depuis les accords réels L01/L02.
 # Character scope : suzerain suprême d'un comté.
 
 # Autorité militaire déléguée : protecteur d'un califat.
 oumma_l03_sultanal_ruler_trigger = {
 	oumma_is_muslim_trigger = yes
 	oumma_l01_is_protector_trigger = yes
+}
+
+# Compte pour l'ordre sultanal : protecteur, ou grand royaume sans calife reconnu.
+oumma_l03_sultanal_order_trigger = {
+	OR = {
+		oumma_l03_sultanal_ruler_trigger = yes
+		AND = {
+			highest_held_title_tier >= tier_kingdom
+			realm_size >= oumma_l03_great_sultan_size
+			oumma_l03_caliphal_ruler_trigger = no
+		}
+	}
 }
 
 # Reconnaissance et coordination califales : calife, reconnaissance active,
@@ -19,23 +31,25 @@ oumma_l03_caliphal_ruler_trigger = {
 	}
 }
 
-# L03-2 — Mouvements. Character scope, scope:oumma_l03_mvf = front évalué.
-# Membre d'un mouvement dont la capitale est dans ce front.
-oumma_l03_mv_counts_here_trigger = {
+# L03-2 / 0.10 — Souverain qui peut appartenir à un mouvement de l'Oumma.
+oumma_cycle_mv_eligible_trigger = {
+	is_alive = yes
+	highest_held_title_tier >= tier_county
+	exists = capital_county
+	OR = {
+		oumma_is_muslim_trigger = yes
+		oumma_character_in_awake_front_trigger = yes
+	}
+}
+
+# Membre d'un mouvement (le recensement a déjà vérifié son droit d'y être).
+oumma_cycle_mv_member_trigger = {
 	is_alive = yes
 	has_variable = oumma_movement
 	highest_held_title_tier >= tier_county
 	exists = capital_county
-	scope:oumma_l03_mvf = { situation_sub_region_has_county = prev.capital_county }
 }
 
-# Récompense de phase : sans la règle, inchangée ; avec, seulement après un service rendu.
-oumma_l03_mv_reward_allowed_trigger = {
-	OR = {
-		oumma_l01_enabled_trigger = no
-		has_variable = oumma_l03_mv_service
-	}
-}
 
 # Sans accord politique (ni calife, ni reconnaissance, ni Dar, ni protection).
 oumma_l03_unbound_ruler_trigger = {
@@ -58,7 +72,7 @@ oumma_l03_holy_front_war_trigger = {
 	}
 }
 
-# War scope : guerre défensive de $ACTOR$ (appel aux autres fronts).
+# War scope : guerre défensive de $ACTOR$ (appel à l'aide).
 oumma_l03_defensive_war_trigger = {
 	primary_defender = $ACTOR$
 	exists = primary_attacker

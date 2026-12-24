@@ -155,7 +155,7 @@ def main():
             errs.append(f"{rel}:{line} : effet ou déclencheur scripté inconnu : {name}")
     # Images citées (gfx/...) : le fichier doit exister dans le jeu ou le mod
     for p in srcs + files(MOD, "gui", ".gui"):
-        t = read(p)
+        t = strip(read(p))
         for m in re.finditer(r'"(gfx/[^"\[\]]+\.(?:dds|png|tga))"', t):
             path = m.group(1)
             if not (os.path.exists(os.path.join(BASE, path)) or os.path.exists(os.path.join(MOD, path))):

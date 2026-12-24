@@ -286,10 +286,6 @@ oumma_l01_apply_support_effect = {
 
 oumma_l01_save_main_caliph_protector_effect = {
 	if = {
-		limit = { oumma_l01_enabled_trigger = no }
-		global_var:oumma_v07_protector ?= { save_scope_as = oumma_khutba_protector }
-	}
-	else_if = {
 		limit = {
 			title:d_sunni ?= {
 				oumma_l01_protection_active_trigger = yes

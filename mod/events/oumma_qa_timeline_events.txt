@@ -1,0 +1,101 @@
+﻿namespace = oumma_qa_timeline
+
+# Banc de la campagne observateur « mécaniques » (règle oumma_qa_timeline_on, désactivée par défaut).
+# Il crée les situations que l'IA n'atteint pas en cent ans. Les votes, nominations, ratifications
+# et la proclamation restent des décisions de l'IA. Le parcours dynastique vient des héritages réels.
+oumma_qa_timeline.0001 = {
+	hidden = yes
+	scope = none
+	trigger = {
+		has_game_rule = oumma_qa_timeline_on
+	}
+	immediate = {
+		if = {
+			limit = { has_global_variable = oumma_qa_timeline_year }
+			change_global_variable = { name = oumma_qa_timeline_year add = 1 }
+		}
+		else = { set_global_variable = { name = oumma_qa_timeline_year value = 1 } }
+
+		# Année 2 : fondation. Année 73 : refondation. Répété cinq ans si aucun fondateur n'est libre.
+		if = {
+			limit = {
+				NOT = { exists = title:h_dar_al_islam.holder }
+				OR = {
+					AND = { global_var:oumma_qa_timeline_year >= 2 global_var:oumma_qa_timeline_year <= 6 }
+					AND = { global_var:oumma_qa_timeline_year >= 73 global_var:oumma_qa_timeline_year <= 77 }
+					# Deuxième refondation si la première n'a pas tenu (961 à 965).
+					AND = { global_var:oumma_qa_timeline_year >= 95 global_var:oumma_qa_timeline_year <= 99 }
+				}
+			}
+			oumma_qa_timeline_found_effect = yes
+		}
+		if = {
+			limit = { exists = title:h_dar_al_islam.holder }
+			title:h_dar_al_islam.holder = {
+				if = {
+					limit = { global_var:oumma_qa_timeline_year = 7 }
+					oumma_qa_timeline_entry_effect = { RELIGIOUS = no STEP = diplomatic }
+				}
+				if = {
+					limit = { global_var:oumma_qa_timeline_year = 8 }
+					oumma_qa_timeline_entry_effect = { RELIGIOUS = yes STEP = religious }
+				}
+				if = {
+					limit = { global_var:oumma_qa_timeline_year = 9 }
+					oumma_qa_timeline_conquest_effect = yes
+				}
+				# Années 10 à 44, puis 57 à 61 : socle complet et paix pour laisser l'IA proclamer et réformer.
+				if = {
+					limit = {
+						OR = {
+							AND = { global_var:oumma_qa_timeline_year >= 10 global_var:oumma_qa_timeline_year <= 44 }
+							AND = { global_var:oumma_qa_timeline_year >= 57 global_var:oumma_qa_timeline_year <= 61 }
+						}
+					}
+					oumma_qa_timeline_unify_effect = yes
+				}
+				if = {
+					limit = { global_var:oumma_qa_timeline_year = 10 }
+					convert_to_administrative_from_feudalism_game_start_effect = yes
+					if = {
+						limit = { oumma_caliphal_has_administrative_family_trigger = yes }
+						error_log = "OUMMA_QA|timeline=administrative|status=OK"
+					}
+					else = { error_log = "OUMMA_QA|timeline=administrative|status=KO" }
+				}
+				# Les officiers titrés deviennent vassaux directs : relever un dépassement de la limite.
+				if = {
+					limit = {
+						global_var:oumma_qa_timeline_year > 10
+						vassal_limit_available < 0
+					}
+					error_log = "OUMMA_QA|vassal_limit=exceeded"
+				}
+				if = {
+					limit = { global_var:oumma_qa_timeline_year = 48 }
+					error_log = "OUMMA_QA|timeline=succession|status=OK"
+					death = { death_reason = death_natural_causes }
+				}
+			}
+		}
+		if = {
+			limit = {
+				global_var:oumma_qa_timeline_year = 55
+				exists = title:h_dar_al_islam.holder
+			}
+			title:h_dar_al_islam.holder = { oumma_qa_timeline_fracture_effect = yes }
+		}
+		if = {
+			limit = {
+				global_var:oumma_qa_timeline_year = 70
+				exists = title:h_dar_al_islam.holder
+			}
+			title:h_dar_al_islam.holder = { destroy_title = title:h_dar_al_islam }
+			if = {
+				limit = { NOT = { exists = title:h_dar_al_islam.holder } }
+				error_log = "OUMMA_QA|timeline=destruction|status=OK"
+			}
+			else = { error_log = "OUMMA_QA|timeline=destruction|status=KO" }
+		}
+	}
+}

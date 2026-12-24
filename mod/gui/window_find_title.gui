@@ -1,0 +1,143 @@
+﻿window = {
+	name = "find_title_view"
+	size = { 450 700 }
+	parentanchor = top|right
+	position = { -80 130 }
+	layer = middle
+
+	alwaystransparent = yes
+	state = {
+		name = _show
+		using = Animation_FadeIn_Standard
+	}
+
+	state = {
+		name = _hide
+		using = Animation_FadeOut_Standard
+		on_start = "[GetVariableSystem.Clear('oumma_caliphal_picker_on_atlas')]"
+		on_start = "[GetVariableSystem.Clear('oumma_caliphal_picker_map')]"
+		on_start = "[GetVariableSystem.Clear('oumma_caliphal_picker_branch')]"
+		on_start = "[GetVariableSystem.Clear('oumma_caliphal_picker_search')]"
+		on_start = "[GetVariableSystem.Clear('oumma_caliphal_picker_regions')]"
+		on_start = "[GetVariableSystem.Clear('oumma_caliphal_picker_region')]"
+		on_start = "[GetVariableSystem.Clear('oumma_caliphal_picker_office_state')]"
+	}
+
+	# The Dar atlas can hide this panel without closing the native finder.
+	widget = {
+		size = { 100% 100% }
+		visible = "[Not(OummaCaliphalPickerOnAtlas)]"
+		filter_mouse = all
+		using = Window_Background
+		using = Window_Decoration_Spike
+
+		vbox = {
+			using = Window_Margins
+
+			header_pattern = {
+				layoutpolicy_horizontal = expanding
+
+				blockoverride "header_text"
+				{
+					text = "[Select_CString(OummaCaliphalPickerOpen, OummaCaliphalPickerPrompt(OummaCaliphalPickerMode), Localize('FIND_TITLE'))]"
+				}
+
+				blockoverride "button_close"
+				{
+					onclick = "[FindTitleView.Close]"
+				}
+			}
+
+			button_standard = {
+				visible = "[And(OummaCaliphalPickerOpen, OummaCaliphalPickerBrowsing)]"
+				size = { 170 30 }
+				margin_left = 15
+				text = "oumma_caliphal_search_by_name"
+				onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_search', 'yes')]"
+			}
+
+			hbox = {
+				visible = "[Or(Not(OummaCaliphalPickerOpen), Not(OummaCaliphalPickerBrowsing))]"
+				layoutpolicy_horizontal = expanding
+				spacing = 4
+				margin_left = 15
+				margin_right = 20
+				margin_bottom = 6
+
+				editbox_search_field = {
+					layoutpolicy_horizontal = expanding
+
+					blockoverride "editbox_properties" {
+						name = "input"
+						onreturnpressed = "[FindTitleView.OnDone]"
+						ontextedited = "[FindTitleView.OnEdit]"
+					}
+				}
+				button_standard = {
+					size = { 74 30 }
+					visible = "[OummaCaliphalPickerOpen]"
+					text = "oumma_caliphal_clear_search"
+					onclick = "[PdxClearEditBoxText(PdxGuiWidget.AccessParent.FindChild('input'))]"
+					onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_search')]"
+				}
+			}
+
+			oumma_caliphal_jurisdiction_picker = {
+				visible = "[OummaCaliphalPickerOpen]"
+			}
+
+			scrollbox = {
+				name = "title_grid"
+				visible = "[Not(OummaCaliphalPickerOpen)]"
+				layoutpolicy_horizontal = expanding
+				layoutpolicy_vertical = expanding
+
+				blockoverride "scrollbox_content"
+				{
+					vbox = {
+						datamodel = "[FindTitleView.GetTitles]"
+						layoutpolicy_horizontal = expanding
+						spacing = 3
+
+						item = {
+							button_standard = {
+								name = "title_button"
+								layoutpolicy_horizontal = expanding
+								size = { 0 50 }
+							
+								onclick = "[ToggleOnCoatOfArmsClick(Title.GetID)]"
+								onrightclick = "[DefaultOnCoatOfArmsRightClick(Title.GetID)]"
+								button_ignore = none
+								down = "[Title.IsShownInTitleView]"
+								text_single = {
+									visible = "[Title.GetHolder.IsValid]"
+									text = "TITLE_NAME_NO_TOOLTIP"
+									parentanchor = vcenter|left
+									position = {50 0 }
+									default_format = "#high"
+									max_width = 270
+								}
+
+								text_single = {
+									visible = "[Not(Title.GetHolder.IsValid)]"
+									text = "TITLE_NAME_NO_TOOLTIP"
+									parentanchor = vcenter|left
+									position = {50 0 }
+									default_format = "#low"
+									max_width = 270
+								}
+
+								coa_title_tiny_crown = {
+									parentanchor = vcenter
+									position = {5 -1 }
+								}
+							}
+
+
+						}
+					}
+				}
+			}
+		}
+	}
+}

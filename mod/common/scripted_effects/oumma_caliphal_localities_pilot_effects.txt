@@ -1,0 +1,124 @@
+﻿# Character scope: hegemon, after the localities mandate.
+# Read-only inventory used on its own or around registration.
+oumma_caliphal_localities_log_pilot_inventory_effect = {
+	title:d_diyarrabia = {
+		error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_inventory_started"
+		oumma_log_date_effect = yes
+		every_de_jure_county = {
+			save_temporary_scope_as = oumma_caliphal_pilot_county
+			every_county_province = {
+				limit = { has_holding = yes }
+				barony = { save_temporary_scope_as = oumma_caliphal_pilot_barony }
+				holding_type = {
+					error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_holding"
+					debug_log_scopes = yes
+				}
+				barony = {
+					holder ?= {
+						error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_holder"
+						debug_log_scopes = yes
+						government_type ?= {
+							error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_holder_government"
+							debug_log_scopes = yes
+						}
+					}
+					scope:oumma_caliphal_pilot_county.holder ?= {
+						error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_county_holder"
+						debug_log_scopes = yes
+						if = {
+							limit = { vassal_contract_has_flag = religiously_protected }
+							error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_religious_protection"
+						}
+						if = {
+							limit = { vassal_contract_has_flag = vassal_contract_cannot_revoke_titles }
+							error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_revocation_protection"
+						}
+					}
+					if = {
+						limit = { is_leased_out = yes }
+						error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_leased"
+						if = {
+							limit = { is_under_holy_order_lease = yes }
+							error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_holy_order_lease"
+						}
+						lessee ?= {
+							error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_lessee"
+							debug_log_scopes = yes
+						}
+					}
+				}
+				every_built_buildings = {
+					building_type = {
+						error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_building"
+						debug_log_scopes = yes
+					}
+				}
+				every_built_regular_district = {
+					district_type = {
+						error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_regular_district"
+						debug_log_scopes = yes
+					}
+				}
+			}
+		}
+		error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_inventory_completed"
+		oumma_log_date_effect = yes
+	}
+}
+
+# Character scope: hegemon, after the localities mandate.
+oumma_caliphal_localities_audit_pilot_effect = {
+	oumma_caliphal_localities_log_pilot_inventory_effect = yes
+	title:h_dar_al_islam = { set_variable = oumma_caliphal_localities_pilot_audited }
+}
+
+# Character scope: the hegemon. Register an administrative status only.
+# Vanilla keeps ownership, leases, succession and all holdings/districts.
+oumma_caliphal_localities_register_pilot_effect = {
+	if = {
+		limit = {
+			oumma_caliphal_localities_has_mandate_trigger = yes
+			oumma_caliphal_localities_pilot_in_dar_trigger = yes
+			oumma_caliphal_localities_pilot_has_pending_registration_trigger = yes
+			oumma_l01_signing_trigger = yes
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_registration_before"
+			oumma_caliphal_localities_log_pilot_inventory_effect = yes
+		}
+		title:d_diyarrabia = {
+			every_de_jure_county = {
+				every_county_province = {
+					limit = { oumma_caliphal_locality_pending_registration_trigger = yes }
+					add_province_modifier = { modifier = oumma_dar_locality_registration_modifier }
+					oumma_caliphal_locality_refresh_rank_effect = yes
+					if = {
+						limit = {
+							oumma_test_log_on_trigger = yes
+							has_province_modifier = oumma_dar_locality_registration_modifier
+						}
+						barony = {
+							error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_locality_registered"
+							debug_log_scopes = yes
+						}
+					}
+				}
+			}
+		}
+		oumma_caliphal_localities_start_pilot_clock_effect = yes
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_registration_after"
+			oumma_caliphal_localities_log_pilot_inventory_effect = yes
+			if = {
+				limit = { oumma_caliphal_localities_pilot_has_pending_registration_trigger = no }
+				error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_registration_completed"
+			}
+			else = {
+				error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_registration_incomplete"
+			}
+			oumma_log_date_effect = yes
+		}
+	}
+}

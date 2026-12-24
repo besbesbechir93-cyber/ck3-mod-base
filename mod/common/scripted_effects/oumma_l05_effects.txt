@@ -1,4 +1,4 @@
-﻿# L05 — Réseaux interrégionaux (règle « Accords négociés »).
+﻿# L05 — Réseaux interrégionaux .
 # Écrivain unique des variables oumma_l05_* (fronts et comtés). Les aiguillages
 # par clé de front sont générés : oumma_l05_generated_effects.txt.
 #
@@ -85,7 +85,6 @@ oumma_l05_init_effect = {
 oumma_l05_hajj_return_effect = {
 	if = {
 		limit = {
-			oumma_l01_enabled_trigger = yes
 			exists = capital_county.var:oumma_l05_front
 			exists = title:c_mecca.var:oumma_l05_front
 		}
@@ -98,24 +97,6 @@ oumma_l05_hajj_return_effect = {
 		else = {
 			oumma_l05_flow_effect = { FROM = scope:oumma_l05_pilgrim_front TO = scope:oumma_l05_mecca_front OUT = ohj IN = ihj VALUE = oumma_l05_hajj_value }
 		}
-		# Routes de Damas et du Caire : l'Égypte et le Levant sont traversés.
-		if = {
-			limit = {
-				OR = {
-					var:oumma_v07_hajj_route ?= flag:damascus
-					var:oumma_v07_hajj_route ?= flag:cairo
-				}
-			}
-			oumma_l05_front_by_flag_effect = { FLAG = flag:levant SAVE = oumma_l05_transit_front }
-			if = {
-				limit = {
-					exists = scope:oumma_l05_transit_front
-					exists = scope:oumma_l05_mecca_front
-					NOT = { scope:oumma_l05_transit_front = scope:oumma_l05_mecca_front }
-				}
-				oumma_l05_flow_effect = { FROM = scope:oumma_l05_pilgrim_front TO = scope:oumma_l05_transit_front OUT = ohj IN = ihj VALUE = oumma_l05_hajj_transit_value }
-			}
-		}
 	}
 }
 
@@ -123,7 +104,6 @@ oumma_l05_hajj_return_effect = {
 oumma_l05_hajj_scholar_effect = {
 	if = {
 		limit = {
-			oumma_l01_enabled_trigger = yes
 			exists = capital_county.var:oumma_l05_front
 			exists = title:c_mecca.var:oumma_l05_front
 		}
@@ -137,7 +117,6 @@ oumma_l05_hajj_scholar_effect = {
 oumma_l05_majlis_guest_effect = {
 	if = {
 		limit = {
-			oumma_l01_enabled_trigger = yes
 			exists = capital_county.var:oumma_l05_front
 			exists = scope:host.capital_county.var:oumma_l05_front
 			NOT = { capital_county.var:oumma_l05_front = scope:host.capital_county.var:oumma_l05_front }

@@ -1,0 +1,375 @@
+﻿types OummaCaliphalJurisdictionPicker
+{
+	type oumma_caliphal_jurisdiction_picker = vbox {
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		ignoreinvisible = yes
+		spacing = 6
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 8
+
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				text = "[SelectLocalization(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'civil'), 'oumma_map_civil', Select_CString(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'command'), 'oumma_map_command', 'oumma_map_justice'))]"
+				using = Font_Size_Small
+			}
+			button_standard = {
+				size = { 90 32 }
+				text = "oumma_caliphal_picker_back"
+				enabled = "[OummaMapCrown.HasHolder]"
+				onclick = "[FindTitleView.Close]"
+				onclick = "[OpenGameViewData('government_administration', OummaMapCrown.GetHolder)]"
+			}
+		}
+
+		oumma_caliphal_picker_region_controls = {
+			visible = "[Or(EqualTo_string(OummaCaliphalPickerMode, 'dejure_counties'), EqualTo_string(OummaCaliphalPickerMode, 'dejure_duchies'))]"
+		}
+
+		hbox = {
+			name = "oumma_caliphal_picker_state_filters"
+			visible = "[OummaCaliphalPickerOfficeBranch]"
+			layoutpolicy_horizontal = expanding
+			spacing = 4
+
+			button_standard = {
+				size = { 120 30 }
+				text = "oumma_caliphal_picker_state_all"
+				down = "[Not(GetVariableSystem.Exists('oumma_caliphal_picker_office_state'))]"
+				onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_office_state')]"
+			}
+			button_standard = {
+				size = { 74 30 }
+				text = "oumma_caliphal_picker_state_closed"
+				down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_office_state', 'closed')]"
+				onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_office_state', 'closed')]"
+			}
+			button_standard = {
+				size = { 74 30 }
+				text = "oumma_caliphal_picker_state_vacant"
+				down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_office_state', 'vacant')]"
+				onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_office_state', 'vacant')]"
+			}
+			button_standard = {
+				size = { 78 30 }
+				text = "oumma_caliphal_picker_state_filled"
+				down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_office_state', 'filled')]"
+				onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_office_state', 'filled')]"
+			}
+		}
+
+		scrollbox = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			blockoverride "scrollbox_content" {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					ignoreinvisible = yes
+					spacing = 3
+
+					vbox = {
+						name = "oumma_caliphal_picker_browse_results"
+						visible = "[OummaCaliphalPickerBrowsing]"
+						layoutpolicy_horizontal = expanding
+						ignoreinvisible = yes
+						spacing = 3
+						datamodel = "[OummaCaliphalPickerTitles]"
+
+						item = {
+							oumma_caliphal_picker_entry = {
+								datacontext = "[Scope.Title]"
+							}
+						}
+					}
+					vbox = {
+						name = "oumma_caliphal_picker_search_results"
+						visible = "[Not(OummaCaliphalPickerBrowsing)]"
+						layoutpolicy_horizontal = expanding
+						ignoreinvisible = yes
+						spacing = 3
+						datamodel = "[FindTitleView.GetTitles]"
+
+						item = {
+							oumma_caliphal_picker_entry = {
+								blockoverride "index_membership" {
+									visible = "[And(OummaCaliphalPickerMatchesFilters(Title), OummaCaliphalPickerHasIndexTitle(Title))]"
+								}
+							}
+						}
+					}
+					text_multi = {
+						max_width = 370
+						visible = "[EqualTo_int32(PdxGuiWidget.AccessParent.FindChild(Select_CString(OummaCaliphalPickerBrowsing, 'oumma_caliphal_picker_browse_results', 'oumma_caliphal_picker_search_results')).CountVisibleChildren, '(int32)0')]"
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						text = "oumma_caliphal_picker_no_match"
+					}
+				}
+			}
+		}
+	}
+
+	type oumma_caliphal_picker_region_controls = vbox {
+		layoutpolicy_horizontal = expanding
+		ignoreinvisible = yes
+		spacing = 5
+
+		hbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 5
+			ignoreinvisible = yes
+
+			button_standard = {
+				size = { 98 30 }
+				text = "oumma_map_kingdom"
+				enabled = "[DataModelHasItems(GetPlayer.MakeScope.GetList('oumma_caliphal_picker_de_jure_kingdoms'))]"
+				down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_regions', 'kingdoms')]"
+				onclick = "[GetVariableSystem.SetOrToggle('oumma_caliphal_picker_regions', 'kingdoms')]"
+			}
+			button_standard = {
+				size = { 98 30 }
+				text = "oumma_map_duchy"
+				visible = "[EqualTo_string(OummaCaliphalPickerMode, 'dejure_counties')]"
+				enabled = "[DataModelHasItems(GetPlayer.MakeScope.GetList('oumma_caliphal_picker_de_jure_duchies'))]"
+				down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_regions', 'duchies')]"
+				onclick = "[GetVariableSystem.SetOrToggle('oumma_caliphal_picker_regions', 'duchies')]"
+			}
+			button_standard = {
+				size = { 110 30 }
+				visible = "[GetVariableSystem.Exists('oumma_caliphal_picker_region')]"
+				text = "oumma_caliphal_picker_all_regions"
+				onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_region')]"
+				onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_regions')]"
+			}
+		}
+
+		text_single = {
+			visible = "[GetVariableSystem.Exists('oumma_caliphal_picker_region')]"
+			datacontext = "[GetTitleByKey(GetVariableSystem.Get('oumma_caliphal_picker_region'))]"
+			text = "[Title.GetNameNoTooltip]"
+			using = Font_Size_Small
+			max_width = 290
+		}
+
+		scrollbox = {
+			visible = "[GetVariableSystem.Exists('oumma_caliphal_picker_regions')]"
+			size = { 0 142 }
+			layoutpolicy_horizontal = expanding
+
+			blockoverride "scrollbox_content" {
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 2
+					datamodel = "[OummaCaliphalPickerRegionList]"
+
+					item = {
+						button_standard = {
+							datacontext = "[Scope.Title]"
+							layoutpolicy_horizontal = expanding
+							text = "[Title.GetNameNoTooltip]"
+							down = "[GetVariableSystem.HasValue('oumma_caliphal_picker_region', Title.GetKey)]"
+							onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_region', Title.GetKey)]"
+							onclick = "[GetVariableSystem.Clear('oumma_caliphal_picker_regions')]"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	type oumma_caliphal_picker_open_area = oumma_caliphal_open_atlas {
+		text = "[Title.GetNameNoTooltip]"
+		blockoverride "availability" {
+			enabled = "[And3(OummaCaliphalAtlasBranchAvailable(GetVariableSystem.Get('oumma_caliphal_picker_branch')), OummaCaliphalPickerJurisdiction(Title), OummaCaliphalPickerCapital(Title).IsValid)]"
+		}
+		blockoverride "atlas_destination" {
+			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_track', GetVariableSystem.Get('oumma_caliphal_picker_branch'))]"
+			onclick = "[GetVariableSystem.Set('oumma_caliphal_atlas_handoff', OummaCaliphalPickerAreaMapMode(Title))]"
+		}
+		blockoverride "select_jurisdiction" {
+			onclick = "[GetVariableSystem.Set('oumma_dar_atlas_area', Title.GetKey)]"
+		}
+		blockoverride "pan_to_jurisdiction" {
+			onclick = "[OummaCaliphalPickerCapital(Title).PanCameraTo]"
+		}
+		blockoverride "close_source_view" {
+			onclick = "[GetVariableSystem.Clear('oumma_caliphal_atlas_handoff')]"
+			onclick = "[GetVariableSystem.Set('oumma_caliphal_picker_on_atlas', 'yes')]"
+			onclick = "[CloseAllTooltips]"
+		}
+	}
+
+	type oumma_caliphal_picker_entry = hbox {
+		block "index_membership" {
+			visible = "[OummaCaliphalPickerMatchesFilters(Title)]"
+		}
+		layoutpolicy_horizontal = expanding
+		spacing = 6
+
+		coa_title_tiny = {
+			blockoverride "coa_button" {}
+			alwaystransparent = yes
+		}
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			ignoreinvisible = yes
+			spacing = 2
+
+			oumma_caliphal_picker_open_area = {
+				layoutpolicy_horizontal = expanding
+			}
+
+			hbox = {
+				visible = "[OummaCaliphalPickerOfficeBranch]"
+				layoutpolicy_horizontal = expanding
+				ignoreinvisible = yes
+				margin_left = 6
+				spacing = 9
+
+				text_single = {
+					text = "[OummaCaliphalPickerOfficeStateLabel(OummaCaliphalPickerOfficeState(Title))]"
+					using = Font_Size_Small
+				}
+
+				oumma_caliphal_picker_holder = {
+					visible = "[EqualTo_string(OummaCaliphalPickerOfficeState(Title), 'filled')]"
+					datacontext = "[OummaCaliphalPickerOfficeTitle(Title).GetHolder]"
+				}
+			}
+
+			oumma_caliphal_picker_holder = {
+				visible = "[And(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'civil'), Title.HasHolder)]"
+				datacontext = "[Title.GetHolder]"
+				margin_left = 6
+			}
+		}
+	}
+
+	type oumma_caliphal_picker_portrait_frame = icon {
+		size = { 100% 100% }
+		texture = "gfx/portraits/portrait_frame.dds"
+		spriteType = Corneredstretched
+		spriteborder = { 4 5 }
+		filter_mouse = none
+		alwaystransparent = yes
+	}
+
+	type oumma_caliphal_picker_holder_tooltip = scrolltip {
+		blockoverride "scrolltip_size" {
+			size = { 320 0 }
+		}
+
+		blockoverride "scrolltip_header" {
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				ignoreinvisible = yes
+				margin_top = 8
+				spacing = 4
+
+				# The enclosing picker row still supplies the territorial Title here.
+				text_multi = {
+					visible = "[Not(OummaCaliphalPickerOfficeBranch)]"
+					autoresize = yes
+					max_width = 300
+					default_format = "#T"
+					text = "oumma_caliphal_picker_civil_charge"
+				}
+				text_multi = {
+					visible = "[OummaCaliphalPickerOfficeBranch]"
+					autoresize = yes
+					max_width = 300
+					default_format = "#T"
+					text = "[OummaCaliphalPickerOfficeTitle(Title).GetNameNoTierNoTooltip]"
+				}
+				text_multi = {
+					autoresize = yes
+					max_width = 300
+					text = "oumma_caliphal_picker_charge_tier"
+				}
+				text_single = {
+					text = "oumma_caliphal_picker_covered_jurisdictions"
+				}
+			}
+		}
+
+		blockoverride "scrolltip_content" {
+			flowcontainer = {
+				direction = vertical
+				spacing = 2
+				margin = { 12 0 }
+				ignoreinvisible = yes
+				datamodel = "[Character.GetTitles]"
+
+				item = {
+					# Filter the title held by the character, then bind its territorial
+					# jurisdiction for the shared map button.
+					vbox = {
+						visible = "[OummaCaliphalPickerCoverageMatches(Title)]"
+						ignoreinvisible = yes
+						datacontext = "[OummaMapOfficeScope(Title, 'oumma_caliphal_territory')]"
+						oumma_caliphal_picker_open_area = {
+							visible = "[Not(OummaCaliphalPickerOfficeBranch)]"
+							size = { 288 26 }
+						}
+						vbox = {
+							visible = "[OummaCaliphalPickerOfficeBranch]"
+							datacontext = "[Scope.Title]"
+							oumma_caliphal_picker_open_area = { size = { 288 26 } }
+						}
+					}
+				}
+			}
+		}
+
+		blockoverride "input_info_text_bottom" {
+			text = "oumma_caliphal_picker_open_covered_area"
+			default_format = "#weak"
+		}
+	}
+
+	type oumma_caliphal_picker_holder = hbox {
+		layoutpolicy_horizontal = expanding
+		spacing = 5
+
+		portrait_button = {
+			using = portrait_base
+			size = { 30 36 }
+			enabled = "[Character.IsValid]"
+			portrait_texture = "[Character.GetPortrait('environment_head', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self))]"
+			mask = "gfx/portraits/portrait_mask_head_small.dds"
+			effectname = "NoHighlight"
+			blockoverride "portrait_button_template_tooltip" {
+				tooltip_visible = "[And(Character.IsValid, Not(IsInteractionMenuOpenForCharacter(Character.GetID)))]"
+				tooltipwidget = {
+					oumma_caliphal_picker_holder_tooltip = {}
+				}
+			}
+
+			# Same palette as the corresponding tracks in the Dar atlas.
+			oumma_caliphal_picker_portrait_frame = {
+				visible = "[GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'civil')]"
+				color = { 0.74 0.61 0.31 1 }
+			}
+			oumma_caliphal_picker_portrait_frame = {
+				visible = "[GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'command')]"
+				color = { 0.72 0.30 0.24 1 }
+			}
+			oumma_caliphal_picker_portrait_frame = {
+				visible = "[GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'justice')]"
+				color = { 0.25 0.55 0.60 1 }
+			}
+		}
+
+		button_standard_list = {
+			size = { 0 26 }
+			layoutpolicy_horizontal = expanding
+			enabled = "[Character.IsValid]"
+			text = "[Character.GetNameNoTooltip]"
+			tooltip = "oumma_caliphal_picker_open_holder"
+			onclick = "[DefaultOnCharacterClick(Character.GetID)]"
+		}
+	}
+}

@@ -1,227 +1,217 @@
 ﻿# FICHIER GÉNÉRÉ par tools/gen/gen_fronts.py depuis tools/gen/fronts.py : ne pas modifier à la main.
-# Une région par front du Destin de l'Oumma. Les régions ne se chevauchent pas.
+# Une région par empire de droit. Les régions ne se chevauchent pas.
 
-# Al-Andalus (front de base)
-oumma_region_iberia = {
-	kingdoms = { k_andalusia k_badajoz k_valencia k_castille k_aragon k_navarra k_asturias k_leon k_spanish_galicia k_portugal }
+# Empire perse (région de départ)
+oumma_region_persia = {
+	kingdoms = { k_persia k_khorasan k_daylam k_makran k_kabulistan k_mesopotamia k_jazira }
 }
 
-# Maghreb et Sicile (front de base)
-oumma_region_maghreb = {
-	kingdoms = { k_maghreb k_canarias k_tahert k_africa k_anbiya k_sahara k_trinacria k_sicily }
+# Empire arabe (région de départ)
+oumma_region_arabia = {
+	kingdoms = { k_israel k_arabia k_yemen k_egypt k_jerusalem k_syria }
 }
 
-# Égypte et Levant (front de base)
-oumma_region_levant = {
-	kingdoms = { k_israel k_egypt k_jerusalem k_syria }
-}
-
-# Anatolie, Arménie et Caucase (front de base)
-oumma_region_anatolia = {
-	kingdoms = { k_saruhan k_tekke k_trebizond k_ottoman k_rum k_mentese k_karaman k_germiyan k_eretnid k_aydin k_candar k_krete k_cyprus k_nikaea k_anatolia k_pontus k_armenia k_georgia k_armenian_principality k_old_armenia }
-}
-
-# Irak et Arabie (front de base)
-oumma_region_iraq = {
-	kingdoms = { k_mesopotamia k_jazira k_arabia k_yemen }
-}
-
-# Iran (front de base)
-oumma_region_iran = {
-	kingdoms = { k_persia k_khorasan k_daylam k_makran k_kabulistan }
-}
-
-# Transoxiane (front de base)
-oumma_region_transoxiana = {
+# Turan (région de départ)
+oumma_region_turan = {
 	kingdoms = { k_khotan k_oghuz_il k_syr_darya k_transoxiana }
 }
 
-# Balkans (front en sommeil)
-oumma_region_balkans = {
-	kingdoms = { k_thessalonika k_epirus k_hellas k_croatia k_serbia k_bosnia k_albania k_bulgaria k_venice }
+# Maghreb (région de départ)
+oumma_region_maghreb = {
+	kingdoms = { k_maghreb k_canarias k_tahert k_africa k_anbiya k_sahara }
 }
 
-# Grande-Bretagne (front en sommeil)
+# Hispanie (région de départ)
+oumma_region_spain = {
+	kingdoms = { k_andalusia k_badajoz k_valencia k_castille k_aragon k_navarra k_asturias k_leon k_spanish_galicia k_portugal }
+}
+
+# Grande-Bretagne (empire hors du cycle)
 oumma_region_britannia = {
 	kingdoms = { k_england k_wales k_scotland k_ireland k_cornwall k_mann_the_isles k_cumbria }
 }
 
-# Germanie (front en sommeil)
+# Germanie (empire hors du cycle)
 oumma_region_germany = {
 	kingdoms = { k_saxony k_frisia k_lotharingia k_swabia k_franconia k_bavaria k_east_francia }
 }
 
-# Italie (front en sommeil)
+# Empire byzantin (empire hors du cycle)
+oumma_region_byzantium = {
+	kingdoms = { k_saruhan k_trinacria k_tekke k_trebizond k_ottoman k_rum k_mentese k_karaman k_germiyan k_eretnid k_aydin k_candar k_thessalonika k_epirus k_hellas k_krete k_croatia k_serbia k_bosnia k_albania k_bulgaria k_cyprus k_nikaea k_anatolia k_pontus k_armenia k_georgia k_sicily k_venice k_armenian_principality k_old_armenia }
+}
+
+# Italie (empire hors du cycle)
 oumma_region_italy = {
 	kingdoms = { k_genoa k_pisa k_naples k_italy k_sardinia k_romagna }
 }
 
-# Scandinavie (front en sommeil)
+# Scandinavie (empire hors du cycle)
 oumma_region_scandinavia = {
 	kingdoms = { k_sweden k_sapmi k_denmark k_norway k_finland }
 }
 
-# Empire balte (front en sommeil)
+# Empire balte (empire hors du cycle)
 oumma_region_wendish_empire = {
 	kingdoms = { k_pomerania k_lithuania k_esthonia k_livonia }
 }
 
-# Slavie occidentale (front en sommeil)
+# Slavie occidentale (empire hors du cycle)
 oumma_region_west_slavia = {
 	kingdoms = { k_moravia k_poland k_bohemia k_galicia-volhynia k_sorbia }
 }
 
-# Russie (front en sommeil)
+# Russie (empire hors du cycle)
 oumma_region_russia = {
 	kingdoms = { k_ruthenia k_novgorod k_white_rus k_opolye k_bjarmaland }
 }
 
-# Khazarie (front en sommeil)
+# Khazarie (empire hors du cycle)
 oumma_region_caspian_pontic_steppe = {
 	kingdoms = { k_pontic_steppe k_caucasus k_caspian_steppe k_magyar }
 }
 
-# Volga-Oural (front en sommeil)
+# Volga-Oural (empire hors du cycle)
 oumma_region_volga_ural = {
 	kingdoms = { k_volga_bulgaria k_mordvinia k_permia k_bashkiria }
 }
 
-# Sibérie (front en sommeil)
+# Sibérie (empire hors du cycle)
 oumma_region_siberia = {
 	kingdoms = { k_yugra k_sibir k_ob }
 }
 
-# Mongolie (front en sommeil)
+# Mongolie (empire hors du cycle)
 oumma_region_mongolia = {
 	kingdoms = { k_otuken k_naimania k_tuva k_khakassia k_buryatia k_angara k_gobi }
 }
 
-# Tartarie (front en sommeil)
+# Tartarie (empire hors du cycle)
 oumma_region_tartaria = {
 	kingdoms = { k_zhetysu k_cuman k_qara_dala k_saryarka k_kipchak k_dzungaria }
 }
 
-# Carpathie (front en sommeil)
+# Carpathie (empire hors du cycle)
 oumma_region_carpathia = {
 	kingdoms = { k_dacia k_moldavia k_hungary }
 }
 
-# France (front en sommeil)
+# France (empire hors du cycle)
 oumma_region_france = {
 	kingdoms = { k_france k_aquitaine k_brittany k_burgundy }
 }
 
-# Abyssinie (front en sommeil)
+# Abyssinie (empire hors du cycle)
 oumma_region_abyssinia = {
 	kingdoms = { k_abyssinia k_nubia k_blemmyia k_damot k_adal }
 }
 
-# Azanie (front en sommeil)
+# Azanie (empire hors du cycle)
 oumma_region_azania = {
 	kingdoms = { k_ajuraan k_bale k_zanj }
 }
 
-# Kanem-Bornou (front en sommeil)
+# Kanem-Bornou (empire hors du cycle)
 oumma_region_kanem_bornu = {
 	kingdoms = { k_kanem k_sao k_hausaland k_darfur }
 }
 
-# Mali (front en sommeil)
+# Mali (empire hors du cycle)
 oumma_region_mali = {
 	kingdoms = { k_songhay k_gurma k_ghana k_mali k_takrur k_jenne k_kaabu }
 }
 
-# Guinée (front en sommeil)
+# Guinée (empire hors du cycle)
 oumma_region_guinea = {
 	kingdoms = { k_guinea k_kong k_akan k_gur k_borgu k_yorubaland k_igbo-benue }
 }
 
-# Rajasthan (front en sommeil)
+# Rajasthan (empire hors du cycle)
 oumma_region_rajastan = {
 	kingdoms = { k_sindh k_punjab k_delhi k_gujarat k_rajputana k_malwa k_kosala k_himalaya k_kashmir }
 }
 
-# Pracya (front en sommeil)
+# Pracya (empire hors du cycle)
 oumma_region_bengal = {
 	kingdoms = { k_bengal k_kamarupa k_bihar k_gondwana k_orissa }
 }
 
-# Empire Deccan (front en sommeil)
+# Empire Deccan (empire hors du cycle)
 oumma_region_deccan = {
 	kingdoms = { k_bene_israel k_maharastra k_karnata k_tamilakam k_andhra k_telingana k_lanka }
 }
 
-# Tibet (front en sommeil)
+# Tibet (empire hors du cycle)
 oumma_region_tibet = {
 	kingdoms = { k_u k_tsang k_kham k_amdo k_gyalrong k_guge k_maryul k_lhomon }
 }
 
-# Andong (front en sommeil)
+# Andong (empire hors du cycle)
 oumma_region_andong = {
 	kingdoms = { k_balhae k_shiwei k_khitan k_luzhen k_raole }
 }
 
-# Amour (front en sommeil)
+# Amour (empire hors du cycle)
 oumma_region_amur = {
 	kingdoms = { k_amur k_aynumosir k_hitakami }
 }
 
-# Srivijaya (front en sommeil)
+# Srivijaya (empire hors du cycle)
 oumma_region_srivijaya = {
 	kingdoms = { k_yavakadvipa k_malayadvipa k_hujung_medini }
 }
 
-# Japon (front en sommeil)
+# Japon (empire hors du cycle)
 oumma_region_japan = {
 	kingdoms = { k_yamato k_azuma k_tsukushi }
 }
 
-# Zhongyuan (front en sommeil)
+# Zhongyuan (empire hors du cycle)
 oumma_region_zhongyuan = {
 	kingdoms = { k_henan k_qingxu k_hebei k_hedong k_youji k_daibei }
 }
 
-# Yongliang (front en sommeil)
+# Yongliang (empire hors du cycle)
 oumma_region_yongliang = {
 	kingdoms = { k_guannei k_hexi k_xia }
 }
 
-# Jingyang (front en sommeil)
+# Jingyang (empire hors du cycle)
 oumma_region_jingyang = {
 	kingdoms = { k_jiangdong k_liangzhe k_fujian k_huainan k_jiangxi k_shannan k_hunan }
 }
 
-# Liangyi (front en sommeil)
+# Liangyi (empire hors du cycle)
 oumma_region_liangyi = {
 	kingdoms = { k_xichuan k_xingyuan k_dongchuan k_kuizhou k_qianzhong k_dali }
 }
 
-# Lingnan (front en sommeil)
+# Lingnan (empire hors du cycle)
 oumma_region_lingnan = {
 	kingdoms = { k_lingnan k_lingxi k_viet }
 }
 
-# Suvarnabhumi (front en sommeil)
+# Suvarnabhumi (empire hors du cycle)
 oumma_region_suvarnabhumi = {
 	kingdoms = { k_pagan k_dvaravati k_siam }
 }
 
-# Brunei (front en sommeil)
+# Brunei (empire hors du cycle)
 oumma_region_brunei = {
 	kingdoms = { k_brunei }
 }
 
-# Kambuja (front en sommeil)
+# Kambuja (empire hors du cycle)
 oumma_region_kambuja = {
 	kingdoms = { k_funan k_chenla k_champa }
 }
 
-# Samhan (front en sommeil)
+# Samhan (empire hors du cycle)
 oumma_region_goryeo = {
 	kingdoms = { k_goguryeo k_silla k_baekje }
 }
 
-# Nusantara (front en sommeil)
+# Nusantara (empire hors du cycle)
 oumma_region_nusantara = {
 	kingdoms = { k_lusung k_kabisay-an k_liuqiu k_tanjungnagara k_sulawesi k_maluku k_ruucuu }
 }

@@ -1,0 +1,6 @@
+﻿# Office title scope. Without an eligible heir the seat returns to the hegemon.
+oumma_caliphal_office_has_eligible_successor_trigger = {
+	has_title_law = oumma_caliphal_office_succession_law
+	save_temporary_scope_as = oumma_office_checked
+	current_heir ?= { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_office_checked } }
+}

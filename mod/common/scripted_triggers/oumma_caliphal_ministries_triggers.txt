@@ -1,0 +1,46 @@
+﻿# Character scope: the caliph whose council seats the nine ministries of the Dar.
+oumma_caliphal_has_ministries_trigger = {
+	has_title = title:h_dar_al_islam
+	oumma_caliphal_separation_active_trigger = yes
+}
+
+# Character scope. A minister gives up land and any other office, as the celestial
+# ministers do; $TITLE$ is the ministry they may already hold.
+oumma_caliphal_minister_candidate_trigger = {
+	is_alive = yes
+	is_capable_adult = yes
+	is_imprisoned = no
+	NOR = {
+		any_held_title = { is_landless_type_title = no }
+		any_held_title = {
+			has_variable = oumma_caliphal_territory
+			NOT = { this = $TITLE$ }
+		}
+	}
+	OR = {
+		is_courtier_of = title:h_dar_al_islam.holder
+		top_liege ?= title:h_dar_al_islam.holder
+		court_owner.top_liege ?= title:h_dar_al_islam.holder
+	}
+}
+
+# Character scope: the vanilla council rules that every ministry keeps.
+oumma_caliphal_can_sit_as_minister_trigger = {
+	NOT = { has_council_position = councillor_spouse }
+	can_be_councillor_gender_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+}
+
+# In valid_character of the council positions. Elsewhere than in the Dar the vanilla
+# conditions apply alone.
+oumma_caliphal_council_seat_trigger = {
+	trigger_if = {
+		limit = {
+			root.liege_or_court_owner ?= { oumma_caliphal_has_ministries_trigger = yes }
+			exists = title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title
+		}
+		custom_tooltip = {
+			text = oumma_office_grant_not_eligible
+			oumma_caliphal_can_hold_office_title_trigger = { TITLE = title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title }
+		}
+	}
+}

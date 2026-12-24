@@ -22,6 +22,7 @@ oumma_grand_dar.0002 = {
 	option = {
 		name = oumma_grand_dar.0002.confirm
 		trigger = { oumma_l01_signing_trigger = yes prestige >= oumma_dar_confirmation_prestige }
+		show_as_unavailable = { always = yes }
 		add_prestige = { value = oumma_dar_confirmation_prestige multiply = -1 }
 		oumma_dar_confirm_charters_effect = yes
 		ai_chance = { base = 80 }

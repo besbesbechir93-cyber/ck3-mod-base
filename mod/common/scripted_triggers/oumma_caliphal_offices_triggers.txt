@@ -1,0 +1,143 @@
+﻿# The assignment is attached to a civil jurisdiction, which keeps its own
+# holder and de jure territory. The office itself has no de jure land.
+oumma_caliphal_office_jurisdiction_trigger = {
+	tier >= tier_duchy
+	is_landless_type_title = no
+	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	any_de_jure_county = {
+		holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+	}
+}
+
+oumma_caliphal_office_is_open_trigger = {
+	has_variable = oumma_caliphal_$OFFICE$_open_era
+	var:oumma_caliphal_$OFFICE$_open_era = title:h_dar_al_islam.var:oumma_dar_charter_era
+}
+
+# The same career can include two ducal commands in one de jure kingdom.
+# Other ranks and the judicial career have one title per incumbent.
+oumma_caliphal_officer_career_trigger = {
+	NOT = { any_held_title = { is_landless_type_title = no } }
+	NOT = {
+		any_held_title = {
+			has_variable = oumma_caliphal_territory
+			has_variable = oumma_caliphal_office_career
+			var:oumma_caliphal_office_career != flag:$OFFICE$
+		}
+	}
+	OR = {
+		NOT = {
+			any_held_title = {
+				has_variable = oumma_caliphal_territory
+				var:oumma_caliphal_territory != $AREA$
+			}
+		}
+		AND = {
+			always = $ALLOW_DUAL$
+			$AREA$ = { tier = tier_duchy }
+			NOT = {
+				any_held_title = {
+					count >= 2
+					has_variable = oumma_caliphal_territory
+					var:oumma_caliphal_territory != $AREA$
+				}
+			}
+			NOT = {
+				any_held_title = {
+					has_variable = oumma_caliphal_territory
+					var:oumma_caliphal_territory != $AREA$
+					NOT = {
+						var:oumma_caliphal_territory = {
+							tier = tier_duchy
+							de_jure_liege = $AREA$.de_jure_liege
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Character scope. As in the vanilla administrative appointments, any landless
+# subject of the Dar can be a candidate, whatever court they live at.
+oumma_caliphal_officer_candidate_trigger = {
+	is_alive = yes
+	is_capable_adult = yes
+	is_imprisoned = no
+	oumma_caliphal_officer_career_trigger = { OFFICE = $OFFICE$ AREA = $AREA$ ALLOW_DUAL = $ALLOW_DUAL$ }
+	OR = {
+		AND = {
+			exists = $AREA$.holder
+			is_courtier_of = $AREA$.holder
+		}
+		top_liege ?= title:h_dar_al_islam.holder
+		court_owner.top_liege ?= title:h_dar_al_islam.holder
+	}
+}
+
+# Character scope: checked when the title is granted and by its succession.
+oumma_caliphal_can_hold_office_title_trigger = {
+	trigger_if = {
+		limit = { $TITLE$.var:oumma_caliphal_territory = title:h_dar_al_islam }
+		oumma_caliphal_can_sit_as_minister_trigger = yes
+	}
+	OR = {
+		AND = {
+			$TITLE$.var:oumma_caliphal_office_career = flag:command
+			oumma_caliphal_separation_active_trigger = yes
+			oumma_caliphal_command_candidate_trigger = { AREA = $TITLE$.var:oumma_caliphal_territory }
+		}
+		AND = {
+			$TITLE$.var:oumma_caliphal_office_career = flag:justice
+			oumma_caliphal_justice_active_trigger = yes
+			oumma_caliphal_justice_candidate_trigger = { AREA = $TITLE$.var:oumma_caliphal_territory }
+		}
+		# The other ministries of the Dar.
+		AND = {
+			NOR = {
+				$TITLE$.var:oumma_caliphal_office_career = flag:command
+				$TITLE$.var:oumma_caliphal_office_career = flag:justice
+			}
+			oumma_caliphal_separation_active_trigger = yes
+			oumma_caliphal_minister_candidate_trigger = { TITLE = $TITLE$ }
+		}
+	}
+}
+
+# Office title scope: the reform and the jurisdiction still call for this seat.
+oumma_caliphal_office_seat_is_current_trigger = {
+	var:oumma_caliphal_territory ?= { oumma_caliphal_office_jurisdiction_trigger = yes }
+	oumma_caliphal_separation_active_trigger = yes
+	trigger_if = {
+		limit = { var:oumma_caliphal_office_career = flag:justice }
+		oumma_caliphal_justice_active_trigger = yes
+	}
+}
+
+# Title scope: the civil jurisdiction. Effects read the actual office holder.
+oumma_caliphal_has_valid_office_trigger = {
+	oumma_caliphal_office_jurisdiction_trigger = yes
+	oumma_caliphal_office_is_open_trigger = { OFFICE = $OFFICE$ }
+	var:oumma_caliphal_$OFFICE$_title ?= {
+		has_title_law = oumma_caliphal_office_succession_law
+		holder ?= {
+			top_liege = title:h_dar_al_islam.holder
+			$CANDIDATE$ = { AREA = prev.var:oumma_caliphal_territory }
+		}
+	}
+}
+
+# Office title scope. The hegemon keeps a vacant seat until someone is granted it.
+oumma_caliphal_titled_officer_is_eligible_trigger = {
+	oumma_caliphal_office_seat_is_current_trigger = yes
+	save_temporary_scope_as = oumma_office_checked
+	holder ?= {
+		OR = {
+			has_title = title:h_dar_al_islam
+			AND = {
+				top_liege = title:h_dar_al_islam.holder
+				oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_office_checked }
+			}
+		}
+	}
+}

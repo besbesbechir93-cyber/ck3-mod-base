@@ -29,10 +29,7 @@ on_death = {
 
 oumma_on_game_start = {
 	effect = {
-		if = {
-			limit = { oumma_l01_enabled_trigger = yes }
-			oumma_l02_set_core_de_jure_effect = yes
-		}
+		oumma_l02_set_core_de_jure_effect = yes
 		oumma_game_start_effect = yes
 	}
 	events = {

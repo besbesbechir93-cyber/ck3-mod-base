@@ -1,0 +1,169 @@
+﻿# 0.10 — Réglages du cycle unique (docs/dev/CYCLE_CONCEPTION.md).
+
+############################
+# Points de phase
+############################
+
+# Causes d'événements déjà comptées cette année (remis à zéro au bilan).
+oumma_cycle_events = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_cycle_events }
+		value = var:oumma_cycle_events
+	}
+}
+oumma_cycle_events_max = 2          # causes d'événements par an qui font avancer la phase
+oumma_cycle_lost_share = 0.65       # part de terres tenues sous laquelle l'Oumma est sous pression
+oumma_cycle_civil_war_share_max = 0.25 # part de terres en guerre entre musulmans jugée grave
+oumma_cycle_peace_share = 0.4       # au-delà, une Oumma prospère ne mène pas à la Coexistence
+
+# scope = région ou cycle
+oumma_cycle_civil_war_share = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_l03_civil_war_count }
+		add = var:oumma_l03_civil_war_count
+		divide = { value = var:oumma_l03_muslim_count min = 1 }
+	}
+}
+
+############################
+# Régions
+############################
+
+# scope = région, après son bilan : moyenne des six domaines, moins les terres perdues.
+oumma_region_stability_value = {
+	value = 0
+	if = {
+		limit = { var:oumma_l04_n > 0 }
+		add = var:oumma_l04_index
+		subtract = {
+			value = 1
+			subtract = oumma_front_muslim_held_share
+			multiply = 40
+		}
+	}
+	min = 0
+	max = 100
+}
+
+oumma_guardian_good_stability = 60
+oumma_guardian_bad_stability = 35
+oumma_guardian_prestige = 100
+
+oumma_aid_gold_cost = 150
+oumma_aid_prestige_cost = 200
+
+############################
+# Mouvements
+############################
+
+oumma_mv_reward_value = 200
+
+# scope = personnage lisant la fenêtre ou région : part d'un mouvement dans toute l'Oumma.
+oumma_cycle_share_legitimists = {
+	value = 0
+	if = {
+		limit = { exists = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_mv_share_legitimists }
+		value = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_mv_share_legitimists
+	}
+}
+oumma_cycle_share_emirs = {
+	value = 0
+	if = {
+		limit = { exists = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_mv_share_emirs }
+		value = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_mv_share_emirs
+	}
+}
+oumma_cycle_share_ghazis = {
+	value = 0
+	if = {
+		limit = { exists = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_mv_share_ghazis }
+		value = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_mv_share_ghazis
+	}
+}
+oumma_cycle_share_ulema = {
+	value = 0
+	if = {
+		limit = { exists = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_mv_share_ulema }
+		value = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_mv_share_ulema
+	}
+}
+oumma_cycle_share_protected = {
+	value = 0
+	if = {
+		limit = { exists = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_mv_share_protected }
+		value = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_mv_share_protected
+	}
+}
+
+# Poussée des mouvements sur chaque domaine des régions (points de score × part).
+oumma_cycle_push_adm = {
+	value = 0
+	add = { value = oumma_cycle_share_legitimists multiply = 10 }
+}
+oumma_cycle_push_mil = {
+	value = 0
+	add = { value = oumma_cycle_share_ghazis multiply = 15 }
+}
+oumma_cycle_push_eco = {
+	value = 0
+	add = { value = oumma_cycle_share_protected multiply = 15 }
+}
+oumma_cycle_push_kno = {
+	value = 0
+	add = { value = oumma_cycle_share_ulema multiply = 10 }
+}
+oumma_cycle_push_rel = {
+	value = 0
+	add = { value = oumma_cycle_share_ulema multiply = 10 }
+}
+oumma_cycle_push_soc = {
+	value = 0
+	add = { value = oumma_cycle_share_legitimists multiply = 10 }
+	add = { value = oumma_cycle_share_emirs multiply = -20 }
+}
+
+# scope = région : points laissés par les actions récentes (aide, invasion, examens).
+oumma_region_bonus_adm = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_bonus_adm }
+		add = var:oumma_bonus_adm
+	}
+}
+oumma_region_bonus_mil = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_bonus_mil }
+		add = var:oumma_bonus_mil
+	}
+}
+oumma_region_bonus_eco = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_bonus_eco }
+		add = var:oumma_bonus_eco
+	}
+}
+oumma_region_bonus_kno = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_bonus_kno }
+		add = var:oumma_bonus_kno
+	}
+}
+oumma_region_bonus_rel = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_bonus_rel }
+		add = var:oumma_bonus_rel
+	}
+}
+oumma_region_bonus_soc = {
+	value = 0
+	if = {
+		limit = { has_variable = oumma_bonus_soc }
+		add = var:oumma_bonus_soc
+	}
+}

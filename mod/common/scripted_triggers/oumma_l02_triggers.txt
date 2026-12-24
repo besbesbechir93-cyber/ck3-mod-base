@@ -4,14 +4,12 @@
 # holder = membre, signer = hégémon.
 
 oumma_l02_political_dar_trigger = {
-	oumma_l01_enabled_trigger = yes
 	has_global_variable = oumma_l02_political_dar
 	exists = title:h_dar_al_islam.holder
 }
 
 # Character scope.
 oumma_l02_hegemon_trigger = {
-	oumma_l01_enabled_trigger = yes
 	has_global_variable = oumma_l02_political_dar
 	is_alive = yes
 	has_title = title:h_dar_al_islam
@@ -76,7 +74,6 @@ oumma_l02_renewable_member_title_trigger = {
 }
 
 oumma_l02_can_invite_trigger = {
-	oumma_l01_enabled_trigger = yes
 	scope:actor != scope:recipient
 	scope:actor = {
 		oumma_l02_hegemon_trigger = yes
@@ -97,7 +94,6 @@ oumma_l02_can_invite_trigger = {
 # Appel de l'hégémon à un membre, ou d'un membre à l'hégémon.
 # $DEFENDER$ dirige la défense, $HELPER$ est appelé.
 oumma_l02_call_pair_trigger = {
-	oumma_l01_enabled_trigger = yes
 	$MEMBER$.primary_title ?= {
 		oumma_l02_member_active_trigger = yes
 		var:oumma_l01_dar_member_holder = $MEMBER$

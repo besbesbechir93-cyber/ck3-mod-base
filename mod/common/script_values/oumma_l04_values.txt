@@ -1,19 +1,19 @@
-﻿# L04 — Couche civilisationnelle (règle « Accords négociés »).
+﻿# L04 — Couche civilisationnelle .
 # Six domaines par front : capacité / besoin, comté par comté (chaque comté
 # compte une seule fois, quel que soit le nombre de suzerains au-dessus).
 # Paramètres de prototype, à régler après les campagnes.
 
-oumma_l04_deficit_score = 40        # un domaine sous ce score est « en déficit »
-oumma_l04_crisis_index = 35         # indice moyen sous lequel le front est en crise
+oumma_l04_deficit_score = 30        # un domaine sous ce score est « en déficit »
+oumma_l04_crisis_index = 33         # indice moyen sous lequel le front est en crise
 oumma_l04_crisis_deficits = 3       # ou au moins autant de domaines en déficit
 oumma_l04_shock_share = 0.25        # ou au moins cette part de comtés occupés/dévastés
-oumma_l04_apogee_index = 70
-oumma_l04_recovered_index = 55      # sortie de reconstruction (L04-2 : 60 -> 55)
-oumma_l04_recovered_deficits = 1    # L04-2 : un déficit structurel résiduel n'empêche plus la sortie
+oumma_l04_apogee_index = 60
+oumma_l04_recovered_index = 45      # sortie de reconstruction (L04-2 : 60 -> 55)
+oumma_l04_recovered_deficits = 2    # L04-2 : un déficit structurel résiduel n'empêche plus la sortie
 oumma_l04_decline_trend = -2
 oumma_l04_expansion_trend = 1
 oumma_l04_confirm_reviews = 3       # bilans concordants avant changement (sauf crise)
-oumma_l04_diversity_share = 0.1     # part de communautés non musulmanes pour la coexistence
+oumma_l04_diversity_share = 0.05     # part de communautés non musulmanes pour la coexistence
 oumma_l04_army_ready_ratio = 0.6
 
 # L04-2 : conséquences (coûts, risques, prérogatives).
@@ -21,10 +21,7 @@ oumma_l04_strong_score = 75         # un domaine à ce score ou plus ouvre sa pr
 oumma_l04_chronic_reviews = 5       # bilans consécutifs en déficit avant aggravation
 # Délai du risque administratif (5 ans) et durée des marques (400 jours) : littéraux dans oumma_l04_effects.txt.
 
-# Points vers les phases natives (même échelle que oumma_catalyst_values.txt).
-oumma_cat_l04_civ_crisis_to_crisis = { value = 35 multiply = oumma_speed_mult }
-oumma_cat_l04_civ_reconstruction_to_renewal = { value = 35 multiply = oumma_speed_mult }
-oumma_cat_l04_civ_flourish_to_coexistence = { value = 35 multiply = oumma_speed_mult }
+# Points vers les phases : oumma_catalyst_values.txt (tools/gen/gen_situation.py).
 
 ############################
 # Comté (scope : titre de comté tenu par un souverain suprême musulman)
@@ -77,15 +74,19 @@ oumma_l04_c_mil_cap = {
 	}
 }
 
-# Économie : prospérité (seuils Vanilla 00_basic_values), marchés ; rien sous choc.
+# Économie : prospérité, marchés ; rien sous choc. Les seuils Vanilla (20, 40, 60) visent la fin de
+# partie : avec eux, l'économie restait sous 20 dans toutes les régions de 867 à 897 (E-066).
+oumma_l04_prosperity_high = 20
+oumma_l04_prosperity_mid = 12
+oumma_l04_prosperity_low = 6
 oumma_l04_c_eco_cap = {
 	value = 0
 	if = {
 		limit = { oumma_l04_c_shock = 0 }
-		if = { limit = { prosperity_level >= good_prosperity_level } add = 0.8 }
-		else_if = { limit = { prosperity_level >= medium_prosperity_level } add = 0.6 }
-		else_if = { limit = { prosperity_level >= bad_prosperity_level } add = 0.35 }
-		else = { add = 0.15 }
+		if = { limit = { prosperity_level >= oumma_l04_prosperity_high } add = 0.8 }
+		else_if = { limit = { prosperity_level >= oumma_l04_prosperity_mid } add = 0.6 }
+		else_if = { limit = { prosperity_level >= oumma_l04_prosperity_low } add = 0.4 }
+		else = { add = 0.2 }
 		if = {
 			limit = {
 				any_county_province = {
@@ -154,15 +155,15 @@ oumma_l04_c_rel_cap = {
 	value = 0
 	if = {
 		limit = { holder = { oumma_l04_employs_jurist_trigger = yes } }
-		add = 0.5
+		add = 0.6
 	}
 	else_if = {
 		limit = { holder.liege ?= { oumma_l04_employs_jurist_trigger = yes } }
-		add = 0.4
+		add = 0.5
 	}
 	else_if = {
 		limit = { holder.top_liege = { oumma_l04_employs_jurist_trigger = yes } }
-		add = 0.25
+		add = 0.4
 	}
 	if = {
 		limit = {
@@ -214,9 +215,10 @@ oumma_l04_c_soc_need = {
 }
 oumma_l04_c_soc_cap = {
 	value = 0
-	if = { limit = { popular_opinion >= 25 } add = 1 }
-	else_if = { limit = { popular_opinion >= 0 } add = 0.7 }
-	else_if = { limit = { popular_opinion >= -25 } add = 0.4 }
+	if = { limit = { popular_opinion >= 15 } add = 1 }
+	else_if = { limit = { popular_opinion >= 0 } add = 0.8 }
+	else_if = { limit = { popular_opinion >= -20 } add = 0.6 }
+	else_if = { limit = { popular_opinion >= -50 } add = 0.35 }
 	else = { add = 0.1 }
 	# Protection effective des communautés (politique de dhimma du détenteur ou du suzerain suprême).
 	if = {
@@ -256,9 +258,9 @@ oumma_l04_army_ratio = {
 ############################
 
 oumma_l04_civil_war_malus = {
-	value = oumma_front_muslim_civil_wars
-	multiply = 10
-	max = 30
+	value = oumma_cycle_civil_war_share
+	multiply = 40
+	max = 15
 }
 
 ############################

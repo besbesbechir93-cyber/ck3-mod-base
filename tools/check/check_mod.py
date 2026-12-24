@@ -122,10 +122,19 @@ def main():
                    "common/opinion_modifiers", "common/traits", "common/court_positions/types",
                    "common/scripted_modifiers", "common/buildings", "common/districts"]:
         vanilla_defs |= toplevel_names(files(folder, BASE))
-    mod_defs = set()
+    government_files = files("common/governments")
+    vanilla_government_files = files("common/governments", BASE)
+    government_defs = toplevel_names(government_files)
+    vanilla_government_defs = toplevel_names(vanilla_government_files)
+    vanilla_defs |= vanilla_government_defs
+    law_files = files("common/laws")
+    appointment_files = files("common/succession_appointment")
+    law_defs = toplevel_names(law_files)
+    vanilla_law_defs = toplevel_names(files("common/laws", BASE))
+    mod_defs = government_defs | law_defs | toplevel_names(appointment_files)
     for folder in ["common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
-                   "common/men_at_arms_types", "common/on_action", "common/decision_group_types", "map_data", "common/scripted_guis",
+                   "common/men_at_arms_types", "common/on_action", "common/coat_of_arms", "common/title_types", "common/flavorization", "common/council_positions", "common/council_tasks", "common/decision_group_types", "map_data", "common/scripted_guis",
                    "common/buildings", "common/districts", "common/traits",
                    "common/lifestyles", "common/focuses", "common/lifestyle_perks", "common/secret_types",
                    "common/opinion_modifiers", "common/casus_belli_types",
@@ -178,7 +187,7 @@ def main():
         can_construct_showing_failures_only show_disabled unlocked_by construction_time cost_gold type_icon next_building
         district_level_requirement province_modifier ai_value LEVEL minimum_age shown_in_ruler_designer variable
         integer_range lifestyle tree parent is_highlighted xp_per_level base_xp_gain auto_selection_weight
-        character_modifier_desc
+        character_modifier_desc adj government_base
         ai_province_filter ai_will_select_province ambience auto_complete camera can_be_activity_guest
         can_start_showing_failures_only defaults entries environment guest guest_intents guest_invite_rules guest_join_chance
         header_background host_intents intents is_location_valid is_predefined map_entity max_guest_arrival_delay_time
@@ -195,14 +204,31 @@ def main():
     known = eng | vanilla_defs | mod_defs | structural | generated
     # Paramètres de macros, phases, groupes, catalyseurs, terrains, rangs, déclarés localement
     ignore_re = re.compile(r"^([A-Z][A-Z0-9_]*$|oumma_|tier_|flag:|scope:|var:|global_var:|title:|religion:|faith:|culture:|character:|situation:|situation_sub_region:|struggle:|\$|\d)")
+    assignment = re.compile(r"([\w\.:\$@-]+)\s*(\?=|<=|>=|=|<|>)")
+    government_fields = {
+        m.group(1) for p in vanilla_government_files
+        for m in assignment.finditer(strip_comments(read(p)))
+    }
+    define_groups = toplevel_names(files("common/defines", BASE))
+    schema_fields = {os.path.normcase(p): government_fields for p in government_files}
+    schema_fields.update({os.path.normcase(p): define_groups for p in files("common/defines")})
+    for folder, mod_files in [("common/laws", law_files), ("common/succession_appointment", appointment_files)]:
+        fields = {
+            m.group(1) for p in files(folder, BASE)
+            for m in assignment.finditer(strip_comments(read(p)))
+        }
+        schema_fields.update({os.path.normcase(p): fields for p in mod_files})
     unknown = {}
     for p in txt:
-        if "/localization/" in p or "zz_oumma_v06_bridge" in p or p.endswith("game_rules/00_game_rules.txt") or "oumma_v06_bridge_on_actions" in p:
+        if os.path.relpath(p, MOD).split(os.sep)[0] in {"data_binding", "gui"}:
+            continue  # déclarations Jomini de l'interface, hors des clés de gameplay
+        if "/localization/" in p or "zz_oumma_v06_bridge" in p or p.endswith(("game_rules/00_game_rules.txt", "00_grant_titles_interaction.txt", "00_council_positions.txt")) or "oumma_v06_bridge_on_actions" in p:
             continue  # copies d'objets vanilla : leurs clés sont celles du jeu
         t = re.sub(r'"[^"\n]*"', '""', strip_comments(read(p)))
-        for m in re.finditer(r"([\w\.:\$@-]+)\s*(\?=|<=|>=|=|<|>)", t):
+        file_fields = schema_fields.get(os.path.normcase(p), ())
+        for m in assignment.finditer(t):
             k = m.group(1)
-            if ignore_re.match(k) or k in known:
+            if ignore_re.match(k) or k in known or k in file_fields:
                 continue
             head = k.split(".")[0]
             if head in known or ignore_re.match(head):
@@ -214,8 +240,23 @@ def main():
             continue
         warnings.append(f"clé inconnue à vérifier : {k} ({', '.join(sorted(ps))})")
 
+    # Les liaisons GUI peuvent référencer un texte par nom dynamique.
+    loc = {}
+    for lang in ["english", "french"]:
+        keys = set()
+        for p in glob.glob(os.path.join(MOD, "localization", lang, "**", "*.yml"), recursive=True):
+            t = read(p)
+            if not t.lstrip().startswith(f"l_{lang}:"):
+                errors.append(f"en-tête de langue incorrect : {os.path.relpath(p, ROOT)}")
+            keys |= set(re.findall(r"^\s+([\w\.\-]+):\d*\s", t, re.M))
+        loc[lang] = keys
+    localized_names = loc["english"] & loc["french"]
+
     # 3. références
     all_mod = "\n".join(strip_comments(read(p)) for p in txt)
+    gui_sources = "\n".join(read(p) for p in glob.glob(os.path.join(MOD, "gui", "**", "*.gui"), recursive=True))
+    mod_defs |= set(re.findall(r'^\s*(?:name|widgetid)\s*=\s*"(oumma_\w+)"', gui_sources, re.M))
+    mod_defs |= set(re.findall(r"\b(?:GetVariableSystem|VariableSystem)\.(?:Set|SetOrToggle|Toggle)\(\s*'(oumma_\w+)'", gui_sources))
     mod_defs |= set(re.findall(r"save_(?:temporary_)?scope_as\s*=\s*(\w+)", all_mod))
     mod_defs |= set(re.findall(r"add_to_(?:temporary_)?list\s*=\s*(\w+)", all_mod))
     # L06 : options de toutes les règles du mod, listes de variables, portées sauvegardées par paramètre de macro
@@ -223,10 +264,14 @@ def main():
     rule_files = [f for f in files("common/game_rules") if not f.endswith("00_game_rules.txt")]
     for f in rule_files:
         mod_defs |= set(re.findall(r"^\t(oumma_\w+) = \{", read(f), re.M))
-    mod_defs |= set(re.findall(r"\bSAVE\s*=\s*(oumma_\w+)", all_mod))
+    mod_defs |= set(re.findall(r"\b(?:SAVE|LIST)\s*=\s*(oumma_\w+)", all_mod))
     mod_defs |= set(re.findall(r"^namespace\s*=\s*(\w+)", all_mod, re.M))
     for grp in re.findall(r"saved_scopes\s*=\s*\{([^}]*)\}", all_mod):
         mod_defs |= set(grp.split())
+    # Variables dont le nom passe par KEY, entier ou composé (KEY = oumma_l01_$KIND$_revision)
+    for key in set(re.findall(r"\bKEY\s*=\s*(oumma_[\w$]+)", all_mod)):
+        pat = re.sub(r"\\\$\w+\\\$", r"\\w+", re.escape(key))
+        mod_defs |= set(re.findall(r"\b" + pat + r"\b", all_mod))
     # Textes passés par paramètre (TITLE = clé de toast) : définis par la localisation, contrôlés en 4.
     title_params = set(re.findall(r"\bTITLE\s*=\s*(oumma_\w+)", all_mod))
     mod_defs |= title_params
@@ -240,7 +285,7 @@ def main():
         if not any(pat.match(d) for d in mod_defs):
             errors.append(f"nom composé sans définition correspondante : {comp}")
     for ref in set(re.findall(r"\b(oumma_[a-z0-9_]+)\b(?!\$)", all_mod)):
-        if ref in mod_defs or ref.startswith(("oumma_phase_", "oumma_front_", "oumma_group_", "oumma_set_", "oumma_param_",
+        if ref in mod_defs or ref in localized_names or ref.startswith(("oumma_phase_", "oumma_front_", "oumma_group_", "oumma_set_", "oumma_param_",
                                               "oumma_region_", "oumma_catalyst_", "oumma_rule_", "oumma_chronicle_")):
             continue
         # variables et listes
@@ -253,15 +298,6 @@ def main():
         errors.append(f"identifiant oumma_ utilisé mais non défini : {ref}")
 
     # 4. textes
-    loc = {}
-    for lang in ["english", "french"]:
-        keys = set()
-        for p in glob.glob(os.path.join(MOD, "localization", lang, "**", "*.yml"), recursive=True):
-            t = read(p)
-            if not t.lstrip().startswith(f"l_{lang}:"):
-                errors.append(f"en-tête de langue incorrect : {os.path.relpath(p, ROOT)}")
-            keys |= set(re.findall(r"^\s+([\w\.\-]+):\d*\s", t, re.M))
-        loc[lang] = keys
     needed = set(interaction_option_loc)
     # Les copies d'objets vanilla (pont des luttes, zz_oumma_v06_bridge) gardent les textes du jeu
     defs_by_folder = lambda folder: toplevel_names([f for f in files(folder) if "zz_oumma_v06_bridge" not in f and not f.endswith("00_game_rules.txt")])
@@ -275,6 +311,10 @@ def main():
         if "zz_oumma_v06_bridge" not in p and toplevel_names([p]) & overrides:
             inherited |= set(re.findall(r"^\s*selection_tooltip\s*=\s*([\w.\-]+)[ \t]*$",
                                         strip_comments(read(p)), re.M))
+    for g in government_defs - vanilla_government_defs:
+        needed |= {g, g + "_desc"}
+    for law in law_defs - vanilla_law_defs:
+        needed |= {law, law + "_desc"}
     for m in defs_by_folder("common/modifiers"):
         needed |= {m}
     for c in defs_by_folder("common/situation/catalysts"):
@@ -284,7 +324,7 @@ def main():
     for f in rule_files:
         for s in re.findall(r"^\t(oumma_\w+) = \{", read(f), re.M):
             needed |= {"setting_" + s, "setting_" + s + "_desc"}
-    for ci in defs_by_folder("common/character_interactions"):
+    for ci in defs_by_folder("common/character_interactions") - toplevel_names(files("common/character_interactions", BASE)):
         needed |= {ci}
     needed |= title_params
     for cp in defs_by_folder("common/court_positions/types"):

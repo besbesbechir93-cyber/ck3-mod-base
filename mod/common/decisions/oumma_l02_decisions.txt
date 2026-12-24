@@ -6,7 +6,6 @@ oumma_l02_found_dar_decision = {
 	ai_check_interval = 24
 
 	is_shown = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l01_sovereign_trigger = yes
 		highest_held_title_tier >= tier_kingdom
 		NOT = { exists = title:h_dar_al_islam.holder }
@@ -18,7 +17,14 @@ oumma_l02_found_dar_decision = {
 		OR = {
 			custom_tooltip = {
 				text = oumma_dar_found_diplomatic
-				oumma_dar_diplomatic_foundation_trigger = yes
+				OR = {
+					oumma_dar_diplomatic_foundation_trigger = yes
+					AND = {
+						oumma_qa_prepared_dar_trigger = yes
+						primary_title ?= { oumma_l01_project_active_trigger = yes }
+						oumma_l01_project_support_value >= oumma_l02_supporters_needed
+					}
+				}
 			}
 			custom_tooltip = {
 				text = oumma_dar_found_religious
@@ -27,11 +33,6 @@ oumma_l02_found_dar_decision = {
 			custom_tooltip = {
 				text = oumma_dar_found_territorial
 				oumma_dar_territorial_foundation_trigger = yes
-			}
-			AND = {
-				oumma_qa_prepared_dar_trigger = yes
-				primary_title ?= { oumma_l01_project_active_trigger = yes }
-				oumma_l01_project_support_value >= oumma_l02_supporters_needed
 			}
 		}
 		custom_tooltip = {
@@ -55,11 +56,8 @@ oumma_l02_found_dar_decision = {
 		hidden_effect = {
 			oumma_l02_found_dar_effect = yes
 			remove_global_variable = oumma_hegemon_lost_done
+			oumma_cycle_major_catalyst_effect = { CATALYST = oumma_catalyst_dar_al_islam_founded }
 			situation:oumma_situation ?= {
-				every_situation_sub_region = {
-					limit = { has_variable = oumma_awake }
-					trigger_sub_region_catalyst = oumma_catalyst_dar_al_islam_founded
-				}
 				record_situation_special_event = {
 					key = oumma_chronicle_dar_al_islam
 					phase = oumma_phase_caliphate
@@ -72,20 +70,3 @@ oumma_l02_found_dar_decision = {
 	ai_will_do = { base = 1000 }
 }
 
-oumma_l02_view_dar_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
-	decision_group_type = oumma
-	sort_order = 95
-	ai_check_interval = 0
-	is_shown = {
-		is_ai = no
-		oumma_l01_enabled_trigger = yes
-		OR = {
-			oumma_l01_sovereign_trigger = yes
-			has_title = title:h_dar_al_islam
-		}
-	}
-	is_valid = { always = yes }
-	effect = { trigger_event = oumma_l02.0100 }
-	ai_will_do = { base = 0 }
-}

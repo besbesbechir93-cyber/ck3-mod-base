@@ -99,17 +99,23 @@ oumma_on_situation_start_effect = {
 	set_global_variable = { name = oumma_fronts_woken value = 0 }
 	set_global_variable = { name = oumma_fronts_slept value = 0 }
 	oumma_init_fronts_effect = yes
+	situation_sub_region:oumma_cycle = {
+		set_variable = { name = oumma_is_cycle value = yes }
+		set_variable = { name = oumma_phase_years value = 0 }
+	}
+	oumma_l05_init_effect = yes
 	oumma_v06_struggle_rule_effect = yes # 0.6 : règle l'un ou l'autre
-	# Fronts en sommeil déjà sous la bannière de l'islam au départ : réveillés tout de suite
+	# Empires déjà en partie sous bannière musulmane au départ : régions tout de suite
 	every_situation_sub_region = {
-		limit = { NOT = { has_variable = oumma_awake } }
+		limit = {
+			NOT = { has_variable = oumma_awake }
+			NOT = { has_variable = oumma_is_cycle }
+		}
 		oumma_front_banner_check_effect = yes
 	}
-	every_situation_sub_region = {
-		limit = { has_variable = oumma_awake }
-		oumma_front_indicators_init_effect = yes
-	}
-	oumma_set_historical_phases_effect = yes
+	oumma_cycle_accounts_effect = yes
+	set_global_variable = { name = oumma_unity value = oumma_unity_target }
+	situation_sub_region:oumma_cycle = { oumma_set_historical_phase_effect = yes }
 	set_global_variable = { name = oumma_phase_changes value = 0 }
 	set_global_variable = { name = oumma_setup_done value = yes }
 	oumma_mirror_globals_effect = yes
@@ -119,19 +125,6 @@ oumma_on_situation_start_effect = {
 	}
 }
 
-# scope = front. Phase de départ selon la stabilité (fronts sans histoire écrite, ou après 1250).
-# Les phases historiques par front sont générées dans oumma_front_effects.txt.
-oumma_front_phase_by_stability_effect = {
-	if = {
-		limit = { oumma_front_stability >= 65 }
-		change_phase = oumma_phase_caliphate
-	}
-	else_if = {
-		limit = { oumma_front_stability <= 35 }
-		change_phase = oumma_phase_fragmentation
-	}
-	else = { change_phase = oumma_phase_coexistence }
-}
 
 ############################
 # Fronts en sommeil : réveil et mise en sommeil
@@ -156,7 +149,6 @@ oumma_front_banner_check_effect = {
 			var:oumma_banner_share < oumma_front_sleep_threshold
 			# L05 : un front éveillé ancré dans le réseau ne s'endort qu'à la moitié du seuil.
 			OR = {
-				oumma_l01_enabled_trigger = no
 				NOT = { oumma_l05_exposed_trigger = { MIN = oumma_l05_anchor_exposure } }
 				var:oumma_banner_share < { value = oumma_front_sleep_threshold multiply = 0.5 }
 			}
@@ -165,19 +157,13 @@ oumma_front_banner_check_effect = {
 	}
 }
 
-# scope = front
+# scope = région qui entre dans le cycle
 oumma_front_wake_effect = {
-	set_variable = { name = oumma_soc_waking value = yes }
 	set_variable = { name = oumma_awake value = yes }
-	oumma_front_indicators_init_effect = yes
-	if = {
-		limit = { NOT = { sub_region_current_phase = oumma_phase_sultans } }
-		change_phase = oumma_phase_sultans
-	}
-	remove_variable = oumma_soc_waking
 	if = {
 		limit = { has_global_variable = oumma_setup_done }
 		change_global_variable = { name = oumma_fronts_woken add = 1 }
+		oumma_region_yearly_effect = yes
 		situation:oumma_situation ?= {
 			record_situation_special_event = {
 				key = oumma_chronicle_front_awake
@@ -187,22 +173,21 @@ oumma_front_wake_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=front_awake"
+		error_log = "OUMMA|v=0.10.0|event=front_awake"
 		debug_log_scopes = yes
 	}
 }
 
 # scope = front
 oumma_front_sleep_effect = {
-	oumma_soc_reset_effect = yes
 	remove_variable = oumma_awake
 	if = {
-		limit = { exists = var:oumma_aid_bonus }
-		remove_variable = oumma_aid_bonus
+		limit = { exists = var:oumma_guardian }
+		remove_variable = oumma_guardian
 	}
 	if = {
-		limit = { exists = var:oumma_invasion_malus }
-		remove_variable = oumma_invasion_malus
+		limit = { exists = var:oumma_stability }
+		remove_variable = oumma_stability
 	}
 	change_global_variable = { name = oumma_fronts_slept add = 1 }
 	situation:oumma_situation ?= {
@@ -213,7 +198,7 @@ oumma_front_sleep_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=front_asleep"
+		error_log = "OUMMA|v=0.10.0|event=front_asleep"
 		debug_log_scopes = yes
 	}
 }
@@ -224,18 +209,19 @@ oumma_front_sleep_effect = {
 
 # root = situation
 oumma_situation_yearly_effect = {
-	# Fronts éveillés hors fronts de base : vérifiés chaque année. Fronts en sommeil : une chance sur cinq par an.
+	# Régions entrées en cours de partie : vérifiées chaque année. Autres empires : une chance sur cinq par an.
 	every_situation_sub_region = {
-		limit = { NOT = { has_variable = oumma_core } }
-		if = {
-			limit = { has_variable = oumma_awake }
-			oumma_front_banner_check_effect = yes
+		limit = {
+			NOT = { has_variable = oumma_core }
+			NOT = { has_variable = oumma_is_cycle }
 		}
-		# L05 : un front en sommeil fortement lié aux autres est examiné chaque année.
-		else_if = {
+		if = {
 			limit = {
-				oumma_l01_enabled_trigger = yes
-				oumma_l05_exposed_trigger = { MIN = oumma_l05_watch_exposure }
+				OR = {
+					has_variable = oumma_awake
+					# L05 : un empire fortement lié aux régions est examiné chaque année.
+					oumma_l05_exposed_trigger = { MIN = oumma_l05_watch_exposure }
+				}
 			}
 			oumma_front_banner_check_effect = yes
 		}
@@ -246,135 +232,30 @@ oumma_situation_yearly_effect = {
 			}
 		}
 	}
-	every_situation_sub_region = {
-		limit = { has_variable = oumma_awake }
-		oumma_front_yearly_effect = yes
+	situation_sub_region:oumma_cycle = {
+		set_variable = { name = oumma_cycle_events value = 0 }
+		change_variable = { name = oumma_phase_years add = 1 }
 	}
-	# L05 : réseaux entre fronts (après les bilans ; consommés par le bilan L04 de l'an prochain).
-	if = {
-		limit = { oumma_l01_enabled_trigger = yes }
-		oumma_l05_network_yearly_effect = yes
-	}
+	oumma_cycle_accounts_effect = yes
+	# L05 : réseaux entre régions (après les bilans ; consommés par le bilan de l'an prochain).
+	oumma_l05_network_yearly_effect = yes
 	oumma_unity_yearly_effect = yes
+	situation_sub_region:oumma_cycle = { oumma_cycle_review_points_effect = yes }
 	oumma_hegemon_check_effect = yes
+	oumma_cycle_resync_effect = yes
 	oumma_mirror_globals_effect = yes
 }
 
-# scope = sous-région (front)
-oumma_front_yearly_effect = {
-	# Mouvements (parts, chefs), puis indicateurs et stabilité, puis conditions de phase
-	oumma_mv_front_update_effect = yes
-	oumma_soc_bilan_effect = yes
-	oumma_front_indicators_update_effect = yes
-	oumma_soc_delta_effect = yes
-	# 0.8.8 : âge de la phase ; pas de points annuels avant oumma_phase_min_years (les phases changeaient chaque année)
-	if = {
-		limit = { NOT = { has_variable = oumma_phase_years } }
-		set_variable = { name = oumma_phase_years value = 0 }
+# root = situation. Mouvements de l'Oumma, puis bilan de chaque région, puis mesures communes.
+oumma_cycle_accounts_effect = {
+	situation_sub_region:oumma_cycle = { oumma_cycle_mv_update_effect = yes }
+	every_situation_sub_region = {
+		limit = { has_variable = oumma_awake }
+		oumma_region_yearly_effect = yes
 	}
-	change_variable = { name = oumma_phase_years add = 1 }
-	# L03 : ordre politique lu depuis les accords (règle Accords négociés).
-	if = {
-		limit = { oumma_l01_enabled_trigger = yes }
-		oumma_l03_front_order_effect = yes
-		# L04 : bilan civilisationnel (six domaines, état avec hystérésis).
-		oumma_l04_front_civ_effect = yes
-	}
-	if = {
-		limit = { var:oumma_phase_years >= oumma_phase_min_years }
-		oumma_front_phase_conditions_effect = yes
-		if = {
-			limit = { oumma_l01_enabled_trigger = yes }
-			oumma_l03_front_order_catalysts_effect = yes
-			oumma_l04_front_civ_catalysts_effect = yes
-		}
-	}
-	if = {
-		limit = { has_variable = oumma_core }
-		set_variable = { name = oumma_banner_share value = oumma_front_banner_share }
-	}
-	# Les aides et dégâts s'estompent
-	if = {
-		limit = { exists = var:oumma_aid_bonus }
-		change_variable = { name = oumma_aid_bonus subtract = 3 }
-		if = {
-			limit = { var:oumma_aid_bonus <= 0 }
-			remove_variable = oumma_aid_bonus
-		}
-	}
-	if = {
-		limit = { exists = var:oumma_invasion_malus }
-		change_variable = { name = oumma_invasion_malus subtract = 4 }
-		if = {
-			limit = { var:oumma_invasion_malus <= 0 }
-			remove_variable = oumma_invasion_malus
-		}
-	}
-	# Catalyseurs du bilan (0.8.8 : seulement quand la phase a l'âge minimal)
-	if = {
-		limit = { var:oumma_phase_years >= oumma_phase_min_years }
-		# Usure de phase : chaque année, des points vers la phase suivante naturelle (seule cible de ce catalyseur).
-		# L03 : pas d'usure automatique sous la règle Accords négociés (max_duration reste la borne).
-		if = {
-			limit = { oumma_l01_enabled_trigger = no }
-			trigger_sub_region_catalyst = oumma_catalyst_phase_fatigue
-		}
-		if = {
-			limit = { oumma_front_stability <= 15 }
-			trigger_sub_region_catalyst = oumma_catalyst_front_collapse
-		}
-		if = {
-			limit = { oumma_front_stability <= 35 }
-			trigger_sub_region_catalyst = oumma_catalyst_front_divided
-		}
-		else_if = {
-			limit = { oumma_front_stability >= 65 }
-			trigger_sub_region_catalyst = oumma_catalyst_front_consolidated
-		}
-		if = {
-			limit = { oumma_front_muslim_held_share <= 0.65 }
-			trigger_sub_region_catalyst = oumma_catalyst_infidel_pressure
-		}
-		if = {
-			limit = { oumma_front_muslim_civil_wars >= 1 }
-			oumma_soc_muslim_civil_war_effect = yes
-		}
-		else_if = {
-			limit = {
-				oumma_front_stability >= 45
-				oumma_front_muslim_share >= 0.3
-				oumma_front_muslim_share <= 0.9
-			}
-			trigger_sub_region_catalyst = oumma_catalyst_peaceful_exchange
-		}
-		if = {
-			limit = { global_var:oumma_unity >= 70 }
-			trigger_sub_region_catalyst = oumma_catalyst_unity_high
-		}
-		else_if = {
-			limit = { global_var:oumma_unity <= 30 }
-			trigger_sub_region_catalyst = oumma_catalyst_unity_low
-		}
-	}
-	# Le front pèse sur le Rayonnement de ses grands souverains musulmans
-	save_temporary_scope_as = oumma_front_scope
-	every_situation_sub_region_participant = {
-		limit = {
-			oumma_is_muslim_trigger = yes
-			highest_held_title_tier >= tier_duchy
-			exists = capital_county
-			scope:oumma_front_scope = { situation_sub_region_has_county = prev.capital_county }
-		}
-		if = {
-			limit = { scope:oumma_front_scope = { oumma_front_stability >= 60 } }
-			oumma_change_rayonnement_effect = { VALUE = oumma_rayonnement_yearly_gain }
-		}
-		else_if = {
-			limit = { scope:oumma_front_scope = { oumma_front_stability < 40 } }
-			oumma_change_rayonnement_effect = { VALUE = -3 }
-		}
-	}
+	situation_sub_region:oumma_cycle = { oumma_cycle_measures_effect = yes }
 }
+
 
 # root = situation
 oumma_unity_yearly_effect = {
@@ -417,16 +298,13 @@ oumma_unity_yearly_effect = {
 	}
 }
 
-# Dar al-Islam perdu : la crise frappe tous les fronts une fois (SIT-05).
+# Dar al-Islam perdu : la crise menace toute l'Oumma, une fois (SIT-05).
 oumma_hegemon_check_effect = {
 	if = {
 		limit = {
 			OR = {
 				has_global_variable = created_dar_al_islam
-				AND = {
-					oumma_l01_enabled_trigger = yes
-					title:h_dar_al_islam = { has_variable = oumma_l02_foundations }
-				}
+				title:h_dar_al_islam = { has_variable = oumma_l02_foundations }
 			}
 			NOT = { has_global_variable = oumma_hegemon_lost_done }
 			OR = {
@@ -435,10 +313,7 @@ oumma_hegemon_check_effect = {
 			}
 		}
 		set_global_variable = { name = oumma_hegemon_lost_done value = yes }
-		every_situation_sub_region = {
-			limit = { has_variable = oumma_awake }
-			trigger_sub_region_catalyst = oumma_catalyst_hegemon_lost
-		}
+		oumma_cycle_major_catalyst_effect = { CATALYST = oumma_catalyst_hegemon_lost }
 		record_situation_special_event = {
 			key = oumma_chronicle_hegemon_lost
 			phase = oumma_phase_crisis
@@ -456,133 +331,37 @@ oumma_hegemon_check_effect = {
 
 # oumma_mirror_globals_effect est généré dans oumma_front_effects.txt.
 
-############################
-# Changement de phase (SIT-02, CHR-01)
-############################
 
-# root = situation, scope:situation_sub_region = front
-oumma_on_phase_start_effect = {
-	if = {
-		limit = { scope:situation_sub_region = { has_variable = oumma_awake } }
-		change_global_variable = { name = oumma_phase_changes add = 1 }
-	}
-	scope:situation_sub_region = {
-		save_scope_as = oumma_changed_front
-		if = {
-			limit = {
-				has_global_variable = oumma_setup_done
-				has_variable = oumma_awake
-				has_variable = oumma_last_phase
-				NOT = { has_variable = oumma_soc_waking }
-				NOT = { var:oumma_last_phase = $PHASE$ }
-			}
-			oumma_soc_archive_effect = { NEXT = $PHASE$ }
-		}
-		if = {
-			limit = { has_variable = oumma_last_phase NOT = { var:oumma_last_phase = $PHASE$ } }
-			set_variable = { name = oumma_phase_really_changed value = yes days = 1 }
-		}
-		set_variable = { name = oumma_last_phase value = $PHASE$ }
-		# 0.8.8 : la nouvelle phase repart de zéro an
-		if = {
-			limit = { has_variable = oumma_phase_really_changed }
-			set_variable = { name = oumma_phase_years value = 0 }
-		}
-		if = {
-			limit = { has_variable = oumma_awake has_global_variable = oumma_setup_done NOT = { has_variable = oumma_soc_waking } }
-			oumma_mv_phase_rewards_effect = yes
-		}
-		every_situation_sub_region_participant = {
-			limit = {
-				has_global_variable = oumma_setup_done
-				scope:oumma_changed_front = { has_variable = oumma_awake has_variable = oumma_phase_really_changed }
-				is_ai = no
-				exists = capital_county
-				scope:oumma_changed_front = { situation_sub_region_has_county = prev.capital_county }
-			}
-			set_variable = { name = oumma_notify_phase value = $PHASE$ days = 30 }
-			set_variable = { name = oumma_notify_front value = scope:oumma_changed_front.var:oumma_front days = 30 }
-			trigger_event = oumma_sit.0001
-		}
-		if = { limit = { has_variable = oumma_phase_really_changed } remove_variable = oumma_phase_really_changed }
-	}
-	oumma_mirror_globals_effect = yes
-	if = {
-		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=phase_change"
-		debug_log_scopes = yes
-	}
-}
 
 ############################
 # Catalyseurs depuis un comté ou un personnage
 ############################
 
-# $COUNTY$ = comté où l'événement a lieu
+# $COUNTY$ = comté où l'événement a lieu ; il doit être dans une région du cycle.
 oumma_county_catalyst_effect = {
-	situation:oumma_situation ?= {
-		every_situation_sub_region = {
-			limit = {
-				has_variable = oumma_awake
-				situation_sub_region_has_county = $COUNTY$
-			}
-			trigger_sub_region_catalyst = $CATALYST$
+	if = {
+		limit = {
+			exists = $COUNTY$
+			$COUNTY$ = { oumma_county_in_cycle_trigger = yes }
 		}
+		oumma_cycle_catalyst_effect = { CATALYST = $CATALYST$ }
 	}
 }
 
-# scope = personnage ; le catalyseur vise le front de sa capitale
+# scope = personnage qui vit le cycle : souverain musulman, ou capitale dans une région du cycle.
 oumma_character_catalyst_effect = {
 	if = {
-		limit = { exists = capital_county }
-		capital_county = { save_scope_as = oumma_catalyst_county }
-		oumma_county_catalyst_effect = { COUNTY = scope:oumma_catalyst_county CATALYST = $CATALYST$ }
-	}
-}
-
-############################
-# Rayonnement (SIT-07)
-############################
-
-oumma_change_rayonnement_effect = {
-	if = {
-		limit = { NOT = { has_variable = oumma_rayonnement } }
-		set_variable = { name = oumma_rayonnement value = 0 }
-	}
-	change_variable = { name = oumma_rayonnement add = $VALUE$ }
-	clamp_variable = { name = oumma_rayonnement min = 0 max = 100 }
-}
-
-# scope = personnage ; flag du front d'aide dans $FRONT$
-oumma_aid_front_effect = {
-	situation:oumma_situation ?= {
-		every_situation_sub_region = {
-			limit = { var:oumma_front ?= $FRONT$ }
-			if = {
-				limit = { NOT = { exists = var:oumma_aid_bonus } }
-				set_variable = { name = oumma_aid_bonus value = 0 }
+		limit = {
+			OR = {
+				oumma_is_muslim_trigger = yes
+				oumma_character_in_awake_front_trigger = yes
 			}
-			change_variable = { name = oumma_aid_bonus add = 15 }
-			clamp_variable = { name = oumma_aid_bonus min = 0 max = 30 }
-			trigger_sub_region_catalyst = oumma_catalyst_front_aided
 		}
+		oumma_cycle_catalyst_effect = { CATALYST = $CATALYST$ }
 	}
 }
 
-oumma_become_patron_effect = {
-	set_variable = { name = oumma_patron_front value = $FRONT$ }
-	add_character_modifier = { modifier = oumma_protector_modifier years = 20 }
-	situation:oumma_situation ?= { add_manual_participant = prev }
-}
 
-oumma_stop_patron_effect = {
-	if = {
-		limit = { has_variable = oumma_patron_front }
-		remove_variable = oumma_patron_front
-		remove_character_modifier = oumma_protector_modifier
-		situation:oumma_situation ?= { remove_manual_participant = prev }
-	}
-}
 
 ############################
 # Califat vivant (CAL-01)
@@ -651,16 +430,14 @@ oumma_war_end_catalyst_effect = {
 				$WINNER$ = { oumma_is_muslim_trigger = yes }
 				$LOSER$ = { oumma_is_muslim_trigger = yes }
 			}
-			$LOSER$ = { oumma_soc_war_region_effect = { TYPE = muslim_civil_war } }
-			oumma_v06_alignment_war_effect = { WINNER = $WINNER$ LOSER = $LOSER$ } # 0.6
+			oumma_cycle_catalyst_effect = { CATALYST = oumma_catalyst_muslim_civil_war }
 		}
 		else_if = {
 			limit = {
 				$WINNER$ = { oumma_is_muslim_trigger = yes }
 				$LOSER$ = { oumma_is_muslim_trigger = no }
 			}
-			$LOSER$ = { oumma_soc_war_region_effect = { TYPE = holy_war_won } }
-			$WINNER$ = { oumma_change_rayonnement_effect = { VALUE = 5 } }
+			$LOSER$ = { oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_holy_war_won } }
 		}
 		else_if = {
 			limit = {
@@ -669,7 +446,6 @@ oumma_war_end_catalyst_effect = {
 			}
 			$LOSER$ = {
 				oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_holy_war_lost }
-				oumma_change_rayonnement_effect = { VALUE = -5 }
 			}
 			if = {
 				limit = { $WINNER$ = { has_religion = religion:christianity_religion NOT = { has_title = title:e_byzantium } } }
@@ -698,23 +474,23 @@ oumma_invasion_yearly_effect = {
 					chance = {
 						value = oumma_invasion_yearly_chance
 						if = {
-							limit = { sub_region_current_phase = oumma_phase_crisis }
+							limit = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_crisis } }
 							multiply = 2
 						}
 						else_if = {
-							limit = { sub_region_current_phase = oumma_phase_caliphate }
+							limit = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
 							multiply = 0.5
 						}
 						else_if = {
-							limit = { sub_region_current_phase = oumma_phase_fragmentation }
+							limit = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_fragmentation } }
 							multiply = 1.2
 						}
 						else_if = {
-							limit = { sub_region_current_phase = oumma_phase_coexistence }
+							limit = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_coexistence } }
 							multiply = 0.7
 						}
 						else_if = {
-							limit = { sub_region_current_phase = oumma_phase_renewal }
+							limit = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_renewal } }
 							multiply = 0.8
 						}
 						# Les invasions historiques sont plus probables à leur époque (table des fronts)
@@ -729,13 +505,9 @@ oumma_invasion_yearly_effect = {
 
 # scope = front envahi
 oumma_steppe_invasion_effect = {
-	trigger_sub_region_catalyst = oumma_catalyst_steppe_invasion
-	if = {
-		limit = { NOT = { exists = var:oumma_invasion_malus } }
-		set_variable = { name = oumma_invasion_malus value = 0 }
-	}
-	change_variable = { name = oumma_invasion_malus add = 20 }
-	clamp_variable = { name = oumma_invasion_malus min = 0 max = 40 }
+	oumma_cycle_catalyst_effect = { CATALYST = oumma_catalyst_steppe_invasion }
+	oumma_region_bonus_effect = { D = mil VALUE = -15 }
+	oumma_region_bonus_effect = { D = eco VALUE = -10 }
 	change_global_variable = { name = oumma_invasions_count add = 1 }
 	random_situation_sub_region_county = {
 		limit = { NOT = { has_county_modifier = oumma_steppe_devastation_modifier } }
@@ -761,21 +533,17 @@ oumma_steppe_invasion_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=invasion"
+		error_log = "OUMMA|v=0.10.0|event=invasion"
 		debug_log_scopes = yes
 	}
 }
 
-# Same territorial routing as the war callbacks. Exactly one variant per front.
-oumma_soc_war_region_effect = {
+# La khutba pèse sur la légitimité du calife une fois par an dans chaque sens :
+# cinq khutbas par an chez les souverains IA la tenaient sinon à 90.
+oumma_khutba_legitimacy_effect = {
 	if = {
-		limit = { exists = capital_county }
-		capital_county = { save_scope_as = oumma_soc_county }
-		situation:oumma_situation ?= {
-			every_situation_sub_region = {
-				limit = { has_variable = oumma_awake situation_sub_region_has_county = scope:oumma_soc_county }
-				oumma_soc_$TYPE$_effect = yes
-			}
-		}
+		limit = { NOT = { has_global_variable = oumma_khutba_$KEY$_year } }
+		set_global_variable = { name = oumma_khutba_$KEY$_year value = yes years = 1 }
+		oumma_v07_change_legitimacy_effect = { VALUE = $VALUE$ }
 	}
 }

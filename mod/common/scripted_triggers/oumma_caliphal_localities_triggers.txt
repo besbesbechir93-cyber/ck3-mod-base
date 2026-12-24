@@ -1,0 +1,178 @@
+﻿# Character scope. The historical rule keeps its existing path.
+oumma_caliphal_localities_sponsor_trigger = {
+	oumma_l02_hegemon_trigger = yes
+	oumma_caliphal_has_administrative_family_trigger = yes
+	title:h_dar_al_islam = { has_variable = oumma_dar_proclaimed }
+}
+
+oumma_caliphal_localities_can_open_trigger = {
+	oumma_caliphal_localities_sponsor_trigger = yes
+	title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_localities_consultation_open } }
+	oumma_caliphal_localities_consultation_stage_trigger = yes
+}
+
+oumma_caliphal_localities_can_consider_mandate_trigger = {
+	oumma_caliphal_localities_sponsor_trigger = yes
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_consultation_open }
+	oumma_caliphal_localities_consultation_stage_trigger = yes
+}
+
+# Character scope. Each round uses a fresh electorate and vote revision.
+oumma_caliphal_localities_consultation_stage_trigger = {
+	OR = {
+		title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_localities_mandated } }
+		oumma_caliphal_localities_pilot_can_be_ratified_trigger = yes
+		oumma_caliphal_separation_can_be_ratified_trigger = yes
+		oumma_caliphal_justice_can_be_ratified_trigger = yes
+		oumma_caliphal_can_ratify_constitution_trigger = yes
+	}
+}
+
+# Character scope: the hegemon.
+oumma_caliphal_localities_pilot_can_be_ratified_trigger = {
+	oumma_caliphal_localities_has_mandate_trigger = yes
+	title:h_dar_al_islam = {
+		has_variable = oumma_caliphal_localities_pilot_started
+		NOR = {
+			has_variable = oumma_caliphal_localities_pilot_minimum_term
+			has_variable = oumma_caliphal_localities_pilot_reform_completed
+		}
+	}
+	oumma_caliphal_localities_pilot_in_dar_trigger = yes
+	title:d_diyarrabia = {
+		any_de_jure_county = {
+			percent >= 0.5
+			title_province ?= {
+				has_holding = yes
+				has_province_modifier = oumma_dar_locality_registration_modifier
+				OR = {
+					has_province_modifier = oumma_dar_locality_village_modifier
+					has_province_modifier = oumma_dar_locality_town_modifier
+					has_province_modifier = oumma_dar_locality_medina_modifier
+					has_province_modifier = oumma_dar_locality_great_medina_modifier
+					has_province_modifier = oumma_dar_locality_imperial_city_modifier
+				}
+			}
+		}
+	}
+}
+
+# Province scope. These are the four native main holding building chains.
+oumma_caliphal_locality_native_level_trigger = {
+	OR = {
+		has_building_or_higher = $CASTLE$
+		has_building_or_higher = $CITY$
+		has_building_or_higher = $TEMPLE$
+		has_building_or_higher = $CITADEL$
+	}
+}
+
+# Character scope: the hegemon, or an administrative emperor under the Dar.
+oumma_caliphal_localities_can_consider_imperial_city_trigger = {
+	oumma_caliphal_has_administrative_family_trigger = yes
+	highest_held_title_tier >= tier_empire
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_mandated }
+	OR = {
+		has_title = title:h_dar_al_islam
+		top_liege = title:h_dar_al_islam.holder
+	}
+	capital_county ?= { de_jure_liege = title:d_diyarrabia }
+	capital_province ?= {
+		has_holding = yes
+		has_province_modifier = oumma_dar_locality_registration_modifier
+		NOT = { has_province_modifier = oumma_dar_locality_imperial_city_modifier }
+	}
+}
+
+oumma_caliphal_localities_can_establish_imperial_city_trigger = {
+	capital_province ?= {
+		has_province_modifier = oumma_dar_locality_great_medina_modifier
+		oumma_caliphal_locality_native_level_trigger = {
+			CASTLE = castle_04
+			CITY = city_04
+			TEMPLE = temple_04
+			CITADEL = temple_citadel_04
+		}
+		province_has_district = bureaucratic_district
+	}
+}
+
+# Character scope. The first consultation represents houses of landed
+# administrative vassals through their current heads.
+oumma_caliphal_localities_house_head_trigger = {
+	is_alive = yes
+	is_landed = yes
+	is_house_head = yes
+	oumma_caliphal_has_administrative_family_trigger = yes
+	top_liege = title:h_dar_al_islam.holder
+	NOT = { has_title = title:h_dar_al_islam }
+}
+
+oumma_caliphal_localities_can_vote_trigger = {
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_consultation_open }
+	oumma_caliphal_localities_house_head_trigger = yes
+	oumma_l01_signing_trigger = yes
+	title:h_dar_al_islam = {
+		is_target_in_variable_list = { name = oumma_caliphal_localities_electorate target = root.house }
+		NOR = {
+			is_target_in_variable_list = { name = oumma_caliphal_localities_supporters target = root.house }
+			is_target_in_variable_list = { name = oumma_caliphal_localities_opponents target = root.house }
+		}
+	}
+	title:h_dar_al_islam.holder ?= { oumma_caliphal_localities_sponsor_trigger = yes }
+}
+
+# Event options must still refer to the consultation that opened the ballot.
+oumma_caliphal_localities_current_ballot_trigger = {
+	oumma_caliphal_localities_can_vote_trigger = yes
+	title:h_dar_al_islam = {
+		var:oumma_caliphal_localities_revision = scope:oumma_caliphal_ballot_revision
+	}
+}
+
+# Character scope. The mandate belongs to the Dar rather than the hegemon.
+oumma_caliphal_localities_has_mandate_trigger = {
+	oumma_caliphal_localities_sponsor_trigger = yes
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_mandated }
+}
+
+# Character scope. The inventory is an opt-in observer diagnostic.
+oumma_caliphal_localities_can_audit_pilot_trigger = {
+	oumma_test_log_on_trigger = yes
+	oumma_caliphal_localities_has_mandate_trigger = yes
+	title:h_dar_al_islam = {
+		NOT = { has_variable = oumma_caliphal_localities_pilot_audited }
+	}
+}
+
+# Character scope. Check the counties' realm regardless of each barony's
+# holder or lessee.
+oumma_caliphal_localities_pilot_in_dar_trigger = {
+	title:d_diyarrabia = {
+		any_de_jure_county = { }
+		any_de_jure_county = {
+			count = all
+			holder ?= {
+				OR = {
+					this = title:h_dar_al_islam.holder
+					top_liege = title:h_dar_al_islam.holder
+				}
+			}
+		}
+	}
+}
+
+# Province scope. Registration is independent of the engine holding type.
+oumma_caliphal_locality_pending_registration_trigger = {
+	has_holding = yes
+	NOT = { has_province_modifier = oumma_dar_locality_registration_modifier }
+}
+
+# Character scope.
+oumma_caliphal_localities_pilot_has_pending_registration_trigger = {
+	title:d_diyarrabia = {
+		any_de_jure_county = {
+			any_county_province = { oumma_caliphal_locality_pending_registration_trigger = yes }
+		}
+	}
+}

@@ -1,0 +1,52 @@
+﻿oumma_caliphal_office_appointment = {
+	default_candidates = { direct_subject unlanded_noble_house_head unlanded_noble_close_family unlanded_noble_house_member holder_councilor holder_court_position holder_close_family }
+	allowed_candidate_tier = lower_or_equal
+	limit_to_de_jure = yes
+	use_investment_cap = yes
+
+	candidate_score = {
+		value = -10000
+		if = {
+			limit = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:title } }
+			add = 10000
+			if = {
+				limit = { scope:title.var:oumma_caliphal_office_career = flag:justice }
+				add = oumma_caliphal_justice_candidate_score
+			}
+			else_if = {
+				limit = {
+					OR = {
+						scope:title.var:oumma_caliphal_office_career = flag:amir
+						scope:title.var:oumma_caliphal_office_career = flag:command
+					}
+				}
+				add = martial
+			}
+			else_if = {
+				limit = {
+					OR = {
+						scope:title.var:oumma_caliphal_office_career = flag:vizier
+						scope:title.var:oumma_caliphal_office_career = flag:provinces
+					}
+				}
+				add = diplomacy
+			}
+			else_if = {
+				limit = {
+					OR = {
+						scope:title.var:oumma_caliphal_office_career = flag:kharaj
+						scope:title.var:oumma_caliphal_office_career = flag:works
+					}
+				}
+				add = stewardship
+			}
+			else_if = {
+				limit = { scope:title.var:oumma_caliphal_office_career = flag:worship }
+				add = learning
+			}
+			else = { add = intrigue }
+		}
+		add = appointment_score_base
+		add = appointment_score_final_factors
+	}
+}

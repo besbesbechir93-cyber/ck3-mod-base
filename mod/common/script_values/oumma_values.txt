@@ -18,12 +18,11 @@ oumma_speed_mult = {
 }
 
 # 0.8.8 : années minimales d'une phase avant que le bilan annuel ne pousse vers une autre
-oumma_phase_min_years = 10
+oumma_phase_min_years = 5
 
 oumma_unity_enter_threshold = 80
 oumma_unity_exit_threshold = 60
 oumma_unity_years_needed = 25
-oumma_stability_smoothing = 0.25
 
 ############################
 # Fronts (scope : sous-région de la situation)
@@ -61,49 +60,6 @@ oumma_front_muslim_held_share = {
 	divide = { value = oumma_front_county_count min = 1 }
 }
 
-# Souverains musulmans indépendants dont la capitale est dans le front.
-oumma_front_independent_muslim_rulers = {
-	value = 0
-	every_situation_sub_region_participant = {
-		limit = {
-			is_independent_ruler = yes
-			oumma_is_muslim_trigger = yes
-			highest_held_title_tier >= tier_county
-			exists = capital_county
-			save_temporary_scope_as = oumma_front_part
-			prev = { situation_sub_region_has_county = scope:oumma_front_part.capital_county }
-		}
-		add = 1
-	}
-}
-
-# Souverains musulmans du front en guerre contre un autre musulman.
-oumma_front_muslim_civil_wars = {
-	value = 0
-	every_situation_sub_region_participant = {
-		limit = {
-			is_independent_ruler = yes
-			oumma_is_muslim_trigger = yes
-			is_at_war = yes
-			any_war_enemy = { oumma_is_muslim_trigger = yes }
-		}
-		add = 1
-	}
-}
-
-oumma_front_has_great_muslim_power = {
-	value = 0
-	if = {
-		limit = {
-			any_situation_sub_region_participant = {
-				is_independent_ruler = yes
-				oumma_is_muslim_trigger = yes
-				highest_held_title_tier >= tier_kingdom
-			}
-		}
-		value = 1
-	}
-}
 
 # Part des comtés sous la bannière de l'islam : suzerain suprême musulman ou détenteur de Dar al-Islam
 # (même un vassal non musulman de Dar al-Islam compte), tributaires de Dar al-Islam comptés pour moitié.
@@ -136,14 +92,6 @@ oumma_front_banner_share = {
 oumma_front_wake_threshold = 0.25
 oumma_front_sleep_threshold = 0.10
 
-# Stabilité visée : moyenne des cibles des quatre indicateurs (oumma_indicator_values.txt).
-oumma_front_stability_target = {
-	value = oumma_front_cohesion_target
-	add = oumma_front_authority_target
-	add = oumma_front_prosperity_target
-	add = { value = 100 subtract = oumma_front_pressure_target }
-	divide = 4
-}
 
 oumma_front_stability = {
 	value = 50
@@ -175,14 +123,22 @@ oumma_awake_front_count = {
 	}
 }
 
-oumma_unity_target = {
+oumma_cycle_county_count = {
 	value = 0
-	# Moyenne des fronts éveillés : un front réveillé compte autant qu'un front de base
 	every_situation_sub_region = {
 		limit = { has_variable = oumma_awake }
-		add = oumma_front_stability
+		add = oumma_front_county_count
 	}
-	divide = { value = oumma_awake_front_count min = 1 }
+}
+
+oumma_unity_target = {
+	value = 0
+	# Moyenne des régions du cycle, pondérée par leur nombre de comtés
+	every_situation_sub_region = {
+		limit = { has_variable = oumma_awake }
+		add = { value = oumma_front_stability multiply = oumma_front_county_count }
+	}
+	divide = { value = oumma_cycle_county_count min = 1 }
 	# Le calife pèse sur l'unité
 	if = {
 		limit = { has_global_variable = oumma_caliph_legitimacy }
@@ -220,45 +176,7 @@ oumma_unity_next = {
 	max = 100
 }
 
-############################
-# Rayonnement (SIT-07, scope : personnage)
-############################
 
-oumma_rayonnement = {
-	value = 0
-	if = {
-		limit = { has_variable = oumma_rayonnement }
-		value = var:oumma_rayonnement
-	}
-}
-
-oumma_rayonnement_max = 100
-oumma_aid_cost = 25
-oumma_patron_cost = 40
-oumma_arbitration_cost = 20
-oumma_dar_al_islam_rayonnement_needed = 80
-
-oumma_rayonnement_yearly_gain = {
-	value = 0
-	if = {
-		limit = { highest_held_title_tier >= tier_empire }
-		value = 8
-	}
-	else_if = {
-		limit = { highest_held_title_tier >= tier_kingdom }
-		value = 6
-	}
-	else_if = {
-		limit = { highest_held_title_tier >= tier_duchy }
-		value = 4
-	}
-	else = { value = 2 }
-	if = {
-		limit = { is_independent_ruler = no }
-		multiply = 0.5
-	}
-	multiply = oumma_speed_mult
-}
 
 ############################
 # Mécaniques : valeurs de base
@@ -326,7 +244,7 @@ oumma_caliph_legitimacy_yearly_change = {
 	value = 0
 	if = {
 		limit = { highest_held_title_tier >= tier_empire }
-		add = 3
+		add = 2
 	}
 	else_if = {
 		limit = { highest_held_title_tier <= tier_duchy }
@@ -351,16 +269,19 @@ oumma_caliph_legitimacy_yearly_change = {
 		limit = { is_independent_ruler = no }
 		add = -2
 	}
-	if = {
-		limit = { oumma_l01_enabled_trigger = yes }
-		add = oumma_l01_recognitions_value
-	}
-	else_if = {
-		limit = { has_variable = oumma_recognitions }
-		add = var:oumma_recognitions
-	}
-	add = -1
+	# Deux reconnaissances suffisent : au-delà, elles tenaient le calife à 90.
+	add = { value = oumma_l01_recognitions_value max = 2 }
+	add = -2
 	multiply = oumma_link_caliph_legitimacy_mult
+	# Retour vers 50 : sans lui, la légitimité restait à 90 de 873 à 928. Indépendant de la phase.
+	if = {
+		limit = { has_variable = oumma_caliph_legitimacy }
+		add = {
+			value = 50
+			subtract = var:oumma_caliph_legitimacy
+			multiply = 0.2
+		}
+	}
 	multiply = oumma_speed_mult
 }
 
@@ -435,7 +356,3 @@ oumma_display_caliph_legitimacy = {
 	}
 }
 
-# Coûts négatifs (un argument de macro ne peut pas contenir d'accolades)
-oumma_aid_cost_neg = { value = oumma_aid_cost multiply = -1 }
-oumma_patron_cost_neg = { value = oumma_patron_cost multiply = -1 }
-oumma_arbitration_cost_neg = { value = oumma_arbitration_cost multiply = -1 }

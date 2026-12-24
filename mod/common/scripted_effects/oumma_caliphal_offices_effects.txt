@@ -1,0 +1,554 @@
+﻿# Civil title scope: configure the seat. A closed seat can stay closed under
+# AI control, and a vacancy preserves the existing native title and its arms.
+oumma_caliphal_open_office_effect = {
+	set_variable = { name = oumma_caliphal_$OFFICE$_open_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
+	if = {
+		limit = { has_variable = oumma_caliphal_$OFFICE$_closed_era }
+		remove_variable = oumma_caliphal_$OFFICE$_closed_era
+	}
+}
+
+oumma_caliphal_close_office_effect = {
+	remove_variable = oumma_caliphal_$OFFICE$_open_era
+	set_variable = { name = oumma_caliphal_$OFFICE$_closed_era value = title:h_dar_al_islam.var:oumma_dar_charter_era }
+	var:oumma_caliphal_$OFFICE$_title ?= {
+		oumma_caliphal_remove_office_holder_effect = {
+			KIND = flag:oumma_history_kind_dismissed
+			REASON = flag:seat_closed
+			AUTHORITY = $AUTHORITY$
+		}
+	}
+}
+
+# Actual office title scope. The holder loses this title alone.
+oumma_caliphal_remove_office_holder_effect = {
+	if = {
+		limit = { exists = holder }
+		save_temporary_scope_as = oumma_office_to_vacate
+		holder = {
+			save_temporary_scope_as = oumma_history_removed_holder
+			destroy_title = scope:oumma_office_to_vacate
+		}
+		if = {
+			limit = { NOT = { holder ?= { this = scope:oumma_history_removed_holder } } }
+			if = {
+				limit = { var:oumma_caliphal_office_career = flag:command }
+				oumma_caliphal_record_office_removal_effect = { BRANCH = command KIND = $KIND$ REASON = $REASON$ AUTHORITY = $AUTHORITY$ }
+			}
+			else_if = {
+				limit = { var:oumma_caliphal_office_career = flag:justice }
+				oumma_caliphal_record_office_removal_effect = { BRANCH = justice KIND = $KIND$ REASON = $REASON$ AUTHORITY = $AUTHORITY$ }
+			}
+		}
+	}
+}
+
+# Applies the same removal as before while preserving the reason for the audit.
+oumma_caliphal_remove_invalid_officer_effect = {
+	save_temporary_scope_value_as = { name = oumma_history_removal_reason value = flag:ineligible }
+	if = {
+		limit = { NOT = { var:oumma_caliphal_territory ?= { oumma_caliphal_office_jurisdiction_trigger = yes } } }
+		save_temporary_scope_value_as = { name = oumma_history_removal_reason value = flag:jurisdiction_lost }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				oumma_caliphal_separation_active_trigger = no
+				AND = {
+					var:oumma_caliphal_office_career = flag:justice
+					oumma_caliphal_justice_active_trigger = no
+				}
+			}
+		}
+		save_temporary_scope_value_as = { name = oumma_history_removal_reason value = flag:reform_inactive }
+	}
+	else_if = {
+		limit = { NOT = { has_title_law = oumma_caliphal_office_succession_law } }
+		save_temporary_scope_value_as = { name = oumma_history_removal_reason value = flag:law_invalid }
+	}
+	if = {
+		limit = { oumma_caliphal_office_seat_is_current_trigger = yes }
+		oumma_caliphal_return_office_effect = { REASON = scope:oumma_history_removal_reason }
+	}
+	else = {
+		oumma_caliphal_remove_office_holder_effect = {
+			KIND = flag:oumma_history_kind_dismissed
+			REASON = scope:oumma_history_removal_reason
+			AUTHORITY = flag:oumma_history_authority_rules
+		}
+	}
+}
+
+# Office title scope. A seat without a successor goes back to the hegemon, who
+# grants it like any other title. When the hegemon dies it follows the crown.
+oumma_caliphal_return_office_effect = {
+	save_temporary_scope_as = oumma_office_to_return
+	holder = { save_temporary_scope_as = oumma_history_removed_holder }
+	title:h_dar_al_islam = {
+		if = {
+			limit = { holder ?= { this = scope:oumma_history_removed_holder } }
+			current_heir ?= { save_temporary_scope_as = oumma_office_keeper }
+		}
+		else = {
+			holder ?= { save_temporary_scope_as = oumma_office_keeper }
+		}
+	}
+	if = {
+		limit = { exists = scope:oumma_office_keeper }
+		oumma_caliphal_keep_office_effect = { KEEPER = scope:oumma_office_keeper }
+		if = {
+			limit = {
+				NOT = { scope:oumma_history_removed_holder = { has_title = title:h_dar_al_islam } }
+				holder ?= { this = scope:oumma_office_keeper }
+			}
+			if = {
+				limit = { var:oumma_caliphal_office_career = flag:command }
+				oumma_caliphal_record_office_removal_effect = { BRANCH = command KIND = flag:oumma_history_kind_vacated REASON = $REASON$ AUTHORITY = flag:oumma_history_authority_rules }
+			}
+			else_if = {
+				limit = { var:oumma_caliphal_office_career = flag:justice }
+				oumma_caliphal_record_office_removal_effect = { BRANCH = justice KIND = flag:oumma_history_kind_vacated REASON = $REASON$ AUTHORITY = flag:oumma_history_authority_rules }
+			}
+		}
+	}
+	else = {
+		oumma_caliphal_remove_office_holder_effect = {
+			KIND = flag:oumma_history_kind_vacated
+			REASON = $REASON$
+			AUTHORITY = flag:oumma_history_authority_rules
+		}
+	}
+}
+
+oumma_caliphal_keep_office_effect = {
+	create_title_and_vassal_change = {
+		type = returned
+		save_scope_as = oumma_office_return
+		add_claim_on_loss = no
+	}
+	change_title_holder = {
+		holder = $KEEPER$
+		change = scope:oumma_office_return
+	}
+	resolve_title_and_vassal_change = scope:oumma_office_return
+	oumma_caliphal_set_office_law_effect = yes
+}
+
+oumma_caliphal_set_office_law_effect = {
+	if = {
+		limit = { NOT = { has_title_law = oumma_caliphal_office_succession_law } }
+		add_title_law = oumma_caliphal_office_succession_law
+	}
+}
+
+# Office title scope, once a native grant or succession has settled.
+oumma_caliphal_settle_officer_effect = {
+	title:h_dar_al_islam.holder = { save_temporary_scope_as = oumma_office_crown }
+	holder = {
+		if = {
+			limit = { NOT = { liege = scope:oumma_office_crown } }
+			create_title_and_vassal_change = {
+				type = appointment
+				save_scope_as = oumma_office_move
+				add_claim_on_loss = no
+			}
+			change_liege = { liege = scope:oumma_office_crown change = scope:oumma_office_move }
+			resolve_title_and_vassal_change = scope:oumma_office_move
+		}
+		if = {
+			limit = { NOT = { government_has_mechanic = administrative } }
+			change_government = administrative_government
+		}
+	}
+	oumma_caliphal_set_office_law_effect = yes
+}
+
+# Civil jurisdiction scope; the first appointment provisions the real title.
+# The name and arms come from the civil title without moving any county.
+oumma_caliphal_make_office_title_effect = {
+	if = {
+		limit = { scope:oumma_office_area = title:h_dar_al_islam }
+		oumma_caliphal_create_office_at_rank_effect = { OFFICE = $OFFICE$ TIER = $TIER$ TYPE = title_type_oumma_ministry }
+	}
+	else = { oumma_caliphal_create_office_at_rank_effect = { OFFICE = $OFFICE$ TIER = $TIER$ TYPE = title_type_oumma_office } }
+	scope:new_title = {
+		# The engine refuses a landless title that has no capital yet.
+		set_capital_county = scope:oumma_office_area.title_capital_county
+		set_landless_title = yes
+		set_delete_on_destroy = no
+		set_destroy_if_invalid_heir = yes
+		set_destroy_on_gain_same_tier = no
+		set_always_follows_primary_heir = no
+		set_no_automatic_claims = yes
+		set_can_be_named_after_dynasty = no
+		set_can_use_nomadic_naming = no
+		set_coa = scope:oumma_office_area
+		set_variable = { name = oumma_caliphal_territory value = scope:oumma_office_area }
+		set_variable = { name = oumma_caliphal_office_career value = flag:$OFFICE$ }
+		oumma_caliphal_name_office_title_effect = { OFFICE = $OFFICE$ }
+	}
+	set_variable = { name = oumma_caliphal_$OFFICE$_title value = scope:new_title }
+	title:h_dar_al_islam = {
+		add_to_variable_list = { name = oumma_caliphal_constituted_offices target = scope:new_title }
+	}
+}
+
+# Offices have their own de jure ladder, beside the civil one: a ducal seat answers
+# to the seat of its kingdom, and that one to its imperial seat, else to the ministry.
+# The engine only accepts the next tier as a liege, so a missing royal seat is created
+# vacant, as a kingdom without a king; it stays closed until someone opens it.
+# The ministry is an empire title too (a hegemony title could not serve the hegemon),
+# so it cannot be a de jure liege of the imperial seats: the title window links them.
+# Overwrites scope:oumma_office_area.
+oumma_caliphal_link_office_titles_effect = {
+	title:h_dar_al_islam = {
+		every_in_list = {
+			variable = oumma_caliphal_constituted_offices
+			limit = {
+				var:oumma_caliphal_office_career = flag:$OFFICE$
+				exists = var:oumma_caliphal_territory
+			}
+			# Offices founded before the ministries still carry their first name.
+			if = {
+				limit = { NOT = { has_variable = oumma_caliphal_office_named } }
+				oumma_caliphal_name_office_title_effect = { OFFICE = $OFFICE$ }
+			}
+			var:oumma_caliphal_territory.de_jure_liege ?= {
+				if = {
+					limit = {
+						tier = tier_kingdom
+						NOT = { exists = var:oumma_caliphal_$OFFICE$_title }
+					}
+					add_to_temporary_list = oumma_missing_$OFFICE$_seats
+				}
+			}
+		}
+	}
+	every_in_list = {
+		list = oumma_missing_$OFFICE$_seats
+		limit = { NOT = { exists = var:oumma_caliphal_$OFFICE$_title } }
+		save_scope_as = oumma_office_area
+		oumma_caliphal_make_office_title_effect = { OFFICE = $OFFICE$ TIER = kingdom }
+	}
+	title:h_dar_al_islam = {
+		every_in_list = {
+			variable = oumma_caliphal_constituted_offices
+			limit = {
+				var:oumma_caliphal_office_career = flag:$OFFICE$
+				exists = var:oumma_caliphal_territory
+				tier < tier_empire
+			}
+			save_temporary_scope_as = oumma_office_to_link
+			var:oumma_caliphal_territory.de_jure_liege ?= {
+				if = {
+					limit = { exists = var:oumma_caliphal_$OFFICE$_title }
+					oumma_caliphal_link_office_to_effect = { LIEGE = var:oumma_caliphal_$OFFICE$_title }
+				}
+				else_if = {
+					limit = {
+						scope:oumma_office_to_link.tier = tier_kingdom
+						exists = title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title
+					}
+					oumma_caliphal_link_office_to_effect = { LIEGE = title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title }
+				}
+			}
+		}
+	}
+}
+
+oumma_caliphal_link_office_to_effect = {
+	$LIEGE$ = {
+		if = {
+			limit = {
+				tier > scope:oumma_office_to_link.tier
+				NOT = { scope:oumma_office_to_link.de_jure_liege ?= { this = prev } }
+			}
+			save_temporary_scope_as = oumma_office_liege
+			scope:oumma_office_to_link = { set_de_jure_liege_title = scope:oumma_office_liege }
+		}
+	}
+}
+
+oumma_caliphal_create_office_at_rank_effect = {
+	create_dynamic_title = {
+		type = $TYPE$
+		tier = $TIER$
+		name = oumma_caliphal_$OFFICE$_native_title_name
+		adj = oumma_caliphal_$OFFICE$_native_title_adj
+	}
+}
+
+# Office title scope. The seat of the Dar itself is the ministry of its branch.
+# The definite form drops the tier in front of the name ("Province of...").
+oumma_caliphal_name_office_title_effect = {
+	var:oumma_caliphal_territory = { save_scope_as = oumma_office_area }
+	if = {
+		limit = { scope:oumma_office_area = title:h_dar_al_islam }
+		set_title_name_dynamic = oumma_caliphal_$OFFICE$_ministry_title_name
+	}
+	else = { set_title_name_dynamic = oumma_caliphal_$OFFICE$_native_title_name }
+	set_definitive_form = yes
+	set_variable = { name = oumma_caliphal_office_named value = yes }
+}
+
+# Civil title scope: the title of a seat is created the first time it is needed.
+# Overwrites scope:oumma_office_area.
+oumma_caliphal_found_office_title_effect = {
+	save_scope_as = oumma_office_area
+	if = {
+		limit = { NOT = { exists = var:oumma_caliphal_$OFFICE$_title } }
+		if = {
+			limit = { tier >= tier_empire }
+			oumma_caliphal_make_office_title_effect = { OFFICE = $OFFICE$ TIER = empire }
+		}
+		else_if = {
+			limit = { tier = tier_kingdom }
+			oumma_caliphal_make_office_title_effect = { OFFICE = $OFFICE$ TIER = kingdom }
+		}
+		else = { oumma_caliphal_make_office_title_effect = { OFFICE = $OFFICE$ TIER = duchy } }
+		oumma_caliphal_link_office_titles_effect = { OFFICE = $OFFICE$ }
+	}
+}
+
+# Civil title scope: a player opens the seat, which the hegemon can then grant.
+oumma_caliphal_open_vacant_office_effect = {
+	oumma_caliphal_open_office_effect = { OFFICE = $OFFICE$ }
+	oumma_caliphal_found_office_title_effect = { OFFICE = $OFFICE$ }
+	oumma_caliphal_keep_vacant_office_effect = { OFFICE = $OFFICE$ }
+}
+
+oumma_caliphal_keep_vacant_office_effect = {
+	var:oumma_caliphal_$OFFICE$_title ?= {
+		if = {
+			limit = { NOT = { exists = holder } }
+			oumma_caliphal_keep_office_effect = { KEEPER = title:h_dar_al_islam.holder }
+		}
+	}
+}
+
+# Civil title scope, with an already vetted named candidate. The crown-level
+# seat uses an empire-tier title so its holder can be subordinate to the Dar.
+oumma_caliphal_grant_office_effect = {
+	save_scope_as = oumma_office_area
+	$NOMINEE$ = { save_scope_as = oumma_office_nominee }
+	title:h_dar_al_islam.holder = { save_scope_as = oumma_office_sovereign }
+	oumma_caliphal_found_office_title_effect = { OFFICE = $OFFICE$ }
+	save_scope_as = oumma_office_area
+	var:oumma_caliphal_$OFFICE$_title ?= {
+		if = {
+			limit = { NOT = { holder ?= { this = scope:oumma_office_nominee } } }
+			save_temporary_scope_value_as = { name = oumma_history_previous_officer value = flag:none }
+			save_temporary_scope_value_as = { name = oumma_history_appointment_kind value = flag:oumma_history_kind_appointed }
+			if = {
+				limit = {
+					exists = holder
+					NOT = { holder = scope:oumma_office_sovereign }
+				}
+				holder = { save_temporary_scope_as = oumma_history_previous_officer }
+				save_temporary_scope_value_as = { name = oumma_history_appointment_kind value = flag:oumma_history_kind_replaced }
+			}
+			create_title_and_vassal_change = {
+				type = appointment
+				save_scope_as = oumma_office_transaction
+				add_claim_on_loss = no
+			}
+			change_title_holder = {
+				holder = scope:oumma_office_nominee
+				change = scope:oumma_office_transaction
+				government_base = scope:oumma_office_sovereign
+			}
+			scope:oumma_office_nominee = {
+				if = {
+					# A courtier becomes a ruler here: without this they would be independent.
+					limit = {
+						OR = {
+							is_ruler = no
+							NOT = { liege = scope:oumma_office_sovereign }
+						}
+					}
+					change_liege = { liege = scope:oumma_office_sovereign change = scope:oumma_office_transaction }
+				}
+			}
+			resolve_title_and_vassal_change = scope:oumma_office_transaction
+			if = {
+				limit = { holder ?= { this = scope:oumma_office_nominee } }
+				# The jurisdiction window keeps the history of these two branches.
+				if = {
+					limit = {
+						OR = {
+							var:oumma_caliphal_office_career = flag:command
+							var:oumma_caliphal_office_career = flag:justice
+						}
+					}
+					scope:oumma_office_area = {
+						oumma_caliphal_record_history_effect = {
+							BRANCH = $OFFICE$
+							KIND = scope:oumma_history_appointment_kind
+							REASON = $REASON$
+							AUTHORITY = $AUTHORITY$
+							OUTGOING = scope:oumma_history_previous_officer
+							INCOMING = scope:oumma_office_nominee
+						}
+					}
+				}
+				# Only the hegemon may hold the caliphal government, so government_base
+				# fails once it is adopted. The office law needs an administrative holder.
+				scope:oumma_office_nominee = {
+					if = {
+						limit = { NOT = { government_has_mechanic = administrative } }
+						change_government = administrative_government
+					}
+				}
+				oumma_caliphal_set_office_law_effect = yes
+				if = {
+					limit = { oumma_test_log_on_trigger = yes }
+					oumma_trace_$TRACE$_effect = yes
+					oumma_log_date_effect = yes
+					debug_log_scopes = yes
+				}
+			}
+			else_if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.10.0|event=caliphal_appointment_failed"
+				oumma_log_date_effect = yes
+				debug_log_scopes = yes
+			}
+		}
+	}
+}
+
+# Civil title scope. The first officer is found by the rules. After that, the
+# succession of the title fills a vacancy and the hegemon grants what is left:
+# the yearly review only does it for an AI hegemon, starting with the heir.
+oumma_caliphal_fill_office_effect = {
+	if = {
+		limit = {
+			NOT = { oumma_caliphal_office_is_open_trigger = { OFFICE = $OFFICE$ } }
+			NOT = {
+				AND = {
+					has_variable = oumma_caliphal_$OFFICE$_closed_era
+					var:oumma_caliphal_$OFFICE$_closed_era = title:h_dar_al_islam.var:oumma_dar_charter_era
+				}
+			}
+			OR = {
+				var:oumma_caliphal_$OFFICE$_holder ?= { is_alive = yes }
+				AND = {
+					title:h_dar_al_islam.holder = { is_ai = yes }
+					$NEED$ = yes
+				}
+			}
+		}
+		oumma_caliphal_open_office_effect = { OFFICE = $OFFICE$ }
+	}
+	if = {
+		limit = {
+			oumma_caliphal_office_is_open_trigger = { OFFICE = $OFFICE$ }
+			$VALID$ = no
+			exists = var:oumma_caliphal_$OFFICE$_title
+			title:h_dar_al_islam.holder ?= { is_ai = no }
+		}
+		var:oumma_caliphal_$OFFICE$_title ?= {
+			if = {
+				limit = {
+					exists = holder
+					oumma_caliphal_titled_officer_is_eligible_trigger = no
+				}
+				oumma_caliphal_remove_invalid_officer_effect = yes
+			}
+		}
+		oumma_caliphal_keep_vacant_office_effect = { OFFICE = $OFFICE$ }
+	}
+	else_if = {
+		limit = {
+			oumma_caliphal_office_is_open_trigger = { OFFICE = $OFFICE$ }
+			$VALID$ = no
+		}
+		save_scope_as = oumma_candidate_area
+		if = {
+			limit = {
+				var:oumma_caliphal_$OFFICE$_title.current_heir ?= { $CANDIDATE$ = { AREA = scope:oumma_candidate_area } }
+			}
+			var:oumma_caliphal_$OFFICE$_title.current_heir = { save_temporary_scope_as = oumma_office_chosen_candidate }
+			oumma_caliphal_grant_office_effect = { OFFICE = $OFFICE$ NOMINEE = scope:oumma_office_chosen_candidate TRACE = $TRACE$ REASON = flag:appointment_succession AUTHORITY = flag:oumma_history_authority_succession }
+		}
+		else_if = {
+			limit = {
+				var:oumma_caliphal_$OFFICE$_holder ?= { $CANDIDATE$ = { AREA = scope:oumma_candidate_area } }
+			}
+			oumma_caliphal_grant_office_effect = { OFFICE = $OFFICE$ NOMINEE = var:oumma_caliphal_$OFFICE$_holder TRACE = $TRACE$ REASON = flag:legacy_incumbent AUTHORITY = flag:oumma_history_authority_rules }
+		}
+		else_if = {
+			limit = { holder = { any_courtier = { $CANDIDATE$ = { AREA = scope:oumma_candidate_area } } } }
+			holder = {
+				ordered_courtier = {
+					limit = { $CANDIDATE$ = { AREA = scope:oumma_candidate_area } }
+					order_by = $SCORE$
+					max = 1
+					save_temporary_scope_as = oumma_office_chosen_candidate
+					scope:oumma_candidate_area = {
+						oumma_caliphal_grant_office_effect = { OFFICE = $OFFICE$ NOMINEE = scope:oumma_office_chosen_candidate TRACE = $TRACE$ REASON = flag:ranked_court AUTHORITY = holder }
+					}
+				}
+			}
+		}
+		else = {
+			title:h_dar_al_islam.holder = {
+				ordered_vassal = {
+					limit = { $CANDIDATE$ = { AREA = scope:oumma_candidate_area } }
+					order_by = $SCORE$
+					max = 1
+					save_temporary_scope_as = oumma_office_chosen_candidate
+					scope:oumma_candidate_area = {
+						oumma_caliphal_grant_office_effect = { OFFICE = $OFFICE$ NOMINEE = scope:oumma_office_chosen_candidate TRACE = $TRACE$ REASON = flag:ranked_realm AUTHORITY = title:h_dar_al_islam.holder }
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = oumma_caliphal_$OFFICE$_holder }
+		remove_variable = oumma_caliphal_$OFFICE$_holder
+		remove_variable = oumma_caliphal_$OFFICE$_era
+	}
+}
+
+oumma_caliphal_fill_domain_offices_effect = {
+	ordered_held_title = {
+		order_by = tier
+		limit = { oumma_caliphal_office_jurisdiction_trigger = yes }
+		$FILL$ = yes
+	}
+}
+
+oumma_caliphal_fill_realm_offices_effect = {
+	$FILL_DOMAIN$ = yes
+	every_vassal_or_below = {
+		limit = { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+		$FILL_DOMAIN$ = yes
+	}
+}
+
+# Crown scope. Retire seats whose civil jurisdiction left the Dar. Incompatible
+# native heirs get the same check immediately after the transfer.
+oumma_caliphal_check_office_titles_effect = {
+	every_in_list = {
+		variable = oumma_caliphal_constituted_offices
+		limit = {
+			exists = holder
+			oumma_caliphal_titled_officer_is_eligible_trigger = no
+		}
+		oumma_caliphal_remove_invalid_officer_effect = yes
+	}
+}
+
+oumma_caliphal_disband_office_titles_effect = {
+	every_in_list = {
+		variable = oumma_caliphal_constituted_offices
+		limit = { exists = holder }
+		oumma_caliphal_remove_office_holder_effect = {
+			KIND = flag:oumma_history_kind_dismissed
+			REASON = flag:dar_dissolved
+			AUTHORITY = flag:oumma_history_authority_rules
+		}
+	}
+}

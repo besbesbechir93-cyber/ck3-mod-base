@@ -1,0 +1,24 @@
+﻿# Evaluated on the actual command title. Each holder contributes exactly one
+# portrait. The other seat keeps its separate selectable heraldic marker.
+oumma_caliphal_map_command_portrait_value = {
+	value = 0
+	save_temporary_scope_as = oumma_map_command_seat
+	holder = {
+		ordered_held_title = {
+			order_by = tier
+			max = 1
+			limit = {
+				exists = var:oumma_caliphal_office_career
+				var:oumma_caliphal_office_career = flag:command
+				var:oumma_caliphal_territory ?= {
+					oumma_caliphal_office_is_open_trigger = { OFFICE = command }
+					oumma_caliphal_office_jurisdiction_trigger = yes
+				}
+			}
+			if = {
+				limit = { this = scope:oumma_map_command_seat }
+				add = 1
+			}
+		}
+	}
+}

@@ -11,7 +11,12 @@ oumma_l02_register_member_effect = {
 		KIND = dar_member
 		YEARS = oumma_l02_member_years
 	}
-	$HEGEMON$ = { set_relation_oumma_l02_dar_member = $MEMBER$ }
+	$HEGEMON$ = {
+		if = {
+			limit = { NOT = { has_relation_oumma_l02_dar_member = $MEMBER$ } }
+			set_relation_oumma_l02_dar_member = $MEMBER$
+		}
+	}
 	$MEMBER$ = {
 		remove_character_modifier = oumma_l02_member_modifier
 		add_character_modifier = { modifier = oumma_l02_member_modifier years = oumma_l02_member_years }
@@ -100,8 +105,8 @@ oumma_l02_found_dar_effect = {
 	oumma_l01_close_project_effect = { TITLE = scope:oumma_l02_project_title }
 	if = { # L06 : journal de la campagne observateur
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=dar_founded"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=dar_founded"
+		oumma_log_date_effect = yes
 	}
 }
 
@@ -128,8 +133,8 @@ oumma_l02_clear_dar_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=dar_dissolved"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=dar_dissolved"
+		oumma_log_date_effect = yes
 	}
 	every_player = { trigger_event = oumma_l02.0004 }
 }

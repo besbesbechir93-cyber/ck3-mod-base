@@ -8,8 +8,8 @@ oumma_dar_note_path_effect = {
 	else = { set_variable = oumma_dar_used_$PATH$ }
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = $TRACE$
-		debug_log_date = yes
+		oumma_trace_$TRACE$_effect = yes
+		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
 }
@@ -30,6 +30,24 @@ oumma_dar_initialize_realm_effect = {
 
 oumma_dar_clear_realm_effect = {
 	title:h_dar_al_islam = {
+		oumma_caliphal_disband_office_titles_effect = yes
+		oumma_caliphal_localities_clear_consultation_effect = yes
+		remove_variable = oumma_caliphal_localities_mandated
+		remove_variable = oumma_caliphal_localities_pilot_audited
+		remove_variable = oumma_caliphal_localities_pilot_started
+		remove_variable = oumma_caliphal_localities_pilot_minimum_term
+		remove_variable = oumma_caliphal_localities_pilot_reform_completed
+		remove_variable = oumma_caliphal_separation_preparation_started
+		remove_variable = oumma_caliphal_separation_preparation_term
+		remove_variable = oumma_caliphal_separation_ratified
+		remove_variable = oumma_caliphal_justice_preparation_started
+		remove_variable = oumma_caliphal_justice_preparation_term
+		remove_variable = oumma_caliphal_justice_ratified
+		remove_variable = oumma_caliphal_constitution_preparation_started
+		remove_variable = oumma_caliphal_constitution_preparation_term
+		remove_variable = oumma_caliphal_constitution_ratified
+		remove_variable = oumma_caliphal_investiture_pending
+		remove_variable = oumma_caliphal_investiture_grace
 		remove_variable = oumma_dar_realm_established
 		remove_variable = oumma_dar_proclaimed
 		remove_variable = oumma_dar_core_fractured
@@ -46,6 +64,26 @@ oumma_dar_clear_realm_effect = {
 # Character scope: current holder. A fully integrated state never relies on
 # a minimum number of foreign allies to keep the title.
 oumma_dar_yearly_realm_effect = {
+	oumma_caliphal_review_constitution_effect = yes
+	oumma_caliphal_localities_review_pilot_effect = yes
+	oumma_caliphal_review_separation_effect = yes
+	title:h_dar_al_islam = {
+		if = {
+			limit = {
+				has_variable_list = oumma_caliphal_localities_electorate
+				OR = {
+					NOT = { has_variable = oumma_caliphal_localities_consultation_open }
+					holder = { oumma_caliphal_has_administrative_family_trigger = no }
+				}
+			}
+			oumma_caliphal_localities_clear_consultation_effect = yes
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.10.0|event=caliphal_localities_consultation_closed"
+				oumma_log_date_effect = yes
+			}
+		}
+	}
 	if = {
 		limit = { oumma_dar_controlled_cores >= 1 }
 		title:h_dar_al_islam = { set_variable = oumma_dar_realm_established }
@@ -73,8 +111,8 @@ oumma_dar_yearly_realm_effect = {
 			trigger_event = oumma_grand_dar.0004
 			if = {
 				limit = { oumma_test_log_on_trigger = yes }
-				debug_log = "OUMMA|v=0.9.0|event=grand_dar_reunited"
-				debug_log_date = yes
+				error_log = "OUMMA|v=0.10.0|event=grand_dar_reunited"
+				oumma_log_date_effect = yes
 			}
 		}
 	}
@@ -91,8 +129,8 @@ oumma_dar_yearly_realm_effect = {
 			trigger_event = oumma_grand_dar.0003
 			if = {
 				limit = { oumma_test_log_on_trigger = yes }
-				debug_log = "OUMMA|v=0.9.0|event=grand_dar_fractured"
-				debug_log_date = yes
+				error_log = "OUMMA|v=0.10.0|event=grand_dar_fractured"
+				oumma_log_date_effect = yes
 			}
 		}
 	}
@@ -101,15 +139,17 @@ oumma_dar_yearly_realm_effect = {
 # Same validated succession signal for inheritance, abdication and claimants.
 oumma_dar_begin_succession_effect = {
 	title:h_dar_al_islam = {
+		oumma_caliphal_localities_clear_consultation_effect = yes
 		set_variable = { name = oumma_dar_confirmation_pending years = 1 }
 		set_variable = { name = oumma_dar_succession_grace years = 2 }
 		remove_variable = oumma_l02_strain
 	}
+	oumma_caliphal_begin_investiture_effect = yes
 	trigger_event = { id = oumma_grand_dar.0002 days = 1 }
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=grand_dar_succession"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_succession"
+		oumma_log_date_effect = yes
 		debug_log_scopes = yes
 	}
 }
@@ -118,6 +158,7 @@ oumma_dar_confirm_charters_effect = {
 	title:h_dar_al_islam = { remove_variable = oumma_dar_confirmation_pending }
 	save_temporary_scope_as = oumma_dar_confirming_ruler
 	every_vassal = {
+		custom = oumma_dar_confirmed_courts
 		limit = {
 			OR = {
 				capital_county ?= { oumma_dar_core_county_trigger = yes }
@@ -128,8 +169,8 @@ oumma_dar_confirm_charters_effect = {
 	}
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		debug_log = "OUMMA|v=0.9.0|event=grand_dar_charters_confirmed"
-		debug_log_date = yes
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_charters_confirmed"
+		oumma_log_date_effect = yes
 	}
 }
 
@@ -188,13 +229,13 @@ oumma_dar_complete_entry_effect = {
 			limit = { always = $RELIGIOUS$ }
 			scope:actor = {
 				add_piety = { value = oumma_dar_entry_piety multiply = -1 }
-				oumma_dar_note_path_effect = { PATH = religious TRACE = "OUMMA|v=0.9.0|event=grand_dar_religious" }
+				oumma_dar_note_path_effect = { PATH = religious TRACE = grand_dar_religious }
 			}
 		}
 		else = {
 			scope:actor = {
 				pay_short_term_gold = { target = scope:recipient gold = oumma_dar_entry_gold }
-				oumma_dar_note_path_effect = { PATH = diplomatic TRACE = "OUMMA|v=0.9.0|event=grand_dar_diplomatic" }
+				oumma_dar_note_path_effect = { PATH = diplomatic TRACE = grand_dar_diplomatic }
 			}
 		}
 		oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_dar_entry_accepted }

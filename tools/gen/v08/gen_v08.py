@@ -41,7 +41,7 @@ def put(rel, text):
 
 
 def log(event):
-    return ('if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=%s|event=%s" debug_log_scopes = yes }'
+    return ('if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=%s|event=%s" debug_log_scopes = yes }'
             % (V, event))
 
 
@@ -636,7 +636,7 @@ def exams():
             dict(name="Majlis al-ʿilm",
                  desc="Les maîtres de la madrasa interrogent les étudiants venus de toute la région. Les meilleurs reçoivent une ijâza qui les autorise à enseigner.",
                  dest="Un majlis se tient dans votre [capital|E] ou dans une province de votre domaine qui a un quartier des madrasas.",
-                 sel="Ouvrir la madrasa aux candidats\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Diplômes (ijâza) pour les candidats : Talib, Faqih, Mujtahid, Hafiz\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] et autorité sur le front",
+                 sel="Ouvrir la madrasa aux candidats\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Diplômes (ijâza) pour les candidats : Talib, Faqih, Mujtahid, Hafiz\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] et savoir dans la région",
                  host="$BULLET_WITH_TAB$Les invités qui choisissent « Passer l'examen » affrontent trois épreuves : récitation, droit, débat\n$BULLET_WITH_TAB$Chaque diplômé vous rapporte du [prestige|E]",
                  guest="$BULLET_WITH_TAB$Les candidats peuvent gagner une ijâza\n$BULLET_WITH_TAB$Les auditeurs gagnent de la [piety|E] et de l'expérience d'érudition",
                  cost="Le coût d'un majlis est fixe ; le grand majlis du calife coûte plus cher.",
@@ -644,7 +644,7 @@ def exams():
             dict(name="Majlis al-'Ilm",
                  desc="The masters of the madrasa examine students who come from the whole region. The best receive an ijaza that allows them to teach.",
                  dest="A majlis is held in your [capital|E] or in a province of your domain with a Madrasa Quarter.",
-                 sel="Open the madrasa to candidates\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$Diplomas (ijaza) for the candidates: Talib, Faqih, Mujtahid, Hafiz\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] and authority on your front",
+                 sel="Open the madrasa to candidates\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$Diplomas (ijaza) for the candidates: Talib, Faqih, Mujtahid, Hafiz\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] and knowledge in your region",
                  host="$BULLET_WITH_TAB$Guests who choose \"Sit the Examination\" face three trials: recitation, law, debate\n$BULLET_WITH_TAB$Each graduate earns you [prestige|E]",
                  guest="$BULLET_WITH_TAB$Candidates may earn an ijaza\n$BULLET_WITH_TAB$Listeners gain [piety|E] and learning experience",
                  cost="A majlis has a fixed cost; the Caliph's Grand Majlis costs more.",
@@ -798,10 +798,6 @@ def sulh():
 		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 		piety >= 100
 		custom_tooltip = {
-			text = oumma_rayonnement_needed_arbitration_tt
-			oumma_rayonnement >= oumma_arbitration_cost
-		}
-		custom_tooltip = {
 			text = oumma_sulh_needs_war_tt
 			save_temporary_scope_as = oumma_arbiter
 			any_ruler = {
@@ -919,7 +915,7 @@ def sulh():
             dict(name="Conseil de réconciliation",
                  desc="Vous invitez les souverains musulmans en guerre à votre cour pour les réconcilier, au nom de la paix entre croyants.",
                  dest="Le conseil se tient dans votre [capital|E].",
-                 sel="Réconcilier les musulmans en guerre\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Paix blanche entre les camps présents\n$BULLET_WITH_TAB$Stabilité du front et rayonnement",
+                 sel="Réconcilier les musulmans en guerre\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Paix blanche entre les camps présents\n$BULLET_WITH_TAB$Cohésion de votre région",
                  host="$BULLET_WITH_TAB$Si les deux camps d'une guerre viennent (le chef ou son envoyé : chancelier, héritier ou conjoint), vous tentez une paix blanche\n$BULLET_WITH_TAB$Chances selon votre [diplomacy|E], votre niveau de [piety|E] et les intentions des invités\n$BULLET_WITH_TAB$Un échec vous coûte du [prestige|E]",
                  guest="$BULLET_WITH_TAB$« Chercher la paix » augmente les chances\n$BULLET_WITH_TAB$« Exiger des conditions » les baisse, mais une paix vous rapporte du [prestige|E]",
                  cost="Le conseil coûte de la [piety|E] ; la version solennelle coûte aussi de l'or.",
@@ -927,7 +923,7 @@ def sulh():
             dict(name="Reconciliation Council",
                  desc="You invite the Muslim rulers at war to your court to reconcile them, in the name of peace between believers.",
                  dest="The council is held in your [capital|E].",
-                 sel="Reconcile the Muslims at war\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$White peace between the sides present\n$BULLET_WITH_TAB$Front stability and influence",
+                 sel="Reconcile the Muslims at war\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$White peace between the sides present\n$BULLET_WITH_TAB$Region stability and influence",
                  host="$BULLET_WITH_TAB$If both sides of a war attend (the leader or their envoy: chancellor, heir or spouse), you attempt a white peace\n$BULLET_WITH_TAB$Chances depend on your [diplomacy|E], your [piety|E] level and the guests' intents\n$BULLET_WITH_TAB$Failure costs you [prestige|E]",
                  guest="$BULLET_WITH_TAB$\"Seek Peace\" raises the chances\n$BULLET_WITH_TAB$\"Demand Terms\" lowers them, but a peace earns you [prestige|E]",
                  cost="The council costs [piety|E]; the solemn version also costs gold.",
@@ -1090,24 +1086,11 @@ oumma_v08_sulh_chance = {
 		}
 		add_prestige = 150
 		add_piety = 100
-		oumma_change_rayonnement_effect = { VALUE = oumma_arbitration_cost_neg }
 		add_character_modifier = { modifier = oumma_arbiter_modifier years = 10 }
 		oumma_v07_change_ulema_effect = { VALUE = 5 }
 		hidden_effect = {
-			save_scope_as = oumma_arbiter
-			situation:oumma_situation ?= {
-				every_situation_sub_region = {
-					limit = {
-						OR = {
-							situation_sub_region_has_county = scope:oumma_arbiter.capital_county
-							scope:oumma_arbiter = { oumma_is_patron_of_sub_region_trigger = { SUB_REGION = prev } }
-						}
-					}
-					trigger_sub_region_catalyst = oumma_catalyst_arbitration
-					change_variable = { name = oumma_stability add = 5 }
-					clamp_variable = { name = oumma_stability min = 0 max = 100 }
-				}
-			}
+			oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_arbitration }
+			oumma_front_bonus_effect = { D = soc VALUE = 10 }
 		}
 	}
 	option = { # Échec
@@ -1321,12 +1304,12 @@ def khutba():
                  cost="A khutba costs almost nothing.",
                  travel="Travel to the Great Mosque"))
     option_loc("oumma_khutba_name", ("Nom cité dans la khutba",), ("Name Spoken in the Khutba",))
-    option_loc("oumma_khutba_caliph", ("Le calife", "$EFFECT_LIST_BULLET$ Légitimité du calife #P +3#!\n$EFFECT_LIST_BULLET$ Approbation des oulémas #P +5#!\n\n#weak On prie pour le Commandeur des croyants, comme le veut l'usage.#!"),
-               ("The Caliph", "$EFFECT_LIST_BULLET$ Caliph's legitimacy #P +3#!\n$EFFECT_LIST_BULLET$ Ulema approval #P +5#!\n\n#weak Prayers for the Commander of the Faithful, as custom demands.#!"))
+    option_loc("oumma_khutba_caliph", ("Le calife", "$EFFECT_LIST_BULLET$ Légitimité du calife #P +2#! (première khutba de l’année)\n$EFFECT_LIST_BULLET$ Approbation des oulémas #P +5#!\n\n#weak On prie pour le Commandeur des croyants, comme le veut l'usage.#!"),
+               ("The Caliph", "$EFFECT_LIST_BULLET$ Caliph's legitimacy #P +2#! (first khutba of the year)\n$EFFECT_LIST_BULLET$ Ulema approval #P +5#!\n\n#weak Prayers for the Commander of the Faithful, as custom demands.#!"))
     option_loc("oumma_khutba_protector", ("Le protecteur du calife", "$EFFECT_LIST_BULLET$ Le protecteur gagne du [prestige|E]\n$EFFECT_LIST_BULLET$ Approbation des oulémas #P +2#!\n\n#weak On cite le sultan qui tient le calife sous sa garde.#!"),
                ("The Caliph's Protector", "$EFFECT_LIST_BULLET$ The protector gains [prestige|E]\n$EFFECT_LIST_BULLET$ Ulema approval #P +2#!\n\n#weak The sultan who keeps the caliph in his care is named.#!"))
-    option_loc("oumma_khutba_self", ("Vous-même", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Légitimité du calife #N -3#!\n$EFFECT_LIST_BULLET$ Approbation des oulémas #N -5#!\n\n#weak Seul un anti-calife ose faire prier pour lui-même.#!"),
-               ("Yourself", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Caliph's legitimacy #N -3#!\n$EFFECT_LIST_BULLET$ Ulema approval #N -5#!\n\n#weak Only an anti-caliph dares to have prayers said for himself.#!"))
+    option_loc("oumma_khutba_self", ("Vous-même", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Légitimité du calife #N -2#! (première khutba de l’année)\n$EFFECT_LIST_BULLET$ Approbation des oulémas #N -5#!\n\n#weak Seul un anti-calife ose faire prier pour lui-même.#!"),
+               ("Yourself", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Caliph's legitimacy #N -2#! (first khutba of the year)\n$EFFECT_LIST_BULLET$ Ulema approval #N -5#!\n\n#weak Only an anti-caliph dares to have prayers said for himself.#!"))
     option_loc("oumma_khutba_none", ("Personne", "$EFFECT_LIST_BULLET$ Approbation des oulémas #N -3#!\n\n#weak Une khutba sans nom est un silence que tout le monde entend.#!"),
                ("No One", "$EFFECT_LIST_BULLET$ Ulema approval #N -3#!\n\n#weak A khutba without a name is a silence everyone hears.#!"))
     phase_loc("oumma_khutba_phase", ("La prière du vendredi", "Le prêche, puis la prière en commun."),
@@ -1367,11 +1350,11 @@ def khutba():
 		if = {
 			limit = { %(caliph)s }
 			custom_tooltip = %(ns)s.0001.tt_caliph
-			oumma_v07_change_legitimacy_effect = { VALUE = 3 }
+			oumma_khutba_legitimacy_effect = { VALUE = 2 KEY = for }
 			oumma_v07_change_ulema_effect = { VALUE = 5 }
 			global_var:oumma_main_caliph ?= {
 				if = {
-					limit = { this != root }
+					limit = { is_alive = yes this != root }
 					add_opinion = { target = root modifier = oumma_v08_heard_khutba_opinion }
 				}
 			}
@@ -1382,18 +1365,14 @@ def khutba():
 				limit = { oumma_l01_khutba_protector_current_trigger = yes }
 				custom_tooltip = %(ns)s.0001.tt_ulema_2
 				oumma_v07_change_ulema_effect = { VALUE = 2 }
-				if = {
-					limit = { oumma_l01_enabled_trigger = yes }
-					scope:oumma_khutba_protector ?= { add_prestige = 50 }
-				}
-				else = { global_var:oumma_v07_protector ?= { add_prestige = 50 } }
+				scope:oumma_khutba_protector ?= { add_prestige = 50 }
 			}
 		}
 		else_if = {
 			limit = { %(self)s }
 			add_prestige = 100
 			custom_tooltip = %(ns)s.0001.tt_self
-			oumma_v07_change_legitimacy_effect = { VALUE = -3 }
+			oumma_khutba_legitimacy_effect = { VALUE = -2 KEY = against }
 			oumma_v07_change_ulema_effect = { VALUE = -5 }
 		}
 		else = {
@@ -1429,8 +1408,8 @@ def khutba():
     L.add(NS + ".0001.a", "Amîn.", "Amin.")
     # 0.8.2 : ces changements sont des variables, invisibles sans ces lignes d'infobulle
     L.add(NS + ".0001.tt_ulema_2", "Faveur des oulémas : #P +2#!", "Ulema approval: #P +2#!")
-    L.add(NS + ".0001.tt_caliph", "Légitimité du calife : #P +3#!, faveur des oulémas : #P +5#!", "Caliph's legitimacy: #P +3#!, ulema approval: #P +5#!")
-    L.add(NS + ".0001.tt_self", "Légitimité du calife : #N -3#!, faveur des oulémas : #N -5#!", "Caliph's legitimacy: #N -3#!, ulema approval: #N -5#!")
+    L.add(NS + ".0001.tt_caliph", "Légitimité du calife : #P +2#! (première khutba de l’année), faveur des oulémas : #P +5#!", "Caliph's legitimacy: #P +2#! (first khutba of the year), ulema approval: #P +5#!")
+    L.add(NS + ".0001.tt_self", "Légitimité du calife : #N -2#! (première khutba de l’année), faveur des oulémas : #N -5#!", "Caliph's legitimacy: #N -2#! (first khutba of the year), ulema approval: #N -5#!")
     L.add(NS + ".0001.tt_none", "Faveur des oulémas : #N -3#!", "Ulema approval: #N -3#!")
 
     pulse("oumma_apa_tears", """		any_attending_character = {

@@ -1,0 +1,158 @@
+﻿macro = {
+	definition = "OummaCaliphalGovernment(Ruler)"
+	replace_with = "Ruler.GetGovernment.IsType('oumma_caliphal_government')"
+}
+
+macro = {
+	definition = "OummaCaliphalGovernmentView"
+	replace_with = "OummaCaliphalGovernment(GovernmentAdministrationWindow.GetTitle.GetHolder)"
+}
+
+macro = {
+	definition = "OummaCaliphalBranchesOpen"
+	replace_with = "And(OummaCaliphalGovernmentView, GetVariableSystem.Exists('oumma_caliphal_branches_tab'))"
+}
+
+macro = {
+	definition = "OummaCaliphalNativeTab(Tab)"
+	replace_with = "And(Not(OummaCaliphalBranchesOpen), GetVariableSystem.Exists(Tab))"
+}
+
+macro = {
+	definition = "OummaCaliphalCentralSeatOpen(OfficeGui)"
+	replace_with = "GetScriptedGui(OfficeGui).IsShown(OummaMapRead(OummaMapCrown))"
+}
+
+macro = {
+	definition = "OummaCaliphalAtlasBranchAvailable(Branch)"
+	replace_with = "And(OummaMapActive, Or(Not(EqualTo_string(Branch, 'justice')), OummaMapJusticeActive))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerOpen"
+	replace_with = "GetVariableSystem.Exists('oumma_caliphal_picker_map')"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerOnAtlas"
+	replace_with = "And(OummaCaliphalPickerOpen, GetVariableSystem.Exists('oumma_caliphal_picker_on_atlas'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerTier(Mode, CountyValue, DuchyValue, KingdomValue, EmpireValue)"
+	replace_with = "Select_CString(EqualTo_string(Mode, 'dejure_counties'), CountyValue, Select_CString(EqualTo_string(Mode, 'dejure_duchies'), DuchyValue, Select_CString(EqualTo_string(Mode, 'dejure_kingdoms'), KingdomValue, EmpireValue)))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerPrompt(Mode)"
+	replace_with = "Localize(OummaCaliphalPickerTier(Mode, 'oumma_caliphal_choose_county', 'oumma_caliphal_choose_duchy', 'oumma_caliphal_choose_kingdom', 'oumma_caliphal_choose_empire'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerIndex(Mode)"
+	replace_with = "GetScriptedGui(OummaCaliphalPickerTier(Mode, 'oumma_caliphal_map_index_counties', 'oumma_caliphal_map_index_duchies', 'oumma_caliphal_map_index_kingdoms', 'oumma_caliphal_map_index_empires'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerTitles"
+	replace_with = "GetPlayer.MakeScope.GetList(OummaCaliphalPickerTier(GetVariableSystem.Get('oumma_caliphal_picker_map'), 'oumma_caliphal_map_counties', 'oumma_caliphal_map_duchies', 'oumma_caliphal_map_kingdoms', 'oumma_caliphal_map_empires'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerJurisdiction(Area)"
+	replace_with = "Or(And(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'civil'), OummaMapCivilArea(Area)), And(OummaCaliphalPickerOfficeBranch, GetScriptedGui('oumma_caliphal_map_command_jurisdiction').IsShown(OummaMapRead(Area))))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerCapital(Area)"
+	replace_with = "GetTitleByKey(Select_CString(Area.IsCounty, Area.GetKey, Area.GetPreferredCapital.GetKey)).GetCountyData.GetCapital"
+}
+
+# Florin's title frames are 4 for duchies and 5 for kingdoms.
+# Use the target territory's tier when a tooltip links outside the current list.
+macro = {
+	definition = "OummaCaliphalPickerAreaMapMode(Area)"
+	replace_with = "Select_CString(EqualTo_string(Area.GetKey, 'h_dar_al_islam'), 'dejure_hegemonies', Select_CString(Area.IsCounty, 'dejure_counties', Select_CString(EqualTo_int32(Area.GetTierFrame, '(int32)4'), 'dejure_duchies', Select_CString(EqualTo_int32(Area.GetTierFrame, '(int32)5'), 'dejure_kingdoms', 'dejure_empires'))))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerMode"
+	replace_with = "GetVariableSystem.Get('oumma_caliphal_picker_map')"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerBrowsing"
+	replace_with = "Not(GetVariableSystem.Exists('oumma_caliphal_picker_search'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerHasIndexTitle(Area)"
+	replace_with = "GetScriptedGui(OummaCaliphalPickerTier(OummaCaliphalPickerMode, 'oumma_caliphal_picker_has_counties', 'oumma_caliphal_picker_has_duchies', 'oumma_caliphal_picker_has_kingdoms', 'oumma_caliphal_picker_has_empires')).IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('oumma_map_area', Area.MakeScope).End)"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerRegionList"
+	replace_with = "GetPlayer.MakeScope.GetList(Select_CString(GetVariableSystem.HasValue('oumma_caliphal_picker_regions', 'duchies'), 'oumma_caliphal_picker_de_jure_duchies', 'oumma_caliphal_picker_de_jure_kingdoms'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerMatchesRegion(Area)"
+	replace_with = "Or3(Not(GetVariableSystem.Exists('oumma_caliphal_picker_region')), GetVariableSystem.HasValue('oumma_caliphal_picker_region', Area.GetDeJureLiege.GetKey), GetVariableSystem.HasValue('oumma_caliphal_picker_region', Area.GetDeJureLiege.GetDeJureLiege.GetKey))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerOfficeBranch"
+	replace_with = "Or(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'command'), GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'justice'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerOfficeValue(CommandValue, JusticeValue)"
+	replace_with = "Select_CString(GetVariableSystem.HasValue('oumma_caliphal_picker_branch', 'command'), CommandValue, JusticeValue)"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerOfficeTitle(Area)"
+	replace_with = "OummaMapOfficeTitle(Area, OummaCaliphalPickerOfficeValue('oumma_caliphal_command_title', 'oumma_caliphal_justice_title'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerOfficeState(Area)"
+	replace_with = "Select_CString(GetScriptedGui(OummaCaliphalPickerOfficeValue('oumma_caliphal_map_command_is_open', 'oumma_caliphal_map_justice_is_open')).IsShown(OummaMapPlayer(Area)), Select_CString(OummaCaliphalPickerOfficeTitle(Area).HasHolder, 'filled', 'vacant'), 'closed')"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerOfficeStateLabel(State)"
+	replace_with = "Localize(Select_CString(EqualTo_string(State, 'filled'), 'oumma_caliphal_picker_state_filled', Select_CString(EqualTo_string(State, 'vacant'), 'oumma_caliphal_picker_state_vacant', 'oumma_caliphal_picker_state_closed')))"
+}
+
+# The tooltip only reads the incumbent's current titles. Offices point back to
+# their territorial jurisdiction, which must still point to the same open office.
+macro = {
+	definition = "OummaCaliphalPickerOfficeArea(Office)"
+	replace_with = "OummaMapOfficeTitle(Office, 'oumma_caliphal_territory')"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerCoverageArea(HeldTitle)"
+	replace_with = "GetTitleByKey(Select_CString(OummaCaliphalPickerOfficeBranch, OummaCaliphalPickerOfficeArea(HeldTitle).GetKey, HeldTitle.GetKey))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerHeldOfficeCovers(Office, Area)"
+	replace_with = "And3(Area.IsValid, ObjectsEqual(Office.Self, OummaCaliphalPickerOfficeTitle(Area)), EqualTo_string(OummaCaliphalPickerOfficeState(Area), 'filled'))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerCoverageMatches(HeldTitle)"
+	replace_with = "Or(And(Not(OummaCaliphalPickerOfficeBranch), OummaMapCivilArea(HeldTitle)), And(OummaCaliphalPickerOfficeBranch, OummaCaliphalPickerHeldOfficeCovers(HeldTitle, OummaCaliphalPickerOfficeArea(HeldTitle))))"
+}
+
+macro = {
+	definition = "OummaCaliphalPickerMatchesFilters(Area)"
+	replace_with = "And3(Area.HasHolder, OummaCaliphalPickerMatchesRegion(Area), Or3(Not(OummaCaliphalPickerOfficeBranch), Not(GetVariableSystem.Exists('oumma_caliphal_picker_office_state')), GetVariableSystem.HasValue('oumma_caliphal_picker_office_state', OummaCaliphalPickerOfficeState(Area))))"
+}
+
+macro = {
+	definition = "OummaCaliphalMinistries(Ruler)"
+	replace_with = "GetScriptedGui('oumma_caliphal_ministries_gui').IsValid(GuiScope.AddScope('owner', Ruler.MakeScope).End)"
+}

@@ -1,0 +1,105 @@
+﻿# Écrit par tools/gen/v09/gen_ministries.py.
+
+oumma_task_amir = {
+	default_task = yes
+	position = oumma_minister_amir
+	skill = martial
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_lead_troops.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = oumma_task_amir_effect_desc
+
+	council_owner_modifier = {
+		name = oumma_task_amir
+		men_at_arms_recruitment_cost = -0.005
+		army_maintenance_mult = -0.005
+		scale = martial
+	}
+
+	ai_will_do = { value = 1 }
+}
+
+oumma_task_provinces = {
+	default_task = yes
+	position = oumma_minister_provinces
+	skill = diplomacy
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_manage_talent.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = oumma_task_provinces_effect_desc
+
+	council_owner_modifier = {
+		name = oumma_task_provinces
+		vassal_opinion = 0.25
+		monthly_control_change_when_below_baseline_add = 0.01
+		scale = diplomacy
+	}
+
+	ai_will_do = { value = 1 }
+}
+
+oumma_task_justice = {
+	default_task = yes
+	position = oumma_minister_justice
+	skill = learning
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_justify_rule.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = oumma_task_justice_effect_desc
+
+	council_owner_modifier = {
+		name = oumma_task_justice
+		legitimacy_gain_mult = 0.005
+		tyranny_loss_mult = 0.01
+		scale = learning
+	}
+
+	ai_will_do = { value = 1 }
+}
+
+oumma_task_works = {
+	default_task = yes
+	position = oumma_minister_works
+	skill = stewardship
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_great_project.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = oumma_task_works_effect_desc
+
+	council_owner_modifier = {
+		name = oumma_task_works
+		build_gold_cost = -0.003
+		great_project_build_speed = -0.01
+		scale = stewardship
+	}
+
+	ai_will_do = { value = 1 }
+}

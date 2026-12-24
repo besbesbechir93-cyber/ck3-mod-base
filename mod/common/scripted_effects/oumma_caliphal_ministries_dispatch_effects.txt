@@ -1,0 +1,120 @@
+﻿# Écrit par tools/gen/v09/gen_ministries.py.
+
+# Portée : le calife. Les titres suivent la réforme, puis chaque ministre prend son siège.
+oumma_caliphal_fill_ministries_effect = {
+	oumma_caliphal_fill_ministry_effect = { OFFICE = vizier POSITION = councillor_chancellor SCORE = diplomacy }
+	oumma_caliphal_fill_ministry_effect = { OFFICE = barid POSITION = councillor_spymaster SCORE = intrigue }
+	oumma_caliphal_fill_ministry_effect = { OFFICE = amir POSITION = oumma_minister_amir SCORE = martial }
+	oumma_caliphal_fill_ministry_effect = { OFFICE = provinces POSITION = oumma_minister_provinces SCORE = diplomacy }
+	oumma_caliphal_fill_ministry_effect = { OFFICE = command POSITION = councillor_marshal SCORE = martial }
+	oumma_caliphal_fill_ministry_effect = { OFFICE = kharaj POSITION = councillor_steward SCORE = stewardship }
+	if = {
+		limit = { oumma_caliphal_justice_active_trigger = yes }
+		oumma_caliphal_fill_ministry_effect = { OFFICE = justice POSITION = oumma_minister_justice SCORE = learning }
+	}
+	oumma_caliphal_fill_ministry_effect = { OFFICE = worship POSITION = councillor_court_chaplain SCORE = learning }
+	oumma_caliphal_fill_ministry_effect = { OFFICE = works POSITION = oumma_minister_works SCORE = stewardship }
+}
+
+# Portée : le titre d'un ministère, une fois son transfert réglé.
+oumma_caliphal_seat_title_holder_effect = {
+	if = {
+		limit = { var:oumma_caliphal_office_career = flag:vizier }
+		oumma_caliphal_seat_minister_effect = { POSITION = councillor_chancellor }
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:barid }
+		oumma_caliphal_seat_minister_effect = { POSITION = councillor_spymaster }
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:amir }
+		oumma_caliphal_seat_minister_effect = { POSITION = oumma_minister_amir }
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:provinces }
+		oumma_caliphal_seat_minister_effect = { POSITION = oumma_minister_provinces }
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:command }
+		oumma_caliphal_seat_minister_effect = { POSITION = councillor_marshal }
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:kharaj }
+		oumma_caliphal_seat_minister_effect = { POSITION = councillor_steward }
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:justice }
+		oumma_caliphal_seat_minister_effect = { POSITION = oumma_minister_justice }
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:worship }
+		oumma_caliphal_seat_minister_effect = { POSITION = councillor_court_chaplain }
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:works }
+		oumma_caliphal_seat_minister_effect = { POSITION = oumma_minister_works }
+	}
+}
+
+# Portée : le titre d'une charge, d'un ministère ou d'un ressort. Attend scope:oumma_office_grantee.
+oumma_caliphal_grant_office_title_effect = {
+	save_scope_as = oumma_granted_office
+	if = {
+		limit = { var:oumma_caliphal_office_career = flag:vizier }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = vizier NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:barid }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = barid NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:amir }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = amir NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:provinces }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = provinces NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:command }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = command NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:kharaj }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = kharaj NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:justice }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = justice NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:worship }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = worship NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	else_if = {
+		limit = { var:oumma_caliphal_office_career = flag:works }
+		var:oumma_caliphal_territory = {
+			oumma_caliphal_grant_office_effect = { OFFICE = works NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
+		}
+	}
+	if = {
+		limit = { scope:oumma_granted_office.var:oumma_caliphal_territory = title:h_dar_al_islam }
+		scope:oumma_granted_office = { oumma_caliphal_seat_title_holder_effect = yes }
+	}
+}

@@ -1,0 +1,64 @@
+﻿# Character scope. Compare identities so other administrative variants
+# cannot pick up the Dar reforms merely by sharing the same mechanic.
+oumma_caliphal_has_administrative_family_trigger = {
+	OR = {
+		has_government = administrative_government
+		has_government = oumma_caliphal_government
+	}
+}
+
+# Title scope: the Grand Dar.
+oumma_caliphal_constitution_prerequisites_trigger = {
+	has_variable = oumma_caliphal_localities_pilot_reform_completed
+	has_variable = oumma_caliphal_separation_ratified
+	has_variable = oumma_caliphal_justice_ratified
+}
+
+# Character scope. This is also the eligibility check used by the government.
+oumma_caliphal_can_hold_government_trigger = {
+	oumma_l02_hegemon_trigger = yes
+	has_dlc_feature = admin_gov
+	title:h_dar_al_islam = {
+		has_variable = oumma_dar_proclaimed
+		oumma_caliphal_constitution_prerequisites_trigger = yes
+		has_variable = oumma_caliphal_constitution_ratified
+		OR = {
+			NOT = { has_variable = oumma_caliphal_investiture_pending }
+			has_variable = oumma_caliphal_investiture_grace
+		}
+	}
+}
+
+# Character scope: current sovereign, either in preparation or at investiture.
+oumma_caliphal_can_ratify_constitution_trigger = {
+	oumma_caliphal_localities_sponsor_trigger = yes
+	has_dlc_feature = admin_gov
+	title:h_dar_al_islam = {
+		oumma_caliphal_constitution_prerequisites_trigger = yes
+		has_variable = oumma_caliphal_constitution_preparation_started
+		NOT = { has_variable = oumma_caliphal_constitution_preparation_term }
+		OR = {
+			NOT = { has_variable = oumma_caliphal_constitution_ratified }
+			has_variable = oumma_caliphal_investiture_pending
+		}
+	}
+}
+
+oumma_caliphal_can_seek_investiture_trigger = {
+	oumma_caliphal_can_ratify_constitution_trigger = yes
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_investiture_pending }
+}
+
+# Only treat a departure from both forms of the administrative government
+# as a break in investiture. An expected rollback stays in the same family.
+oumma_caliphal_lost_administrative_basis_trigger = {
+	oumma_l02_hegemon_trigger = yes
+	oumma_caliphal_has_administrative_family_trigger = no
+	title:h_dar_al_islam = {
+		has_variable = oumma_caliphal_constitution_ratified
+		OR = {
+			NOT = { has_variable = oumma_caliphal_investiture_pending }
+			has_variable = oumma_caliphal_investiture_grace
+		}
+	}
+}

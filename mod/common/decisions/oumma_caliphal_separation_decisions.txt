@@ -1,0 +1,53 @@
+﻿oumma_caliphal_fill_vacant_commands_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 0
+	is_shown = {
+		oumma_caliphal_separation_active_trigger = yes
+		oumma_caliphal_administrative_ruler_in_dar_trigger = yes
+		NOT = { has_title = title:h_dar_al_islam }
+		primary_title ?= { oumma_caliphal_office_jurisdiction_trigger = yes }
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_caliphal_command_seat_vacant_tt
+			primary_title ?= {
+				oumma_caliphal_has_valid_command_trigger = no
+			}
+		}
+	}
+	is_valid_showing_failures_only = { oumma_l01_signing_trigger = yes }
+	effect = {
+		custom_tooltip = oumma_caliphal_fill_vacant_commands_effect_tt
+		hidden_effect = {
+			primary_title = {
+				oumma_caliphal_open_office_effect = { OFFICE = command }
+				oumma_caliphal_fill_command_effect = yes
+			}
+		}
+	}
+	ai_potential = { always = no }
+}
+
+oumma_caliphal_close_command_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
+	decision_group_type = oumma
+	sort_order = 88
+	ai_check_interval = 0
+	is_shown = {
+		oumma_caliphal_separation_active_trigger = yes
+		oumma_caliphal_administrative_ruler_in_dar_trigger = yes
+		NOT = { has_title = title:h_dar_al_islam }
+		primary_title ?= {
+			oumma_caliphal_office_jurisdiction_trigger = yes
+			oumma_caliphal_office_is_open_trigger = { OFFICE = command }
+		}
+	}
+	is_valid_showing_failures_only = { oumma_l01_signing_trigger = yes }
+	effect = {
+		custom_tooltip = oumma_caliphal_close_command_effect_tt
+		hidden_effect = { primary_title = { oumma_caliphal_close_office_effect = { OFFICE = command AUTHORITY = root } } }
+	}
+	ai_potential = { always = no }
+}

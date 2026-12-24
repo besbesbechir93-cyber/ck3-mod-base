@@ -65,7 +65,7 @@ activity_oumma_majlis = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
 					trigger_event = { id = oumma_exam.0001 days = 1 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=majlis_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=majlis_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -173,7 +173,7 @@ activity_oumma_majlis = {
 		if = {
 			limit = { this = scope:host }
 			add_prestige = 25
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=majlis_done" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=majlis_done" debug_log_scopes = yes }
 		}
 		else_if = {
 			limit = { has_activity_intent = oumma_exam_audience_intent }
@@ -296,7 +296,7 @@ activity_oumma_furusiyya = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
 					trigger_event = { id = oumma_exam.0101 days = 1 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=furusiyya_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=furusiyya_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -404,7 +404,7 @@ activity_oumma_furusiyya = {
 		if = {
 			limit = { this = scope:host }
 			add_prestige = 25
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=furusiyya_done" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=furusiyya_done" debug_log_scopes = yes }
 		}
 		else_if = {
 			limit = { has_activity_intent = oumma_exam_audience_intent }
@@ -484,10 +484,6 @@ activity_oumma_sulh = {
 		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 		piety >= 100
 		custom_tooltip = {
-			text = oumma_rayonnement_needed_arbitration_tt
-			oumma_rayonnement >= oumma_arbitration_cost
-		}
-		custom_tooltip = {
 			text = oumma_sulh_needs_war_tt
 			save_temporary_scope_as = oumma_arbiter
 			any_ruler = {
@@ -539,7 +535,7 @@ activity_oumma_sulh = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
 					trigger_event = { id = oumma_act.0101 days = 10 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=sulh_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=sulh_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -749,7 +745,7 @@ activity_oumma_khutba = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { days = 7 } }
 					trigger_event = { id = oumma_act.0001 days = 2 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=khutba_start" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=khutba_start" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -972,7 +968,7 @@ activity_oumma_hajj_caravan = {
 					limit = { this = scope:host }
 					scope:activity = { progress_activity_phase_after = { weeks = 2 } }
 					trigger_event = { id = oumma_act.0201 days = 3 }
-					if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=caravan_arrival" debug_log_scopes = yes }
+					if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=caravan_arrival" debug_log_scopes = yes }
 				}
 			}
 		}
@@ -1104,7 +1100,7 @@ activity_oumma_hajj_caravan = {
 					}
 				}
 			}
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=caravan_done" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=caravan_done" debug_log_scopes = yes }
 		}
 		else_if = {
 			limit = { location = title:c_mecca.title_province }

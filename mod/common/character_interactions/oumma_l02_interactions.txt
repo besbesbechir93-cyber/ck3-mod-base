@@ -31,12 +31,17 @@ oumma_l02_invite_member_interaction = {
 			oumma_l02_can_invite_trigger = yes
 		}
 	}
-	can_send = { oumma_l02_can_invite_trigger = yes }
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l02_invite_member_requirements
+			oumma_l02_can_invite_trigger = yes
+		}
+	}
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_invite_member_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l02_invite_member_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		oumma_l01_capture_request_effect = {
@@ -48,8 +53,8 @@ oumma_l02_invite_member_interaction = {
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_invite_member_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l02_invite_member_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
@@ -57,8 +62,8 @@ oumma_l02_invite_member_interaction = {
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_invite_member_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l02_invite_member_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
@@ -153,8 +158,8 @@ oumma_l02_call_member_interaction = {
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_member_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l02_call_member_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		oumma_l01_capture_request_effect = {
@@ -177,8 +182,8 @@ oumma_l02_call_member_interaction = {
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_member_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l02_call_member_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
@@ -206,8 +211,8 @@ oumma_l02_call_member_interaction = {
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_member_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l02_call_member_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
@@ -259,7 +264,6 @@ oumma_l02_call_hegemon_interaction = {
 	cooldown_against_recipient = { years = 1 }
 
 	is_available = {
-		oumma_l01_enabled_trigger = yes
 		oumma_l02_is_member_trigger = yes
 		oumma_l01_signing_trigger = yes
 		is_at_war = yes
@@ -277,8 +281,8 @@ oumma_l02_call_hegemon_interaction = {
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_hegemon_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l02_call_hegemon_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		oumma_l01_capture_request_effect = {
@@ -301,8 +305,8 @@ oumma_l02_call_hegemon_interaction = {
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_hegemon_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l02_call_hegemon_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
@@ -329,8 +333,8 @@ oumma_l02_call_hegemon_interaction = {
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_l02_call_hegemon_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_l02_call_hegemon_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {

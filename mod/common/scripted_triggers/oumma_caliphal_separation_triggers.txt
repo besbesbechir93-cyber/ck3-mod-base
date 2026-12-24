@@ -1,0 +1,64 @@
+﻿# Character scope: current hegemon.
+oumma_caliphal_separation_can_be_ratified_trigger = {
+	oumma_caliphal_localities_sponsor_trigger = yes
+	title:h_dar_al_islam = {
+		has_variable = oumma_caliphal_localities_pilot_reform_completed
+		has_variable = oumma_caliphal_separation_preparation_started
+		NOR = {
+			has_variable = oumma_caliphal_separation_preparation_term
+			has_variable = oumma_caliphal_separation_ratified
+		}
+	}
+}
+
+# Character scope: the current civil authority in the Grand Dar.
+oumma_caliphal_administrative_ruler_in_dar_trigger = {
+	oumma_caliphal_has_administrative_family_trigger = yes
+	OR = {
+		has_title = title:h_dar_al_islam
+		top_liege = title:h_dar_al_islam.holder
+	}
+}
+
+oumma_caliphal_separation_active_trigger = {
+	title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+	title:h_dar_al_islam.holder ?= { oumma_caliphal_localities_sponsor_trigger = yes }
+}
+
+# Character scope. Military merit and eligibility are separate from civil office.
+oumma_caliphal_command_candidate_trigger = {
+	$AREA$ ?= { save_temporary_scope_as = oumma_officer_evaluated_area }
+	oumma_caliphal_officer_candidate_trigger = { OFFICE = command AREA = scope:oumma_officer_evaluated_area ALLOW_DUAL = yes }
+	martial >= 10
+	# The knight ban belongs to the employer: an appointed officer answers to the hegemon instead.
+	trigger_if = {
+		limit = { is_courtier_of = scope:oumma_officer_evaluated_area.holder }
+		is_knight_permitted = scope:oumma_officer_evaluated_area.holder
+	}
+}
+
+oumma_caliphal_has_valid_command_trigger = {
+	oumma_caliphal_has_valid_office_trigger = {
+		OFFICE = command
+		CANDIDATE = oumma_caliphal_command_candidate_trigger
+	}
+}
+
+oumma_caliphal_command_needed_trigger = {
+	any_de_jure_county = {
+		holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+		county_control < 80
+	}
+}
+
+# County scope. A complete military chain supports the local command once.
+oumma_caliphal_county_has_command_support_trigger = {
+	title:h_dar_al_islam = { oumma_caliphal_has_valid_command_trigger = yes }
+	de_jure_liege.de_jure_liege ?= {
+		oumma_caliphal_has_valid_command_trigger = yes
+		de_jure_liege ?= {
+			de_jure_liege = title:h_dar_al_islam
+			oumma_caliphal_has_valid_command_trigger = yes
+		}
+	}
+}

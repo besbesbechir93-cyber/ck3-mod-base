@@ -386,6 +386,11 @@ def fix_border_raid(text):
     return text[:k] + new + text[k + len(old):]
 
 
+def guard_ended_struggles(text):
+    """Les deux luttes sont closes avec la règle « Fusionnées » : ?= évite « Failed context switch » (E-041)."""
+    return re.sub(r"(struggle:(?:persian|iberian)_struggle)(\s*)=(\s*\{)", r"\1\2?=\3", text)
+
+
 def main():
     pp, unsorted, vanilla = phase_params()
     report = {"skipped": [], "used": collections.Counter(), "objects": [], "folders_skipped": collections.Counter()}
@@ -444,7 +449,7 @@ def main():
             out.append(f"# Depuis {rel}\n{new}\n\n")
         path = MOD / "common" / folder / "zz_oumma_v06_bridge.txt"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("\ufeff" + fix_border_raid("".join(out)), encoding="utf-8")
+        path.write_text("\ufeff" + guard_ended_struggles(fix_border_raid("".join(out))), encoding="utf-8")
     (MOD / "common/scripted_triggers/oumma_v06_struggle_param_triggers.txt").write_text(
         "\ufeff" + triggers(pp, set(report["used"])), encoding="utf-8")
 
