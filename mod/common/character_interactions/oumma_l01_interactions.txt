@@ -77,10 +77,18 @@ oumma_l01_recognize_interaction = {
 		}
 	}
 	ai_targets = { ai_recipients = head_of_faith max = 1 }
-	ai_frequency = 36
+	ai_frequency_by_tier = {
+		barony = 36
+		county = 36
+		duchy = 36
+		kingdom = 36
+		empire = 12
+		hegemony = 36
+	}
 	ai_will_do = {
 		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
 		base = 55
+		modifier = { add = 45 oumma_l02_ai_founder_trigger = yes }
 	}
 	ai_accept = {
 		base = 20
@@ -576,10 +584,24 @@ oumma_l01_request_support_interaction = {
 		}
 	}
 	ai_targets = { ai_recipients = neighboring_rulers max = 8 }
-	ai_frequency = 12
+	# Les rois musulmans des autres régions : la couverture en demande deux.
+	ai_targets = {
+		ai_recipients = situation_participant_group
+		parameter = oumma_situation
+		max = 12
+	}
+	ai_frequency_by_tier = {
+		barony = 12
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 3
+		hegemony = 12
+	}
 	ai_will_do = {
 		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
 		base = 40
+		modifier = { add = 60 oumma_l02_ai_founder_trigger = yes }
 	}
 	ai_accept = {
 		base = -10

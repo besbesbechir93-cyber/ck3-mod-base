@@ -66,6 +66,17 @@ oumma_l02_coverage_met_trigger = {
 	}
 }
 
+# Character scope, IA seulement : souverain que le projet peut mener à la
+# fondation. Oriente ses choix et n'entre dans aucune condition.
+oumma_l02_ai_founder_trigger = {
+	is_ai = yes
+	oumma_l01_sovereign_trigger = yes
+	primary_title ?= { tier >= tier_empire }
+	NOT = { exists = title:h_dar_al_islam.holder }
+	NOT = { has_global_variable = oumma_l02_political_dar }
+	oumma_dar_has_core_land_trigger = yes
+}
+
 # Titre suspendu à la succession, encore dans son terme.
 oumma_l02_renewable_member_title_trigger = {
 	has_variable = oumma_l01_dar_member_suspended
