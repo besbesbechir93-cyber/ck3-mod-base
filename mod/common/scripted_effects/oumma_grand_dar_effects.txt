@@ -159,6 +159,10 @@ oumma_dar_yearly_realm_effect = {
 				limit = { oumma_test_log_on_trigger = yes }
 				error_log = "OUMMA|v=0.10.0|event=grand_dar_fractured"
 				oumma_log_date_effect = yes
+				oumma_dar_log_missing_core_effect = { REGION = oumma_grand_dar_arabia }
+				oumma_dar_log_missing_core_effect = { REGION = oumma_grand_dar_persia }
+				oumma_dar_log_missing_core_effect = { REGION = oumma_grand_dar_maghreb }
+				oumma_dar_log_missing_core_effect = { REGION = oumma_grand_dar_hispania }
 			}
 		}
 	}
@@ -274,5 +278,29 @@ oumma_dar_complete_entry_effect = {
 	}
 	else = {
 		oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+	}
+}
+
+# Character scope: the hegemon. Test log only: which counties the core has lost, and to whom.
+oumma_dar_log_missing_core_effect = {
+	save_temporary_scope_as = oumma_dar_core_hegemon
+	every_county_in_region = {
+		region = $REGION$
+		limit = {
+			NOT = {
+				holder ?= {
+					OR = {
+						this = scope:oumma_dar_core_hegemon
+						top_liege = scope:oumma_dar_core_hegemon
+					}
+				}
+			}
+		}
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_core_county_missing"
+		debug_log_scopes = yes
+		holder ?= {
+			error_log = "OUMMA|v=0.10.0|event=grand_dar_core_county_holder"
+			debug_log_scopes = yes
+		}
 	}
 }

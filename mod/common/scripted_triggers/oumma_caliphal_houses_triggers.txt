@@ -3,7 +3,10 @@
 # Title scope: the crown. A round is over once its list of voters is cleared.
 oumma_caliphal_vote_round_over_trigger = {
 	NOT = { has_variable = oumma_caliphal_localities_consultation_open }
-	NOT = { variable_list_size = { name = oumma_caliphal_localities_electorate value > 0 } }
+	trigger_if = {
+		limit = { has_variable_list = oumma_caliphal_localities_electorate }
+		NOT = { variable_list_size = { name = oumma_caliphal_localities_electorate value > 0 } }
+	}
 }
 
 # Character scope: the head of a house called to the current vote.
