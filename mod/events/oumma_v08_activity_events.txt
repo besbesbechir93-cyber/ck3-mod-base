@@ -150,7 +150,7 @@ oumma_act.0001 = {
 		if = {
 			limit = { scope:activity = { has_activity_option = { category = oumma_khutba_name option = oumma_khutba_caliph } } }
 			custom_tooltip = oumma_act.0001.tt_caliph
-			oumma_v07_change_legitimacy_effect = { VALUE = 3 }
+			oumma_khutba_legitimacy_effect = { VALUE = 2 KEY = for }
 			oumma_v07_change_ulema_effect = { VALUE = 5 }
 			global_var:oumma_main_caliph ?= {
 				if = {
@@ -172,7 +172,7 @@ oumma_act.0001 = {
 			limit = { scope:activity = { has_activity_option = { category = oumma_khutba_name option = oumma_khutba_self } } }
 			add_prestige = 100
 			custom_tooltip = oumma_act.0001.tt_self
-			oumma_v07_change_legitimacy_effect = { VALUE = -3 }
+			oumma_khutba_legitimacy_effect = { VALUE = -2 KEY = against }
 			oumma_v07_change_ulema_effect = { VALUE = -5 }
 		}
 		else = {
