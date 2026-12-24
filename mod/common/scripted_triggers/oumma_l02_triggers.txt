@@ -77,6 +77,22 @@ oumma_l02_ai_founder_trigger = {
 	oumma_dar_has_core_land_trigger = yes
 }
 
+# Sub-region scope. Seules les régions éveillées à majorité musulmane comptent.
+oumma_l02_eligible_front_trigger = {
+	has_variable = oumma_awake
+	oumma_front_muslim_share >= 0.5
+}
+
+# Sub-region scope, scope:oumma_l02_founder posé par l'appelant.
+oumma_l02_covered_front_trigger = {
+	oumma_l02_eligible_front_trigger = yes
+	any_situation_sub_region_county = {
+		percent >= 0.33
+		exists = holder
+		holder.top_liege = { oumma_l02_coalition_trigger = yes }
+	}
+}
+
 # Titre suspendu à la succession, encore dans son terme.
 oumma_l02_renewable_member_title_trigger = {
 	has_variable = oumma_l01_dar_member_suspended

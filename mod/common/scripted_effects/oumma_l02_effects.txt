@@ -209,3 +209,40 @@ oumma_l02_leave_effect = {
 		}
 	}
 }
+
+# Portée : empereur IA dont le projet est ouvert. Il s'adresse aux souverains des
+# régions encore découvertes, que les cibles natives n'atteignent pas toujours :
+# un calife est seul dans son groupe de la situation. Chacun répond librement.
+oumma_l02_ai_seek_coverage_effect = {
+	save_scope_as = oumma_l02_founder
+	situation:oumma_situation = {
+		every_situation_sub_region = {
+			limit = {
+				oumma_l02_eligible_front_trigger = yes
+				oumma_l02_covered_front_trigger = no
+			}
+			save_scope_as = oumma_l02_uncovered_front
+			every_independent_ruler = {
+				limit = {
+					this != scope:oumma_l02_founder
+					oumma_l01_sovereign_trigger = yes
+					oumma_l01_signing_trigger = yes
+					primary_title = { oumma_l01_support_active_trigger = no }
+					NOT = { is_at_war_with = scope:oumma_l02_founder }
+					exists = capital_county
+					capital_county = { save_temporary_scope_as = oumma_l02_asked_capital }
+					scope:oumma_l02_uncovered_front = {
+						situation_sub_region_has_county = scope:oumma_l02_asked_capital
+					}
+				}
+				save_scope_as = oumma_l02_asked_ruler
+				run_interaction = {
+					interaction = oumma_l01_request_support_interaction
+					actor = scope:oumma_l02_founder
+					recipient = scope:oumma_l02_asked_ruler
+					send_threshold = maybe
+				}
+			}
+		}
+	}
+}

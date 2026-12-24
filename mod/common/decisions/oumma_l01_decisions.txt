@@ -20,9 +20,8 @@
 	}
 	ai_will_do = {
 		base = 0
-		# Un examen par an au lieu d'un tous les cinq ans : 5 garde le même rythme
-		# aux rois, dont le projet concurrent rend les soutiens plus difficiles.
-		modifier = { add = 5 prestige >= 500 }
+		# Un roi ne peut pas fonder, mais son projet retient dix ans les soutiens.
+		modifier = { add = 1 prestige >= 500 }
 		modifier = { add = 95 oumma_l02_ai_founder_trigger = yes }
 	}
 }
