@@ -543,3 +543,12 @@ oumma_steppe_invasion_effect = {
 	}
 }
 
+# La khutba pèse sur la légitimité du calife une fois par an dans chaque sens :
+# cinq khutbas par an chez les souverains IA la tenaient sinon à 90.
+oumma_khutba_legitimacy_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = oumma_khutba_$KEY$_year } }
+		set_global_variable = { name = oumma_khutba_$KEY$_year value = yes years = 1 }
+		oumma_v07_change_legitimacy_effect = { VALUE = $VALUE$ }
+	}
+}

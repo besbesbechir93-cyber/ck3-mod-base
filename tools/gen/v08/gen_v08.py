@@ -1312,12 +1312,12 @@ def khutba():
                  cost="A khutba costs almost nothing.",
                  travel="Travel to the Great Mosque"))
     option_loc("oumma_khutba_name", ("Nom cité dans la khutba",), ("Name Spoken in the Khutba",))
-    option_loc("oumma_khutba_caliph", ("Le calife", "$EFFECT_LIST_BULLET$ Légitimité du calife #P +3#!\n$EFFECT_LIST_BULLET$ Approbation des oulémas #P +5#!\n\n#weak On prie pour le Commandeur des croyants, comme le veut l'usage.#!"),
-               ("The Caliph", "$EFFECT_LIST_BULLET$ Caliph's legitimacy #P +3#!\n$EFFECT_LIST_BULLET$ Ulema approval #P +5#!\n\n#weak Prayers for the Commander of the Faithful, as custom demands.#!"))
+    option_loc("oumma_khutba_caliph", ("Le calife", "$EFFECT_LIST_BULLET$ Légitimité du calife #P +2#! (première khutba de l’année)\n$EFFECT_LIST_BULLET$ Approbation des oulémas #P +5#!\n\n#weak On prie pour le Commandeur des croyants, comme le veut l'usage.#!"),
+               ("The Caliph", "$EFFECT_LIST_BULLET$ Caliph's legitimacy #P +2#! (first khutba of the year)\n$EFFECT_LIST_BULLET$ Ulema approval #P +5#!\n\n#weak Prayers for the Commander of the Faithful, as custom demands.#!"))
     option_loc("oumma_khutba_protector", ("Le protecteur du calife", "$EFFECT_LIST_BULLET$ Le protecteur gagne du [prestige|E]\n$EFFECT_LIST_BULLET$ Approbation des oulémas #P +2#!\n\n#weak On cite le sultan qui tient le calife sous sa garde.#!"),
                ("The Caliph's Protector", "$EFFECT_LIST_BULLET$ The protector gains [prestige|E]\n$EFFECT_LIST_BULLET$ Ulema approval #P +2#!\n\n#weak The sultan who keeps the caliph in his care is named.#!"))
-    option_loc("oumma_khutba_self", ("Vous-même", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Légitimité du calife #N -3#!\n$EFFECT_LIST_BULLET$ Approbation des oulémas #N -5#!\n\n#weak Seul un anti-calife ose faire prier pour lui-même.#!"),
-               ("Yourself", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Caliph's legitimacy #N -3#!\n$EFFECT_LIST_BULLET$ Ulema approval #N -5#!\n\n#weak Only an anti-caliph dares to have prayers said for himself.#!"))
+    option_loc("oumma_khutba_self", ("Vous-même", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Légitimité du calife #N -2#! (première khutba de l’année)\n$EFFECT_LIST_BULLET$ Approbation des oulémas #N -5#!\n\n#weak Seul un anti-calife ose faire prier pour lui-même.#!"),
+               ("Yourself", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Caliph's legitimacy #N -2#! (first khutba of the year)\n$EFFECT_LIST_BULLET$ Ulema approval #N -5#!\n\n#weak Only an anti-caliph dares to have prayers said for himself.#!"))
     option_loc("oumma_khutba_none", ("Personne", "$EFFECT_LIST_BULLET$ Approbation des oulémas #N -3#!\n\n#weak Une khutba sans nom est un silence que tout le monde entend.#!"),
                ("No One", "$EFFECT_LIST_BULLET$ Ulema approval #N -3#!\n\n#weak A khutba without a name is a silence everyone hears.#!"))
     phase_loc("oumma_khutba_phase", ("La prière du vendredi", "Le prêche, puis la prière en commun."),
@@ -1358,7 +1358,7 @@ def khutba():
 		if = {
 			limit = { %(caliph)s }
 			custom_tooltip = %(ns)s.0001.tt_caliph
-			oumma_v07_change_legitimacy_effect = { VALUE = 3 }
+			oumma_khutba_legitimacy_effect = { VALUE = 2 KEY = for }
 			oumma_v07_change_ulema_effect = { VALUE = 5 }
 			global_var:oumma_main_caliph ?= {
 				if = {
@@ -1380,7 +1380,7 @@ def khutba():
 			limit = { %(self)s }
 			add_prestige = 100
 			custom_tooltip = %(ns)s.0001.tt_self
-			oumma_v07_change_legitimacy_effect = { VALUE = -3 }
+			oumma_khutba_legitimacy_effect = { VALUE = -2 KEY = against }
 			oumma_v07_change_ulema_effect = { VALUE = -5 }
 		}
 		else = {
@@ -1416,8 +1416,8 @@ def khutba():
     L.add(NS + ".0001.a", "Amîn.", "Amin.")
     # 0.8.2 : ces changements sont des variables, invisibles sans ces lignes d'infobulle
     L.add(NS + ".0001.tt_ulema_2", "Faveur des oulémas : #P +2#!", "Ulema approval: #P +2#!")
-    L.add(NS + ".0001.tt_caliph", "Légitimité du calife : #P +3#!, faveur des oulémas : #P +5#!", "Caliph's legitimacy: #P +3#!, ulema approval: #P +5#!")
-    L.add(NS + ".0001.tt_self", "Légitimité du calife : #N -3#!, faveur des oulémas : #N -5#!", "Caliph's legitimacy: #N -3#!, ulema approval: #N -5#!")
+    L.add(NS + ".0001.tt_caliph", "Légitimité du calife : #P +2#! (première khutba de l’année), faveur des oulémas : #P +5#!", "Caliph's legitimacy: #P +2#! (first khutba of the year), ulema approval: #P +5#!")
+    L.add(NS + ".0001.tt_self", "Légitimité du calife : #N -2#! (première khutba de l’année), faveur des oulémas : #N -5#!", "Caliph's legitimacy: #N -2#! (first khutba of the year), ulema approval: #N -5#!")
     L.add(NS + ".0001.tt_none", "Faveur des oulémas : #N -3#!", "Ulema approval: #N -3#!")
 
     pulse("oumma_apa_tears", """		any_attending_character = {
