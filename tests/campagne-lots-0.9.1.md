@@ -60,7 +60,7 @@ Avec une région du socle, puis deux, puis trois, chaque réforme s'ouvre au seu
 | Action | Attendu | Trace |
 |---|---|---|
 | Ouvrir un vote | 250 de prestige, gratuit pour l'investiture | |
-| Perdre un vote | Trois ans avant un nouveau vote | `caliphal_vote_rejected` |
+| Perdre un vote | Trois ans avant un nouveau vote, puis davantage de soutien sur la même réforme | `caliphal_vote_rejected` |
 | Courtiser une maison | Envoi impossible sans contrepartie choisie ; charge promise due sous deux ans | `caliphal_house_courted` |
 | Lancer les deux intrigues | Issue réussie, échouée et découverte | `caliphal_house_scheme_resolved`, `caliphal_officer_scheme_resolved` |
 | Revendiquer la couronne à 40 % de soutien | L'hégémon cède, dédommage ou refuse | `grand_dar_crown_transferred`, `grand_dar_crown_war` |

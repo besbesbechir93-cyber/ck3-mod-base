@@ -65,6 +65,10 @@ oumma_caliphal_localities.0001 = {
 			}
 			modifier = { add = 25 oumma_caliphal_house_holds_office_trigger = yes }
 			modifier = { add = 15 house ?= { has_variable = oumma_house_voted_for } }
+			modifier = {
+				add = oumma_caliphal_concession_weight
+				title:h_dar_al_islam = { has_variable = oumma_caliphal_vote_concessions }
+			}
 			modifier = { factor = 0.25 has_relation_rival = title:h_dar_al_islam.holder }
 		}
 	}
@@ -97,6 +101,7 @@ oumma_caliphal_localities.0001 = {
 			modifier = {
 				add = 20
 				NOT = { has_culture = title:h_dar_al_islam.holder.culture }
+				opinion = { target = title:h_dar_al_islam.holder value < 20 }
 				oumma_caliphal_debating_autonomy_trigger = yes
 			}
 			modifier = {

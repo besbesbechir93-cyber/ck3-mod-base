@@ -38,7 +38,7 @@ oumma_caliphal_locality_convert_effect = {
 			oumma_test_log_on_trigger = yes
 			var:oumma_locality_missing_levels > 0
 		}
-		error_log = "OUMMA|v=0.10.0|event=locality_building_levels_rebuilt"
+		barony = { error_log = "OUMMA|v=0.10.0|event=locality_building_levels_rebuilt|title=[THIS.Title.GetNameNoTier]" }
 		debug_log_scopes = yes
 	}
 	while = {

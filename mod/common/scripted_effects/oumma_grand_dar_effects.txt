@@ -61,6 +61,7 @@ oumma_dar_clear_realm_effect = {
 		remove_variable = oumma_dar_refusal_2
 		remove_variable = oumma_dar_refusal_3
 		remove_variable = oumma_caliphal_vote_rejected
+		remove_variable = oumma_caliphal_vote_concessions
 		remove_variable = oumma_dar_crown_disputed
 		remove_variable = oumma_dar_stable_years
 		remove_variable = oumma_dar_confirmation_pending
@@ -296,10 +297,10 @@ oumma_dar_log_missing_core_effect = {
 				}
 			}
 		}
-		error_log = "OUMMA|v=0.10.0|event=grand_dar_core_county_missing"
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_core_county_missing|title=[THIS.Title.GetNameNoTier]"
 		debug_log_scopes = yes
 		holder ?= {
-			error_log = "OUMMA|v=0.10.0|event=grand_dar_core_county_holder"
+			error_log = "OUMMA|v=0.10.0|event=grand_dar_core_county_holder|holder=[THIS.Char.GetLogName]"
 			debug_log_scopes = yes
 		}
 	}

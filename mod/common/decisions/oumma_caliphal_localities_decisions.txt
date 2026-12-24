@@ -179,7 +179,10 @@ oumma_caliphal_mandate_localities_decision = {
 			}
 		}
 		hidden_effect = {
-			title:h_dar_al_islam = { oumma_caliphal_localities_clear_consultation_effect = yes }
+			title:h_dar_al_islam = {
+				oumma_caliphal_localities_clear_consultation_effect = yes
+				remove_variable = oumma_caliphal_vote_concessions
+			}
 		}
 	}
 	ai_potential = { oumma_caliphal_localities_can_consider_mandate_trigger = yes }

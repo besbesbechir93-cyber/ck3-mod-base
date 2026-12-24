@@ -5,6 +5,17 @@ oumma_dar_claim_support_needed = 40
 oumma_phase_upkeep_deficits = 2
 oumma_phase_upkeep_reviews = 3
 
+# Votes already lost on the same reform, turned into support.
+oumma_caliphal_concession_weight = {
+	value = 0
+	if = {
+		limit = { title:h_dar_al_islam = { has_variable = oumma_caliphal_vote_concessions } }
+		add = title:h_dar_al_islam.var:oumma_caliphal_vote_concessions
+	}
+	multiply = 20
+	max = 60
+}
+
 # Decision scope: the investiture of an heir is a duty, not a campaign.
 oumma_caliphal_consultation_cost = {
 	value = oumma_caliphal_vote_prestige

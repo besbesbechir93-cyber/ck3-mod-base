@@ -33,14 +33,22 @@ oumma_caliphal_house_opposes_effect = {
 }
 
 # Character scope: the hegemon. A vote that expired without ratification closes
-# the subject for three years, except for an investiture.
+# the subject for three years, except for an investiture. Each failure forces
+# concessions, which weigh in favour of the same reform at the next vote.
 oumma_caliphal_note_failed_vote_effect = {
 	if = {
 		limit = {
 			oumma_caliphal_localities_sponsor_trigger = yes
 			oumma_caliphal_can_seek_investiture_trigger = no
 		}
-		title:h_dar_al_islam = { set_variable = { name = oumma_caliphal_vote_rejected value = yes years = 3 } }
+		title:h_dar_al_islam = {
+			set_variable = { name = oumma_caliphal_vote_rejected value = yes years = 3 }
+			if = {
+				limit = { has_variable = oumma_caliphal_vote_concessions }
+				change_variable = { name = oumma_caliphal_vote_concessions add = 1 }
+			}
+			else = { set_variable = { name = oumma_caliphal_vote_concessions value = 1 } }
+		}
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
 			error_log = "OUMMA|v=0.10.0|event=caliphal_vote_rejected"
