@@ -3,7 +3,8 @@ oumma_l02_found_dar_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
 	decision_group_type = major
 	sort_order = 999
-	ai_check_interval = 3
+	# L'IA met de côté le prestige et la piété, comme pour créer un titre.
+	ai_goal = yes
 
 	is_shown = {
 		oumma_l01_sovereign_trigger = yes
@@ -66,7 +67,17 @@ oumma_l02_found_dar_decision = {
 			every_player = { trigger_event = oumma_l02.0001 }
 		}
 	}
-	ai_potential = { highest_held_title_tier >= tier_empire }
+	# Elle n'épargne que si une voie de fondation est déjà ouverte.
+	ai_potential = {
+		highest_held_title_tier >= tier_empire
+		prestige_level >= 3
+		OR = {
+			oumma_dar_diplomatic_foundation_trigger = yes
+			oumma_dar_religious_foundation_trigger = yes
+			oumma_dar_territorial_foundation_trigger = yes
+			oumma_qa_prepared_dar_trigger = yes
+		}
+	}
 	ai_will_do = { base = 1000 }
 }
 
