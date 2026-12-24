@@ -228,6 +228,7 @@ oumma_l02_ai_seek_coverage_effect = {
 					oumma_l01_sovereign_trigger = yes
 					oumma_l01_signing_trigger = yes
 					primary_title = { oumma_l01_support_active_trigger = no }
+					in_diplomatic_range = scope:oumma_l02_founder
 					NOT = { is_at_war_with = scope:oumma_l02_founder }
 					exists = capital_county
 					capital_county = { save_temporary_scope_as = oumma_l02_asked_capital }

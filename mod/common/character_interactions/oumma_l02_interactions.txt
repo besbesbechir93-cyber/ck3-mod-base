@@ -110,7 +110,21 @@ oumma_l02_invite_member_interaction = {
 
 	ai_targets = { ai_recipients = neighboring_rulers max = 10 }
 	ai_targets = { ai_recipients = scripted_relations }
-	ai_frequency = 12
+	# Une succession clôt les adhésions : le nouvel hégémon a deux ans pour les
+	# renouveler, y compris avec les souverains qui ne sont pas ses voisins.
+	ai_targets = {
+		ai_recipients = situation_participant_group
+		parameter = oumma_situation
+		max = 12
+	}
+	ai_frequency_by_tier = {
+		barony = 12
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 3
+	}
 	ai_will_do = {
 		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
 		base = 60
