@@ -223,6 +223,14 @@ oumma_rival_seek_recognition_effect = {
 			oumma_l01_signing_trigger = yes
 			faith = scope:oumma_rival_seeker.faith
 			in_diplomatic_range = scope:oumma_rival_seeker
+			# is_character_interaction_valid ne lit pas can_send : mêmes conditions ici.
+			OR = {
+				oumma_l01_caliph_trigger = no
+				AND = {
+					oumma_l01_rival_caliph_trigger = yes
+					scope:oumma_rival_seeker = { oumma_l02_hegemon_trigger = yes }
+				}
+			}
 			primary_title = { oumma_l01_free_to_recognize_trigger = yes }
 			NAND = {
 				primary_title = { oumma_l01_recognition_active_trigger = yes }
@@ -242,6 +250,7 @@ oumma_rival_seek_recognition_effect = {
 		if = {
 			limit = {
 				scope:oumma_rival_seeker = {
+					gold >= oumma_l01_recognition_gift
 					is_character_interaction_valid = {
 						recipient = scope:oumma_rival_asked
 						interaction = oumma_l01_seek_recognition_interaction
