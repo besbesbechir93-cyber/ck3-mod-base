@@ -116,7 +116,7 @@ oumma_l02_found_dar_effect = {
 	oumma_l01_close_project_effect = { TITLE = scope:oumma_l02_project_title }
 	if = { # L06 : journal de la campagne observateur
 		limit = { oumma_test_log_on_trigger = yes }
-		error_log = "OUMMA|v=0.10.0|event=dar_founded"
+		error_log = "OUMMA|v=0.10.0|event=dar_founded|who=[THIS.Char.GetLogName]"
 		oumma_log_date_effect = yes
 	}
 }

@@ -11,6 +11,20 @@ oumma_rival_umayyad_trigger = {
 	capital_province ?= { geographical_region = oumma_grand_dar_hispania }
 }
 
+# Portée nulle. Le Mahdi peut revendiquer le siège chiite, même contre un petit
+# souverain d'un autre rite, mais ni contre un joueur, ni contre un roi, ni
+# contre un imam ismaélien déjà installé sur ses terres.
+oumma_rival_shia_seat_open_trigger = {
+	OR = {
+		NOT = { exists = title:d_shiite.holder }
+		title:d_shiite.holder ?= {
+			is_ai = yes
+			highest_held_title_tier < tier_kingdom
+			NAND = { is_landed = yes rite = rite:ismaili }
+		}
+	}
+}
+
 # Descendant de la lignée fatimide encore sans terre, que l'histoire peut porter au pouvoir.
 oumma_rival_mahdi_trigger = {
 	is_alive = yes

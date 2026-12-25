@@ -15,7 +15,7 @@ Un calife rival tient l'office natif de prétendant au siège de sa foi (`pam_es
 | Califat | Date | Conditions |
 |---|---|---|
 | Omeyyade | À partir de 929, jusqu'en 960 | Dynastie 597, roi ou plus, indépendant, capitale en Hispanie. Un joueur choisit |
-| Fatimide | À partir de 908, jusqu'en 930 | Siège chiite vacant ou tenu par un imam sans terre. Le Mahdi (descendant ismaélien vivant, sinon personnage créé) prend `d_shiite` et attaque le souverain de Kairouan pour `k_africa` |
+| Fatimide | À partir de 908, jusqu'en 930 | Siège chiite vacant, ou tenu par une IA de rang inférieur au roi qui n'est pas un imam ismaélien avec des terres. Réessayé chaque année. Le Mahdi (descendant ismaélien vivant, sinon personnage créé) prend `d_shiite` et attaque le souverain de Kairouan pour `k_africa` |
 | Autres | Toujours | Décision « Se proclamer calife » : roi ou plus, 750 piété, et un motif parmi Fragmentation ou Crise, rang impérial, trait Sayyid, légitimité du calife principal sous 50, siège vacant |
 
 ## Concurrence
@@ -29,4 +29,4 @@ Un calife rival tient l'office natif de prétendant au siège de sa foi (`pam_es
 
 ## Traces
 
-`rival_caliph`, `mahdi_rises`, `mahdi_target`, `mahdi_war_won`, `mahdi_war_lost`, `caliph_recognized`, `caliph_recognized_by`.
+`rival_caliph`, `mahdi_rises`, `mahdi_target`, `mahdi_refused` (raison et détenteur), `mahdi_war_won`, `mahdi_war_lost`, `caliph_recognized`, `caliph_recognized_by`.

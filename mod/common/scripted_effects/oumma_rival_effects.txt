@@ -81,18 +81,15 @@ oumma_rival_history_yearly_effect = {
 }
 
 # Portée nulle. Le Mahdi fatimide se soulève chez les Kutama et attaque le souverain de Kairouan.
+# Un refus est tracé et réessayé l'année suivante, jusqu'en 930.
 oumma_rival_mahdi_rise_effect = {
-	set_global_variable = { name = oumma_rival_mahdi_done value = yes }
 	title:c_kairwan.holder.top_liege = { save_scope_as = oumma_rival_target }
 	if = {
-		# Un imam ismaélien déjà installé sur ses terres n'a pas besoin de soulèvement.
 		limit = {
-			OR = {
-				NOT = { exists = title:d_shiite.holder }
-				title:d_shiite.holder ?= { is_landed = no is_ai = yes }
-			}
+			oumma_rival_shia_seat_open_trigger = yes
 			scope:oumma_rival_target = { NOT = { rite = rite:ismaili } }
 		}
+		set_global_variable = { name = oumma_rival_mahdi_done value = yes }
 		title:d_shiite.holder ?= {
 			if = {
 				limit = { oumma_rival_mahdi_trigger = yes }
@@ -177,6 +174,17 @@ oumma_rival_mahdi_rise_effect = {
 			scope:oumma_rival_target = { error_log = "OUMMA|v=0.10.0|event=mahdi_target|who=[THIS.Char.GetLogName]" }
 			oumma_log_date_effect = yes
 		}
+	}
+	else_if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		if = {
+			limit = { oumma_rival_shia_seat_open_trigger = no }
+			title:d_shiite.holder = { error_log = "OUMMA|v=0.10.0|event=mahdi_refused|reason=shia_seat_held|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]" }
+		}
+		else = {
+			scope:oumma_rival_target = { error_log = "OUMMA|v=0.10.0|event=mahdi_refused|reason=target_is_ismaili|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]" }
+		}
+		oumma_log_date_effect = yes
 	}
 }
 
