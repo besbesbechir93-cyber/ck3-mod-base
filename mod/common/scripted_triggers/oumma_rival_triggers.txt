@@ -25,6 +25,16 @@ oumma_rival_shia_seat_open_trigger = {
 	}
 }
 
+# Racine : prétendant IA. Jusqu'à la fin de la fenêtre du Mahdi, seul un
+# ismaélien prend le siège chiite vacant.
+oumma_rival_seat_awaits_mahdi_trigger = {
+	current_date < 930.1.1
+	NOT = { has_global_variable = oumma_rival_mahdi_done }
+	faith.religious_head_title ?= title:d_shiite
+	NOT = { exists = title:d_shiite.holder }
+	NOT = { rite = rite:ismaili }
+}
+
 # Descendant de la lignée fatimide encore sans terre, que l'histoire peut porter au pouvoir.
 oumma_rival_mahdi_trigger = {
 	is_alive = yes

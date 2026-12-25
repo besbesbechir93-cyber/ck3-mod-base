@@ -384,6 +384,8 @@ oumma_v07_legitimacy_war_end_effect = {
 		# Il existe déjà deux prétendants dans cette foi.
 		modifier = { factor = 0.1 faith = { any_religious_head_challenger = { count >= 2 } } }
 		modifier = { factor = 0.3 primary_title = { oumma_l01_recognition_active_trigger = yes } }
+		# Le siège chiite vacant attend le Mahdi fatimide.
+		modifier = { factor = 0 oumma_rival_seat_awaits_mahdi_trigger = yes }
 		modifier = { factor = 0 is_at_war = yes }
 		modifier = { factor = 0 faith.religious_head ?= { sub_realm_size > root.oumma_rival_reach_value } }
 	}

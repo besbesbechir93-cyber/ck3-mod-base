@@ -68,6 +68,31 @@ oumma_rival_history_yearly_effect = {
 			set_global_variable = { name = oumma_rival_umayyad_done value = yes }
 			trigger_event = oumma_rival.0001
 		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = oumma_rival_umayyad_done }
+				oumma_test_log_on_trigger = yes
+				exists = title:c_cordoba.holder
+			}
+			title:c_cordoba.holder.top_liege = {
+				if = {
+					limit = { NOT = { dynasty ?= dynasty:597 } }
+					error_log = "OUMMA|v=0.10.0|event=umayyad_refused|reason=other_dynasty|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]"
+				}
+				else_if = {
+					limit = { oumma_is_caliph_trigger = yes }
+					error_log = "OUMMA|v=0.10.0|event=umayyad_refused|reason=already_caliph|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]"
+				}
+				else_if = {
+					limit = { highest_held_title_tier < tier_kingdom }
+					error_log = "OUMMA|v=0.10.0|event=umayyad_refused|reason=below_king|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]"
+				}
+				else = {
+					error_log = "OUMMA|v=0.10.0|event=umayyad_refused|reason=faith_or_capacity|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]"
+				}
+			}
+			oumma_log_date_effect = yes
+		}
 	}
 	if = {
 		limit = {
