@@ -133,6 +133,10 @@ oumma_l01_caliphal_offer_trigger = {
 		oumma_l01_caliphate_title_trigger = yes
 		holder = $CALIPH$
 	}
+	oumma_l01_caliphal_pair_trigger = { RULER = $RULER$ CALIPH = $CALIPH$ }
+}
+
+oumma_l01_caliphal_pair_trigger = {
 	$RULER$ != $CALIPH$
 	$RULER$ = {
 		oumma_l01_sovereign_trigger = yes
@@ -165,8 +169,9 @@ oumma_l01_can_recognize_trigger = {
 }
 
 # Le calife démarche un souverain. Un calife rival ne se soumet qu'à l'hégémon.
+# Le siège n'est pas une cible à choisir : run_interaction n'en transmet aucune.
 oumma_l01_can_seek_recognition_trigger = {
-	oumma_l01_caliphal_offer_trigger = { SEAT = $SEAT$ RULER = scope:recipient CALIPH = scope:actor }
+	oumma_l01_caliphal_pair_trigger = { RULER = scope:recipient CALIPH = scope:actor }
 	scope:actor = { gold >= oumma_l01_recognition_gift }
 	scope:recipient = {
 		OR = {

@@ -121,9 +121,6 @@ oumma_l01_seek_recognition_interaction = {
 	ai_min_reply_days = 3
 	ai_max_reply_days = 12
 	cooldown_against_recipient = { years = 1 }
-	target_type = title
-	target_source = actor
-	target_filter = actor_domain_titles
 	is_available = {
 		oumma_l01_caliph_trigger = yes
 		oumma_l01_signing_trigger = yes
@@ -135,11 +132,10 @@ oumma_l01_seek_recognition_interaction = {
 			faith = scope:actor.faith
 		}
 	}
-	can_be_picked_title = { oumma_l01_can_seek_recognition_trigger = { SEAT = scope:target } }
 	can_send = {
 		custom_tooltip = {
 			text = oumma_l01_seek_recognition_requirements
-			oumma_l01_can_seek_recognition_trigger = { SEAT = scope:target }
+			oumma_l01_can_seek_recognition_trigger = yes
 		}
 	}
 	on_send = {
@@ -149,9 +145,15 @@ oumma_l01_seek_recognition_interaction = {
 			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
+		scope:actor = {
+			random_held_title = {
+				limit = { oumma_l01_caliphate_title_trigger = yes }
+				save_scope_as = oumma_l01_caliph_seat
+			}
+		}
 		oumma_l01_capture_request_effect = {
 			OWNER = scope:recipient.primary_title
-			PARTNER = scope:target
+			PARTNER = scope:oumma_l01_caliph_seat
 			REVISION = oumma_l01_recognition_revision
 		}
 	}
@@ -179,7 +181,7 @@ oumma_l01_seek_recognition_interaction = {
 					REVISION = oumma_l01_recognition_revision
 				}
 				scope:recipient.primary_title = scope:oumma_l01_owner
-				oumma_l01_can_seek_recognition_trigger = { SEAT = scope:oumma_l01_partner }
+				oumma_l01_can_seek_recognition_trigger = yes
 			}
 			if = {
 				limit = { scope:recipient = { oumma_l01_rival_caliph_trigger = yes } }
