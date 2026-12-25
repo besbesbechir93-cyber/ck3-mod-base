@@ -88,11 +88,11 @@ STEP1 = "\n\t\t".join([
 ])
 
 STEP2 = "\n\t\t".join([
-    # B5 anti-calife puis B6 guerre de légitimité
+    # B5 calife rival puis B6 guerre de légitimité
     "if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } %s %s }" % (
-        run("B5", "oumma_v07_proclaim_anticaliph_decision", "proclaim anti-caliph"),
-        check("B5", "has_variable = oumma_v07_anticaliph has_character_modifier = oumma_v07_anticaliph_modifier", "anti-caliph var and modifier")),
-    "if = { limit = { has_variable = oumma_v07_anticaliph } "
+        run("B5", "oumma_v07_proclaim_anticaliph_decision", "proclaim rival caliph"),
+        check("B5", "oumma_l01_rival_caliph_trigger = yes", "rival caliph office")),
+    "if = { limit = { oumma_l01_rival_caliph_trigger = yes } "
     "start_war = { casus_belli = oumma_v07_legitimacy_war target = global_var:oumma_main_caliph } "
     + check("B6a", "any_character_war = { using_cb = oumma_v07_legitimacy_war }", "legitimacy war started") + " }",
     "set_variable = { name = oumma_st_legit value = global_var:oumma_main_caliph.var:oumma_caliph_legitimacy }",
@@ -166,8 +166,8 @@ DECISION = """oumma_v08_debug_run_checks_decision = {
 
 L.add("oumma_v08_debug_run_checks_decision", "Test : lancer toutes les vérifications", "Test: run all checks")
 L.add("oumma_v08_debug_run_checks_decision_desc",
-      "Lance chaque mécanique du mod (waqf, mamelouks, communautés, investiture, protecteur, anti-calife, guerre de légitimité, oulémas) et écrit OK ou KO dans logs/debug.log. À utiliser avec un souverain musulman qui n'est pas le calife. Modifie la partie : à faire dans une partie de test.",
-      "Runs every mod mechanic (waqf, mamluks, communities, investiture, protector, anti-caliph, war of legitimacy, ulema) and writes OK or KO in logs/debug.log. Use it with a Muslim ruler who is not the caliph. It changes the game: use a test game.")
+      "Lance chaque mécanique du mod (waqf, mamelouks, communautés, investiture, protecteur, calife rival, guerre de légitimité, oulémas) et écrit OK ou KO dans logs/debug.log. À utiliser avec un souverain musulman qui n'est pas le calife. Modifie la partie : à faire dans une partie de test.",
+      "Runs every mod mechanic (waqf, mamluks, communities, investiture, protector, rival caliph, war of legitimacy, ulema) and writes OK or KO in logs/debug.log. Use it with a Muslim ruler who is not the caliph. It changes the game: use a test game.")
 L.add("oumma_v08_debug_run_checks_decision_tooltip",
       "Les résultats arrivent en 2 jours ; un message annonce la fin.",
       "Results come within 2 days; a message announces the end.")

@@ -1173,7 +1173,7 @@ def khutba():
 				}
 			}
 			oumma_khutba_self = {
-				is_shown = { has_variable = oumma_v07_anticaliph }
+				is_shown = { oumma_l01_rival_caliph_trigger = yes }
 				ai_will_do = { value = 100 }
 			}
 			oumma_khutba_none = {
@@ -1299,7 +1299,7 @@ def khutba():
                  desc="À la grande mosquée, vous faites prononcer la khutba devant vos vassaux et la foule. Le nom que l'on cite après celui du Prophète dit à qui vous obéissez.",
                  dest="La khutba se prononce dans votre [capital|E] ou dans une province de votre domaine qui a une grande mosquée (quartier des waqfs).",
                  sel="Faire prononcer la khutba\n\nRécompenses attendues :\n$BULLET_WITH_TAB$[piety_i] [piety|E] et faveur des oulémas\n$BULLET_WITH_TAB$Opinion populaire du comté\n$BULLET_WITH_TAB$Légitimité du calife, selon le nom cité",
-                 host="$BULLET_WITH_TAB$Citer le calife renforce sa légitimité et plaît aux oulémas\n$BULLET_WITH_TAB$Se citer soi-même (anti-calife) rapporte du [prestige|E] mais affaiblit le calife et fâche les oulémas\n$BULLET_WITH_TAB$Le comté gagne de l'opinion populaire pendant un an",
+                 host="$BULLET_WITH_TAB$Citer le calife renforce sa légitimité et plaît aux oulémas\n$BULLET_WITH_TAB$Se citer soi-même (calife rival) rapporte du [prestige|E] mais affaiblit le calife et fâche les oulémas\n$BULLET_WITH_TAB$Le comté gagne de l'opinion populaire pendant un an",
                  guest="$BULLET_WITH_TAB$Les fidèles gagnent de la [piety|E] et perdent du [stress|E]",
                  cost="Une khutba ne coûte presque rien.",
                  travel="Voyage vers la grande mosquée"),
@@ -1307,7 +1307,7 @@ def khutba():
                  desc="At the great mosque, you have the khutba given before your vassals and the crowd. The name spoken after the Prophet's says whom you obey.",
                  dest="The khutba is given in your [capital|E] or in a province of your domain with a great mosque (Waqf Quarter).",
                  sel="Have the khutba given\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$[piety_i] [piety|E] and ulema favour\n$BULLET_WITH_TAB$County popular opinion\n$BULLET_WITH_TAB$The caliph's legitimacy, depending on the name spoken",
-                 host="$BULLET_WITH_TAB$Naming the caliph strengthens his legitimacy and pleases the ulema\n$BULLET_WITH_TAB$Naming yourself (anti-caliph) earns [prestige|E] but weakens the caliph and angers the ulema\n$BULLET_WITH_TAB$The county gains popular opinion for a year",
+                 host="$BULLET_WITH_TAB$Naming the caliph strengthens his legitimacy and pleases the ulema\n$BULLET_WITH_TAB$Naming yourself (rival caliph) earns [prestige|E] but weakens the caliph and angers the ulema\n$BULLET_WITH_TAB$The county gains popular opinion for a year",
                  guest="$BULLET_WITH_TAB$The faithful gain [piety|E] and lose [stress|E]",
                  cost="A khutba costs almost nothing.",
                  travel="Travel to the Great Mosque"))
@@ -1316,8 +1316,8 @@ def khutba():
                ("The Caliph", "$EFFECT_LIST_BULLET$ Caliph's legitimacy #P +2#! (first khutba of the year)\n$EFFECT_LIST_BULLET$ Ulema approval #P +5#!\n\n#weak Prayers for the Commander of the Faithful, as custom demands.#!"))
     option_loc("oumma_khutba_protector", ("Le protecteur du calife", "$EFFECT_LIST_BULLET$ Le protecteur gagne du [prestige|E]\n$EFFECT_LIST_BULLET$ Approbation des oulémas #P +2#!\n\n#weak On cite le sultan qui tient le calife sous sa garde.#!"),
                ("The Caliph's Protector", "$EFFECT_LIST_BULLET$ The protector gains [prestige|E]\n$EFFECT_LIST_BULLET$ Ulema approval #P +2#!\n\n#weak The sultan who keeps the caliph in his care is named.#!"))
-    option_loc("oumma_khutba_self", ("Vous-même", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Légitimité du calife #N -2#! (première khutba de l’année)\n$EFFECT_LIST_BULLET$ Approbation des oulémas #N -5#!\n\n#weak Seul un anti-calife ose faire prier pour lui-même.#!"),
-               ("Yourself", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Caliph's legitimacy #N -2#! (first khutba of the year)\n$EFFECT_LIST_BULLET$ Ulema approval #N -5#!\n\n#weak Only an anti-caliph dares to have prayers said for himself.#!"))
+    option_loc("oumma_khutba_self", ("Vous-même", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Légitimité du calife #N -2#! (première khutba de l’année)\n$EFFECT_LIST_BULLET$ Approbation des oulémas #N -5#!\n\n#weak Seul un calife rival ose faire prier pour lui-même.#!"),
+               ("Yourself", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Caliph's legitimacy #N -2#! (first khutba of the year)\n$EFFECT_LIST_BULLET$ Ulema approval #N -5#!\n\n#weak Only a rival caliph dares to have prayers said for himself.#!"))
     option_loc("oumma_khutba_none", ("Personne", "$EFFECT_LIST_BULLET$ Approbation des oulémas #N -3#!\n\n#weak Une khutba sans nom est un silence que tout le monde entend.#!"),
                ("No One", "$EFFECT_LIST_BULLET$ Ulema approval #N -3#!\n\n#weak A khutba without a name is a silence everyone hears.#!"))
     phase_loc("oumma_khutba_phase", ("La prière du vendredi", "Le prêche, puis la prière en commun."),

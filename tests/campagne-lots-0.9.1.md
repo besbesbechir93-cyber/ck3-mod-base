@@ -86,6 +86,20 @@ La Localité est un type de propriété du mod (`oumma_locality_holding`), à la
 | Étendre à un second duché, comme hégémon puis comme duc vassal pour ses propres duchés | 150 or, deux ans d'attente, conversion immédiate | `caliphal_localities_extended` |
 | Dissoudre le Dar | Le registre se ferme, les Localités restent et fonctionnent | |
 
+## 5 bis. Califats rivaux
+
+Nouvelle partie. Conception : `docs/dev/CALIFATS_CONCEPTION.md`.
+
+| Action | Attendu | Trace |
+|---|---|---|
+| Observer 905-935 en Ifriqiya | Le Mahdi se soulève une fois, possède une armée et attaque le souverain de Kairouan. Vainqueur : il a des terres, `k_africa`, un gouvernement clanique et le siège chiite. Vaincu : prisonnier, siège vacant | `mahdi_rises`, `mahdi_target`, `mahdi_war_won` ou `mahdi_war_lost` |
+| Observer 929-960 en al-Andalus | L'Omeyyade se proclame calife. Son titre royal ou impérial reste principal, il s'appelle « Calife » et figure dans la fenêtre de la foi sunnite | `rival_caliph` |
+| Laisser mourir un calife rival | Son héritier est calife | |
+| Reconnaître un calife rival, puis demander la reconnaissance comme calife | 100 prestige versés au calife ; 100 or versés au souverain. Une seule reconnaissance par souverain | `caliph_recognized`, `caliph_recognized_by` |
+| Ouvrir la décision de fondation sans être calife | Refus « Vous êtes calife » ; le projet n'est pas proposé | |
+| Gagner et perdre une guerre de légitimité, même foi puis fois différentes | Rival vaincu : califat perdu. Siège de la foi pris par un rival de même foi. Foi différente : reconnaissances perdues | |
+| Hégémon : demander la reconnaissance à un calife rival de sa foi | S'il accepte, il abandonne son califat | |
+
 ## 6. Interface
 
 La vue « Dar al-Islam » et la fenêtre d'une charge n'affichent aucune clé brute, en français et en anglais. Un refus d'invitation ou d'entrée affiche chaque condition sur sa propre ligne.

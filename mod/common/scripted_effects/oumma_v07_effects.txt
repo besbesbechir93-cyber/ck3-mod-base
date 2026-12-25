@@ -77,64 +77,66 @@ oumma_v07_change_legitimacy_effect = {
 	}
 }
 
-oumma_v07_end_anticaliph_effect = {
-	remove_variable = oumma_v07_anticaliph
-	remove_character_modifier = oumma_v07_anticaliph_modifier
-}
-
-# Une fois par an : contrôle des anti-califes devenus califes.
-oumma_v07_caliphate_yearly_effect = {
-	every_living_character = {
-		limit = { has_variable = oumma_v07_anticaliph oumma_is_caliph_trigger = yes }
-		oumma_v07_end_anticaliph_effect = yes
-	}
-}
-
 # Fin d'une guerre de légitimité. WINNER et LOSER = scope:attacker / scope:defender.
 oumma_v07_legitimacy_war_end_effect = {
 	if = {
-		limit = { $WINNER$ = { has_variable = oumma_v07_anticaliph } }
-		if = {
-			limit = {
-				$WINNER$ = { faith = $LOSER$.faith }
-				$LOSER$ = { OR = { has_title = title:d_sunni has_title = title:d_shiite } }
-			}
-			if = {
-				limit = { $LOSER$ = { has_title = title:d_sunni } }
-				title:d_sunni = { save_scope_as = oumma_v07_caliph_title }
-			}
-			else = {
-				title:d_shiite = { save_scope_as = oumma_v07_caliph_title }
-			}
-			create_title_and_vassal_change = {
-				type = usurped
-				save_scope_as = change
-				add_claim_on_loss = yes
-			}
-			scope:oumma_v07_caliph_title = {
-				change_title_holder = { holder = $WINNER$ change = scope:change }
-			}
-			resolve_title_and_vassal_change = scope:change
-			$WINNER$ = {
-				oumma_v07_end_anticaliph_effect = yes
-				add_prestige = 500
-			}
-		}
-		else = {
-			oumma_v07_change_legitimacy_effect = { VALUE = -40 }
-			$WINNER$ = { add_prestige = 300 add_piety = 300 }
-		}
-		$LOSER$ = { add_prestige = -300 }
-	}
-	else_if = {
-		limit = { $LOSER$ = { has_variable = oumma_v07_anticaliph } }
+		# Un calife rival vaincu perd son office natif, et ses reconnaissances avec lui.
+		limit = { $LOSER$ = { oumma_l01_rival_caliph_trigger = yes } }
 		$LOSER$ = {
-			oumma_v07_end_anticaliph_effect = yes
+			pam_strip_antipope_office_effect = yes
 			add_piety = -500
 		}
-		$WINNER$ = { add_piety = 300 }
-		oumma_v07_change_legitimacy_effect = { VALUE = 10 }
+		if = {
+			limit = { $WINNER$ = global_var:oumma_main_caliph }
+			oumma_v07_change_legitimacy_effect = { VALUE = 10 }
+		}
 	}
+	else_if = {
+		# Un rival de la même foi prend le siège du chef de la foi.
+		limit = {
+			$WINNER$ = { oumma_l01_rival_caliph_trigger = yes faith = $LOSER$.faith }
+			$LOSER$ = { OR = { has_title = title:d_sunni has_title = title:d_shiite } }
+		}
+		if = {
+			limit = { $LOSER$ = { has_title = title:d_sunni } }
+			title:d_sunni = { save_scope_as = oumma_v07_caliph_title }
+		}
+		else = {
+			title:d_shiite = { save_scope_as = oumma_v07_caliph_title }
+		}
+		$WINNER$ = { pam_strip_antipope_office_effect = yes }
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		scope:oumma_v07_caliph_title = {
+			change_title_holder = { holder = $WINNER$ change = scope:change }
+		}
+		resolve_title_and_vassal_change = scope:change
+	}
+	else = {
+		# Fois différentes : le vaincu garde son siège mais perd ceux qui le reconnaissaient.
+		$LOSER$ = {
+			save_scope_as = oumma_v07_beaten_caliph
+			every_in_list = {
+				variable = oumma_l01_recognition_titles
+				limit = { var:oumma_l01_recognition_signer ?= scope:oumma_v07_beaten_caliph }
+				add_to_list = oumma_v07_lost_recognitions
+			}
+		}
+		every_in_list = {
+			list = oumma_v07_lost_recognitions
+			save_scope_as = oumma_v07_lost_recognition
+			oumma_l01_end_recognition_effect = { TITLE = scope:oumma_v07_lost_recognition SUSPEND = no }
+		}
+		if = {
+			limit = { $LOSER$ = global_var:oumma_main_caliph }
+			oumma_v07_change_legitimacy_effect = { VALUE = -40 }
+		}
+	}
+	$WINNER$ = { add_prestige = 500 add_piety = 300 }
+	$LOSER$ = { add_prestige = -300 }
 	if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=legitimacy_war_end" debug_log_scopes = yes }
 }
 

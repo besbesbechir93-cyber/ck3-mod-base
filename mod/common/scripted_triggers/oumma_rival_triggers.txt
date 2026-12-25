@@ -1,0 +1,24 @@
+﻿# Califats rivaux (E-089).
+
+# Souverain omeyyade d'al-Andalus libre de se proclamer calife.
+oumma_rival_umayyad_trigger = {
+	oumma_l01_sovereign_trigger = yes
+	oumma_l01_signing_trigger = yes
+	dynasty ?= dynasty:597
+	highest_held_title_tier >= tier_kingdom
+	oumma_is_caliph_trigger = no
+	exists = faith.religious_head_title
+	capital_province ?= { geographical_region = oumma_grand_dar_hispania }
+}
+
+# Descendant de la lignée fatimide encore sans terre, que l'histoire peut porter au pouvoir.
+oumma_rival_mahdi_trigger = {
+	is_alive = yes
+	is_ai = yes
+	is_male = yes
+	is_landed = no
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { has_trait = incapable }
+	rite = rite:ismaili
+}

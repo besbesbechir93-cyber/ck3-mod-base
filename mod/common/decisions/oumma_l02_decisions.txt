@@ -13,6 +13,10 @@ oumma_l02_found_dar_decision = {
 		NOT = { has_global_variable = oumma_l02_political_dar }
 	}
 	is_valid = {
+		custom_tooltip = {
+			text = oumma_dar_found_caliph
+			oumma_l01_caliph_trigger = yes
+		}
 		highest_held_title_tier >= tier_empire
 		prestige_level >= 3
 		OR = {
@@ -70,6 +74,7 @@ oumma_l02_found_dar_decision = {
 	# Elle épargne dès que son projet est ouvert : une coalition ne dure pas
 	# assez longtemps pour réunir le prestige une fois les soutiens obtenus.
 	ai_potential = {
+		oumma_l01_caliph_trigger = yes
 		highest_held_title_tier >= tier_empire
 		prestige_level >= 3
 		OR = {

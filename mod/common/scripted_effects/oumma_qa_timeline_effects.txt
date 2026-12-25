@@ -16,6 +16,10 @@ oumma_qa_timeline_found_effect = {
 	if = {
 		limit = { exists = scope:oumma_qa_founder }
 		scope:oumma_qa_founder = {
+			if = {
+				limit = { oumma_l01_caliph_trigger = no }
+				oumma_rival_proclaim_effect = yes
+			}
 			save_scope_as = actor
 			primary_title = { save_scope_as = oumma_l01_partner }
 			if = {

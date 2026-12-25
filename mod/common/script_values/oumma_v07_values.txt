@@ -25,7 +25,7 @@ oumma_v07_ulema_target = {
 	add = { value = piety_level multiply = 3 }
 	if = { limit = { oumma_v07_muslim_war_trigger = yes } add = -15 }
 	if = { limit = { has_character_modifier = oumma_v07_waqf_confiscated_modifier } add = -25 }
-	if = { limit = { has_variable = oumma_v07_anticaliph } add = -15 }
+	if = { limit = { oumma_l01_rival_caliph_trigger = yes } add = -15 }
 	min = 0
 	max = 100
 }
@@ -48,7 +48,7 @@ oumma_v07_ulema_step = {
 
 oumma_v07_investiture_gold = 100
 oumma_v07_protector_prestige = 500
-oumma_v07_anticaliph_piety = 1000
+oumma_v07_anticaliph_piety = 750
 
 ############################
 # Mamelouks (MAM-02)

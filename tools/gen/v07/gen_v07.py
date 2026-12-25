@@ -4,7 +4,7 @@ Conception : document « Oumma 0.7 : finir les mécaniques » (https://claude.ai
 
 1. Oulémas : jauge d'approbation 0-100 (var oumma_ulema_approval sur chaque souverain musulman), cible
    calculée chaque année, paliers « Soutenu » (>= 80) et « Contesté » (< 30), fatwa hostile sous 10.
-2. Califat : investiture, protecteur du calife, anti-calife, guerre de légitimité (casus belli).
+2. Califat : investiture, protecteur du calife, calife rival (office natif), guerre de légitimité (casus belli).
 3. Mamelouks : achat de jeunes garçons, formation annuelle, coup d'État à la mort du maître.
 4. Hajj : choix de la caravane, 8 événements de route (3 au plus), retour.
 5. Communautés protégées : part par comté (var oumma_dhimmi_share), recul selon la politique.
@@ -87,7 +87,7 @@ oumma_v07_ulema_target = {
 	add = { value = piety_level multiply = 3 }
 	if = { limit = { oumma_v07_muslim_war_trigger = yes } add = -15 }
 	if = { limit = { has_character_modifier = oumma_v07_waqf_confiscated_modifier } add = -25 }
-	if = { limit = { has_variable = oumma_v07_anticaliph } add = -15 }
+	if = { limit = { oumma_l01_rival_caliph_trigger = yes } add = -15 }
 	min = 0
 	max = 100
 }
@@ -234,7 +234,7 @@ def caliphate():
 
 oumma_v07_investiture_gold = 100
 oumma_v07_protector_prestige = 500
-oumma_v07_anticaliph_piety = 1000
+oumma_v07_anticaliph_piety = 750
 """)
     put("common/scripted_triggers/oumma_v07_triggers.txt", """
 oumma_v07_caliph_exists_trigger = {
@@ -271,164 +271,147 @@ oumma_v07_change_legitimacy_effect = {
 	}
 }
 
-oumma_v07_end_anticaliph_effect = {
-	remove_variable = oumma_v07_anticaliph
-	remove_character_modifier = oumma_v07_anticaliph_modifier
-}
-
-# Une fois par an : contrôle des anti-califes devenus califes.
-oumma_v07_caliphate_yearly_effect = {
-	every_living_character = {
-		limit = { has_variable = oumma_v07_anticaliph oumma_is_caliph_trigger = yes }
-		oumma_v07_end_anticaliph_effect = yes
-	}
-}
-
 # Fin d'une guerre de légitimité. WINNER et LOSER = scope:attacker / scope:defender.
 oumma_v07_legitimacy_war_end_effect = {
 	if = {
-		limit = { $WINNER$ = { has_variable = oumma_v07_anticaliph } }
-		if = {
-			limit = {
-				$WINNER$ = { faith = $LOSER$.faith }
-				$LOSER$ = { OR = { has_title = title:d_sunni has_title = title:d_shiite } }
-			}
-			if = {
-				limit = { $LOSER$ = { has_title = title:d_sunni } }
-				title:d_sunni = { save_scope_as = oumma_v07_caliph_title }
-			}
-			else = {
-				title:d_shiite = { save_scope_as = oumma_v07_caliph_title }
-			}
-			create_title_and_vassal_change = {
-				type = usurped
-				save_scope_as = change
-				add_claim_on_loss = yes
-			}
-			scope:oumma_v07_caliph_title = {
-				change_title_holder = { holder = $WINNER$ change = scope:change }
-			}
-			resolve_title_and_vassal_change = scope:change
-			$WINNER$ = {
-				oumma_v07_end_anticaliph_effect = yes
-				add_prestige = 500
-			}
-		}
-		else = {
-			oumma_v07_change_legitimacy_effect = { VALUE = -40 }
-			$WINNER$ = { add_prestige = 300 add_piety = 300 }
-		}
-		$LOSER$ = { add_prestige = -300 }
-	}
-	else_if = {
-		limit = { $LOSER$ = { has_variable = oumma_v07_anticaliph } }
+		# Un calife rival vaincu perd son office natif, et ses reconnaissances avec lui.
+		limit = { $LOSER$ = { oumma_l01_rival_caliph_trigger = yes } }
 		$LOSER$ = {
-			oumma_v07_end_anticaliph_effect = yes
+			pam_strip_antipope_office_effect = yes
 			add_piety = -500
 		}
-		$WINNER$ = { add_piety = 300 }
-		oumma_v07_change_legitimacy_effect = { VALUE = 10 }
+		if = {
+			limit = { $WINNER$ = global_var:oumma_main_caliph }
+			oumma_v07_change_legitimacy_effect = { VALUE = 10 }
+		}
 	}
+	else_if = {
+		# Un rival de la même foi prend le siège du chef de la foi.
+		limit = {
+			$WINNER$ = { oumma_l01_rival_caliph_trigger = yes faith = $LOSER$.faith }
+			$LOSER$ = { OR = { has_title = title:d_sunni has_title = title:d_shiite } }
+		}
+		if = {
+			limit = { $LOSER$ = { has_title = title:d_sunni } }
+			title:d_sunni = { save_scope_as = oumma_v07_caliph_title }
+		}
+		else = {
+			title:d_shiite = { save_scope_as = oumma_v07_caliph_title }
+		}
+		$WINNER$ = { pam_strip_antipope_office_effect = yes }
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		scope:oumma_v07_caliph_title = {
+			change_title_holder = { holder = $WINNER$ change = scope:change }
+		}
+		resolve_title_and_vassal_change = scope:change
+	}
+	else = {
+		# Fois différentes : le vaincu garde son siège mais perd ceux qui le reconnaissaient.
+		$LOSER$ = {
+			save_scope_as = oumma_v07_beaten_caliph
+			every_in_list = {
+				variable = oumma_l01_recognition_titles
+				limit = { var:oumma_l01_recognition_signer ?= scope:oumma_v07_beaten_caliph }
+				add_to_list = oumma_v07_lost_recognitions
+			}
+		}
+		every_in_list = {
+			list = oumma_v07_lost_recognitions
+			save_scope_as = oumma_v07_lost_recognition
+			oumma_l01_end_recognition_effect = { TITLE = scope:oumma_v07_lost_recognition SUSPEND = no }
+		}
+		if = {
+			limit = { $LOSER$ = global_var:oumma_main_caliph }
+			oumma_v07_change_legitimacy_effect = { VALUE = -40 }
+		}
+	}
+	$WINNER$ = { add_prestige = 500 add_piety = 300 }
+	$LOSER$ = { add_prestige = -300 }
 	%s
 }
 """ % log("legitimacy_war_end"))
 
-    common_shown = ("\t\toumma_muslim_ruler_trigger = yes\n\t\toumma_is_caliph_trigger = no\n"
-                    "\t\tis_independent_ruler = yes\n\t\toumma_v07_caliph_exists_trigger = yes\n")
     failures = "\tis_valid_showing_failures_only = {\n\t\tis_imprisoned = no\n\t\tis_capable_adult = yes\n\t}\n"
     decision("oumma_v07_proclaim_anticaliph_decision", """	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
 	decision_group_type = oumma
 	sort_order = 76
-	ai_check_interval = 120
+	ai_check_interval = 36
 	is_shown = {
-%s		highest_held_title_tier >= tier_kingdom
-		NOT = { has_variable = oumma_v07_anticaliph }
+		oumma_l01_sovereign_trigger = yes
+		oumma_is_caliph_trigger = no
+		highest_held_title_tier >= tier_kingdom
+		exists = faith.religious_head_title
 		oumma_v07_is_protector_trigger = no
+		oumma_l02_is_member_trigger = no
 	}
 	is_valid = {
 		piety >= oumma_v07_anticaliph_piety
 		custom_tooltip = {
-			text = oumma_v07_anticaliph_phase_tt
-			%s
+			text = oumma_v07_anticaliph_ground_tt
+			OR = {
+				%s
+				highest_held_title_tier >= tier_empire
+				has_trait = sayyid
+				AND = { has_global_variable = oumma_caliph_legitimacy global_var:oumma_caliph_legitimacy < 50 }
+				NOT = { exists = faith.religious_head }
+			}
+		}
+		custom_tooltip = {
+			text = pam_antipope_clerical_gender_tt
+			rite = { rite_has_allowed_gender_for_clergy = root }
 		}
 	}
 %s	cost = { piety = oumma_v07_anticaliph_piety }
 	effect = {
-		set_variable = { name = oumma_v07_anticaliph value = yes }
-		add_character_modifier = { modifier = oumma_v07_anticaliph_modifier }
-		oumma_v07_change_legitimacy_effect = { VALUE = -15 }
-		if = {
-			limit = { has_global_variable = oumma_unity }
-			change_global_variable = { name = oumma_unity add = -15 }
-			clamp_global_variable = { name = oumma_unity min = 0 max = 100 }
-		}
-		if = {
-			limit = { has_global_variable = oumma_united_years }
-			set_global_variable = { name = oumma_united_years value = 0 }
-		}
 		custom_tooltip = oumma_v07_proclaim_anticaliph_decision_effect_tt
-		save_scope_as = oumma_v07_rival
-		global_var:oumma_main_caliph = {
-			add_opinion = { target = root modifier = angry_opinion opinion = -50 }
-			hidden_effect = { trigger_event = oumma_cal.0002 }
+		hidden_effect = {
+			oumma_rival_proclaim_effect = yes
+			%s
 		}
-		hidden_effect = { %s }
 	}
 	ai_potential = { highest_held_title_tier >= tier_kingdom }
 	ai_will_do = {
 		base = 0
+		modifier = { add = 25 highest_held_title_tier >= tier_empire }
+		modifier = { add = 15 has_trait = sayyid }
 		modifier = { add = 15 ai_zeal >= 50 }
 		modifier = { add = 10 ai_boldness >= 50 }
+		modifier = { add = 25 NOT = { exists = faith.religious_head } }
+		# Il existe déjà deux prétendants dans cette foi.
+		modifier = { factor = 0.1 faith = { any_religious_head_challenger = { count >= 2 } } }
+		modifier = { factor = 0.3 primary_title = { oumma_l01_recognition_active_trigger = yes } }
 		modifier = { factor = 0 is_at_war = yes }
-		modifier = { factor = 0 max_military_strength < global_var:oumma_main_caliph.max_military_strength }
+		modifier = { factor = 0 faith.religious_head ?= { sub_realm_size > root.oumma_rival_reach_value } }
 	}
-""" % (common_shown, FRONT_FRAG_OR_CRISIS, failures, log("anticaliph")),
+""" % (FRONT_FRAG_OR_CRISIS, failures, log("anticaliph")),
         ("Se proclamer calife", "Proclaim Yourself Caliph"),
-        ("Le calife de Bagdad n'est plus qu'une ombre. Vous montez en chaire et faites dire la khutba en votre nom : un second calife se dresse face au premier.",
-         "The Caliph in Baghdad is but a shadow. You climb the minbar and have the khutba said in your name: a second Caliph rises against the first."),
-        ("Roi ou plus, indépendant, pendant une Fragmentation ou une Crise.", "King or above, independent, during a Fragmentation or a Crisis."),
+        ("Vous montez en chaire et faites dire la khutba en votre nom : un nouveau calife se dresse et cherche à être reconnu par les souverains musulmans.",
+         "You climb the minbar and have the khutba said in your name: a new Caliph rises and seeks the recognition of Muslim rulers."),
+        ("Fonder un califat rival. Seul un calife peut fonder le Dar al-Islam.", "Found a rival caliphate. Only a caliph can found Dar al-Islam."),
         ("Je suis le commandeur des croyants", "I am the Commander of the Faithful"))
     L.add("oumma_v07_proclaim_anticaliph_decision_effect_tt",
-          "Unité de l'Oumma #N -15#!, années d'unité remises à zéro, légitimité du calife #N -15#!. Vous et le calife pouvez vous déclarer une #V guerre de légitimité#!. Oulémas #N -15#! tant que dure votre titre.",
-          "Unity of the Ummah #N -15#!, years of unity reset, Caliph legitimacy #N -15#!. You and the Caliph may declare a #V war of legitimacy#! on each other. Ulema #N -15#! while you keep the title.")
-
-    decision("oumma_v07_renounce_anticaliph_decision", """	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
-	decision_group_type = oumma
-	sort_order = 75
-	ai_check_interval = 120
-	is_shown = { has_variable = oumma_v07_anticaliph }
-	is_valid = { is_at_war = no }
-	effect = {
-		oumma_v07_end_anticaliph_effect = yes
-		add_prestige = -200
-	}
-	ai_will_do = {
-		base = 0
-		modifier = { add = 20 global_var:oumma_main_caliph ?= { max_military_strength > root.max_military_strength } }
-	}
-""",
-        ("Renoncer au titre de calife", "Renounce the Caliphal Title"),
-        ("Vous reconnaissez le calife de Bagdad. Vos prétentions s'éteignent.", "You recognise the Caliph in Baghdad. Your claims fade away."),
-        ("Vous êtes anti-calife et vous n'êtes pas en guerre.", "You are an anti-caliph and not at war."),
-        ("Se soumettre", "Submit"))
+          "Vous devenez calife, et vos héritiers après vous. Vous pouvez chercher des reconnaissances et déclarer une #V guerre de légitimité#! aux autres califes. Unité de l'Oumma #N -15#!, légitimité du calife principal #N -15#!. Oulémas #N -15#! tant que le siège de votre foi appartient à un autre.",
+          "You become Caliph, and your heirs after you. You can seek recognition and declare a #V war of legitimacy#! on other Caliphs. Unity of the Ummah #N -15#!, main Caliph legitimacy #N -15#!. Ulema #N -15#! while another holds the seat of your faith.")
 
     for k, fr, en in [
-        ("oumma_v07_anticaliph_phase_tt", "L'Oumma est en Fragmentation ou en Crise", "The Ummah is in Fragmentation or Crisis"),
+        ("oumma_v07_anticaliph_ground_tt",
+         "Un motif au moins : Fragmentation ou Crise, rang impérial, trait Sayyid, légitimité du calife principal sous 50, ou siège de votre foi vacant",
+         "At least one ground: Fragmentation or Crisis, imperial rank, the Sayyid trait, main Caliph legitimacy below 50, or a vacant seat of your faith"),
     ]:
         L.add(k, fr, en)
 
     modifier("oumma_v07_invested_modifier", "\ticon = prestige_positive\n\tvassal_opinion = 10\n\tmonthly_legitimacy_add = 0.3\n",
              ("Investi par le calife", "Le diplôme du calife confirme vos titres. Vos vassaux le savent."),
              ("Invested by the Caliph", "The Caliph's diploma confirms your titles. Your vassals know it."))
-    modifier("oumma_v07_anticaliph_modifier", "\ticon = piety_positive\n\tmonthly_piety = 1\n\tsame_faith_opinion = -5\n",
-             ("Anti-calife", "Vous vous dites commandeur des croyants. Une partie de la communauté vous suit, l'autre vous maudit."),
-             ("Anti-Caliph", "You claim to be Commander of the Faithful. Part of the community follows you, the rest curses you."))
-
     # Événements de notification
     ev = []
     for eid, theme, anim, fr, en in [
-        ("0002", "faith", "anger", ("Un second calife", "[oumma_v07_rival.GetTitledFirstName] fait dire la khutba en son nom et se dit commandeur des croyants. La communauté se déchire.", "Il paiera cette insolence."),
-         ("A Second Caliph", "[oumma_v07_rival.GetTitledFirstName] has the khutba said in their name and claims to be Commander of the Faithful. The community is torn.", "They will pay for this insolence.")),
+        ("0002", "faith", "anger", ("Un second calife", "[oumma_rival_new_caliph.GetTitledFirstName] fait dire la khutba en son nom et se dit commandeur des croyants. La communauté se déchire.", "Il paiera cette insolence."),
+         ("A Second Caliph", "[oumma_rival_new_caliph.GetTitledFirstName] has the khutba said in their name and claims to be Commander of the Faithful. The community is torn.", "They will pay for this insolence.")),
     ]:
         rival = ""
         ev.append("""oumma_cal.%s = {
@@ -448,7 +431,7 @@ oumma_v07_legitimacy_war_end_effect = {
 
     # Casus belli
     put("common/casus_belli_types/oumma_v07_casus_belli.txt", """
-# Guerre de légitimité : entre le calife principal et un anti-calife, dans les deux sens. Aucun titre visé.
+# Guerre de légitimité entre deux califes, quelle que soit leur foi. Aucun titre visé.
 oumma_v07_legitimacy_war = {
 	icon = excommunication
 	group = religious
@@ -456,30 +439,24 @@ oumma_v07_legitimacy_war = {
 	target_titles = none
 	ignore_effect = change_title_holder
 
+	ai_only_against_neighbors = yes
+
 	allowed_for_character = {
-		OR = {
-			has_variable = oumma_v07_anticaliph
-			oumma_is_caliph_trigger = yes
-		}
+		oumma_l01_caliph_trigger = yes
+		is_landed = yes
 	}
 	allowed_against_character = {
-		has_global_variable = oumma_main_caliph
-		OR = {
-			AND = {
-				scope:attacker = { has_variable = oumma_v07_anticaliph }
-				scope:defender = global_var:oumma_main_caliph
-			}
-			AND = {
-				scope:attacker = global_var:oumma_main_caliph
-				scope:defender = { has_variable = oumma_v07_anticaliph }
-			}
+		scope:attacker = { NOT = { target_is_liege_or_above = scope:defender } }
+		scope:defender = {
+			oumma_l01_caliph_trigger = yes
+			is_landed = yes
 		}
 	}
 	valid_to_start = { always = yes }
 	should_invalidate = {
-		NOR = {
-			scope:attacker = { has_variable = oumma_v07_anticaliph }
-			scope:defender = { has_variable = oumma_v07_anticaliph }
+		OR = {
+			scope:attacker = { oumma_l01_caliph_trigger = no }
+			scope:defender = { oumma_l01_caliph_trigger = no }
 		}
 	}
 	on_invalidated_desc = oumma_v07_legitimacy_war_invalidated
@@ -529,14 +506,14 @@ oumma_v07_legitimacy_war = {
 """)
     for k, fr, en in [
         ("oumma_v07_legitimacy_war", "Guerre de légitimité", "War of Legitimacy"),
-        ("oumma_v07_legitimacy_war_desc", "Le calife et l'anti-calife s'affrontent pour le titre de commandeur des croyants.", "The Caliph and the anti-caliph fight for the title of Commander of the Faithful."),
+        ("oumma_v07_legitimacy_war_desc", "Deux califes s'affrontent pour le titre de commandeur des croyants.", "Two Caliphs fight for the title of Commander of the Faithful."),
         ("OUMMA_V07_LEGITIMACY_WAR_NAME", "$oumma_v07_legitimacy_war$", "$oumma_v07_legitimacy_war$"),
         ("OUMMA_V07_LEGITIMACY_WAR_NAME_BASE", "$oumma_v07_legitimacy_war$", "$oumma_v07_legitimacy_war$"),
-        ("oumma_v07_legitimacy_war_invalidated", "Guerre de légitimité annulée : plus d'anti-calife.", "War of legitimacy invalidated: no anti-caliph left."),
-        ("oumma_v07_legitimacy_war_victory_desc", "Si l'anti-calife gagne et partage la foi du calife, il prend le titre califal ; sinon le calife perd 40 de légitimité. Si le calife gagne, l'anti-calife perd son titre et 500 piété.",
-         "If the anti-caliph wins and shares the Caliph's faith, they take the caliphal title; otherwise the Caliph loses 40 legitimacy. If the Caliph wins, the anti-caliph loses the title and 500 piety."),
-        ("oumma_v07_legitimacy_war_white_peace_desc", "Les deux califes restent face à face.", "Both caliphs remain face to face."),
-        ("oumma_v07_legitimacy_war_defeat_desc", "L'agresseur est vaincu : s'il était anti-calife, il perd son titre et 500 piété.", "The aggressor is defeated: if they were the anti-caliph, they lose the title and 500 piety."),
+        ("oumma_v07_legitimacy_war_invalidated", "Guerre de légitimité annulée : l'un des deux n'est plus calife.", "War of legitimacy invalidated: one side is no longer a Caliph."),
+        ("oumma_v07_legitimacy_war_victory_desc", "Si le vaincu est un calife rival, il perd son califat. S'il tient le siège de la foi, un vainqueur de même foi le lui prend ; un vainqueur d'une autre foi met fin à toutes ses reconnaissances.",
+         "A defeated rival Caliph loses their caliphate. If the loser holds the seat of the faith, a victor of the same faith takes it; a victor of another faith ends all their recognitions."),
+        ("oumma_v07_legitimacy_war_white_peace_desc", "Les deux califes restent face à face.", "Both Caliphs remain face to face."),
+        ("oumma_v07_legitimacy_war_defeat_desc", "L'agresseur est vaincu et subit les mêmes conséquences : un calife rival perd son califat.", "The aggressor is defeated and suffers the same consequences: a rival Caliph loses their caliphate."),
     ]:
         L.add(k, fr, en)
 
@@ -1861,7 +1838,6 @@ oumma_v07_yearly_global = {
 				oumma_v07_dhimmi_yearly_effect = yes
 			}
 		}
-		oumma_v07_caliphate_yearly_effect = yes
 	}
 }
 
@@ -1889,15 +1865,15 @@ oumma_v07_yearly_playable = {
          ("Test: coup certain at my death", "For 30 days, your heir will suffer a mamluk coup if you die (an adult mamluk is needed at court).")),
         ("oumma_v07_debug_piety_decision",
          "add_piety = 1000\n\t\tadd_prestige = 1000\n\t\tadd_gold = 500",
-         ("Test : 1000 piété, 1000 prestige, 500 or", "Pour tester les accords et l'anti-calife."),
-         ("Test: 1000 piety, 1000 prestige, 500 gold", "To test agreements and the anti-caliph.")),
+         ("Test : 1000 piété, 1000 prestige, 500 or", "Pour tester les accords et le calife rival."),
+         ("Test: 1000 piety, 1000 prestige, 500 gold", "To test agreements and the rival caliph.")),
         # 0.8.4 : préparation des tests (demande de Malek)
         ("oumma_v08_debug_prepare_all_decision",
          "add_gold = 5000\n\t\tadd_piety = 2000\n\t\tadd_prestige = 2000\n\t\tset_variable = { name = oumma_mamluk_market value = yes }\n\t\tadd_oumma_din_lifestyle_perk_points = 9\n\t\tculture = { join_era = culture_era_early_medieval join_era = culture_era_high_medieval }",
          ("Test : tout préparer", "5000 or, 2000 piété, 2000 prestige, marché aux mamelouks ouvert, 9 points Dîn, et votre culture passe au Haut Moyen Âge (château III et madrasa III constructibles)."),
          ("Test: prepare everything", "5000 gold, 2000 piety, 2000 prestige, mamluk market open, 9 Din perk points, and your culture enters the High Medieval era (castle III and madrasa III can be built).")),
         ("oumma_v08_debug_yearly_now_decision",
-         "oumma_v07_ulema_yearly_effect = yes\n\t\toumma_v07_mamluk_training_effect = yes\n\t\toumma_v07_caliphate_yearly_effect = yes\n\t\tevery_county = {\n\t\t\tlimit = { has_variable = oumma_dhimmi_share }\n\t\t\toumma_v07_dhimmi_yearly_effect = yes\n\t\t}",
+         "oumma_v07_ulema_yearly_effect = yes\n\t\toumma_v07_mamluk_training_effect = yes\n\t\tevery_county = {\n\t\t\tlimit = { has_variable = oumma_dhimmi_share }\n\t\t\toumma_v07_dhimmi_yearly_effect = yes\n\t\t}",
          ("Test : bilan annuel maintenant", "Lance tout de suite le bilan annuel : oulémas, formation des mamelouks, califat et communautés protégées."),
          ("Test: yearly review now", "Runs the yearly review at once: ulema, mamluk training, caliphate and protected communities.")),
         ("oumma_v08_debug_win_war_decision",

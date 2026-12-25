@@ -196,32 +196,48 @@ oumma_l01_capture_request_effect = {
 	save_scope_value_as = { name = oumma_l01_request_revision value = scope:oumma_l01_owner.var:$REVISION$ }
 }
 
+# RULER reconnaît CALIPH. Le prestige versé ou le présent est réglé par l'appelant.
 oumma_l01_apply_recognition_effect = {
 	if = {
-		limit = { scope:oumma_l01_owner = { oumma_l01_recognition_active_trigger = no } }
+		limit = {
+			scope:oumma_l01_owner = {
+				OR = {
+					oumma_l01_recognition_active_trigger = no
+					var:oumma_l01_recognition_partner != scope:oumma_l01_partner
+				}
+			}
+		}
 		oumma_l01_end_recognition_effect = { TITLE = scope:oumma_l01_owner SUSPEND = no }
 	}
 	oumma_l01_register_agreement_effect = {
 		TITLE = scope:oumma_l01_owner
 		PARTNER = scope:oumma_l01_partner
-		HOLDER = scope:actor
-		SIGNER = scope:recipient
+		HOLDER = $RULER$
+		SIGNER = $CALIPH$
 		KIND = recognition
 		YEARS = oumma_l01_term_years
 	}
 	scope:oumma_l01_owner = {
 		set_variable = { name = oumma_l01_recognition_recent years = oumma_l01_recognition_renewal_year }
 	}
-	scope:actor = {
-		add_prestige = { value = oumma_l01_recognition_cost multiply = -1 }
+	$RULER$ = {
 		add_piety = 50
 		remove_character_modifier = oumma_l01_recognized_modifier
 		add_character_modifier = { modifier = oumma_l01_recognized_modifier years = 10 }
 		save_scope_value_as = { name = oumma_l01_expiring_recognition value = scope:oumma_l01_owner.var:oumma_l01_recognition_revision }
 		trigger_event = { id = oumma_l01.0001 years = 10 }
 	}
-	scope:recipient = { add_opinion = { target = scope:actor modifier = respect_opinion opinion = 15 } }
-	oumma_l03_front_catalyst_effect = { CHAR = scope:actor CATALYST = oumma_catalyst_l03_pact_sealed }
+	$CALIPH$ = {
+		add_prestige = oumma_l01_recognition_cost
+		add_opinion = { target = $RULER$ modifier = respect_opinion opinion = 15 }
+	}
+	oumma_l03_front_catalyst_effect = { CHAR = $RULER$ CATALYST = oumma_catalyst_l03_pact_sealed }
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		$RULER$ = { error_log = "OUMMA|v=0.10.0|event=caliph_recognized|ruler=[THIS.Char.GetLogName]" }
+		$CALIPH$ = { error_log = "OUMMA|v=0.10.0|event=caliph_recognized_by|caliph=[THIS.Char.GetLogName]" }
+		oumma_log_date_effect = yes
+	}
 }
 
 oumma_l01_apply_investiture_effect = {

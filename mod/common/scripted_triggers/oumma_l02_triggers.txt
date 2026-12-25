@@ -48,15 +48,6 @@ oumma_l02_coalition_trigger = {
 	}
 }
 
-# Character scope : appui califal exigé pour fonder (voie califale ou sultanale).
-oumma_l02_caliphal_backing_trigger = {
-	OR = {
-		oumma_l01_caliph_trigger = yes
-		primary_title ?= { oumma_l01_recognition_active_trigger = yes }
-		oumma_l01_is_protector_trigger = yes
-	}
-}
-
 # Character scope, candidat. La couverture lit scope:oumma_l02_founder.
 oumma_l02_coverage_met_trigger = {
 	save_temporary_scope_as = oumma_l02_founder
@@ -66,12 +57,13 @@ oumma_l02_coverage_met_trigger = {
 	}
 }
 
-# Character scope, IA seulement : souverain que le projet peut mener à la
+# Character scope, IA seulement : calife que le projet peut mener à la
 # fondation. Oriente ses choix et n'entre dans aucune condition.
 oumma_l02_ai_founder_trigger = {
 	is_ai = yes
 	oumma_l01_sovereign_trigger = yes
 	primary_title ?= { tier >= tier_empire }
+	oumma_l01_caliph_trigger = yes
 	NOT = { exists = title:h_dar_al_islam.holder }
 	NOT = { has_global_variable = oumma_l02_political_dar }
 	oumma_dar_has_core_land_trigger = yes

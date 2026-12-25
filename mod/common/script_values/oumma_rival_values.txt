@@ -1,0 +1,15 @@
+﻿# Califats rivaux (E-089).
+
+# Character scope. Au-delà de cette taille, l'IA n'ose pas défier le chef de sa foi.
+oumma_rival_reach_value = {
+	value = sub_realm_size
+	multiply = 3
+}
+
+# Armée du Mahdi, à la mesure du souverain d'Ifriqiya. Root : attaquant, scope:defender posé par le casus belli.
+oumma_rival_mahdi_levies = {
+	value = scope:defender.max_military_strength
+	multiply = 0.8
+	min = 3000
+	max = 12000
+}

@@ -69,6 +69,17 @@ oumma_l02_found_dar_effect = {
 		}
 		add_to_list = oumma_l02_founding_members
 	}
+	# Les souverains IA qui reconnaissent le calife fondateur le suivent. Un joueur est invité comme les autres.
+	every_in_list = {
+		variable = oumma_l01_recognition_titles
+		limit = {
+			oumma_l01_recognition_active_trigger = yes
+			var:oumma_l01_recognition_signer = scope:oumma_l02_founder
+			holder = { is_ai = yes }
+			NOT = { is_in_list = oumma_l02_founding_members }
+		}
+		add_to_list = oumma_l02_founding_members
+	}
 	oumma_l02_set_core_de_jure_effect = yes
 	get_title = title:h_dar_al_islam
 	add_prestige = oumma_l02_found_prestige_reward

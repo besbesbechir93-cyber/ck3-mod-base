@@ -1,0 +1,226 @@
+﻿# Califats rivaux (E-089). Un calife rival tient l'office natif de prétendant au siège de sa foi
+# (pam_establish_antipope_effect) : titre, héritage, fenêtre de la foi et guerre viennent du jeu.
+
+# Racine : souverain musulman indépendant. Si le siège de sa foi est vacant, il le prend.
+oumma_rival_proclaim_effect = {
+	save_scope_as = oumma_rival_new_caliph
+	primary_title = { save_scope_as = oumma_rival_primary }
+	oumma_l01_end_recognition_effect = { TITLE = scope:oumma_rival_primary SUSPEND = no }
+	if = {
+		limit = { exists = faith.religious_head }
+		faith.religious_head = {
+			save_scope_as = oumma_rival_old_caliph
+			add_opinion = { target = scope:oumma_rival_new_caliph modifier = angry_opinion opinion = -50 }
+		}
+		pam_establish_antipope_effect = {
+			ANTIPOPE = scope:oumma_rival_new_caliph
+			SPONSOR = scope:oumma_rival_new_caliph
+		}
+		# L'effet natif met l'office en titre principal ; un roi ou un empereur garde le sien.
+		if = {
+			limit = { primary_title != scope:oumma_rival_primary }
+			set_primary_title_to = scope:oumma_rival_primary
+		}
+		scope:oumma_rival_old_caliph = { trigger_event = oumma_cal.0002 }
+	}
+	else_if = {
+		limit = { exists = faith.religious_head_title }
+		faith.religious_head_title = { save_scope_as = oumma_rival_seat }
+		get_title = scope:oumma_rival_seat
+	}
+	oumma_v07_change_legitimacy_effect = { VALUE = -15 }
+	if = {
+		limit = { has_global_variable = oumma_unity }
+		change_global_variable = { name = oumma_unity add = -15 }
+		clamp_global_variable = { name = oumma_unity min = 0 max = 100 }
+	}
+	if = {
+		limit = { has_global_variable = oumma_united_years }
+		set_global_variable = { name = oumma_united_years value = 0 }
+	}
+	every_player = {
+		limit = {
+			oumma_is_muslim_trigger = yes
+			this != scope:oumma_rival_new_caliph
+			NOT = { this = faith.religious_head }
+		}
+		trigger_event = oumma_rival.0002
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=rival_caliph|who=[THIS.Char.GetLogName]"
+		oumma_log_date_effect = yes
+	}
+}
+
+# Portée nulle, une fois par an. Chaque califat historique n'a lieu qu'une fois.
+oumma_rival_history_yearly_effect = {
+	if = {
+		limit = {
+			current_date >= 929.1.1
+			current_date < 960.1.1
+			NOT = { has_global_variable = oumma_rival_umayyad_done }
+		}
+		ordered_independent_ruler = {
+			limit = { oumma_rival_umayyad_trigger = yes }
+			order_by = sub_realm_size
+			max = 1
+			set_global_variable = { name = oumma_rival_umayyad_done value = yes }
+			trigger_event = oumma_rival.0001
+		}
+	}
+	if = {
+		limit = {
+			current_date >= 908.1.1
+			current_date < 930.1.1
+			NOT = { has_global_variable = oumma_rival_mahdi_done }
+			exists = title:c_kairwan.holder
+		}
+		oumma_rival_mahdi_rise_effect = yes
+	}
+}
+
+# Portée nulle. Le Mahdi fatimide se soulève chez les Kutama et attaque le souverain de Kairouan.
+oumma_rival_mahdi_rise_effect = {
+	set_global_variable = { name = oumma_rival_mahdi_done value = yes }
+	title:c_kairwan.holder.top_liege = { save_scope_as = oumma_rival_target }
+	if = {
+		# Un imam ismaélien déjà installé sur ses terres n'a pas besoin de soulèvement.
+		limit = {
+			OR = {
+				NOT = { exists = title:d_shiite.holder }
+				title:d_shiite.holder ?= { is_landed = no is_ai = yes }
+			}
+			scope:oumma_rival_target = { NOT = { rite = rite:ismaili } }
+		}
+		title:d_shiite.holder ?= {
+			if = {
+				limit = { oumma_rival_mahdi_trigger = yes }
+				save_scope_as = oumma_rival_mahdi
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:oumma_rival_mahdi } }
+			dynasty:589 ?= {
+				random_dynasty_member = {
+					limit = { oumma_rival_mahdi_trigger = yes }
+					save_scope_as = oumma_rival_mahdi
+				}
+			}
+		}
+		# L'imam caché : aucun descendant connu ne peut porter la cause.
+		if = {
+			limit = { NOT = { exists = scope:oumma_rival_mahdi } }
+			create_character = {
+				name = Abdullah
+				age = { 34 40 }
+				gender_female_chance = 0
+				location = title:c_constantine.title_province
+				faith = faith:shia
+				rite = rite:ismaili
+				culture = title:c_kairwan.culture
+				dynasty = dynasty:589
+				trait = sayyid
+				trait = education_diplomacy_3
+				trait = zealous
+				trait = ambitious
+				random_traits = yes
+				save_scope_as = oumma_rival_mahdi
+			}
+		}
+		title:d_shiite = {
+			set_landless_title = yes
+			set_capital_county = title:c_constantine
+		}
+		if = {
+			limit = { NOT = { title:d_shiite.holder ?= scope:oumma_rival_mahdi } }
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			title:d_shiite = {
+				change_title_holder = { holder = scope:oumma_rival_mahdi change = scope:change }
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+		scope:oumma_rival_mahdi = {
+			if = {
+				limit = { NOT = { this = top_liege } }
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = oumma_rival_independence
+					add_claim_on_loss = no
+				}
+				becomes_independent = { change = scope:oumma_rival_independence }
+				resolve_title_and_vassal_change = scope:oumma_rival_independence
+			}
+			add_gold = 300
+			start_war = {
+				cb = oumma_rival_mahdi_war
+				target = scope:oumma_rival_target
+				target_title = title:k_africa
+			}
+		}
+		every_player = {
+			limit = {
+				OR = {
+					oumma_is_muslim_trigger = yes
+					top_liege = scope:oumma_rival_target
+				}
+			}
+			trigger_event = oumma_rival.0003
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			scope:oumma_rival_mahdi = { error_log = "OUMMA|v=0.10.0|event=mahdi_rises|who=[THIS.Char.GetLogName]" }
+			scope:oumma_rival_target = { error_log = "OUMMA|v=0.10.0|event=mahdi_target|who=[THIS.Char.GetLogName]" }
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# Racine : calife IA. Il démarche les souverains de sa foi, au-delà de ses seuls voisins.
+oumma_rival_seek_recognition_effect = {
+	save_scope_as = oumma_rival_seeker
+	ordered_independent_ruler = {
+		limit = {
+			this != scope:oumma_rival_seeker
+			oumma_l01_sovereign_trigger = yes
+			oumma_l01_signing_trigger = yes
+			faith = scope:oumma_rival_seeker.faith
+			in_diplomatic_range = scope:oumma_rival_seeker
+			primary_title = { oumma_l01_free_to_recognize_trigger = yes }
+			NAND = {
+				primary_title = { oumma_l01_recognition_active_trigger = yes }
+				primary_title.var:oumma_l01_recognition_signer ?= scope:oumma_rival_seeker
+			}
+		}
+		order_by = {
+			value = "opinion(scope:oumma_rival_seeker)"
+			if = {
+				limit = { highest_held_title_tier >= tier_kingdom }
+				add = 50
+			}
+		}
+		max = 3
+		check_range_bounds = no
+		save_scope_as = oumma_rival_asked
+		if = {
+			limit = {
+				scope:oumma_rival_seeker = {
+					is_character_interaction_valid = {
+						recipient = scope:oumma_rival_asked
+						interaction = oumma_l01_seek_recognition_interaction
+					}
+				}
+			}
+			run_interaction = {
+				interaction = oumma_l01_seek_recognition_interaction
+				actor = scope:oumma_rival_seeker
+				recipient = scope:oumma_rival_asked
+				send_threshold = maybe
+			}
+		}
+	}
+}

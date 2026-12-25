@@ -53,9 +53,9 @@ oumma_selftest.0001 = {
 oumma_selftest.0002 = {
 	hidden = yes
 	immediate = {
-		if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } if = { limit = { can_execute_decision = oumma_v07_proclaim_anticaliph_decision } debug_log = "OUMMA_TEST|B5|INFO|valid proclaim anti-caliph" } else = { debug_log = "OUMMA_TEST|B5|INFO|NOT valid (forced) proclaim anti-caliph" }
-		execute_decision = oumma_v07_proclaim_anticaliph_decision if = { limit = { has_variable = oumma_v07_anticaliph has_character_modifier = oumma_v07_anticaliph_modifier } debug_log = "OUMMA_TEST|B5|OK|anti-caliph var and modifier" } else = { debug_log = "OUMMA_TEST|B5|KO|anti-caliph var and modifier" } }
-		if = { limit = { has_variable = oumma_v07_anticaliph } start_war = { casus_belli = oumma_v07_legitimacy_war target = global_var:oumma_main_caliph } if = { limit = { any_character_war = { using_cb = oumma_v07_legitimacy_war } } debug_log = "OUMMA_TEST|B6a|OK|legitimacy war started" } else = { debug_log = "OUMMA_TEST|B6a|KO|legitimacy war started" } }
+		if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } if = { limit = { can_execute_decision = oumma_v07_proclaim_anticaliph_decision } debug_log = "OUMMA_TEST|B5|INFO|valid proclaim rival caliph" } else = { debug_log = "OUMMA_TEST|B5|INFO|NOT valid (forced) proclaim rival caliph" }
+		execute_decision = oumma_v07_proclaim_anticaliph_decision if = { limit = { oumma_l01_rival_caliph_trigger = yes } debug_log = "OUMMA_TEST|B5|OK|rival caliph office" } else = { debug_log = "OUMMA_TEST|B5|KO|rival caliph office" } }
+		if = { limit = { oumma_l01_rival_caliph_trigger = yes } start_war = { casus_belli = oumma_v07_legitimacy_war target = global_var:oumma_main_caliph } if = { limit = { any_character_war = { using_cb = oumma_v07_legitimacy_war } } debug_log = "OUMMA_TEST|B6a|OK|legitimacy war started" } else = { debug_log = "OUMMA_TEST|B6a|KO|legitimacy war started" } }
 		set_variable = { name = oumma_st_legit value = global_var:oumma_main_caliph.var:oumma_caliph_legitimacy }
 		trigger_event = { id = oumma_selftest.0003 days = 1 }
 	}

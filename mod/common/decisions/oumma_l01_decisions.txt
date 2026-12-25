@@ -5,6 +5,7 @@
 	ai_check_interval = 12
 	is_shown = {
 		oumma_l01_sovereign_trigger = yes
+		oumma_l01_caliph_trigger = yes
 		primary_title ?= {
 			tier >= tier_kingdom
 			oumma_l01_project_active_trigger = no
@@ -20,7 +21,7 @@
 	}
 	ai_will_do = {
 		base = 0
-		# Un roi ne peut pas fonder, mais son projet retient dix ans les soutiens.
+		# Un calife de rang royal ne peut pas encore fonder : son projet retiendrait dix ans les soutiens.
 		modifier = { add = 1 prestige >= 500 }
 		modifier = { add = 95 oumma_l02_ai_founder_trigger = yes }
 	}

@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Califats rivaux (E-089).** Seul un calife fonde le Dar. Fatimides vers 908, Omeyyades vers 929, autres prétendants, reconnaissances disputées. Conception : `docs/dev/CALIFATS_CONCEPTION.md`. Contrôles statiques seulement. Nouvelle partie obligatoire.
+
 - **L'IA et la fondation du Dar (E-088).** Base `82d18422a`. Les empereurs IA cherchent activement la voie diplomatique ; les conditions ne changent pas. Contrôles statiques seulement. Prochain essai : partie normale 867-967.
 
 - **Localités, type de propriété du mod (PR 14).** Remplace les rangs posés en modificateurs et la charte impériale. `oumma_locality_holding` compte comme château, cité et temple, sur cinq niveaux. Bâtiments, quartiers, déclencheurs et traditions vanilla sont produits par `tools/gen/v10/gen_locality_holding.py`, le type et les gouvernements par `tools/gen/v07/gen_holdings.py` et `gen_governments.py` : à relancer à chaque mise à jour du jeu. La conversion relit les niveaux du quartier principal puis les remet. Réglage d’équilibre `647ad55b0` fusionné (600 points par phase) ; la cause « Besoins négligés » passe de 25 à 50 points par an pour garder son poids. Contrôles statiques seulement, risques en E-084.

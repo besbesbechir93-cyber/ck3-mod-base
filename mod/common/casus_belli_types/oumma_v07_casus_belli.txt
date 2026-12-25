@@ -1,6 +1,6 @@
 ﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
 
-# Guerre de légitimité : entre le calife principal et un anti-calife, dans les deux sens. Aucun titre visé.
+# Guerre de légitimité entre deux califes, quelle que soit leur foi. Aucun titre visé.
 oumma_v07_legitimacy_war = {
 	icon = excommunication
 	group = religious
@@ -8,30 +8,24 @@ oumma_v07_legitimacy_war = {
 	target_titles = none
 	ignore_effect = change_title_holder
 
+	ai_only_against_neighbors = yes
+
 	allowed_for_character = {
-		OR = {
-			has_variable = oumma_v07_anticaliph
-			oumma_is_caliph_trigger = yes
-		}
+		oumma_l01_caliph_trigger = yes
+		is_landed = yes
 	}
 	allowed_against_character = {
-		has_global_variable = oumma_main_caliph
-		OR = {
-			AND = {
-				scope:attacker = { has_variable = oumma_v07_anticaliph }
-				scope:defender = global_var:oumma_main_caliph
-			}
-			AND = {
-				scope:attacker = global_var:oumma_main_caliph
-				scope:defender = { has_variable = oumma_v07_anticaliph }
-			}
+		scope:attacker = { NOT = { target_is_liege_or_above = scope:defender } }
+		scope:defender = {
+			oumma_l01_caliph_trigger = yes
+			is_landed = yes
 		}
 	}
 	valid_to_start = { always = yes }
 	should_invalidate = {
-		NOR = {
-			scope:attacker = { has_variable = oumma_v07_anticaliph }
-			scope:defender = { has_variable = oumma_v07_anticaliph }
+		OR = {
+			scope:attacker = { oumma_l01_caliph_trigger = no }
+			scope:defender = { oumma_l01_caliph_trigger = no }
 		}
 	}
 	on_invalidated_desc = oumma_v07_legitimacy_war_invalidated
