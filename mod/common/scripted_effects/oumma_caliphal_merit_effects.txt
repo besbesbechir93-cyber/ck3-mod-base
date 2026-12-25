@@ -18,6 +18,12 @@ oumma_caliphal_join_service_effect = {
 	if = {
 		limit = {
 			oumma_caliphal_in_service_trigger = yes
+			# Governors serve from the main administrative tier, duchy. Seen in
+			# game: nearly every ruler the engine refused was a count (E-087).
+			OR = {
+				highest_held_title_tier >= tier_duchy
+				oumma_caliphal_is_officer_trigger = yes
+			}
 			NOR = {
 				has_government = oumma_caliphal_service_government
 				has_variable = oumma_caliphal_service_refused
