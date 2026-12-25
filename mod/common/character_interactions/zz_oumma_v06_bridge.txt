@@ -93,6 +93,10 @@ offer_vassalization_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = oumma_req_dar_vassal_tt
+			oumma_dar_vassalization_target_trigger = yes
+		}
 		scope:actor = {
 			trigger_if = {
 				limit = {

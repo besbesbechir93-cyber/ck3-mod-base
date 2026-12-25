@@ -94,6 +94,11 @@ oumma_dar_start_apostasy_effect = {
 # because it can destroy the title.
 oumma_dar_yearly_stakes_effect = {
 	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=dar_size|who=[THIS.Char.GetLogName]|outside=[THIS.Char.MakeScope.ScriptValue('oumma_dar_outside_counties_value')|0]"
+		oumma_log_date_effect = yes
+	}
+	if = {
 		limit = {
 			title:h_dar_al_islam = {
 				has_variable = oumma_dar_confirmation_due

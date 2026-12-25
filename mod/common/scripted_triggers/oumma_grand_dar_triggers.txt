@@ -18,6 +18,31 @@ oumma_dar_core_county_trigger = {
 	}
 }
 
+# Portées d'un casus belli : scope:attacker, scope:defender, liste target_titles.
+# Comme l'hégémon chinois en phase stable, le Dar et ses gouverneurs IA ne
+# partent pas à la conquête du monde : hors du socle, ils n'attaquent que des
+# musulmans, sauf pendant la phase des Sultans.
+oumma_dar_restrained_war_trigger = {
+	scope:attacker.top_liege ?= { oumma_l02_hegemon_trigger = yes }
+	scope:defender = { oumma_is_muslim_trigger = no }
+	NOT = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	NOT = {
+		any_in_list = {
+			list = target_titles
+			any_de_jure_county = { oumma_dar_core_county_trigger = yes }
+		}
+	}
+}
+
+# Portées de l'offre de vassalité. Même frein que le jeu pour h_china.
+oumma_dar_vassalization_target_trigger = {
+	OR = {
+		scope:actor = { NOT = { has_title = title:h_dar_al_islam } }
+		scope:recipient = { oumma_is_muslim_trigger = yes }
+		scope:recipient = { oumma_dar_has_core_land_trigger = yes }
+	}
+}
+
 # Seul un calife fonde : la décision le vérifie avant les trois voies.
 oumma_dar_diplomatic_foundation_trigger = {
 	primary_title ?= { oumma_l01_project_active_trigger = yes }
