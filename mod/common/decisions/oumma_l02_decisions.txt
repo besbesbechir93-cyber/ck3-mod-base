@@ -67,12 +67,20 @@ oumma_l02_found_dar_decision = {
 			every_player = { trigger_event = oumma_l02.0001 }
 		}
 	}
-	# Elle n'épargne que si une voie de fondation est déjà ouverte.
+	# Elle épargne dès que son projet est ouvert : une coalition ne dure pas
+	# assez longtemps pour réunir le prestige une fois les soutiens obtenus.
 	ai_potential = {
 		highest_held_title_tier >= tier_empire
 		prestige_level >= 3
 		OR = {
-			oumma_dar_diplomatic_foundation_trigger = yes
+			oumma_l04_dar_capacity_trigger = yes
+			oumma_qa_prepared_dar_trigger = yes
+		}
+		OR = {
+			AND = {
+				primary_title ?= { oumma_l01_project_active_trigger = yes }
+				oumma_dar_has_core_land_trigger = yes
+			}
 			oumma_dar_religious_foundation_trigger = yes
 			oumma_dar_territorial_foundation_trigger = yes
 			oumma_qa_prepared_dar_trigger = yes
