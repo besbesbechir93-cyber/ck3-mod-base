@@ -1,9 +1,26 @@
 ﻿# The four fixed sets are shared by all paths. Only real land control counts.
+# Character scope. Every county of the region answers to this ruler. The native
+# completely_controls_region said no in a year when no county was missing (E-091),
+# so the test is the one the log and the player can check on the map.
+oumma_dar_holds_region_trigger = {
+	save_temporary_scope_as = oumma_dar_region_ruler
+	any_county_in_region = {
+		region = $REGION$
+		count = all
+		holder ?= {
+			OR = {
+				this = scope:oumma_dar_region_ruler
+				top_liege = scope:oumma_dar_region_ruler
+			}
+		}
+	}
+}
+
 oumma_dar_full_core_trigger = {
-	completely_controls_region = oumma_grand_dar_arabia
-	completely_controls_region = oumma_grand_dar_persia
-	completely_controls_region = oumma_grand_dar_maghreb
-	completely_controls_region = oumma_grand_dar_hispania
+	oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_arabia }
+	oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_persia }
+	oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_maghreb }
+	oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_hispania }
 }
 
 # Landed title scope, county or a title with a county in one of the four cores.

@@ -8,8 +8,8 @@ oumma_dar_confirmation_prestige = 150
 # does not move with de jure drift or with the religious Vanilla decision.
 oumma_dar_controlled_cores = {
 	value = 0
-	if = { limit = { completely_controls_region = oumma_grand_dar_arabia } add = 1 }
-	if = { limit = { completely_controls_region = oumma_grand_dar_persia } add = 1 }
-	if = { limit = { completely_controls_region = oumma_grand_dar_maghreb } add = 1 }
-	if = { limit = { completely_controls_region = oumma_grand_dar_hispania } add = 1 }
+	if = { limit = { oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_arabia } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_persia } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_maghreb } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_hispania } } add = 1 }
 }
