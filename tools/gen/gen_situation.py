@@ -25,6 +25,8 @@ CAT = {
     "oumma_catalyst_l04_civ_decline": {"crisis": 30},
     "oumma_catalyst_l04_civ_reconstruction": {"renewal": 35},
     "oumma_catalyst_l04_civ_flourish": {"coexistence": 35},
+    # Phase favorable (Califat, Coexistence, Renouveau) avec deux domaines en déficit trois bilans de suite
+    "oumma_catalyst_phase_unpaid": {"fragmentation": 50, "crisis": 50},
     "oumma_catalyst_infidel_pressure": {"sultans": 25, "crisis": 10},
     "oumma_catalyst_unity_high": {"caliphate": 25, "renewal": 15},
     "oumma_catalyst_unity_low": {"fragmentation": 15, "crisis": 10},

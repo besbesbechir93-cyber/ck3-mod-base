@@ -48,21 +48,40 @@ oumma_l02_coalition_trigger = {
 	}
 }
 
-# Character scope : appui califal exigé pour fonder (voie califale ou sultanale).
-oumma_l02_caliphal_backing_trigger = {
-	OR = {
-		oumma_l01_caliph_trigger = yes
-		primary_title ?= { oumma_l01_recognition_active_trigger = yes }
-		oumma_l01_is_protector_trigger = yes
-	}
-}
-
 # Character scope, candidat. La couverture lit scope:oumma_l02_founder.
 oumma_l02_coverage_met_trigger = {
 	save_temporary_scope_as = oumma_l02_founder
 	situation:oumma_situation ?= {
 		oumma_l02_eligible_front_count > 0
 		oumma_l02_coverage_ratio >= oumma_l02_coverage_needed
+	}
+}
+
+# Character scope, IA seulement : calife que le projet peut mener à la
+# fondation. Oriente ses choix et n'entre dans aucune condition.
+oumma_l02_ai_founder_trigger = {
+	is_ai = yes
+	oumma_l01_sovereign_trigger = yes
+	primary_title ?= { tier >= tier_empire }
+	oumma_l01_caliph_trigger = yes
+	NOT = { exists = title:h_dar_al_islam.holder }
+	NOT = { has_global_variable = oumma_l02_political_dar }
+	oumma_dar_has_core_land_trigger = yes
+}
+
+# Sub-region scope. Seules les régions éveillées à majorité musulmane comptent.
+oumma_l02_eligible_front_trigger = {
+	has_variable = oumma_awake
+	oumma_front_muslim_share >= 0.5
+}
+
+# Sub-region scope, scope:oumma_l02_founder posé par l'appelant.
+oumma_l02_covered_front_trigger = {
+	oumma_l02_eligible_front_trigger = yes
+	any_situation_sub_region_county = {
+		percent >= 0.33
+		exists = holder
+		holder.top_liege = { oumma_l02_coalition_trigger = yes }
 	}
 }
 
@@ -77,6 +96,7 @@ oumma_l02_can_invite_trigger = {
 	scope:actor != scope:recipient
 	scope:actor = {
 		oumma_l02_hegemon_trigger = yes
+		oumma_is_muslim_trigger = yes
 		oumma_l01_signing_trigger = yes
 		NOT = { is_at_war_with = scope:recipient }
 	}

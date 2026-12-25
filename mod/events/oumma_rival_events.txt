@@ -1,0 +1,48 @@
+﻿namespace = oumma_rival
+
+# Califats rivaux (E-089). Vers 929 : l'Omeyyade de Cordoue peut se proclamer calife.
+oumma_rival.0001 = {
+	type = character_event
+	title = oumma_rival.0001.t
+	desc = oumma_rival.0001.desc
+	theme = faith
+	left_portrait = { character = root animation = personality_bold }
+	trigger = { oumma_rival_umayyad_trigger = yes }
+	option = {
+		name = oumma_rival.0001.a
+		custom_tooltip = oumma_v07_proclaim_anticaliph_decision_effect_tt
+		hidden_effect = { oumma_rival_proclaim_effect = yes }
+		ai_chance = { base = 95 }
+	}
+	option = {
+		name = oumma_rival.0001.b
+		add_piety = 200
+		ai_chance = { base = 5 }
+	}
+}
+
+# Annonce d'un nouveau calife aux joueurs musulmans.
+oumma_rival.0002 = {
+	type = character_event
+	title = oumma_rival.0002.t
+	desc = oumma_rival.0002.desc
+	theme = faith
+	left_portrait = { character = scope:oumma_rival_new_caliph animation = personality_zealous }
+	trigger = { exists = scope:oumma_rival_new_caliph }
+	option = { name = oumma_rival.0002.a }
+}
+
+# Annonce du soulèvement fatimide.
+oumma_rival.0003 = {
+	type = character_event
+	title = oumma_rival.0003.t
+	desc = oumma_rival.0003.desc
+	theme = faith
+	left_portrait = { character = scope:oumma_rival_mahdi animation = personality_zealous }
+	right_portrait = { character = scope:oumma_rival_target animation = anger }
+	trigger = {
+		exists = scope:oumma_rival_mahdi
+		exists = scope:oumma_rival_target
+	}
+	option = { name = oumma_rival.0003.a }
+}

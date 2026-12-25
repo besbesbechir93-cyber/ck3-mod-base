@@ -122,7 +122,7 @@ TEXTS = {
     "OUMMA_C_CLOSED_oumma_l03_call_jihad_decision": ("Réservé aux souverains musulmans du cycle.",
                                                     "Only for Muslim rulers of the cycle."),
     "OUMMA_C_CLOSED_oumma_l02_found_dar_decision": ("Le Dar existe déjà, ou vous n'avez pas ouvert de projet de fondation.",
-                                                   "The Dar already exists, or you have no founding project."),
+                                                   "The Dar already exists, or you are not a Caliph with a founding project."),
     # Régions
     "OUMMA_C_STABILITY": ("#V [SituationSubRegion.MakeScope.ScriptValue('oumma_front_stability')|0]#! / 100",) * 2,
     "OUMMA_C_REGION_TITLE": ("[SituationSubRegion.GetNameNoTooltip]",) * 2,

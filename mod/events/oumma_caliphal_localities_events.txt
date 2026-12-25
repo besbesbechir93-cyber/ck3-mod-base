@@ -39,6 +39,7 @@ oumma_caliphal_localities.0001 = {
 		title:h_dar_al_islam = {
 			add_to_variable_list = { name = oumma_caliphal_localities_supporters target = root.house }
 		}
+		oumma_caliphal_remember_vote_effect = { POSITION = for }
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
 			error_log = "OUMMA|v=0.10.0|event=caliphal_localities_ballot_support"
@@ -62,6 +63,12 @@ oumma_caliphal_localities.0001 = {
 				learning >= 12
 				title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
 			}
+			modifier = { add = 25 oumma_caliphal_house_holds_office_trigger = yes }
+			modifier = { add = 15 house ?= { has_variable = oumma_house_voted_for } }
+			modifier = {
+				add = oumma_caliphal_concession_weight
+				title:h_dar_al_islam = { has_variable = oumma_caliphal_vote_concessions }
+			}
 			modifier = { factor = 0.25 has_relation_rival = title:h_dar_al_islam.holder }
 		}
 	}
@@ -71,6 +78,7 @@ oumma_caliphal_localities.0001 = {
 		title:h_dar_al_islam = {
 			add_to_variable_list = { name = oumma_caliphal_localities_opponents target = root.house }
 		}
+		oumma_caliphal_remember_vote_effect = { POSITION = against }
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
 			error_log = "OUMMA|v=0.10.0|event=caliphal_localities_ballot_opposition"
@@ -84,6 +92,18 @@ oumma_caliphal_localities.0001 = {
 				opinion = { target = title:h_dar_al_islam.holder value <= -25 }
 			}
 			modifier = { add = 20 has_trait = stubborn }
+			modifier = { add = 15 house ?= { has_variable = oumma_house_voted_against } }
+			modifier = {
+				add = 30
+				faith != title:h_dar_al_islam.holder.faith
+				oumma_caliphal_debating_justice_trigger = yes
+			}
+			modifier = {
+				add = 20
+				NOT = { has_culture = title:h_dar_al_islam.holder.culture }
+				opinion = { target = title:h_dar_al_islam.holder value < 20 }
+				oumma_caliphal_debating_autonomy_trigger = yes
+			}
 			modifier = {
 				add = 25
 				has_trait = ambitious

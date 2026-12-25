@@ -35,7 +35,7 @@ oumma_caliphal_fill_command_effect = {
 		OFFICE = command
 		VALID = oumma_caliphal_has_valid_command_trigger
 		CANDIDATE = oumma_caliphal_command_candidate_trigger
-		SCORE = martial
+		SCORE = oumma_caliphal_command_candidate_score
 		NEED = oumma_caliphal_command_needed_trigger
 		TRACE = caliphal_military_commander_appointed
 	}
@@ -79,7 +79,7 @@ oumma_caliphal_review_county_offices_effect = {
 			county_control < 80
 			de_jure_liege ?= {
 				oumma_caliphal_office_jurisdiction_trigger = yes
-				oumma_caliphal_has_valid_command_trigger = yes
+				oumma_caliphal_has_effective_office_trigger = { OFFICE = command }
 			}
 		}
 		if = {
@@ -120,11 +120,12 @@ oumma_caliphal_review_separation_effect = {
 				limit = { oumma_caliphal_justice_active_trigger = yes }
 				oumma_caliphal_fill_realm_justice_effect = yes
 			}
+			oumma_caliphal_review_careers_effect = yes
 			every_sub_realm_county = {
 				limit = { holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes } }
 				oumma_caliphal_review_county_offices_effect = yes
 				if = {
-					limit = { title:h_dar_al_islam = { has_variable = oumma_caliphal_justice_ratified } }
+					limit = { oumma_caliphal_justice_active_trigger = yes }
 					oumma_caliphal_review_county_justice_effect = yes
 				}
 			}

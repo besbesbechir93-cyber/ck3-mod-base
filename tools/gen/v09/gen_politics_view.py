@@ -229,6 +229,11 @@ widget = {{
               founded, "OUMMA_POL_MEMBERS_TT"),
         gauge("OUMMA_POL_STRAIN", var(DAR, "oumma_l02_strain") + ".GetValue", value("oumma_l02_strain_years_max"),
               f"And( {founded}, {var(DAR, 'oumma_l02_strain')}.IsSet )", "OUMMA_POL_STRAIN_TT"),
+        note("OUMMA_POL_DAR_NO_FOOTING", shown("dar_no_footing")),
+        note("OUMMA_POL_DAR_FRACTURE_LEFT", shown("dar_fracture_left")),
+        note("OUMMA_POL_DAR_REFUSALS", shown("dar_refusals")),
+        note("OUMMA_POL_DAR_APOSTASY", shown("dar_apostasy")),
+        note("OUMMA_POL_DAR_UNCONFIRMED", shown("dar_unconfirmed")),
         section("OUMMA_POL_PATHS", founded),
         f"""
 vbox = {{

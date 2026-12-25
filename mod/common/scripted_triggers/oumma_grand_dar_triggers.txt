@@ -1,9 +1,26 @@
 ﻿# The four fixed sets are shared by all paths. Only real land control counts.
+# Character scope. Every county of the region answers to this ruler. The native
+# completely_controls_region said no in a year when no county was missing (E-091),
+# so the test is the one the log and the player can check on the map.
+oumma_dar_holds_region_trigger = {
+	save_temporary_scope_as = oumma_dar_region_ruler
+	any_county_in_region = {
+		region = $REGION$
+		count = all
+		holder ?= {
+			OR = {
+				this = scope:oumma_dar_region_ruler
+				top_liege = scope:oumma_dar_region_ruler
+			}
+		}
+	}
+}
+
 oumma_dar_full_core_trigger = {
-	completely_controls_region = oumma_grand_dar_arabia
-	completely_controls_region = oumma_grand_dar_persia
-	completely_controls_region = oumma_grand_dar_maghreb
-	completely_controls_region = oumma_grand_dar_hispania
+	oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_arabia }
+	oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_persia }
+	oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_maghreb }
+	oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_hispania }
 }
 
 # Landed title scope, county or a title with a county in one of the four cores.
@@ -18,10 +35,35 @@ oumma_dar_core_county_trigger = {
 	}
 }
 
+# Portées d'un casus belli : scope:attacker, scope:defender, liste target_titles.
+# Comme l'hégémon chinois en phase stable, le Dar et ses gouverneurs IA ne
+# partent pas à la conquête du monde : hors du socle, ils n'attaquent que des
+# musulmans, sauf pendant la phase des Sultans.
+oumma_dar_restrained_war_trigger = {
+	scope:attacker.top_liege ?= { oumma_l02_hegemon_trigger = yes }
+	scope:defender = { oumma_is_muslim_trigger = no }
+	NOT = { oumma_cycle_in_phase_trigger = { PHASE = oumma_phase_sultans } }
+	NOT = {
+		any_in_list = {
+			list = target_titles
+			any_de_jure_county = { oumma_dar_core_county_trigger = yes }
+		}
+	}
+}
+
+# Portées de l'offre de vassalité. Même frein que le jeu pour h_china.
+oumma_dar_vassalization_target_trigger = {
+	OR = {
+		scope:actor = { NOT = { has_title = title:h_dar_al_islam } }
+		scope:recipient = { oumma_is_muslim_trigger = yes }
+		scope:recipient = { oumma_dar_has_core_land_trigger = yes }
+	}
+}
+
+# Seul un calife fonde : la décision le vérifie avant les trois voies.
 oumma_dar_diplomatic_foundation_trigger = {
 	primary_title ?= { oumma_l01_project_active_trigger = yes }
 	oumma_l01_project_support_value >= oumma_l02_supporters_needed
-	oumma_l02_caliphal_backing_trigger = yes
 	oumma_l02_coverage_met_trigger = yes
 	# The vanilla de jure requirement rule destroys the title of a founder
 	# who rules no county of the core at the next five-year pulse.
@@ -29,7 +71,6 @@ oumma_dar_diplomatic_foundation_trigger = {
 }
 
 oumma_dar_religious_foundation_trigger = {
-	oumma_l01_caliph_trigger = yes
 	piety_level >= 4
 	oumma_l01_recognitions_value >= oumma_dar_caliphal_recognitions
 	oumma_dar_controlled_cores >= 1
@@ -49,6 +90,7 @@ oumma_dar_can_offer_entry_trigger = {
 	scope:actor != scope:recipient
 	scope:actor = {
 		oumma_l02_hegemon_trigger = yes
+		oumma_is_muslim_trigger = yes
 		oumma_l01_sovereign_trigger = yes
 		oumma_l01_signing_trigger = yes
 		is_at_war = no

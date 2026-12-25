@@ -69,7 +69,8 @@ oumma_l01_recognize_interaction = {
 				scope:actor.primary_title = scope:oumma_l01_owner
 				oumma_l01_can_recognize_trigger = { SEAT = scope:oumma_l01_partner }
 			}
-			oumma_l01_apply_recognition_effect = yes
+			oumma_l01_apply_recognition_effect = { RULER = scope:actor CALIPH = scope:recipient }
+			scope:actor = { add_prestige = { value = oumma_l01_recognition_cost multiply = -1 } }
 			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l01_recognize_accepted }
 		}
 		else = {
@@ -77,14 +78,161 @@ oumma_l01_recognize_interaction = {
 		}
 	}
 	ai_targets = { ai_recipients = head_of_faith max = 1 }
-	ai_frequency = 36
+	ai_targets = { ai_recipients = religious_head_challengers max = 4 }
+	ai_frequency_by_tier = {
+		barony = 36
+		county = 36
+		duchy = 36
+		kingdom = 36
+		empire = 36
+		hegemony = 36
+	}
 	ai_will_do = {
 		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
-		base = 55
+		base = 30
+		opinion_modifier = { who = scope:actor opinion_target = scope:recipient multiplier = 0.5 }
+		modifier = { add = 15 scope:actor.rite = scope:recipient.rite }
+		modifier = {
+			add = 20
+			scope:recipient.capital_county.empire ?= scope:actor.capital_county.empire
+		}
+		modifier = {
+			add = 10
+			scope:recipient.max_military_strength > scope:actor.max_military_strength
+		}
 	}
 	ai_accept = {
 		base = 20
 		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+	}
+}
+
+# Un calife sollicite la reconnaissance d'un souverain et lui offre un présent.
+oumma_l01_seek_recognition_interaction = {
+	category = interaction_category_diplomacy
+	common_interaction = yes
+	interface_priority = 35
+	icon = alliance
+	desc = oumma_l01_seek_recognition_desc
+	greeting = positive
+	notification_text = oumma_l01_seek_recognition_proposal
+	popup_on_receive = yes
+	show_effects_in_notification = no
+	ai_min_reply_days = 3
+	ai_max_reply_days = 12
+	cooldown_against_recipient = { years = 1 }
+	is_available = {
+		oumma_l01_caliph_trigger = yes
+		oumma_l01_signing_trigger = yes
+	}
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = {
+			oumma_l01_sovereign_trigger = yes
+			faith = scope:actor.faith
+		}
+	}
+	can_send = {
+		custom_tooltip = {
+			text = oumma_l01_seek_recognition_requirements
+			oumma_l01_can_seek_recognition_trigger = yes
+		}
+	}
+	on_send = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_seek_recognition_interaction|stage=sent"
+			oumma_log_date_effect = yes
+			debug_log_scopes = yes
+		}
+		scope:actor = {
+			random_held_title = {
+				limit = { oumma_l01_caliphate_title_trigger = yes }
+				save_scope_as = oumma_l01_caliph_seat
+			}
+		}
+		oumma_l01_capture_request_effect = {
+			OWNER = scope:recipient.primary_title
+			PARTNER = scope:oumma_l01_caliph_seat
+			REVISION = oumma_l01_recognition_revision
+		}
+	}
+	on_decline = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_seek_recognition_interaction|stage=declined"
+			oumma_log_date_effect = yes
+			debug_log_scopes = yes
+		}
+	}
+
+	on_accept = {
+		if = {
+			limit = { has_game_rule = oumma_qa_observer_on }
+			error_log = "OUMMA_QA_AI|interaction=oumma_l01_seek_recognition_interaction|stage=accepted"
+			oumma_log_date_effect = yes
+			debug_log_scopes = yes
+		}
+		if = {
+			limit = {
+				oumma_l01_request_current_trigger = {
+					HOLDER = scope:recipient
+					SIGNER = scope:actor
+					REVISION = oumma_l01_recognition_revision
+				}
+				scope:recipient.primary_title = scope:oumma_l01_owner
+				oumma_l01_can_seek_recognition_trigger = yes
+			}
+			if = {
+				limit = { scope:recipient = { oumma_l01_rival_caliph_trigger = yes } }
+				scope:recipient = { pam_strip_antipope_office_effect = yes }
+			}
+			oumma_l01_apply_recognition_effect = { RULER = scope:recipient CALIPH = scope:actor }
+			scope:actor = {
+				pay_short_term_gold = { target = scope:recipient gold = oumma_l01_recognition_gift }
+			}
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_good TITLE = oumma_l01_seek_recognition_accepted }
+		}
+		else = {
+			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+		}
+	}
+	ai_targets = { ai_recipients = neighboring_rulers max = 10 }
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 12
+		kingdom = 12
+		empire = 6
+		hegemony = 6
+	}
+	ai_will_do = {
+		base = 80
+		modifier = { factor = 0 scope:actor.gold < 150 }
+	}
+	ai_accept = {
+		base = -5
+		opinion_modifier = { who = scope:recipient opinion_target = scope:actor }
+		modifier = {
+			add = 15
+			scope:recipient.rite = scope:actor.rite
+			desc = oumma_l01_ai_same_rite
+		}
+		modifier = {
+			add = 20
+			scope:recipient.capital_county.empire ?= scope:actor.capital_county.empire
+			desc = oumma_l01_ai_same_region
+		}
+		modifier = {
+			add = 15
+			scope:actor.max_military_strength > scope:recipient.max_military_strength
+			desc = oumma_l01_ai_stronger_caliph
+		}
+		modifier = {
+			add = -50
+			scope:recipient = { oumma_l01_rival_caliph_trigger = yes }
+			desc = oumma_l01_ai_is_rival_caliph
+		}
 	}
 }
 
@@ -576,10 +724,24 @@ oumma_l01_request_support_interaction = {
 		}
 	}
 	ai_targets = { ai_recipients = neighboring_rulers max = 8 }
-	ai_frequency = 12
+	# Les rois musulmans des autres régions : la couverture en demande deux.
+	ai_targets = {
+		ai_recipients = situation_participant_group
+		parameter = oumma_situation
+		max = 12
+	}
+	ai_frequency_by_tier = {
+		barony = 12
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 3
+		hegemony = 12
+	}
 	ai_will_do = {
 		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
 		base = 40
+		modifier = { add = 60 oumma_l02_ai_founder_trigger = yes }
 	}
 	ai_accept = {
 		base = -10

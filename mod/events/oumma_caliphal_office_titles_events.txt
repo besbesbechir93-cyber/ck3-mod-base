@@ -5,6 +5,8 @@ oumma_caliphal_office_titles.0001 = {
 	hidden = yes
 	trigger = { is_alive = yes }
 	immediate = {
+		# A promotion by succession: the lower seats go before the seats are checked.
+		oumma_caliphal_leave_lower_seats_effect = yes
 		every_held_title = {
 			limit = {
 				has_variable = oumma_caliphal_territory

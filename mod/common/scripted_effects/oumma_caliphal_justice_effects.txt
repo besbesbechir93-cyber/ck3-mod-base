@@ -62,7 +62,7 @@ oumma_caliphal_review_county_justice_effect = {
 		limit = {
 			de_jure_liege ?= {
 				tier = tier_duchy
-				oumma_caliphal_has_valid_justice_trigger = yes
+				oumma_caliphal_has_effective_office_trigger = { OFFICE = justice }
 			}
 		}
 		if = {

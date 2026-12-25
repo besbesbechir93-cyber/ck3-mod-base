@@ -17,10 +17,7 @@ oumma_l02_leave_prestige = 200
 oumma_l02_eligible_front_count = {
 	value = 0
 	every_situation_sub_region = {
-		limit = {
-			has_variable = oumma_awake
-			oumma_front_muslim_share >= 0.5
-		}
+		limit = { oumma_l02_eligible_front_trigger = yes }
 		add = 1
 	}
 }
@@ -31,15 +28,7 @@ oumma_l02_eligible_front_count = {
 oumma_l02_covered_front_count = {
 	value = 0
 	every_situation_sub_region = {
-		limit = {
-			has_variable = oumma_awake
-			oumma_front_muslim_share >= 0.5
-			any_situation_sub_region_county = {
-				percent >= 0.33
-				exists = holder
-				holder.top_liege = { oumma_l02_coalition_trigger = yes }
-			}
-		}
+		limit = { oumma_l02_covered_front_trigger = yes }
 		add = 1
 	}
 }

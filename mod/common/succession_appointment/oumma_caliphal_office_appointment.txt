@@ -20,7 +20,7 @@
 						scope:title.var:oumma_caliphal_office_career = flag:command
 					}
 				}
-				add = martial
+				add = oumma_caliphal_command_candidate_score
 			}
 			else_if = {
 				limit = {
@@ -30,6 +30,7 @@
 					}
 				}
 				add = diplomacy
+				add = oumma_caliphal_career_score
 			}
 			else_if = {
 				limit = {
@@ -39,12 +40,17 @@
 					}
 				}
 				add = stewardship
+				add = oumma_caliphal_career_score
 			}
 			else_if = {
 				limit = { scope:title.var:oumma_caliphal_office_career = flag:worship }
 				add = learning
+				add = oumma_caliphal_career_score
 			}
-			else = { add = intrigue }
+			else = {
+				add = intrigue
+				add = oumma_caliphal_career_score
+			}
 		}
 		add = appointment_score_base
 		add = appointment_score_final_factors

@@ -38,8 +38,8 @@ oumma_caliphal_government = {
 	can_get_government = { oumma_caliphal_can_hold_government_trigger = yes }
 
 	primary_holding = castle_holding
-	valid_holdings = { city_holding temple_citadel_holding }
-	required_county_holdings = { castle_holding city_holding church_holding }
+	valid_holdings = { oumma_locality_holding city_holding temple_citadel_holding }
+	required_county_holdings = { oumma_locality_holding }
 
 	vassal_contract_group = admin_vassal
 
@@ -103,7 +103,7 @@ oumma_caliphal_government = {
 
 	mechanic_type = administrative
 	is_mechanic_type_default = no
-	compatible_government_type_succession = { administrative_government }
+	compatible_government_type_succession = { administrative_government oumma_caliphal_service_government }
 
 	possible_grant_vassal_governments = { theocracy_government ecclesiastical_government }
 

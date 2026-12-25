@@ -1,0 +1,136 @@
+﻿# Character scope. An ijaza is worth merit only to a government that ranks its
+# servants by merit. Safe to call again: only the difference is paid.
+oumma_ijaza_merit_effect = {
+	if = {
+		limit = {
+			government_allows = merit
+			oumma_ijaza_merit_due != 0
+		}
+		change_merit = oumma_ijaza_merit_due
+		hidden_effect = { set_variable = { name = oumma_ijaza_merit_credited value = oumma_ijaza_merit } }
+	}
+}
+
+# Officer scope after a grant, and everyone in service once a year. The engine
+# refuses the government to a few rulers: after a second attempt they are left
+# alone for five years, and the test log says who they are.
+oumma_caliphal_join_service_effect = {
+	if = {
+		limit = {
+			oumma_caliphal_in_service_trigger = yes
+			# Governors serve from the main administrative tier, duchy. Seen in
+			# game: nearly every ruler the engine refused was a count (E-087).
+			OR = {
+				highest_held_title_tier >= tier_duchy
+				oumma_caliphal_is_officer_trigger = yes
+			}
+			NOR = {
+				has_government = oumma_caliphal_service_government
+				has_variable = oumma_caliphal_service_refused
+			}
+		}
+		if = {
+			limit = { has_variable = oumma_caliphal_service_tried }
+			set_variable = { name = oumma_caliphal_service_refused value = yes years = 5 }
+			oumma_caliphal_log_service_refused_effect = yes
+		}
+		else = { set_variable = { name = oumma_caliphal_service_tried value = yes years = 3 } }
+		change_government = oumma_caliphal_service_government
+		if = {
+			limit = {
+				government_allows = merit
+				merit < oumma_merit_service_start
+			}
+			change_merit = {
+				value = oumma_merit_service_start
+				subtract = merit
+			}
+			# A purse emptied outside the service: the diploma counts again.
+			if = {
+				limit = { has_variable = oumma_ijaza_merit_credited }
+				remove_variable = oumma_ijaza_merit_credited
+			}
+		}
+		if = {
+			limit = {
+				merit_level >= 1
+				oumma_test_log_on_trigger = yes
+				OR = {
+					oumma_caliphal_is_officer_trigger = yes
+					highest_held_title_tier >= tier_kingdom
+				}
+			}
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_merit_active"
+			oumma_log_date_effect = yes
+			debug_log_scopes = yes
+		}
+		if = {
+			limit = {
+				is_ai = no
+				has_government = oumma_caliphal_service_government
+			}
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = oumma_caliphal_service_joined_title
+				desc = oumma_caliphal_service_joined_desc
+				left_icon = this
+			}
+		}
+	}
+	oumma_ijaza_merit_effect = yes
+}
+
+# Whoever leaves the service, or becomes hegemon, goes back to the common form.
+oumma_caliphal_leave_service_effect = {
+	if = {
+		limit = {
+			has_government = oumma_caliphal_service_government
+			is_ruler = yes
+			oumma_caliphal_in_service_trigger = no
+		}
+		change_government = administrative_government
+		remove_variable = oumma_caliphal_service_tried
+	}
+}
+
+# Character scope. Test log only.
+oumma_caliphal_log_service_refused_effect = {
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]|government=[THIS.Char.GetGovernment.GetNameNoTooltip]"
+		oumma_log_date_effect = yes
+		if = {
+			limit = { is_landed = no }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_landless"
+		}
+		else_if = {
+			limit = { capital_province ?= { has_holding_type = oumma_locality_holding } }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_seat_locality"
+		}
+		else_if = {
+			limit = { capital_province ?= { has_holding_type = castle_holding } }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_seat_castle"
+		}
+		else_if = {
+			limit = { capital_province ?= { has_holding_type = city_holding } }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_seat_city"
+		}
+		else_if = {
+			limit = { capital_province ?= { has_holding_type = church_holding } }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_seat_temple"
+		}
+		else = { error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_seat_other" }
+		if = {
+			limit = { oumma_caliphal_is_officer_trigger = yes }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_officer"
+		}
+		if = {
+			limit = { highest_held_title_tier <= tier_county }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_county_or_less"
+		}
+		if = {
+			limit = { NOT = { exists = dynasty } }
+			error_log = "OUMMA|v=0.10.0|event=caliphal_service_refused_lowborn"
+		}
+	}
+}

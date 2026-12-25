@@ -1,0 +1,36 @@
+﻿on_combat_end_winner = { on_actions = { oumma_caliphal_battle_merit } }
+yearly_playable_pulse = { on_actions = { oumma_caliphal_check_service } }
+
+# Root: the winning side. The vanilla rule for military governors, for commanders of the Dar.
+oumma_caliphal_battle_merit = {
+	trigger = {
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+	}
+	effect = {
+		every_side_commander = {
+			limit = {
+				government_allows = merit
+				oumma_caliphal_serves_career_trigger = { OFFICE = command }
+			}
+			change_merit = military_career_battle_commander_merit_value
+		}
+	}
+}
+
+# Governors enter the service at their first pulse after the separation, and
+# leave it at the first pulse after they lose the Dar or their land.
+oumma_caliphal_check_service = {
+	trigger = {
+		OR = {
+			has_government = oumma_caliphal_service_government
+			oumma_caliphal_in_service_trigger = yes
+		}
+	}
+	effect = {
+		if = {
+			limit = { oumma_caliphal_in_service_trigger = yes }
+			oumma_caliphal_join_service_effect = yes
+		}
+		else = { oumma_caliphal_leave_service_effect = yes }
+	}
+}

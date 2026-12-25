@@ -3,7 +3,8 @@ oumma_l02_found_dar_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/fp3/fp3_decision_foundation.dds" }
 	decision_group_type = major
 	sort_order = 999
-	ai_check_interval = 24
+	# L'IA met de côté le prestige et la piété, comme pour créer un titre.
+	ai_goal = yes
 
 	is_shown = {
 		oumma_l01_sovereign_trigger = yes
@@ -12,6 +13,10 @@ oumma_l02_found_dar_decision = {
 		NOT = { has_global_variable = oumma_l02_political_dar }
 	}
 	is_valid = {
+		custom_tooltip = {
+			text = oumma_dar_found_caliph
+			oumma_l01_caliph_trigger = yes
+		}
 		highest_held_title_tier >= tier_empire
 		prestige_level >= 3
 		OR = {
@@ -66,7 +71,26 @@ oumma_l02_found_dar_decision = {
 			every_player = { trigger_event = oumma_l02.0001 }
 		}
 	}
-	ai_potential = { highest_held_title_tier >= tier_empire }
+	# Elle épargne dès que son projet est ouvert : une coalition ne dure pas
+	# assez longtemps pour réunir le prestige une fois les soutiens obtenus.
+	ai_potential = {
+		oumma_l01_caliph_trigger = yes
+		highest_held_title_tier >= tier_empire
+		prestige_level >= 3
+		OR = {
+			oumma_l04_dar_capacity_trigger = yes
+			oumma_qa_prepared_dar_trigger = yes
+		}
+		OR = {
+			AND = {
+				primary_title ?= { oumma_l01_project_active_trigger = yes }
+				oumma_dar_has_core_land_trigger = yes
+			}
+			oumma_dar_religious_foundation_trigger = yes
+			oumma_dar_territorial_foundation_trigger = yes
+			oumma_qa_prepared_dar_trigger = yes
+		}
+	}
 	ai_will_do = { base = 1000 }
 }
 

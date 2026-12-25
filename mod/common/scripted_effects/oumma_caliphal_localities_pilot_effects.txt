@@ -72,8 +72,8 @@ oumma_caliphal_localities_audit_pilot_effect = {
 	title:h_dar_al_islam = { set_variable = oumma_caliphal_localities_pilot_audited }
 }
 
-# Character scope: the hegemon. Register an administrative status only.
-# Vanilla keeps ownership, leases, succession and all holdings/districts.
+# Character scope: the hegemon. The pilot duchy enters the register and its
+# castles, cities and temples become localities.
 oumma_caliphal_localities_register_pilot_effect = {
 	if = {
 		limit = {
@@ -87,24 +87,9 @@ oumma_caliphal_localities_register_pilot_effect = {
 			error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_registration_before"
 			oumma_caliphal_localities_log_pilot_inventory_effect = yes
 		}
+		oumma_caliphal_seed_locality_duchies_effect = yes
 		title:d_diyarrabia = {
-			every_de_jure_county = {
-				every_county_province = {
-					limit = { oumma_caliphal_locality_pending_registration_trigger = yes }
-					add_province_modifier = { modifier = oumma_dar_locality_registration_modifier }
-					oumma_caliphal_locality_refresh_rank_effect = yes
-					if = {
-						limit = {
-							oumma_test_log_on_trigger = yes
-							has_province_modifier = oumma_dar_locality_registration_modifier
-						}
-						barony = {
-							error_log = "OUMMA|v=0.10.0|event=caliphal_localities_pilot_locality_registered"
-							debug_log_scopes = yes
-						}
-					}
-				}
-			}
+			oumma_caliphal_convert_duchy_effect = yes
 		}
 		oumma_caliphal_localities_start_pilot_clock_effect = yes
 		if = {

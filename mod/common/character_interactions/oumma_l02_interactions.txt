@@ -27,8 +27,28 @@ oumma_l02_invite_member_interaction = {
 	}
 	is_valid_showing_failures_only = {
 		custom_tooltip = {
-			text = oumma_l02_invite_member_requirements
-			oumma_l02_can_invite_trigger = yes
+			text = oumma_dar_muslim_hegemon_tt
+			scope:actor = { oumma_is_muslim_trigger = yes }
+		}
+		custom_tooltip = {
+			text = oumma_req_hegemon_able_tt
+			scope:actor = { oumma_l01_signing_trigger = yes }
+		}
+		custom_tooltip = {
+			text = oumma_req_no_war_between_tt
+			scope:actor = { NOT = { is_at_war_with = scope:recipient } }
+		}
+		custom_tooltip = {
+			text = oumma_req_recipient_able_tt
+			scope:recipient = { oumma_l01_signing_trigger = yes }
+		}
+		custom_tooltip = {
+			text = oumma_req_not_member_tt
+			scope:recipient.primary_title ?= { oumma_l02_member_active_trigger = no }
+		}
+		custom_tooltip = {
+			text = oumma_req_no_project_tt
+			scope:recipient.primary_title ?= { oumma_l01_project_active_trigger = no }
 		}
 	}
 	can_send = {
@@ -90,7 +110,21 @@ oumma_l02_invite_member_interaction = {
 
 	ai_targets = { ai_recipients = neighboring_rulers max = 10 }
 	ai_targets = { ai_recipients = scripted_relations }
-	ai_frequency = 12
+	# Une succession clôt les adhésions : le nouvel hégémon a deux ans pour les
+	# renouveler, y compris avec les souverains qui ne sont pas ses voisins.
+	ai_targets = {
+		ai_recipients = situation_participant_group
+		parameter = oumma_situation
+		max = 12
+	}
+	ai_frequency_by_tier = {
+		barony = 12
+		county = 12
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 3
+	}
 	ai_will_do = {
 		modifier = { add = 100 has_game_rule = oumma_qa_observer_on }
 		base = 60
@@ -346,13 +380,7 @@ oumma_l02_call_hegemon_interaction = {
 			}
 			oumma_l02_end_membership_effect = { TITLE = scope:oumma_l01_owner SUSPEND = no }
 			scope:recipient = { add_prestige = { value = oumma_l02_refusal_prestige multiply = -1 } }
-			title:h_dar_al_islam = {
-				if = {
-					limit = { has_variable = oumma_l02_strain }
-					change_variable = { name = oumma_l02_strain add = 1 }
-				}
-				else = { set_variable = { name = oumma_l02_strain value = 1 } }
-			}
+			scope:recipient = { oumma_dar_note_refusal_effect = yes }
 			oumma_l03_front_catalyst_effect = { CHAR = scope:recipient CATALYST = oumma_catalyst_l03_pact_broken }
 			oumma_l01_response_notice_effect = { TYPE = event_toast_effect_bad TITLE = oumma_l02_call_hegemon_refused }
 		}

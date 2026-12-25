@@ -1,0 +1,40 @@
+﻿# Copie de 00_war_values.txt avec un ajout, à refaire à chaque mise à jour du jeu.
+aggressive_cb_ai_score_mult = {
+	value = 1
+	if = {
+		limit = {
+			# other govs are ignored intentionally: you might be able to hold tribal as merits but that is not a good idea
+			scope:attacker = {
+				NOR = {
+					government_has_flag = government_is_tribal
+					government_has_flag = government_is_nomadic
+					government_has_flag = government_is_landless_adventurer  # you change to those govs when you get land anyway
+				}
+			}
+			any_in_list = {
+				list = target_titles
+				feudal_clan_tribal_conquest_constraints = yes
+			}
+		}
+		multiply = 0
+	}
+	multiply = zealous_war_on_head_of_faith_ai_score_value
+	multiply = struggle_wars_prioritise_struggle_targets_value
+	multiply = byzantium_conquests_ai_score_value
+	multiply = muslim_invasions_prefer_nonmuslims_ai_score_value
+	multiply = pam_peace_of_god_coreligionist_war_ai_score_value
+	# Le Dar : ajout du mod.
+	if = {
+		limit = { oumma_dar_restrained_war_trigger = yes }
+		multiply = 0
+	}
+}
+
+# Portée : hégémon. Comtés de son royaume hors du socle du Dar (trace annuelle).
+oumma_dar_outside_counties_value = {
+	value = 0
+	every_realm_county = {
+		limit = { oumma_dar_core_county_trigger = no }
+		add = 1
+	}
+}

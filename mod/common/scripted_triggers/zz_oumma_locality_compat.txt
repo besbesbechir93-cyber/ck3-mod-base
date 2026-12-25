@@ -1,0 +1,450 @@
+﻿# Généré par tools/gen/v10/gen_locality_holding.py, ne pas modifier à la main.
+# 00_building_requirement_triggers.txt
+holding_is_castle = {
+	OR = {
+		OR = { has_holding_type = castle_holding has_holding_type = oumma_locality_holding }
+		has_holding_type = temple_citadel_holding
+	}
+}
+
+# 00_building_requirement_triggers.txt
+holding_is_church = {
+	OR = {
+		OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding }
+		has_holding_type = temple_citadel_holding
+	}
+}
+
+# 00_building_requirement_triggers.txt
+holding_is_city = {
+	OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+}
+
+# 00_building_requirement_triggers.txt
+holding_is_feudalized = {
+	OR = {
+		OR = { has_holding_type = castle_holding has_holding_type = oumma_locality_holding }
+		OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+		OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding }
+		has_holding_type = temple_citadel_holding
+	}
+}
+
+# 00_building_requirement_triggers.txt
+building_requirement_castle_city_church = {
+	trigger_if = {
+		limit = { has_holding_type = castle_holding }
+		has_building_or_higher = castle_$LEVEL$
+	}
+	trigger_else_if = {
+		limit = { has_holding_type = city_holding }
+		has_building_or_higher = city_$LEVEL$
+	}
+	trigger_else_if = {
+		limit = { has_holding_type = church_holding }
+		has_building_or_higher = temple_$LEVEL$
+	}
+	trigger_else_if = {
+		limit = { has_holding_type = temple_citadel_holding }
+		has_building_or_higher = temple_citadel_$LEVEL$
+	}
+	trigger_else_if = {
+		limit = { has_holding_type = oumma_locality_holding }
+		has_building_or_higher = oumma_locality_$LEVEL$
+	}
+	trigger_else = {
+		custom_description = {
+			text = "building_requirement_castle_city_church_failed"
+			always = no
+		}
+	}
+}
+
+# 00_building_requirement_triggers.txt
+building_manor_tower_requirement = {
+	OR = {
+		OR = { has_holding_type = castle_holding has_holding_type = oumma_locality_holding }
+		is_county_capital = yes
+	}
+}
+
+# 00_religious_triggers.txt
+barony_is_valid_for_holy_order_lease_trigger = {
+	title_province = {
+		OR = {
+			OR = { has_holding_type = castle_holding has_holding_type = oumma_locality_holding }
+			OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+		}
+	}
+	trigger_if = {
+		limit = {
+			holder.primary_title.tier != tier_barony
+		}
+		can_be_leased_out = yes
+	}
+	trigger_if = {
+		limit = {
+			NOT = { holder = $CHARACTER$ }
+		}
+		holder.primary_title.tier = tier_barony
+	}
+	NOT = {
+		is_leased_out = yes
+	}
+}
+
+# 00_religious_triggers.txt
+barony_is_valid_for_monastic_order_lease_trigger = {
+	title_province = {
+		OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding }
+	}
+	trigger_if = {
+		limit = {
+			holder.primary_title.tier != tier_barony
+		}
+		can_be_leased_out = yes
+	}
+	trigger_if = {
+		limit = {
+			NOT = { holder = $CHARACTER$ }
+		}
+		holder.primary_title.tier = tier_barony
+	}
+	OR = {
+		NOT = {
+			is_leased_out = yes
+		}
+		#Theocratic lessee
+		lessee = {
+			NOT = {
+				government_has_flag = government_is_monastic_holy_order
+			}
+		}
+	}
+}
+
+# 01_fp1_scripted_triggers.txt
+fp1_valid_county_for_jomsvikings_trigger = {
+	tier = tier_county
+	is_coastal_county = yes
+	custom_description = {
+		text = forge_the_jomsvikings_decision.tt.is_in_correct_region
+		title_province = { geographical_region = dlc_fp1_region_non_scandinavian_southern_baltic }
+	}
+	any_county_province = {
+		custom_description = {
+			text = forge_the_jomsvikings_decision.tt.empty_castle_or_city
+			OR = {
+				has_holding = no
+				OR = { has_holding_type = castle_holding has_holding_type = oumma_locality_holding }
+				OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+			}
+		}
+	}
+}
+
+# 02_ep1_scripted_triggers.txt
+county_has_all_holding_types = { # county has all three holding types
+	any_county_province = { OR = { has_holding_type = castle_holding has_holding_type = oumma_locality_holding } }
+	any_county_province = { OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding } }
+	any_county_province = { OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding } }
+}
+
+# 02_ep1_scripted_triggers.txt
+county_has_no_city_trigger = { # No city in a county
+	NOT = {
+		any_county_province = { OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding } }
+	}
+}
+
+# 02_ep1_scripted_triggers.txt
+county_has_no_church_trigger = { # No church in a county
+	NOT = {
+		any_county_province = { OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding } }
+	}
+}
+
+# district_triggers.txt
+holding_district_level_2_trigger = {
+	custom_tooltip = {
+		text = holding_district_level_2_tt
+		OR = {
+			OR = { has_building_or_higher = castle_02 has_building_or_higher = oumma_locality_02 }
+			OR = { has_building_or_higher = city_02 has_building_or_higher = oumma_locality_02 }
+			OR = { has_building_or_higher = temple_02 has_building_or_higher = oumma_locality_02 }
+			has_building_or_higher = temple_citadel_02
+			has_building_or_higher = tribe_01
+		}
+	}
+}
+
+# district_triggers.txt
+holding_district_level_3_trigger = {
+	trigger_if = {
+		limit = { has_building_or_higher = tribe_01 }
+		custom_tooltip = {
+			text = holding_district_level_2_tt
+			has_building_or_higher = tribe_02
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = holding_district_level_3_tt
+			OR = {
+				OR = { has_building_or_higher = castle_03 has_building_or_higher = oumma_locality_03 }
+				OR = { has_building_or_higher = city_03 has_building_or_higher = oumma_locality_03 }
+				OR = { has_building_or_higher = temple_03 has_building_or_higher = oumma_locality_03 }
+				has_building_or_higher = temple_citadel_03
+			}
+		}
+	}
+}
+
+# district_triggers.txt
+holding_district_level_4_trigger = {
+	trigger_if = {
+		limit = { has_building_or_higher = tribe_01 }
+		custom_tooltip = {
+			text = holding_district_level_2_tt
+			has_building_or_higher = tribe_02
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = holding_district_level_4_tt
+			OR = {
+				OR = { has_building_or_higher = castle_04 has_building_or_higher = oumma_locality_04 }
+				OR = { has_building_or_higher = city_04 has_building_or_higher = oumma_locality_04 }
+				OR = { has_building_or_higher = temple_04 has_building_or_higher = oumma_locality_04 }
+				has_building_or_higher = temple_citadel_04
+			}
+		}
+	}
+}
+
+# gdp_burgher_scripted_triggers.txt
+burgher_county_is_urban_trigger = {
+	OR = {
+		prosperity_level >= burgher_faction_rich_prosperity_value
+		AND = {
+			prosperity_level >= burgher_faction_min_prosperity_value
+			custom_tooltip = {
+				text = county_has_a_city_holding_desc
+				any_county_province = {
+					OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+				}
+			}
+		}
+	}
+}
+
+# gdp_burgher_scripted_triggers.txt
+burgher_county_can_join_trigger = {
+	prosperity_level >= burgher_faction_join_prosperity_value
+	OR = {
+		any_county_province = {
+			OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+		}
+		prosperity_level >= burgher_faction_min_prosperity_value
+	}
+}
+
+# gdp_republic_triggers.txt
+gdp_league_commune_target_valid_trigger = {
+	is_landless_type_title = no
+	custom_tooltip = {
+		text = league_commune_target_not_republican_tt
+		holder ?= {
+			NOT = { government_has_flag = government_is_republic }
+		}
+	}
+	# City or castle required: other holdings cannot convert to a republic
+	custom_tooltip = {
+		text = league_commune_target_holding_tt
+		title_province ?= {
+			OR = {
+				OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+				OR = { has_holding_type = castle_holding has_holding_type = oumma_locality_holding }
+			}
+		}
+	}
+	custom_tooltip = {
+		text = league_commune_target_size_tt
+		title_province ?= {
+			province_size_level >= 2
+		}
+	}
+	custom_tooltip = {
+		text = league_commune_target_reach_tt
+		OR = {
+			is_coastal_county = yes
+			is_neighbor_to_realm = $LEADER$
+			AND = {
+				exists = $LEADER$.confederation
+				any_neighboring_county = {
+					holder ?= {
+						is_member_of_confederation = $LEADER$.confederation
+					}
+				}
+			}
+		}
+	}
+}
+
+# gdp_visit_holding_triggers.txt
+visit_holding_decision_show_available_areas_tooltip_trigger = {
+	# You have done something at the location, even a failure or critical failure, so the tooltip can list the remaining areas
+	OR = {
+		AND = {
+			location = {
+				OR = {
+					OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding }
+					has_holding_type = temple_citadel_holding
+				}
+			}
+			has_variable = {
+				name = 1500_used_healer_recently
+				name = 1500_used_holy_site_recently
+				name = 1500_used_garden_recently
+				name = 1500_caught_stealing
+			}
+		}
+		has_variable = {
+			name = 1111_has_bought_artifact_recently
+			name = 1110_visited_guild_master_recently
+			name = 1310_has_created_contract_recently
+			name = 1320_has_recruited_recently
+			name = 1200_patron_competitiveness
+			name = 1200_patron_prestige
+			name = 1200_guards_summoned
+		}
+	}
+}
+
+# gdp_visit_holding_triggers.txt
+visit_holding_decision_all_options_exhausted_trigger = {
+	visit_holding_guilds_blocked_trigger = yes
+	visit_holding_market_dock_blocked_trigger = yes
+	trigger_if = {
+		limit = {
+			is_landless_merchant = yes
+			suzerain = {
+				NOT = { this = root }
+				is_ai = yes
+			}
+			NOT = { location = { holding_is_church = yes } }
+		}
+		visit_holding_patron_blocked_trigger = yes
+	}
+	trigger_if = {
+		limit = {
+			location = {
+				OR = {
+					OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding }
+					has_holding_type = temple_citadel_holding
+				}
+			}
+		}
+		visit_holding_worship_blocked_trigger = yes
+	}
+}
+
+# gdp_visit_holding_triggers.txt
+visit_holding_decision_show_exhausted_areas_tooltip_trigger = {
+	visit_holding_decision_show_available_areas_tooltip_trigger = yes
+	OR = {
+		visit_holding_guilds_blocked_trigger = yes
+		visit_holding_market_dock_blocked_trigger = yes
+		AND = {
+			NOT = { location = { holding_is_church = yes } }
+			visit_holding_patron_blocked_trigger = yes
+		}
+		AND = {
+			location = {
+				OR = {
+					OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding }
+					has_holding_type = temple_citadel_holding
+				}
+			}
+			visit_holding_worship_blocked_trigger = yes
+		}
+	}
+}
+
+# pam_scripted_triggers.txt
+pam_province_has_monastic_lease_trigger = {
+	OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding }
+	barony = {
+		is_leased_out = yes
+		lessee = { government_has_flag = government_is_monastic_holy_order }
+	}
+}
+
+# pam_scripted_triggers.txt
+pam_church_background_location_is_mediterranean_or_urban_trigger = {
+	OR = {
+		culture ?= { has_graphical_mediterranean_culture_group_trigger = yes }
+		steppe_building_gfx_use_mediterranean_trigger = yes
+		OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+	}
+}
+
+# pam_scripted_triggers.txt
+pam_church_event_background_is_developed_trigger = {
+	OR = {
+		domicile ?= { has_domicile_building_or_higher = ecclesiastical_domicile_main_02 }
+		capital_county ?= {
+			OR = {
+				this = title:c_ile_de_france
+				this = title:c_antiocheia
+				any_county_province = {
+					OR = {
+						OR = { has_building_or_higher = temple_02 has_building_or_higher = oumma_locality_02 }
+						has_building_with_flag = holy_building
+						#A wooden church looks wrong here
+						geographical_region = world_middle_east
+						geographical_region = world_africa
+						geographical_region = world_steppe_tarim
+						geographical_region = world_steppe_central
+					}
+				}
+			}
+		}
+		AND = {
+			highest_held_title_tier >= tier_duchy
+			this = rite.head_of_rite
+		}
+		holy_order ?= {
+			OR = {
+				num_leased_titles >= 5
+				holy_order_patron.highest_held_title_tier >= tier_empire
+			}
+		}
+	}
+}
+
+# pam_scripted_triggers.txt
+pam_nomad_grant_settled_government_trigger = {
+	OR = {
+		government_has_flag = government_is_nomadic
+		government_has_flag = government_is_herder
+	}
+	NOT = { has_variable = grant_vassal_government_cooldown }
+	pam_nomad_inclined_to_settle_trigger = yes
+	scope:title = {
+		tier = tier_county
+		title_province = {
+			OR = {
+				OR = { has_holding_type = castle_holding has_holding_type = oumma_locality_holding }
+				OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+				OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding }
+			}
+		}
+	}
+}
+
+# pam_secular_faith_triggers.txt
+pam_sf_monastic_brewery_province_trigger = {
+	OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding }
+	has_any_brewery_building_trigger = yes
+}

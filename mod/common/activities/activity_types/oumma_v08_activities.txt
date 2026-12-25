@@ -74,6 +74,7 @@ activity_oumma_majlis = {
 	ai_will_do = {
 		value = 20
 		if = { limit = { any_courtier = { oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
+		if = { limit = { any_vassal = { oumma_caliphal_in_service_trigger = yes oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
 		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 50 } } } add = -50 }
 		add = activity_general_ai_will_do_value
 	}
@@ -305,6 +306,7 @@ activity_oumma_furusiyya = {
 	ai_will_do = {
 		value = 20
 		if = { limit = { any_courtier = { oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
+		if = { limit = { any_vassal = { oumma_caliphal_in_service_trigger = yes oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
 		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 50 } } } add = -50 }
 		add = activity_general_ai_will_do_value
 	}
@@ -724,7 +726,7 @@ activity_oumma_khutba = {
 				}
 			}
 			oumma_khutba_self = {
-				is_shown = { has_variable = oumma_v07_anticaliph }
+				is_shown = { oumma_l01_rival_caliph_trigger = yes }
 				ai_will_do = { value = 100 }
 			}
 			oumma_khutba_none = {

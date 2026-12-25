@@ -1,0 +1,179 @@
+﻿# Lot 1 (0.9.1): what the Dar can lose. Yearly reviews only, on the crown.
+
+# Character scope: hegemon. Reform tiers read this yearly count, so a county lost
+# and retaken within the year never suspends a reform.
+oumma_dar_refresh_cores_effect = {
+	save_temporary_scope_as = oumma_dar_reviewed
+	title:h_dar_al_islam = {
+		set_variable = { name = oumma_dar_cores value = scope:oumma_dar_reviewed.oumma_dar_controlled_cores }
+	}
+}
+
+oumma_dar_add_strain_effect = {
+	title:h_dar_al_islam = {
+		if = {
+			limit = { has_variable = oumma_l02_strain }
+			change_variable = { name = oumma_l02_strain add = 1 }
+		}
+		else = { set_variable = { name = oumma_l02_strain value = 1 } }
+	}
+}
+
+oumma_dar_ease_strain_effect = {
+	title:h_dar_al_islam = {
+		if = {
+			limit = { has_variable = oumma_l02_strain }
+			change_variable = { name = oumma_l02_strain add = -1 }
+			if = {
+				limit = { var:oumma_l02_strain <= 0 }
+				remove_variable = oumma_l02_strain
+			}
+		}
+	}
+}
+
+# Three timed slots: each refusal is remembered for five years.
+oumma_dar_note_refusal_effect = {
+	title:h_dar_al_islam = {
+		if = {
+			limit = { NOT = { has_variable = oumma_dar_refusal_1 } }
+			set_variable = { name = oumma_dar_refusal_1 value = yes years = 5 }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = oumma_dar_refusal_2 } }
+			set_variable = { name = oumma_dar_refusal_2 value = yes years = 5 }
+		}
+		else = { set_variable = { name = oumma_dar_refusal_3 value = yes years = 5 } }
+	}
+	oumma_dar_add_strain_effect = yes
+	if = {
+		limit = { has_variable_list = oumma_l01_dar_member_titles }
+		save_temporary_scope_as = oumma_dar_refusing_hegemon
+		every_in_list = {
+			variable = oumma_l01_dar_member_titles
+			limit = { oumma_l02_member_active_trigger = yes }
+			holder ?= { add_opinion = { target = scope:oumma_dar_refusing_hegemon modifier = oumma_dar_help_refused_opinion } }
+		}
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_help_refused"
+		oumma_log_date_effect = yes
+	}
+}
+
+# Character scope: hegemon. The crown keeps its ratified reforms, a new
+# proclamation puts the caliphal government back at the next review.
+oumma_dar_lose_proclamation_effect = {
+	title:h_dar_al_islam = {
+		remove_variable = oumma_dar_proclaimed
+		remove_variable = oumma_dar_core_fractured
+		remove_variable = oumma_dar_fracture_years
+		remove_variable = oumma_dar_stable_years
+	}
+	oumma_caliphal_sync_constitution_effect = yes
+	trigger_event = oumma_grand_dar.0006
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_proclamation_lost"
+		oumma_log_date_effect = yes
+	}
+}
+
+oumma_dar_start_apostasy_effect = {
+	title:h_dar_al_islam = { set_variable = { name = oumma_dar_apostasy_years value = 0 } }
+	trigger_event = oumma_grand_dar.0007
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_faith_left"
+		oumma_log_date_effect = yes
+	}
+}
+
+# Character scope: hegemon, after the strain review. The faith step comes last
+# because it can destroy the title.
+oumma_dar_yearly_stakes_effect = {
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=dar_size|who=[THIS.Char.GetLogName]|outside=[THIS.Char.MakeScope.ScriptValue('oumma_dar_outside_counties_value')|0]"
+		oumma_log_date_effect = yes
+	}
+	if = {
+		limit = {
+			title:h_dar_al_islam = {
+				has_variable = oumma_dar_confirmation_due
+				NOT = { has_variable = oumma_dar_confirmation_pending }
+			}
+		}
+		title:h_dar_al_islam = { remove_variable = oumma_dar_confirmation_due }
+		save_temporary_scope_as = oumma_dar_unconfirmed_ruler
+		every_vassal = {
+			limit = {
+				OR = {
+					capital_county ?= { oumma_dar_core_county_trigger = yes }
+					primary_title ?= { oumma_dar_has_current_charter_trigger = yes }
+				}
+			}
+			add_opinion = { target = scope:oumma_dar_unconfirmed_ruler modifier = oumma_dar_charters_ignored_opinion }
+		}
+		oumma_dar_add_strain_effect = yes
+		trigger_event = oumma_grand_dar.0005
+	}
+	if = {
+		limit = {
+			oumma_dar_full_core_trigger = no
+			title:h_dar_al_islam = { has_variable = oumma_dar_proclaimed has_variable = oumma_dar_core_fractured }
+		}
+		title:h_dar_al_islam = {
+			if = {
+				limit = { has_variable = oumma_dar_fracture_years }
+				change_variable = { name = oumma_dar_fracture_years add = 1 }
+			}
+			else = { set_variable = { name = oumma_dar_fracture_years value = 0 } }
+		}
+		if = {
+			limit = { title:h_dar_al_islam.var:oumma_dar_fracture_years >= oumma_dar_fracture_years_max }
+			oumma_dar_lose_proclamation_effect = yes
+		}
+	}
+	# Enough remembered refusals: an unhappy AI member leaves each year.
+	if = {
+		limit = {
+			oumma_dar_refusal_count >= oumma_dar_refusals_max
+			has_variable_list = oumma_l01_dar_member_titles
+		}
+		save_temporary_scope_as = oumma_dar_refusing_hegemon
+		random_in_list = {
+			variable = oumma_l01_dar_member_titles
+			limit = {
+				oumma_l02_member_active_trigger = yes
+				holder ?= {
+					is_ai = yes
+					opinion = { target = scope:oumma_dar_refusing_hegemon value < 0 }
+				}
+			}
+			save_temporary_scope_as = oumma_dar_leaving_member_title
+			oumma_l02_end_membership_effect = { TITLE = scope:oumma_dar_leaving_member_title SUSPEND = no }
+		}
+	}
+	if = {
+		limit = { oumma_is_muslim_trigger = yes }
+		title:h_dar_al_islam = {
+			if = {
+				limit = { has_variable = oumma_dar_apostasy_years }
+				remove_variable = oumma_dar_apostasy_years
+			}
+		}
+	}
+	else_if = {
+		limit = { title:h_dar_al_islam = { NOT = { has_variable = oumma_dar_apostasy_years } } }
+		oumma_dar_start_apostasy_effect = yes
+	}
+	else = {
+		title:h_dar_al_islam = { change_variable = { name = oumma_dar_apostasy_years add = 1 } }
+		if = {
+			limit = { title:h_dar_al_islam.var:oumma_dar_apostasy_years >= oumma_dar_apostasy_years_max }
+			oumma_l02_dissolve_effect = yes
+		}
+	}
+}

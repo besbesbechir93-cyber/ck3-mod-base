@@ -240,7 +240,10 @@ oumma_situation_yearly_effect = {
 	# L05 : réseaux entre régions (après les bilans ; consommés par le bilan de l'an prochain).
 	oumma_l05_network_yearly_effect = yes
 	oumma_unity_yearly_effect = yes
-	situation_sub_region:oumma_cycle = { oumma_cycle_review_points_effect = yes }
+	situation_sub_region:oumma_cycle = {
+		oumma_cycle_review_points_effect = yes
+		oumma_phase_upkeep_effect = yes
+	}
 	oumma_hegemon_check_effect = yes
 	oumma_cycle_resync_effect = yes
 	oumma_mirror_globals_effect = yes
@@ -369,11 +372,14 @@ oumma_character_catalyst_effect = {
 
 # Appelé une fois par an depuis yearly_global_pulse.
 oumma_caliph_yearly_effect = {
-	# L02 : le Dar politique ne fait pas de son hégémon un calife.
+	# L02 : le Dar politique ne fait pas de son hégémon un calife ; le fondateur l'est déjà.
 	if = {
 		limit = {
 			exists = title:h_dar_al_islam.holder
-			NOT = { has_global_variable = oumma_l02_political_dar }
+			OR = {
+				NOT = { has_global_variable = oumma_l02_political_dar }
+				title:h_dar_al_islam.holder = { oumma_l01_caliph_trigger = yes }
+			}
 		}
 		title:h_dar_al_islam.holder = { save_scope_as = oumma_main_caliph }
 	}
@@ -403,11 +409,13 @@ oumma_caliph_yearly_effect = {
 			if = {
 				limit = { var:oumma_caliph_legitimacy >= 70 }
 				add_character_modifier = { modifier = oumma_caliph_revered_modifier years = 1 }
+				add_legitimacy = miniscule_legitimacy_gain
 				oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_caliph_strong }
 			}
 			else_if = {
 				limit = { var:oumma_caliph_legitimacy <= 30 }
 				add_character_modifier = { modifier = oumma_caliph_contested_modifier years = 1 }
+				add_legitimacy = miniscule_legitimacy_loss
 				oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_caliph_weak }
 				if = {
 					limit = { var:oumma_caliph_legitimacy <= 15 }

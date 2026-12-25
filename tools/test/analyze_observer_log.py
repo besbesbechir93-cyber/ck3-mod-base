@@ -61,6 +61,28 @@ COVERAGE = [
     ("adoption du gouvernement califal", "caliphal_government_adopted"),
     ("investiture du successeur", "caliphal_investiture_confirmed"),
 ]
+# Six lots de la PR 14 : l'IA choisit seule ces actions, leur absence est un avertissement, pas un échec.
+COVERAGE_LOTS = [
+    ("mission confiée", "caliphal_mission_given"),
+    ("mission réussie", "caliphal_mission_succeeded"),
+    ("mission échouée", "caliphal_mission_failed"),
+    ("promotion", "caliphal_officer_promoted"),
+    ("mérite natif des officiers", "caliphal_service_merit_active"),
+    ("révocation", "caliphal_officer_dismissed"),
+    ("compétence étendue", "caliphal_jurisdiction_extended"),
+    ("vote rejeté", "caliphal_vote_rejected"),
+    ("maison courtisée", "caliphal_house_courted"),
+    ("intrigue de maison", "caliphal_house_scheme_resolved"),
+    ("intrigue contre un officier", "caliphal_officer_scheme_resolved"),
+    ("conversion en Localités", "locality_converted"),
+    ("extension des Localités", "caliphal_localities_extended"),
+    ("refus d'aide mémorisé", "grand_dar_help_refused"),
+    ("proclamation perdue", "grand_dar_proclamation_lost"),
+    ("socle perdu", "grand_dar_foundation_lost"),
+    ("dissolution par abandon de la foi", "grand_dar_faith_left"),
+    ("couronne transmise au prétendant", "grand_dar_crown_transferred"),
+    ("guerre pour la couronne", "grand_dar_crown_war"),
+]
 QA_LINE = re.compile(r"OUMMA_QA_AI\|interaction=(\w+)\|stage=(\w+)")
 TIMELINE_LINE = re.compile(r"OUMMA_QA\|timeline=(\w+)\|status=(\w+)")
 L06_MIN_CIV_YEARS = 3     # hystérésis L04-1 : 3 bilans (la crise peut entrer tout de suite)
@@ -298,6 +320,9 @@ def analyse_campaign(run, campagne, out):
     for label, event in COVERAGE:
         n = run["events"].get(event, 0)
         out("PASS" if n else "FAIL", f"couverture {label} : " + (f"{n} trace(s)" if n else "non couvert, à jouer à la main"))
+    for label, event in COVERAGE_LOTS:
+        n = run["events"].get(event, 0)
+        out("PASS" if n else "WARN", f"couverture des lots {label} : " + (f"{n} trace(s)" if n else "non couvert, à jouer à la main"))
     dissolved = refounded = False
     for item in run["dar_timeline"]:
         if item == "dar_dissolved":

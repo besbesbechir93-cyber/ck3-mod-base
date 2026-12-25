@@ -1,60 +1,57 @@
-﻿# Province scope. Registration and size are independent of native holding type.
-oumma_caliphal_locality_set_rank_effect = {
+﻿# Province scope: a castle, a city or a temple becomes a locality of the same
+# level. The engine keeps the districts both types share and rebuilds the main
+# one, whose buildings are put back. Holder and vassals are never touched.
+oumma_caliphal_locality_convert_effect = {
+	set_variable = { name = oumma_locality_level value = 1 }
 	if = {
-		limit = { NOT = { has_province_modifier = $RANK$ } }
-		remove_province_modifier = oumma_dar_locality_village_modifier
-		remove_province_modifier = oumma_dar_locality_town_modifier
-		remove_province_modifier = oumma_dar_locality_medina_modifier
-		remove_province_modifier = oumma_dar_locality_great_medina_modifier
-		add_province_modifier = { modifier = $RANK$ }
+		limit = { oumma_caliphal_locality_native_level_trigger = { LEVEL = 04 } }
+		set_variable = { name = oumma_locality_level value = 4 }
 	}
-}
-
-# Province scope. Tier V is a permanent charter. Ordinary ranks follow the
-# main holding chain, including buildings restored or downgraded by CK3.
-oumma_caliphal_locality_refresh_rank_effect = {
+	else_if = {
+		limit = { oumma_caliphal_locality_native_level_trigger = { LEVEL = 03 } }
+		set_variable = { name = oumma_locality_level value = 3 }
+	}
+	else_if = {
+		limit = { oumma_caliphal_locality_native_level_trigger = { LEVEL = 02 } }
+		set_variable = { name = oumma_locality_level value = 2 }
+	}
+	set_variable = { name = oumma_locality_missing_levels value = combined_building_level }
+	oumma_locality_remember_buildings_effect = yes
+	set_holding_type = oumma_locality_holding
+	if = {
+		limit = { var:oumma_locality_level = 4 }
+		holding_district = { add_building = oumma_locality_04 }
+	}
+	else_if = {
+		limit = { var:oumma_locality_level = 3 }
+		holding_district = { add_building = oumma_locality_03 }
+	}
+	else_if = {
+		limit = { var:oumma_locality_level = 2 }
+		holding_district = { add_building = oumma_locality_02 }
+	}
+	oumma_locality_restore_buildings_effect = yes
+	# As when vanilla turns a temple into a city, any level still missing is rebuilt.
+	change_variable = { name = oumma_locality_missing_levels subtract = combined_building_level }
 	if = {
 		limit = {
-			has_holding = yes
-			has_province_modifier = oumma_dar_locality_registration_modifier
-			NOT = { has_province_modifier = oumma_dar_locality_imperial_city_modifier }
+			oumma_test_log_on_trigger = yes
+			var:oumma_locality_missing_levels > 0
 		}
-		if = {
-			limit = {
-				oumma_caliphal_locality_native_level_trigger = {
-					CASTLE = castle_04
-					CITY = city_04
-					TEMPLE = temple_04
-					CITADEL = temple_citadel_04
-				}
-			}
-			oumma_caliphal_locality_set_rank_effect = { RANK = oumma_dar_locality_great_medina_modifier }
-		}
-		else_if = {
-			limit = {
-				oumma_caliphal_locality_native_level_trigger = {
-					CASTLE = castle_03
-					CITY = city_03
-					TEMPLE = temple_03
-					CITADEL = temple_citadel_03
-				}
-			}
-			oumma_caliphal_locality_set_rank_effect = { RANK = oumma_dar_locality_medina_modifier }
-		}
-		else_if = {
-			limit = {
-				oumma_caliphal_locality_native_level_trigger = {
-					CASTLE = castle_02
-					CITY = city_02
-					TEMPLE = temple_02
-					CITADEL = temple_citadel_02
-				}
-			}
-			oumma_caliphal_locality_set_rank_effect = { RANK = oumma_dar_locality_town_modifier }
-		}
-		else = {
-			oumma_caliphal_locality_set_rank_effect = { RANK = oumma_dar_locality_village_modifier }
-		}
+		barony = { error_log = "OUMMA|v=0.10.0|event=locality_building_levels_rebuilt|title=[THIS.Title.GetNameNoTier]" }
+		debug_log_scopes = yes
+	}
+	while = {
+		limit = { var:oumma_locality_missing_levels > 0 }
+		generate_building = yes
+		change_variable = { name = oumma_locality_missing_levels subtract = 1 }
+	}
+	remove_variable = oumma_locality_level
+	remove_variable = oumma_locality_missing_levels
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=locality_converted"
+		debug_log_scopes = yes
 	}
 }
 
@@ -66,8 +63,7 @@ oumma_caliphal_localities_start_pilot_clock_effect = {
 			title:d_diyarrabia = {
 				any_de_jure_county = {
 					any_county_province = {
-						has_holding = yes
-						has_province_modifier = oumma_dar_locality_registration_modifier
+						has_holding_type = oumma_locality_holding
 					}
 				}
 			}
@@ -79,20 +75,80 @@ oumma_caliphal_localities_start_pilot_clock_effect = {
 	}
 }
 
-# The review also migrates provinces registered in earlier versions.
+# The review converts what could not be on the day of the registration, such as
+# a holding under construction or a tribe settled since.
 oumma_caliphal_localities_review_pilot_effect = {
 	if = {
-		limit = {
-			oumma_caliphal_localities_has_mandate_trigger = yes
-			oumma_caliphal_localities_pilot_in_dar_trigger = yes
-		}
-		title:d_diyarrabia = {
-			every_de_jure_county = {
-				every_county_province = {
-					oumma_caliphal_locality_refresh_rank_effect = yes
-				}
+		limit = { oumma_caliphal_localities_has_mandate_trigger = yes }
+		title:h_dar_al_islam = {
+			every_in_list = {
+				variable = oumma_caliphal_locality_duchies
+				oumma_caliphal_convert_duchy_effect = yes
 			}
 		}
-		oumma_caliphal_localities_start_pilot_clock_effect = yes
+		if = {
+			limit = { oumma_caliphal_localities_pilot_in_dar_trigger = yes }
+			oumma_caliphal_localities_start_pilot_clock_effect = yes
+		}
 	}
+}
+
+# Title scope: a duchy. Counties outside the Dar keep their holdings.
+oumma_caliphal_convert_duchy_effect = {
+	every_de_jure_county = {
+		limit = { oumma_caliphal_county_in_dar_trigger = yes }
+		every_county_province = {
+			limit = { oumma_caliphal_locality_pending_registration_trigger = yes }
+			oumma_caliphal_locality_convert_effect = yes
+		}
+	}
+}
+
+# The register always starts with the pilot duchy.
+oumma_caliphal_seed_locality_duchies_effect = {
+	title:h_dar_al_islam = {
+		if = {
+			limit = { NOT = { is_target_in_variable_list = { name = oumma_caliphal_locality_duchies target = title:d_diyarrabia } } }
+			add_to_variable_list = { name = oumma_caliphal_locality_duchies target = title:d_diyarrabia }
+		}
+	}
+}
+
+# Character scope: the hegemon, or a ruler of the Dar for their own duchies. One
+# duchy at a time: the one chosen, else the one with the most prosperous county.
+oumma_caliphal_extend_localities_effect = {
+	save_temporary_scope_as = oumma_locality_founder
+	oumma_caliphal_seed_locality_duchies_effect = yes
+	if = {
+		limit = { scope:title ?= { oumma_caliphal_locality_extension_open_trigger = { RULER = scope:oumma_locality_founder } } }
+		scope:title = { oumma_caliphal_register_locality_duchy_effect = yes }
+	}
+	else = {
+		ordered_sub_realm_county = {
+			order_by = oumma_caliphal_locality_extension_order
+			max = 1
+			limit = { de_jure_liege ?= { oumma_caliphal_locality_extension_open_trigger = { RULER = scope:oumma_locality_founder } } }
+			de_jure_liege = { oumma_caliphal_register_locality_duchy_effect = yes }
+		}
+	}
+}
+
+# Title scope: a duchy that enters the register.
+oumma_caliphal_register_locality_duchy_effect = {
+	save_temporary_scope_as = oumma_locality_new_duchy
+	title:h_dar_al_islam = {
+		add_to_variable_list = { name = oumma_caliphal_locality_duchies target = scope:oumma_locality_new_duchy }
+	}
+	oumma_caliphal_convert_duchy_effect = yes
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=caliphal_localities_extended"
+		oumma_log_date_effect = yes
+		debug_log_scopes = yes
+	}
+}
+
+# Crown scope. Localities outlive the Dar, only the register closes.
+oumma_caliphal_close_locality_register_effect = {
+	clear_variable_list = oumma_caliphal_locality_duchies
 }

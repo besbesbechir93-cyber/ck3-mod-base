@@ -19,6 +19,10 @@ oumma_qa_prepare_dar_decision = {
 	effect = {
 		custom_tooltip = oumma_qa_prepare_dar_decision_tooltip
 		hidden_effect = {
+			if = {
+				limit = { oumma_l01_caliph_trigger = no }
+				oumma_rival_proclaim_effect = yes
+			}
 			save_scope_as = actor
 			primary_title = { save_scope_as = oumma_l01_partner }
 			if = {

@@ -1,13 +1,34 @@
-﻿# Character scope. The historical rule keeps its existing path.
+﻿# Reform tiers. Character scope: the hegemon. One region opens the Localities
+# under any government, two open the civil and military careers, three the
+# justice, and the proclamation opens the Caliphal Administration.
 oumma_caliphal_localities_sponsor_trigger = {
 	oumma_l02_hegemon_trigger = yes
+	oumma_is_muslim_trigger = yes
+	oumma_dar_reform_cores_trigger = { CORES = 1 }
+}
+
+oumma_caliphal_separation_sponsor_trigger = {
+	oumma_caliphal_localities_sponsor_trigger = yes
 	oumma_caliphal_has_administrative_family_trigger = yes
-	title:h_dar_al_islam = { has_variable = oumma_dar_proclaimed }
+	oumma_dar_reform_cores_trigger = { CORES = 2 }
+}
+
+# Something is left to submit to the houses.
+oumma_caliphal_reform_remaining_trigger = {
+	title:h_dar_al_islam = {
+		OR = {
+			NOT = { has_variable = oumma_caliphal_constitution_ratified }
+			has_variable = oumma_caliphal_investiture_pending
+		}
+	}
 }
 
 oumma_caliphal_localities_can_open_trigger = {
 	oumma_caliphal_localities_sponsor_trigger = yes
-	title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_localities_consultation_open } }
+	title:h_dar_al_islam = {
+		oumma_caliphal_vote_round_over_trigger = yes
+		NOT = { has_variable = oumma_caliphal_vote_rejected }
+	}
 	oumma_caliphal_localities_consultation_stage_trigger = yes
 }
 
@@ -20,7 +41,10 @@ oumma_caliphal_localities_can_consider_mandate_trigger = {
 # Character scope. Each round uses a fresh electorate and vote revision.
 oumma_caliphal_localities_consultation_stage_trigger = {
 	OR = {
-		title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_localities_mandated } }
+		AND = {
+			title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_localities_mandated } }
+			oumma_caliphal_localities_pilot_in_dar_trigger = yes
+		}
 		oumma_caliphal_localities_pilot_can_be_ratified_trigger = yes
 		oumma_caliphal_separation_can_be_ratified_trigger = yes
 		oumma_caliphal_justice_can_be_ratified_trigger = yes
@@ -42,69 +66,92 @@ oumma_caliphal_localities_pilot_can_be_ratified_trigger = {
 	title:d_diyarrabia = {
 		any_de_jure_county = {
 			percent >= 0.5
-			title_province ?= {
-				has_holding = yes
-				has_province_modifier = oumma_dar_locality_registration_modifier
-				OR = {
-					has_province_modifier = oumma_dar_locality_village_modifier
-					has_province_modifier = oumma_dar_locality_town_modifier
-					has_province_modifier = oumma_dar_locality_medina_modifier
-					has_province_modifier = oumma_dar_locality_great_medina_modifier
-					has_province_modifier = oumma_dar_locality_imperial_city_modifier
-				}
+			title_province ?= { has_holding_type = oumma_locality_holding }
+		}
+	}
+}
+
+# Province scope. Main building of the three types a locality replaces.
+oumma_caliphal_locality_native_level_trigger = {
+	OR = {
+		has_building_or_higher = castle_$LEVEL$
+		has_building_or_higher = city_$LEVEL$
+		has_building_or_higher = temple_$LEVEL$
+	}
+}
+
+# Province scope, with scope:holder. The fifth level is the seat of the hegemon,
+# or of an administrative emperor under the Dar.
+oumma_locality_imperial_seat_trigger = {
+	province_has_district = bureaucratic_district
+	scope:holder = {
+		oumma_caliphal_has_administrative_family_trigger = yes
+		highest_held_title_tier >= tier_empire
+		capital_province ?= root
+		OR = {
+			has_title = title:h_dar_al_islam
+			top_liege = title:h_dar_al_islam.holder
+		}
+	}
+}
+
+# Province scope, with scope:holder. A new locality rises next to another one,
+# in a registered duchy, or under the governments of the Dar.
+oumma_locality_can_be_founded_trigger = {
+	OR = {
+		county.title_province ?= { has_holding_type = oumma_locality_holding }
+		oumma_caliphal_locality_registered_trigger = yes
+		scope:holder = {
+			OR = {
+				has_government = oumma_caliphal_government
+				has_government = oumma_caliphal_service_government
 			}
 		}
 	}
 }
 
-# Province scope. These are the four native main holding building chains.
-oumma_caliphal_locality_native_level_trigger = {
-	OR = {
-		has_building_or_higher = $CASTLE$
-		has_building_or_higher = $CITY$
-		has_building_or_higher = $TEMPLE$
-		has_building_or_higher = $CITADEL$
-	}
-}
-
-# Character scope: the hegemon, or an administrative emperor under the Dar.
-oumma_caliphal_localities_can_consider_imperial_city_trigger = {
-	oumma_caliphal_has_administrative_family_trigger = yes
-	highest_held_title_tier >= tier_empire
-	title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_mandated }
-	OR = {
-		has_title = title:h_dar_al_islam
-		top_liege = title:h_dar_al_islam.holder
-	}
-	capital_county ?= { de_jure_liege = title:d_diyarrabia }
-	capital_province ?= {
-		has_holding = yes
-		has_province_modifier = oumma_dar_locality_registration_modifier
-		NOT = { has_province_modifier = oumma_dar_locality_imperial_city_modifier }
-	}
-}
-
-oumma_caliphal_localities_can_establish_imperial_city_trigger = {
-	capital_province ?= {
-		has_province_modifier = oumma_dar_locality_great_medina_modifier
-		oumma_caliphal_locality_native_level_trigger = {
-			CASTLE = castle_04
-			CITY = city_04
-			TEMPLE = temple_04
-			CITADEL = temple_citadel_04
+# Province scope.
+oumma_caliphal_locality_registered_trigger = {
+	county = {
+		oumma_caliphal_county_in_dar_trigger = yes
+		de_jure_liege ?= {
+			save_temporary_scope_as = oumma_locality_duchy_seen
+			title:h_dar_al_islam = {
+				is_target_in_variable_list = { name = oumma_caliphal_locality_duchies target = scope:oumma_locality_duchy_seen }
+			}
 		}
-		province_has_district = bureaucratic_district
 	}
 }
 
-# Character scope. The first consultation represents houses of landed
-# administrative vassals through their current heads.
+# County scope.
+oumma_caliphal_county_in_dar_trigger = {
+	holder ?= {
+		OR = {
+			this = title:h_dar_al_islam.holder
+			top_liege = title:h_dar_al_islam.holder
+		}
+	}
+}
+
+# Character scope. Under an administrative hegemon the houses of landed
+# administrative vassals vote. Under another government, the houses of powerful
+# vassals and vassal kings do. Each house votes through its current head.
 oumma_caliphal_localities_house_head_trigger = {
 	is_alive = yes
 	is_landed = yes
 	is_house_head = yes
-	oumma_caliphal_has_administrative_family_trigger = yes
 	top_liege = title:h_dar_al_islam.holder
+	trigger_if = {
+		limit = { title:h_dar_al_islam.holder = { oumma_caliphal_has_administrative_family_trigger = yes } }
+		oumma_caliphal_has_administrative_family_trigger = yes
+	}
+	trigger_else = {
+		liege = title:h_dar_al_islam.holder
+		OR = {
+			is_powerful_vassal_of = title:h_dar_al_islam.holder
+			highest_held_title_tier >= tier_kingdom
+		}
+	}
 	NOT = { has_title = title:h_dar_al_islam }
 }
 
@@ -162,10 +209,14 @@ oumma_caliphal_localities_pilot_in_dar_trigger = {
 	}
 }
 
-# Province scope. Registration is independent of the engine holding type.
+# Province scope. Camps and tribes must settle first.
 oumma_caliphal_locality_pending_registration_trigger = {
-	has_holding = yes
-	NOT = { has_province_modifier = oumma_dar_locality_registration_modifier }
+	OR = {
+		has_holding_type = castle_holding
+		has_holding_type = city_holding
+		has_holding_type = church_holding
+	}
+	has_ongoing_holding_construction = no
 }
 
 # Character scope.
@@ -174,5 +225,46 @@ oumma_caliphal_localities_pilot_has_pending_registration_trigger = {
 		any_de_jure_county = {
 			any_county_province = { oumma_caliphal_locality_pending_registration_trigger = yes }
 		}
+	}
+}
+
+# Title scope: a duchy whose counties all answer to the hegemon.
+oumma_caliphal_duchy_in_dar_trigger = {
+	tier = tier_duchy
+	any_de_jure_county = { }
+	any_de_jure_county = {
+		count = all
+		holder ?= {
+			OR = {
+				this = title:h_dar_al_islam.holder
+				top_liege = title:h_dar_al_islam.holder
+			}
+		}
+	}
+}
+
+# Title scope: a duchy that can still enter the register.
+oumma_caliphal_locality_extension_duchy_trigger = {
+	save_temporary_scope_as = oumma_locality_duchy_seen
+	oumma_caliphal_duchy_in_dar_trigger = yes
+	title:h_dar_al_islam = {
+		NOT = { is_target_in_variable_list = { name = oumma_caliphal_locality_duchies target = scope:oumma_locality_duchy_seen } }
+	}
+}
+
+# Title scope. The hegemon opens any duchy, a ruler of the Dar only their own.
+oumma_caliphal_locality_extension_open_trigger = {
+	oumma_caliphal_locality_extension_duchy_trigger = yes
+	OR = {
+		$RULER$ = { has_title = title:h_dar_al_islam }
+		holder ?= $RULER$
+	}
+}
+
+# Character scope.
+oumma_caliphal_can_extend_localities_trigger = {
+	save_temporary_scope_as = oumma_locality_founder
+	any_sub_realm_county = {
+		de_jure_liege ?= { oumma_caliphal_locality_extension_open_trigger = { RULER = scope:oumma_locality_founder } }
 	}
 }

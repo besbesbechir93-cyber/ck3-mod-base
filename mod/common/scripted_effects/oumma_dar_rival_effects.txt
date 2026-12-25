@@ -1,0 +1,80 @@
+﻿# Lot 4 (0.9.1): the crown of the Dar changes hands. The former hegemon keeps the
+# other titles and enters the Dar as a vassal; on_title_gain starts the succession.
+oumma_dar_transfer_crown_effect = {
+	$HEGEMON$ = { save_scope_as = oumma_dar_former_hegemon }
+	$CLAIMANT$ = { save_scope_as = oumma_dar_new_hegemon }
+	if = {
+		limit = { scope:oumma_dar_new_hegemon = { is_independent_ruler = no } }
+		oumma_dar_break_allegiance_effect = { REBEL = scope:oumma_dar_new_hegemon }
+	}
+	else_if = {
+		limit = { scope:oumma_dar_new_hegemon = { oumma_l02_is_member_trigger = yes } }
+		scope:oumma_dar_new_hegemon.primary_title = { save_scope_as = oumma_dar_member_seat }
+		oumma_l02_end_membership_effect = { TITLE = scope:oumma_dar_member_seat SUSPEND = no }
+	}
+	create_title_and_vassal_change = {
+		type = $TYPE$
+		save_scope_as = oumma_dar_crown_change
+		add_claim_on_loss = yes
+	}
+	title:h_dar_al_islam = {
+		change_title_holder_include_vassals = { holder = scope:oumma_dar_new_hegemon change = scope:oumma_dar_crown_change }
+	}
+	resolve_title_and_vassal_change = scope:oumma_dar_crown_change
+	if = {
+		limit = {
+			scope:oumma_dar_new_hegemon = { has_title = title:h_dar_al_islam }
+			scope:oumma_dar_former_hegemon = {
+				is_alive = yes
+				is_landed = yes
+				is_independent_ruler = yes
+				highest_held_title_tier < tier_hegemony
+			}
+		}
+		create_title_and_vassal_change = { type = swear_fealty save_scope_as = oumma_dar_fealty_change }
+		scope:oumma_dar_former_hegemon = {
+			change_liege = { liege = scope:oumma_dar_new_hegemon change = scope:oumma_dar_fealty_change }
+		}
+		resolve_title_and_vassal_change = scope:oumma_dar_fealty_change
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_crown_transferred"
+		oumma_log_date_effect = yes
+		debug_log_scopes = yes
+	}
+}
+
+oumma_dar_break_allegiance_effect = {
+	create_title_and_vassal_change = { type = independency save_scope_as = oumma_dar_break_change }
+	$REBEL$ = { becomes_independent = { change = scope:oumma_dar_break_change } }
+	resolve_title_and_vassal_change = scope:oumma_dar_break_change
+}
+
+# Character scope: the claimant, refused by scope:oumma_dar_disputed_hegemon.
+oumma_dar_start_crown_war_effect = {
+	if = {
+		limit = { is_independent_ruler = no }
+		set_variable = oumma_dar_rebel_vassal
+		save_temporary_scope_as = oumma_dar_rebel
+		oumma_dar_break_allegiance_effect = { REBEL = scope:oumma_dar_rebel }
+	}
+	else = {
+		primary_title = { save_temporary_scope_as = oumma_dar_leaving_member_title }
+		oumma_l02_end_membership_effect = { TITLE = scope:oumma_dar_leaving_member_title SUSPEND = no }
+	}
+	start_war = {
+		casus_belli = oumma_dar_crown_war
+		target = scope:oumma_dar_disputed_hegemon
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_crown_war"
+		oumma_log_date_effect = yes
+		debug_log_scopes = yes
+	}
+}
+
+oumma_dar_crown_war_cleanup_effect = {
+	scope:attacker = { remove_variable = oumma_dar_rebel_vassal }
+}

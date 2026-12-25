@@ -21,6 +21,30 @@ types OummaDarCharges
 			expand = {}
 		}
 
+		# Carrière du titulaire : mérite, années dans la charge, mission.
+		vbox = {
+			visible = "[And(OummaIsOffice(Title), OummaOfficeFilled(Title))]"
+			datacontext = "[Title.GetHolder]"
+			layoutpolicy_horizontal = expanding
+			ignoreinvisible = yes
+			margin = { 10 5 }
+
+			text_single = {
+				visible = "[And(Character.HasMerit, Character.MakeScope.Var('oumma_career_years').IsSet)]"
+				layoutpolicy_horizontal = expanding
+				align = left|nobaseline
+				max_width = 560
+				text = "oumma_map_officer_merit"
+			}
+			text_single = {
+				visible = "[Character.MakeScope.Var('oumma_mission_type').IsSet]"
+				layoutpolicy_horizontal = expanding
+				align = left|nobaseline
+				max_width = 560
+				text = "oumma_map_officer_mission"
+			}
+		}
+
 		hbox = {
 			visible = "[OummaIsOffice(Title)]"
 			ignoreinvisible = yes

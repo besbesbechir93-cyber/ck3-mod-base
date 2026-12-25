@@ -1,0 +1,48 @@
+﻿# Califats rivaux (E-089).
+
+# Souverain omeyyade d'al-Andalus libre de se proclamer calife.
+oumma_rival_umayyad_trigger = {
+	oumma_l01_sovereign_trigger = yes
+	oumma_l01_signing_trigger = yes
+	dynasty ?= dynasty:597
+	highest_held_title_tier >= tier_kingdom
+	oumma_is_caliph_trigger = no
+	exists = faith.religious_head_title
+	capital_province ?= { geographical_region = oumma_grand_dar_hispania }
+}
+
+# Portée nulle. Le Mahdi peut revendiquer le siège chiite, même contre un petit
+# souverain d'un autre rite, mais ni contre un joueur, ni contre un roi, ni
+# contre un imam ismaélien déjà installé sur ses terres.
+oumma_rival_shia_seat_open_trigger = {
+	OR = {
+		NOT = { exists = title:d_shiite.holder }
+		title:d_shiite.holder ?= {
+			is_ai = yes
+			highest_held_title_tier < tier_kingdom
+			NAND = { is_landed = yes rite = rite:ismaili }
+		}
+	}
+}
+
+# Racine : prétendant IA. Jusqu'à la fin de la fenêtre du Mahdi, seul un
+# ismaélien prend le siège chiite vacant.
+oumma_rival_seat_awaits_mahdi_trigger = {
+	current_date < 930.1.1
+	NOT = { has_global_variable = oumma_rival_mahdi_done }
+	faith.religious_head_title ?= title:d_shiite
+	NOT = { exists = title:d_shiite.holder }
+	NOT = { rite = rite:ismaili }
+}
+
+# Descendant de la lignée fatimide encore sans terre, que l'histoire peut porter au pouvoir.
+oumma_rival_mahdi_trigger = {
+	is_alive = yes
+	is_ai = yes
+	is_male = yes
+	is_landed = no
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { has_trait = incapable }
+	rite = rite:ismaili
+}

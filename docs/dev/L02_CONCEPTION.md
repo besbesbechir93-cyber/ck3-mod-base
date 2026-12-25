@@ -21,10 +21,10 @@ Bechir (carte de décision du 19/12/2026) : **hégémonie politique seule**. La 
 | Lecture | Fenêtre de l'Oumma, vue « Dar al-Islam » (progression, membres, tension, sortie volontaire) ; vue « Mes accords » pour les accords L01 | `gui/oumma_politics_view.gui` (généré), `common/scripted_guis/oumma_politics_sgui.txt` |
 
 ## Conditions de fondation (paramètres de prototype, `script_values/oumma_l02_values.txt`)
+- **Calife** (choix de Malek, 2026-12-25) : chef de sa foi (d_sunni, d_shiite) ou calife rival. Vaut pour les trois voies. Voir `CALIFATS_CONCEPTION.md`.
 - Souverain musulman indépendant, rang empire, prestige niveau 3, en paix, capable, libre.
 - Projet Dar actif sur le titre principal.
-- **3 soutiens actifs** au moins (`oumma_l02_supporters_needed`).
-- **Appui califal** : être calife (d_sunni/d_shiite), avoir une reconnaissance active ou un mandat de protection actif. Voies califale et sultanale réunies sans créer deux titres.
+- **3 soutiens** au moins (`oumma_l02_supporters_needed`) : soutiens du projet et souverains qui reconnaissent le calife, sans double comptage.
 - **Couverture** : au moins la moitié des fronts éveillés à majorité musulmane où le fondateur, un soutien actif ou un membre tient au moins un tiers des comtés (par suzerain suprême, sans double comptage vassal/suzerain).
 - Coût : 2000 prestige et 500 piété ; gain : 1000 prestige et 1000 prestige dynastique.
 

@@ -226,6 +226,46 @@ types OummaPoliticsView
 							value = "[GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_l02_strain' ).GetValue]"
 						}
 					}
+					text_multi = {
+						visible = "[GetScriptedGui( 'oumma_politics_dar_no_footing' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						layoutpolicy_horizontal = expanding
+						max_width = 520
+						autoresize = yes
+						align = left|nobaseline
+						text = "OUMMA_POL_DAR_NO_FOOTING"
+					}
+					text_multi = {
+						visible = "[GetScriptedGui( 'oumma_politics_dar_fracture_left' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						layoutpolicy_horizontal = expanding
+						max_width = 520
+						autoresize = yes
+						align = left|nobaseline
+						text = "OUMMA_POL_DAR_FRACTURE_LEFT"
+					}
+					text_multi = {
+						visible = "[GetScriptedGui( 'oumma_politics_dar_refusals' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						layoutpolicy_horizontal = expanding
+						max_width = 520
+						autoresize = yes
+						align = left|nobaseline
+						text = "OUMMA_POL_DAR_REFUSALS"
+					}
+					text_multi = {
+						visible = "[GetScriptedGui( 'oumma_politics_dar_apostasy' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						layoutpolicy_horizontal = expanding
+						max_width = 520
+						autoresize = yes
+						align = left|nobaseline
+						text = "OUMMA_POL_DAR_APOSTASY"
+					}
+					text_multi = {
+						visible = "[GetScriptedGui( 'oumma_politics_dar_unconfirmed' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						layoutpolicy_horizontal = expanding
+						max_width = 520
+						autoresize = yes
+						align = left|nobaseline
+						text = "OUMMA_POL_DAR_UNCONFIRMED"
+					}
 					hbox = {
 						visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						layoutpolicy_horizontal = expanding

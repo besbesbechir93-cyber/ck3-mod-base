@@ -85,6 +85,60 @@ oumma_politics_dar_fractured = {
 	}
 }
 
+# Ce qui menace le Dar
+oumma_politics_dar_no_footing = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		has_global_variable = oumma_l02_political_dar
+		title:h_dar_al_islam = {
+			NOR = {
+				has_variable = oumma_dar_realm_established
+				has_variable = oumma_dar_succession_grace
+			}
+		}
+	}
+}
+
+oumma_politics_dar_fracture_left = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		has_global_variable = oumma_l02_political_dar
+		title:h_dar_al_islam = {
+			has_variable = oumma_dar_proclaimed
+			has_variable = oumma_dar_core_fractured
+		}
+	}
+}
+
+oumma_politics_dar_refusals = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		has_global_variable = oumma_l02_political_dar
+		oumma_dar_refusal_count > 0
+	}
+}
+
+oumma_politics_dar_apostasy = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		has_global_variable = oumma_l02_political_dar
+		title:h_dar_al_islam = { has_variable = oumma_dar_apostasy_years }
+	}
+}
+
+oumma_politics_dar_unconfirmed = {
+	scope = character
+	is_shown = {
+		exists = title:h_dar_al_islam.holder
+		has_global_variable = oumma_l02_political_dar
+		title:h_dar_al_islam = { has_variable = oumma_dar_confirmation_pending }
+	}
+}
+
 oumma_politics_dar_project = {
 	scope = character
 	is_shown = {

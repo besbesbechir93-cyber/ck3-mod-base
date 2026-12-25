@@ -25,12 +25,14 @@ oumma_dar_initialize_realm_effect = {
 		if = { limit = { prev = { has_variable = oumma_dar_used_military } } set_variable = oumma_dar_used_military }
 		if = { limit = { prev = { has_variable = oumma_dar_used_dynastic } } set_variable = oumma_dar_used_dynastic }
 	}
+	oumma_dar_refresh_cores_effect = yes
 	if = { limit = { oumma_dar_controlled_cores >= 1 } title:h_dar_al_islam = { set_variable = oumma_dar_realm_established } }
 }
 
 oumma_dar_clear_realm_effect = {
 	title:h_dar_al_islam = {
 		oumma_caliphal_disband_office_titles_effect = yes
+		oumma_caliphal_close_locality_register_effect = yes
 		oumma_caliphal_localities_clear_consultation_effect = yes
 		remove_variable = oumma_caliphal_localities_mandated
 		remove_variable = oumma_caliphal_localities_pilot_audited
@@ -51,6 +53,16 @@ oumma_dar_clear_realm_effect = {
 		remove_variable = oumma_dar_realm_established
 		remove_variable = oumma_dar_proclaimed
 		remove_variable = oumma_dar_core_fractured
+		remove_variable = oumma_dar_fracture_years
+		remove_variable = oumma_dar_cores
+		remove_variable = oumma_dar_apostasy_years
+		remove_variable = oumma_dar_confirmation_due
+		remove_variable = oumma_dar_refusal_1
+		remove_variable = oumma_dar_refusal_2
+		remove_variable = oumma_dar_refusal_3
+		remove_variable = oumma_caliphal_vote_rejected
+		remove_variable = oumma_caliphal_vote_concessions
+		remove_variable = oumma_dar_crown_disputed
 		remove_variable = oumma_dar_stable_years
 		remove_variable = oumma_dar_confirmation_pending
 		remove_variable = oumma_dar_succession_grace
@@ -64,18 +76,21 @@ oumma_dar_clear_realm_effect = {
 # Character scope: current holder. A fully integrated state never relies on
 # a minimum number of foreign allies to keep the title.
 oumma_dar_yearly_realm_effect = {
+	oumma_dar_refresh_cores_effect = yes
 	oumma_caliphal_review_constitution_effect = yes
 	oumma_caliphal_localities_review_pilot_effect = yes
 	oumma_caliphal_review_separation_effect = yes
+	oumma_caliphal_review_promises_effect = yes
 	title:h_dar_al_islam = {
 		if = {
 			limit = {
 				has_variable_list = oumma_caliphal_localities_electorate
 				OR = {
 					NOT = { has_variable = oumma_caliphal_localities_consultation_open }
-					holder = { oumma_caliphal_has_administrative_family_trigger = no }
+					holder = { oumma_caliphal_localities_sponsor_trigger = no }
 				}
 			}
+			holder = { oumma_caliphal_note_failed_vote_effect = yes }
 			oumma_caliphal_localities_clear_consultation_effect = yes
 			if = {
 				limit = { oumma_test_log_on_trigger = yes }
@@ -84,9 +99,20 @@ oumma_dar_yearly_realm_effect = {
 			}
 		}
 	}
+	# The established state is re-read every year. A Dar that keeps no region, no
+	# charter and no coalition is exposed to strain again.
 	if = {
-		limit = { oumma_dar_controlled_cores >= 1 }
+		limit = { oumma_dar_has_foundation_trigger = yes }
 		title:h_dar_al_islam = { set_variable = oumma_dar_realm_established }
+	}
+	else_if = {
+		limit = { title:h_dar_al_islam = { has_variable = oumma_dar_realm_established } }
+		title:h_dar_al_islam = { remove_variable = oumma_dar_realm_established }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.10.0|event=grand_dar_foundation_lost"
+			oumma_log_date_effect = yes
+		}
 	}
 	if = {
 		limit = { oumma_dar_full_core_trigger = yes }
@@ -107,7 +133,10 @@ oumma_dar_yearly_realm_effect = {
 					var:oumma_dar_stable_years >= oumma_dar_proclamation_reviews
 				}
 			}
-			title:h_dar_al_islam = { remove_variable = oumma_dar_core_fractured }
+			title:h_dar_al_islam = {
+				remove_variable = oumma_dar_core_fractured
+				remove_variable = oumma_dar_fracture_years
+			}
 			trigger_event = oumma_grand_dar.0004
 			if = {
 				limit = { oumma_test_log_on_trigger = yes }
@@ -131,6 +160,10 @@ oumma_dar_yearly_realm_effect = {
 				limit = { oumma_test_log_on_trigger = yes }
 				error_log = "OUMMA|v=0.10.0|event=grand_dar_fractured"
 				oumma_log_date_effect = yes
+				oumma_dar_log_missing_core_effect = { REGION = oumma_grand_dar_arabia }
+				oumma_dar_log_missing_core_effect = { REGION = oumma_grand_dar_persia }
+				oumma_dar_log_missing_core_effect = { REGION = oumma_grand_dar_maghreb }
+				oumma_dar_log_missing_core_effect = { REGION = oumma_grand_dar_hispania }
 			}
 		}
 	}
@@ -141,6 +174,7 @@ oumma_dar_begin_succession_effect = {
 	title:h_dar_al_islam = {
 		oumma_caliphal_localities_clear_consultation_effect = yes
 		set_variable = { name = oumma_dar_confirmation_pending years = 1 }
+		set_variable = oumma_dar_confirmation_due
 		set_variable = { name = oumma_dar_succession_grace years = 2 }
 		remove_variable = oumma_l02_strain
 	}
@@ -155,7 +189,10 @@ oumma_dar_begin_succession_effect = {
 }
 
 oumma_dar_confirm_charters_effect = {
-	title:h_dar_al_islam = { remove_variable = oumma_dar_confirmation_pending }
+	title:h_dar_al_islam = {
+		remove_variable = oumma_dar_confirmation_pending
+		remove_variable = oumma_dar_confirmation_due
+	}
 	save_temporary_scope_as = oumma_dar_confirming_ruler
 	every_vassal = {
 		custom = oumma_dar_confirmed_courts
@@ -242,5 +279,29 @@ oumma_dar_complete_entry_effect = {
 	}
 	else = {
 		oumma_l01_response_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_l01_request_invalid }
+	}
+}
+
+# Character scope: the hegemon. Test log only: which counties the core has lost, and to whom.
+oumma_dar_log_missing_core_effect = {
+	save_temporary_scope_as = oumma_dar_core_hegemon
+	every_county_in_region = {
+		region = $REGION$
+		limit = {
+			NOT = {
+				holder ?= {
+					OR = {
+						this = scope:oumma_dar_core_hegemon
+						top_liege = scope:oumma_dar_core_hegemon
+					}
+				}
+			}
+		}
+		error_log = "OUMMA|v=0.10.0|event=grand_dar_core_county_missing|title=[THIS.Title.GetNameNoTier]"
+		debug_log_scopes = yes
+		holder ?= {
+			error_log = "OUMMA|v=0.10.0|event=grand_dar_core_county_holder|holder=[THIS.Char.GetLogName]"
+			debug_log_scopes = yes
+		}
 	}
 }

@@ -9,7 +9,7 @@ Aucun DLC n'est requis. Le jeu se joue en anglais ou en français (textes FR + E
 - **Une situation cyclique** de l'Ibérie au Khorasan : des fronts régionaux, six phases (conquête et califat, coexistence, fragmentation, sultans et guerre sainte, crise, renouveau). Elle peut remplacer les luttes ibérique et perse du jeu de base : leurs effets, partisans du calife et fins passent alors sur les fronts.
 - **Indicateurs et mouvements** : chaque front a 4 indicateurs (Cohésion, Autorité, Prospérité, Pression) qui pilotent les phases, et 5 mouvements (Légitimistes, Émirs, Ghazis, Oulémas, Protégés) dont on voit les membres.
 - **Oulémas** : jauge d'approbation de chaque souverain musulman, paliers « Soutenu » et « Contesté », fatwa hostile sous 10.
-- **Califat vivant** : légitimité du calife, investiture, protecteur du calife, anti-calife, guerre de légitimité.
+- **Califat vivant** : légitimité du calife, investiture, protecteur du calife, calife rival, guerre de légitimité.
 - **Mamelouks** : achat de jeunes garçons, formation, coup d'État à la mort du maître.
 - **Hajj** : choix de la route, événements de voyage, retour ; communautés protégées par comté ; waqfs ; écoles juridiques.
 - **Quartiers islamiques** (districts) : madrasa, souk, mosquée-waqf, ribat, plus une décision pour ouvrir un emplacement dans une ville pleine.
@@ -62,7 +62,7 @@ Sans cette règle, la partie se joue comme en 0.8.8. Elle se choisit au lancemen
 | 0.8.0 | Examens, khutba, caravane du hajj et réconciliation deviennent de vraies activités ; les anciennes décisions sont cachées |
 | 0.7.4 | Les quartiers islamiques apparaissent dans le menu de construction |
 | 0.7.3 | Corrections trouvées en jeu ; icônes des postes Cadi et Grand mufti ; décision pour ouvrir un emplacement de quartier |
-| 0.7.0 – 0.7.2 | Oulémas, califat (investiture, protecteur, anti-calife), mamelouks, route du hajj, communautés protégées par comté ; membres des mouvements visibles |
+| 0.7.0 – 0.7.2 | Oulémas, califat (investiture, protecteur, calife rival), mamelouks, route du hajj, communautés protégées par comté ; membres des mouvements visibles |
 | 0.6.0 – 0.6.5 | Luttes vanilla branchées sur les fronts, quartiers, examens, mode de vie Dîn, tri des effets des luttes, revue complète |
 | 0.5.4 | Audit des sociétés de chaque front, indicateurs lissés, journal des phases (importée de l'extérieur du dépôt) |
 | 0.4.x | Indicateurs, mouvements, fenêtre de la situation |

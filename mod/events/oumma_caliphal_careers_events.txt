@@ -1,0 +1,46 @@
+﻿namespace = oumma_caliphal_careers
+
+oumma_caliphal_careers.0001 = {
+	type = character_event
+	title = oumma_caliphal_careers.0001.t
+	desc = oumma_caliphal_careers.0001.desc
+	theme = realm
+	left_portrait = { character = root animation = thinking }
+	immediate = {
+		if = {
+			limit = { has_variable = oumma_mission_county }
+			var:oumma_mission_county = { save_scope_as = oumma_mission_place }
+		}
+	}
+	option = { name = oumma_caliphal_careers.0001.a }
+}
+
+oumma_caliphal_careers.0002 = {
+	type = character_event
+	title = oumma_caliphal_careers.0002.t
+	desc = oumma_caliphal_careers.0002.desc
+	theme = realm
+	left_portrait = { character = root animation = happiness }
+	immediate = {
+		if = {
+			limit = { has_variable = oumma_mission_county }
+			var:oumma_mission_county = { save_scope_as = oumma_mission_place }
+		}
+	}
+	option = { name = oumma_caliphal_careers.0002.a }
+}
+
+oumma_caliphal_careers.0003 = {
+	type = character_event
+	title = oumma_caliphal_careers.0003.t
+	desc = oumma_caliphal_careers.0003.desc
+	theme = realm
+	left_portrait = { character = root animation = worry }
+	immediate = {
+		if = {
+			limit = { has_variable = oumma_mission_county }
+			var:oumma_mission_county = { save_scope_as = oumma_mission_place }
+		}
+	}
+	option = { name = oumma_caliphal_careers.0003.a }
+}

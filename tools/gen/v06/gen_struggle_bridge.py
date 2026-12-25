@@ -391,6 +391,21 @@ def guard_ended_struggles(text):
     return re.sub(r"(struggle:(?:persian|iberian)_struggle)(\s*)=(\s*\{)", r"\1\2?=\3", text)
 
 
+def dar_vassalization_limit(text):
+    """L'hégémon du Dar ne vassalise à l'amiable que des musulmans ou des détenteurs du socle,
+    comme le jeu limite l'hégémon chinois (h_china) dans la même interaction."""
+    i = text.find("offer_vassalization_interaction = {")
+    if i < 0:
+        return text
+    old = "is_valid_showing_failures_only = {\n"
+    k = text.find(old, i)
+    assert k > 0, "offer_vassalization_interaction : bloc de validité introuvable"
+    k += len(old)
+    new = ("\t\tcustom_tooltip = {\n\t\t\ttext = oumma_req_dar_vassal_tt\n"
+           "\t\t\toumma_dar_vassalization_target_trigger = yes\n\t\t}\n")
+    return text[:k] + new + text[k:]
+
+
 def main():
     pp, unsorted, vanilla = phase_params()
     report = {"skipped": [], "used": collections.Counter(), "objects": [], "folders_skipped": collections.Counter()}
@@ -449,7 +464,7 @@ def main():
             out.append(f"# Depuis {rel}\n{new}\n\n")
         path = MOD / "common" / folder / "zz_oumma_v06_bridge.txt"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("\ufeff" + guard_ended_struggles(fix_border_raid("".join(out))), encoding="utf-8")
+        path.write_text("\ufeff" + guard_ended_struggles(dar_vassalization_limit(fix_border_raid("".join(out)))), encoding="utf-8")
     (MOD / "common/scripted_triggers/oumma_v06_struggle_param_triggers.txt").write_text(
         "\ufeff" + triggers(pp, set(report["used"])), encoding="utf-8")
 
