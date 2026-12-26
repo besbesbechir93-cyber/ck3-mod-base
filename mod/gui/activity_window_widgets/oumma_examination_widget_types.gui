@@ -366,7 +366,6 @@ types OummaExaminationWidgetTypes
 					using = Font_Size_Medium
 					default_format = "#high"
 					align = nobaseline
-					visible = "[Or( Not( Or( EqualTo_string( ActivityPhase.GetKey, 'oumma_majlis_phase_assembly' ), EqualTo_string( ActivityPhase.GetKey, 'oumma_furusiyya_phase_assembly' ) ) ), Not( Activity.IsComplete ) )]"
 					raw_text = "[Character.MakeScope.Var('imperial_examination_score').GetValue|0]"
 				}
 

@@ -67,7 +67,7 @@ oumma_exam_can_stand_trigger = {
 }
 
 # scope = personnage présent. Un joueur se présente s'il le veut ; les autres doivent avoir une chance réelle,
-# et la famille du souverain ne remplit pas les rangs : une épouse de souverain ne vient que si elle excelle.
+# et la famille du souverain ne remplit pas les rangs : les conjoints de souverains assistent, sans concourir.
 oumma_exam_serious_candidate_trigger = {
 	trigger_if = {
 		limit = { is_ai = yes }
@@ -82,11 +82,8 @@ oumma_exam_serious_candidate_trigger = {
 			}
 		}
 		trigger_if = {
-			limit = { any_consort = { is_ruler = yes } }
-			OR = {
-				learning >= high_skill_rating
-				martial >= high_skill_rating
-			}
+			limit = { is_ruler = no }
+			NOT = { any_consort = { is_ruler = yes } }
 		}
 	}
 }

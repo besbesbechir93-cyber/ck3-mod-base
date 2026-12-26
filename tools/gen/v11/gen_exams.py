@@ -166,7 +166,7 @@ oumma_exam_can_stand_trigger = {{
 }}
 
 # scope = personnage présent. Un joueur se présente s'il le veut ; les autres doivent avoir une chance réelle,
-# et la famille du souverain ne remplit pas les rangs : une épouse de souverain ne vient que si elle excelle.
+# et la famille du souverain ne remplit pas les rangs : les conjoints de souverains assistent, sans concourir.
 oumma_exam_serious_candidate_trigger = {{
 	trigger_if = {{
 		limit = {{ is_ai = yes }}
@@ -181,11 +181,8 @@ oumma_exam_serious_candidate_trigger = {{
 			}}
 		}}
 		trigger_if = {{
-			limit = {{ any_consort = {{ is_ruler = yes }} }}
-			OR = {{
-				learning >= high_skill_rating
-				martial >= high_skill_rating
-			}}
+			limit = {{ is_ruler = no }}
+			NOT = {{ any_consort = {{ is_ruler = yes }} }}
 		}}
 	}}
 }}
@@ -531,7 +528,7 @@ oumma_exam_create_entrant_effect = {{
 			save_scope_as = new_entrant
 		}}
 	}}
-	scope:new_entrant = {{
+	scope:new_entrant ?= {{
 		add_to_activity = scope:activity
 		if = {{
 			limit = {{ involved_activity ?= scope:activity }}
@@ -570,7 +567,7 @@ oumma_exam_create_examiner_effect = {{
 				save_scope_as = new_examiner
 			}}
 		}}
-		scope:new_examiner = {{
+		scope:new_examiner ?= {{
 			add_to_activity = scope:activity
 			if = {{
 				limit = {{ involved_activity ?= scope:activity }}
@@ -1761,6 +1758,9 @@ def widgets():
     t = swap(t, "type vbox_examination_scoreboard", "type vbox_oumma_examination_scoreboard")
     t = swap(t, "widget_scoreboard_item", "widget_oumma_scoreboard_item")
     t = swap(t, "EqualTo_string( ActivityPhase.GetKey, 'imperial_examination_phase_assembly' )", phase_or("assembly"))
+    # Le jeu de base masque les points à partir de la quatrième place une fois l'activité terminée : on les garde.
+    t, n = re.subn(r"\t+visible = [^\n]*Not\( Activity\.IsComplete \) \)\]\"\n(?=\t+raw_text = )", "", t)
+    assert n == 1, n
     icon = re.search(r"\t+icon_trait = \{.*?\n\t\t\t\t\t\}\n", t, re.S).group(0)
     t = t.replace(icon, "\n".join(icon.replace("confucian_education", tr) for tr in ["oumma_hafiz"] + ALL_DEGREES))
     any_degree = "Character.HasTrait( GetTrait( '%s' ) )" % ALL_DEGREES[0]
