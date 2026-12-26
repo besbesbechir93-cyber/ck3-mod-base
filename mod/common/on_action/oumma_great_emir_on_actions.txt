@@ -2,10 +2,31 @@
 
 # Greffés sur les on_actions du jeu : la racine est le calife.
 on_entered_diarchy = { on_actions = { oumma_great_emirate_start } }
+on_left_diarchy = { on_actions = { oumma_great_emirate_end } }
+
+oumma_great_emirate_end = {
+	trigger = { has_variable = oumma_great_emirate_active }
+	effect = {
+		remove_variable = oumma_great_emirate_active
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.11.0|event=great_emirate_end"
+			oumma_log_date_effect = yes
+			debug_log_scopes = yes
+		}
+	}
+}
 
 oumma_great_emirate_start = {
 	trigger = { oumma_has_great_emir_trigger = yes }
 	effect = {
+		set_variable = oumma_great_emirate_active
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.11.0|event=great_emirate_start"
+			oumma_log_date_effect = yes
+			debug_log_scopes = yes
+		}
 		oumma_great_emirate_next_pulse_effect = yes
 	}
 }

@@ -311,6 +311,13 @@ oumma_great_emir_caliph_trigger = {
 	oumma_is_caliph_trigger = yes
 }
 
+# is_diarch_valid_trigger refuse tout émir au-dessus du baron quand le calife a un vizir :
+# mêmes conditions, sans cette règle, puisque le grand émir remplace le vizir.
+oumma_great_emir_can_serve_trigger = {
+	regency_for_personal_reasons_trigger = no
+	diarch_matches_liege_faith_gender_preference_trigger = yes
+}
+
 oumma_has_great_emir_trigger = {
 	has_active_diarchy = yes
 	has_diarchy_type = oumma_great_emirate
@@ -420,13 +427,21 @@ oumma_appoint_great_emir_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		scope:actor = { has_active_diarchy = no }
+		scope:actor = {
+			custom_tooltip = {
+				text = oumma_appoint_great_emir_free_tt
+				OR = {
+					has_active_diarchy = no
+					has_diarchy_type = vizierate
+				}
+			}
+		}
 		scope:recipient = {
 			custom_tooltip = {
 				text = oumma_great_emir_candidate_tt
 				oumma_great_emir_candidate_trigger = yes
 			}
-			is_diarch_valid_trigger = yes
+			oumma_great_emir_can_serve_trigger = yes
 		}
 	}
 
@@ -532,7 +547,7 @@ oumma_demand_great_emirate_interaction = {
 				text = oumma_great_emir_candidate_tt
 				oumma_great_emir_candidate_trigger = yes
 			}
-			is_diarch_valid_trigger = yes
+			oumma_great_emir_can_serve_trigger = yes
 			custom_tooltip = {
 				text = oumma_demand_great_emirate_strength_tt
 				max_military_strength >= scope:recipient.oumma_great_emir_half_strength
@@ -664,7 +679,7 @@ oumma_demand_great_emirate_interaction = {
 	ai_targets = { ai_recipients = liege }
 """ + freq % (36, 24, 24, 0) + """
 	ai_will_do = {
-		base = -25
+		base = 0
 		ai_value_modifier = {
 			who = scope:actor
 			ai_boldness = 0.5
@@ -934,6 +949,7 @@ oumma_replace_caliph_interaction = {
          "Force the caliph to abdicate for the heir. You remain Great Emir: the caliphate cannot be seized, but the caliph can be chosen."),
         ("oumma_great_emir_candidate_tt", "Être un émir musulman adulte et libre, duc au moins, vassal direct du calife et en paix avec lui",
          "Be an adult, free Muslim emir of at least duchy rank, a direct vassal of the caliph and at peace with them"),
+        ("oumma_appoint_great_emir_free_tt", "Vous n'avez ni régent ni grand émir", "You have neither a regent nor a Great Emir"),
         ("oumma_replace_caliph_heir_tt", "Le calife a un héritier, et ce n'est pas vous", "The caliph has an heir, and it is not you"),
         ("oumma_replace_caliph_years_tt", "Être grand émir depuis 4 ans", "Have been Great Emir for 4 years"),
     ):
@@ -1299,10 +1315,31 @@ def events():
     put("common/on_action/oumma_great_emir_on_actions.txt", """
 # Greffés sur les on_actions du jeu : la racine est le calife.
 on_entered_diarchy = { on_actions = { oumma_great_emirate_start } }
+on_left_diarchy = { on_actions = { oumma_great_emirate_end } }
+
+oumma_great_emirate_end = {
+	trigger = { has_variable = oumma_great_emirate_active }
+	effect = {
+		remove_variable = oumma_great_emirate_active
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.11.0|event=great_emirate_end"
+			oumma_log_date_effect = yes
+			debug_log_scopes = yes
+		}
+	}
+}
 
 oumma_great_emirate_start = {
 	trigger = { oumma_has_great_emir_trigger = yes }
 	effect = {
+		set_variable = oumma_great_emirate_active
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.11.0|event=great_emirate_start"
+			oumma_log_date_effect = yes
+			debug_log_scopes = yes
+		}
 		oumma_great_emirate_next_pulse_effect = yes
 	}
 }

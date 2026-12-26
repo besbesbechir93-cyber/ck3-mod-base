@@ -125,8 +125,14 @@ oumma_v06_exam_base_candidate_trigger = {{
 # scope = activité
 oumma_exam_is_grand_trigger = {{
 	OR = {{
-		has_activity_option = {{ category = oumma_majlis_scale option = oumma_majlis_grand }}
-		has_activity_option = {{ category = oumma_furusiyya_scale option = oumma_furusiyya_grand }}
+		AND = {{
+			has_activity_type = activity_oumma_majlis
+			has_activity_option = {{ category = oumma_majlis_scale option = oumma_majlis_grand }}
+		}}
+		AND = {{
+			has_activity_type = activity_oumma_furusiyya
+			has_activity_option = {{ category = oumma_furusiyya_scale option = oumma_furusiyya_grand }}
+		}}
 	}}
 }}
 oumma_exam_is_severe_trigger = {{
@@ -459,8 +465,29 @@ oumma_exam_add_examiner_effect = {{
 	scope:activity = {{ add_to_guest_subset = {{ name = imperial_examiners target = scope:temp_character }} }}
 }}
 
+# L'activité peut être complète : un simple spectateur cède sa place à l'élève ou au maître qui manque.
+oumma_exam_free_seat_effect = {{
+	scope:activity = {{
+		random_attending_character = {{
+			limit = {{
+				is_ai = yes
+				this != scope:host
+				NOR = {{
+					is_in_guest_subset = {{ name = entrants }}
+					is_in_guest_subset = {{ name = imperial_examiners }}
+					is_in_guest_subset = {{ name = failees }}
+					is_close_family_of = scope:host
+				}}
+				oumma_exam_can_examine_trigger = no
+			}}
+			remove_from_activity = scope:activity
+		}}
+	}}
+}}
+
 # scope = hôte
 oumma_exam_create_entrant_effect = {{
+	oumma_exam_free_seat_effect = yes
 	scope:activity.activity_location = {{ save_temporary_scope_as = exam_location }}
 	if = {{
 		limit = {{ scope:activity = {{ has_activity_type = activity_oumma_majlis }} }}
@@ -479,11 +506,16 @@ oumma_exam_create_entrant_effect = {{
 	}}
 	scope:new_entrant = {{
 		add_to_activity = scope:activity
-		oumma_exam_add_entrant_effect = yes
+		if = {{
+			limit = {{ involved_activity ?= scope:activity }}
+			oumma_exam_add_entrant_effect = yes
+		}}
+		else = {{ silent_disappearance_effect = yes }}
 	}}
 }}
 
 oumma_exam_create_examiner_effect = {{
+	oumma_exam_free_seat_effect = yes
 	scope:activity.activity_location = {{ save_temporary_scope_as = exam_location }}
 	if = {{
 		limit = {{ scope:activity = {{ has_activity_type = activity_oumma_majlis }} }}
@@ -502,7 +534,11 @@ oumma_exam_create_examiner_effect = {{
 	}}
 	scope:new_examiner = {{
 		add_to_activity = scope:activity
-		oumma_exam_add_examiner_effect = yes
+		if = {{
+			limit = {{ involved_activity ?= scope:activity }}
+			oumma_exam_add_examiner_effect = yes
+		}}
+		else = {{ silent_disappearance_effect = yes }}
 	}}
 }}
 

@@ -25,11 +25,11 @@ put, ev, ind, op_ = g.put, g.ev, g.ind, g.op_
 LAWS = (
     ("oumma_mazalim_law", "scholars", "army",
      "clergy_opinion = 10\ncharacter_capital_popular_opinion_add = 10\nprosperity_growth_factor = 0.05\nmonthly_income_mult = -0.05\nmen_at_arms_recruitment_cost = 0.15",
-     100, "if = {\n\tlimit = { OR = { has_trait = just has_trait = compassionate has_trait = zealous } }\n\tadd = 75\n}",
+     100, "if = {\n\tlimit = { OR = { has_trait = just has_trait = compassionate has_trait = zealous } }\n\tadd = 75\n}\nif = {\n\tlimit = {\n\t\thas_legitimacy = yes\n\t\tlegitimacy_level <= 1\n\t}\n\tadd = 40\n}",
      ("Justice des mazalim", "Justice of the Mazalim"), ("Le souverain entend lui-même les plaintes contre ses officiers", "The ruler personally hears complaints against the officers")),
     ("oumma_ghazw_law", "army", "governors",
      "men_at_arms_maintenance = -0.15\nmen_at_arms_recruitment_cost = -0.15\nmonthly_prestige_gain_mult = 0.1\nprosperity_growth_factor = -0.1\nmonthly_income_mult = -0.05",
-     60, "if = {\n\tlimit = { ai_has_warlike_personality = yes }\n\tadd = 100\n}\nif = {\n\tlimit = { is_at_war = yes }\n\tadd = 50\n}",
+     30, "if = {\n\tlimit = { ai_has_warlike_personality = yes }\n\tadd = 50\n}\nif = {\n\tlimit = { is_at_war = yes }\n\tadd = 40\n}",
      ("Guerre aux frontières", "War on the Frontiers"), ("L'or et les hommes vont aux ribats", "Gold and men go to the ribats")),
     ("oumma_tafwid_law", "governors", "scholars",
      "vassal_opinion = 10\nvassal_limit = 10\nvassal_tax_contribution_mult = -0.15\nvassal_levy_contribution_mult = -0.1",
@@ -41,7 +41,7 @@ LAWS = (
      ("Rigueur du kharaj", "Rigour of the Kharaj"), ("Chaque champ est mesuré, chaque dette réclamée", "Every field is measured, every debt claimed")),
     ("oumma_barid_law", "none", "army",
      "enemy_hostile_scheme_success_chance_add = -20\nmonthly_control_change_when_below_baseline_add = 0.2\nmonthly_dread = 0.25\nvassal_opinion = -5\nmonthly_income_mult = -0.05",
-     30, "if = {\n\tlimit = { has_trait = paranoid }\n\tadd = 150\n}",
+     30, "if = {\n\tlimit = { has_trait = paranoid }\n\tadd = 150\n}\nif = {\n\tlimit = { intrigue >= high_skill_rating }\n\tadd = 80\n}",
      ("Regards du barid", "Eyes of the Barid"), ("Les relais de poste rapportent tout au souverain", "The post stations report everything to the ruler")),
 )
 KEYS = [k[0] for k in LAWS]
@@ -244,9 +244,10 @@ oumma_grant_iqta_effect = {
 # scope = titre de comté
 oumma_end_iqta_effect = {
 	var:oumma_iqta_holder ?= {
-		remove_variable = oumma_iqta_county
+		# Un mort n'a plus de variables
 		if = {
 			limit = { is_alive = yes }
+			remove_variable = oumma_iqta_county
 			remove_character_modifier = oumma_iqta_soldier_modifier
 		}
 	}

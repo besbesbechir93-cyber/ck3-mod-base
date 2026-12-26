@@ -26,8 +26,14 @@ oumma_v06_exam_base_candidate_trigger = {
 # scope = activité
 oumma_exam_is_grand_trigger = {
 	OR = {
-		has_activity_option = { category = oumma_majlis_scale option = oumma_majlis_grand }
-		has_activity_option = { category = oumma_furusiyya_scale option = oumma_furusiyya_grand }
+		AND = {
+			has_activity_type = activity_oumma_majlis
+			has_activity_option = { category = oumma_majlis_scale option = oumma_majlis_grand }
+		}
+		AND = {
+			has_activity_type = activity_oumma_furusiyya
+			has_activity_option = { category = oumma_furusiyya_scale option = oumma_furusiyya_grand }
+		}
 	}
 }
 oumma_exam_is_severe_trigger = {

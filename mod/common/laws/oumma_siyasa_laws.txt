@@ -42,6 +42,13 @@ oumma_mazalim_law = {
 			limit = { OR = { has_trait = just has_trait = compassionate has_trait = zealous } }
 			add = 75
 		}
+		if = {
+			limit = {
+				has_legitimacy = yes
+				legitimacy_level <= 1
+			}
+			add = 40
+		}
 	}
 }
 
@@ -78,14 +85,14 @@ oumma_ghazw_law = {
 	pass_cost = { prestige = @siyasa_cost }
 
 	ai_will_do = {
-		value = 60
+		value = 30
 		if = {
 			limit = { ai_has_warlike_personality = yes }
-			add = 100
+			add = 50
 		}
 		if = {
 			limit = { is_at_war = yes }
-			add = 50
+			add = 40
 		}
 	}
 }
@@ -216,6 +223,10 @@ oumma_barid_law = {
 		if = {
 			limit = { has_trait = paranoid }
 			add = 150
+		}
+		if = {
+			limit = { intrigue >= high_skill_rating }
+			add = 80
 		}
 	}
 }

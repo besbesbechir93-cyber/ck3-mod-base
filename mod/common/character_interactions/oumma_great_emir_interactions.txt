@@ -22,13 +22,21 @@ oumma_appoint_great_emir_interaction = {
 	}
 
 	is_valid_showing_failures_only = {
-		scope:actor = { has_active_diarchy = no }
+		scope:actor = {
+			custom_tooltip = {
+				text = oumma_appoint_great_emir_free_tt
+				OR = {
+					has_active_diarchy = no
+					has_diarchy_type = vizierate
+				}
+			}
+		}
 		scope:recipient = {
 			custom_tooltip = {
 				text = oumma_great_emir_candidate_tt
 				oumma_great_emir_candidate_trigger = yes
 			}
-			is_diarch_valid_trigger = yes
+			oumma_great_emir_can_serve_trigger = yes
 		}
 	}
 
@@ -142,7 +150,7 @@ oumma_demand_great_emirate_interaction = {
 				text = oumma_great_emir_candidate_tt
 				oumma_great_emir_candidate_trigger = yes
 			}
-			is_diarch_valid_trigger = yes
+			oumma_great_emir_can_serve_trigger = yes
 			custom_tooltip = {
 				text = oumma_demand_great_emirate_strength_tt
 				max_military_strength >= scope:recipient.oumma_great_emir_half_strength
@@ -282,7 +290,7 @@ oumma_demand_great_emirate_interaction = {
 	}
 
 	ai_will_do = {
-		base = -25
+		base = 0
 		ai_value_modifier = {
 			who = scope:actor
 			ai_boldness = 0.5

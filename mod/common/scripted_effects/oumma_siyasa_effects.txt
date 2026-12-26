@@ -136,9 +136,10 @@ oumma_grant_iqta_effect = {
 # scope = titre de comté
 oumma_end_iqta_effect = {
 	var:oumma_iqta_holder ?= {
-		remove_variable = oumma_iqta_county
+		# Un mort n'a plus de variables
 		if = {
 			limit = { is_alive = yes }
+			remove_variable = oumma_iqta_county
 			remove_character_modifier = oumma_iqta_soldier_modifier
 		}
 	}

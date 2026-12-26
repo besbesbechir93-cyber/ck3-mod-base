@@ -24,6 +24,13 @@ oumma_great_emir_caliph_trigger = {
 	oumma_is_caliph_trigger = yes
 }
 
+# is_diarch_valid_trigger refuse tout émir au-dessus du baron quand le calife a un vizir :
+# mêmes conditions, sans cette règle, puisque le grand émir remplace le vizir.
+oumma_great_emir_can_serve_trigger = {
+	regency_for_personal_reasons_trigger = no
+	diarch_matches_liege_faith_gender_preference_trigger = yes
+}
+
 oumma_has_great_emir_trigger = {
 	has_active_diarchy = yes
 	has_diarchy_type = oumma_great_emirate
