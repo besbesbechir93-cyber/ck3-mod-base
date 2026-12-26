@@ -216,6 +216,12 @@ oumma_great_emir_half_strength = {
 	divide = 2
 }
 
+# Seuil pour réclamer la charge
+oumma_great_emir_third_strength = {
+	value = max_military_strength
+	divide = 3
+}
+
 # scope = candidat. Qui succède au grand émir : l'épée d'abord, puis la maison.
 oumma_great_emir_candidate_score_value = {
 	value = 0
@@ -550,7 +556,7 @@ oumma_demand_great_emirate_interaction = {
 			oumma_great_emir_can_serve_trigger = yes
 			custom_tooltip = {
 				text = oumma_demand_great_emirate_strength_tt
-				max_military_strength >= scope:recipient.oumma_great_emir_half_strength
+				max_military_strength >= scope:recipient.oumma_great_emir_third_strength
 			}
 		}
 		scope:recipient = {
@@ -934,7 +940,7 @@ oumma_replace_caliph_interaction = {
         ("oumma_demand_great_emirate_interaction_desc", "Exiger que le calife vous confie ses armées et partage son pouvoir. S'il refuse, vous pourrez marcher sur sa capitale.",
          "Demand that the caliph entrust you with the armies and share power. If they refuse, you may march on the capital."),
         ("oumma_demand_great_emirate_notification", "[actor.GetTitledFirstName|U] exige de devenir votre grand émir", "[actor.GetTitledFirstName|U] demands to become your Great Emir"),
-        ("oumma_demand_great_emirate_strength_tt", "Avoir une armée qui vaut au moins la moitié de celle du calife", "Have an army at least half as strong as the caliph's"),
+        ("oumma_demand_great_emirate_strength_tt", "Avoir une armée qui vaut au moins le tiers de celle du calife", "Have an army at least a third as strong as the caliph's"),
         ("oumma_demand_great_emirate_weak_tt", "Le calife est affaibli : peu légitime, en guerre, endetté, mineur, ou moins fort que vous", "The caliph is weakened: low legitimacy, at war, in debt, a child, or weaker than you"),
         ("oumma_demand_great_emirate_rival_tt", "Être plus fort que le grand émir en place", "Be stronger than the current Great Emir"),
         ("oumma_demand_great_emirate_success", "Le calife vous nomme grand émir", "The caliph names you Great Emir"),
@@ -1146,7 +1152,7 @@ def events():
        ("root", "anger"), [
            (("En selle. Nous dormirons au palais.", "To horse. We will sleep in the palace."),
             "start_war = {\n\tcasus_belli = oumma_great_emirate_war\n\ttarget = scope:caliph\n}\nstress_and_fulfillment_impact = { loyal = major_stress_impact_gain }\n",
-            30, "ai_value_modifier = { ai_boldness = 0.5 }\nmodifier = { add = 60 max_military_strength > scope:caliph.max_military_strength }\nmodifier = { factor = 0 max_military_strength < scope:caliph.oumma_great_emir_half_strength }"),
+            30, "ai_value_modifier = { ai_boldness = 0.5 }\nmodifier = { add = 60 max_military_strength > scope:caliph.max_military_strength }\nmodifier = { factor = 0 max_military_strength < scope:caliph.oumma_great_emir_third_strength }"),
            (("Le temps joue pour moi.", "Time is on my side."),
             "add_prestige = minor_prestige_loss\nadd_stress = minor_stress_gain\n", 60),
            (("J'ai parlé trop vite. Qu'on porte mes excuses.", "I spoke too soon. Carry my apologies."),
@@ -1341,6 +1347,44 @@ oumma_great_emirate_start = {
 			debug_log_scopes = yes
 		}
 		oumma_great_emirate_next_pulse_effect = yes
+	}
+}
+
+# Trace des essais seulement : pourquoi un calife n'a pas de grand émir.
+yearly_playable_pulse = { on_actions = { oumma_great_emirate_trace } }
+
+oumma_great_emirate_trace = {
+	trigger = {
+		oumma_test_log_on_trigger = yes
+		oumma_great_emir_caliph_trigger = yes
+		NOT = { oumma_has_great_emir_trigger = yes }
+	}
+	effect = {
+		if = {
+			limit = {
+				any_vassal = {
+					oumma_great_emir_candidate_trigger = yes
+					oumma_great_emir_can_serve_trigger = yes
+					max_military_strength >= root.oumma_great_emir_third_strength
+				}
+			}
+			random_vassal = {
+				limit = {
+					oumma_great_emir_candidate_trigger = yes
+					oumma_great_emir_can_serve_trigger = yes
+					max_military_strength >= root.oumma_great_emir_third_strength
+				}
+				save_scope_as = trace_emir
+			}
+			if = {
+				limit = { oumma_great_emir_weak_caliph_trigger = { EMIR = scope:trace_emir } }
+				error_log = "OUMMA|v=0.11.0|event=great_emirate_absent|reason=nobody_asked"
+			}
+			else = { error_log = "OUMMA|v=0.11.0|event=great_emirate_absent|reason=caliph_not_weak" }
+		}
+		else = { error_log = "OUMMA|v=0.11.0|event=great_emirate_absent|reason=no_strong_emir" }
+		oumma_log_date_effect = yes
+		debug_log_scopes = yes
 	}
 }
 

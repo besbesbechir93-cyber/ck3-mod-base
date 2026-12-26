@@ -31,6 +31,44 @@ oumma_great_emirate_start = {
 	}
 }
 
+# Trace des essais seulement : pourquoi un calife n'a pas de grand émir.
+yearly_playable_pulse = { on_actions = { oumma_great_emirate_trace } }
+
+oumma_great_emirate_trace = {
+	trigger = {
+		oumma_test_log_on_trigger = yes
+		oumma_great_emir_caliph_trigger = yes
+		NOT = { oumma_has_great_emir_trigger = yes }
+	}
+	effect = {
+		if = {
+			limit = {
+				any_vassal = {
+					oumma_great_emir_candidate_trigger = yes
+					oumma_great_emir_can_serve_trigger = yes
+					max_military_strength >= root.oumma_great_emir_third_strength
+				}
+			}
+			random_vassal = {
+				limit = {
+					oumma_great_emir_candidate_trigger = yes
+					oumma_great_emir_can_serve_trigger = yes
+					max_military_strength >= root.oumma_great_emir_third_strength
+				}
+				save_scope_as = trace_emir
+			}
+			if = {
+				limit = { oumma_great_emir_weak_caliph_trigger = { EMIR = scope:trace_emir } }
+				error_log = "OUMMA|v=0.11.0|event=great_emirate_absent|reason=nobody_asked"
+			}
+			else = { error_log = "OUMMA|v=0.11.0|event=great_emirate_absent|reason=caliph_not_weak" }
+		}
+		else = { error_log = "OUMMA|v=0.11.0|event=great_emirate_absent|reason=no_strong_emir" }
+		oumma_log_date_effect = yes
+		debug_log_scopes = yes
+	}
+}
+
 # Se relance de lui-même tant que le grand émirat dure, comme cycle_vizierate_politicking_events_on_action.
 oumma_great_emirate_pulse = {
 	trigger = {
