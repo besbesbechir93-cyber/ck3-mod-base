@@ -93,6 +93,7 @@ oumma_exam_free_seat_effect = {
 				}
 				oumma_exam_can_examine_trigger = no
 			}
+			save_scope_as = freed_guest
 			remove_from_activity = scope:activity
 		}
 	}
@@ -128,30 +129,42 @@ oumma_exam_create_entrant_effect = {
 }
 
 oumma_exam_create_examiner_effect = {
+	clear_saved_scope = freed_guest
 	oumma_exam_free_seat_effect = yes
-	scope:activity.activity_location = { save_temporary_scope_as = exam_location }
+	# Un maître n'arrive que si une place s'est libérée, ou s'il n'y en a aucun.
 	if = {
-		limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
-		create_character = {
-			template = oumma_exam_master_of_law_template
-			location = scope:exam_location
-			save_scope_as = new_examiner
+		limit = {
+			OR = {
+				exists = scope:freed_guest
+				scope:activity = {
+					NOT = { any_guest_subset = { name = imperial_examiners } }
+				}
+			}
 		}
-	}
-	else = {
-		create_character = {
-			template = oumma_exam_master_of_arms_template
-			location = scope:exam_location
-			save_scope_as = new_examiner
-		}
-	}
-	scope:new_examiner = {
-		add_to_activity = scope:activity
+		scope:activity.activity_location = { save_temporary_scope_as = exam_location }
 		if = {
-			limit = { involved_activity ?= scope:activity }
-			oumma_exam_add_examiner_effect = yes
+			limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			create_character = {
+				template = oumma_exam_master_of_law_template
+				location = scope:exam_location
+				save_scope_as = new_examiner
+			}
 		}
-		else = { silent_disappearance_effect = yes }
+		else = {
+			create_character = {
+				template = oumma_exam_master_of_arms_template
+				location = scope:exam_location
+				save_scope_as = new_examiner
+			}
+		}
+		scope:new_examiner = {
+			add_to_activity = scope:activity
+			if = {
+				limit = { involved_activity ?= scope:activity }
+				oumma_exam_add_examiner_effect = yes
+			}
+			else = { silent_disappearance_effect = yes }
+		}
 	}
 }
 

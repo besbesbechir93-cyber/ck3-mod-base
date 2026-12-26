@@ -524,7 +524,7 @@ progress_towards_rival_effect = {
                     "[examiner.GetFirstName] walks around my horse, checks the girth, the bow, the edge. Then comes the question: from which master do I hold my art, and from whom did that master hold it?")},
           ("root", "personality_honorable"), [
               (("Mon maître est [exam_master.GetShortUIName], et je connais toute la chaîne.", "My master is [exam_master.GetShortUIName], and I know the whole chain."),
-               ADV + "scope:exam_master = { add_prestige = minor_prestige_gain }\n", 200, "", "exists = scope:exam_master"),
+               ADV + "if = {\n\tlimit = { scope:exam_master = { is_alive = yes } }\n\tscope:exam_master = { add_prestige = minor_prestige_gain }\n}\n", 200, "", "exists = scope:exam_master"),
               (("Je dirai la vérité : mon maître n'était pas célèbre.", "I will tell the truth: my master was not famous."),
                "add_piety = minor_piety_gain\nscope:examiner = { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }\nstress_and_fulfillment_impact = { honest = minor_stress_impact_loss }\n",
                60, "ai_value_modifier = { ai_honor = 0.5 }", "NOT = { exists = scope:exam_master }"),

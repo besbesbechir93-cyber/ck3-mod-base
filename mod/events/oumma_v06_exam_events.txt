@@ -627,7 +627,10 @@ oumma_exam.0021 = {
 		}
 		imperial_examination_adjust_advantage_variable_effect = yes
 		custom_tooltip = imperial_examination.advantage.tt
-		scope:exam_master = { add_prestige = minor_prestige_gain }
+		if = {
+			limit = { scope:exam_master = { is_alive = yes } }
+			scope:exam_master = { add_prestige = minor_prestige_gain }
+		}
 		ai_chance = {
 			base = 200
 		}

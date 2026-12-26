@@ -354,6 +354,8 @@ oumma_install_great_emir_effect = {
 			limit = { has_active_diarchy = yes }
 			end_diarchy = yes
 		}
+		# Désigné avant le début, comme Alp Arslan dans game_start.txt : le partage ne commence jamais sans second.
+		designate_diarch = $EMIR$
 		try_start_diarchy = oumma_great_emirate
 		set_diarch = $EMIR$
 		set_diarchy_swing = $SWING$
@@ -1329,7 +1331,7 @@ oumma_great_emirate_end = {
 		remove_variable = oumma_great_emirate_active
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
-			error_log = "OUMMA|v=0.11.0|event=great_emirate_end"
+			error_log = "OUMMA|v=0.11.0|event=great_emirate_end|who=[THIS.Char.GetLogName]"
 			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
@@ -1340,9 +1342,15 @@ oumma_great_emirate_start = {
 	trigger = { oumma_has_great_emir_trigger = yes }
 	effect = {
 		set_variable = oumma_great_emirate_active
+		diarch = {
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.11.0|event=great_emirate_emir|who=[THIS.Char.GetLogName]"
+			}
+		}
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
-			error_log = "OUMMA|v=0.11.0|event=great_emirate_start"
+			error_log = "OUMMA|v=0.11.0|event=great_emirate_start|who=[THIS.Char.GetLogName]"
 			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
