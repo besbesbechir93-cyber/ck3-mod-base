@@ -23,7 +23,6 @@ GENERATORS = [
     "tools/gen/gen_tests.py",
     "tools/gen/v06/gen_struggle_bridge.py",
     "tools/gen/v06/gen_v06_a.py",
-    "tools/gen/v06/gen_v06_b.py",
     "tools/gen/v06/gen_v06_c.py",
     "tools/gen/v06/gen_v06_d.py",
     "tools/gen/v07/gen_v07.py",
@@ -38,6 +37,7 @@ GENERATORS = [
     "tools/gen/v09/gen_politics_view.py",
     "tools/gen/v10/gen_cycle_window.py",
     "tools/gen/v10/gen_locality_holding.py",
+    "tools/gen/v11/gen_exams.py",
     "tools/gen/l05/gen_l05.py",
     "tools/gen/l06/gen_l06_observer.py",
 ]

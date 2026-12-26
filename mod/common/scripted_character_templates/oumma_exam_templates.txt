@@ -1,0 +1,82 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
+# D'après tgp_learning_exam_entrant_template et tgp_examiner_learning_template.
+
+oumma_exam_poor_student_template = {
+	age = { 16 27 }
+	dynasty = none
+	random_traits_list = {
+		count = 1
+		education_learning_2 = {}
+		education_learning_3 = {}
+	}
+	learning = {
+		min_template_average_skill
+		max_template_average_skill
+	}
+	random_traits = yes
+	faith = scope:host.faith
+	rite = scope:host.rite
+	culture = scope:host.culture
+	gender_female_chance = 0
+}
+
+oumma_exam_young_rider_template = {
+	age = { 16 27 }
+	dynasty = none
+	random_traits_list = {
+		count = 1
+		education_martial_2 = {}
+		education_martial_3 = {}
+	}
+	martial = {
+		min_template_average_skill
+		max_template_average_skill
+	}
+	random_traits = yes
+	faith = scope:host.faith
+	rite = scope:host.rite
+	culture = scope:host.culture
+	gender_female_chance = 0
+	prowess = { 8 14 }
+}
+
+oumma_exam_master_of_law_template = {
+	age = { 38 60 }
+	dynasty = none
+	random_traits_list = {
+		count = 1
+		education_learning_3 = {}
+		education_learning_4 = {}
+	}
+	learning = {
+		min_template_decent_skill
+		max_template_high_skill
+	}
+	random_traits = yes
+	faith = scope:host.faith
+	rite = scope:host.rite
+	culture = scope:host.culture
+	gender_female_chance = 0
+	after_creation = { add_trait = oumma_faqih }
+}
+
+oumma_exam_master_of_arms_template = {
+	age = { 35 55 }
+	dynasty = none
+	random_traits_list = {
+		count = 1
+		education_martial_3 = {}
+		education_martial_4 = {}
+	}
+	martial = {
+		min_template_decent_skill
+		max_template_high_skill
+	}
+	random_traits = yes
+	faith = scope:host.faith
+	rite = scope:host.rite
+	culture = scope:host.culture
+	gender_female_chance = 0
+	after_creation = { add_trait = oumma_muallim }
+}
+

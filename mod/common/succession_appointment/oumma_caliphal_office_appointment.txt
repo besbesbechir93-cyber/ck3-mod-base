@@ -9,6 +9,7 @@
 		if = {
 			limit = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:title } }
 			add = 10000
+			add = oumma_caliphal_rank_fit_score
 			if = {
 				limit = { scope:title.var:oumma_caliphal_office_career = flag:justice }
 				add = oumma_caliphal_justice_candidate_score

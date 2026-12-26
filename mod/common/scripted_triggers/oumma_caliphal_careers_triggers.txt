@@ -299,3 +299,40 @@ oumma_caliphal_mission_target_trigger = {
 		oumma_caliphal_mission_civil_target_trigger = { OFFICER = $OFFICER$ }
 	}
 }
+
+# Character scope, scope:title = the office: a diploma of the step the seat calls for.
+oumma_office_wants_military_diploma_trigger = {
+	OR = {
+		scope:title.var:oumma_caliphal_office_career = flag:amir
+		scope:title.var:oumma_caliphal_office_career = flag:command
+	}
+	OR = {
+		has_trait = $EMPIRE$
+		AND = {
+			has_trait = $KINGDOM$
+			scope:title.var:oumma_caliphal_territory = { tier <= tier_kingdom }
+		}
+		AND = {
+			has_trait = $DUCHY$
+			scope:title.var:oumma_caliphal_territory = { tier <= tier_duchy }
+		}
+	}
+}
+
+oumma_office_wants_learned_diploma_trigger = {
+	OR = {
+		scope:title.var:oumma_caliphal_office_career = flag:justice
+		scope:title.var:oumma_caliphal_office_career = flag:worship
+	}
+	OR = {
+		has_trait = $EMPIRE$
+		AND = {
+			has_trait = $KINGDOM$
+			scope:title.var:oumma_caliphal_territory = { tier <= tier_kingdom }
+		}
+		AND = {
+			has_trait = $DUCHY$
+			scope:title.var:oumma_caliphal_territory = { tier <= tier_duchy }
+		}
+	}
+}

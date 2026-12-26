@@ -36,6 +36,10 @@ oumma_caliphal_career_score = {
 oumma_caliphal_command_candidate_score = {
 	value = martial
 	if = {
+		limit = { has_trait = oumma_ustadh }
+		add = 12
+	}
+	else_if = {
 		limit = { has_trait = oumma_muallim }
 		add = 8
 	}
@@ -97,4 +101,52 @@ oumma_caliphal_mission_control_work = {
 		divide = 5
 	}
 	round = yes
+}
+
+# Character scope, scope:title = the office. A candidate of the rank the seat calls for
+# goes first: vanilla expected merit (merit_level_expected_*_value) and the diploma of
+# the same step. Only ever a bonus, so that nobody loses the right to be considered.
+oumma_caliphal_rank_fit_score = {
+	value = 0
+	if = {
+		limit = { scope:title = { exists = var:oumma_caliphal_territory } }
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						scope:title.var:oumma_caliphal_territory = { tier = tier_hegemony }
+						merit_level >= merit_level_expected_hegemony_value
+					}
+					AND = {
+						scope:title.var:oumma_caliphal_territory = { tier = tier_empire }
+						merit_level >= merit_level_expected_empire_value
+					}
+					AND = {
+						scope:title.var:oumma_caliphal_territory = { tier = tier_kingdom }
+						merit_level >= merit_level_expected_kingdom_value
+					}
+					AND = {
+						scope:title.var:oumma_caliphal_territory = { tier = tier_duchy }
+						merit_level >= merit_level_expected_duchy_value
+					}
+				}
+			}
+			add = {
+				value = 15
+				desc = oumma_rank_fit_merit_desc
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					oumma_office_wants_military_diploma_trigger = { DUCHY = oumma_faris KINGDOM = oumma_muallim EMPIRE = oumma_ustadh }
+					oumma_office_wants_learned_diploma_trigger = { DUCHY = oumma_talib KINGDOM = oumma_faqih EMPIRE = oumma_mujtahid }
+				}
+			}
+			add = {
+				value = 10
+				desc = oumma_rank_fit_diploma_desc
+			}
+		}
+	}
 }

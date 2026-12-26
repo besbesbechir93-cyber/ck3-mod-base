@@ -1,400 +1,3771 @@
-﻿namespace = oumma_exam
-
-# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_b.py : ne pas modifier à la main.
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
+namespace = oumma_exam
 
 oumma_exam.0001 = {
-	type = character_event
-	title = oumma_exam.0001.t
-	desc = oumma_exam.0001.desc
-	theme = learning
-	left_portrait = { character = root animation = personality_rational }
-	right_portrait = { character = scope:oumma_exam_star animation = happiness }
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0001.t.ilm
+			}
+			desc = oumma_exam.0001.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0001.desc.ilm
+			}
+			desc = oumma_exam.0001.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			animation = holding_scrolls
+		}
+		animation = inspect_weapon
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = personality_rational
+	}
 	immediate = {
-		save_scope_as = oumma_exam_host
-		clear_variable_list = oumma_exam_cands
-		set_variable = { name = oumma_exam_bonus value = 0 }
-		# 0.8.0 : dans l'activité, l'hôte qui examine lui-même donne 1 point de plus par épreuve
-		if = {
-			limit = { has_activity_intent = oumma_examiner_intent }
-			set_variable = { name = oumma_exam_bonus value = 1 }
-		}
-		# 0.8.0 : les candidats sont les invités de l'activité qui ont choisi « Passer l'examen »
-		# (5 candidats, 10 au grand majlis ou à la grande furusiyya)
-		if = {
-			limit = { exists = scope:activity has_variable = oumma_exam_grand }
-			scope:activity = { ordered_attending_character = { limit = { oumma_v06_ilm_candidate_trigger = yes has_activity_intent = oumma_exam_candidate_intent } order_by = learning max = 10 check_range_bounds = no root = { add_to_variable_list = { name = oumma_exam_cands target = prev } } set_variable = { name = oumma_exam_score value = 0 } } }
-		}
-		else_if = {
-			limit = { exists = scope:activity }
-			scope:activity = { ordered_attending_character = { limit = { oumma_v06_ilm_candidate_trigger = yes has_activity_intent = oumma_exam_candidate_intent } order_by = learning max = 5 check_range_bounds = no root = { add_to_variable_list = { name = oumma_exam_cands target = prev } } set_variable = { name = oumma_exam_score value = 0 } } }
-		}
-		# Sans candidat invité : les meilleurs courtisans, comme avant
-		if = {
-			limit = { NOT = { has_variable_list = oumma_exam_cands } has_variable = oumma_exam_grand }
-			ordered_courtier = { limit = { oumma_v06_ilm_candidate_trigger = yes } order_by = learning max = 10 check_range_bounds = no root = { add_to_variable_list = { name = oumma_exam_cands target = prev } } set_variable = { name = oumma_exam_score value = 0 } }
-		}
-		else_if = {
-			limit = { NOT = { has_variable_list = oumma_exam_cands } }
-			ordered_courtier = { limit = { oumma_v06_ilm_candidate_trigger = yes } order_by = learning max = 5 check_range_bounds = no root = { add_to_variable_list = { name = oumma_exam_cands target = prev } } set_variable = { name = oumma_exam_score value = 0 } }
-		}
-		ordered_in_list = {
-			variable = oumma_exam_cands
-			order_by = learning
-			save_scope_as = oumma_exam_star
-		}
+		oumma_exam_fetch_examiner_effect = yes
 	}
 	option = {
 		name = oumma_exam.0001.a
-		trigger_event = { id = oumma_exam.0002 days = 3 }
-		ai_chance = { base = 50 }
+		add_piety = minor_piety_gain
+		add_character_flag = exam_perform_intent
+		ai_chance = {
+			base = 100
+			ai_value_modifier = { ai_honor = 1 }
+		}
 	}
 	option = {
 		name = oumma_exam.0001.b
-		trigger = { gold >= 100 }
-		remove_short_term_gold = 100
-		set_variable = { name = oumma_exam_bonus value = 2 }
-		trigger_event = { id = oumma_exam.0002 days = 3 }
-		ai_chance = { base = 25 }
+		custom_tooltip = oumma_exam.0001.b.tt
+		add_character_flag = exam_cheat_intent
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_honor = -1 }
+			modifier = { factor = 0 OR = { has_trait = just has_trait = honest } }
+		}
+	}
+	option = {
+		name = oumma_exam.0001.c
+		custom_tooltip = oumma_exam.0001.c.tt
+		add_character_flag = exam_perform_intent
+		add_character_flag = oumma_exam_wager
+		stress_and_fulfillment_impact = {
+			shy = medium_stress_impact_gain
+			humble = minor_stress_impact_gain
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
 	}
 }
 
 oumma_exam.0002 = {
-	type = character_event
-	title = oumma_exam.0002.t
-	desc = oumma_exam.0002.desc
-	theme = learning
-	left_portrait = { character = root animation = personality_rational }
-	right_portrait = { character = scope:oumma_exam_star animation = thinking }
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0002.t.ilm
+			}
+			desc = oumma_exam.0002.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0002.desc.ilm
+			}
+			desc = oumma_exam.0002.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = acknowledging
+	}
 	immediate = {
-		oumma_v06_exam_test_effect = { N = 1 SKILL = learning SKILL2 = learning EXTRA = oumma_v06_exam_hafiz_bonus }
+		oumma_exam_fetch_examiner_effect = yes
 	}
 	option = {
 		name = oumma_exam.0002.a
-		trigger_event = { id = oumma_exam.0003 days = 2 }
-		ai_chance = { base = 50 }
+		add_legitimacy = miniscule_legitimacy_gain
+		scope:activity = {
+			every_guest_subset = {
+				name = imperial_examiners
+				custom = oumma_exam_every_examiner
+				add_opinion = { target = root modifier = respect_opinion opinion = 15 }
+			}
+		}
+		stress_and_fulfillment_impact = { arbitrary = minor_stress_impact_gain }
+		ai_chance = {
+			base = 100
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
 	}
 	option = {
 		name = oumma_exam.0002.b
-		trigger = { piety >= 25 }
-		add_piety = -25
-		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
-		custom_tooltip = oumma_exam.0002.b.tt
-		trigger_event = { id = oumma_exam.0003 days = 2 }
-		ai_chance = { base = 15 }
+		remove_short_term_gold = minor_gold_value
+		add_piety = minor_piety_gain
+		scope:activity = {
+			every_guest_subset = {
+				name = entrants
+				limit = { this != root }
+				custom = oumma_exam_every_entrant
+				add_opinion = { target = root modifier = grateful_opinion opinion = 15 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+			generous = medium_stress_impact_loss
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_compassion = 0.5 ai_greed = -0.5 }
+			modifier = { factor = 0 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0002.c
+		add_prestige = minor_prestige_gain
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_vengefulness = 0.5 }
+		}
 	}
 }
 
 oumma_exam.0003 = {
-	type = character_event
+	type = activity_event
 	title = oumma_exam.0003.t
-	desc = oumma_exam.0003.desc
-	theme = learning
-	left_portrait = { character = root animation = personality_rational }
-	right_portrait = { character = scope:oumma_exam_star animation = thinking }
-	immediate = {
-		oumma_v06_exam_test_effect = { N = 2 SKILL = learning SKILL2 = diplomacy EXTRA = oumma_v06_exam_law_malus }
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0003.desc.ilm
+			}
+			desc = oumma_exam.0003.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = happy_teacher
+	}
+	right_portrait = {
+		character = scope:host
+		animation = personality_honorable
 	}
 	option = {
 		name = oumma_exam.0003.a
-		trigger_event = { id = oumma_exam.0004 days = 2 }
-		ai_chance = { base = 50 }
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 100
+			ai_value_modifier = { ai_honor = 1 }
+		}
 	}
 	option = {
 		name = oumma_exam.0003.b
-		trigger = { piety >= 25 }
-		add_piety = -25
-		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
 		custom_tooltip = oumma_exam.0003.b.tt
-		trigger_event = { id = oumma_exam.0004 days = 2 }
-		ai_chance = { base = 15 }
+		add_character_flag = oumma_exam_for_sale
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+			honest = minor_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_greed = 1 ai_honor = -1 }
+		}
 	}
 }
 
 oumma_exam.0004 = {
-	type = character_event
+	type = activity_event
 	title = oumma_exam.0004.t
-	desc = oumma_exam.0004.desc
-	theme = learning
-	left_portrait = { character = root animation = personality_rational }
-	right_portrait = { character = scope:oumma_exam_star animation = thinking }
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0004.desc.ilm
+			}
+			desc = oumma_exam.0004.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:relative
+		animation = happiness
+	}
 	immediate = {
-		oumma_v06_exam_test_effect = { N = 3 SKILL = learning SKILL2 = intrigue EXTRA = 0 }
+		oumma_exam_fetch_relative_effect = yes
 	}
 	option = {
 		name = oumma_exam.0004.a
-		trigger_event = { id = oumma_exam.0005 days = 2 }
-		ai_chance = { base = 50 }
+		trigger = {
+			exists = scope:relative
+		}
+		custom_tooltip = oumma_exam.0004.a.tt
+		scope:relative = {
+			imperial_examination_adjust_advantage_variable_effect = yes
+			add_opinion = { target = root modifier = grateful_opinion opinion = 10 }
+		}
+		ai_chance = {
+			base = 100
+		}
 	}
 	option = {
 		name = oumma_exam.0004.b
-		trigger = { piety >= 25 }
-		add_piety = -25
-		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
-		custom_tooltip = oumma_exam.0004.b.tt
-		trigger_event = { id = oumma_exam.0005 days = 2 }
-		ai_chance = { base = 15 }
-	}
-	option = {
-		name = oumma_exam.0004.c
-		trigger = {
-			gold >= 100
-			any_in_list = { variable = oumma_exam_cands is_close_family_of = root }
+		add_prestige = miniscule_prestige_gain
+		ai_chance = {
+			base = 60
 		}
-		remove_short_term_gold = 100
-		random_in_list = {
-			variable = oumma_exam_cands
-			limit = { is_close_family_of = root }
-			set_variable = { name = oumma_exam_cheat value = yes }
-		}
-		custom_tooltip = oumma_exam.0004.c.tt
-		trigger_event = { id = oumma_exam.0005 days = 2 }
-		ai_chance = { base = 5 modifier = { add = 20 has_trait = deceitful } }
 	}
 }
 
-oumma_exam.0005 = {
-	type = character_event
-	title = oumma_exam.0005.t
-	desc = oumma_exam.0005.desc
-	theme = learning
-	left_portrait = { character = root animation = happiness }
-	right_portrait = { character = scope:oumma_exam_star animation = happiness }
-	immediate = {
-		save_scope_as = oumma_exam_host
-		ordered_in_list = {
-			variable = oumma_exam_cands
-			limit = { is_alive = yes }
-			order_by = var:oumma_exam_score
-			save_scope_as = oumma_exam_star
+oumma_exam.0010 = {
+	type = activity_event
+	title = oumma_exam.0010.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0010.desc.ilm
+			}
+			desc = oumma_exam.0010.desc.furu
 		}
-		# 0.8.2 : la mention est calculée ici, avant l'option, sinon l'infobulle lit une variable absente
-		hidden_effect = {
-			every_in_list = {
-				variable = oumma_exam_cands
-				limit = { is_alive = yes }
-				oumma_v06_exam_grade_effect = yes
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:entrant
+		triggered_animation = {
+			trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			animation = reading
+		}
+		animation = bow_idle
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		this = scope:host
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes is_lowborn = yes } }
+	}
+	immediate = {
+		scope:activity = {
+			ordered_guest_subset = {
+				name = entrants
+				limit = { is_ai = yes is_lowborn = yes }
+				order_by = oumma_exam_aptitude
+				save_scope_as = entrant
 			}
 		}
 	}
 	option = {
-		name = oumma_exam.0005.a
-		every_in_list = {
-			variable = oumma_exam_cands
-			limit = { is_alive = yes }
-			save_scope_as = oumma_exam_c
-			oumma_v06_ilm_reward_effect = yes
+		name = oumma_exam.0010.a
+		remove_short_term_gold = minor_gold_value
+		scope:entrant = {
+			imperial_examination_adjust_advantage_variable_effect = yes
+			add_opinion = { target = root modifier = grateful_opinion opinion = 40 }
 		}
-		hidden_effect = { oumma_v06_exam_cleanup_effect = yes }
-		ai_chance = { base = 100 }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_compassion = 0.5 }
+			modifier = { factor = 0 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0010.b
+		trigger = {
+			scope:entrant = { is_pool_character = yes is_lowborn = yes }
+		}
+		add_courtier = scope:entrant
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_exam.0010.c
+		add_piety = miniscule_piety_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_exam.0011 = {
+	type = activity_event
+	title = oumma_exam.0011.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0011.desc.ilm
+			}
+			desc = oumma_exam.0011.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = disapproval
+	}
+	lower_right_portrait = {
+		character = scope:entrant
+		animation = beg
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		this = scope:host
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_examiner_effect = yes
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0011.a
+		scope:entrant = { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		scope:examiner = { add_opinion = { target = root modifier = annoyed_opinion opinion = -20 } }
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_loss }
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_compassion = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0011.b
+		scope:entrant = {
+			oumma_exam_expel_effect = yes
+			add_opinion = { target = root modifier = disappointed_opinion opinion = -30 }
+		}
+		scope:examiner = { add_opinion = { target = root modifier = respect_opinion opinion = 20 } }
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_exam.0011.c
+		duel = {
+			skills = { learning martial }
+			target = scope:entrant
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0011.c.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0011.c.success
+					left_icon = root
+					right_icon = scope:entrant
+					add_prestige = medium_prestige_gain
+					scope:entrant = { add_opinion = { target = root modifier = respect_opinion opinion = 20 } }
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_exam.0011.c.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0011.c.failure
+					left_icon = root
+					right_icon = scope:entrant
+					add_prestige = minor_prestige_loss
+					scope:entrant = { imperial_examination_adjust_advantage_variable_effect = yes }
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_exam.0020 = {
+	type = activity_event
+	title = oumma_exam.0020.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0020.desc.ilm
+			}
+			desc = oumma_exam.0020.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:entrant
+		triggered_animation = {
+			trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			animation = reading
+		}
+		animation = personality_bold
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0020.a
+		imperial_examination_adjust_advantage_variable_effect = yes
+		custom_tooltip = imperial_examination.advantage.tt
+		scope:entrant = { imperial_examination_adjust_advantage_variable_effect = yes }
+		progress_towards_friend_effect = {
+			CHARACTER = scope:entrant
+			REASON = friend_bonded_over_exam_jitters
+			OPINION = default_friend_opinion
+		}
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_sociability = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0020.b
+		duel = {
+			skills = { intrigue diplomacy }
+			target = scope:entrant
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0020.b.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0020.b.success
+					left_icon = root
+					right_icon = scope:entrant
+					imperial_examination_adjust_advantage_variable_effect = yes
+					scope:entrant = { add_stress = medium_stress_gain }
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_exam.0020.b.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0020.b.failure
+					left_icon = root
+					right_icon = scope:entrant
+					add_stress = minor_stress_gain
+					scope:entrant = { imperial_examination_adjust_advantage_variable_effect = yes }
+				}
+			}
+		}
+		progress_towards_rival_effect = {
+			CHARACTER = scope:entrant
+			REASON = rival_accused_cheater
+			OPINION = default_rival_opinion
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_honor = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0020.c
+		add_prestige = miniscule_prestige_gain
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+oumma_exam.0021 = {
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0021.t.ilm
+			}
+			desc = oumma_exam.0021.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0021.desc.ilm
+			}
+			desc = oumma_exam.0021.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = personality_rational
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_examiner_effect = yes
+		var:oumma_exam_master ?= { save_scope_as = exam_master }
+	}
+	option = {
+		name = oumma_exam.0021.a
+		trigger = {
+			exists = scope:exam_master
+		}
+		imperial_examination_adjust_advantage_variable_effect = yes
+		custom_tooltip = imperial_examination.advantage.tt
+		scope:exam_master = { add_prestige = minor_prestige_gain }
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0021.b
+		trigger = {
+			NOT = { exists = scope:exam_master }
+		}
+		add_piety = minor_piety_gain
+		scope:examiner = { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }
+		stress_and_fulfillment_impact = { honest = minor_stress_impact_loss }
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0021.c
+		duel = {
+			skill = intrigue
+			target = scope:examiner
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0021.c.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0021.c.success
+					left_icon = root
+					right_icon = scope:examiner
+					imperial_examination_adjust_advantage_variable_effect = yes
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_exam.0021.c.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0021.c.failure
+					left_icon = root
+					right_icon = scope:examiner
+					add_prestige = medium_prestige_loss
+					scope:examiner = { add_opinion = { target = root modifier = disappointed_opinion opinion = -20 } }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = { honest = medium_stress_impact_gain }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+}
+
+oumma_exam.0022 = {
+	type = activity_event
+	title = oumma_exam.0022.t
+	desc = oumma_exam.0022.desc
+	theme = imperial_examination
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:entrant
+		animation = boredom
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0022.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_stress = minor_stress_loss
+		imperial_examination_adjust_advantage_variable_effect = yes
+		custom_tooltip = imperial_examination.advantage.tt
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0022.b
+		add_piety = minor_piety_gain
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_gain
+			zealous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_exam.0022.c
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_gain
+			gregarious = medium_stress_impact_loss
+			shy = minor_stress_impact_gain
+		}
+		progress_towards_friend_effect = {
+			CHARACTER = scope:entrant
+			REASON = friend_bonded_over_exam_jitters
+			OPINION = default_friend_opinion
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_sociability = 0.5 }
+		}
+	}
+}
+
+oumma_exam.0030 = {
+	type = activity_event
+	title = oumma_exam.0030.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0030.desc.ilm
+			}
+			desc = oumma_exam.0030.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = happy_teacher
+	}
+	right_portrait = {
+		character = scope:entrant
+		animation = beg
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = imperial_examiners }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0030.a
+		scope:entrant = {
+			imperial_examination_adjust_advantage_variable_effect = yes
+			add_opinion = { target = root modifier = grateful_opinion opinion = 30 }
+		}
+		add_piety = minor_piety_gain
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 80
+			ai_value_modifier = { ai_compassion = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0030.b
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+oumma_exam.0031 = {
+	type = activity_event
+	title = oumma_exam.0031.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0031.desc.ilm
+			}
+			desc = oumma_exam.0031.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = debating
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = debating
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = imperial_examiners }
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_examiner_effect = yes
+	}
+	option = {
+		name = oumma_exam.0031.a
+		duel = {
+			skills = { learning martial }
+			target = scope:examiner
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0031.a.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0031.a.success
+					left_icon = root
+					right_icon = scope:examiner
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_exam.0031.a.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0031.a.failure
+					left_icon = root
+					right_icon = scope:examiner
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0031.b
+		add_piety = minor_piety_gain
+		scope:examiner = { add_opinion = { target = root modifier = respect_opinion opinion = 20 } }
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+oumma_exam.0040 = {
+	type = activity_event
+	title = oumma_exam.0040.t
+	desc = oumma_exam.0040.desc
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = personality_greedy
+	}
+	lower_right_portrait = {
+		character = scope:relative
+		animation = worry
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = guests }
+		this != scope:host
+		scope:activity = { any_guest_subset = { name = entrants oumma_exam_is_mine_trigger = yes } }
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_examiner_effect = yes
+		oumma_exam_fetch_relative_effect = yes
+	}
+	option = {
+		name = oumma_exam.0040.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		scope:relative = {
+			set_variable = { name = parent_has_bribed_examiner value = scope:examiner }
+		}
+		custom_tooltip = oumma_exam.0040.a.tt
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_honor = -1 }
+			modifier = { factor = 0 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0040.b
+		add_prestige = minor_prestige_gain
+		scope:examiner = { add_opinion = { target = root modifier = annoyed_opinion opinion = -15 } }
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0040.c
+		random_list = {
+			60 = {
+				desc = oumma_exam.0040.c.success
+				add_prestige = medium_prestige_gain
+				scope:host = { add_opinion = { target = root modifier = grateful_opinion opinion = 20 } }
+				scope:examiner = { add_prestige = major_prestige_loss }
+			}
+			40 = {
+				desc = oumma_exam.0040.c.failure
+				add_prestige = medium_prestige_loss
+				scope:examiner = { add_opinion = { target = root modifier = angry_opinion opinion = -40 } }
+			}
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_vengefulness = 0.5 }
+		}
+	}
+}
+
+oumma_exam.0041 = {
+	type = activity_event
+	title = oumma_exam.0041.t
+	desc = oumma_exam.0041.desc
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:entrant
+		animation = storyteller
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = guests }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0041.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+			NOT = { has_hook = scope:entrant }
+		}
+		remove_short_term_gold = minor_gold_value
+		scope:entrant = { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		add_hook = { type = favor_hook target = scope:entrant }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0041.b
+		if = {
+			limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			add_learning_lifestyle_xp = 150
+		}
+		else = { add_martial_lifestyle_xp = 150 }
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+oumma_exam.0050 = {
+	type = activity_event
+	title = oumma_exam.0050.t
+	desc = oumma_exam.0050.desc
+	theme = imperial_examination
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		this = scope:host
+	}
+	immediate = {
+		scope:activity = {
+			random_guest_subset = {
+				name = entrants
+				limit = {
+					is_ai = yes
+					has_character_flag = exam_cheat_intent
+					NOT = { root = { has_hook = prev } }
+				}
+				save_scope_as = cheater
+			}
+		}
+	}
+	option = {
+		name = oumma_exam.0050.a
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0050.a.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0050.a.success
+					left_icon = root
+					add_prestige = medium_prestige_gain
+					if = {
+						limit = { exists = scope:cheater }
+						add_hook = { type = weak_blackmail_hook target = scope:cheater }
+					}
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_exam.0050.a.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0050.a.failure
+					left_icon = root
+					add_prestige = minor_prestige_loss
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0050.b
+		remove_short_term_gold = minor_gold_value
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0050.c
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_exam.0051 = {
+	type = activity_event
+	title = oumma_exam.0051.t
+	desc = oumma_exam.0051.desc
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = personality_greedy
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		this = scope:host
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_examiner_effect = yes
+	}
+	option = {
+		name = oumma_exam.0051.a
+		add_legitimacy = minor_legitimacy_gain
+		scope:examiner = {
+			add_opinion = { target = root modifier = hate_opinion opinion = -50 }
+			add_prestige = major_prestige_loss
+			save_temporary_scope_as = temp_character
+			scope:activity = { remove_from_guest_subset = { name = imperial_examiners target = scope:temp_character } }
+		}
+		hidden_effect = { oumma_exam_create_examiner_effect = yes }
+		stress_and_fulfillment_impact = { just = medium_stress_impact_loss }
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0051.b
+		trigger = {
+			NOT = { has_hook = scope:examiner }
+		}
+		add_hook = { type = weak_blackmail_hook target = scope:examiner }
+		add_dread = minor_dread_gain
+		stress_and_fulfillment_impact = { just = medium_stress_impact_gain }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_exam.0051.c
+		add_gold = medium_gold_value
+		add_piety = medium_piety_loss
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+			greedy = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_greed = 1 ai_honor = -1 }
+		}
+	}
+}
+
+oumma_exam.0060 = {
+	type = activity_event
+	title = oumma_exam.0060.t
+	desc = oumma_exam.0060.desc
+	theme = imperial_examination
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = personality_greedy
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		has_character_flag = exam_cheat_intent
+		NOT = { has_variable = has_bribed_examiner }
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_examiner_effect = yes
+	}
+	option = {
+		name = oumma_exam.0060.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		custom_tooltip = imperial_examination.cheat.tt
+		set_variable = { name = has_bribed_examiner value = scope:examiner }
+		pay_short_term_gold = {
+			target = scope:examiner
+			gold = medium_gold_value
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0060.b
+		add_piety = minor_piety_gain
+		remove_character_flag = exam_cheat_intent
+		add_character_flag = exam_perform_intent
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_honor = 1 }
+		}
+	}
+}
+
+oumma_exam.0061 = {
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0061.t.ilm
+			}
+			desc = oumma_exam.0061.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0061.desc.ilm
+			}
+			desc = oumma_exam.0061.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		has_character_flag = exam_cheat_intent
+		NOT = { has_variable = has_exam_taker }
+	}
+	option = {
+		name = oumma_exam.0061.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		custom_tooltip = imperial_examination.cheat.tt
+		remove_short_term_gold = minor_gold_value
+		set_variable = { name = has_exam_taker value = root }
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0 short_term_gold < minor_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0061.b
+		add_stress = miniscule_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_exam.0062 = {
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0062.t.ilm
+			}
+			desc = oumma_exam.0062.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0062.desc.ilm
+			}
+			desc = oumma_exam.0062.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = eavesdrop
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		has_character_flag = exam_cheat_intent
+		NOT = { has_variable = has_planted_answers }
+	}
+	option = {
+		name = oumma_exam.0062.a
+		duel = {
+			skill = intrigue
+			value = average_skill_rating
+			60 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0062.a.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0062.a.success
+					left_icon = root
+					custom_tooltip = imperial_examination.cheat.tt
+					set_variable = { name = has_planted_answers value = root }
+				}
+			}
+			40 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -39 }
+				desc = oumma_exam.0062.a.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0062.a.failure
+					left_icon = root
+					add_stress = medium_stress_gain
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0062.b
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_honor = 1 }
+		}
+	}
+}
+
+oumma_exam.0063 = {
+	type = activity_event
+	title = oumma_exam.0063.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0063.desc.ilm
+			}
+			desc = oumma_exam.0063.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			animation = page_flipping
+		}
+		animation = inspect_weapon
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		NOT = { has_variable = has_stayed_up_studying }
+	}
+	option = {
+		name = oumma_exam.0063.a
+		imperial_examination_adjust_advantage_variable_effect = yes
+		custom_tooltip = imperial_examination.advantage.tt
+		set_variable = has_stayed_up_studying
+		stress_and_fulfillment_impact = {
+			base = medium_stress_impact_gain
+			lazy = medium_stress_impact_gain
+			diligent = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.2 stress_level >= 2 }
+		}
+	}
+	option = {
+		name = oumma_exam.0063.b
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_exam.0064 = {
+	type = activity_event
+	title = oumma_exam.0064.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0064.desc.ilm
+			}
+			desc = oumma_exam.0064.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:entrant
+		animation = storyteller
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		NOT = { has_variable = has_studied_with_friend }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0064.a
+		imperial_examination_adjust_advantage_variable_effect = yes
+		custom_tooltip = imperial_examination.advantage.tt
+		set_variable = has_studied_with_friend
+		scope:entrant = { imperial_examination_adjust_advantage_variable_effect = yes }
+		progress_towards_friend_effect = {
+			CHARACTER = scope:entrant
+			REASON = friend_bonded_over_exam_jitters
+			OPINION = default_friend_opinion
+		}
+		ai_chance = {
+			base = 70
+			ai_value_modifier = { ai_sociability = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0064.b
+		imperial_examination_adjust_advantage_variable_effect = yes
+		custom_tooltip = imperial_examination.advantage.tt
+		set_variable = has_studied_with_friend
+		scope:entrant = { add_opinion = { target = root modifier = annoyed_opinion opinion = -20 } }
+		stress_and_fulfillment_impact = { generous = minor_stress_impact_gain }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_honor = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0064.c
+		stress_and_fulfillment_impact = {
+			shy = minor_stress_impact_loss
+			gregarious = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_exam.0065 = {
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0065.t.ilm
+			}
+			desc = oumma_exam.0065.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0065.desc.ilm
+			}
+			desc = oumma_exam.0065.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:entrant
+		animation = worry
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0065.a
+		duel = {
+			skills = { diplomacy intrigue }
+			target = scope:entrant
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0065.a.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0065.a.success
+					left_icon = root
+					right_icon = scope:entrant
+					imperial_examination_adjust_advantage_variable_effect = yes
+					scope:entrant = { oumma_exam_expel_effect = yes }
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_exam.0065.a.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0065.a.failure
+					left_icon = root
+					right_icon = scope:entrant
+					add_prestige = minor_prestige_loss
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		progress_towards_rival_effect = {
+			CHARACTER = scope:entrant
+			REASON = rival_accused_cheater
+			OPINION = default_rival_opinion
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_exam.0065.b
+		scope:entrant = {
+			add_stress = major_stress_gain
+			remove_variable ?= has_exam_advantage
+		}
+		custom_tooltip = oumma_exam.0065.b.tt
+		add_piety = minor_piety_loss
+		progress_towards_rival_effect = {
+			CHARACTER = scope:entrant
+			REASON = rival_accused_cheater
+			OPINION = default_rival_opinion
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_vengefulness = 1 }
+		}
+	}
+	option = {
+		name = oumma_exam.0065.c
+		add_piety = minor_piety_gain
+		stress_and_fulfillment_impact = {
+			base = medium_stress_impact_gain
+			calm = medium_stress_impact_loss
+			patient = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_exam.0066 = {
+	type = activity_event
+	title = oumma_exam.0066.t
+	desc = oumma_exam.0066.desc
+	theme = imperial_examination
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = prayer_muslim
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+	}
+	option = {
+		name = oumma_exam.0066.a
+		add_piety = minor_piety_gain
+		stress_and_fulfillment_impact = {
+			base = medium_stress_impact_loss
+			cynical = minor_stress_impact_gain
+		}
+		if = {
+			limit = { has_trait = zealous }
+			imperial_examination_adjust_advantage_variable_effect = yes
+		}
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_exam.0066.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0066.c
+		imperial_examination_adjust_advantage_variable_effect = yes
+		custom_tooltip = imperial_examination.advantage.tt
+		add_piety = minor_piety_loss
+		stress_and_fulfillment_impact = { zealous = medium_stress_impact_gain }
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_zeal = -0.5 }
+		}
+	}
+}
+
+oumma_exam.0067 = {
+	type = activity_event
+	title = oumma_exam.0067.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0067.desc.ilm
+			}
+			desc = oumma_exam.0067.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = happy_teacher
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_examiner_effect = yes
+	}
+	option = {
+		name = oumma_exam.0067.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		pay_short_term_gold = {
+			target = scope:examiner
+			gold = medium_gold_value
+		}
+		imperial_examination_adjust_advantage_variable_effect = yes
+		custom_tooltip = imperial_examination.advantage.tt
+		imperial_examination_adjust_advantage_variable_effect = yes
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0067.b
+		duel = {
+			skills = { learning martial }
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0067.b.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0067.b.success
+					left_icon = root
+					right_icon = scope:examiner
+					imperial_examination_adjust_advantage_variable_effect = yes
+					scope:examiner = { add_opinion = { target = root modifier = respect_opinion opinion = 20 } }
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_exam.0067.b.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0067.b.failure
+					left_icon = root
+					right_icon = scope:examiner
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_exam.0067.c
+		add_prestige = miniscule_prestige_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_exam.0070 = {
+	type = activity_event
+	title = oumma_exam.0070.t
+	desc = oumma_exam.0070.desc
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	right_portrait = {
+		character = scope:entrant
+		animation = worry
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = imperial_examiners }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes has_character_flag = exam_cheat_intent NOT = { has_variable = has_bribed_examiner } } }
+	}
+	immediate = {
+		scope:activity = {
+			random_guest_subset = {
+				name = entrants
+				limit = {
+					is_ai = yes
+					has_character_flag = exam_cheat_intent
+					NOT = { has_variable = has_bribed_examiner }
+				}
+				save_scope_as = entrant
+			}
+		}
+	}
+	option = {
+		name = oumma_exam.0070.a
+		add_gold = medium_gold_value
+		scope:entrant = { set_variable = { name = has_bribed_examiner value = root } }
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+			greedy = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			modifier = { add = 100 has_character_flag = oumma_exam_for_sale }
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+	option = {
+		name = oumma_exam.0070.b
+		add_piety = minor_piety_gain
+		scope:entrant = { add_opinion = { target = root modifier = grateful_opinion opinion = 15 } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_exam.0070.c
+		add_prestige = medium_prestige_gain
+		scope:entrant = {
+			oumma_exam_expel_effect = yes
+			add_opinion = { target = root modifier = hate_opinion opinion = -50 }
+		}
+		scope:host = { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_honor = 1 }
+		}
+	}
+}
+
+oumma_exam.0071 = {
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0071.t.ilm
+			}
+			desc = oumma_exam.0071.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0071.desc.ilm
+			}
+			desc = oumma_exam.0071.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			animation = throne_room_writer
+		}
+		animation = personality_rational
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = imperial_examiners }
+	}
+	option = {
+		name = oumma_exam.0071.a
+		add_prestige = medium_prestige_gain
+		scope:activity = {
+			every_guest_subset = {
+				name = entrants
+				custom = oumma_exam_every_entrant
+				add_stress = minor_stress_gain
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_exam.0071.b
+		add_piety = minor_piety_gain
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 70
+		}
+	}
+}
+
+oumma_exam.0080 = {
+	type = activity_event
+	title = oumma_exam.0080.t
+	desc = oumma_exam.0080.desc
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:relative
+		animation = stress
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = guests }
+		this != scope:host
+		scope:activity = { any_guest_subset = { name = entrants oumma_exam_is_mine_trigger = yes } }
+	}
+	immediate = {
+		oumma_exam_fetch_relative_effect = yes
+	}
+	option = {
+		name = oumma_exam.0080.a
+		scope:relative = {
+			add_stress = medium_stress_loss
+			add_opinion = { target = root modifier = love_opinion opinion = 20 }
+		}
+		stress_and_fulfillment_impact = { callous = minor_stress_impact_gain }
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_compassion = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0080.b
+		scope:relative = {
+			imperial_examination_adjust_advantage_variable_effect = yes
+			add_stress = medium_stress_gain
+			add_opinion = { target = root modifier = annoyed_opinion opinion = -15 }
+		}
+		custom_tooltip = oumma_exam.0080.b.tt
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_exam.0080.c
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		scope:relative = { set_variable = { name = has_planted_answers value = root } }
+		custom_tooltip = oumma_exam.0080.c.tt
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_honor = -1 }
+			modifier = { factor = 0 short_term_gold < major_gold_value }
+		}
+	}
+}
+
+oumma_exam.0081 = {
+	type = activity_event
+	title = oumma_exam.0081.t
+	desc = oumma_exam.0081.desc
+	theme = imperial_examination
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = betting
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = guests }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0081.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_piety = minor_piety_loss
+		random_list = {
+			35 = {
+				desc = oumma_exam.0081.a.success
+				modifier = { add = 25 scope:entrant = { is_in_guest_subset = { name = scoreboard } } }
+				add_gold = medium_gold_value
+			}
+			65 = { desc = oumma_exam.0081.a.failure }
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_zeal = -0.5 }
+			modifier = { factor = 0 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0081.b
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+oumma_exam.0100 = {
+	type = activity_event
+	title = oumma_exam.0100.t
+	desc = {
+		desc = oumma_exam.0100.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought >= 3 }
+				desc = oumma_exam.0100.desc_0
+			}
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought = 2 }
+				desc = oumma_exam.0100.desc_1
+			}
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = prayer_standing
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = stressed_teacher
+	}
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		scope:activity = { has_activity_type = activity_oumma_majlis }
+		NOT = { has_variable = oumma_exam_had_recitation }
+		NOT = { has_variable = been_caught_cheating }
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+	}
+	immediate = {
+		set_variable = oumma_exam_had_recitation
+		oumma_exam_fetch_examiner_effect = yes
+	}
+	option = {
+		name = oumma_exam.0100.a
+		oumma_exam_duel_recitation_plain_effect = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = oumma_exam.0100.b
+		custom_tooltip = oumma_exam.safe.tt
+		oumma_exam_duel_recitation_safe_effect = yes
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_rationality = 0.5 ai_boldness = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0100.c
+		custom_tooltip = oumma_exam.bold.tt
+		oumma_exam_duel_recitation_bold_effect = yes
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+			modifier = { add = 40 has_character_flag = oumma_exam_wager }
+		}
+	}
+	option = {
+		name = oumma_exam.0100.d
+		trigger = {
+			has_variable = has_exam_taker
+		}
+		add_internal_flag = special
+		custom_tooltip = has_exam_taker_tt
+		oumma_exam_cheat_effect = { TEST = recitation }
+		remove_variable = has_exam_taker
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0100.e
+		trigger = {
+			has_variable = has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = has_bribed_examiner_tt
+		oumma_exam_cheat_effect = { TEST = recitation }
+		remove_variable = has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0100.f
+		trigger = {
+			has_variable = has_planted_answers
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_answers_tt
+		oumma_exam_cheat_effect = { TEST = recitation }
+		remove_variable = has_planted_answers
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0100.g
+		trigger = {
+			has_variable = parent_has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_family_tt
+		oumma_exam_cheat_effect = { TEST = recitation }
+		remove_variable = parent_has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
 	}
 }
 
 oumma_exam.0101 = {
-	type = character_event
+	type = activity_event
 	title = oumma_exam.0101.t
-	desc = oumma_exam.0101.desc
-	theme = martial
-	left_portrait = { character = root animation = personality_rational }
-	right_portrait = { character = scope:oumma_exam_star animation = happiness }
+	desc = {
+		desc = oumma_exam.0101.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought >= 3 }
+				desc = oumma_exam.0101.desc_0
+			}
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought = 2 }
+				desc = oumma_exam.0101.desc_1
+			}
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = stressed_teacher
+	}
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		scope:activity = { has_activity_type = activity_oumma_majlis }
+		NOT = { has_variable = oumma_exam_had_law }
+		NOT = { has_variable = been_caught_cheating }
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+	}
 	immediate = {
-		save_scope_as = oumma_exam_host
-		clear_variable_list = oumma_exam_cands
-		set_variable = { name = oumma_exam_bonus value = 0 }
-		# 0.8.0 : dans l'activité, l'hôte qui examine lui-même donne 1 point de plus par épreuve
-		if = {
-			limit = { has_activity_intent = oumma_examiner_intent }
-			set_variable = { name = oumma_exam_bonus value = 1 }
-		}
-		# 0.8.0 : les candidats sont les invités de l'activité qui ont choisi « Passer l'examen »
-		# (5 candidats, 10 au grand majlis ou à la grande furusiyya)
-		if = {
-			limit = { exists = scope:activity has_variable = oumma_exam_grand }
-			scope:activity = { ordered_attending_character = { limit = { oumma_v06_furu_candidate_trigger = { OWNER = root } has_activity_intent = oumma_exam_candidate_intent } order_by = martial max = 10 check_range_bounds = no root = { add_to_variable_list = { name = oumma_exam_cands target = prev } } set_variable = { name = oumma_exam_score value = 0 } } }
-		}
-		else_if = {
-			limit = { exists = scope:activity }
-			scope:activity = { ordered_attending_character = { limit = { oumma_v06_furu_candidate_trigger = { OWNER = root } has_activity_intent = oumma_exam_candidate_intent } order_by = martial max = 5 check_range_bounds = no root = { add_to_variable_list = { name = oumma_exam_cands target = prev } } set_variable = { name = oumma_exam_score value = 0 } } }
-		}
-		# Sans candidat invité : les meilleurs courtisans, comme avant
-		if = {
-			limit = { NOT = { has_variable_list = oumma_exam_cands } has_variable = oumma_exam_grand }
-			ordered_courtier = { limit = { oumma_v06_furu_candidate_trigger = { OWNER = root } } order_by = martial max = 10 check_range_bounds = no root = { add_to_variable_list = { name = oumma_exam_cands target = prev } } set_variable = { name = oumma_exam_score value = 0 } }
-		}
-		else_if = {
-			limit = { NOT = { has_variable_list = oumma_exam_cands } }
-			ordered_courtier = { limit = { oumma_v06_furu_candidate_trigger = { OWNER = root } } order_by = martial max = 5 check_range_bounds = no root = { add_to_variable_list = { name = oumma_exam_cands target = prev } } set_variable = { name = oumma_exam_score value = 0 } }
-		}
-		ordered_in_list = {
-			variable = oumma_exam_cands
-			order_by = martial
-			save_scope_as = oumma_exam_star
-		}
+		set_variable = oumma_exam_had_law
+		oumma_exam_fetch_examiner_effect = yes
 	}
 	option = {
 		name = oumma_exam.0101.a
-		trigger_event = { id = oumma_exam.0102 days = 3 }
-		ai_chance = { base = 50 }
+		oumma_exam_duel_law_plain_effect = yes
+		ai_chance = {
+			base = 100
+		}
 	}
 	option = {
 		name = oumma_exam.0101.b
-		trigger = { gold >= 100 }
-		remove_short_term_gold = 100
-		set_variable = { name = oumma_exam_bonus value = 2 }
-		trigger_event = { id = oumma_exam.0102 days = 3 }
-		ai_chance = { base = 25 }
+		custom_tooltip = oumma_exam.safe.tt
+		oumma_exam_duel_law_safe_effect = yes
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_rationality = 0.5 ai_boldness = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0101.c
+		custom_tooltip = oumma_exam.bold.tt
+		oumma_exam_duel_law_bold_effect = yes
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+			modifier = { add = 40 has_character_flag = oumma_exam_wager }
+		}
+	}
+	option = {
+		name = oumma_exam.0101.d
+		trigger = {
+			has_variable = has_exam_taker
+		}
+		add_internal_flag = special
+		custom_tooltip = has_exam_taker_tt
+		oumma_exam_cheat_effect = { TEST = law }
+		remove_variable = has_exam_taker
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0101.e
+		trigger = {
+			has_variable = has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = has_bribed_examiner_tt
+		oumma_exam_cheat_effect = { TEST = law }
+		remove_variable = has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0101.f
+		trigger = {
+			has_variable = has_planted_answers
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_answers_tt
+		oumma_exam_cheat_effect = { TEST = law }
+		remove_variable = has_planted_answers
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0101.g
+		trigger = {
+			has_variable = parent_has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_family_tt
+		oumma_exam_cheat_effect = { TEST = law }
+		remove_variable = parent_has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
 	}
 }
 
 oumma_exam.0102 = {
-	type = character_event
+	type = activity_event
 	title = oumma_exam.0102.t
-	desc = oumma_exam.0102.desc
-	theme = martial
-	left_portrait = { character = root animation = personality_rational }
-	right_portrait = { character = scope:oumma_exam_star animation = marshal }
+	desc = {
+		desc = oumma_exam.0102.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought >= 3 }
+				desc = oumma_exam.0102.desc_0
+			}
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought = 2 }
+				desc = oumma_exam.0102.desc_1
+			}
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = debating
+	}
+	right_portrait = {
+		character = scope:entrant
+		triggered_animation = {
+			trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			animation = debating
+		}
+		animation = personality_bold
+	}
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		scope:activity = { has_activity_type = activity_oumma_majlis }
+		NOT = { has_variable = oumma_exam_had_munazara }
+		NOT = { has_variable = been_caught_cheating }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
 	immediate = {
-		oumma_v06_exam_test_effect = { N = 1 SKILL = martial SKILL2 = prowess EXTRA = 0 }
+		set_variable = oumma_exam_had_munazara
+		oumma_exam_fetch_entrant_effect = yes
 	}
 	option = {
 		name = oumma_exam.0102.a
-		trigger_event = { id = oumma_exam.0103 days = 2 }
-		ai_chance = { base = 50 }
+		oumma_exam_duel_munazara_plain_effect = yes
+		ai_chance = {
+			base = 100
+		}
 	}
 	option = {
 		name = oumma_exam.0102.b
-		trigger = { prestige >= 25 }
-		add_prestige = -25
-		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
-		custom_tooltip = oumma_exam.0102.b.tt
-		trigger_event = { id = oumma_exam.0103 days = 2 }
-		ai_chance = { base = 15 }
-	}
-}
-
-oumma_exam.0103 = {
-	type = character_event
-	title = oumma_exam.0103.t
-	desc = oumma_exam.0103.desc
-	theme = martial
-	left_portrait = { character = root animation = personality_rational }
-	right_portrait = { character = scope:oumma_exam_star animation = marshal }
-	immediate = {
-		oumma_v06_exam_test_effect = { N = 2 SKILL = prowess SKILL2 = prowess EXTRA = 0 }
+		custom_tooltip = oumma_exam.safe.tt
+		oumma_exam_duel_munazara_safe_effect = yes
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_rationality = 0.5 ai_boldness = -0.5 }
+		}
 	}
 	option = {
-		name = oumma_exam.0103.a
-		trigger_event = { id = oumma_exam.0104 days = 2 }
-		ai_chance = { base = 50 }
+		name = oumma_exam.0102.c
+		custom_tooltip = oumma_exam.bold.tt
+		oumma_exam_duel_munazara_bold_effect = yes
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+			modifier = { add = 40 has_character_flag = oumma_exam_wager }
+		}
 	}
 	option = {
-		name = oumma_exam.0103.b
-		trigger = { prestige >= 25 }
-		add_prestige = -25
-		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
-		custom_tooltip = oumma_exam.0103.b.tt
-		trigger_event = { id = oumma_exam.0104 days = 2 }
-		ai_chance = { base = 15 }
-	}
-}
-
-oumma_exam.0104 = {
-	type = character_event
-	title = oumma_exam.0104.t
-	desc = oumma_exam.0104.desc
-	theme = martial
-	left_portrait = { character = root animation = personality_rational }
-	right_portrait = { character = scope:oumma_exam_star animation = marshal }
-	immediate = {
-		oumma_v06_exam_test_effect = { N = 3 SKILL = martial SKILL2 = martial EXTRA = oumma_v06_exam_tactics_bonus }
-	}
-	option = {
-		name = oumma_exam.0104.a
-		trigger_event = { id = oumma_exam.0105 days = 2 }
-		ai_chance = { base = 50 }
-	}
-	option = {
-		name = oumma_exam.0104.b
-		trigger = { prestige >= 25 }
-		add_prestige = -25
-		every_in_list = { variable = oumma_exam_cands change_variable = { name = oumma_exam_score add = 1 } }
-		custom_tooltip = oumma_exam.0104.b.tt
-		trigger_event = { id = oumma_exam.0105 days = 2 }
-		ai_chance = { base = 15 }
-	}
-	option = {
-		name = oumma_exam.0104.c
+		name = oumma_exam.0102.d
 		trigger = {
-			gold >= 100
-			any_in_list = { variable = oumma_exam_cands is_close_family_of = root }
+			has_variable = has_exam_taker
 		}
-		remove_short_term_gold = 100
-		random_in_list = {
-			variable = oumma_exam_cands
-			limit = { is_close_family_of = root }
-			set_variable = { name = oumma_exam_cheat value = yes }
+		add_internal_flag = special
+		custom_tooltip = has_exam_taker_tt
+		oumma_exam_cheat_effect = { TEST = munazara }
+		remove_variable = has_exam_taker
+		ai_chance = {
+			base = 200
 		}
-		custom_tooltip = oumma_exam.0104.c.tt
-		trigger_event = { id = oumma_exam.0105 days = 2 }
-		ai_chance = { base = 5 modifier = { add = 20 has_trait = deceitful } }
+	}
+	option = {
+		name = oumma_exam.0102.e
+		trigger = {
+			has_variable = has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = has_bribed_examiner_tt
+		oumma_exam_cheat_effect = { TEST = munazara }
+		remove_variable = has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0102.f
+		trigger = {
+			has_variable = has_planted_answers
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_answers_tt
+		oumma_exam_cheat_effect = { TEST = munazara }
+		remove_variable = has_planted_answers
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0102.g
+		trigger = {
+			has_variable = parent_has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_family_tt
+		oumma_exam_cheat_effect = { TEST = munazara }
+		remove_variable = parent_has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
 	}
 }
 
-oumma_exam.0105 = {
-	type = character_event
-	title = oumma_exam.0105.t
-	desc = oumma_exam.0105.desc
-	theme = martial
-	left_portrait = { character = root animation = happiness }
-	right_portrait = { character = scope:oumma_exam_star animation = personality_bold }
-	immediate = {
-		save_scope_as = oumma_exam_host
-		ordered_in_list = {
-			variable = oumma_exam_cands
-			limit = { is_alive = yes }
-			order_by = var:oumma_exam_score
-			save_scope_as = oumma_exam_star
+oumma_exam.0110 = {
+	type = activity_event
+	title = oumma_exam.0110.t
+	desc = {
+		desc = oumma_exam.0110.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought >= 3 }
+				desc = oumma_exam.0110.desc_0
+			}
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought = 2 }
+				desc = oumma_exam.0110.desc_1
+			}
 		}
-		# 0.8.2 : la mention est calculée ici, avant l'option, sinon l'infobulle lit une variable absente
-		hidden_effect = {
-			every_in_list = {
-				variable = oumma_exam_cands
-				limit = { is_alive = yes }
-				oumma_v06_exam_grade_effect = yes
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = chariot_w_horses_neutral
+	}
+	right_portrait = {
+		character = scope:entrant
+		triggered_animation = {
+			trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			animation = debating
+		}
+		animation = personality_bold
+	}
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		scope:activity = { has_activity_type = activity_oumma_furusiyya }
+		NOT = { has_variable = oumma_exam_had_riding }
+		NOT = { has_variable = been_caught_cheating }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		set_variable = oumma_exam_had_riding
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0110.a
+		oumma_exam_duel_riding_plain_effect = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = oumma_exam.0110.b
+		custom_tooltip = oumma_exam.safe.tt
+		oumma_exam_duel_riding_safe_effect = yes
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_rationality = 0.5 ai_boldness = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0110.c
+		custom_tooltip = oumma_exam.bold.tt
+		oumma_exam_duel_riding_bold_effect = yes
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+			modifier = { add = 40 has_character_flag = oumma_exam_wager }
+		}
+	}
+	option = {
+		name = oumma_exam.0110.d
+		trigger = {
+			has_variable = has_exam_taker
+		}
+		add_internal_flag = special
+		custom_tooltip = has_exam_taker_tt
+		oumma_exam_cheat_effect = { TEST = riding }
+		remove_variable = has_exam_taker
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0110.e
+		trigger = {
+			has_variable = has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = has_bribed_examiner_tt
+		oumma_exam_cheat_effect = { TEST = riding }
+		remove_variable = has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0110.f
+		trigger = {
+			has_variable = has_planted_answers
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_answers_tt
+		oumma_exam_cheat_effect = { TEST = riding }
+		remove_variable = has_planted_answers
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0110.g
+		trigger = {
+			has_variable = parent_has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_family_tt
+		oumma_exam_cheat_effect = { TEST = riding }
+		remove_variable = parent_has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
+	}
+}
+
+oumma_exam.0111 = {
+	type = activity_event
+	title = oumma_exam.0111.t
+	desc = {
+		desc = oumma_exam.0111.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought >= 3 }
+				desc = oumma_exam.0111.desc_0
+			}
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought = 2 }
+				desc = oumma_exam.0111.desc_1
+			}
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = hunting_shortbow_aim_arrow_default
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = stressed_teacher
+	}
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		scope:activity = { has_activity_type = activity_oumma_furusiyya }
+		NOT = { has_variable = oumma_exam_had_archery }
+		NOT = { has_variable = been_caught_cheating }
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+	}
+	immediate = {
+		set_variable = oumma_exam_had_archery
+		oumma_exam_fetch_examiner_effect = yes
+	}
+	option = {
+		name = oumma_exam.0111.a
+		oumma_exam_duel_archery_plain_effect = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = oumma_exam.0111.b
+		custom_tooltip = oumma_exam.safe.tt
+		oumma_exam_duel_archery_safe_effect = yes
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_rationality = 0.5 ai_boldness = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0111.c
+		custom_tooltip = oumma_exam.bold.tt
+		oumma_exam_duel_archery_bold_effect = yes
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+			modifier = { add = 40 has_character_flag = oumma_exam_wager }
+		}
+	}
+	option = {
+		name = oumma_exam.0111.d
+		trigger = {
+			has_variable = has_exam_taker
+		}
+		add_internal_flag = special
+		custom_tooltip = has_exam_taker_tt
+		oumma_exam_cheat_effect = { TEST = archery }
+		remove_variable = has_exam_taker
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0111.e
+		trigger = {
+			has_variable = has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = has_bribed_examiner_tt
+		oumma_exam_cheat_effect = { TEST = archery }
+		remove_variable = has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0111.f
+		trigger = {
+			has_variable = has_planted_answers
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_answers_tt
+		oumma_exam_cheat_effect = { TEST = archery }
+		remove_variable = has_planted_answers
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0111.g
+		trigger = {
+			has_variable = parent_has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_family_tt
+		oumma_exam_cheat_effect = { TEST = archery }
+		remove_variable = parent_has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
+	}
+}
+
+oumma_exam.0112 = {
+	type = activity_event
+	title = oumma_exam.0112.t
+	desc = {
+		desc = oumma_exam.0112.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought >= 3 }
+				desc = oumma_exam.0112.desc_0
+			}
+			triggered_desc = {
+				trigger = { oumma_exam_degree_sought = 2 }
+				desc = oumma_exam.0112.desc_1
+			}
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	right_portrait = {
+		character = scope:entrant
+		triggered_animation = {
+			trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			animation = debating
+		}
+		animation = personality_bold
+	}
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		scope:activity = { has_activity_type = activity_oumma_furusiyya }
+		NOT = { has_variable = oumma_exam_had_command }
+		NOT = { has_variable = been_caught_cheating }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		set_variable = oumma_exam_had_command
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0112.a
+		oumma_exam_duel_command_plain_effect = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = oumma_exam.0112.b
+		custom_tooltip = oumma_exam.safe.tt
+		oumma_exam_duel_command_safe_effect = yes
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_rationality = 0.5 ai_boldness = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0112.c
+		custom_tooltip = oumma_exam.bold.tt
+		oumma_exam_duel_command_bold_effect = yes
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+			modifier = { add = 40 has_character_flag = oumma_exam_wager }
+		}
+	}
+	option = {
+		name = oumma_exam.0112.d
+		trigger = {
+			has_variable = has_exam_taker
+		}
+		add_internal_flag = special
+		custom_tooltip = has_exam_taker_tt
+		oumma_exam_cheat_effect = { TEST = command }
+		remove_variable = has_exam_taker
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0112.e
+		trigger = {
+			has_variable = has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = has_bribed_examiner_tt
+		oumma_exam_cheat_effect = { TEST = command }
+		remove_variable = has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0112.f
+		trigger = {
+			has_variable = has_planted_answers
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_answers_tt
+		oumma_exam_cheat_effect = { TEST = command }
+		remove_variable = has_planted_answers
+		ai_chance = {
+			base = 200
+		}
+	}
+	option = {
+		name = oumma_exam.0112.g
+		trigger = {
+			has_variable = parent_has_bribed_examiner
+		}
+		add_internal_flag = special
+		custom_tooltip = oumma_exam_cheat_family_tt
+		oumma_exam_cheat_effect = { TEST = command }
+		remove_variable = parent_has_bribed_examiner
+		ai_chance = {
+			base = 200
+		}
+	}
+}
+
+oumma_exam.0120 = {
+	type = activity_event
+	title = oumma_exam.0120.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0120.desc.ilm
+			}
+			desc = oumma_exam.0120.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = disapproval
+	}
+	lower_right_portrait = {
+		character = scope:entrant
+		animation = shame
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		this = scope:host
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes has_character_flag = exam_cheat_intent } }
+	}
+	immediate = {
+		oumma_exam_fetch_examiner_effect = yes
+		scope:activity = {
+			random_guest_subset = {
+				name = entrants
+				limit = { is_ai = yes has_character_flag = exam_cheat_intent }
+				save_scope_as = entrant
 			}
 		}
 	}
 	option = {
-		name = oumma_exam.0105.a
-		every_in_list = {
-			variable = oumma_exam_cands
-			limit = { is_alive = yes }
-			save_scope_as = oumma_exam_c
-			oumma_v06_furu_reward_effect = yes
+		name = oumma_exam.0120.a
+		add_legitimacy = miniscule_legitimacy_gain
+		scope:entrant = {
+			oumma_exam_expel_effect = yes
+			add_prestige = medium_prestige_loss
 		}
-		hidden_effect = { oumma_v06_exam_cleanup_effect = yes }
-		ai_chance = { base = 100 }
+		ai_chance = {
+			base = 80
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0120.b
+		add_dread = medium_dread_gain
+		scope:entrant = {
+			oumma_exam_expel_effect = yes
+			add_opinion = { target = root modifier = hate_opinion opinion = -50 }
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_vengefulness = 1 ai_compassion = -1 }
+		}
+	}
+	option = {
+		name = oumma_exam.0120.c
+		trigger = {
+			NOT = { has_hook = scope:entrant }
+		}
+		add_hook = { type = favor_hook target = scope:entrant }
+		add_prestige = minor_prestige_loss
+		stress_and_fulfillment_impact = { just = medium_stress_impact_gain }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+}
+
+oumma_exam.0121 = {
+	type = activity_event
+	title = oumma_exam.0121.t
+	desc = oumma_exam.0121.desc
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:relative
+		animation = shame
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		this = scope:host
+		scope:activity = { any_guest_subset = { name = entrants oumma_exam_is_mine_trigger = yes has_variable = imperial_examination_score var:imperial_examination_score <= imperial_examination_success_value } }
+	}
+	immediate = {
+		scope:activity = {
+			random_guest_subset = {
+				name = entrants
+				limit = {
+					oumma_exam_is_mine_trigger = yes
+					has_variable = imperial_examination_score
+					var:imperial_examination_score <= imperial_examination_success_value
+				}
+				weight = {
+					base = 1
+					modifier = { add = 10 is_close_family_of = root }
+				}
+				save_scope_as = relative
+			}
+		}
+	}
+	option = {
+		name = oumma_exam.0121.a
+		custom_tooltip = oumma_exam.0121.a.tt
+		scope:relative = {
+			hidden_effect = { oumma_exam_add_score_effect = { TEST = law VALUE = imperial_examination_cheat_value } }
+			add_character_flag = oumma_exam_cheated
+			add_opinion = { target = root modifier = grateful_opinion opinion = 30 }
+		}
+		add_legitimacy = minor_legitimacy_loss
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+	option = {
+		name = oumma_exam.0121.b
+		add_legitimacy = miniscule_legitimacy_gain
+		add_stress = minor_stress_gain
+		scope:relative = { add_opinion = { target = root modifier = disappointed_opinion opinion = -15 } }
+		ai_chance = {
+			base = 70
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+}
+
+oumma_exam.0122 = {
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0122.t.ilm
+			}
+			desc = oumma_exam.0122.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0122.desc.ilm
+			}
+			desc = oumma_exam.0122.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	right_portrait = {
+		character = scope:examiner
+		triggered_animation = {
+			trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			animation = boredom
+		}
+		animation = sick
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		this = scope:host
+		scope:activity = { any_guest_subset = { name = imperial_examiners is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_examiner_effect = yes
+	}
+	option = {
+		name = oumma_exam.0122.a
+		remove_short_term_gold = minor_gold_value
+		scope:activity = {
+			every_guest_subset = {
+				name = entrants
+				custom = oumma_exam_every_entrant
+				add_stress = minor_stress_loss
+				add_opinion = { target = root modifier = grateful_opinion opinion = 10 }
+			}
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0122.b
+		duel = {
+			skills = { learning martial }
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0122.b.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0122.b.success
+					left_icon = root
+					add_prestige = medium_prestige_gain
+					add_legitimacy = miniscule_legitimacy_gain
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_exam.0122.b.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0122.b.failure
+					left_icon = root
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0122.c
+		add_dread = minor_dread_gain
+		scope:examiner = { add_opinion = { target = root modifier = annoyed_opinion opinion = -20 } }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_exam.0123 = {
+	type = activity_event
+	title = oumma_exam.0123.t
+	desc = oumma_exam.0123.desc
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:entrant
+		animation = storyteller
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		this = scope:host
+		has_activity_intent = oumma_examiner_intent
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0123.a
+		duel = {
+			skill = learning
+			target = scope:entrant
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0123.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0123.success
+					left_icon = root
+					right_icon = scope:entrant
+					add_piety = medium_piety_gain
+					add_legitimacy = miniscule_legitimacy_gain
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_exam.0123.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0123.failure
+					left_icon = root
+					right_icon = scope:entrant
+					scope:entrant = {
+						add_prestige = medium_prestige_gain
+						oumma_exam_add_score_effect = { TEST = law VALUE = imperial_examination_success_value }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_exam.0123.b
+		duel = {
+			skills = { martial stewardship }
+			target = scope:entrant
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0123.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0123.success
+					left_icon = root
+					right_icon = scope:entrant
+					add_prestige = medium_prestige_gain
+					add_legitimacy = miniscule_legitimacy_gain
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_exam.0123.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0123.failure
+					left_icon = root
+					right_icon = scope:entrant
+					scope:entrant = {
+						add_prestige = medium_prestige_gain
+						oumma_exam_add_score_effect = { TEST = command VALUE = imperial_examination_success_value }
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_exam.0123.c
+		scope:entrant = { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_exam.0130 = {
+	type = activity_event
+	title = oumma_exam.0130.t
+	desc = oumma_exam.0130.desc
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:entrant
+		animation = worry
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = imperial_examiners }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0130.a
+		custom_tooltip = oumma_exam.0130.a.tt
+		scope:entrant = {
+			hidden_effect = { oumma_exam_add_score_effect = { TEST = law VALUE = imperial_examination_success_value } }
+			add_opinion = { target = root modifier = grateful_opinion opinion = 40 }
+		}
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_loss }
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_compassion = 1 }
+		}
+	}
+	option = {
+		name = oumma_exam.0130.b
+		add_prestige = minor_prestige_gain
+		add_piety = minor_piety_gain
+		stress_and_fulfillment_impact = { compassionate = minor_stress_impact_gain }
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+oumma_exam.0131 = {
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0131.t.ilm
+			}
+			desc = oumma_exam.0131.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0131.desc.ilm
+			}
+			desc = oumma_exam.0131.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:entrant
+		triggered_animation = {
+			trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			animation = debating
+		}
+		animation = personality_bold
+	}
+	cooldown = { months = 8 }
+	trigger = {
+		is_in_guest_subset = { name = guests }
+		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
+	}
+	immediate = {
+		oumma_exam_fetch_entrant_effect = yes
+	}
+	option = {
+		name = oumma_exam.0131.a
+		if = {
+			limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			add_learning_lifestyle_xp = 200
+		}
+		else = { add_martial_lifestyle_xp = 200 }
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = oumma_exam.0131.b
+		scope:entrant = { add_opinion = { target = root modifier = pleased_opinion opinion = 25 } }
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_exam.0140 = {
+	type = activity_event
+	title = oumma_exam.0140.t
+	desc = oumma_exam.0140.desc
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	right_portrait = {
+		character = scope:examiner
+		animation = disapproval
+	}
+	immediate = {
+		oumma_exam_fetch_examiner_effect = yes
+		scope:activity = {
+			random_guest_subset = {
+				name = entrants
+				limit = {
+					is_ai = yes
+					this != root
+					can_set_relation_rival_trigger = { CHARACTER = root }
+				}
+				save_scope_as = scapegoat
+			}
+		}
+	}
+	option = {
+		name = oumma_exam.0140.a
+		duel = {
+			skill = intrigue
+			target = scope:examiner
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_exam.0140.a.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = oumma_exam.0140.a.success
+					left_icon = root
+					right_icon = scope:examiner
+					imperial_examination_cheat_washing_effect = yes
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_exam.0140.a.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = oumma_exam.0140.a.failure
+					left_icon = root
+					right_icon = scope:examiner
+					add_prestige = medium_prestige_loss
+					oumma_exam_expel_effect = yes
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_exam.0140.b
+		trigger = {
+			short_term_gold >= major_gold_value
+			scope:activity = { oumma_exam_is_severe_trigger = no }
+		}
+		pay_short_term_gold = {
+			target = scope:examiner
+			gold = major_gold_value
+		}
+		imperial_examination_cheat_washing_effect = yes
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_exam.0140.c
+		trigger = {
+			exists = scope:scapegoat
+		}
+		imperial_examination_cheat_washing_effect = yes
+		scope:scapegoat = { oumma_exam_expel_effect = yes }
+		set_relation_rival_effect = {
+			TARGET = scope:scapegoat
+			REASON = rival_accused_cheater
+		}
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			just = major_stress_impact_gain
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+	option = {
+		name = oumma_exam.0140.d
+		add_piety = minor_piety_gain
+		oumma_exam_expel_effect = yes
+		stress_and_fulfillment_impact = { honest = medium_stress_impact_loss }
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_honor = 1 }
+		}
+	}
+}
+
+oumma_exam.0200 = {
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0200.t.ilm
+			}
+			desc = oumma_exam.0200.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0200.desc.ilm
+			}
+			desc = oumma_exam.0200.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = throne_room_ruler
+	}
+	right_portrait = {
+		character = scope:favourite
+		animation = personality_bold
+	}
+	immediate = {
+		scope:activity = {
+			ordered_guest_subset = {
+				name = scoreboard
+				limit = { is_ai = yes }
+				order_by = oumma_exam_score_value
+				check_range_bounds = no
+				save_scope_as = favourite
+			}
+		}
+	}
+	option = {
+		name = oumma_exam.0200.a
+		trigger = {
+			scope:activity = { has_activity_type = activity_oumma_majlis }
+		}
+		custom_tooltip = oumma_exam.0200.hard.tt
+		scope:activity = { set_variable = { name = oumma_exam_final_kind value = flag:hard } }
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0200.b
+		trigger = {
+			scope:activity = { has_activity_type = activity_oumma_majlis }
+		}
+		custom_tooltip = oumma_exam.0200.useful.tt
+		scope:activity = { set_variable = { name = oumma_exam_final_kind value = flag:useful } }
+		add_stewardship_lifestyle_xp = 300
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_exam.0200.c
+		trigger = {
+			scope:activity = { has_activity_type = activity_oumma_furusiyya }
+		}
+		custom_tooltip = oumma_exam.0200.hard.tt
+		scope:activity = { set_variable = { name = oumma_exam_final_kind value = flag:hard } }
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0200.d
+		trigger = {
+			scope:activity = { has_activity_type = activity_oumma_furusiyya }
+		}
+		custom_tooltip = oumma_exam.0200.useful.tt
+		scope:activity = { set_variable = { name = oumma_exam_final_kind value = flag:useful } }
+		add_stewardship_lifestyle_xp = 300
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_exam.0200.e
+		trigger = {
+			exists = scope:favourite
+		}
+		scope:favourite = {
+			imperial_examination_adjust_advantage_variable_effect = yes
+			add_opinion = { target = root modifier = grateful_opinion opinion = 25 }
+		}
+		custom_tooltip = oumma_exam.0200.fav.tt
+		add_legitimacy = miniscule_legitimacy_loss
+		ai_chance = {
+			base = 20
+		}
 	}
 }
 
 oumma_exam.0201 = {
-	type = character_event
-	title = oumma_exam.0201.t
-	desc = oumma_exam.0201.desc
-	theme = intrigue
-	left_portrait = { character = root animation = shame }
-	right_portrait = { character = scope:oumma_exam_host animation = worry }
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0201.t.ilm
+			}
+			desc = oumma_exam.0201.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0201.desc.ilm
+			}
+			desc = oumma_exam.0201.desc.furu
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		triggered_animation = {
+			trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			animation = debating
+		}
+		animation = marshal
+	}
+	right_portrait = {
+		character = scope:entrant
+		animation = personality_bold
+	}
+	trigger = {
+		is_in_guest_subset = { name = entrants }
+		has_variable = oumma_exam_finalist
+		NOT = { has_variable = oumma_exam_final_done }
+	}
 	immediate = {
-		scope:secret ?= { secret_target ?= { save_scope_as = oumma_exam_host } }
+		set_variable = oumma_exam_final_done
+		oumma_exam_fetch_entrant_effect = yes
 	}
 	option = {
 		name = oumma_exam.0201.a
-		add_prestige = -100
+		oumma_exam_duel_final_safe_effect = yes
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_boldness = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_exam.0201.b
+		oumma_exam_duel_final_plain_effect = yes
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = oumma_exam.0201.c
+		oumma_exam_duel_final_bold_effect = yes
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_exam.0202 = {
+	type = activity_event
+	title = oumma_exam.0202.t
+	desc = oumma_exam.0202.desc
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = disappointed
+	}
+	option = {
+		name = oumma_exam.0202.a
+		if = {
+			limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			add_learning_lifestyle_xp = 200
+		}
+		else = { add_martial_lifestyle_xp = 200 }
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = oumma_exam.0202.b
+		add_stress = minor_stress_loss
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_rationality = -0.5 }
+		}
+	}
+}
+
+oumma_exam.0300 = {
+	type = activity_event
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0300.t.ilm
+			}
+			desc = oumma_exam.0300.t.furu
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+				desc = oumma_exam.0300.desc.ilm
+			}
+			desc = oumma_exam.0300.desc.furu
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { this = scope:host }
+				desc = oumma_exam.0300.desc_0
+			}
+			triggered_desc = {
+				trigger = { has_variable = oumma_exam_result var:oumma_exam_result >= 3 }
+				desc = oumma_exam.0300.desc_1
+			}
+			triggered_desc = {
+				trigger = { has_variable = oumma_exam_result var:oumma_exam_result = 2 }
+				desc = oumma_exam.0300.desc_2
+			}
+			triggered_desc = {
+				trigger = { has_variable = oumma_exam_result var:oumma_exam_result = 1 }
+				desc = oumma_exam.0300.desc_3
+			}
+			triggered_desc = {
+				trigger = { has_variable = oumma_exam_result var:oumma_exam_result = 0 }
+				desc = oumma_exam.0300.desc_4
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = oumma_exam.0300.desc_5
+			}
+		}
+	}
+	theme = imperial_examination
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		reference = bp2_university
+	}
+	override_background = {
+		trigger = { scope:activity = { has_activity_type = activity_oumma_furusiyya } }
+		reference = ep2_tournament
+	}
+	left_portrait = {
+		character = root
+		animation = war_over_tie
+	}
+	right_portrait = {
+		character = scope:first_place_entrant
+		animation = war_over_win
+	}
+	immediate = {
+		scope:activity = {
+			var:first_place_entrant ?= { save_scope_as = first_place_entrant }
+		}
+		if = {
+			limit = { this = scope:host }
+			scope:activity = {
+				ordered_guest_subset = {
+					name = entrants
+					limit = {
+						is_ai = yes
+						is_alive = yes
+						is_ruler = no
+						has_variable = oumma_exam_result
+						var:oumma_exam_result >= 1
+						NOT = { is_courtier_of = scope:host }
+						OR = {
+							is_pool_character = yes
+							scope:host = { has_activity_intent = oumma_exam_recruit_intent }
+						}
+					}
+					order_by = oumma_exam_score_value
+					check_range_bounds = no
+					save_scope_as = recruit
+				}
+			}
+		}
+	}
+	option = {
+		name = oumma_exam.0300.a
+		trigger = {
+			this = scope:host
+			exists = scope:recruit
+		}
+		add_courtier = scope:recruit
+		scope:recruit = { add_opinion = { target = root modifier = grateful_opinion opinion = 25 } }
+		if = {
+			limit = { NOT = { has_activity_intent = oumma_exam_recruit_intent } }
+			remove_short_term_gold = minor_gold_value
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = oumma_exam.0300.b
+		ai_chance = {
+			base = 60
+		}
+	}
+	after = {
+		hidden_effect = {
+			imperial_examination_clean_up_variables_effect = yes
+			oumma_exam_clean_character_effect = yes
+		}
+	}
+}
+
+oumma_exam.0900 = {
+	type = character_event
+	title = oumma_exam.0900.t
+	desc = oumma_exam.0900.desc
+	theme = imperial_examination
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	option = {
+		name = oumma_exam.0900.a
+		add_prestige = major_prestige_loss
 		if = { limit = { has_trait = oumma_mujtahid } remove_trait = oumma_mujtahid }
 		if = { limit = { has_trait = oumma_faqih } remove_trait = oumma_faqih }
 		if = { limit = { has_trait = oumma_talib } remove_trait = oumma_talib }
+		if = { limit = { has_trait = oumma_ustadh } remove_trait = oumma_ustadh }
 		if = { limit = { has_trait = oumma_muallim } remove_trait = oumma_muallim }
 		if = { limit = { has_trait = oumma_faris } remove_trait = oumma_faris }
+		remove_variable ?= oumma_exam_master
 		oumma_ijaza_merit_effect = yes
-		scope:oumma_exam_host ?= { add_prestige = -150 }
+		ai_chance = {
+			base = 100
+		}
 	}
 }
+

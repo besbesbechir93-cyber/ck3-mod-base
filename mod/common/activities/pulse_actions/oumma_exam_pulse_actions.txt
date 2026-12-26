@@ -1,0 +1,157 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
+oumma_apa_recitation = {
+	icon = learning
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = { is_in_guest_subset = { name = entrants } is_ai = yes }
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { is_in_guest_subset = { name = entrants } is_ai = yes }
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_recitation
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_piety = 10 }
+		}
+	}
+}
+
+oumma_apa_dispute = {
+	icon = learning
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = { is_in_guest_subset = { name = entrants } is_ai = yes count >= 2 }
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { is_in_guest_subset = { name = entrants } is_ai = yes }
+			save_scope_as = first
+		}
+		random_attending_character = {
+			limit = { is_in_guest_subset = { name = entrants } is_ai = yes this != scope:first }
+			save_scope_as = second
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_dispute
+			tags = { pulse_action }
+			character = scope:first
+			target = scope:second
+			scope:first = { add_learning_lifestyle_xp = 50 }
+			scope:second = { add_learning_lifestyle_xp = 50 }
+		}
+	}
+}
+
+oumma_apa_night_lamp = {
+	icon = learning
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = { is_in_guest_subset = { name = entrants } is_ai = yes has_trait = diligent }
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { is_in_guest_subset = { name = entrants } is_ai = yes has_trait = diligent }
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_night_lamp
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = {
+				add_stress = minor_stress_gain
+				imperial_examination_adjust_advantage_variable_effect = yes
+			}
+		}
+	}
+}
+
+oumma_apa_master_smiles = {
+	icon = positive
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = { is_in_guest_subset = { name = entrants } is_ai = yes is_in_guest_subset = { name = scoreboard } }
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { is_in_guest_subset = { name = entrants } is_ai = yes is_in_guest_subset = { name = scoreboard } }
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_master_smiles
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { imperial_examination_adjust_advantage_variable_effect = yes }
+		}
+	}
+}
+
+oumma_apa_nerves = {
+	icon = stress_gain
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = { is_in_guest_subset = { name = entrants } is_ai = yes stress_level >= 1 }
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { is_in_guest_subset = { name = entrants } is_ai = yes stress_level >= 1 }
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_nerves
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_stress = minor_stress_gain }
+		}
+	}
+}
+
+oumma_apa_horse_bolts = {
+	icon = martial
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = { is_in_guest_subset = { name = entrants } is_ai = yes }
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { is_in_guest_subset = { name = entrants } is_ai = yes }
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_horse_bolts
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_prestige = -10 add_martial_lifestyle_xp = 50 }
+		}
+	}
+}
+
+oumma_apa_archery = {
+	icon = martial
+	is_valid = {
+		is_current_phase_active = yes
+		any_attending_character = { is_in_guest_subset = { name = entrants } is_ai = yes }
+	}
+	weight = { value = 1 }
+	effect = {
+		random_attending_character = {
+			limit = { is_in_guest_subset = { name = entrants } is_ai = yes }
+			save_scope_as = first
+		}
+		add_activity_log_entry = {
+			key = oumma_apa_archery
+			tags = { pulse_action }
+			character = scope:first
+			scope:first = { add_prestige = 15 }
+		}
+	}
+}
+

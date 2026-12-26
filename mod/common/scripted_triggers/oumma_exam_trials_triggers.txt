@@ -1,0 +1,10 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
+
+# Un candidat proche de la famille ou de la cour de root
+oumma_exam_is_mine_trigger = {
+	is_ai = yes
+	OR = {
+		is_close_or_extended_family_of = root
+		court_owner ?= root
+	}
+}

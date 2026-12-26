@@ -22,13 +22,18 @@ oumma_ijaza_merit = {
 		limit = { has_trait = oumma_talib }
 		add = 500
 	}
+	# Same worth on both ladders: talib/faris, faqih/muallim, mujtahid/ustadh.
 	if = {
+		limit = { has_trait = oumma_ustadh }
+		add = 3500
+	}
+	else_if = {
 		limit = { has_trait = oumma_muallim }
-		add = 2750
+		add = 1500
 	}
 	else_if = {
 		limit = { has_trait = oumma_faris }
-		add = 750
+		add = 500
 	}
 }
 

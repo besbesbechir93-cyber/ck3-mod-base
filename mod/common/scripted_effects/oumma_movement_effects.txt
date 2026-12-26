@@ -34,7 +34,7 @@ oumma_mv_ai_pick_effect = {
 			modifier = { add = 20 has_trait = brave }
 			modifier = { add = 15 any_war_enemy = { oumma_is_muslim_trigger = no } }
 			modifier = { add = 10 has_trait = wrathful }
-			modifier = { add = 30 OR = { has_trait = oumma_faris has_trait = oumma_muallim } } # 0.6.2
+			modifier = { add = 30 OR = { has_trait = oumma_faris has_trait = oumma_muallim has_trait = oumma_ustadh } } # 0.6.2
 			modifier = { add = 30 oumma_l03_sultanal_ruler_trigger = yes } # L03-2
 			set_variable = { name = oumma_movement value = flag:ghazis }
 		}
