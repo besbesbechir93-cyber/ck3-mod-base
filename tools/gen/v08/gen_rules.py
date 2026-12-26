@@ -35,7 +35,8 @@ oumma_v08_pre_lobby_start = {
 (HIST / "situations").mkdir(parents=True, exist_ok=True)
 (HIST / "situations/oumma_situation_history.txt").write_text("""\ufeff# Le Destin de l'Oumma 0.8.6 : le cycle démarre pendant le chargement, avant le choix du personnage
 # (comme la Grande Steppe vanilla). Les règles sont appliquées après le lobby (oumma_game_start_effect).
-1.1.1 = {
+# 861.12.11 : le meurtre du calife al-Mutawakkil ouvre l'anarchie de Samarra. L'infobulle affiche cette date.
+861.12.11 = {
 	effect = {
 		if = {
 			limit = { NOT = { exists = situation:oumma_situation } }
