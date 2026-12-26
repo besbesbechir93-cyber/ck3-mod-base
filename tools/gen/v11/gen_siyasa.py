@@ -1080,7 +1080,6 @@ oumma_revoke_iqta_interaction = {
 	}
 
 	# Au joueur seulement : l'IA reprend une iqta par les évènements 0200 à 0202.
-	ai_frequency = 0
 	ai_will_do = { base = 0 }
 }
 """)
