@@ -36,6 +36,7 @@ GENERATORS = [
     "tools/gen/v09/gen_ministries.py",
     "tools/gen/v09/gen_politics_view.py",
     "tools/gen/v10/gen_cycle_window.py",
+    "tools/gen/v10/gen_empire_rules.py",
     "tools/gen/v10/gen_locality_holding.py",
     "tools/gen/v11/gen_exams.py",
     "tools/gen/v11/gen_great_emir.py",
