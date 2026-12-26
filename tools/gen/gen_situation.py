@@ -27,6 +27,14 @@ CAT = {
     "oumma_catalyst_l04_civ_flourish": {"coexistence": 35},
     # Phase favorable (Califat, Coexistence, Renouveau) avec deux domaines en déficit trois bilans de suite
     "oumma_catalyst_phase_unpaid": {"fragmentation": 50, "crisis": 50},
+    # Âge d'or (E-093), d'après le cycle dynastique du jeu : la légitimité attendue monte avec les années.
+    # En retard sur l'attente, l'usure pousse vers les Sultans ou la Crise ; à la hauteur, elle recule.
+    "oumma_catalyst_golden_below_legitimacy": {"sultans": "oumma_golden_wear_points", "crisis": "oumma_golden_wear_crisis_points"},
+    "oumma_catalyst_golden_above_legitimacy": {"sultans": -10, "crisis": -10},
+    "oumma_catalyst_golden_treasury_debt": {"crisis": 35},
+    "oumma_catalyst_golden_regency": {"sultans": 15},
+    "oumma_catalyst_golden_defensive_war": {"crisis": 15},
+    "oumma_catalyst_golden_emirs": {"sultans": 15, "fragmentation": 15},
     "oumma_catalyst_infidel_pressure": {"sultans": 25, "crisis": 10},
     "oumma_catalyst_unity_high": {"caliphate": 25, "renewal": 15},
     "oumma_catalyst_unity_low": {"fragmentation": 15, "crisis": 10},
@@ -210,7 +218,8 @@ def phase_block(p):
         if q == p:
             continue
         t = SHORT[q]
-        cats = {c: f"oumma_cat_{c.replace('oumma_catalyst_', '')}_to_{t}" for c, v in CAT.items() if t in v}
+        cats = {c: f"oumma_cat_{c.replace('oumma_catalyst_', '')}_to_{t}" for c, v in CAT.items()
+                if t in v and (s in ("caliphate", "coexistence") or not c.startswith("oumma_catalyst_golden_"))}
         out.append(f"\t\t\t\t{q} = {{\n")
         out.append("\t\t\t\t\ttakeover_type = points\n")
         out.append(f"\t\t\t\t\ttakeover_points = {TAKEOVER}\n")

@@ -25,6 +25,22 @@ Régions de départ : Perse, Arabie, Turan, Maghreb, Hispanie. Tout autre empire
 - **Agir.** Une terre à soi ou chez un vassal suffit. Les effets d'une phase s'appliquent une fois par souverain.
 - **Fondation du Dar.** La couverture demandée passe de la moitié des régions à deux sur cinq, parce qu'une région est plus grande qu'un ancien front.
 
+## Âge d'or et usure (E-093)
+
+Dans la partie 867-1079, le cycle n'alternait plus que Califat et Coexistence dès que le Dar était solide. Le choix, sur la délégation de Malek, est qu'un Dar fort vieillisse, comme la Chine du jeu.
+
+| Jeu de base (cycle dynastique) | Mod |
+|---|---|
+| `stability_phase_start_date` | `oumma_golden_years` : années d'affilée en Califat ou Coexistence |
+| `dynastic_cycle_legitimacy_expectation` monte après 50 puis 100 ans | `oumma_golden_legitimacy_expectation` : un niveau de plus tous les 20 ans, de 1 à 5 |
+| `catalyst_hegemon_below_legitimacy_yearly`, plus lourd avec le temps | `oumma_catalyst_golden_below_legitimacy` : 20 à 70 points vers Sultans, 15 de moins vers Crise |
+| `catalyst_hegemon_above_legitimacy_yearly` retire des points | `oumma_catalyst_golden_above_legitimacy` : -10 |
+| trésor endetté, régence, guerre défensive, mouvements | mêmes causes annuelles, plus les émirs à 25 % |
+
+Propre au mod : après 40 ans, si le souverain est sous l'attente, les causes qui renouvellent l'âge d'or (ordre califal, civilisation florissante, unité) s'arrêtent. Le souverain reçoit une fois `oumma_sit.0012`. Un souverain de niveau 5 peut tenir sans limite, comme dans le jeu.
+
+Trace : `golden_age_worn`. Jamais vu en jeu.
+
 ## Retiré
 
 Protecteur d'un front, Rayonnement, fins de lutte, partie sans Accords négociés, mesure « société » (moyenne des compétences), changement d'allégeance. La relation avec le calife suit la reconnaissance L01.

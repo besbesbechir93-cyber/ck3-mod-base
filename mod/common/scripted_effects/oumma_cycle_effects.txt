@@ -613,12 +613,127 @@ oumma_cycle_score_effect = {
 	}
 }
 
+# scope = cycle. L'âge d'or se compte à travers le Califat et la Coexistence ; toute autre
+# phase l'interrompt. Tient scope:oumma_golden_ruler, le souverain dont il dépend.
+oumma_golden_age_effect = {
+	if = {
+		limit = { oumma_golden_phase_trigger = yes }
+		if = {
+			limit = { has_variable = oumma_golden_years }
+			change_variable = { name = oumma_golden_years add = 1 }
+		}
+		else = { set_variable = { name = oumma_golden_years value = 1 } }
+		if = {
+			limit = { title:h_dar_al_islam.holder ?= { oumma_is_muslim_trigger = yes } }
+			title:h_dar_al_islam.holder = { save_scope_as = oumma_golden_ruler }
+		}
+		else_if = {
+			limit = { exists = title:d_sunni.holder }
+			title:d_sunni.holder = { save_scope_as = oumma_golden_ruler }
+		}
+	}
+	else = {
+		set_variable = { name = oumma_golden_years value = 0 }
+		remove_variable = oumma_golden_worn
+		remove_variable = oumma_golden_warned
+	}
+}
+
+# scope = cycle, après oumma_golden_age_effect. Dérives annuelles du souverain, comme
+# dynastic_cycle_on_actions.txt pour l'hégémon chinois.
+oumma_golden_drift_effect = {
+	if = {
+		limit = {
+			scope:oumma_golden_ruler = {
+				government_allows = legitimacy
+				legitimacy_level < oumma_golden_legitimacy_expectation
+			}
+		}
+		trigger_sub_region_catalyst = oumma_catalyst_golden_below_legitimacy
+		if = {
+			limit = {
+				oumma_golden_years >= oumma_golden_worn_years
+				NOT = { has_variable = oumma_golden_worn }
+			}
+			set_variable = { name = oumma_golden_worn value = yes }
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				scope:oumma_golden_ruler = { error_log = "OUMMA|v=0.10.0|event=golden_age_worn|who=[THIS.Char.GetLogName]" }
+				oumma_log_date_effect = yes
+			}
+			if = {
+				limit = { NOT = { has_variable = oumma_golden_warned } }
+				set_variable = { name = oumma_golden_warned value = yes }
+				scope:oumma_golden_ruler = { trigger_event = oumma_sit.0012 }
+			}
+		}
+	}
+	else = {
+		remove_variable = oumma_golden_worn
+		if = {
+			limit = {
+				phase_takeover_points:oumma_phase_sultans >= 0
+				phase_takeover_points:oumma_phase_crisis >= 0
+			}
+			trigger_sub_region_catalyst = oumma_catalyst_golden_above_legitimacy
+		}
+	}
+	if = {
+		limit = {
+			scope:oumma_golden_ruler = {
+				OR = {
+					gold < 0
+					AND = {
+						government_has_flag = government_has_treasury
+						treasury < 0
+					}
+				}
+			}
+		}
+		trigger_sub_region_catalyst = oumma_catalyst_golden_treasury_debt
+	}
+	if = {
+		limit = { scope:oumma_golden_ruler = { has_active_diarchy = yes } }
+		trigger_sub_region_catalyst = oumma_catalyst_golden_regency
+	}
+	if = {
+		limit = { scope:oumma_golden_ruler = { is_at_war_as_defender = yes } }
+		trigger_sub_region_catalyst = oumma_catalyst_golden_defensive_war
+	}
+	if = {
+		limit = { oumma_cycle_share_emirs >= oumma_golden_emirs_share }
+		trigger_sub_region_catalyst = oumma_catalyst_golden_emirs
+	}
+}
+
 # scope = cycle. Points du bilan, seulement quand la phase a l'âge minimal.
 oumma_cycle_review_points_effect = {
+	oumma_golden_age_effect = yes
+	if = {
+		limit = {
+			var:oumma_phase_years >= oumma_phase_min_years
+			exists = scope:oumma_golden_ruler
+			oumma_golden_phase_trigger = yes
+		}
+		oumma_golden_drift_effect = yes
+	}
 	if = {
 		limit = { var:oumma_phase_years >= oumma_phase_min_years }
-		oumma_l03_front_order_catalysts_effect = yes
-		oumma_l04_front_civ_catalysts_effect = yes
+		# Un âge d'or usé ne se nourrit plus de sa propre gloire.
+		if = {
+			limit = { NOT = { has_variable = oumma_golden_worn } }
+			oumma_l03_front_order_catalysts_effect = yes
+			oumma_l04_front_civ_catalysts_effect = yes
+		}
+		else_if = {
+			limit = {
+				OR = {
+					oumma_l04_state_is_trigger = { N = 3 }
+					oumma_l04_state_is_trigger = { N = 4 }
+				}
+			}
+			oumma_l04_front_civ_catalysts_effect = yes
+		}
 		if = {
 			limit = { var:oumma_cycle_held_share <= oumma_cycle_lost_share }
 			trigger_sub_region_catalyst = oumma_catalyst_infidel_pressure
@@ -628,7 +743,10 @@ oumma_cycle_review_points_effect = {
 			trigger_sub_region_catalyst = oumma_catalyst_muslim_civil_war
 		}
 		if = {
-			limit = { oumma_unity >= 55 }
+			limit = {
+				oumma_unity >= 55
+				NOT = { has_variable = oumma_golden_worn }
+			}
 			trigger_sub_region_catalyst = oumma_catalyst_unity_high
 		}
 		else_if = {

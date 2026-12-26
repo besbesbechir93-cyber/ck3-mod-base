@@ -26,6 +26,14 @@ oumma_cycle_in_phase_trigger = {
 	}
 }
 
+# Portée : cycle. Les deux phases de l'âge d'or (E-093).
+oumma_golden_phase_trigger = {
+	OR = {
+		sub_region_current_phase = oumma_phase_caliphate
+		sub_region_current_phase = oumma_phase_coexistence
+	}
+}
+
 # Personnage qui vit le cycle (souverain musulman, ou capitale dans une région du cycle), dans la phase donnée.
 # La phase d'abord : c'est le test le moins cher, et l'IA lit cette condition des milliers de fois par jour.
 oumma_character_front_in_phase_trigger = {

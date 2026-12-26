@@ -319,6 +319,9 @@ def cycle_tab():
     phases = ""
     for key in PHASES:
         acts = "".join(action(*a) for a in ACTIONS[key])
+        # Âge d'or : années et légitimité attendue, comme l'attente envers l'hégémon chinois.
+        golden = ('text_multi = { text = "OUMMA_C_GOLDEN" tooltip = "OUMMA_C_GOLDEN_TT" layoutpolicy_horizontal = expanding'
+                  ' max_width = 470 autoresize = yes align = left|nobaseline }') if key in ("caliphate", "coexistence") else ""
         phases += f"""
 vbox = {{
 	name = "oumma_goal_{key}"
@@ -334,6 +337,7 @@ vbox = {{
 		background = {{ using = Background_Area }}
 		text_multi = {{ text = "OUMMA_C_GOAL_{key}" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes using = Font_Size_Medium align = left|nobaseline }}
 		text_multi = {{ text = "OUMMA_C_MEASURE_{key}" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes align = left|nobaseline }}
+		{golden}
 		text_multi = {{ text = "OUMMA_C_FAIL_{key}" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes align = left|nobaseline }}
 	}}
 	{frieze("OUMMA_C_ACTIONS", "OUMMA_C_ACTIONS_TT")}

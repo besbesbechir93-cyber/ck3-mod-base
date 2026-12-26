@@ -167,3 +167,53 @@ oumma_region_bonus_soc = {
 		add = var:oumma_bonus_soc
 	}
 }
+
+############################
+# Âge d'or (E-093)
+############################
+
+# Années passées d'affilée en Califat ou en Coexistence.
+oumma_golden_years = {
+	value = 0
+	if = {
+		limit = { exists = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_golden_years }
+		value = situation:oumma_situation.situation_sub_region:oumma_cycle.var:oumma_golden_years
+	}
+}
+
+# D'après dynastic_cycle_legitimacy_expectation : plus l'âge d'or dure, plus on attend du
+# souverain. Un niveau de plus tous les vingt ans, sur l'échelle ordinaire à cinq niveaux.
+oumma_golden_legitimacy_expectation = {
+	value = oumma_golden_years
+	divide = 20
+	floor = yes
+	add = 1
+	max = 5
+}
+
+# Niveau du souverain dont dépend l'âge d'or, pour la fenêtre.
+oumma_golden_ruler_level = {
+	value = 0
+	if = {
+		limit = { exists = title:h_dar_al_islam.holder }
+		title:h_dar_al_islam.holder = { add = legitimacy_level }
+	}
+	else_if = {
+		limit = { exists = title:d_sunni.holder }
+		title:d_sunni.holder = { add = legitimacy_level }
+	}
+}
+
+# D'après below_legitimacy_catalyst_over_time_value : le retard pèse plus lourd avec le temps.
+oumma_golden_wear_points = {
+	value = 20
+	add = { value = oumma_golden_years multiply = 0.5 }
+	max = 70
+}
+oumma_golden_wear_crisis_points = {
+	value = oumma_golden_wear_points
+	subtract = 15
+}
+
+oumma_golden_worn_years = 40      # avant cet âge, un souverain faible ne suffit pas à épuiser l'âge d'or
+oumma_golden_emirs_share = 0.25   # poids des émirs qui profite de l'usure
