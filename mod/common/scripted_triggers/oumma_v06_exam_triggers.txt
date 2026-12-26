@@ -93,7 +93,11 @@ oumma_exam_can_examine_trigger = {
 	is_adult = yes
 	oumma_is_muslim_trigger = yes
 	this != scope:host
-	NOT = { has_activity_intent = oumma_exam_candidate_intent }
+	# Un diplômé qui n'a plus rien à passer ici juge, même s'il était venu en candidat.
+	NAND = {
+		has_activity_intent = oumma_exam_candidate_intent
+		oumma_exam_can_stand_trigger = yes
+	}
 	trigger_if = {
 		limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
 		OR = {

@@ -4,6 +4,8 @@ ils s'ouvrent dans la fenêtre de l'activité, jamais par-dessus la carte.
 Numéros : 0001-0009 ouverture, 0010-0049 réunion, 0050-0099 préparation, 0100-0119 épreuves,
 0120-0149 pendant les épreuves, 0200-0209 dispute finale, 0300 résultats, 0900 fausse ijâza révélée.
 """
+import re
+
 NS = "oumma_exam"
 
 ADV = "imperial_examination_adjust_advantage_variable_effect = yes\ncustom_tooltip = imperial_examination.advantage.tt\n"
@@ -334,7 +336,9 @@ class Ev:
         if after:
             o.append("\tafter = {\n" + ind(after, 2) + "\t}\n")
         o.append("}\n\n")
-        self.out.append("".join(o))
+        # Un hôte sans légitimité (tribal, comte étranger) : add_legitimacy serait refusé
+        self.out.append(re.sub(r"^(\t*)(add_legitimacy = \w+)$",
+                               r"\1if = {\n\1\tlimit = { has_legitimacy = yes }\n\1\t\2\n\1}", "".join(o), flags=re.M))
 
 
 def opening(e):

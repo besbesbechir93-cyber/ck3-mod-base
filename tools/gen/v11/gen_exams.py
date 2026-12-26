@@ -192,7 +192,11 @@ oumma_exam_can_examine_trigger = {{
 	is_adult = yes
 	oumma_is_muslim_trigger = yes
 	this != scope:host
-	NOT = {{ has_activity_intent = oumma_exam_candidate_intent }}
+	# Un diplômé qui n'a plus rien à passer ici juge, même s'il était venu en candidat.
+	NAND = {{
+		has_activity_intent = oumma_exam_candidate_intent
+		oumma_exam_can_stand_trigger = yes
+	}}
 	trigger_if = {{
 		limit = {{ scope:activity = {{ has_activity_type = activity_oumma_majlis }} }}
 		OR = {{
@@ -375,6 +379,11 @@ oumma_exam_candidates_missing = {{
 	min = 0
 }}
 oumma_exam_finalists_max = 5
+# Seule la finale donne le troisième degré : à points égaux, qui vise plus haut a passé des épreuves plus dures.
+oumma_exam_finalist_order = {{
+	value = oumma_exam_score_value
+	add = {{ value = oumma_exam_degree_sought subtract = 1 multiply = 15 }}
+}}
 """)
     L.add("oumma_exam_required_score_label", "Points demandés", "Points Required")
 
@@ -386,10 +395,12 @@ oumma_exam_finalists_max = 5
 def promote(track):
     o = []
     steps = LADDER[track]
+    trace = ('\t\tif = {\n\t\t\tlimit = { oumma_test_log_on_trigger = yes }\n\t\t\terror_log = '
+             '"OUMMA|v=0.11.0|event=exam_third_degree|who=[THIS.Char.GetLogName]"\n\t\t}\n')
     for i, tr in enumerate(steps, 1):
         kw = "if" if i == 1 else "else_if"
         rem = "".join(f"\t\tif = {{ limit = {{ has_trait = {t} }} remove_trait = {t} }}\n" for t in steps[:i - 1])
-        o.append(f"\t{kw} = {{\n\t\tlimit = {{ var:oumma_exam_degree = {i} }}\n{rem}\t\tadd_trait = {tr}\n\t}}\n")
+        o.append(f"\t{kw} = {{\n\t\tlimit = {{ var:oumma_exam_degree = {i} }}\n{rem}\t\tadd_trait = {tr}\n{trace if i == 3 else ''}\t}}\n")
     return "".join(o)
 
 
@@ -597,6 +608,10 @@ oumma_exam_expel_effect = {{
 
 # Phase finale (scope = hôte) : les meilleurs seulement, comme palace_examination_scoreboard_setup_effect.
 oumma_exam_pick_finalists_effect = {{
+	if = {{
+		limit = {{ oumma_test_log_on_trigger = yes }}
+		error_log = "OUMMA|v=0.11.0|event=exam_grand_final|host=[THIS.Char.GetLogName]"
+	}}
 	scope:activity = {{
 		every_guest_subset = {{
 			name = oumma_scoreboard
@@ -609,7 +624,7 @@ oumma_exam_pick_finalists_effect = {{
 				is_alive = yes
 				NOT = {{ has_variable = been_caught_cheating_longterm }}
 			}}
-			order_by = oumma_exam_score_value
+			order_by = oumma_exam_finalist_order
 			max = oumma_exam_finalists_max
 			check_range_bounds = no
 			set_variable = oumma_exam_finalist
@@ -1405,6 +1420,15 @@ def activity(key, track, district, scale, scale_opts, header, bg, pulses, anims,
     return body
 
 
+# Les examens impériaux du jeu de base n'exigent aucun bâtiment de l'empereur : calife et empereur en sont dispensés.
+AI_GRAND = """				ai_will_do = {
+					value = 100
+					if = {
+						limit = { short_term_gold < 250 }
+						add = -100
+					}
+				}
+"""
 BLOCK_FINAL = "\t\t\t\tblocked_phases = {{ {0}_phase_final }}\n"
 
 
@@ -1420,15 +1444,13 @@ def activities():
 					custom_tooltip = {
 						text = oumma_majlis_grand_needs_madrasa_tt
 						OR = {
-							AND = {
-								oumma_is_caliph_trigger = yes
-								any_directly_owned_province = { has_building_or_higher = pb_oumma_madrasa_01 }
-							}
+							oumma_is_caliph_trigger = yes
+							highest_held_title_tier >= tier_empire
 							any_directly_owned_province = { has_building_or_higher = pb_oumma_madrasa_03 }
 						}
 					}
 				}
-""" + gold("oumma_majlis_grand", 100) + "\t\t\t\tai_will_do = { value = 100 }\n"))
+""" + gold("oumma_majlis_grand", 100) + AI_GRAND))
     furu_opts = (option("oumma_furusiyya_modest", "\t\t\t\tdefault = yes\n" + BLOCK_FINAL.format("oumma_furusiyya") + "\t\t\t\tai_will_do = { value = 50 }\n")
                  + option("oumma_furusiyya_grand", """				is_shown = {
 					OR = {
@@ -1439,10 +1461,14 @@ def activities():
 				is_valid = {
 					custom_tooltip = {
 						text = oumma_furusiyya_grand_needs_ribat_tt
-						any_directly_owned_province = { province_has_district = oumma_ribat_district }
+						OR = {
+							oumma_is_caliph_trigger = yes
+							highest_held_title_tier >= tier_empire
+							any_directly_owned_province = { province_has_district = oumma_ribat_district }
+						}
 					}
 				}
-""" + gold("oumma_furusiyya_grand", 100) + "\t\t\t\tai_will_do = { value = 100 }\n"))
+""" + gold("oumma_furusiyya_grand", 100) + AI_GRAND))
     body = activity(
         "oumma_majlis", "ilm", "oumma_madrasa_district", "oumma_majlis_scale", majlis_opts, "activity_adult_education",
         g8.background("bp2_university_mena", "environment_bp2_university_mena", "event:/SFX/Events/Backgrounds/meetingchamber_western"),
@@ -1497,13 +1523,13 @@ def activities():
     o("oumma_majlis_modest", ("Majlis ordinaire", B + "Mène aux degrés de Talib et de Faqih"), ("Ordinary Majlis", B + "Leads to the degrees of Talib and Faqih"))
     o("oumma_majlis_grand", ("Grand majlis", B + "Deux fois plus d'invités, et des maîtres venus des royaumes voisins\n" + B + "Une dispute finale entre les cinq meilleurs : elle seule fait un Mujtahid\n" + B + "Récompenses de l'hôte doublées\n\n#weak Les savants de tout le monde musulman se mettent en route.#!"),
       ("Grand Majlis", B + "Twice as many guests, and masters from neighbouring realms\n" + B + "A final disputation among the best five: it alone makes a Mujtahid\n" + B + "Host rewards are doubled\n\n#weak The scholars of the whole Muslim world take to the road.#!"))
-    L.add("oumma_majlis_grand_needs_madrasa_tt", "Avoir une madrasa de niveau III dans son domaine (de niveau I pour un calife)",
-          "Have a level III madrasa in your domain (level I for a caliph)")
+    L.add("oumma_majlis_grand_needs_madrasa_tt", "Être calife ou empereur, ou avoir une madrasa de niveau III dans son domaine",
+          "Be a caliph or an emperor, or have a level III madrasa in your domain")
     o("oumma_furusiyya_scale", ("Ampleur de l'épreuve",), ("Scale of the Trial",))
     o("oumma_furusiyya_modest", ("Épreuve ordinaire", B + "Mène aux degrés de Faris et de Mu'allim"), ("Ordinary Trial", B + "Leads to the degrees of Faris and Mu'allim"))
     o("oumma_furusiyya_grand", ("Grande épreuve", B + "Deux fois plus d'invités, et des maîtres venus des royaumes voisins\n" + B + "Une bataille finale entre les cinq meilleurs : elle seule fait un Ustadh\n" + B + "Récompenses de l'hôte doublées"),
       ("Grand Trial", B + "Twice as many guests, and masters from neighbouring realms\n" + B + "A final battle among the best five: it alone makes an Ustadh\n" + B + "Host rewards are doubled"))
-    L.add("oumma_furusiyya_grand_needs_ribat_tt", "Avoir un ribat dans son domaine", "Have a ribat in your domain")
+    L.add("oumma_furusiyya_grand_needs_ribat_tt", "Être calife ou empereur, ou avoir un ribat dans son domaine", "Be a caliph or an emperor, or have a ribat in your domain")
     o("oumma_exam_severity", ("Sévérité des maîtres",), ("Severity of the Masters",))
     pts = lambda d: " / ".join(str(REQUIRED[i] + d) for i in (1, 2, 3))
     o("oumma_exam_lenient", ("Maîtres indulgents", B + f"Points demandés pour les trois degrés : {pts(-10)}\n" + B + "Récompenses de l'hôte réduites de moitié"),

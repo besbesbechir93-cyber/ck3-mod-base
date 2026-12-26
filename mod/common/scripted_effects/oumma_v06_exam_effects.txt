@@ -187,6 +187,10 @@ oumma_exam_expel_effect = {
 
 # Phase finale (scope = hôte) : les meilleurs seulement, comme palace_examination_scoreboard_setup_effect.
 oumma_exam_pick_finalists_effect = {
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.11.0|event=exam_grand_final|host=[THIS.Char.GetLogName]"
+	}
 	scope:activity = {
 		every_guest_subset = {
 			name = oumma_scoreboard
@@ -199,7 +203,7 @@ oumma_exam_pick_finalists_effect = {
 				is_alive = yes
 				NOT = { has_variable = been_caught_cheating_longterm }
 			}
-			order_by = oumma_exam_score_value
+			order_by = oumma_exam_finalist_order
 			max = oumma_exam_finalists_max
 			check_range_bounds = no
 			set_variable = oumma_exam_finalist
@@ -481,6 +485,10 @@ oumma_exam_grant_ilm_effect = {
 		if = { limit = { has_trait = oumma_talib } remove_trait = oumma_talib }
 		if = { limit = { has_trait = oumma_faqih } remove_trait = oumma_faqih }
 		add_trait = oumma_mujtahid
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.11.0|event=exam_third_degree|who=[THIS.Char.GetLogName]"
+		}
 	}
 	if = {
 		limit = {
@@ -510,6 +518,10 @@ oumma_exam_grant_furu_effect = {
 		if = { limit = { has_trait = oumma_faris } remove_trait = oumma_faris }
 		if = { limit = { has_trait = oumma_muallim } remove_trait = oumma_muallim }
 		add_trait = oumma_ustadh
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.11.0|event=exam_third_degree|who=[THIS.Char.GetLogName]"
+		}
 	}
 	if = {
 		limit = { var:oumma_exam_result = 2 }

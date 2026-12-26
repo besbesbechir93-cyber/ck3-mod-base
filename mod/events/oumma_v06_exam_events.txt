@@ -127,7 +127,10 @@ oumma_exam.0002 = {
 	}
 	option = {
 		name = oumma_exam.0002.a
-		add_legitimacy = miniscule_legitimacy_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = miniscule_legitimacy_gain
+		}
 		scope:activity = {
 			every_guest_subset = {
 				name = imperial_examiners
@@ -1148,7 +1151,10 @@ oumma_exam.0051 = {
 	}
 	option = {
 		name = oumma_exam.0051.a
-		add_legitimacy = minor_legitimacy_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
 		scope:examiner = {
 			add_opinion = { target = root modifier = hate_opinion opinion = -50 }
 			add_prestige = major_prestige_loss
@@ -2824,7 +2830,10 @@ oumma_exam.0120 = {
 	}
 	option = {
 		name = oumma_exam.0120.a
-		add_legitimacy = miniscule_legitimacy_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = miniscule_legitimacy_gain
+		}
 		scope:entrant = {
 			oumma_exam_expel_effect = yes
 			add_prestige = medium_prestige_loss
@@ -2916,7 +2925,10 @@ oumma_exam.0121 = {
 			add_character_flag = oumma_exam_cheated
 			add_opinion = { target = root modifier = grateful_opinion opinion = 30 }
 		}
-		add_legitimacy = minor_legitimacy_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
 		stress_and_fulfillment_impact = {
 			just = major_stress_impact_gain
 			honest = medium_stress_impact_gain
@@ -2928,7 +2940,10 @@ oumma_exam.0121 = {
 	}
 	option = {
 		name = oumma_exam.0121.b
-		add_legitimacy = miniscule_legitimacy_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = miniscule_legitimacy_gain
+		}
 		add_stress = minor_stress_gain
 		scope:relative = { add_opinion = { target = root modifier = disappointed_opinion opinion = -15 } }
 		ai_chance = {
@@ -3016,7 +3031,10 @@ oumma_exam.0122 = {
 					title = oumma_exam.0122.b.success
 					left_icon = root
 					add_prestige = medium_prestige_gain
-					add_legitimacy = miniscule_legitimacy_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = miniscule_legitimacy_gain
+					}
 				}
 			}
 			50 = {
@@ -3089,7 +3107,10 @@ oumma_exam.0123 = {
 					left_icon = root
 					right_icon = scope:entrant
 					add_piety = medium_piety_gain
-					add_legitimacy = miniscule_legitimacy_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = miniscule_legitimacy_gain
+					}
 				}
 			}
 			50 = {
@@ -3125,7 +3146,10 @@ oumma_exam.0123 = {
 					left_icon = root
 					right_icon = scope:entrant
 					add_prestige = medium_prestige_gain
-					add_legitimacy = miniscule_legitimacy_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = miniscule_legitimacy_gain
+					}
 				}
 			}
 			50 = {
@@ -3504,7 +3528,10 @@ oumma_exam.0200 = {
 			add_opinion = { target = root modifier = grateful_opinion opinion = 25 }
 		}
 		custom_tooltip = oumma_exam.0200.fav.tt
-		add_legitimacy = miniscule_legitimacy_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = miniscule_legitimacy_loss
+		}
 		ai_chance = {
 			base = 20
 		}

@@ -136,3 +136,8 @@ oumma_exam_candidates_missing = {
 	min = 0
 }
 oumma_exam_finalists_max = 5
+# Seule la finale donne le troisième degré : à points égaux, qui vise plus haut a passé des épreuves plus dures.
+oumma_exam_finalist_order = {
+	value = oumma_exam_score_value
+	add = { value = oumma_exam_degree_sought subtract = 1 multiply = 15 }
+}

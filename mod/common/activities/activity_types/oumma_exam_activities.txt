@@ -57,10 +57,8 @@ activity_oumma_majlis = {
 					custom_tooltip = {
 						text = oumma_majlis_grand_needs_madrasa_tt
 						OR = {
-							AND = {
-								oumma_is_caliph_trigger = yes
-								any_directly_owned_province = { has_building_or_higher = pb_oumma_madrasa_01 }
-							}
+							oumma_is_caliph_trigger = yes
+							highest_held_title_tier >= tier_empire
 							any_directly_owned_province = { has_building_or_higher = pb_oumma_madrasa_03 }
 						}
 					}
@@ -70,7 +68,13 @@ activity_oumma_majlis = {
 						add = { value = 100 desc = oumma_majlis_grand }
 					}
 				}
-				ai_will_do = { value = 100 }
+				ai_will_do = {
+					value = 100
+					if = {
+						limit = { short_term_gold < 250 }
+						add = -100
+					}
+				}
 			}
 		}
 		oumma_exam_severity = {
@@ -497,7 +501,11 @@ activity_oumma_furusiyya = {
 				is_valid = {
 					custom_tooltip = {
 						text = oumma_furusiyya_grand_needs_ribat_tt
-						any_directly_owned_province = { province_has_district = oumma_ribat_district }
+						OR = {
+							oumma_is_caliph_trigger = yes
+							highest_held_title_tier >= tier_empire
+							any_directly_owned_province = { province_has_district = oumma_ribat_district }
+						}
 					}
 				}
 				cost = {
@@ -505,7 +513,13 @@ activity_oumma_furusiyya = {
 						add = { value = 100 desc = oumma_furusiyya_grand }
 					}
 				}
-				ai_will_do = { value = 100 }
+				ai_will_do = {
+					value = 100
+					if = {
+						limit = { short_term_gold < 250 }
+						add = -100
+					}
+				}
 			}
 		}
 		oumma_exam_severity = {
