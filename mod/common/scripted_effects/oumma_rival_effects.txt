@@ -202,19 +202,32 @@ oumma_rival_mahdi_rise_effect = {
 			limit = { NOT = { exists = scope:oumma_rival_mahdi } }
 			create_character = {
 				name = Abdullah
-				age = { 34 40 }
+				age = 38
 				gender_female_chance = 0
 				location = title:c_constantine.title_province
 				faith = faith:shia
 				rite = rite:ismaili
 				culture = title:c_kairwan.culture
-				dynasty = dynasty:589
+				dynasty = none
 				trait = sayyid
 				trait = education_diplomacy_3
 				trait = zealous
 				trait = ambitious
 				random_traits = yes
 				save_scope_as = oumma_rival_mahdi
+			}
+			# create_character ignorait « dynasty = dynasty:589 » en jeu et tirait une dynastie au hasard.
+			# Comme dans l'histoire du jeu, il est le fils de Hussayn, dixième imam ismaélien.
+			if = {
+				limit = { exists = character:33920.house }
+				scope:oumma_rival_mahdi = {
+					set_father = character:33920
+					set_house = character:33920.house
+				}
+			}
+			else_if = {
+				limit = { exists = dynasty:589.dynast.house }
+				scope:oumma_rival_mahdi = { set_house = dynasty:589.dynast.house }
 			}
 		}
 		title:d_shiite = {
