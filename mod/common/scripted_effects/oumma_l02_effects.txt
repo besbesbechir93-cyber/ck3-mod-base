@@ -168,7 +168,32 @@ oumma_l02_yearly_effect = {
 		save_scope_as = oumma_l02_hegemon
 		oumma_dar_yearly_realm_effect = yes
 	}
+	# Un hégémon mineur, captif ou incapable ne peut inviter personne : l'usure
+	# attend qu'il puisse signer.
 	if = {
+		limit = {
+			scope:oumma_l02_hegemon = {
+				oumma_l02_member_count < oumma_l02_members_minimum
+				oumma_l01_signing_trigger = no
+			}
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			scope:oumma_l02_hegemon = {
+				if = {
+					limit = { is_adult = no }
+					error_log = "OUMMA|v=0.10.0|event=dar_members_short|reason=hegemon_minor|who=[THIS.Char.GetLogName]"
+				}
+				else_if = {
+					limit = { is_imprisoned = yes }
+					error_log = "OUMMA|v=0.10.0|event=dar_members_short|reason=hegemon_captive|who=[THIS.Char.GetLogName]"
+				}
+				else = { error_log = "OUMMA|v=0.10.0|event=dar_members_short|reason=hegemon_incapable|who=[THIS.Char.GetLogName]" }
+			}
+			oumma_log_date_effect = yes
+		}
+	}
+	else_if = {
 		limit = {
 			title:h_dar_al_islam = {
 				NOR = {
@@ -238,6 +263,7 @@ oumma_l02_ai_seek_members_effect = {
 					}
 				}
 			}
+			save_scope_as = oumma_l02_asked_ruler
 			run_interaction = {
 				interaction = oumma_l02_invite_member_interaction
 				actor = scope:oumma_l02_inviter
@@ -245,6 +271,19 @@ oumma_l02_ai_seek_members_effect = {
 				send_threshold = maybe
 			}
 		}
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		if = {
+			limit = { exists = scope:oumma_l02_asked_ruler }
+			error_log = "OUMMA|v=0.10.0|event=dar_members_short|reason=invitations_sent|who=[THIS.Char.GetLogName]"
+		}
+		else_if = {
+			limit = { exists = scope:oumma_l02_invited_ruler }
+			error_log = "OUMMA|v=0.10.0|event=dar_members_short|reason=invitation_invalid|who=[THIS.Char.GetLogName]"
+		}
+		else = { error_log = "OUMMA|v=0.10.0|event=dar_members_short|reason=no_ruler_in_range|who=[THIS.Char.GetLogName]" }
+		oumma_log_date_effect = yes
 	}
 }
 
