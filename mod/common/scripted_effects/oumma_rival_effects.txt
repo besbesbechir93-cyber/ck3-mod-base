@@ -317,6 +317,7 @@ oumma_rival_seek_recognition_effect = {
 			oumma_l01_signing_trigger = yes
 			faith = scope:oumma_rival_seeker.faith
 			in_diplomatic_range = scope:oumma_rival_seeker
+			NOT = { is_at_war_with = scope:oumma_rival_seeker }
 			# is_character_interaction_valid ne lit pas can_send : mêmes conditions ici.
 			OR = {
 				oumma_l01_caliph_trigger = no
