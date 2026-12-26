@@ -1,5 +1,8 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Grand émir (0.11.0, E-101).** Un émir peut dominer le calife. Le type `oumma_great_emirate` reprend le vizirat du jeu : fenêtre de partage du pouvoir, balance, mandats, détournement, emprisonnement. Nomination, réclamation, renvoi, prêche du vendredi, guerre pour la charge, déposition du calife au profit de son héritier, quinze évènements. Générateur `tools/gen/v11/gen_great_emir.py`. Contrôles statiques seulement.
+- **Examens, ijâza, mérite et commandants (0.11.0, E-100).** Majlis et furusiyya suivent les examens impériaux du jeu : phases, évènements dans la fenêtre d'activité, triche, classement, remise du diplôme. Paliers de mérite communs aux deux carrières, troisième niveau de commandant (ustâdh), score de nomination aligné sur le mérite attendu pour le siège. Générateurs `tools/gen/v11/gen_exams.py` et `exam_events.py`. Contrôles statiques seulement. Nouvelle partie conseillée.
+
 - **Califats rivaux (E-089).** Seul un calife fonde le Dar. Fatimides vers 908, Omeyyades vers 929, autres prétendants, reconnaissances disputées. Conception : `docs/dev/CALIFATS_CONCEPTION.md`. Contrôles statiques seulement. Nouvelle partie obligatoire.
 
 - **L'IA et la fondation du Dar (E-088).** Base `82d18422a`. Les empereurs IA cherchent activement la voie diplomatique ; les conditions ne changent pas. Contrôles statiques seulement. Prochain essai : partie normale 867-967.

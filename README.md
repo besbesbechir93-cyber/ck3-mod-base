@@ -15,11 +15,12 @@ Aucun DLC n'est requis. Le jeu se joue en anglais ou en français (textes FR + E
 - **Quartiers islamiques** (districts) : madrasa, souk, mosquée-waqf, ribat, plus une décision pour ouvrir un emplacement dans une ville pleine.
 - **Mode de vie Dîn** (7ᵉ mode de vie, 3 arbres) et traits de savant et de cavalier (Hafiz, Talib, Faqih, Mujtahid, Faris, Muʿallim), avec un vrai secret de diplôme acheté.
 - **Activités** (menu Activities), sans DLC :
-  - *Majlis al-ʿIlm* : les invités qui choisissent « Passer l'examen » affrontent récitation, droit et débat ; option « Grand majlis du calife ».
+  - *Majlis al-ʿIlm* : les invités qui choisissent « Passer l'examen » passent les épreuves comme aux examens impériaux du jeu de base : place, copie, tricherie, puis remise de l'ijâza ; option « Grand majlis du calife ».
   - *Épreuve de furusiyya* : équitation, arc, tactique.
   - *Khutba du vendredi* : le nom cité (calife, protecteur, soi-même, personne) change la légitimité du calife et l'approbation des oulémas.
   - *Caravane du hajj* : le groupe voyage jusqu'à La Mecque et devient hajji.
   - *Conseil de réconciliation* : paix blanche possible entre musulmans en guerre.
+- **Grand émir** : un vassal puissant peut dominer le calife par la fenêtre de partage du pouvoir du jeu, prendre la charge par la guerre et changer de calife.
 - **Rayonnement, Dar al-Islam par l'unité, invasions des steppes, commerce et caravanes, chronique régionale.**
 
 ### Accords négociés (0.9, règle de nouvelle partie)

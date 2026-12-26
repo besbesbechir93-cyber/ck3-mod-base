@@ -1,0 +1,64 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_great_emir.py : ne pas modifier à la main.
+
+# scope = calife. Installe (ou remplace) le grand émir.
+oumma_install_great_emir_effect = {
+	custom_tooltip = oumma_install_great_emir_tt
+	hidden_effect = {
+		if = {
+			limit = { has_active_diarchy = yes }
+			end_diarchy = yes
+		}
+		try_start_diarchy = oumma_great_emirate
+		set_diarch = $EMIR$
+		set_diarchy_swing = $SWING$
+		# Le mod a ses propres scènes d'entrée en charge : pas de celle de la régence en plus.
+		$EMIR$ = {
+			add_character_flag = has_had_diarch_intro_event_flag
+			trigger_event = {
+				id = oumma_great_emir.0021
+				days = 5
+			}
+		}
+		trigger_event = {
+			id = oumma_great_emir.0020
+			days = 5
+		}
+	}
+}
+
+# scope = grand émir. Le calife change, la charge reste.
+oumma_replace_caliph_effect = {
+	liege = { save_scope_as = old_caliph }
+	add_piety = major_piety_loss
+	add_prestige = major_prestige_gain
+	custom_tooltip = oumma_replace_caliph_tt
+	scope:old_caliph = {
+		add_opinion = {
+			target = root
+			modifier = hate_opinion
+			opinion = -100
+		}
+		depose_effect = { DEPOSER = root }
+	}
+	trigger_event = {
+		id = oumma_great_emir.0040
+		days = 3
+	}
+}
+
+# scope = calife. Prochain rendez-vous du grand émirat ; un ancien rendez-vous encore en file ne compte plus.
+oumma_great_emirate_next_pulse_effect = {
+	if = {
+		limit = { has_variable = oumma_great_emirate_pulse_id }
+		change_variable = { name = oumma_great_emirate_pulse_id add = 1 }
+	}
+	else = { set_variable = { name = oumma_great_emirate_pulse_id value = 1 } }
+	save_scope_value_as = {
+		name = oumma_pulse_id
+		value = var:oumma_great_emirate_pulse_id
+	}
+	trigger_event = {
+		on_action = oumma_great_emirate_pulse
+		months = { 9 18 }
+	}
+}

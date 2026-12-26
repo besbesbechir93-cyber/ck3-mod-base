@@ -1,0 +1,57 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_great_emir.py : ne pas modifier à la main.
+
+# Greffés sur les on_actions du jeu : la racine est le calife.
+on_entered_diarchy = { on_actions = { oumma_great_emirate_start } }
+
+oumma_great_emirate_start = {
+	trigger = { oumma_has_great_emir_trigger = yes }
+	effect = {
+		oumma_great_emirate_next_pulse_effect = yes
+	}
+}
+
+# Se relance de lui-même tant que le grand émirat dure, comme cycle_vizierate_politicking_events_on_action.
+oumma_great_emirate_pulse = {
+	trigger = {
+		oumma_has_great_emir_trigger = yes
+		has_variable = oumma_great_emirate_pulse_id
+		var:oumma_great_emirate_pulse_id = scope:oumma_pulse_id
+	}
+	effect = {
+		if = {
+			limit = {
+				NOT = { is_at_war_with = diarch }
+				diarch = { is_imprisoned = no }
+			}
+			random_list = {
+				50 = { trigger_event = { on_action = oumma_great_emirate_caliph_events } }
+				50 = {
+					diarch = { trigger_event = { on_action = oumma_great_emirate_emir_events } }
+				}
+			}
+		}
+		oumma_great_emirate_next_pulse_effect = yes
+	}
+}
+
+oumma_great_emirate_caliph_events = {
+	random_events = {
+		50 = 0
+		100 = oumma_great_emir.0100
+		100 = oumma_great_emir.0101
+		100 = oumma_great_emir.0102
+		60 = oumma_great_emir.0103
+		100 = oumma_great_emir.0104
+		100 = oumma_great_emir.0105
+		500 = oumma_great_emir.0106
+	}
+}
+
+oumma_great_emirate_emir_events = {
+	random_events = {
+		50 = 0
+		100 = oumma_great_emir.0110
+		60 = oumma_great_emir.0112
+		100 = oumma_great_emir.0113
+	}
+}

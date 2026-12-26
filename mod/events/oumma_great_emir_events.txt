@@ -1,0 +1,893 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_great_emir.py : ne pas modifier à la main.
+namespace = oumma_great_emir
+
+oumma_great_emir.0010 = {
+	type = character_event
+	title = oumma_great_emir.0010.t
+	desc = oumma_great_emir.0010.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:caliph
+		animation = dismissal
+	}
+	trigger = {
+		exists = liege
+		liege != this
+		liege = { oumma_great_emir_caliph_trigger = yes }
+		is_available_adult = yes
+		NOT = { is_at_war_with = liege }
+	}
+	immediate = {
+		liege = { save_scope_as = caliph }
+	}
+	option = {
+		name = oumma_great_emir.0010.a
+		start_war = {
+			casus_belli = oumma_great_emirate_war
+			target = scope:caliph
+		}
+		stress_and_fulfillment_impact = { loyal = major_stress_impact_gain }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+			modifier = { add = 60 max_military_strength > scope:caliph.max_military_strength }
+			modifier = { factor = 0 max_military_strength < scope:caliph.oumma_great_emir_half_strength }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0010.b
+		add_prestige = minor_prestige_loss
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_great_emir.0010.c
+		add_prestige = medium_prestige_loss
+		scope:caliph = { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+}
+
+oumma_great_emir.0012 = {
+	hidden = yes
+	trigger = {
+		is_alive = yes
+		is_imprisoned = no
+		exists = liege
+		liege != this
+		liege = { oumma_great_emir_caliph_trigger = yes }
+	}
+	immediate = {
+		save_scope_as = new_emir
+		liege = { oumma_install_great_emir_effect = { EMIR = scope:new_emir SWING = oumma_great_emir_forced_swing } }
+	}
+}
+
+oumma_great_emir.0020 = {
+	type = character_event
+	title = oumma_great_emir.0020.t
+	desc = oumma_great_emir.0020.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:great_emir
+		animation = personality_bold
+	}
+	trigger = {
+		oumma_has_great_emir_trigger = yes
+		is_adult = yes
+	}
+	immediate = {
+		diarch = { save_scope_as = great_emir }
+	}
+	option = {
+		name = oumma_great_emir.0020.a
+		add_piety = medium_piety_gain
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_great_emir.0020.b
+		add_intrigue_lifestyle_xp = 500
+		change_diarchy_swing = minor_sop_swing_liege_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_great_emir.0021 = {
+	type = character_event
+	title = oumma_great_emir.0021.t
+	desc = oumma_great_emir.0021.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:caliph
+		animation = throne_room_ruler
+	}
+	trigger = {
+		is_diarch = yes
+		liege ?= { oumma_has_great_emir_trigger = yes }
+	}
+	immediate = {
+		liege = { save_scope_as = caliph }
+	}
+	option = {
+		name = oumma_great_emir.0021.a
+		scope:caliph = { add_opinion = { target = root modifier = pleased_opinion opinion = 25 } }
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_honor = 1 }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0021.b
+		scope:caliph = { change_diarchy_swing = minor_sop_swing_diarch_gain }
+		add_prestige = medium_prestige_gain
+		scope:caliph = { add_opinion = { target = root modifier = suspicion_opinion opinion = -15 } }
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+}
+
+oumma_great_emir.0030 = {
+	type = character_event
+	title = oumma_great_emir.0030.t
+	desc = oumma_great_emir.0030.desc
+	theme = crown
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = threatening
+	}
+	right_portrait = {
+		character = scope:caliph
+		animation = fear
+	}
+	trigger = {
+		is_diarch = yes
+		liege ?= { oumma_has_great_emir_trigger = yes }
+	}
+	immediate = {
+		liege = { save_scope_as = caliph }
+		scope:caliph.primary_heir ?= { save_scope_as = heir }
+	}
+	option = {
+		name = oumma_great_emir.0030.a
+		oumma_replace_caliph_effect = yes
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_great_emir.0030.b
+		scope:caliph = {
+			add_stress = major_stress_gain
+			change_diarchy_swing = minor_sop_swing_diarch_gain
+		}
+		add_dread = medium_dread_gain
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_compassion = 1 }
+		}
+	}
+}
+
+oumma_great_emir.0040 = {
+	hidden = yes
+	trigger = {
+		is_alive = yes
+		is_imprisoned = no
+		exists = liege
+		liege != this
+		liege = {
+			oumma_great_emir_caliph_trigger = yes
+			NOT = { oumma_has_great_emir_trigger = yes }
+		}
+	}
+	immediate = {
+		save_scope_as = new_emir
+		liege = {
+			oumma_install_great_emir_effect = { EMIR = scope:new_emir SWING = oumma_great_emir_forced_swing }
+			if = {
+				limit = { has_legitimacy = yes }
+				add_legitimacy = medium_legitimacy_loss
+			}
+		}
+	}
+}
+
+oumma_great_emir.0100 = {
+	type = character_event
+	title = oumma_great_emir.0100.t
+	desc = oumma_great_emir.0100.desc
+	theme = stewardship
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:great_emir
+		animation = personality_cynical
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		oumma_has_great_emir_trigger = yes
+		is_adult = yes
+	}
+	immediate = {
+		diarch = { save_scope_as = great_emir }
+	}
+	option = {
+		name = oumma_great_emir.0100.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		change_diarchy_swing = medium_sop_swing_liege_gain
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0100.b
+		change_diarchy_swing = medium_sop_swing_diarch_gain
+		scope:great_emir = { add_gold = medium_gold_value }
+		scope:great_emir = { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_great_emir.0100.c
+		scope:great_emir = {
+			add_character_modifier = { modifier = oumma_great_emir_unpaid_troops_modifier years = 3 }
+		}
+		scope:great_emir = { add_opinion = { target = root modifier = angry_opinion opinion = -30 } }
+		random = {
+			chance = 30
+			capital_county = { add_county_modifier = { modifier = oumma_great_emir_plunder_modifier years = 5 } }
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_great_emir.0101 = {
+	type = character_event
+	title = oumma_great_emir.0101.t
+	desc = oumma_great_emir.0101.desc
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		character = scope:great_emir
+		animation = personality_bold
+	}
+	cooldown = { years = 12 }
+	trigger = {
+		oumma_has_great_emir_trigger = yes
+		is_adult = yes
+	}
+	immediate = {
+		diarch = { save_scope_as = great_emir }
+	}
+	option = {
+		name = oumma_great_emir.0101.a
+		duel = {
+			skill = diplomacy
+			target = scope:great_emir
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_great_emir.0101.success
+				change_diarchy_swing = medium_sop_swing_liege_gain
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_great_emir.0101.failure
+				add_prestige = medium_prestige_loss
+				change_diarchy_swing = minor_sop_swing_diarch_gain
+				add_character_modifier = { modifier = oumma_great_emir_palace_guard_modifier years = 5 }
+			}
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0101.b
+		add_character_modifier = { modifier = oumma_great_emir_palace_guard_modifier years = 2 }
+		remove_short_term_gold = minor_gold_value
+		add_intrigue_lifestyle_xp = 500
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_great_emir.0102 = {
+	type = character_event
+	title = oumma_great_emir.0102.t
+	desc = oumma_great_emir.0102.desc
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:rival_emir
+		animation = scheme
+	}
+	cooldown = { years = 10 }
+	trigger = {
+		oumma_has_great_emir_trigger = yes
+		is_adult = yes
+		any_powerful_vassal = {
+			is_adult = yes
+			is_ai = yes
+			is_diarch = no
+			oumma_is_muslim_trigger = yes
+		}
+	}
+	immediate = {
+		diarch = { save_scope_as = great_emir }
+		random_powerful_vassal = {
+			limit = {
+				is_adult = yes
+				is_ai = yes
+				is_diarch = no
+				oumma_is_muslim_trigger = yes
+			}
+			save_scope_as = rival_emir
+		}
+	}
+	option = {
+		name = oumma_great_emir.0102.a
+		duel = {
+			skill = intrigue
+			target = scope:great_emir
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_great_emir.0102.success
+				change_diarchy_swing = major_sop_swing_liege_gain
+				scope:rival_emir = { add_opinion = { target = root modifier = pleased_opinion opinion = 25 } }
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_great_emir.0102.failure
+				change_diarchy_swing = medium_sop_swing_diarch_gain
+				scope:great_emir = {
+					add_opinion = { target = root modifier = angry_opinion opinion = -40 }
+					trigger_event = { id = oumma_great_emir.0111 days = 5 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0102.b
+		scope:great_emir = { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		scope:rival_emir = { add_opinion = { target = root modifier = angry_opinion opinion = -50 } }
+		scope:great_emir = {
+			progress_towards_rival_effect = {
+				CHARACTER = scope:rival_emir
+				REASON = rival_accused_cheater
+				OPINION = default_rival_opinion
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_great_emir.0102.c
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_great_emir.0103 = {
+	type = character_event
+	title = oumma_great_emir.0103.t
+	desc = oumma_great_emir.0103.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:great_emir
+		animation = personality_honorable
+	}
+	cooldown = { years = 25 }
+	trigger = {
+		oumma_has_great_emir_trigger = yes
+		is_adult = yes
+		diarch = { has_any_nickname = no }
+	}
+	immediate = {
+		diarch = { save_scope_as = great_emir }
+	}
+	option = {
+		name = oumma_great_emir.0103.a
+		scope:great_emir = { give_nickname = nick_oumma_adud_ad_dawla }
+		change_diarchy_swing = minor_sop_swing_diarch_gain
+		scope:great_emir = { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_great_emir.0103.b
+		scope:great_emir = { give_nickname = nick_oumma_sayf_ad_dawla }
+		change_diarchy_swing = minor_sop_swing_diarch_gain
+		scope:great_emir = { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_great_emir.0103.c
+		trigger = {
+			scope:great_emir = { short_term_gold >= medium_gold_value }
+		}
+		scope:great_emir = {
+			pay_short_term_gold = {
+				target = root
+				gold = medium_gold_value
+			}
+			give_nickname = nick_oumma_mu_izz_ad_dawla
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_great_emir.0103.d
+		scope:great_emir = { add_opinion = { target = root modifier = insult_opinion opinion = -30 } }
+		change_diarchy_swing = minor_sop_swing_liege_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = miniscule_legitimacy_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_great_emir.0104 = {
+	type = character_event
+	title = oumma_great_emir.0104.t
+	desc = oumma_great_emir.0104.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:great_emir
+		animation = disapproval
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		oumma_has_great_emir_trigger = yes
+		is_adult = yes
+		is_travelling = no
+	}
+	immediate = {
+		diarch = { save_scope_as = great_emir }
+	}
+	option = {
+		name = oumma_great_emir.0104.a
+		change_diarchy_swing = medium_sop_swing_liege_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		add_piety = medium_piety_gain
+		scope:great_emir = { add_opinion = { target = root modifier = annoyed_opinion opinion = -20 } }
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0104.b
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_great_emir.0104.success
+				change_diarchy_swing = major_sop_swing_liege_gain
+				add_piety = major_piety_gain
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_great_emir.0104.failure
+				change_diarchy_swing = minor_sop_swing_diarch_gain
+				add_piety = medium_piety_loss
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_great_emir.0104.c
+		change_diarchy_swing = minor_sop_swing_diarch_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = -0.5 }
+		}
+	}
+}
+
+oumma_great_emir.0105 = {
+	type = character_event
+	title = oumma_great_emir.0105.t
+	desc = oumma_great_emir.0105.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:great_emir
+		animation = personality_greedy
+	}
+	cooldown = { years = 10 }
+	trigger = {
+		oumma_has_great_emir_trigger = yes
+		is_adult = yes
+	}
+	immediate = {
+		diarch = { save_scope_as = great_emir }
+	}
+	option = {
+		name = oumma_great_emir.0105.a
+		change_diarchy_swing = minor_sop_swing_liege_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		scope:great_emir = { add_opinion = { target = root modifier = annoyed_opinion opinion = -25 } }
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_honor = 1 }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0105.b
+		add_gold = medium_gold_value
+		add_piety = medium_piety_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_greed = 1 ai_honor = -1 }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0105.c
+		change_diarchy_swing = minor_sop_swing_diarch_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_great_emir.0106 = {
+	type = character_event
+	title = oumma_great_emir.0106.t
+	desc = oumma_great_emir.0106.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = celebrate_sword
+	}
+	right_portrait = {
+		character = scope:great_emir
+		animation = shame
+	}
+	cooldown = { years = 15 }
+	trigger = {
+		oumma_has_great_emir_trigger = yes
+		is_adult = yes
+		diarchy_swing <= 15
+	}
+	immediate = {
+		diarch = { save_scope_as = great_emir }
+	}
+	option = {
+		name = oumma_great_emir.0106.a
+		end_diarchy = yes
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		add_prestige = major_prestige_gain
+		scope:great_emir = { add_opinion = { target = root modifier = angry_opinion opinion = -40 } }
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_great_emir.0106.b
+		scope:great_emir = { add_opinion = { target = root modifier = grateful_opinion opinion = 50 } }
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_great_emir.0110 = {
+	type = character_event
+	title = oumma_great_emir.0110.t
+	desc = oumma_great_emir.0110.desc
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		is_diarch = yes
+		liege ?= { oumma_has_great_emir_trigger = yes }
+	}
+	immediate = {
+		liege = { save_scope_as = caliph }
+	}
+	option = {
+		name = oumma_great_emir.0110.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		scope:caliph = { change_diarchy_swing = minor_sop_swing_diarch_gain }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0110.b
+		scope:caliph.capital_county = { add_county_modifier = { modifier = oumma_great_emir_plunder_modifier years = 10 } }
+		add_dread = medium_dread_gain
+		add_piety = major_piety_loss
+		scope:caliph = { add_opinion = { target = root modifier = hate_opinion opinion = -40 } }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_compassion = -1 }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0110.c
+		add_character_modifier = { modifier = oumma_great_emir_unpaid_troops_modifier years = 3 }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_great_emir.0111 = {
+	type = character_event
+	title = oumma_great_emir.0111.t
+	desc = oumma_great_emir.0111.desc
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:caliph
+		animation = fear
+	}
+	trigger = {
+		is_diarch = yes
+		liege ?= { oumma_has_great_emir_trigger = yes }
+	}
+	immediate = {
+		liege = { save_scope_as = caliph }
+	}
+	option = {
+		name = oumma_great_emir.0111.a
+		scope:caliph = {
+			change_diarchy_swing = major_sop_swing_diarch_gain
+			add_character_modifier = { modifier = oumma_great_emir_palace_guard_modifier years = 5 }
+		}
+		add_piety = medium_piety_loss
+		scope:caliph = { add_opinion = { target = root modifier = hate_opinion opinion = -40 } }
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_vengefulness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0111.b
+		trigger = {
+			NOT = { has_hook = scope:caliph }
+		}
+		add_hook = { type = weak_blackmail_hook target = scope:caliph }
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_great_emir.0111.c
+		scope:caliph = { add_opinion = { target = root modifier = respect_opinion opinion = 30 } }
+		stress_and_fulfillment_impact = { forgiving = medium_stress_impact_loss }
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_compassion = 1 }
+		}
+	}
+}
+
+oumma_great_emir.0112 = {
+	type = character_event
+	title = oumma_great_emir.0112.t
+	desc = oumma_great_emir.0112.desc
+	theme = stewardship
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	cooldown = { years = 20 }
+	trigger = {
+		is_diarch = yes
+		liege ?= { oumma_has_great_emir_trigger = yes }
+	}
+	immediate = {
+		liege = { save_scope_as = caliph }
+	}
+	option = {
+		name = oumma_great_emir.0112.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		scope:caliph.capital_county = { add_county_modifier = { modifier = oumma_great_emir_works_modifier years = 20 } }
+		add_piety = major_piety_gain
+		scope:caliph = { add_opinion = { target = root modifier = pleased_opinion opinion = 30 } }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 short_term_gold < massive_gold_value }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0112.b
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		scope:caliph.capital_county = { add_county_modifier = { modifier = oumma_great_emir_works_modifier years = 20 } }
+		add_prestige = major_prestige_gain
+		scope:caliph = { change_diarchy_swing = medium_sop_swing_diarch_gain }
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0 short_term_gold < massive_gold_value }
+		}
+	}
+	option = {
+		name = oumma_great_emir.0112.c
+		add_martial_lifestyle_xp = 500
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_great_emir.0113 = {
+	type = character_event
+	title = oumma_great_emir.0113.t
+	desc = oumma_great_emir.0113.desc
+	theme = realm
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	right_portrait = {
+		character = scope:caliph
+		animation = personality_honorable
+	}
+	cooldown = { years = 12 }
+	trigger = {
+		is_diarch = yes
+		liege ?= { oumma_has_great_emir_trigger = yes }
+	}
+	immediate = {
+		liege = { save_scope_as = caliph }
+	}
+	option = {
+		name = oumma_great_emir.0113.a
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_great_emir.0113.success
+				add_prestige = medium_prestige_gain
+				scope:caliph = { change_diarchy_swing = minor_sop_swing_diarch_gain }
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_great_emir.0113.failure
+				add_prestige = medium_prestige_loss
+				scope:caliph.capital_county = { change_county_control = -20 }
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_great_emir.0113.b
+		scope:caliph = {
+			change_diarchy_swing = medium_sop_swing_liege_gain
+			add_piety = medium_piety_gain
+		}
+		scope:caliph = { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+

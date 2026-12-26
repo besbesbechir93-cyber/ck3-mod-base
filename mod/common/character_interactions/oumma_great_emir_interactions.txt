@@ -1,0 +1,554 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_great_emir.py : ne pas modifier à la main.
+
+# Le calife choisit lui-même son grand émir (d'après appoint_vizier_interaction)
+oumma_appoint_great_emir_interaction = {
+	category = interaction_category_diarch
+	icon = icon_declare_me_regent
+	desc = oumma_appoint_great_emir_interaction_desc
+	interface_priority = 20
+
+	is_available = {
+		oumma_great_emir_caliph_trigger = yes
+	}
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = {
+			is_ruler = yes
+			highest_held_title_tier >= tier_duchy
+			liege ?= scope:actor
+			NOT = { is_diarch_of_target = scope:actor }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = { has_active_diarchy = no }
+		scope:recipient = {
+			custom_tooltip = {
+				text = oumma_great_emir_candidate_tt
+				oumma_great_emir_candidate_trigger = yes
+			}
+			is_diarch_valid_trigger = yes
+		}
+	}
+
+	cooldown = { years = 5 }
+	cost = { prestige = major_prestige_value }
+
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = {
+			oumma_install_great_emir_effect = { EMIR = scope:recipient SWING = 30 }
+			stress_and_fulfillment_impact = {
+				paranoid = major_stress_impact_gain
+				arrogant = minor_stress_impact_gain
+				trusting = minor_stress_impact_loss
+				lazy = medium_stress_impact_loss
+			}
+			if = {
+				limit = { has_legitimacy = yes }
+				add_legitimacy = minor_legitimacy_loss
+			}
+		}
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = grateful_opinion
+				opinion = 40
+			}
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = vassals
+		max = 10
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	# Un calife ne partage l'épée que lorsqu'il ne peut plus la tenir seul.
+	ai_will_do = {
+		base = -50
+		modifier = {
+			add = 40
+			scope:actor = { is_at_war = yes }
+		}
+		modifier = {
+			add = 30
+			scope:actor = {
+				has_legitimacy = yes
+				legitimacy_level <= 1
+			}
+		}
+		modifier = {
+			add = 20
+			scope:actor = { OR = { is_adult = no has_trait = lazy has_trait = craven has_trait = content } }
+		}
+		modifier = {
+			add = -40
+			scope:actor = { OR = { has_trait = ambitious has_trait = arrogant has_trait = paranoid } }
+		}
+		modifier = {
+			add = 15
+			scope:recipient.martial >= high_skill_rating
+		}
+		opinion_modifier = {
+			who = scope:actor
+			opinion_target = scope:recipient
+			multiplier = 0.5
+		}
+	}
+}
+
+# L'émir réclame la charge (d'après declare_me_regent_interaction)
+oumma_demand_great_emirate_interaction = {
+	category = interaction_category_diarch
+	icon = icon_declare_me_regent
+	desc = oumma_demand_great_emirate_interaction_desc
+	notification_text = oumma_demand_great_emirate_notification
+	interface_priority = 20
+	popup_on_receive = yes
+	pause_on_receive = yes
+	ai_maybe = yes
+	can_send_despite_rejection = yes
+	ai_min_reply_days = 4
+	ai_max_reply_days = 9
+
+	is_available = {
+		is_landed = yes
+		highest_held_title_tier >= tier_duchy
+		is_independent_ruler = no
+		liege ?= { oumma_great_emir_caliph_trigger = yes }
+	}
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:recipient = scope:actor.liege
+		scope:actor = {
+			NOT = { is_diarch_of_target = scope:recipient }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			custom_tooltip = {
+				text = oumma_great_emir_candidate_tt
+				oumma_great_emir_candidate_trigger = yes
+			}
+			is_diarch_valid_trigger = yes
+			custom_tooltip = {
+				text = oumma_demand_great_emirate_strength_tt
+				max_military_strength >= scope:recipient.oumma_great_emir_half_strength
+			}
+		}
+		scope:recipient = {
+			custom_tooltip = {
+				text = oumma_demand_great_emirate_weak_tt
+				oumma_great_emir_weak_caliph_trigger = { EMIR = scope:actor }
+			}
+			custom_tooltip = {
+				text = oumma_demand_great_emirate_rival_tt
+				trigger_if = {
+					limit = { oumma_has_great_emir_trigger = yes }
+					diarch.max_military_strength < scope:actor.max_military_strength
+				}
+			}
+		}
+	}
+
+	cooldown_against_recipient = { years = 10 }
+	cost = { prestige = 500 }
+
+	send_options_exclusive = no
+	send_option = {
+		is_valid = {
+			scope:actor = { has_usable_hook = scope:recipient }
+		}
+		flag = hook
+		localization = GENERIC_SPEND_A_HOOK
+	}
+	should_use_extra_icon = {
+		scope:actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	on_accept = {
+		scope:actor = {
+			if = {
+				limit = {
+					scope:hook = yes
+					has_usable_hook = scope:recipient
+				}
+				use_hook = scope:recipient
+			}
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = oumma_demand_great_emirate_success
+				left_icon = scope:recipient
+				scope:recipient = {
+					oumma_install_great_emir_effect = { EMIR = scope:actor SWING = oumma_great_emir_start_swing }
+				}
+			}
+		}
+		scope:recipient = {
+			if = {
+				limit = { has_legitimacy = yes }
+				add_legitimacy = medium_legitimacy_loss
+			}
+		}
+	}
+
+	on_decline = {
+		scope:recipient = {
+			if = {
+				limit = { has_legitimacy = yes }
+				add_legitimacy = minor_legitimacy_gain
+			}
+		}
+		# Céder, ou marcher sur la capitale
+		scope:actor = {
+			trigger_event = {
+				id = oumma_great_emir.0010
+				days = 7
+			}
+		}
+	}
+
+	auto_accept = {
+		scope:recipient = {
+			custom_description = {
+				text = "spending_hook"
+				subject = scope:actor
+				object = scope:recipient
+				scope:hook = yes
+			}
+		}
+	}
+
+	ai_accept = {
+		base = -40
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+		}
+		ai_value_modifier = {
+			who = scope:recipient
+			ai_boldness = -0.5
+		}
+		modifier = {
+			add = 50
+			scope:actor.max_military_strength > scope:recipient.max_military_strength
+			desc = oumma_great_emir_balance.stronger
+		}
+		modifier = {
+			add = 25
+			scope:recipient = {
+				has_legitimacy = yes
+				legitimacy_level <= 1
+			}
+			desc = oumma_great_emir_balance.low_legitimacy
+		}
+		modifier = {
+			add = -30
+			scope:recipient = {
+				has_legitimacy = yes
+				legitimacy_level >= 4
+			}
+			desc = oumma_great_emir_balance.high_legitimacy
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { is_adult = no }
+			desc = oumma_great_emir_balance.child
+		}
+	}
+
+	ai_targets = { ai_recipients = liege }
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 36
+		kingdom = 24
+		empire = 24
+		hegemony = 0
+	}
+
+	ai_will_do = {
+		base = -25
+		ai_value_modifier = {
+			who = scope:actor
+			ai_boldness = 0.5
+			ai_energy = 0.25
+			ai_honor = -0.5
+		}
+		modifier = {
+			add = 40
+			scope:actor = { has_trait = ambitious }
+		}
+		modifier = {
+			add = 25
+			scope:actor.max_military_strength > scope:recipient.max_military_strength
+		}
+		modifier = {
+			add = -60
+			scope:actor = { OR = { has_trait = loyal has_trait = content has_trait = humble } }
+		}
+	}
+}
+
+# Le calife renvoie son grand émir (d'après liege_dismiss_vizier_interaction)
+oumma_dismiss_great_emir_interaction = {
+	category = interaction_category_diarch
+	common_interaction = yes
+	icon = icon_dismiss_temporary_regency
+	desc = oumma_dismiss_great_emir_interaction_desc
+
+	is_available = {
+		has_active_diarchy = yes
+		has_diarchy_type = oumma_great_emirate
+	}
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:actor = { diarch ?= scope:recipient }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			can_leave_diarchy_trigger = yes
+			NOT = { is_at_war_with = scope:recipient }
+			custom_tooltip = {
+				text = oumma_dismiss_great_emir_too_strong_tt
+				NOT = { has_diarchy_active_parameter = oumma_great_emir_cannot_be_dismissed }
+			}
+		}
+	}
+
+	cooldown = { years = 5 }
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = {
+			if = {
+				limit = { diarchy_swing >= 20 }
+				add_character_modifier = {
+					modifier = civil_service_in_chaos_modifier
+					years = 5
+				}
+			}
+			end_diarchy = yes
+			if = {
+				limit = { has_legitimacy = yes }
+				add_legitimacy = medium_legitimacy_gain
+			}
+		}
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = insult_opinion
+				opinion = -50
+			}
+			trigger_event = {
+				id = oumma_great_emir.0010
+				days = 7
+			}
+		}
+	}
+
+	ai_targets = { ai_recipients = diarch }
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 24
+		empire = 24
+		hegemony = 24
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			scope:recipient = { diarch_loyalty <= diarch_loyalty_visibly_disloyal_threshold }
+		}
+		modifier = {
+			add = -75
+			scope:recipient.max_military_strength > scope:actor.max_military_strength
+		}
+		modifier = {
+			add = -75
+			scope:actor = { is_at_war = yes }
+		}
+		modifier = {
+			add = 25
+			scope:actor = { OR = { has_trait = ambitious has_trait = arrogant has_trait = brave } }
+		}
+		modifier = {
+			add = -50
+			scope:actor = { OR = { has_trait = craven has_trait = content has_trait = lazy } }
+		}
+	}
+}
+
+# Le nom du grand émir au prêche du vendredi, après celui du calife
+oumma_great_emir_khutba_interaction = {
+	category = interaction_category_diarch
+	icon = scroll_scales
+	desc = oumma_great_emir_khutba_interaction_desc
+
+	is_available = {
+		is_diarch = yes
+		liege ?= { has_diarchy_type = oumma_great_emirate }
+	}
+
+	is_shown = {
+		scope:recipient = scope:actor.liege
+		scope:actor = { is_diarch_of_target = scope:recipient }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = { has_diarchy_active_parameter = oumma_great_emir_in_the_khutba }
+		scope:actor = {
+			is_imprisoned = no
+			NOT = { is_at_war_with = scope:recipient }
+		}
+	}
+
+	cooldown = { years = 5 }
+	cost = { piety = medium_piety_value }
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = {
+			add_prestige = major_prestige_gain
+			add_character_modifier = {
+				modifier = oumma_great_emir_khutba_modifier
+				years = 5
+			}
+		}
+		scope:recipient = {
+			change_diarchy_swing = medium_sop_swing_diarch_gain
+			if = {
+				limit = { has_legitimacy = yes }
+				add_legitimacy = minor_legitimacy_loss
+			}
+			add_opinion = {
+				target = scope:actor
+				modifier = insult_opinion
+				opinion = -15
+			}
+		}
+	}
+
+	ai_targets = { ai_recipients = liege }
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 36
+		kingdom = 36
+		empire = 36
+		hegemony = 0
+	}
+
+	ai_will_do = {
+		base = 20
+		modifier = {
+			add = 50
+			scope:actor = { OR = { has_trait = arrogant has_trait = ambitious } }
+		}
+		modifier = {
+			add = -60
+			scope:actor = { diarch_loyalty >= diarch_loyalty_visibly_loyal_threshold }
+		}
+	}
+}
+
+# Au sommet de sa puissance, le grand émir change de calife
+oumma_replace_caliph_interaction = {
+	category = interaction_category_diarch
+	icon = icon_scheme_claim_throne
+	desc = oumma_replace_caliph_interaction_desc
+	interface_priority = 50
+	needs_recipient_to_open = yes
+
+	is_available = {
+		is_diarch = yes
+		liege ?= { has_diarchy_type = oumma_great_emirate }
+	}
+
+	is_shown = {
+		scope:recipient = scope:actor.liege
+		scope:actor = { is_diarch_of_target = scope:recipient }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			has_diarchy_active_parameter = oumma_great_emir_can_replace_caliph
+			custom_tooltip = {
+				text = oumma_replace_caliph_heir_tt
+				exists = primary_heir
+				primary_heir != scope:actor
+			}
+			is_travelling = no
+		}
+		scope:actor = {
+			is_available_adult = yes
+			custom_tooltip = {
+				text = oumma_replace_caliph_years_tt
+				years_as_diarch >= 4
+			}
+			NOT = { is_at_war_with = scope:recipient }
+			NOT = { has_strong_hook = scope:recipient }
+		}
+	}
+
+	cooldown = { years = 15 }
+	cost = { prestige = 1000 }
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = {
+			stress_and_fulfillment_impact = {
+				just = major_stress_impact_gain
+				loyal = massive_stress_impact_gain
+				zealous = major_stress_impact_gain
+				humble = medium_stress_impact_gain
+			}
+			trigger_event = oumma_great_emir.0030
+		}
+	}
+
+	ai_targets = { ai_recipients = liege }
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 36
+		kingdom = 36
+		empire = 36
+		hegemony = 0
+	}
+
+	ai_will_do = {
+		base = -20
+		modifier = {
+			add = 60
+			scope:actor = { diarch_loyalty <= diarch_loyalty_visibly_disloyal_threshold }
+		}
+		modifier = {
+			add = 25
+			scope:actor = { OR = { has_trait = ambitious has_trait = callous has_trait = sadistic } }
+		}
+		modifier = {
+			add = -100
+			scope:actor = { OR = { has_trait = loyal has_trait = zealous has_trait = just } }
+		}
+	}
+}
