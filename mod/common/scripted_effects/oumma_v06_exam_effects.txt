@@ -57,7 +57,7 @@ oumma_exam_gather_effect = {
 			max = 10
 			check_range_bounds = no
 			save_temporary_scope_as = temp_character
-			scope:activity = { add_to_guest_subset = { name = scoreboard target = scope:temp_character } }
+			scope:activity = { add_to_guest_subset = { name = oumma_scoreboard target = scope:temp_character } }
 		}
 	}
 }
@@ -177,8 +177,8 @@ oumma_exam_expel_effect = {
 		scope:activity = {
 			remove_from_guest_subset = { name = entrants target = scope:temp_character }
 			if = {
-				limit = { scope:temp_character = { is_in_guest_subset = { name = scoreboard } } }
-				remove_from_guest_subset = { name = scoreboard target = scope:temp_character }
+				limit = { scope:temp_character = { is_in_guest_subset = { name = oumma_scoreboard } } }
+				remove_from_guest_subset = { name = oumma_scoreboard target = scope:temp_character }
 			}
 			add_to_guest_subset = { name = failees target = scope:temp_character }
 		}
@@ -189,9 +189,9 @@ oumma_exam_expel_effect = {
 oumma_exam_pick_finalists_effect = {
 	scope:activity = {
 		every_guest_subset = {
-			name = scoreboard
+			name = oumma_scoreboard
 			save_temporary_scope_as = temp_character
-			scope:activity = { remove_from_guest_subset = { name = scoreboard target = scope:temp_character } }
+			scope:activity = { remove_from_guest_subset = { name = oumma_scoreboard target = scope:temp_character } }
 		}
 		ordered_guest_subset = {
 			name = entrants
@@ -204,7 +204,7 @@ oumma_exam_pick_finalists_effect = {
 			check_range_bounds = no
 			set_variable = oumma_exam_finalist
 			save_temporary_scope_as = temp_character
-			scope:activity = { add_to_guest_subset = { name = scoreboard target = scope:temp_character } }
+			scope:activity = { add_to_guest_subset = { name = oumma_scoreboard target = scope:temp_character } }
 		}
 	}
 }
@@ -564,7 +564,7 @@ oumma_exam_clean_character_effect = {
 	remove_variable ?= oumma_exam_had_command
 }
 
-# Nettoyage après les résultats : l'évènement 0300 le fait pour chacun, ceci pour une activité annulée (scope = activité)
+# Nettoyage après les résultats : l'évènement 0301 le fait pour chacun, ceci pour une activité annulée (scope = activité)
 oumma_exam_clean_activity_effect = {
 	every_attending_character = {
 		limit = {

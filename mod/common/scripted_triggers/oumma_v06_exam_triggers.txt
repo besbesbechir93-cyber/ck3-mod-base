@@ -47,6 +47,7 @@ oumma_exam_is_lenient_trigger = {
 oumma_exam_can_stand_trigger = {
 	oumma_v06_exam_base_candidate_trigger = yes
 	this != scope:host
+	oumma_exam_serious_candidate_trigger = yes
 	trigger_if = {
 		limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
 		NOT = { has_trait = oumma_mujtahid }
@@ -61,6 +62,31 @@ oumma_exam_can_stand_trigger = {
 		trigger_if = {
 			limit = { scope:activity = { oumma_exam_is_grand_trigger = no } }
 			NOT = { has_trait = oumma_muallim }
+		}
+	}
+}
+
+# scope = personnage présent. Un joueur se présente s'il le veut ; les autres doivent avoir une chance réelle,
+# et la famille du souverain ne remplit pas les rangs : une épouse de souverain ne vient que si elle excelle.
+oumma_exam_serious_candidate_trigger = {
+	trigger_if = {
+		limit = { is_ai = yes }
+		trigger_if = {
+			limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			learning >= mediocre_skill_rating
+		}
+		trigger_else = {
+			OR = {
+				martial >= mediocre_skill_rating
+				prowess >= decent_skill_rating
+			}
+		}
+		trigger_if = {
+			limit = { any_consort = { is_ruler = yes } }
+			OR = {
+				learning >= high_skill_rating
+				martial >= high_skill_rating
+			}
 		}
 	}
 }

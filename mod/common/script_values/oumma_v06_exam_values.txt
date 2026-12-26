@@ -17,8 +17,8 @@ oumma_exam_degree_sought = {
 
 # scope = candidat. Points à atteindre pour le degré visé.
 oumma_exam_required_score = {
-	value = 30
-	if = { limit = { oumma_exam_degree_sought = 2 } value = 50 }
+	value = 50
+	if = { limit = { oumma_exam_degree_sought = 2 } value = 60 }
 	else_if = { limit = { oumma_exam_degree_sought = 3 } value = 80 }
 	if = {
 		limit = { involved_activity ?= { oumma_exam_is_severe_trigger = yes } }
@@ -63,7 +63,7 @@ oumma_exam_advantage_mult = {
 	value = 1
 	if = {
 		limit = { has_variable = has_exam_advantage }
-		add = { value = var:has_exam_advantage multiply = 0.5 max = 2 }
+		add = { value = var:has_exam_advantage multiply = 0.5 max = 1 }
 	}
 }
 

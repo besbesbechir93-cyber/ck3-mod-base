@@ -15,6 +15,10 @@ oumma_mazalim_law = {
 			text = oumma_siyasa_cooldown_desc
 			NOT = { has_variable = oumma_siyasa_cooldown }
 		}
+		custom_tooltip = {
+			text = oumma_siyasa_cost_desc
+			prestige >= @siyasa_cost
+		}
 	}
 
 	on_pass = {
@@ -64,6 +68,10 @@ oumma_ghazw_law = {
 			text = oumma_siyasa_cooldown_desc
 			NOT = { has_variable = oumma_siyasa_cooldown }
 		}
+		custom_tooltip = {
+			text = oumma_siyasa_cost_desc
+			prestige >= @siyasa_cost
+		}
 	}
 
 	on_pass = {
@@ -108,6 +116,10 @@ oumma_tafwid_law = {
 		custom_tooltip = {
 			text = oumma_siyasa_cooldown_desc
 			NOT = { has_variable = oumma_siyasa_cooldown }
+		}
+		custom_tooltip = {
+			text = oumma_siyasa_cost_desc
+			prestige >= @siyasa_cost
 		}
 	}
 
@@ -154,6 +166,10 @@ oumma_kharaj_law = {
 			text = oumma_siyasa_cooldown_desc
 			NOT = { has_variable = oumma_siyasa_cooldown }
 		}
+		custom_tooltip = {
+			text = oumma_siyasa_cost_desc
+			prestige >= @siyasa_cost
+		}
 	}
 
 	on_pass = {
@@ -197,6 +213,10 @@ oumma_barid_law = {
 		custom_tooltip = {
 			text = oumma_siyasa_cooldown_desc
 			NOT = { has_variable = oumma_siyasa_cooldown }
+		}
+		custom_tooltip = {
+			text = oumma_siyasa_cost_desc
+			prestige >= @siyasa_cost
 		}
 	}
 

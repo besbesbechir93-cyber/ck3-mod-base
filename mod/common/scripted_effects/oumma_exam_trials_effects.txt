@@ -17,7 +17,7 @@ oumma_exam_fetch_entrant_effect = {
 			limit = { is_ai = yes this != root is_alive = yes }
 			weight = {
 				base = 1
-				modifier = { add = 5 is_in_guest_subset = { name = scoreboard } }
+				modifier = { add = 5 is_in_guest_subset = { name = oumma_scoreboard } }
 				modifier = { factor = 0.1 has_character_flag = oumma_exam_met }
 			}
 			save_scope_as = entrant
@@ -139,7 +139,7 @@ oumma_exam_duel_recitation_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.recitation.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -193,7 +193,7 @@ oumma_exam_duel_recitation_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.recitation.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -297,7 +297,7 @@ oumma_exam_duel_recitation_safe_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.recitation.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -401,7 +401,7 @@ oumma_exam_duel_recitation_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.recitation.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -455,7 +455,7 @@ oumma_exam_duel_recitation_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.recitation.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -560,7 +560,7 @@ oumma_exam_duel_law_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.law.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -613,7 +613,7 @@ oumma_exam_duel_law_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.law.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -717,7 +717,7 @@ oumma_exam_duel_law_safe_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.law.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -821,7 +821,7 @@ oumma_exam_duel_law_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.law.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -874,7 +874,7 @@ oumma_exam_duel_law_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.law.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -979,7 +979,7 @@ oumma_exam_duel_munazara_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.munazara.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -1032,7 +1032,7 @@ oumma_exam_duel_munazara_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.munazara.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -1136,7 +1136,7 @@ oumma_exam_duel_munazara_safe_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.munazara.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -1240,7 +1240,7 @@ oumma_exam_duel_munazara_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.munazara.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -1293,7 +1293,7 @@ oumma_exam_duel_munazara_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.munazara.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -1398,7 +1398,7 @@ oumma_exam_duel_riding_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.riding.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -1451,7 +1451,7 @@ oumma_exam_duel_riding_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.riding.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -1555,7 +1555,7 @@ oumma_exam_duel_riding_safe_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.riding.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -1659,7 +1659,7 @@ oumma_exam_duel_riding_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.riding.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -1712,7 +1712,7 @@ oumma_exam_duel_riding_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.riding.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -1821,7 +1821,7 @@ oumma_exam_duel_archery_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.archery.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -1874,7 +1874,7 @@ oumma_exam_duel_archery_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.archery.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -1978,7 +1978,7 @@ oumma_exam_duel_archery_safe_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.archery.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -2082,7 +2082,7 @@ oumma_exam_duel_archery_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.archery.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -2135,7 +2135,7 @@ oumma_exam_duel_archery_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.archery.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -2240,7 +2240,7 @@ oumma_exam_duel_command_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.command.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -2293,7 +2293,7 @@ oumma_exam_duel_command_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.command.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -2397,7 +2397,7 @@ oumma_exam_duel_command_safe_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.command.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -2501,7 +2501,7 @@ oumma_exam_duel_command_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.command.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -2554,7 +2554,7 @@ oumma_exam_duel_command_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.command.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -2643,7 +2643,7 @@ oumma_exam_duel_final_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.final.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -2680,7 +2680,7 @@ oumma_exam_duel_final_plain_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.final.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -2772,7 +2772,7 @@ oumma_exam_duel_final_safe_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.final.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {
@@ -2864,7 +2864,7 @@ oumma_exam_duel_final_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 1
 			desc = oumma_exam.duel.final.critical_success
 			custom_tooltip = imperial_examination.score.critical_success.tt
 			send_interface_toast = {
@@ -2905,7 +2905,7 @@ oumma_exam_duel_final_bold_effect = {
 				has_variable = has_exam_advantage
 				factor = oumma_exam_advantage_mult
 			}
-			min = 5
+			min = 3
 			desc = oumma_exam.duel.final.great_success
 			custom_tooltip = imperial_examination.score.great_success.tt
 			send_interface_toast = {

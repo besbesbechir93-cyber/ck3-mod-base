@@ -3,7 +3,7 @@ widget = {
 	name = "oumma_examination_scoreboard_widget"
 	datacontext = "[Activity.GetCurrentPhase]"
 	datacontext = "[Activity.GetCurrentPhase.GetPhase]"
-	visible = "[And( Not( VariableSystem.Exists('activity_scoreboard_view') ), And( GreaterThanOrEqualTo_int32( GetDataModelSize( ActivityWindow.GetCurrentPhaseGuestSubset( 'entrants' ) ), '(int32)3' ), GreaterThanOrEqualTo_int32( GetDataModelSize( ActivityWindow.GetCurrentPhaseGuestSubset( 'scoreboard' ) ), '(int32)3' ) ) )]"
+	visible = "[And( Not( VariableSystem.Exists('activity_scoreboard_view') ), And( GreaterThanOrEqualTo_int32( GetDataModelSize( ActivityWindow.GetCurrentPhaseGuestSubset( 'entrants' ) ), '(int32)3' ), GreaterThanOrEqualTo_int32( GetDataModelSize( ActivityWindow.GetCurrentPhaseGuestSubset( 'oumma_scoreboard' ) ), '(int32)3' ) ) )]"
 	visible_at_creation = no # required to make sure we trigger the '_show' state
 	size = { 250 700 }
 
@@ -51,7 +51,7 @@ widget = {
 
 		#Sorting method: Predicted Excellence
 		text_single = {
-			visible = "[And( Or( EqualTo_string( ActivityPhase.GetKey, 'oumma_majlis_phase_assembly' ), EqualTo_string( ActivityPhase.GetKey, 'oumma_furusiyya_phase_assembly' ) ), DataModelHasItems( ActivityWindow.GetCurrentPhaseGuestSubset( 'scoreboard' ) ) )]"
+			visible = "[And( Or( EqualTo_string( ActivityPhase.GetKey, 'oumma_majlis_phase_assembly' ), EqualTo_string( ActivityPhase.GetKey, 'oumma_furusiyya_phase_assembly' ) ), DataModelHasItems( ActivityWindow.GetCurrentPhaseGuestSubset( 'oumma_scoreboard' ) ) )]"
 			text = "ENTRANTS_SORT_METHOD_PREDICTION"
 			default_format = "#weak"
 			using = Font_Size_Small
@@ -60,7 +60,7 @@ widget = {
 
 		#Sorting method: Score
 		text_single = {
-			visible = "[And( Not( Or( EqualTo_string( ActivityPhase.GetKey, 'oumma_majlis_phase_assembly' ), EqualTo_string( ActivityPhase.GetKey, 'oumma_furusiyya_phase_assembly' ) ) ), DataModelHasItems( ActivityWindow.GetCurrentPhaseGuestSubset( 'scoreboard' ) ) )]"
+			visible = "[And( Not( Or( EqualTo_string( ActivityPhase.GetKey, 'oumma_majlis_phase_assembly' ), EqualTo_string( ActivityPhase.GetKey, 'oumma_furusiyya_phase_assembly' ) ) ), DataModelHasItems( ActivityWindow.GetCurrentPhaseGuestSubset( 'oumma_scoreboard' ) ) )]"
 			text = "ENTRANTS_SORT_METHOD_SCORE"
 			default_format = "#weak"
 			using = Font_Size_Small
@@ -70,48 +70,48 @@ widget = {
 		#The predicted score based on the entrant's skill going into the exams
 		vbox_oumma_examination_scoreboard = {
 			name = "imperial_examination_excelling_entrants"
-			visible = "[And( Or( Or( EqualTo_string( ActivityPhase.GetKey, 'oumma_majlis_phase_assembly' ), EqualTo_string( ActivityPhase.GetKey, 'oumma_furusiyya_phase_assembly' ) ), Or( EqualTo_string( ActivityPhase.GetKey, 'oumma_majlis_phase_final' ), EqualTo_string( ActivityPhase.GetKey, 'oumma_furusiyya_phase_final' ) ) ), DataModelHasItems( ActivityWindow.GetCurrentPhaseGuestSubset( 'scoreboard' ) ) )]"
+			visible = "[And( Or( Or( EqualTo_string( ActivityPhase.GetKey, 'oumma_majlis_phase_assembly' ), EqualTo_string( ActivityPhase.GetKey, 'oumma_furusiyya_phase_assembly' ) ), Or( EqualTo_string( ActivityPhase.GetKey, 'oumma_majlis_phase_final' ), EqualTo_string( ActivityPhase.GetKey, 'oumma_furusiyya_phase_final' ) ) ), DataModelHasItems( ActivityWindow.GetCurrentPhaseGuestSubset( 'oumma_scoreboard' ) ) )]"
 			layoutpolicy_horizontal = expanding
 
 			state = {
 				name = _show
-				trigger_when = "[And( Not( GetVariableSystem.Exists( 'activity_scoreboard_view' ) ), DataModelHasItems( ActivityWindow.GetCurrentPhaseGuestSubset( 'scoreboard' ) ) )]"
-				on_start = "[ActivityWindow.SetAllPhasesGuestSubsetSortingDescending( 'scoreboard', 'oumma_exam_score_value' )]"
+				trigger_when = "[And( Not( GetVariableSystem.Exists( 'activity_scoreboard_view' ) ), DataModelHasItems( ActivityWindow.GetCurrentPhaseGuestSubset( 'oumma_scoreboard' ) ) )]"
+				on_start = "[ActivityWindow.SetAllPhasesGuestSubsetSortingDescending( 'oumma_scoreboard', 'oumma_exam_score_value' )]"
 			}
 
 			blockoverride "first_place_datacontext"
 			{
 				# Uses a bit of a hack to ensure the datacontext is updated
 				# when the underlying datamodel is sorted.
-				datamodel = "[DataModelFirst( ActivityWindow.GetCurrentPhaseGuestSubset( 'scoreboard' ), '(int32)1' )]"
+				datamodel = "[DataModelFirst( ActivityWindow.GetCurrentPhaseGuestSubset( 'oumma_scoreboard' ), '(int32)1' )]"
 			}
 			blockoverride "second_place_datacontext"
 			{
 				# Uses a bit of a hack to ensure the datacontext is updated
 				# when the underlying datamodel is sorted.
-				datamodel = "[DataModelFirst( ActivityWindow.GetCurrentPhaseGuestSubset( 'scoreboard' ), '(int32)2' )]"
+				datamodel = "[DataModelFirst( ActivityWindow.GetCurrentPhaseGuestSubset( 'oumma_scoreboard' ), '(int32)2' )]"
 			}
 			blockoverride "third_place_datacontext"
 			{
 				# Uses a bit of a hack to ensure the datacontext is updated
 				# when the underlying datamodel is sorted.
-				datamodel = "[DataModelFirst( ActivityWindow.GetCurrentPhaseGuestSubset( 'scoreboard' ), '(int32)3' )]"
+				datamodel = "[DataModelFirst( ActivityWindow.GetCurrentPhaseGuestSubset( 'oumma_scoreboard' ), '(int32)3' )]"
 			}
 
 			blockoverride "contestants_attributes"
 			{
-				datamodel = "[DataModelSubSpan( ActivityWindow.GetCurrentPhaseGuestSubset( 'scoreboard' ), '(int32)3', Min_int32( Subtract_int32( GetDataModelSize( ActivityWindow.GetCurrentPhaseGuestSubset( 'scoreboard' ) ), '(int32)3' ), '(int32)7' ) )]"
+				datamodel = "[DataModelSubSpan( ActivityWindow.GetCurrentPhaseGuestSubset( 'oumma_scoreboard' ), '(int32)3', Min_int32( Subtract_int32( GetDataModelSize( ActivityWindow.GetCurrentPhaseGuestSubset( 'oumma_scoreboard' ) ), '(int32)3' ), '(int32)7' ) )]"
 			}
 
 			blockoverride "contestant_not_in_list"
 			{
 				datacontext = "[GetPlayer]"
-				visible = "[And( ActivityWindow.IsCharacterInCurrentPhaseGuestSubset( 'entrants', GetPlayer.Self), Not( ActivityWindow.IsCharacterInCurrentPhaseGuestSubset( 'scoreboard', GetPlayer.Self) ) )]"
+				visible = "[And( ActivityWindow.IsCharacterInCurrentPhaseGuestSubset( 'entrants', GetPlayer.Self), Not( ActivityWindow.IsCharacterInCurrentPhaseGuestSubset( 'oumma_scoreboard', GetPlayer.Self) ) )]"
 			}
 
 			blockoverride "contestant_button"
 			{
-				size = "[Select_CVector2f( And( ActivityWindow.IsCharacterInCurrentPhaseGuestSubset( 'entrants', GetPlayer.Self), Not( ActivityWindow.IsCharacterInCurrentPhaseGuestSubset( 'scoreboard', GetPlayer.Self) ) ), '(CVector2f)200,26', '(CVector2f)200,33' )]"
+				size = "[Select_CVector2f( And( ActivityWindow.IsCharacterInCurrentPhaseGuestSubset( 'entrants', GetPlayer.Self), Not( ActivityWindow.IsCharacterInCurrentPhaseGuestSubset( 'oumma_scoreboard', GetPlayer.Self) ) ), '(CVector2f)200,26', '(CVector2f)200,33' )]"
 			}
 		}
 

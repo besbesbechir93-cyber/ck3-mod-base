@@ -1292,11 +1292,11 @@ def hajj_caravan():
                ("Simple Caravan", "$EFFECT_LIST_BULLET$ The master of Mecca receives 25 [gold|E]"))
     option_loc("oumma_caravan_lavish", ("Caravane somptueuse", "$EFFECT_LIST_BULLET$ Dons aux Lieux saints : le maître de La Mecque reçoit 100 [gold|E]\n\n#weak Des chameaux chargés d'eau, d'étoffes et d'or pour les pauvres de La Mecque.#!"),
                ("Lavish Caravan", "$EFFECT_LIST_BULLET$ Gifts to the Holy Places: the master of Mecca receives 100 [gold|E]\n\n#weak Camels laden with water, cloth and gold for the poor of Mecca.#!"))
-    phase_loc("oumma_caravan_phase", ("Les rites du hajj", "Le tawâf autour de la Kaaba, la station à ʿArafa, la lapidation à Mina."),
+    phase_loc("oumma_caravan_phase", ("Les rites du hajj", "Le tawâf autour de la Kaaba, la station à Arafa, la lapidation à Mina."),
               ("The Rites of the Hajj", "The tawaf around the Kaaba, the standing at Arafat, the stoning at Mina."))
 
     put(EVENTS, """
-# Caravane du hajj : la station à ʿArafa (scope = hôte ; scope:activity)
+# Caravane du hajj : la station à Arafa (scope = hôte ; scope:activity)
 %(ns)s.0201 = {
 	type = activity_event
 	title = %(ns)s.0201.t
@@ -1332,8 +1332,8 @@ def hajj_caravan():
 	}
 }
 """ % dict(ns=NS, log=log("caravan_arafat")))
-    L.add(NS + ".0201.t", "La station à ʿArafa", "The Standing at Arafat")
-    L.add(NS + ".0201.desc", "Au neuvième jour de dhû l-hijja, toute la caravane se tient sur la plaine d'ʿArafa, vêtue de blanc, parmi des milliers de pèlerins venus de tous les pays de l'Oumma. Le soleil frappe ; les prières montent jusqu'au soir.",
+    L.add(NS + ".0201.t", "La station à Arafa", "The Standing at Arafat")
+    L.add(NS + ".0201.desc", "Au neuvième jour de dhû l-hijja, toute la caravane se tient sur la plaine d'Arafa, vêtue de blanc, parmi des milliers de pèlerins venus de tous les pays de l'Oumma. Le soleil frappe ; les prières montent jusqu'au soir.",
           "On the ninth day of Dhu al-Hijja, the whole caravan stands on the plain of Arafat, dressed in white, among thousands of pilgrims from every land of the Ummah. The sun beats down; prayers rise until evening.")
     L.add(NS + ".0201.a", "Je prie pour l'Oumma tout entière.", "I pray for the whole Ummah.")
     L.add(NS + ".0201.b", "Je distribue des aumônes aux pèlerins pauvres.", "I give alms to the poor pilgrims.")

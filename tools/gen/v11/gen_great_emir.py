@@ -126,7 +126,7 @@ oumma_great_emirate = {
 }
 """)
     for k, fr, en in (
-        ("oumma_great_emirate_diarchy_type", "grand émirat", "Great Emirate"),
+        ("oumma_great_emirate_diarchy_type", "Tutelle du grand émir", "Great Emirate"),
         ("oumma_great_emirate_diarch_title", "Grand émir", "Great Emir"),
         ("oumma_from_great_emir_caliph", "Dignité du calife", "Dignity of the Caliph"),
         ("oumma_to_great_emir", "Armées du grand émir", "Armies of the Great Emir"),

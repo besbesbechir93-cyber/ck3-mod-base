@@ -75,12 +75,12 @@ oumma_apa_master_smiles = {
 	icon = positive
 	is_valid = {
 		is_current_phase_active = yes
-		any_attending_character = { is_in_guest_subset = { name = entrants } is_ai = yes is_in_guest_subset = { name = scoreboard } }
+		any_attending_character = { is_in_guest_subset = { name = entrants } is_ai = yes is_in_guest_subset = { name = oumma_scoreboard } }
 	}
 	weight = { value = 1 }
 	effect = {
 		random_attending_character = {
-			limit = { is_in_guest_subset = { name = entrants } is_ai = yes is_in_guest_subset = { name = scoreboard } }
+			limit = { is_in_guest_subset = { name = entrants } is_ai = yes is_in_guest_subset = { name = oumma_scoreboard } }
 			save_scope_as = first
 		}
 		add_activity_log_entry = {

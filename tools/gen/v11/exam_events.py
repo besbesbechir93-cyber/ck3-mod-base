@@ -40,6 +40,9 @@ BONUS = {
 # Trois façons de passer une épreuve : poids (décisive, grande, simple, échec)
 MODES = {"plain": (10, 20, 30, 40), "safe": (0, 10, 60, 30), "bold": (30, 15, 5, 55)}
 
+# Chances plancher : un ignorant ne décroche presque jamais un coup d'éclat (5 partout dans le jeu de base)
+MINS = {"critical_success": 1, "great_success": 3, "success": 5, "failure": 5}
+
 OUTCOMES = [
     ("critical_success", "event_toast_text_and_effect_good", "imperial_examination_critical_success_value"),
     ("great_success", "event_toast_text_good", "imperial_examination_great_success_value"),
@@ -111,7 +114,7 @@ def duel(test, mode, skills, bonus):
             # L'isnad : un maître du dernier degré derrière soi
             o.append("\t\t\tmodifier = {\n\t\t\t\tvar:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }\n\t\t\t\tadd = 5\n\t\t\t}\n")
             o.append("\t\t\tmodifier = {\n\t\t\t\thas_variable = has_exam_advantage\n\t\t\t\tfactor = oumma_exam_advantage_mult\n\t\t\t}\n")
-        o.append(f"""			min = 5
+        o.append(f"""			min = {MINS[out]}
 			desc = {NS}.duel.{test}.{out}
 			custom_tooltip = imperial_examination.score.{out}.tt
 			send_interface_toast = {{
@@ -175,7 +178,7 @@ oumma_exam_fetch_entrant_effect = {
 			limit = { is_ai = yes this != root is_alive = yes }
 			weight = {
 				base = 1
-				modifier = { add = 5 is_in_guest_subset = { name = scoreboard } }
+				modifier = { add = 5 is_in_guest_subset = { name = oumma_scoreboard } }
 				modifier = { factor = 0.1 has_character_flag = oumma_exam_met }
 			}
 			save_scope_as = entrant
@@ -397,6 +400,7 @@ def opening(e):
 
 
 def assembly(e):
+    e.L.add("oumma_exam.0010.a.tt", "[entrant.GetShortUIName|U] gagne un avantage pour ses épreuves", "[entrant.GetShortUIName|U] gains an advantage in the trials")
     # Hôte
     e.add(10, ("L'élève sans fortune", "The Penniless Student"),
           {"ilm": ("[entrant.GetFirstName] dort dans la cour, un manuscrit pour oreiller. Les maîtres me disent n'avoir jamais entendu une telle mémoire ; mais sans repas ni lampe, elle ne servira à rien.",
@@ -405,7 +409,7 @@ def assembly(e):
                     "[entrant.GetFirstName] rides a plough beast and shoots better than the sons of emirs. The masters-at-arms speak of it in low voices. With a real horse, who knows?")},
           ("root", "interested"), [
               (("Qu'on lui donne tout ce qui lui manque.", "Give them everything they lack."),
-               "remove_short_term_gold = minor_gold_value\nscope:entrant = {\n\timperial_examination_adjust_advantage_variable_effect = yes\n\tadd_opinion = { target = root modifier = grateful_opinion opinion = 40 }\n}\nstress_and_fulfillment_impact = {\n\tcompassionate = minor_stress_impact_loss\n\tgreedy = minor_stress_impact_gain\n}\n",
+               "remove_short_term_gold = minor_gold_value\ncustom_tooltip = oumma_exam.0010.a.tt\nscope:entrant = {\n\timperial_examination_adjust_advantage_variable_effect = yes\n\tadd_opinion = { target = root modifier = grateful_opinion opinion = 40 }\n}\nstress_and_fulfillment_impact = {\n\tcompassionate = minor_stress_impact_loss\n\tgreedy = minor_stress_impact_gain\n}\n",
                60, "ai_value_modifier = { ai_compassion = 0.5 }\nmodifier = { factor = 0 short_term_gold < medium_gold_value }"),
               (("Ce talent finira à ma cour, diplôme ou non.", "This talent will end up at my court, diploma or not."),
                "add_courtier = scope:entrant\nadd_prestige = minor_prestige_loss\n",
@@ -992,7 +996,7 @@ add_piety = minor_piety_loss
 random_list = {
 	35 = {
 		desc = oumma_exam.0081.a.success
-		modifier = { add = 25 scope:entrant = { is_in_guest_subset = { name = scoreboard } } }
+		modifier = { add = 25 scope:entrant = { is_in_guest_subset = { name = oumma_scoreboard } } }
 		add_gold = medium_gold_value
 	}
 	65 = { desc = oumma_exam.0081.a.failure }
@@ -1353,7 +1357,7 @@ def final(e):
           ], right=("scope:favourite", "personality_bold"), cooldown=False,
           immediate="""scope:activity = {
 	ordered_guest_subset = {
-		name = scoreboard
+		name = oumma_scoreboard
 		limit = { is_ai = yes }
 		order_by = oumma_exam_score_value
 		check_range_bounds = no
@@ -1437,7 +1441,28 @@ def results(e):
               (f"{deg} = 0", ("\n\nLa lecture s'achève. Mon nom n'a pas été prononcé. Je devrai revenir dans trois ans.", "\n\nThe reading ends. My name was not spoken. I shall have to come back in three years.")),
               ("always = yes", ("\n\nLa foule se disperse en discutant des résultats.", "\n\nThe crowd disperses, arguing over the results.")),
           ],
-          after="hidden_effect = {\n\timperial_examination_clean_up_variables_effect = yes\n\toumma_exam_clean_character_effect = yes\n}\n")
+          after="trigger_event = { id = oumma_exam.0301 days = 30 }\n")
+    # Les points restent au tableau tant que la fenêtre est ouverte ; on les efface un mois plus tard.
+    # Un nouvel examen commencé entre-temps les a déjà remis à zéro (oumma_exam_add_entrant_effect).
+    e.out.append(f"""{NS}.0301 = {{
+	hidden = yes
+	trigger = {{
+		NOT = {{
+			involved_activity ?= {{
+				OR = {{
+					has_activity_type = activity_oumma_majlis
+					has_activity_type = activity_oumma_furusiyya
+				}}
+			}}
+		}}
+	}}
+	immediate = {{
+		imperial_examination_clean_up_variables_effect = yes
+		oumma_exam_clean_character_effect = yes
+	}}
+}}
+
+""")
     # Un évènement ordinaire : le secret peut être révélé des années plus tard, loin de toute activité
     rem = "\n".join(f"if = {{ limit = {{ has_trait = {t} }} remove_trait = {t} }}" for t in
                     ("oumma_mujtahid", "oumma_faqih", "oumma_talib", "oumma_ustadh", "oumma_muallim", "oumma_faris"))

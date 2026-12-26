@@ -1,4 +1,4 @@
-"""Examens (0.11.0) : majlis al-ʿilm et furusiyya, calqués sur les examens impériaux du jeu de base.
+"""Examens (0.11.0) : majlis al-'ilm et furusiyya, calqués sur les examens impériaux du jeu de base.
 
 Modèles lus dans base/game :
 - common/activities/activity_types/local_examination.txt et imperial_examination.txt : phases (réunion,
@@ -37,7 +37,7 @@ L = Loc()
 g8.L = L  # act_loc, option_loc et phase_loc écrivent dans nos textes
 
 # Degré visé -> points demandés (sur 120 aux trois épreuves, 160 avec la dispute finale)
-REQUIRED = {1: 30, 2: 50, 3: 80}
+REQUIRED = {1: 50, 2: 60, 3: 80}
 SEVERITY = {"lenient": -10, "usual": 0, "severe": 15}
 
 # Les trois degrés de chaque cursus. Plafonds de mérite cumulés identiques à ceux des trois examens du jeu
@@ -63,7 +63,7 @@ TRAITS = [
      ("Faris", "Premier degré : ce cavalier a passé l'épreuve de furusiyya et peut mener un escadron. Au service du Dar, son mérite peut atteindre le rang d'une charge de royaume."),
      ("Faris", "First degree: this horseman has passed the furusiyya trial and may lead a squadron. In the service of the Dar, their merit may reach the rank of a kingdom office.")),
     ("oumma_muallim", "education_martial_prowess_4.dds", "\tmartial = 2\n\tprowess = 4\n\tmin_combat_roll = 1\n\tpursue_efficiency = 0.15\n\tknight_effectiveness_mult = 0.1\n\tcharacter_max_merit_level_add = 4\n",
-     ("Muʿallim", "Deuxième degré : maître de furusiyya, ce personnage forme les cavaliers et peut mener l'armée d'un royaume. Au service du Dar, son mérite peut atteindre le rang d'une charge d'empire."),
+     ("Mu'allim", "Deuxième degré : maître de furusiyya, ce personnage forme les cavaliers et peut mener l'armée d'un royaume. Au service du Dar, son mérite peut atteindre le rang d'une charge d'empire."),
      ("Mu'allim", "Second degree: a master of furusiyya, this character trains horsemen and may lead the army of a kingdom. In the service of the Dar, their merit may reach the rank of an empire office.")),
     ("oumma_ustadh", "blademaster_3.dds", "\tmartial = 4\n\tprowess = 5\n\tmin_combat_roll = 2\n\tmax_combat_roll = 2\n\tpursue_efficiency = 0.2\n\tknight_effectiveness_mult = 0.2\n\tmonthly_prestige = 0.3\n\tcharacter_max_merit_level_add = 7\n",
      ("Ustadh", "Troisième degré, accordé seulement après la bataille finale d'une grande furusiyya : les armées de tout l'islam suivraient ce maître de guerre. Rien ne limite plus son mérite."),
@@ -146,6 +146,7 @@ oumma_exam_is_lenient_trigger = {{
 oumma_exam_can_stand_trigger = {{
 	oumma_v06_exam_base_candidate_trigger = yes
 	this != scope:host
+	oumma_exam_serious_candidate_trigger = yes
 	trigger_if = {{
 		limit = {{ scope:activity = {{ has_activity_type = activity_oumma_majlis }} }}
 		NOT = {{ has_trait = oumma_mujtahid }}
@@ -160,6 +161,31 @@ oumma_exam_can_stand_trigger = {{
 		trigger_if = {{
 			limit = {{ scope:activity = {{ oumma_exam_is_grand_trigger = no }} }}
 			NOT = {{ has_trait = oumma_muallim }}
+		}}
+	}}
+}}
+
+# scope = personnage présent. Un joueur se présente s'il le veut ; les autres doivent avoir une chance réelle,
+# et la famille du souverain ne remplit pas les rangs : une épouse de souverain ne vient que si elle excelle.
+oumma_exam_serious_candidate_trigger = {{
+	trigger_if = {{
+		limit = {{ is_ai = yes }}
+		trigger_if = {{
+			limit = {{ scope:activity = {{ has_activity_type = activity_oumma_majlis }} }}
+			learning >= mediocre_skill_rating
+		}}
+		trigger_else = {{
+			OR = {{
+				martial >= mediocre_skill_rating
+				prowess >= decent_skill_rating
+			}}
+		}}
+		trigger_if = {{
+			limit = {{ any_consort = {{ is_ruler = yes }} }}
+			OR = {{
+				learning >= high_skill_rating
+				martial >= high_skill_rating
+			}}
 		}}
 	}}
 }}
@@ -279,7 +305,7 @@ oumma_exam_advantage_mult = {{
 	value = 1
 	if = {{
 		limit = {{ has_variable = has_exam_advantage }}
-		add = {{ value = var:has_exam_advantage multiply = 0.5 max = 2 }}
+		add = {{ value = var:has_exam_advantage multiply = 0.5 max = 1 }}
 	}}
 }}
 
@@ -444,7 +470,7 @@ oumma_exam_gather_effect = {{
 			max = 10
 			check_range_bounds = no
 			save_temporary_scope_as = temp_character
-			scope:activity = {{ add_to_guest_subset = {{ name = scoreboard target = scope:temp_character }} }}
+			scope:activity = {{ add_to_guest_subset = {{ name = oumma_scoreboard target = scope:temp_character }} }}
 		}}
 	}}
 }}
@@ -564,8 +590,8 @@ oumma_exam_expel_effect = {{
 		scope:activity = {{
 			remove_from_guest_subset = {{ name = entrants target = scope:temp_character }}
 			if = {{
-				limit = {{ scope:temp_character = {{ is_in_guest_subset = {{ name = scoreboard }} }} }}
-				remove_from_guest_subset = {{ name = scoreboard target = scope:temp_character }}
+				limit = {{ scope:temp_character = {{ is_in_guest_subset = {{ name = oumma_scoreboard }} }} }}
+				remove_from_guest_subset = {{ name = oumma_scoreboard target = scope:temp_character }}
 			}}
 			add_to_guest_subset = {{ name = failees target = scope:temp_character }}
 		}}
@@ -576,9 +602,9 @@ oumma_exam_expel_effect = {{
 oumma_exam_pick_finalists_effect = {{
 	scope:activity = {{
 		every_guest_subset = {{
-			name = scoreboard
+			name = oumma_scoreboard
 			save_temporary_scope_as = temp_character
-			scope:activity = {{ remove_from_guest_subset = {{ name = scoreboard target = scope:temp_character }} }}
+			scope:activity = {{ remove_from_guest_subset = {{ name = oumma_scoreboard target = scope:temp_character }} }}
 		}}
 		ordered_guest_subset = {{
 			name = entrants
@@ -591,7 +617,7 @@ oumma_exam_pick_finalists_effect = {{
 			check_range_bounds = no
 			set_variable = oumma_exam_finalist
 			save_temporary_scope_as = temp_character
-			scope:activity = {{ add_to_guest_subset = {{ name = scoreboard target = scope:temp_character }} }}
+			scope:activity = {{ add_to_guest_subset = {{ name = oumma_scoreboard target = scope:temp_character }} }}
 		}}
 	}}
 }}
@@ -904,7 +930,7 @@ oumma_v06_false_ijaza_effect = {{
 oumma_exam_clean_character_effect = {{
 {CLEAN}{tests_done}}}
 
-# Nettoyage après les résultats : l'évènement 0300 le fait pour chacun, ceci pour une activité annulée (scope = activité)
+# Nettoyage après les résultats : l'évènement 0301 le fait pour chacun, ceci pour une activité annulée (scope = activité)
 oumma_exam_clean_activity_effect = {{
 	every_attending_character = {{
 		limit = {{
@@ -1327,7 +1353,7 @@ def activity(key, track, district, scale, scale_opts, header, bg, pulses, anims,
 	guest_subsets = {{
 		entrants
 		imperial_examiners
-		scoreboard
+		oumma_scoreboard
 		failees
 		guests
 	}}
@@ -1421,7 +1447,7 @@ def activities():
 				}
 """ + gold("oumma_furusiyya_grand", 100) + "\t\t\t\tai_will_do = { value = 100 }\n"))
     body = activity(
-        "oumma_majlis", "ilm", "oumma_madrasa_district", "oumma_majlis_scale", majlis_opts, "activity_local_examination",
+        "oumma_majlis", "ilm", "oumma_madrasa_district", "oumma_majlis_scale", majlis_opts, "activity_adult_education",
         g8.background("bp2_university_mena", "environment_bp2_university_mena", "event:/SFX/Events/Backgrounds/meetingchamber_western"),
         "oumma_apa_recitation oumma_apa_dispute oumma_apa_night_lamp oumma_apa_master_smiles oumma_apa_nerves",
         dict(player="page_flipping", entrant="holding_scrolls reading throne_room_writer"),
@@ -1435,7 +1461,7 @@ def activities():
     put("common/activities/activity_types/oumma_exam_activities.txt", body)
 
     g8.act_loc("oumma_majlis",
-               dict(name="Majlis al-ʿilm",
+               dict(name="Majlis al-'ilm",
                     desc="Les maîtres de la madrasa interrogent les étudiants venus de toute la région : récitation, droit, débat. Les meilleurs reçoivent une ijâza, l'autorisation d'enseigner à leur tour.",
                     dest="Un majlis se tient dans votre [capital|E] ou dans une province de votre domaine qui a un quartier des madrasas.",
                     sel="Ouvrir la madrasa aux candidats\n\nRécompenses attendues :\n$BULLET_WITH_TAB$[legitimacy_i] [legitimacy|E]\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] pour chaque diplômé\n$BULLET_WITH_TAB$Des savants formés, dont un que vous pouvez prendre à votre service",
@@ -1457,7 +1483,7 @@ def activities():
                     dest="L'épreuve se tient dans votre [capital|E] ou dans une province de votre domaine qui a un ribat.",
                     sel="Ouvrir le maydân aux cavaliers\n\nRécompenses attendues :\n$BULLET_WITH_TAB$[legitimacy_i] [legitimacy|E]\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] pour chaque diplômé\n$BULLET_WITH_TAB$Des commandants formés, dont un que vous pouvez prendre à votre service",
                     host="$BULLET_WITH_TAB$[legitimacy_i] [legitimacy|E]\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] pour chaque diplômé\n$BULLET_WITH_TAB$Vous pouvez prendre le meilleur cavalier à votre service",
-                    guest="$BULLET_WITH_TAB$Un candidat peut gagner le degré suivant : Faris, Muʿallim, puis Ustadh à la grande épreuve\n$BULLET_WITH_TAB$Une mention donne un trait de commandant\n$BULLET_WITH_TAB$Au service du Dar, chaque degré relève la limite de son [merit|E]",
+                    guest="$BULLET_WITH_TAB$Un candidat peut gagner le degré suivant : Faris, Mu'allim, puis Ustadh à la grande épreuve\n$BULLET_WITH_TAB$Une mention donne un trait de commandant\n$BULLET_WITH_TAB$Au service du Dar, chaque degré relève la limite de son [merit|E]",
                     cost="Le coût de l'épreuve est fixe ; une grande épreuve coûte plus cher.",
                     travel="Voyage vers le maydân"),
                dict(name="Furusiyya Trial",
@@ -1477,7 +1503,7 @@ def activities():
     L.add("oumma_majlis_grand_needs_madrasa_tt", "Avoir une madrasa de niveau III dans son domaine (de niveau I pour un calife)",
           "Have a level III madrasa in your domain (level I for a caliph)")
     o("oumma_furusiyya_scale", ("Ampleur de l'épreuve",), ("Scale of the Trial",))
-    o("oumma_furusiyya_modest", ("Épreuve ordinaire", B + "Mène aux degrés de Faris et de Muʿallim"), ("Ordinary Trial", B + "Leads to the degrees of Faris and Mu'allim"))
+    o("oumma_furusiyya_modest", ("Épreuve ordinaire", B + "Mène aux degrés de Faris et de Mu'allim"), ("Ordinary Trial", B + "Leads to the degrees of Faris and Mu'allim"))
     o("oumma_furusiyya_grand", ("Grande épreuve", B + "Deux fois plus d'invités, et des maîtres venus des royaumes voisins\n" + B + "Une bataille finale entre les cinq meilleurs : elle seule fait un Ustadh\n" + B + "Récompenses de l'hôte doublées"),
       ("Grand Trial", B + "Twice as many guests, and masters from neighbouring realms\n" + B + "A final battle among the best five: it alone makes an Ustadh\n" + B + "Host rewards are doubled"))
     L.add("oumma_furusiyya_grand_needs_ribat_tt", "Avoir un ribat dans son domaine", "Have a ribat in your domain")
@@ -1492,12 +1518,12 @@ def activities():
     ph = g8.phase_loc
     for k in ("oumma_majlis", "oumma_furusiyya"):
         il = k == "oumma_majlis"
-        ph(k + "_phase_assembly", ("L'arrivée", "Maîtres, candidats et familles arrivent et se jaugent."), ("The Arrival", "Masters, candidates and families arrive and size each other up."))
-        ph(k + "_phase_preparation", ("Les veilles", "Derniers jours pour réviser, se lier ou tricher.") if il else ("L'entraînement", "Derniers jours pour s'entraîner, se lier ou tricher."),
+        ph(k + "_phase_assembly", ("Temps des retrouvailles", "Maîtres, candidats et familles arrivent et se jaugent."), ("The Arrival", "Masters, candidates and families arrive and size each other up."))
+        ph(k + "_phase_preparation", ("Temps des révisions", "Derniers jours pour réviser, se lier ou tricher.") if il else ("Temps de l'entraînement", "Derniers jours pour s'entraîner, se lier ou tricher."),
            ("The Vigils", "The last days to study, make friends or cheat.") if il else ("The Training", "The last days to train, make friends or cheat."))
-        ph(k + "_phase", ("Les trois épreuves", "Récitation, droit et débat devant les maîtres.") if il else ("Le maydân", "Équitation, tir à l'arc et commandement."),
+        ph(k + "_phase", ("Temps des trois épreuves", "Récitation, droit et débat devant les maîtres.") if il else ("Maydân", "Équitation, tir à l'arc et commandement."),
            ("The Three Trials", "Recitation, law and debate before the masters.") if il else ("The Maydan", "Riding, archery and command."))
-        ph(k + "_phase_final", ("La dispute finale", "Les cinq meilleurs débattent devant l'hôte.") if il else ("La bataille finale", "Les cinq meilleurs s'affrontent à la tête de deux troupes."),
+        ph(k + "_phase_final", ("Débat final", "Les cinq meilleurs débattent devant l'hôte.") if il else ("Combat final", "Les cinq meilleurs s'affrontent à la tête de deux troupes."),
            ("The Final Disputation", "The best five debate before the host.") if il else ("The Final Battle", "The best five clash at the head of two troops."))
     L.add("activity_oumma_majlis_conclusion.intro", "Les maîtres ferment leurs livres : le majlis est terminé.", "The masters close their books: the majlis is over.")
     L.add("activity_oumma_furusiyya_conclusion.intro", "La poussière retombe sur le maydân : l'épreuve est terminée.", "The dust settles on the maydan: the trial is over.")
@@ -1657,7 +1683,7 @@ def pulse_actions():
           f"{F} et {S} débattent d'un point de droit", f"{F} and {S} debate a point of law", second=True)
     pulse("oumma_apa_night_lamp", "learning", "entrants", " has_trait = diligent", "\t\t\tscope:first = {\n\t\t\t\tadd_stress = minor_stress_gain\n\t\t\t\timperial_examination_adjust_advantage_variable_effect = yes\n\t\t\t}\n",
           f"{F} travaille encore quand tous dorment", f"{F} is still at work when everyone sleeps")
-    pulse("oumma_apa_master_smiles", "positive", "entrants", " is_in_guest_subset = { name = scoreboard }", adv,
+    pulse("oumma_apa_master_smiles", "positive", "entrants", " is_in_guest_subset = { name = oumma_scoreboard }", adv,
           f"Un maître hoche la tête en écoutant [first.GetShortUIName]", f"A master nods while listening to [first.GetShortUIName]")
     pulse("oumma_apa_nerves", "stress_gain", "entrants", " stress_level >= 1", "\t\t\tscope:first = { add_stress = minor_stress_gain }\n",
           f"{F} ne mange plus depuis deux jours", f"{F} has not eaten for two days")
@@ -1723,6 +1749,8 @@ def widgets():
     t = swap(t, "EqualTo_string( ActivityPhase.GetKey, 'imperial_examination_phase_assembly' )", phase_or("assembly"))
     t = swap(t, "EqualTo_string( ActivityPhase.GetKey, 'imperial_examination_phase_palace_examination' )", phase_or("final"))
     t = swap(t, "'imperial_examination_score_value'", "'oumma_exam_score_value'")
+    # Notre propre liste : le widget du jeu de base s'affiche dans toute activité qui a une liste « scoreboard ».
+    t = swap(t, "'scoreboard'", "'oumma_scoreboard'")
     t = swap(t, "vbox_examination_scoreboard", "vbox_oumma_examination_scoreboard")
     t = swap(t, '"imperial_examination_scoreboard_widget"', '"oumma_examination_scoreboard_widget"')
     write("oumma_examination_scoreboard_widget.gui", head % "imperial_examination_scoreboard_widget.gui" + t)

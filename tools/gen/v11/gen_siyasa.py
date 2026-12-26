@@ -73,6 +73,10 @@ oumma_siyasa_laws = {
 			text = oumma_siyasa_cooldown_desc
 			NOT = {{ has_variable = oumma_siyasa_cooldown }}
 		}}
+		custom_tooltip = {{
+			text = oumma_siyasa_cost_desc
+			prestige >= @siyasa_cost
+		}}
 	}}
 
 	on_pass = {{
@@ -106,7 +110,10 @@ oumma_siyasa_laws = {
     put("common/laws/oumma_siyasa_laws.txt", "".join(out))
     L.add("oumma_siyasa_laws", "Politique du royaume", "Realm Policies")
     L.add("oumma_siyasa_laws_singular", "Politique du royaume", "Realm Policy")
-    L.add("oumma_siyasa_cooldown_desc", "La politique a changé il y a moins de 10 ans", "The policy changed less than 10 years ago")
+    # Même date que imperial_policy_laws_cooldown_desc
+    again = "[GetCurrentDateWithDiff( GetVarTimeRemaining( GetPlayer.MakeScope, 'oumma_siyasa_cooldown' ) )]"
+    L.add("oumma_siyasa_cooldown_desc", f"La politique a changé récemment : nouveau choix possible à partir du {again}", f"The policy was changed recently: it can be changed again after {again}")
+    L.add("oumma_siyasa_cost_desc", "Avoir au moins 500 de [prestige|E]", "Have at least 500 [prestige|E]")
 
 
 def scripts():

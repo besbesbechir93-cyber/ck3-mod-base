@@ -334,6 +334,7 @@ oumma_exam.0010 = {
 	option = {
 		name = oumma_exam.0010.a
 		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_exam.0010.a.tt
 		scope:entrant = {
 			imperial_examination_adjust_advantage_variable_effect = yes
 			add_opinion = { target = root modifier = grateful_opinion opinion = 40 }
@@ -1996,7 +1997,7 @@ oumma_exam.0081 = {
 		random_list = {
 			35 = {
 				desc = oumma_exam.0081.a.success
-				modifier = { add = 25 scope:entrant = { is_in_guest_subset = { name = scoreboard } } }
+				modifier = { add = 25 scope:entrant = { is_in_guest_subset = { name = oumma_scoreboard } } }
 				add_gold = medium_gold_value
 			}
 			65 = { desc = oumma_exam.0081.a.failure }
@@ -3435,7 +3436,7 @@ oumma_exam.0200 = {
 	immediate = {
 		scope:activity = {
 			ordered_guest_subset = {
-				name = scoreboard
+				name = oumma_scoreboard
 				limit = { is_ai = yes }
 				order_by = oumma_exam_score_value
 				check_range_bounds = no
@@ -3738,10 +3739,25 @@ oumma_exam.0300 = {
 		}
 	}
 	after = {
-		hidden_effect = {
-			imperial_examination_clean_up_variables_effect = yes
-			oumma_exam_clean_character_effect = yes
+		trigger_event = { id = oumma_exam.0301 days = 30 }
+	}
+}
+
+oumma_exam.0301 = {
+	hidden = yes
+	trigger = {
+		NOT = {
+			involved_activity ?= {
+				OR = {
+					has_activity_type = activity_oumma_majlis
+					has_activity_type = activity_oumma_furusiyya
+				}
+			}
 		}
+	}
+	immediate = {
+		imperial_examination_clean_up_variables_effect = yes
+		oumma_exam_clean_character_effect = yes
 	}
 }
 
