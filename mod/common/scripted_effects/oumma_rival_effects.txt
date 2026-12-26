@@ -103,6 +103,73 @@ oumma_rival_history_yearly_effect = {
 		}
 		oumma_rival_mahdi_rise_effect = yes
 	}
+	else = { oumma_rival_mahdi_wave_effect = yes }
+}
+
+# Racine : le Mahdi en guerre. scope:war et scope:defender sont posés. Abu Abdallah commande, comme
+# le chef seldjoukide du jeu : sans ordre, le jeu mettait le Mahdi lui-même à la tête de l'armée.
+oumma_rival_mahdi_army_effect = {
+	spawn_army = {
+		name = oumma_rival_mahdi_army
+		levies = $LEVIES$
+		men_at_arms = { type = mubarizun stacks = $COMPANIES$ }
+		men_at_arms = { type = light_horsemen stacks = $COMPANIES$ }
+		men_at_arms = { type = bowmen stacks = $COMPANIES$ }
+		men_at_arms = { type = onager stacks = 3 }
+		location = title:c_constantine.title_province
+		uses_supply = no
+		war = scope:war
+		inheritable = yes
+		save_scope_as = oumma_rival_army
+	}
+	if = {
+		limit = {
+			var:oumma_rival_missionary ?= {
+				is_alive = yes
+				is_imprisoned = no
+				is_courtier_of = prev
+			}
+		}
+		scope:oumma_rival_army ?= { assign_commander = prev.var:oumma_rival_missionary }
+	}
+}
+
+# Portée nulle, une fois par an : les Kutama reviennent tant que la guerre dure, trois fois au plus,
+# si le Mahdi n'a plus une armée à la mesure de son adversaire.
+oumma_rival_mahdi_wave_effect = {
+	title:d_shiite.holder ?= {
+		random_character_war = {
+			limit = {
+				using_cb = oumma_rival_mahdi_war
+				primary_attacker = prev
+				trigger_if = {
+					limit = { has_variable = oumma_rival_waves }
+					var:oumma_rival_waves < 3
+				}
+			}
+			save_scope_as = war
+			primary_defender = { save_scope_as = defender }
+			if = {
+				limit = { primary_attacker.current_military_strength < scope:defender.oumma_rival_opposition_value }
+				if = {
+					limit = { has_variable = oumma_rival_waves }
+					change_variable = { name = oumma_rival_waves add = 1 }
+				}
+				else = { set_variable = { name = oumma_rival_waves value = 1 } }
+				primary_attacker = {
+					oumma_rival_mahdi_army_effect = {
+						LEVIES = oumma_rival_mahdi_wave_levies
+						COMPANIES = oumma_rival_mahdi_wave_companies
+					}
+					if = {
+						limit = { oumma_test_log_on_trigger = yes }
+						error_log = "OUMMA|v=0.10.0|event=mahdi_wave|who=[THIS.Char.GetLogName]"
+						oumma_log_date_effect = yes
+					}
+				}
+			}
+		}
+	}
 }
 
 # Portée nulle. Le Mahdi fatimide se soulève chez les Kutama et attaque le souverain de Kairouan.
@@ -191,6 +258,7 @@ oumma_rival_mahdi_rise_effect = {
 				save_scope_as = oumma_rival_missionary
 			}
 			scope:oumma_rival_missionary = { add_martial_skill = 8 }
+			set_variable = { name = oumma_rival_missionary value = scope:oumma_rival_missionary }
 			while = {
 				count = 5
 				create_character = {
