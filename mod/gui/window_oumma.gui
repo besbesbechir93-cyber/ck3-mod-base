@@ -600,7 +600,8 @@ window = {
 										margin = { 12 8 }
 										spacing = 5
 										background = { using = Background_Area }
-										text_multi = { text = "OUMMA_C_GOAL_caliphate" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes using = Font_Size_Medium align = left|nobaseline }
+										text_multi = { visible = "[Not( GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]" text = "OUMMA_C_GOAL_caliphate" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes using = Font_Size_Medium align = left|nobaseline }
+										text_multi = { visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]" text = "OUMMA_C_GOAL_caliphate_dar" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes using = Font_Size_Medium align = left|nobaseline }
 										text_multi = { text = "OUMMA_C_MEASURE_caliphate" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes align = left|nobaseline }
 										text_multi = { text = "OUMMA_C_GOLDEN" tooltip = "OUMMA_C_GOLDEN_TT" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes align = left|nobaseline }
 										text_multi = { text = "OUMMA_C_FAIL_caliphate" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes align = left|nobaseline }
@@ -642,21 +643,45 @@ window = {
 										}
 									}
 									vbox = {
+										visible = "[Not( GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 										layoutpolicy_horizontal = expanding
 										ignoreinvisible = yes
-										datacontext = "[GetDecisionWithKey( 'oumma_l02_found_dar_decision' )]"
-										button_decision_entry = {
-											visible = "[Decision.IsShownForPlayer]"
+										vbox = {
 											layoutpolicy_horizontal = expanding
-											onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
+											ignoreinvisible = yes
+											datacontext = "[GetDecisionWithKey( 'oumma_l02_found_dar_decision' )]"
+											button_decision_entry = {
+												visible = "[Decision.IsShownForPlayer]"
+												layoutpolicy_horizontal = expanding
+												onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
+											}
+											widget = {
+												visible = "[Not( Decision.IsShownForPlayer )]"
+												layoutpolicy_horizontal = expanding
+												size = { 0 62 }
+												background = { using = Background_Area }
+												text_single = { parentanchor = top|left position = { 12 6 } max_width = 360 text = "oumma_l02_found_dar_decision" default_format = "#high" align = left|nobaseline }
+												text_multi = { parentanchor = top|left position = { 12 26 } size = { 370 34 } max_width = 370 text = "OUMMA_C_CLOSED_oumma_l02_found_dar_decision" using = Font_Size_Small align = left|nobaseline }
+											}
 										}
+									}
+									vbox = {
+										visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+										layoutpolicy_horizontal = expanding
+										ignoreinvisible = yes
 										widget = {
-											visible = "[Not( Decision.IsShownForPlayer )]"
 											layoutpolicy_horizontal = expanding
 											size = { 0 62 }
 											background = { using = Background_Area }
-											text_single = { parentanchor = top|left position = { 12 6 } max_width = 360 text = "oumma_l02_found_dar_decision" default_format = "#high" align = left|nobaseline }
-											text_multi = { parentanchor = top|left position = { 12 26 } size = { 370 34 } max_width = 370 text = "OUMMA_C_CLOSED_oumma_l02_found_dar_decision" using = Font_Size_Small align = left|nobaseline }
+											text_single = { parentanchor = top|left position = { 12 6 } max_width = 360 text = "OUMMA_C_ACT_strengthen" default_format = "#high" align = left|nobaseline }
+											text_multi = { parentanchor = top|left position = { 12 26 } size = { 370 34 } max_width = 370 text = "OUMMA_C_ACT_strengthen_desc" using = Font_Size_Small align = left|nobaseline }
+											button_standard_small = {
+												parentanchor = right|vcenter
+												position = { -10 0 }
+												size = { 96 30 }
+												text = "OUMMA_C_SEE_DAR"
+												onclick = "[GetVariableSystem.Set( 'oumma_politics', 'dar' )]"
+											}
 										}
 									}
 								}

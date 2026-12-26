@@ -53,6 +53,8 @@ ACTIONS = {
     "caliphate": [("caliph", "support"), ("caliph", "investiture"),
                   ("decision", "oumma_l02_found_dar_decision")],
 }
+# Une fois le Dar fondé, l'objectif et l'action de fondation de l'ère du Califat changent.
+DAR_FOUNDED = "GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )"
 STATES = ["expansion", "apogee", "decline", "crisis", "reconstruction"]
 
 
@@ -261,7 +263,7 @@ hbox = {{
 
 
 def action_card(title, text, extra="", visible=""):
-    vis = f'visible = "[{visible}]"' if visible else ""
+    vis = f' visible = "[{visible}]"' if visible else ""
     return f"""
 widget = {{
 	{vis}
@@ -275,7 +277,7 @@ widget = {{
 
 
 def small_button(text, clicks, visible="", tooltip=""):
-    vis = f'visible = "[{visible}]"' if visible else ""
+    vis = f' visible = "[{visible}]"' if visible else ""
     tip = f'tooltip = "{tooltip}"' if tooltip else ""
     return f"""
 button_standard_small = {{
@@ -315,6 +317,12 @@ vbox = {{
     return action_card(f"OUMMA_C_ACT_{key}", f"OUMMA_C_ACT_{key}_desc", button)
 
 
+def goal_line(text, visible=""):
+    vis = f' visible = "[{visible}]"' if visible else ""
+    return (f'text_multi = {{{vis} text = "{text}" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes'
+            ' using = Font_Size_Medium align = left|nobaseline }\n')
+
+
 def cycle_tab():
     phases = ""
     for key in PHASES:
@@ -322,6 +330,23 @@ def cycle_tab():
         # Âge d'or : années et légitimité attendue, comme l'attente envers l'hégémon chinois.
         golden = ('text_multi = { text = "OUMMA_C_GOLDEN" tooltip = "OUMMA_C_GOLDEN_TT" layoutpolicy_horizontal = expanding'
                   ' max_width = 470 autoresize = yes align = left|nobaseline }') if key in ("caliphate", "coexistence") else ""
+        goal = goal_line(f"OUMMA_C_GOAL_{key}")
+        if key == "caliphate":
+            goal = goal_line("OUMMA_C_GOAL_caliphate", f"Not( {DAR_FOUNDED} )") + goal_line("OUMMA_C_GOAL_caliphate_dar", DAR_FOUNDED)
+            acts = "".join(action(*a) for a in ACTIONS[key][:-1])
+            acts += f"""
+vbox = {{
+	visible = "[Not( {DAR_FOUNDED} )]"
+	layoutpolicy_horizontal = expanding
+	ignoreinvisible = yes
+	{action(*ACTIONS[key][-1])}
+}}
+vbox = {{
+	visible = "[{DAR_FOUNDED}]"
+	layoutpolicy_horizontal = expanding
+	ignoreinvisible = yes
+	{action("dar", "strengthen")}
+}}"""
         phases += f"""
 vbox = {{
 	name = "oumma_goal_{key}"
@@ -335,7 +360,7 @@ vbox = {{
 		margin = {{ 12 8 }}
 		spacing = 5
 		background = {{ using = Background_Area }}
-		text_multi = {{ text = "OUMMA_C_GOAL_{key}" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes using = Font_Size_Medium align = left|nobaseline }}
+		{goal}
 		text_multi = {{ text = "OUMMA_C_MEASURE_{key}" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes align = left|nobaseline }}
 		{golden}
 		text_multi = {{ text = "OUMMA_C_FAIL_{key}" layoutpolicy_horizontal = expanding max_width = 470 autoresize = yes align = left|nobaseline }}
