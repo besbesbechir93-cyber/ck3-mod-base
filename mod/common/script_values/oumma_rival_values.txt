@@ -17,19 +17,32 @@ oumma_rival_opposition_value = {
 	}
 }
 
-# Armée du Mahdi, à la mesure de cette opposition. scope:defender est posé par le casus belli.
+# Armée du Mahdi, à la mesure de cette opposition, que max_military_strength sous-estime
+# (2956 calculés en jeu pour 5233 hommes au combat). scope:defender : souverain attaqué.
 oumma_rival_mahdi_levies = {
 	value = scope:defender.oumma_rival_opposition_value
-	multiply = 1.3
-	min = 6000
+	multiply = 2
+	min = 8000
 	max = 20000
 }
 
 # Compagnies de métier : les levées seules cèdent devant les régiments et chevaliers d'un roi.
 oumma_rival_mahdi_companies = {
 	value = scope:defender.oumma_rival_opposition_value
-	divide = 1000
-	min = 6
-	max = 15
+	divide = 600
+	min = 8
+	max = 18
+	round = yes
+}
+
+# Nouvelle levée des Kutama : la moitié de la première armée.
+oumma_rival_mahdi_wave_levies = {
+	value = oumma_rival_mahdi_levies
+	multiply = 0.5
+}
+
+oumma_rival_mahdi_wave_companies = {
+	value = oumma_rival_mahdi_companies
+	multiply = 0.5
 	round = yes
 }

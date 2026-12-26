@@ -29,4 +29,4 @@ Un calife rival tient l'office natif de prétendant au siège de sa foi (`pam_es
 
 ## Traces
 
-`rival_caliph`, `mahdi_rises`, `mahdi_target`, `mahdi_refused` et `umayyad_refused` (raison et personnage), `mahdi_war_won`, `mahdi_war_lost`, `caliph_recognized`, `caliph_recognized_by`.
+`rival_caliph`, `mahdi_rises`, `mahdi_target`, `mahdi_refused` et `umayyad_refused` (raison et personnage), `mahdi_wave` (nouvelle levée des Kutama, trois au plus), `mahdi_war_won`, `mahdi_war_lost`, `caliph_recognized`, `caliph_recognized_by`.

@@ -13,7 +13,9 @@ oumma_rival_mahdi_war = {
 	use_de_jure_wargoal_only = yes
 
 	max_attacker_score_from_battles = 200
-	max_defender_score_from_battles = 200
+	# Deux batailles mettaient fin à la guerre en quelques mois. Comme dans les guerres de faction
+	# du jeu, elles ne suffisent plus au défenseur : chaque année, les Kutama lèvent une nouvelle armée.
+	max_defender_score_from_battles = 50
 	max_defender_score_from_occupation = 25
 	max_attacker_score_from_occupation = 150
 	full_occupation_by_defender_gives_victory = no
@@ -37,18 +39,11 @@ oumma_rival_mahdi_war = {
 	on_declaration = {
 		on_declared_war = yes
 		scope:attacker = {
-			spawn_army = {
-				name = oumma_rival_mahdi_army
-				levies = oumma_rival_mahdi_levies
-				men_at_arms = { type = mubarizun stacks = oumma_rival_mahdi_companies }
-				men_at_arms = { type = light_horsemen stacks = oumma_rival_mahdi_companies }
-				men_at_arms = { type = bowmen stacks = oumma_rival_mahdi_companies }
-				men_at_arms = { type = onager stacks = 3 }
-				location = title:c_constantine.title_province
-				uses_supply = no
-				war = scope:war
-				inheritable = yes
+			oumma_rival_mahdi_army_effect = {
+				LEVIES = oumma_rival_mahdi_levies
+				COMPANIES = oumma_rival_mahdi_companies
 			}
+
 		}
 	}
 
