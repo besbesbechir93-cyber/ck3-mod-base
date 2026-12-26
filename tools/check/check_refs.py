@@ -145,9 +145,11 @@ def main():
                     continue
                 line = t.count("\n", 0, m.start()) + 1
                 errs.append(f"{rel}:{line} : {kind} inconnu : {name}")
+        # Un fichier d'évènements peut définir ses propres déclencheurs et effets.
+        local = set(re.findall(r"^scripted_(?:trigger|effect)\s+(\w+)\s*=", t, re.M))
         for m in re.finditer(r"\b([a-z_0-9]+_(?:trigger|effect))\s*=\s*(?:yes|no|\{)", t):
             name = m.group(1)
-            if name in defs["scripted"] or name.startswith(("trigger", "effect")):
+            if name in defs["scripted"] or name in local or name.startswith(("trigger", "effect")):
                 continue
             if name in ("custom_tooltip_trigger",):
                 continue

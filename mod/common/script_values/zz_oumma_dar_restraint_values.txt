@@ -38,3 +38,22 @@ oumma_dar_outside_counties_value = {
 		add = 1
 	}
 }
+
+# Portée : hégémon. Comtés du socle qu'il tient et comtés du socle en tout (traces).
+oumma_dar_core_counties_value = {
+	value = 0
+	every_realm_county = {
+		limit = { oumma_dar_core_county_trigger = yes }
+		add = 1
+	}
+}
+
+oumma_dar_core_total_value = {
+	value = 0
+	title:h_dar_al_islam = {
+		every_in_de_jure_hierarchy = {
+			limit = { tier = tier_county }
+			add = 1
+		}
+	}
+}

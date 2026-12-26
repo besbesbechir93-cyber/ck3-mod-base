@@ -32,6 +32,24 @@ oumma_l02_title_destroyed = {
 	# enregistrés avant destroy_title, dont l'annonce a besoin.
 	effect = {
 		save_scope_as = oumma_l02_hegemon
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.10.0|event=dar_destroyed|who=[THIS.Char.GetLogName]|core=[THIS.Char.MakeScope.ScriptValue('oumma_dar_core_counties_value')|0]|core_total=[THIS.Char.MakeScope.ScriptValue('oumma_dar_core_total_value')|0]"
+			if = {
+				limit = { is_alive = no }
+				error_log = "OUMMA|v=0.10.0|event=dar_destroyed_context|holder=dead"
+			}
+			else_if = {
+				limit = { is_at_war = yes }
+				error_log = "OUMMA|v=0.10.0|event=dar_destroyed_context|holder=at_war"
+			}
+			else = { error_log = "OUMMA|v=0.10.0|event=dar_destroyed_context|holder=at_peace" }
+			if = {
+				limit = { government_has_mechanic = administrative }
+				error_log = "OUMMA|v=0.10.0|event=dar_destroyed_context|government=administrative"
+			}
+			oumma_log_date_effect = yes
+		}
 		oumma_l02_clear_dar_effect = yes
 	}
 }
