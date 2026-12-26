@@ -40,9 +40,9 @@ oumma_rival_mahdi_war = {
 			spawn_army = {
 				name = oumma_rival_mahdi_army
 				levies = oumma_rival_mahdi_levies
-				men_at_arms = { type = light_horsemen stacks = 6 }
-				men_at_arms = { type = light_footmen stacks = 8 }
-				men_at_arms = { type = bowmen stacks = 6 }
+				men_at_arms = { type = mubarizun stacks = oumma_rival_mahdi_companies }
+				men_at_arms = { type = light_horsemen stacks = oumma_rival_mahdi_companies }
+				men_at_arms = { type = bowmen stacks = oumma_rival_mahdi_companies }
 				men_at_arms = { type = onager stacks = 3 }
 				location = title:c_constantine.title_province
 				uses_supply = no

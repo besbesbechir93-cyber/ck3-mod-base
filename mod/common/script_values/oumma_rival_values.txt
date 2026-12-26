@@ -6,10 +6,30 @@ oumma_rival_reach_value = {
 	multiply = 3
 }
 
-# Armée du Mahdi, à la mesure du souverain d'Ifriqiya. À 0,8, il perdait en 18 mois contre un simple duc. Root : attaquant, scope:defender posé par le casus belli.
+# Portée : souverain attaqué par le Mahdi. Ses soldats, et la moitié de ceux de ses alliés.
+oumma_rival_opposition_value = {
+	value = max_military_strength
+	every_ally = {
+		add = {
+			value = max_military_strength
+			multiply = 0.5
+		}
+	}
+}
+
+# Armée du Mahdi, à la mesure de cette opposition. scope:defender est posé par le casus belli.
 oumma_rival_mahdi_levies = {
-	value = scope:defender.max_military_strength
+	value = scope:defender.oumma_rival_opposition_value
 	multiply = 1.3
 	min = 6000
-	max = 18000
+	max = 20000
+}
+
+# Compagnies de métier : les levées seules cèdent devant les régiments et chevaliers d'un roi.
+oumma_rival_mahdi_companies = {
+	value = scope:defender.oumma_rival_opposition_value
+	divide = 1000
+	min = 6
+	max = 15
+	round = yes
 }
