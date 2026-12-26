@@ -178,6 +178,32 @@ oumma_rival_mahdi_rise_effect = {
 				resolve_title_and_vassal_change = scope:oumma_rival_independence
 			}
 			add_gold = 300
+			# Abu Abdallah al-Shi'i, le missionnaire qui mène les Kutama, et ses compagnons.
+			# Sans cour, le Mahdi n'aurait ni commandant ni chevalier.
+			create_character = {
+				template = new_commander_character
+				name = Abu_Abdallah
+				gender_female_chance = 0
+				faith = scope:oumma_rival_mahdi.faith
+				rite = scope:oumma_rival_mahdi.rite
+				culture = title:c_constantine.culture
+				employer = scope:oumma_rival_mahdi
+				save_scope_as = oumma_rival_missionary
+			}
+			scope:oumma_rival_missionary = { add_martial_skill = 8 }
+			while = {
+				count = 5
+				create_character = {
+					template = new_warrior_character
+					gender_female_chance = 0
+					faith = scope:oumma_rival_mahdi.faith
+					rite = scope:oumma_rival_mahdi.rite
+					culture = title:c_constantine.culture
+					employer = scope:oumma_rival_mahdi
+					save_scope_as = oumma_rival_companion
+				}
+				scope:oumma_rival_companion = { add_prowess_skill = 6 }
+			}
 			start_war = {
 				cb = oumma_rival_mahdi_war
 				target = scope:oumma_rival_target
@@ -196,7 +222,7 @@ oumma_rival_mahdi_rise_effect = {
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
 			scope:oumma_rival_mahdi = { error_log = "OUMMA|v=0.10.0|event=mahdi_rises|who=[THIS.Char.GetLogName]" }
-			scope:oumma_rival_target = { error_log = "OUMMA|v=0.10.0|event=mahdi_target|who=[THIS.Char.GetLogName]" }
+			scope:oumma_rival_target = { error_log = "OUMMA|v=0.10.0|event=mahdi_target|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]|opposition=[THIS.Char.MakeScope.ScriptValue('oumma_rival_opposition_value')|0]" }
 			oumma_log_date_effect = yes
 		}
 	}

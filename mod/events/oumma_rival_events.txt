@@ -18,6 +18,18 @@ oumma_rival.0001 = {
 		name = oumma_rival.0001.b
 		add_piety = 200
 		ai_chance = { base = 5 }
+		# Une IA qui renonce, ou son successeur, y repense cinq ans plus tard.
+		if = {
+			limit = { is_ai = yes }
+			hidden_effect = {
+				set_global_variable = { name = oumma_rival_umayyad_done value = yes years = 5 }
+				if = {
+					limit = { oumma_test_log_on_trigger = yes }
+					error_log = "OUMMA|v=0.10.0|event=umayyad_refused|reason=declined|who=[THIS.Char.GetLogName]"
+					oumma_log_date_effect = yes
+				}
+			}
+		}
 	}
 }
 
