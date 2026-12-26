@@ -12,10 +12,15 @@ oumma_rival_mahdi_war = {
 	ignore_effect = change_title_holder
 	use_de_jure_wargoal_only = yes
 
-	max_attacker_score_from_battles = 100
-	max_defender_score_from_battles = 100
+	max_attacker_score_from_battles = 200
+	max_defender_score_from_battles = 200
+	max_defender_score_from_occupation = 25
 	max_attacker_score_from_occupation = 150
-	landless_attacker_needs_armies = yes
+	full_occupation_by_defender_gives_victory = no
+	landless_attacker_needs_armies = no
+	# Trois défaites en jeu en un à trois ans : le défenseur gagnait des points dès la
+	# deuxième année en tenant seulement son royaume. Il attend maintenant trois ans.
+	defender_ticking_warscore_delay = { months = 36 }
 	attacker_capital_gives_war_score = no
 	white_peace_possible = no
 
@@ -38,6 +43,7 @@ oumma_rival_mahdi_war = {
 				men_at_arms = { type = light_horsemen stacks = 6 }
 				men_at_arms = { type = light_footmen stacks = 8 }
 				men_at_arms = { type = bowmen stacks = 6 }
+				men_at_arms = { type = onager stacks = 3 }
 				location = title:c_constantine.title_province
 				uses_supply = no
 				war = scope:war

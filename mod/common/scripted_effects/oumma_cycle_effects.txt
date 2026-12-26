@@ -631,6 +631,21 @@ oumma_golden_age_effect = {
 			limit = { exists = title:d_sunni.holder }
 			title:d_sunni.holder = { save_scope_as = oumma_golden_ruler }
 		}
+		if = {
+			limit = {
+				oumma_test_log_on_trigger = yes
+				exists = scope:oumma_golden_ruler
+				OR = {
+					var:oumma_golden_years = 20
+					var:oumma_golden_years = 40
+					var:oumma_golden_years = 60
+					var:oumma_golden_years = 80
+					var:oumma_golden_years = 100
+				}
+			}
+			scope:oumma_golden_ruler = { error_log = "OUMMA|v=0.10.0|event=golden_age|who=[THIS.Char.GetLogName]|years=[THIS.Char.MakeScope.ScriptValue('oumma_golden_years')|0]|level=[THIS.Char.MakeScope.ScriptValue('oumma_golden_ruler_level')|0]|expected=[THIS.Char.MakeScope.ScriptValue('oumma_golden_legitimacy_expectation')|0]" }
+			oumma_log_date_effect = yes
+		}
 	}
 	else = {
 		set_variable = { name = oumma_golden_years value = 0 }
