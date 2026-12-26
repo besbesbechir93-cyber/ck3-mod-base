@@ -1,0 +1,150 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_siyasa.py : ne pas modifier à la main.
+
+# L'impôt d'un comté du domaine paie les cavaliers d'un soldat. La terre reste au souverain.
+oumma_grant_iqta_interaction = {
+	category = interaction_category_vassal
+	icon = grant_titles_interaction
+	desc = oumma_grant_iqta_interaction_desc
+	target_type = title
+	target_filter = actor_domain_titles
+	interface_priority = 30
+
+	is_shown = {
+		scope:actor = {
+			oumma_is_muslim_trigger = yes
+			is_landed = yes
+			highest_held_title_tier >= tier_duchy
+		}
+		scope:recipient != scope:actor
+		scope:recipient = {
+			OR = {
+				liege ?= scope:actor
+				employer ?= scope:actor
+			}
+			OR = {
+				oumma_siyasa_army_trigger = yes
+				is_knight_of = scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_adult = yes
+			is_imprisoned = no
+			custom_tooltip = {
+				text = oumma_iqta_only_one_tt
+				NOT = { has_variable = oumma_iqta_county }
+			}
+		}
+	}
+
+	can_be_picked_title = {
+		scope:target = {
+			tier = tier_county
+			custom_tooltip = {
+				text = oumma_iqta_not_capital_tt
+				NOT = { this = scope:actor.capital_county }
+			}
+			custom_tooltip = {
+				text = oumma_iqta_already_tt
+				NOT = { has_variable = oumma_iqta_holder }
+			}
+		}
+	}
+
+	auto_accept = yes
+
+	on_accept = {
+		scope:actor = {
+			oumma_grant_iqta_effect = { COUNTY = scope:target SOLDIER = scope:recipient }
+		}
+		scope:recipient = {
+			add_opinion = {
+				target = scope:actor
+				modifier = grateful_opinion
+				opinion = 25
+			}
+		}
+	}
+
+	ai_targets = {
+		ai_recipients = vassals
+		max = 5
+	}
+	ai_targets = {
+		ai_recipients = courtiers
+		max = 5
+	}
+	ai_target_quick_trigger = { adult = yes }
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 120
+		kingdom = 60
+		empire = 60
+		hegemony = 60
+	}
+
+	# On paie en terres quand l'or manque ou que la guerre dure.
+	ai_will_do = {
+		base = -25
+		modifier = {
+			add = 40
+			scope:actor = {
+				is_at_war = yes
+				short_term_gold < medium_gold_value
+			}
+		}
+		modifier = {
+			add = 15
+			scope:recipient.martial >= high_skill_rating
+		}
+		modifier = {
+			add = -100
+			scope:actor = {
+				any_held_county = {
+					count >= 2
+					has_variable = oumma_iqta_holder
+				}
+			}
+		}
+	}
+}
+
+oumma_revoke_iqta_interaction = {
+	category = interaction_category_vassal
+	icon = revoke_title
+	desc = oumma_revoke_iqta_interaction_desc
+
+	is_shown = {
+		scope:recipient != scope:actor
+		scope:recipient = {
+			has_variable = oumma_iqta_county
+			var:oumma_iqta_county = { holder ?= scope:actor }
+		}
+	}
+
+	auto_accept = yes
+
+	on_accept = {
+		scope:recipient = {
+			var:oumma_iqta_county = { oumma_end_iqta_effect = yes }
+			add_opinion = {
+				target = scope:actor
+				modifier = angry_opinion
+				opinion = -40
+			}
+		}
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+	ai_will_do = { base = 0 }
+}

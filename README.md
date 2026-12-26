@@ -21,6 +21,8 @@ Aucun DLC n'est requis. Le jeu se joue en anglais ou en français (textes FR + E
   - *Caravane du hajj* : le groupe voyage jusqu'à La Mecque et devient hajji.
   - *Conseil de réconciliation* : paix blanche possible entre musulmans en guerre.
 - **Grand émir** : un vassal puissant peut dominer le calife par la fenêtre de partage du pouvoir du jeu, prendre la charge par la guerre et changer de calife.
+- **Politique du royaume** : cinq politiques dans la fenêtre du royaume, chacune contente un groupe et en fâche un autre (hommes de guerre, savants, gouverneurs). Les mécontents forment une faction et peuvent se révolter.
+- **Iqta** : l'impôt d'un comté paie les cavaliers d'un soldat, qui voudra un jour garder la terre.
 - **Rayonnement, Dar al-Islam par l'unité, invasions des steppes, commerce et caravanes, chronique régionale.**
 
 ### Accords négociés (0.9, règle de nouvelle partie)

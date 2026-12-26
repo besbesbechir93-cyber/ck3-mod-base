@@ -1,0 +1,72 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_siyasa.py : ne pas modifier à la main.
+
+# scope = personnage. Souverain musulman indépendant : le Dar, un empire, ou un calife de rang royal.
+oumma_siyasa_ruler_trigger = {
+	highest_held_title_tier >= tier_kingdom
+	is_landed = yes
+	is_independent_ruler = yes
+	oumma_is_muslim_trigger = yes
+	OR = {
+		highest_held_title_tier >= tier_empire
+		oumma_is_caliph_trigger = yes
+	}
+}
+
+oumma_siyasa_realm_trigger = {
+	top_liege = { oumma_siyasa_ruler_trigger = yes }
+}
+
+# Les trois groupes : la charge d'abord, puis la formation.
+oumma_siyasa_army_trigger = {
+	OR = {
+		any_held_title = {
+			has_variable = oumma_caliphal_office_career
+			var:oumma_caliphal_office_career = flag:command
+		}
+		has_trait = oumma_faris
+		has_trait = oumma_muallim
+		has_trait = oumma_ustadh
+		has_trait = education_martial
+	}
+	oumma_siyasa_scholars_trigger = no
+}
+
+oumma_siyasa_scholars_trigger = {
+	OR = {
+		any_held_title = {
+			has_variable = oumma_caliphal_office_career
+			var:oumma_caliphal_office_career = flag:justice
+		}
+		has_trait = oumma_faqih
+		has_trait = oumma_mujtahid
+		has_trait = education_learning
+	}
+}
+
+oumma_siyasa_governors_trigger = {
+	oumma_siyasa_army_trigger = no
+	oumma_siyasa_scholars_trigger = no
+}
+
+oumma_siyasa_faction_can_create_trigger = {
+	oumma_siyasa_realm_trigger = yes
+	scope:target = {
+		is_independent_ruler = yes
+		this = root.liege
+	}
+}
+
+# scope = titre de comté. Une iqta dont le soldat est encore au service du détenteur.
+oumma_iqta_is_valid_trigger = {
+	exists = var:oumma_iqta_holder
+	exists = holder
+	save_temporary_scope_as = iqta_county
+	var:oumma_iqta_holder = {
+		is_alive = yes
+		this != scope:iqta_county.holder
+		OR = {
+			liege ?= scope:iqta_county.holder
+			employer ?= scope:iqta_county.holder
+		}
+	}
+}

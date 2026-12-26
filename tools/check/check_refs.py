@@ -147,7 +147,7 @@ def main():
                 errs.append(f"{rel}:{line} : {kind} inconnu : {name}")
         for m in re.finditer(r"\b([a-z_0-9]+_(?:trigger|effect))\s*=\s*(?:yes|no|\{)", t):
             name = m.group(1)
-            if name in defs["scripted"] or name.startswith(("trigger", "effect")):
+            if name in defs["scripted"] or name == "ai_target_quick_trigger" or name.startswith(("trigger", "effect")):
                 continue
             if name in ("custom_tooltip_trigger",):
                 continue

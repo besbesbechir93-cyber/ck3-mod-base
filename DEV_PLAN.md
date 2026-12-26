@@ -99,6 +99,11 @@ Sortie : rapport statique + runtime, limites, notes de release et archive reprod
 4. **Étendre les Localités et mesurer les effets des systèmes.** Éprouver les cinq paliers dans le Diyar Rabia avant le déploiement général. Vérifier bâtiments, détenteurs, droits et baux anciens. Relier les missions et les institutions aux tensions locales et aux réseaux existants. Mesurer ce qui fait gagner ou perdre une phase, le coût du maintien, les choix de l’IA et la possibilité pour les rivaux de reprendre l’avantage. Utiliser la campagne mécanique pour couvrir les cas, puis la campagne naturelle pour régler les fréquences et les délais.
 5. **Préparer la sortie.** Corriger et rejouer les régressions, vérifier le playset et les dépendances CK3, documenter la compatibilité des sauvegardes et préparer le paquet final. Les graphismes et icônes constituent la passe prévue après la validation des mécaniques.
 
+### Gouvernement 0.11.0
+
+- Codé : examens et ijâza, mérite et commandants, grand émir, politique du royaume, faction des mécontents, iqta, chemins des familles, problèmes des provinces.
+- Reste : essai en jeu (E-100 à E-102), puis équilibre des chiffres en observateur, avec et sans le Dar.
+
 ## 1. Schéma par unité de script (à remplir avant implémentation)
 ID ; version et commit base ; décision validée ; source Vanilla fichier/lignes/SHA ; API et scope ; état maître (propriétaire/écrivain/consommateurs) ; déclencheur ; garde ; coûts/payeur ; effet/postcondition ; refus ; timing/cooldown ; réconciliation et invalidation ; succession ; save/reload ; IA ; GUI ; loc FR/EN ; dépendances/DLC ; performance (complexité, fréquence, cache) ; test manuel/observer ; état des preuves. Statuts : PROPOSE / A_PROUVER / VALIDÉ_CONCEPTION / IMPLEMENTE / STATIQUE_OK / RUNTIME_OK / BLOQUE. Aucune promotion sans preuve.
 Nommage : privilégier identifiants oumma existants, nouveau préfixe version seulement si nécessaire. État dans fichiers dédiés par propriétaire ; les lecteurs ne mutent pas d'état ; code généré modifié depuis source. Prévoir garde anti-répétition et rollback ; pas de doublons.

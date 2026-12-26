@@ -1,0 +1,1046 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_siyasa.py : ne pas modifier à la main.
+namespace = oumma_siyasa
+
+oumma_siyasa.0001 = {
+	type = character_event
+	title = oumma_siyasa.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:siyasa_ruler = { has_realm_law = oumma_mazalim_law } }
+				desc = oumma_siyasa.0001.oumma_mazalim_law
+			}
+			triggered_desc = {
+				trigger = { scope:siyasa_ruler = { has_realm_law = oumma_ghazw_law } }
+				desc = oumma_siyasa.0001.oumma_ghazw_law
+			}
+			triggered_desc = {
+				trigger = { scope:siyasa_ruler = { has_realm_law = oumma_tafwid_law } }
+				desc = oumma_siyasa.0001.oumma_tafwid_law
+			}
+			triggered_desc = {
+				trigger = { scope:siyasa_ruler = { has_realm_law = oumma_kharaj_law } }
+				desc = oumma_siyasa.0001.oumma_kharaj_law
+			}
+			triggered_desc = {
+				trigger = { scope:siyasa_ruler = { has_realm_law = oumma_barid_law } }
+				desc = oumma_siyasa.0001.oumma_barid_law
+			}
+		}
+	}
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = scope:siyasa_ruler
+		animation = writing
+	}
+	option = { name = oumma_siyasa.0001.a }
+}
+
+oumma_siyasa.0010 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = { desc = oumma_siyasa.0010.t }
+	desc = oumma_siyasa.0010.desc
+	trigger = {
+		exists = scope:faction
+	}
+	immediate = {
+		save_scope_as = faction_target
+	}
+	option = {
+		name = oumma_siyasa.0010.a
+		trigger_event = { on_action = on_faction_demand_accepted }
+		add_dread = medium_dread_loss
+		faction_accept_demand_legitimacy_effect = yes
+		add_prestige = -200
+		add_character_flag = {
+			flag = recent_oumma_siyasa_faction_war
+			years = 10
+		}
+		scope:faction_leader = {
+			custom_tooltip = oumma_siyasa_choose_policy_tt
+			trigger_event = {
+				id = oumma_siyasa.0015
+				days = 1
+			}
+		}
+		scope:faction = { destroy_faction = yes }
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 90
+				scope:faction = { faction_power >= 100 }
+			}
+			modifier = {
+				add = 100
+				scope:faction = { faction_power >= 150 }
+			}
+			modifier = {
+				add = 50
+				any_character_war = {
+					is_war_leader = root
+					is_defender = root
+				}
+			}
+			modifier = {
+				add = 10000
+				scope:faction_leader = { is_yes_men_enabled = yes }
+			}
+		}
+	}
+	option = {
+		name = oumma_siyasa.0010.b
+		trigger_event = { on_action = on_faction_demand_rejected }
+		show_as_tooltip = {
+			scope:faction = { custom_tooltip = faction_starts_war.tt.replacement }
+		}
+		scope:faction_leader = {
+			trigger_event = {
+				id = oumma_siyasa.0012
+				days = 1
+			}
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = { ai_boldness = 4.0 }
+			modifier = {
+				add = 100
+				scope:faction = { faction_power < 60 }
+			}
+			modifier = {
+				add = 10000
+				scope:faction_leader = { is_no_men_enabled = yes }
+			}
+		}
+	}
+}
+
+oumma_siyasa.0012 = {
+	type = letter_event
+	sender = scope:faction_target
+	opening = { desc = oumma_siyasa.0012.t }
+	desc = oumma_siyasa.0012.desc
+	trigger = {
+		exists = scope:faction
+	}
+	option = {
+		name = oumma_siyasa.0012.a
+		scope:faction = {
+			faction_start_war = {}
+			every_faction_member = {
+				limit = { this != scope:faction.faction_leader }
+				trigger_event = oumma_siyasa.0013
+			}
+		}
+	}
+}
+
+oumma_siyasa.0013 = {
+	type = letter_event
+	sender = scope:faction_target
+	opening = { desc = oumma_siyasa.0013.t }
+	desc = oumma_siyasa.0013.desc
+	option = {
+		name = oumma_siyasa.0013.a
+	}
+}
+
+oumma_siyasa.0014 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = { desc = oumma_siyasa.0014.t }
+	desc = oumma_siyasa.0014.desc
+	option = {
+		name = oumma_siyasa.0014.a
+	}
+}
+
+oumma_siyasa.0015 = {
+	type = character_event
+	title = oumma_siyasa.0015.t
+	desc = oumma_siyasa.0015.desc
+	theme = crown
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = war_over_win
+	}
+	right_portrait = {
+		character = scope:siyasa_ruler
+		animation = disapproval
+	}
+	trigger = { oumma_siyasa_realm_trigger = yes }
+	immediate = { top_liege = { save_scope_as = siyasa_ruler } }
+	option = {
+		name = oumma_siyasa.0015.oumma_mazalim_law
+		trigger = { scope:siyasa_ruler = { NOT = { has_realm_law = oumma_mazalim_law } } }
+		scope:siyasa_ruler = { add_realm_law = oumma_mazalim_law }
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 100
+				oumma_siyasa_scholars_trigger = yes
+			}
+		}
+	}
+	option = {
+		name = oumma_siyasa.0015.oumma_ghazw_law
+		trigger = { scope:siyasa_ruler = { NOT = { has_realm_law = oumma_ghazw_law } } }
+		scope:siyasa_ruler = { add_realm_law = oumma_ghazw_law }
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 100
+				oumma_siyasa_army_trigger = yes
+			}
+		}
+	}
+	option = {
+		name = oumma_siyasa.0015.oumma_tafwid_law
+		trigger = { scope:siyasa_ruler = { NOT = { has_realm_law = oumma_tafwid_law } } }
+		scope:siyasa_ruler = { add_realm_law = oumma_tafwid_law }
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 100
+				oumma_siyasa_governors_trigger = yes
+			}
+		}
+	}
+	option = {
+		name = oumma_siyasa.0015.oumma_kharaj_law
+		trigger = { scope:siyasa_ruler = { NOT = { has_realm_law = oumma_kharaj_law } } }
+		scope:siyasa_ruler = { add_realm_law = oumma_kharaj_law }
+		ai_chance = {
+			base = 5
+		}
+	}
+	option = {
+		name = oumma_siyasa.0015.oumma_barid_law
+		trigger = { scope:siyasa_ruler = { NOT = { has_realm_law = oumma_barid_law } } }
+		scope:siyasa_ruler = { add_realm_law = oumma_barid_law }
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_siyasa.0100 = {
+	type = character_event
+	title = oumma_siyasa.0100.t
+	desc = oumma_siyasa.0100.desc
+	theme = realm
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:emir
+		animation = personality_cynical
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		oumma_siyasa_ruler_trigger = yes
+		is_available_adult = yes
+		has_realm_law = oumma_mazalim_law
+		any_vassal = {
+			is_adult = yes
+			is_landed = yes
+			highest_held_title_tier >= tier_county
+			is_imprisoned = no
+		}
+	}
+	immediate = {
+		random_vassal = {
+			limit = {
+				is_adult = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_county
+				is_imprisoned = no
+			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 5
+					is_powerful_vassal = yes
+				}
+			}
+			save_scope_as = emir
+		}
+	}
+	option = {
+		name = oumma_siyasa.0100.a
+		scope:emir = { add_opinion = { target = root modifier = angry_opinion opinion = -30 } }
+		oumma_v07_change_ulema_effect = { VALUE = 5 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_honor = 1 }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0100.b
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_siyasa.0100.success
+				oumma_v07_change_ulema_effect = { VALUE = 5 }
+				add_piety = medium_piety_gain
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_siyasa.0100.failure
+				oumma_v07_change_ulema_effect = { VALUE = -5 }
+				scope:emir = { add_opinion = { target = root modifier = annoyed_opinion opinion = -15 } }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_siyasa.0100.c
+		scope:emir = { add_opinion = { target = root modifier = grateful_opinion opinion = 25 } }
+		oumma_v07_change_ulema_effect = { VALUE = -10 }
+		add_piety = medium_piety_loss
+		stress_and_fulfillment_impact = { just = medium_stress_impact_gain }
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+}
+
+oumma_siyasa.0101 = {
+	type = character_event
+	title = oumma_siyasa.0101.t
+	desc = oumma_siyasa.0101.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		oumma_siyasa_ruler_trigger = yes
+		is_available_adult = yes
+		has_realm_law = oumma_ghazw_law
+		any_sub_realm_county = {
+			count >= 5
+		}
+	}
+	immediate = {
+		random_sub_realm_county = {
+			limit = { NOT = { this = root.capital_county } }
+			save_scope_as = county
+		}
+	}
+	option = {
+		name = oumma_siyasa.0101.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		add_piety = major_piety_gain
+		add_martial_lifestyle_xp = 500
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0101.b
+		add_gold = minor_gold_value
+		add_prestige = medium_prestige_gain
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_road_modifier years = 5 } }
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0101.c
+		add_piety = medium_piety_loss
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_siyasa.0102 = {
+	type = character_event
+	title = oumma_siyasa.0102.t
+	desc = oumma_siyasa.0102.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:emir
+		animation = dismissal
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		oumma_siyasa_ruler_trigger = yes
+		is_available_adult = yes
+		has_realm_law = oumma_tafwid_law
+		any_vassal = {
+			is_adult = yes
+			is_landed = yes
+			highest_held_title_tier >= tier_county
+			is_imprisoned = no
+		}
+	}
+	immediate = {
+		random_vassal = {
+			limit = {
+				is_adult = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_county
+				is_imprisoned = no
+			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 5
+					is_powerful_vassal = yes
+				}
+			}
+			save_scope_as = emir
+		}
+	}
+	option = {
+		name = oumma_siyasa.0102.a
+		duel = {
+			skill = martial
+			target = scope:emir
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_siyasa.0102.success
+				add_gold = medium_gold_value
+				add_dread = minor_dread_gain
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_siyasa.0102.failure
+				add_prestige = medium_prestige_loss
+				scope:emir = { add_opinion = { target = root modifier = angry_opinion opinion = -25 } }
+			}
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0102.b
+		add_prestige = minor_prestige_gain
+		scope:emir = { add_opinion = { target = root modifier = grateful_opinion opinion = 20 } }
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_siyasa.0102.c
+		scope:emir = { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_siyasa.0103 = {
+	type = character_event
+	title = oumma_siyasa.0103.t
+	desc = oumma_siyasa.0103.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		oumma_siyasa_ruler_trigger = yes
+		is_available_adult = yes
+		has_realm_law = oumma_kharaj_law
+		any_sub_realm_county = {
+			count >= 5
+		}
+	}
+	immediate = {
+		random_sub_realm_county = {
+			limit = { NOT = { this = root.capital_county } }
+			save_scope_as = county
+		}
+	}
+	option = {
+		name = oumma_siyasa.0103.a
+		remove_short_term_gold = minor_gold_value
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_relief_modifier years = 5 } }
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_compassion = 1 }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0103.b
+		add_gold = minor_gold_value
+		add_dread = medium_dread_gain
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_flight_modifier years = 10 } }
+		stress_and_fulfillment_impact = { compassionate = medium_stress_impact_gain }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_compassion = -1 }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0103.c
+		add_gold = medium_gold_value
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_flight_modifier years = 5 } }
+		oumma_v07_change_ulema_effect = { VALUE = -5 }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_greed = 1 }
+		}
+	}
+}
+
+oumma_siyasa.0104 = {
+	type = character_event
+	title = oumma_siyasa.0104.t
+	desc = oumma_siyasa.0104.desc
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		character = scope:emir
+		animation = worry
+	}
+	cooldown = { years = 6 }
+	trigger = {
+		oumma_siyasa_ruler_trigger = yes
+		is_available_adult = yes
+		has_realm_law = oumma_barid_law
+		any_vassal = {
+			is_adult = yes
+			is_landed = yes
+			highest_held_title_tier >= tier_county
+			is_imprisoned = no
+		}
+	}
+	immediate = {
+		random_vassal = {
+			limit = {
+				is_adult = yes
+				is_landed = yes
+				highest_held_title_tier >= tier_county
+				is_imprisoned = no
+			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 5
+					is_powerful_vassal = yes
+				}
+			}
+			save_scope_as = emir
+		}
+	}
+	option = {
+		name = oumma_siyasa.0104.a
+		trigger = {
+			NOT = { has_hook = scope:emir }
+		}
+		add_hook = { type = weak_blackmail_hook target = scope:emir }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_siyasa.0104.b
+		add_dread = major_dread_gain
+		scope:emir = { add_stress = major_stress_gain }
+		scope:emir = { add_opinion = { target = root modifier = angry_opinion opinion = -20 } }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0104.c
+		add_stress = minor_stress_loss
+		scope:emir = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_siyasa.0110 = {
+	type = character_event
+	title = oumma_siyasa.0110.t
+	desc = oumma_siyasa.0110.desc
+	theme = realm
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	cooldown = { years = 12 }
+	trigger = {
+		oumma_siyasa_ruler_trigger = yes
+		is_available_adult = yes
+		any_sub_realm_county = {
+			count >= 5
+		}
+	}
+	immediate = {
+		random_sub_realm_county = {
+			limit = { NOT = { this = root.capital_county } }
+			save_scope_as = county
+		}
+	}
+	option = {
+		name = oumma_siyasa.0110.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		add_piety = medium_piety_gain
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_relief_modifier years = 10 } }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0110.b
+		duel = {
+			skill = stewardship
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_siyasa.0110.success
+				add_prestige = medium_prestige_gain
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_siyasa.0110.failure
+				scope:county = { add_county_modifier = { modifier = oumma_siyasa_drought_modifier years = 5 } }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_siyasa.0110.c
+		add_piety = minor_piety_gain
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_drought_modifier years = 5 } }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_zeal = 0.5 }
+		}
+	}
+}
+
+oumma_siyasa.0111 = {
+	type = character_event
+	title = oumma_siyasa.0111.t
+	desc = oumma_siyasa.0111.desc
+	theme = realm
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	cooldown = { years = 12 }
+	trigger = {
+		oumma_siyasa_ruler_trigger = yes
+		is_available_adult = yes
+		any_sub_realm_county = {
+			count >= 5
+		}
+	}
+	immediate = {
+		random_sub_realm_county = {
+			limit = { NOT = { this = root.capital_county } }
+			save_scope_as = county
+		}
+	}
+	option = {
+		name = oumma_siyasa.0111.a
+		remove_short_term_gold = minor_gold_value
+		add_diplomacy_lifestyle_xp = 500
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_siyasa.0111.b
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_siyasa.0111.success
+				add_prestige = medium_prestige_gain
+				add_dread = minor_dread_gain
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_siyasa.0111.failure
+				add_prestige = medium_prestige_loss
+				scope:county = { add_county_modifier = { modifier = oumma_siyasa_road_modifier years = 10 } }
+			}
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0111.c
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_road_modifier years = 5 } }
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_siyasa.0112 = {
+	type = character_event
+	title = oumma_siyasa.0112.t
+	desc = oumma_siyasa.0112.desc
+	theme = faith
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	cooldown = { years = 15 }
+	trigger = {
+		oumma_siyasa_ruler_trigger = yes
+		is_available_adult = yes
+		any_sub_realm_county = {
+			count >= 5
+		}
+	}
+	immediate = {
+		random_sub_realm_county = {
+			limit = { NOT = { this = root.capital_county } }
+			save_scope_as = county
+		}
+	}
+	option = {
+		name = oumma_siyasa.0112.a
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_siyasa.0112.success
+				oumma_v07_change_ulema_effect = { VALUE = 10 }
+				add_piety = medium_piety_gain
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_siyasa.0112.failure
+				scope:county = { add_county_modifier = { modifier = oumma_siyasa_preacher_modifier years = 10 } }
+			}
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0112.b
+		add_dread = medium_dread_gain
+		random = {
+			chance = 50
+			scope:county = { add_county_modifier = { modifier = oumma_siyasa_preacher_modifier years = 5 } }
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0112.c
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_relief_modifier years = 10 } }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_siyasa.0113 = {
+	type = character_event
+	title = oumma_siyasa.0113.t
+	desc = oumma_siyasa.0113.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_greedy
+	}
+	cooldown = { years = 20 }
+	trigger = {
+		oumma_siyasa_ruler_trigger = yes
+		is_available_adult = yes
+	}
+	option = {
+		name = oumma_siyasa.0113.a
+		remove_short_term_gold = minor_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_honor = 1 }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0113.b
+		add_gold = major_gold_value
+		add_character_modifier = { modifier = oumma_siyasa_debased_modifier years = 10 }
+		oumma_v07_change_ulema_effect = { VALUE = -5 }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_greed = 1 ai_honor = -0.5 }
+			modifier = { add = 50 gold < 0 }
+		}
+	}
+}
+
+oumma_siyasa.0200 = {
+	type = character_event
+	title = oumma_siyasa.0200.t
+	desc = oumma_siyasa.0200.desc
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		scope:iqta ?= {
+			holder = root
+			exists = var:oumma_iqta_holder
+			oumma_iqta_is_valid_trigger = no
+		}
+	}
+	immediate = {
+		scope:iqta.var:oumma_iqta_holder.primary_heir ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					this != root
+					NOT = { has_variable = oumma_iqta_county }
+					OR = {
+						liege ?= root
+						employer ?= root
+					}
+				}
+				save_scope_as = heir_soldier
+			}
+		}
+	}
+	option = {
+		name = oumma_siyasa.0200.a
+		scope:iqta = { oumma_end_iqta_effect = yes }
+		add_prestige = medium_prestige_gain
+		random = {
+			chance = 30
+			scope:iqta = { add_county_modifier = { modifier = oumma_siyasa_road_modifier years = 5 } }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_siyasa.0200.b
+		trigger = {
+			exists = scope:heir_soldier
+		}
+		scope:iqta = { oumma_end_iqta_effect = yes }
+		oumma_grant_iqta_effect = { COUNTY = scope:iqta SOLDIER = scope:heir_soldier }
+		scope:heir_soldier = { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_siyasa.0201 = {
+	type = character_event
+	title = oumma_siyasa.0201.t
+	desc = oumma_siyasa.0201.desc
+	theme = stewardship
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:soldier
+		animation = personality_cynical
+	}
+	cooldown = { years = 6 }
+	trigger = {
+		scope:iqta ?= {
+			oumma_iqta_is_valid_trigger = yes
+			holder = root
+		}
+	}
+	immediate = {
+		scope:iqta.var:oumma_iqta_holder = { save_scope_as = soldier }
+	}
+	option = {
+		name = oumma_siyasa.0201.a
+		duel = {
+			skill = stewardship
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_siyasa.0201.success
+				scope:iqta = { add_county_modifier = { modifier = oumma_siyasa_relief_modifier years = 5 } }
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_siyasa.0201.failure
+				scope:soldier = { add_opinion = { target = root modifier = angry_opinion opinion = -30 } }
+				scope:iqta = { add_county_modifier = { modifier = oumma_siyasa_flight_modifier years = 5 } }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_siyasa.0201.b
+		scope:iqta = { oumma_end_iqta_effect = yes }
+		scope:soldier = { add_opinion = { target = root modifier = hate_opinion opinion = -50 } }
+		oumma_v07_change_ulema_effect = { VALUE = 5 }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_siyasa.0201.c
+		scope:iqta = { add_county_modifier = { modifier = oumma_siyasa_flight_modifier years = 10 } }
+		scope:soldier = { add_opinion = { target = root modifier = grateful_opinion opinion = 20 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_siyasa.0202 = {
+	type = character_event
+	title = oumma_siyasa.0202.t
+	desc = oumma_siyasa.0202.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:soldier
+		animation = personality_honorable
+	}
+	trigger = {
+		scope:iqta ?= {
+			oumma_iqta_is_valid_trigger = yes
+			holder = root
+		}
+	}
+	immediate = {
+		scope:iqta.var:oumma_iqta_holder = { save_scope_as = soldier }
+	}
+	option = {
+		name = oumma_siyasa.0202.a
+		trigger = {
+			scope:iqta != capital_county
+		}
+		scope:iqta = { oumma_end_iqta_effect = yes }
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		scope:iqta = {
+			change_title_holder = {
+				holder = scope:soldier
+				change = scope:change
+			}
+		}
+		scope:soldier = {
+			change_liege = {
+				liege = root
+				change = scope:change
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		scope:soldier = { add_opinion = { target = root modifier = grateful_opinion opinion = 80 } }
+		ai_chance = {
+			base = 20
+			opinion_modifier = {
+				opinion_target = scope:soldier
+				multiplier = 0.5
+			}
+		}
+	}
+	option = {
+		name = oumma_siyasa.0202.b
+		scope:iqta = {
+			set_variable = {
+				name = oumma_iqta_since
+				value = current_year
+			}
+		}
+		scope:soldier = { pay_short_term_gold = { target = root gold = minor_gold_value } }
+		scope:soldier = { add_opinion = { target = root modifier = annoyed_opinion opinion = -15 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_siyasa.0202.c
+		scope:iqta = { oumma_end_iqta_effect = yes }
+		scope:soldier = { add_opinion = { target = root modifier = hate_opinion opinion = -60 } }
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+}
+

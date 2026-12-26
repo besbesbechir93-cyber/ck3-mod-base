@@ -1,0 +1,148 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_siyasa.py : ne pas modifier à la main.
+
+# D'après imperial_policy_faction : un groupe mécontent veut une autre politique.
+oumma_siyasa_faction = {
+	casus_belli = oumma_siyasa_faction_war
+	desc = oumma_siyasa_faction_desc
+	short_effect_desc = oumma_siyasa_faction_short_effect_desc
+	sort_order = 4
+
+	is_shown = { oumma_siyasa_realm_trigger = yes }
+
+	discontent_progress = {
+		base = 0
+		common_discontent_progress_modifier = yes
+	}
+
+	power_threshold = {
+		base = 80
+		modifier = {
+			add = 20
+			faction_target = { has_perk = hard_rule_perk }
+			desc = "FACTION_POWER_HARD_RULE"
+		}
+		dynamic_power_threshold_scripted_modifier = {
+			FACTION_TYPE1 = claimant_faction
+			FACTION_TYPE2 = independence_faction
+			FACTION_TYPE3 = liberty_faction
+		}
+	}
+
+	demand = {
+		save_scope_as = faction
+		faction_leader = { save_scope_as = faction_leader }
+		faction_target = { save_scope_as = faction_target }
+		every_faction_member = {
+			limit = {
+				is_ai = no
+				this != scope:faction.faction_leader
+			}
+			trigger_event = oumma_siyasa.0014
+		}
+		faction_target = {
+			trigger_event = {
+				id = oumma_siyasa.0010
+				days = 5
+			}
+		}
+	}
+
+	ai_demand_chance = {
+		base = 0
+		compare_modifier = {
+			value = faction_power
+			multiplier = 0.375
+		}
+		compare_modifier = {
+			trigger = { faction_power > 110 }
+			value = faction_power
+			multiplier = 0.75
+		}
+		modifier = {
+			add = -75
+			faction_target = {
+				any_war_enemy = {
+					NOT = { target_is_liege_or_above = root.faction_target }
+				}
+			}
+		}
+	}
+
+	is_valid = {
+		faction_target ?= { oumma_siyasa_ruler_trigger = yes }
+	}
+
+	is_character_valid = {
+		common_character_validity_trigger = { FACTION_TARGET = scope:faction.faction_target }
+		has_valid_faction_members_trigger = yes
+	}
+
+	can_character_create_ui = {
+		base_faction_trigger = { FACTION_TYPE = oumma_siyasa_faction }
+		common_can_character_create_trigger = { FACTION_TARGET = scope:target }
+		oumma_siyasa_faction_can_create_trigger = yes
+	}
+
+	can_character_create = {
+		common_can_character_create_trigger = { FACTION_TARGET = scope:target }
+		oumma_siyasa_faction_can_create_trigger = yes
+	}
+
+	can_character_join = {
+		common_can_character_join_trigger = { FACTION_TARGET = scope:faction.faction_target }
+		oumma_siyasa_realm_trigger = yes
+	}
+
+	can_character_become_leader = { can_become_leader_of_faction_trigger = yes }
+
+	ai_create_score = {
+		base = 0
+		common_create_faction_blockers = {
+			FACTION_TARGET = scope:target
+			FLAG = recent_oumma_siyasa_faction_war
+		}
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = 0
+			THRESHOLD = 80
+		}
+		oumma_siyasa_faction_modifiers = { FACTION_TARGET = scope:target }
+	}
+
+	ai_join_score = {
+		base = 0
+		common_join_faction_blockers = { FACTION_TARGET = scope:faction.faction_target }
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = scope:faction.faction_power
+			THRESHOLD = scope:faction.faction_power_threshold
+		}
+		oumma_siyasa_faction_modifiers = { FACTION_TARGET = scope:faction.faction_target }
+		# On suit d'abord les siens
+		modifier = {
+			desc = "FACTION_REASON_OUMMA_SAME_GROUP"
+			add = 15
+			OR = {
+				AND = {
+					oumma_siyasa_army_trigger = yes
+					scope:faction.faction_leader ?= { oumma_siyasa_army_trigger = yes }
+				}
+				AND = {
+					oumma_siyasa_scholars_trigger = yes
+					scope:faction.faction_leader ?= { oumma_siyasa_scholars_trigger = yes }
+				}
+				AND = {
+					oumma_siyasa_governors_trigger = yes
+					scope:faction.faction_leader ?= { oumma_siyasa_governors_trigger = yes }
+				}
+			}
+		}
+	}
+
+	county_allow_join = no
+	county_allow_create = no
+}

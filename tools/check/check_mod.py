@@ -132,7 +132,7 @@ def main():
     law_defs = toplevel_names(law_files)
     vanilla_law_defs = toplevel_names(files("common/laws", BASE))
     mod_defs = government_defs | law_defs | toplevel_names(appointment_files)
-    for folder in ["common/diarchies", "common/nicknames", "common/scripted_character_templates", "common/character_memory_types", "common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
+    for folder in ["common/house_aspirations", "common/scripted_modifiers", "common/diarchies", "common/nicknames", "common/scripted_character_templates", "common/character_memory_types", "common/scripted_triggers", "common/scripted_effects", "common/script_values", "common/modifiers",
                    "common/decisions", "common/situation", "common/game_rules", "common/court_positions",
                    "common/men_at_arms_types", "common/on_action", "common/coat_of_arms", "common/title_types", "common/flavorization", "common/council_positions", "common/council_tasks", "common/decision_group_types", "map_data", "common/scripted_guis",
                    "common/buildings", "common/districts", "common/traits",

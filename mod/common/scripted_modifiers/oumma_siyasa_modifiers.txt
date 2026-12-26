@@ -1,0 +1,58 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_siyasa.py : ne pas modifier à la main.
+
+oumma_siyasa_faction_modifiers = {
+	modifier = {
+		desc = "FACTION_REASON_OUMMA_SIYASA"
+		add = 15
+		oumma_siyasa_army_trigger = yes
+		$FACTION_TARGET$ = { NOT = { has_realm_law = oumma_ghazw_law } }
+	}
+	modifier = {
+		desc = "FACTION_REASON_OUMMA_ANGRY"
+		add = 20
+		oumma_siyasa_army_trigger = yes
+		$FACTION_TARGET$ = { OR = { has_realm_law = oumma_mazalim_law has_realm_law = oumma_barid_law } }
+	}
+	modifier = {
+		desc = "FACTION_REASON_OUMMA_CONTENT"
+		add = -50
+		oumma_siyasa_army_trigger = yes
+		$FACTION_TARGET$ = { has_realm_law = oumma_ghazw_law }
+	}
+	modifier = {
+		desc = "FACTION_REASON_OUMMA_SIYASA"
+		add = 15
+		oumma_siyasa_scholars_trigger = yes
+		$FACTION_TARGET$ = { NOT = { has_realm_law = oumma_mazalim_law } }
+	}
+	modifier = {
+		desc = "FACTION_REASON_OUMMA_ANGRY"
+		add = 20
+		oumma_siyasa_scholars_trigger = yes
+		$FACTION_TARGET$ = { OR = { has_realm_law = oumma_tafwid_law } }
+	}
+	modifier = {
+		desc = "FACTION_REASON_OUMMA_CONTENT"
+		add = -50
+		oumma_siyasa_scholars_trigger = yes
+		$FACTION_TARGET$ = { has_realm_law = oumma_mazalim_law }
+	}
+	modifier = {
+		desc = "FACTION_REASON_OUMMA_SIYASA"
+		add = 15
+		oumma_siyasa_governors_trigger = yes
+		$FACTION_TARGET$ = { NOT = { has_realm_law = oumma_tafwid_law } }
+	}
+	modifier = {
+		desc = "FACTION_REASON_OUMMA_ANGRY"
+		add = 20
+		oumma_siyasa_governors_trigger = yes
+		$FACTION_TARGET$ = { OR = { has_realm_law = oumma_ghazw_law has_realm_law = oumma_kharaj_law } }
+	}
+	modifier = {
+		desc = "FACTION_REASON_OUMMA_CONTENT"
+		add = -50
+		oumma_siyasa_governors_trigger = yes
+		$FACTION_TARGET$ = { has_realm_law = oumma_tafwid_law }
+	}
+}

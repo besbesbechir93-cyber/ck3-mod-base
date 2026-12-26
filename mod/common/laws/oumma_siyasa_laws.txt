@@ -1,0 +1,221 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_siyasa.py : ne pas modifier à la main.
+
+@siyasa_cooldown = 10
+@siyasa_cost = 500
+
+oumma_mazalim_law = {
+	law_group_type = oumma_siyasa_laws
+	index = 0
+	flag = oumma_mazalim_law
+
+	can_keep = { oumma_siyasa_ruler_trigger = yes }
+
+	can_pass = {
+		custom_tooltip = {
+			text = oumma_siyasa_cooldown_desc
+			NOT = { has_variable = oumma_siyasa_cooldown }
+		}
+	}
+
+	on_pass = {
+		set_variable = {
+			name = oumma_siyasa_cooldown
+			years = @siyasa_cooldown
+		}
+		oumma_siyasa_mazalim_reaction_effect = yes
+	}
+	should_start_with = { oumma_siyasa_ruler_trigger = yes }
+
+	modifier = {
+		clergy_opinion = 10
+		character_capital_popular_opinion_add = 10
+		prosperity_growth_factor = 0.05
+		monthly_income_mult = -0.05
+		men_at_arms_recruitment_cost = 0.15
+	}
+
+	pass_cost = { prestige = @siyasa_cost }
+
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = { OR = { has_trait = just has_trait = compassionate has_trait = zealous } }
+			add = 75
+		}
+	}
+}
+
+oumma_ghazw_law = {
+	law_group_type = oumma_siyasa_laws
+	index = 1
+	flag = oumma_ghazw_law
+
+	can_keep = { oumma_siyasa_ruler_trigger = yes }
+
+	can_pass = {
+		custom_tooltip = {
+			text = oumma_siyasa_cooldown_desc
+			NOT = { has_variable = oumma_siyasa_cooldown }
+		}
+	}
+
+	on_pass = {
+		set_variable = {
+			name = oumma_siyasa_cooldown
+			years = @siyasa_cooldown
+		}
+		oumma_siyasa_ghazw_reaction_effect = yes
+	}
+
+	modifier = {
+		men_at_arms_maintenance = -0.15
+		men_at_arms_recruitment_cost = -0.15
+		monthly_prestige_gain_mult = 0.1
+		prosperity_growth_factor = -0.1
+		monthly_income_mult = -0.05
+	}
+
+	pass_cost = { prestige = @siyasa_cost }
+
+	ai_will_do = {
+		value = 60
+		if = {
+			limit = { ai_has_warlike_personality = yes }
+			add = 100
+		}
+		if = {
+			limit = { is_at_war = yes }
+			add = 50
+		}
+	}
+}
+
+oumma_tafwid_law = {
+	law_group_type = oumma_siyasa_laws
+	index = 2
+	flag = oumma_tafwid_law
+
+	can_keep = { oumma_siyasa_ruler_trigger = yes }
+
+	can_pass = {
+		custom_tooltip = {
+			text = oumma_siyasa_cooldown_desc
+			NOT = { has_variable = oumma_siyasa_cooldown }
+		}
+	}
+
+	on_pass = {
+		set_variable = {
+			name = oumma_siyasa_cooldown
+			years = @siyasa_cooldown
+		}
+		oumma_siyasa_tafwid_reaction_effect = yes
+	}
+
+	modifier = {
+		vassal_opinion = 10
+		vassal_limit = 10
+		vassal_tax_contribution_mult = -0.15
+		vassal_levy_contribution_mult = -0.1
+	}
+
+	pass_cost = { prestige = @siyasa_cost }
+
+	ai_will_do = {
+		value = 50
+		if = {
+			limit = {
+				any_vassal = {
+					count >= 3
+					joined_faction ?= { faction_target = root }
+				}
+			}
+			add = 100
+		}
+	}
+}
+
+oumma_kharaj_law = {
+	law_group_type = oumma_siyasa_laws
+	index = 3
+	flag = oumma_kharaj_law
+
+	can_keep = { oumma_siyasa_ruler_trigger = yes }
+
+	can_pass = {
+		custom_tooltip = {
+			text = oumma_siyasa_cooldown_desc
+			NOT = { has_variable = oumma_siyasa_cooldown }
+		}
+	}
+
+	on_pass = {
+		set_variable = {
+			name = oumma_siyasa_cooldown
+			years = @siyasa_cooldown
+		}
+		oumma_siyasa_kharaj_reaction_effect = yes
+	}
+
+	modifier = {
+		monthly_income_mult = 0.1
+		vassal_tax_contribution_mult = 0.15
+		vassal_opinion = -10
+		character_capital_popular_opinion_add = -10
+	}
+
+	pass_cost = { prestige = @siyasa_cost }
+
+	ai_will_do = {
+		value = 30
+		if = {
+			limit = { gold < 0 }
+			add = 200
+		}
+		if = {
+			limit = { has_trait = greedy }
+			add = 75
+		}
+	}
+}
+
+oumma_barid_law = {
+	law_group_type = oumma_siyasa_laws
+	index = 4
+	flag = oumma_barid_law
+
+	can_keep = { oumma_siyasa_ruler_trigger = yes }
+
+	can_pass = {
+		custom_tooltip = {
+			text = oumma_siyasa_cooldown_desc
+			NOT = { has_variable = oumma_siyasa_cooldown }
+		}
+	}
+
+	on_pass = {
+		set_variable = {
+			name = oumma_siyasa_cooldown
+			years = @siyasa_cooldown
+		}
+		oumma_siyasa_barid_reaction_effect = yes
+	}
+
+	modifier = {
+		enemy_hostile_scheme_success_chance_add = -20
+		monthly_control_change_when_below_baseline_add = 0.2
+		monthly_dread = 0.25
+		vassal_opinion = -5
+		monthly_income_mult = -0.05
+	}
+
+	pass_cost = { prestige = @siyasa_cost }
+
+	ai_will_do = {
+		value = 30
+		if = {
+			limit = { has_trait = paranoid }
+			add = 150
+		}
+	}
+}

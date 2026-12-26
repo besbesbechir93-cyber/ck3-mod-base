@@ -1,0 +1,74 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_siyasa.py : ne pas modifier à la main.
+
+yearly_playable_pulse = { on_actions = { oumma_siyasa_yearly oumma_iqta_yearly } }
+
+oumma_siyasa_yearly = {
+	trigger = {
+		oumma_siyasa_ruler_trigger = yes
+		is_available_adult = yes
+	}
+	random_events = {
+		chance_to_happen = 35
+		200 = oumma_siyasa.0100
+		200 = oumma_siyasa.0101
+		200 = oumma_siyasa.0102
+		200 = oumma_siyasa.0103
+		200 = oumma_siyasa.0104
+		100 = oumma_siyasa.0110
+		100 = oumma_siyasa.0111
+		100 = oumma_siyasa.0112
+		60 = oumma_siyasa.0113
+	}
+}
+
+# Une seule iqta par an donne un évènement : d'abord celles sans maître, puis les anciennes, puis les autres.
+oumma_iqta_yearly = {
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		any_held_county = { has_variable = oumma_iqta_holder }
+	}
+	effect = {
+		if = {
+			limit = {
+				any_held_county = {
+					has_variable = oumma_iqta_holder
+					oumma_iqta_is_valid_trigger = no
+				}
+			}
+			random_held_county = {
+				limit = {
+					has_variable = oumma_iqta_holder
+					oumma_iqta_is_valid_trigger = no
+				}
+				save_scope_as = iqta
+			}
+			trigger_event = oumma_siyasa.0200
+		}
+		else_if = {
+			limit = {
+				any_held_county = {
+					has_variable = oumma_iqta_holder
+					oumma_iqta_age_value >= 10
+				}
+			}
+			random_held_county = {
+				limit = {
+					has_variable = oumma_iqta_holder
+					oumma_iqta_age_value >= 10
+				}
+				save_scope_as = iqta
+			}
+			trigger_event = oumma_siyasa.0202
+		}
+		else = {
+			random = {
+				chance = 15
+				random_held_county = {
+					limit = { has_variable = oumma_iqta_holder }
+					save_scope_as = iqta
+				}
+				trigger_event = oumma_siyasa.0201
+			}
+		}
+	}
+}
