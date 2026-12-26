@@ -402,7 +402,14 @@ activity_oumma_majlis = {
 					add_to_list = characters
 				}
 			}
-			scripted_animation = { animation = { holding_scrolls reading throne_room_writer } }
+			scripted_animation = {
+				# Une liste n'est lue que dans triggered_animation (local_examination.txt)
+				triggered_animation = {
+					trigger = { always = yes }
+					animation = { holding_scrolls reading throne_room_writer }
+				}
+				animation = pondering
+			}
 		}
 		guest = {
 			camera = camera_event_left_forward
@@ -830,7 +837,14 @@ activity_oumma_furusiyya = {
 					add_to_list = characters
 				}
 			}
-			scripted_animation = { animation = { marshal bow_idle inspect_weapon } }
+			scripted_animation = {
+				# Une liste n'est lue que dans triggered_animation (local_examination.txt)
+				triggered_animation = {
+					trigger = { always = yes }
+					animation = { marshal bow_idle inspect_weapon }
+				}
+				animation = pondering
+			}
 		}
 		guest = {
 			camera = camera_event_left_forward

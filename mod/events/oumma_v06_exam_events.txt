@@ -1074,7 +1074,7 @@ oumma_exam.0050 = {
 					add_prestige = medium_prestige_gain
 					if = {
 						limit = { exists = scope:cheater }
-						add_hook = { type = weak_blackmail_hook target = scope:cheater }
+						add_hook = { type = weak_blackmail_hook_no_secret target = scope:cheater }
 					}
 				}
 			}
@@ -1163,7 +1163,7 @@ oumma_exam.0051 = {
 		trigger = {
 			NOT = { has_hook = scope:examiner }
 		}
-		add_hook = { type = weak_blackmail_hook target = scope:examiner }
+		add_hook = { type = weak_blackmail_hook_no_secret target = scope:examiner }
 		add_dread = minor_dread_gain
 		stress_and_fulfillment_impact = { just = medium_stress_impact_gain }
 		ai_chance = {

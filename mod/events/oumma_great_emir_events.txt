@@ -762,7 +762,7 @@ oumma_great_emir.0111 = {
 		trigger = {
 			NOT = { has_hook = scope:caliph }
 		}
-		add_hook = { type = weak_blackmail_hook target = scope:caliph }
+		add_hook = { type = weak_blackmail_hook_no_secret target = scope:caliph }
 		add_dread = minor_dread_gain
 		ai_chance = {
 			base = 40

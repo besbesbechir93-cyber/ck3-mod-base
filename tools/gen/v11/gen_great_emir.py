@@ -1270,7 +1270,7 @@ def events():
        ("root", "anger"), [
            (("Plus personne n'entre au palais sans mon accord.", "Nobody enters the palace without my leave."),
             "scope:caliph = {\n\t" + UP.format("major").strip() + "\n\tadd_character_modifier = { modifier = oumma_great_emir_palace_guard_modifier years = 5 }\n}\nadd_piety = medium_piety_loss\n" + op_("caliph", "hate", -40), 50, "ai_value_modifier = { ai_vengefulness = 0.5 }"),
-           (("Je lui rapporte la lettre, en silence.", "I bring the letter back, in silence."), "add_hook = { type = weak_blackmail_hook target = scope:caliph }\nadd_dread = minor_dread_gain\n", 40, "", "NOT = { has_hook = scope:caliph }"),
+           (("Je lui rapporte la lettre, en silence.", "I bring the letter back, in silence."), "add_hook = { type = weak_blackmail_hook_no_secret target = scope:caliph }\nadd_dread = minor_dread_gain\n", 40, "", "NOT = { has_hook = scope:caliph }"),
            (("À sa place, j'aurais fait pareil.", "I would have done the same."), op_("caliph", "respect", 30) + "stress_and_fulfillment_impact = { forgiving = medium_stress_impact_loss }\n", 20, "ai_value_modifier = { ai_compassion = 1 }"),
        ], right=("scope:caliph", "fear"), theme="intrigue", bg="corridor_night", trigger=IS_EMIR, immediate=CAL)
     ev(112, ("L'hôpital et les canaux", "The Hospital and the Canals"),

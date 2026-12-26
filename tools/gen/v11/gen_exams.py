@@ -1001,7 +1001,14 @@ WINDOW = """	window_characters = {
 					add_to_list = characters
 				}
 			}
-			scripted_animation = { animation = { %(entrant)s } }
+			scripted_animation = {
+				# Une liste n'est lue que dans triggered_animation (local_examination.txt)
+				triggered_animation = {
+					trigger = { always = yes }
+					animation = { %(entrant)s }
+				}
+				animation = pondering
+			}
 		}
 		guest = {
 			camera = camera_event_left_forward

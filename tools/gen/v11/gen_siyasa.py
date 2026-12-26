@@ -777,7 +777,7 @@ ai_chance = {
        ("Le maître du barid déplie un papier pas plus grand qu'un ongle. [emir.GetTitledFirstName|U] a parlé de moi, au dîner, devant de mauvais témoins. Mot pour mot.",
         "The master of the barid unfolds a paper no larger than a fingernail. [emir.GetTitledFirstName|U] spoke of me at dinner, before the wrong witnesses. Word for word."),
        ("root", "paranoia"), [
-           (("Gardez ce papier. Il servira.", "Keep this paper. It will be of use."), "add_hook = { type = weak_blackmail_hook target = scope:emir }\n", 60, "", "NOT = { has_hook = scope:emir }"),
+           (("Gardez ce papier. Il servira.", "Keep this paper. It will be of use."), "add_hook = { type = weak_blackmail_hook_no_secret target = scope:emir }\n", 60, "", "NOT = { has_hook = scope:emir }"),
            (("Invitez-le, et lisez-le devant lui.", "Invite the emir, and read it aloud."), "add_dread = major_dread_gain\n" + op_("emir", "fear", 0).replace("add_opinion = { target = root modifier = fear_opinion opinion = 0 }", "add_stress = major_stress_gain") + op_("emir", "angry", -20), 30, "ai_value_modifier = { ai_compassion = -0.5 }"),
            (("Un dîner n'est pas un complot.", "A dinner is not a plot."), "add_stress = minor_stress_loss\n" + op_("emir", "pleased", 10), 30),
        ], right=("scope:emir", "worry"), theme="intrigue", bg="study", cooldown=6, trigger=RUL + law("oumma_barid_law") + HAS, immediate=VAS)
@@ -1078,14 +1078,8 @@ oumma_revoke_iqta_interaction = {
 		}
 	}
 
-	ai_frequency_by_tier = {
-		barony = 0
-		county = 0
-		duchy = 0
-		kingdom = 0
-		empire = 0
-		hegemony = 0
-	}
+	# Au joueur seulement : l'IA reprend une iqta par les évènements 0200 à 0202.
+	ai_frequency = 0
 	ai_will_do = { base = 0 }
 }
 """)

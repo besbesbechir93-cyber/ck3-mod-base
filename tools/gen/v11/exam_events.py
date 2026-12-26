@@ -689,7 +689,7 @@ def preparation(e):
 			add_prestige = medium_prestige_gain
 			if = {
 				limit = { exists = scope:cheater }
-				add_hook = { type = weak_blackmail_hook target = scope:cheater }
+				add_hook = { type = weak_blackmail_hook_no_secret target = scope:cheater }
 			}
 		}
 	}
@@ -732,7 +732,7 @@ def preparation(e):
                "add_legitimacy = minor_legitimacy_gain\nscope:examiner = {\n\tadd_opinion = { target = root modifier = hate_opinion opinion = -50 }\n\tadd_prestige = major_prestige_loss\n\tsave_temporary_scope_as = temp_character\n\tscope:activity = { remove_from_guest_subset = { name = imperial_examiners target = scope:temp_character } }\n}\nhidden_effect = { oumma_exam_create_examiner_effect = yes }\nstress_and_fulfillment_impact = { just = medium_stress_impact_loss }\n",
                60, "ai_value_modifier = { ai_honor = 0.5 }"),
               (("Il le saura : je le tiens, désormais.", "They will learn that I now hold them."),
-               "add_hook = { type = weak_blackmail_hook target = scope:examiner }\nadd_dread = minor_dread_gain\nstress_and_fulfillment_impact = { just = medium_stress_impact_gain }\n",
+               "add_hook = { type = weak_blackmail_hook_no_secret target = scope:examiner }\nadd_dread = minor_dread_gain\nstress_and_fulfillment_impact = { just = medium_stress_impact_gain }\n",
                40, "", "NOT = { has_hook = scope:examiner }"),
               (("Qu'il partage avec son hôte, alors.", "Then let them share with their host."),
                "add_gold = medium_gold_value\nadd_piety = medium_piety_loss\nstress_and_fulfillment_impact = {\n\tjust = major_stress_impact_gain\n\thonest = medium_stress_impact_gain\n\tgreedy = medium_stress_impact_loss\n}\n",

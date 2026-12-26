@@ -569,7 +569,7 @@ oumma_siyasa.0104 = {
 		trigger = {
 			NOT = { has_hook = scope:emir }
 		}
-		add_hook = { type = weak_blackmail_hook target = scope:emir }
+		add_hook = { type = weak_blackmail_hook_no_secret target = scope:emir }
 		ai_chance = {
 			base = 60
 		}
