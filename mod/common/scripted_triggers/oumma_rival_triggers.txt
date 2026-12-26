@@ -38,6 +38,8 @@ oumma_rival_seat_awaits_mahdi_trigger = {
 # Descendant de la lignée fatimide encore sans terre, que l'histoire peut porter au pouvoir.
 oumma_rival_mahdi_trigger = {
 	is_alive = yes
+	# Un imam ismaélien inventé par le jeu n'est pas un Fatimide.
+	dynasty ?= dynasty:589
 	is_ai = yes
 	is_male = yes
 	is_landed = no

@@ -289,7 +289,7 @@ oumma_rival_mahdi_rise_effect = {
 		}
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
-			scope:oumma_rival_mahdi = { error_log = "OUMMA|v=0.10.0|event=mahdi_rises|who=[THIS.Char.GetLogName]" }
+			scope:oumma_rival_mahdi = { error_log = "OUMMA|v=0.10.0|event=mahdi_rises|who=[THIS.Char.GetLogName]|dynasty=[THIS.Char.GetDynasty.GetName]" }
 			scope:oumma_rival_target = { error_log = "OUMMA|v=0.10.0|event=mahdi_target|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]|opposition=[THIS.Char.MakeScope.ScriptValue('oumma_rival_opposition_value')|0]" }
 			oumma_log_date_effect = yes
 		}
