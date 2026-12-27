@@ -1,0 +1,39 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_service.py : ne pas modifier à la main.
+
+# scope = titre d'une charge, puis comté : le maître du comté est un autre que l'officier.
+oumma_service_command_county_trigger = {
+	holder ?= {
+		oumma_caliphal_administrative_ruler_in_dar_trigger = yes
+		is_adult = yes
+		is_imprisoned = no
+		this != root
+	}
+}
+
+oumma_service_command_seat_trigger = {
+	has_variable = oumma_caliphal_territory
+	has_variable = oumma_caliphal_office_career
+	var:oumma_caliphal_office_career = flag:command
+	var:oumma_caliphal_territory = {
+		any_de_jure_county = { oumma_service_command_county_trigger = yes }
+	}
+}
+
+# scope = titre d'une charge, puis comté : le maître du comté est un autre que l'officier.
+oumma_service_justice_county_trigger = {
+	holder ?= {
+		oumma_caliphal_administrative_ruler_in_dar_trigger = yes
+		is_adult = yes
+		is_imprisoned = no
+		this != root
+	}
+}
+
+oumma_service_justice_seat_trigger = {
+	has_variable = oumma_caliphal_territory
+	has_variable = oumma_caliphal_office_career
+	var:oumma_caliphal_office_career = flag:justice
+	var:oumma_caliphal_territory = {
+		any_de_jure_county = { oumma_service_justice_county_trigger = yes }
+	}
+}

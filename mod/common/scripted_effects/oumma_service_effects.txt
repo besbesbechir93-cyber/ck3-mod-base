@@ -1,0 +1,73 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_service.py : ne pas modifier à la main.
+# scope = personnage. Le drapeau choisit le titre porté : caïd ou cadi.
+oumma_service_style_effect = {
+	if = {
+		limit = {
+			primary_title ?= {
+				has_variable = oumma_caliphal_office_career
+				var:oumma_caliphal_office_career = flag:command
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = oumma_dar_command_flag } }
+			hidden_effect = { add_character_flag = oumma_dar_command_flag }
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = oumma_dar_command_flag }
+		hidden_effect = { remove_character_flag = oumma_dar_command_flag }
+	}
+	if = {
+		limit = {
+			primary_title ?= {
+				has_variable = oumma_caliphal_office_career
+				var:oumma_caliphal_office_career = flag:justice
+			}
+		}
+		if = {
+			limit = { NOT = { has_character_flag = oumma_dar_justice_flag } }
+			hidden_effect = { add_character_flag = oumma_dar_justice_flag }
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = oumma_dar_justice_flag }
+		hidden_effect = { remove_character_flag = oumma_dar_justice_flag }
+	}
+}
+
+# Trace d'essai.
+oumma_service_log_effect = {
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.11.0|event=service_event|id=$EVENT$|who=[ROOT.Char.GetLogName]"
+		oumma_log_date_effect = yes
+	}
+}
+
+# scope = caïd. Un comté de son ressort.
+oumma_service_fetch_command_county_effect = {
+	random_held_title = {
+		limit = { oumma_service_command_seat_trigger = yes }
+		var:oumma_caliphal_territory = {
+			random_de_jure_county = {
+				limit = { oumma_service_command_county_trigger = yes }
+				save_scope_as = county
+				holder = { save_scope_as = emir }
+			}
+		}
+	}
+}
+
+# scope = cadi. Un comté de son ressort.
+oumma_service_fetch_justice_county_effect = {
+	random_held_title = {
+		limit = { oumma_service_justice_seat_trigger = yes }
+		var:oumma_caliphal_territory = {
+			random_de_jure_county = {
+				limit = { oumma_service_justice_county_trigger = yes }
+				save_scope_as = county
+				holder = { save_scope_as = emir }
+			}
+		}
+	}
+}

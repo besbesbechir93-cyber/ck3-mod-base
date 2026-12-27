@@ -3,7 +3,7 @@
 - government_types/<gouvernement>.dds, 70x70 : gouvernement califal et service califal
 - regimenttypes/oumma_mamluks.dds, 120x120 : sans ce fichier le régiment prend l'image par défaut
 - faction_type/oumma_siyasa_faction.dds, 120x120 : faction des mécontents
-- powerful_family_bonus/<voie>.dds, 300x300, et <voie>_small.dds, 64x64 : voies des maisons (E-109)
+- powerful_family_bonus/<voie>.dds, 300x300, et <voie>_small.dds, 64x64 : voies des maisons (E-110)
 
 Tailles déduites du poids des fichiers vanilla équivalents (métadonnées de base/game).
 La petite image d'une voie passe dans « icon_flat_standard » : silhouette claire, sans couleur.
