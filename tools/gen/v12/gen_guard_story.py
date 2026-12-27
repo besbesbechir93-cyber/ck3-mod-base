@@ -348,7 +348,11 @@ oumma_guard_revolt_factor = {
 }
 
 oumma_guard_revolt_levies = {
-	value = scope:defender.max_military_strength
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.max_military_strength
+	}
 	multiply = oumma_guard_revolt_factor
 	multiply = 0.6
 	min = 1200
@@ -358,7 +362,11 @@ oumma_guard_revolt_levies = {
 
 # Des soldats de métier, pas des paysans.
 oumma_guard_revolt_companies = {
-	value = scope:defender.max_military_strength
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.max_military_strength
+	}
 	multiply = oumma_guard_revolt_factor
 	divide = 500
 	min = 3
@@ -1181,13 +1189,14 @@ def events():
        ], left=("root", "personality_compassionate"), right=("scope:chief", "idle"), theme="court", bg="corridor_night", trigger=GT + CHIEF, immediate=SC, once=True)
 
     # Le jour de la revue ------------------------------------------------------
+    S.text("oumma_guard_wrath_low_tt", "La colère des gardes est à 50 ou moins", "The anger of the guards is at 50 or less")
     ev(400, ("Le jour de la revue", "The Day of the Review"),
        ("Toute la garde est rangée dans la plaine, bannières déployées, pour la grande revue du calife. Il n'y en aura pas d'autre comme celle-ci. Je sais à présent lesquels sont à moi. [chief.GetFirstName] attend, à cheval, au bout de la ligne. Si je lève la main droite, mes hommes ferment les portes derrière eux. Si je lève la gauche, on apporte les actes de propriété. Et si je ne lève aucune main, plus personne ne se demandera qui commande.",
         "The whole guard is drawn up on the plain, banners unfurled, for the great review of the caliph. There will never be another like it. I know by now which of them are mine. [chief.GetFirstName] waits on horseback at the end of the line. If I raise my right hand, my men close the gates behind them. If I raise my left, the land deeds are brought out. And if I raise neither, nobody will ever again wonder who commands."),
        [
            opt("La main droite. Fermez les portes.", "The right hand. Close the gates.", REVOLT + stress(brave="-medium", craven="major", vengeful="-medium"), 30,
                "modifier = { add = 60 scope:story.var:palace >= 50 }\nmodifier = { factor = 0.2 scope:story.var:palace < 25 }\nai_value_modifier = { ai_boldness = 0.5 }"),
-           opt("La main gauche. Des terres contre un serment.", "The left hand. Land in exchange for an oath.", pay("major") + END["tamed"], 60, "", "short_term_gold >= major_gold_value\nscope:story.var:wrath <= 50"),
+           opt("La main gauche. Des terres contre un serment.", "The left hand. Land in exchange for an oath.", pay("major") + END["tamed"], 60, "", "short_term_gold >= major_gold_value\ncustom_tooltip = {\n\ttext = oumma_guard_wrath_low_tt\n\tscope:story.var:wrath <= 50\n}"),
            opt("Aucune. Qu'ils gardent le palais, et moi la vie.", "Neither. Let them keep the palace, and I my life.", END["cage"] + stress(arrogant="major", ambitious="major", craven="-medium", content="-minor"), 15, "ai_value_modifier = { ai_boldness = -0.5 }"),
        ], left=("root", "personality_honorable"), right=("scope:chief", "war_defender"), theme="battle", bg="army_camp", trigger=GT + CHIEF + "scope:story.var:chief ?= { is_ruler = no }\n", immediate=SC)
 

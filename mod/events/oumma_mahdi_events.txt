@@ -2417,7 +2417,10 @@ oumma_mahdi.0301 = {
 	option = {
 		name = oumma_mahdi.0301.b
 		trigger = {
-			scope:story.var:mahdia = 3
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story.var:mahdia = 3
+			}
 		}
 		oumma_mahdi_donkey_revolt_effect = yes
 		add_character_modifier = { modifier = oumma_mahdi_walls_modifier years = 5 }
@@ -2582,7 +2585,10 @@ oumma_mahdi.0303 = {
 	option = {
 		name = oumma_mahdi.0303.a
 		trigger = {
-			scope:story = { has_variable = granaries }
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story = { has_variable = granaries }
+			}
 		}
 		custom_tooltip = oumma_mahdi_order_p25
 		hidden_effect = {
@@ -3888,7 +3894,10 @@ oumma_mahdi.0230 = {
 	option = {
 		name = oumma_mahdi.0230.a
 		trigger = {
-			scope:story = { NOT = { has_variable = w_arsenal } }
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story = { NOT = { has_variable = w_arsenal } }
+			}
 			short_term_gold >= major_gold_value
 		}
 		hidden_effect = { scope:story = { set_variable = { name = w_arsenal value = yes } } }
@@ -3916,7 +3925,10 @@ oumma_mahdi.0230 = {
 	option = {
 		name = oumma_mahdi.0230.b
 		trigger = {
-			scope:story = { NOT = { has_variable = w_cisterns } }
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story = { NOT = { has_variable = w_cisterns } }
+			}
 			short_term_gold >= major_gold_value
 		}
 		hidden_effect = { scope:story = { set_variable = { name = w_cisterns value = yes } } }
@@ -3941,7 +3953,10 @@ oumma_mahdi.0230 = {
 	option = {
 		name = oumma_mahdi.0230.c
 		trigger = {
-			scope:story = { NOT = { has_variable = w_zawila } }
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story = { NOT = { has_variable = w_zawila } }
+			}
 			short_term_gold >= medium_gold_value
 		}
 		hidden_effect = { scope:story = { set_variable = { name = w_zawila value = yes } } }
@@ -4110,8 +4125,11 @@ oumma_mahdi.0240 = {
 	option = {
 		name = oumma_mahdi.0240.c
 		trigger = {
-			scope:story.var:phase >= 2
-			scope:story.var:phase < 4
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story.var:phase >= 2
+				scope:story.var:phase < 4
+			}
 		}
 		custom_tooltip = oumma_mahdi_nile_p10
 		hidden_effect = {
@@ -4215,7 +4233,10 @@ oumma_mahdi.0500 = {
 	option = {
 		name = oumma_mahdi.0500.a
 		trigger = {
-			scope:story = { NOT = { has_variable = n_wells } }
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story = { NOT = { has_variable = n_wells } }
+			}
 			short_term_gold >= medium_gold_value
 		}
 		hidden_effect = { scope:story = { set_variable = { name = n_wells value = yes } } }
@@ -4236,7 +4257,10 @@ oumma_mahdi.0500 = {
 	option = {
 		name = oumma_mahdi.0500.b
 		trigger = {
-			scope:story = { NOT = { has_variable = n_banners } }
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story = { NOT = { has_variable = n_banners } }
+			}
 		}
 		hidden_effect = { scope:story = { set_variable = { name = n_banners value = yes } } }
 		duel = {
@@ -4282,7 +4306,10 @@ oumma_mahdi.0500 = {
 	option = {
 		name = oumma_mahdi.0500.c
 		trigger = {
-			scope:story = { NOT = { has_variable = n_barley } }
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story = { NOT = { has_variable = n_barley } }
+			}
 			short_term_gold >= medium_gold_value
 		}
 		hidden_effect = { scope:story = { set_variable = { name = n_barley value = yes } } }
@@ -5098,7 +5125,10 @@ oumma_mahdi.0513 = {
 	option = {
 		name = oumma_mahdi.0513.a
 		trigger = {
-			scope:story = { has_variable = n_wells }
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story = { has_variable = n_wells }
+			}
 		}
 		custom_tooltip = oumma_mahdi_fervor_p10
 		hidden_effect = {
@@ -5253,7 +5283,10 @@ oumma_mahdi.0514 = {
 	option = {
 		name = oumma_mahdi.0514.b
 		trigger = {
-			scope:story = { has_variable = banners }
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story = { has_variable = banners }
+			}
 		}
 		custom_tooltip = oumma_mahdi_banners_tt
 		hidden_effect = {
@@ -5806,7 +5839,10 @@ oumma_mahdi.0526 = {
 	option = {
 		name = oumma_mahdi.0526.c
 		trigger = {
-			scope:story = { has_variable = killis }
+			custom_tooltip = {
+				text = oumma_mahdi_past_choice_tt
+				scope:story = { has_variable = killis }
+			}
 		}
 		custom_tooltip = oumma_mahdi_order_p25
 		hidden_effect = {

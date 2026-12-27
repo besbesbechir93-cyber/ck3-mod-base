@@ -47,7 +47,11 @@ def scripts():
     M.put("common/script_values/oumma_mahdi_nile_values.txt", """
 # scope:defender = maître de l'Égypte, scope:story = récit de l'attaquant. La préparation fait l'armée de Jawhar.
 oumma_mahdi_nile_levies = {
-	value = scope:defender.oumma_rival_opposition_value
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.oumma_rival_opposition_value
+	}
 	if = {
 		limit = { exists = scope:story }
 		multiply = {
@@ -61,7 +65,11 @@ oumma_mahdi_nile_levies = {
 }
 
 oumma_mahdi_nile_companies = {
-	value = scope:defender.oumma_rival_opposition_value
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.oumma_rival_opposition_value
+	}
 	divide = 900
 	min = 4
 	max = 12

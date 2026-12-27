@@ -2320,8 +2320,11 @@ oumma_claim.0290 = {
 	option = {
 		name = oumma_claim.0290.c
 		trigger = {
+			custom_tooltip = {
+				text = oumma_claim_past_choice_tt
+				scope:story = { has_variable = path_hidden }
+			}
 			exists = faith.religious_head_title
-			scope:story = { has_variable = path_hidden }
 			exists = scope:hidden_heir
 		}
 		custom_tooltip = oumma_claim_proclaimed_1_tt

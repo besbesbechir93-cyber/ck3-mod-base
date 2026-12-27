@@ -5,7 +5,16 @@ oumma_claim_dreamer_trigger = {
 	is_adult = yes
 	is_ruler = yes
 	oumma_is_caliph_trigger = no
-	NOT = { any_owned_story = { story_type = oumma_story_claimant } }
+	NOT = {
+		any_owned_story = {
+			OR = {
+				story_type = oumma_story_claimant
+				story_type = oumma_story_cordoba
+				story_type = oumma_story_almohad
+				story_type = oumma_story_mahdi
+			}
+		}
+	}
 	OR = {
 		oumma_is_muslim_trigger = yes
 		location.county ?= { religion = religion:islam_religion }

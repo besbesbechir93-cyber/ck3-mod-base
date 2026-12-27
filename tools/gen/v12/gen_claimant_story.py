@@ -67,13 +67,17 @@ else = { end_story = yes }
 # scope = personnage. $PATH$ : blood, learning, awaited, chosen ou hidden.
 oumma_claim_start_effect = {
 	save_scope_as = claimant
-	create_story = {
-		type = oumma_story_claimant
-		save_scope_as = story
+	custom_tooltip = oumma_claim_start_tt
+	# Le récit n'existe pas encore quand le jeu affiche l'infobulle.
+	hidden_effect = {
+		create_story = {
+			type = oumma_story_claimant
+			save_scope_as = story
+		}
+		scope:story ?= { set_variable = { name = path_$PATH$ value = yes } }
+		set_global_variable = { name = oumma_claim_recent value = yes years = 25 }
 	}
-	scope:story = { set_variable = { name = path_$PATH$ value = yes } }
-	set_global_variable = { name = oumma_claim_recent value = yes years = 25 }
-	""" + log("claimant_story", "|path=$PATH$|who=[THIS.Char.GetLogName]").replace("\n", "\n\t").rstrip("\t") + """}
+	""" + log("claimant_story", "|path= $PATH$ |who=[THIS.Char.GetLogName]").replace("\n", "\n\t").rstrip("\t") + """}
 
 # scope = récit. Un compagnon : $ROLE$ friend, preacher ou hidden_heir.
 oumma_claim_companion_effect = {
@@ -210,9 +214,14 @@ oumma_claim_pick_neighbor_effect = {
     S.put("common/script_values/oumma_claim_values.txt", """
 # Les fidèles en armes, selon la renommée : 800 à 5 300.
 oumma_claim_levies = {
-	value = scope:story.var:renown
-	multiply = 45
-	add = 800
+	value = 800
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:renown
+			multiply = 45
+		}
+	}
 	round = yes
 }
 """)
@@ -222,7 +231,16 @@ oumma_claim_dreamer_trigger = {
 	is_adult = yes
 	is_ruler = yes
 	oumma_is_caliph_trigger = no
-	NOT = { any_owned_story = { story_type = oumma_story_claimant } }
+	NOT = {
+		any_owned_story = {
+			OR = {
+				story_type = oumma_story_claimant
+				story_type = oumma_story_cordoba
+				story_type = oumma_story_almohad
+				story_type = oumma_story_mahdi
+			}
+		}
+	}
 	OR = {
 		oumma_is_muslim_trigger = yes
 		location.county ?= { religion = religion:islam_religion }
@@ -335,6 +353,7 @@ def events():
     def start(p):
         return f"oumma_claim_start_effect = {{ PATH = {p} }}\n"
 
+    S.text("oumma_claim_start_tt", "Le récit « Le rêve du califat » commence.", "The story \"The Dream of the Caliphate\" begins.")
     S.text("oumma_claim_banner_open_tt", "Vous pouvez lever l'étendard.", "You can now raise the banner.")
     BANNER = "custom_tooltip = oumma_claim_banner_open_tt\n"
     SHAHADA = "if = {\n\tlimit = { oumma_is_muslim_trigger = no }\n\tset_character_faith_with_conversion = faith:sunni\n}\n"

@@ -149,6 +149,14 @@ oumma_cordoba.0010 = {
 			}
 		}
 		scope:story.var:rebel ?= { save_scope_as = rebel }
+		hidden_effect = {
+			scope:rebel ?= {
+				if = {
+					limit = { is_courtier_of = root }
+					move_to_pool_at = title:c_malaga.title_province
+				}
+			}
+		}
 	}
 	option = {
 		name = oumma_cordoba.0010.a
@@ -220,6 +228,7 @@ oumma_cordoba.0010 = {
 							clamp_variable = { name = splendor min = 0 max = 100 }
 						}
 					}
+					add_courtier = scope:rebel
 					scope:rebel ?= { add_opinion = { target = root modifier = respect_opinion opinion = 40 } }
 					hidden_effect = { scope:story = { set_variable = { name = rebel_served value = yes } } }
 				}
@@ -918,7 +927,10 @@ oumma_cordoba.0030 = {
 	option = {
 		name = oumma_cordoba.0030.a
 		trigger = {
-			scope:story = { NOT = { has_variable = library } }
+			custom_tooltip = {
+				text = oumma_cordoba_past_choice_tt
+				scope:story = { NOT = { has_variable = library } }
+			}
 			short_term_gold >= major_gold_value
 		}
 		remove_short_term_gold = major_gold_value
@@ -945,7 +957,10 @@ oumma_cordoba.0030 = {
 	option = {
 		name = oumma_cordoba.0030.b
 		trigger = {
-			scope:story = { NOT = { has_variable = mosque } }
+			custom_tooltip = {
+				text = oumma_cordoba_past_choice_tt
+				scope:story = { NOT = { has_variable = mosque } }
+			}
 			short_term_gold >= major_gold_value
 		}
 		remove_short_term_gold = major_gold_value
@@ -973,7 +988,10 @@ oumma_cordoba.0030 = {
 	option = {
 		name = oumma_cordoba.0030.c
 		trigger = {
-			scope:story = { NOT = { has_variable = water } }
+			custom_tooltip = {
+				text = oumma_cordoba_past_choice_tt
+				scope:story = { NOT = { has_variable = water } }
+			}
 			short_term_gold >= major_gold_value
 		}
 		remove_short_term_gold = major_gold_value
@@ -1000,7 +1018,10 @@ oumma_cordoba.0030 = {
 	option = {
 		name = oumma_cordoba.0030.d
 		trigger = {
-			scope:story = { NOT = { has_variable = slavs } }
+			custom_tooltip = {
+				text = oumma_cordoba_past_choice_tt
+				scope:story = { NOT = { has_variable = slavs } }
+			}
 			short_term_gold >= major_gold_value
 		}
 		remove_short_term_gold = major_gold_value

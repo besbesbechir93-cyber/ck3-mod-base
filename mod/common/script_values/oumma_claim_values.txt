@@ -2,8 +2,13 @@
 
 # Les fidèles en armes, selon la renommée : 800 à 5 300.
 oumma_claim_levies = {
-	value = scope:story.var:renown
-	multiply = 45
-	add = 800
+	value = 800
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:renown
+			multiply = 45
+		}
+	}
 	round = yes
 }

@@ -20,15 +20,19 @@ oumma_claim_figures_effect = {
 # scope = personnage. $PATH$ : blood, learning, awaited, chosen ou hidden.
 oumma_claim_start_effect = {
 	save_scope_as = claimant
-	create_story = {
-		type = oumma_story_claimant
-		save_scope_as = story
+	custom_tooltip = oumma_claim_start_tt
+	# Le récit n'existe pas encore quand le jeu affiche l'infobulle.
+	hidden_effect = {
+		create_story = {
+			type = oumma_story_claimant
+			save_scope_as = story
+		}
+		scope:story ?= { set_variable = { name = path_$PATH$ value = yes } }
+		set_global_variable = { name = oumma_claim_recent value = yes years = 25 }
 	}
-	scope:story = { set_variable = { name = path_$PATH$ value = yes } }
-	set_global_variable = { name = oumma_claim_recent value = yes years = 25 }
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		error_log = "OUMMA|v=0.13.0|event=claimant_story|path=$PATH$|who=[THIS.Char.GetLogName]"
+		error_log = "OUMMA|v=0.13.0|event=claimant_story|path= $PATH$ |who=[THIS.Char.GetLogName]"
 		oumma_log_date_effect = yes
 	}
 }

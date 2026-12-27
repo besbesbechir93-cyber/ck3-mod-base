@@ -267,6 +267,8 @@ def events():
     DOC = person("physician", "Hasdai", 32, "faith:rabbinic_faith", "rite:rabbinism", "scope:host.culture", "education_diplomacy_4", "gregarious")
     CLERK = person("clerk", "Muhammad", 28, "scope:host.faith", "scope:host.rite", "scope:host.culture", "education_intrigue_4", "ambitious")
     REBEL = person("rebel", "Umar", 30, "scope:host.faith", "scope:host.rite", "scope:host.culture", "education_martial_3", "brave")
+    # Il tient Bobastro : hors de la cour, au-dessus de Malaga.
+    REBEL += "hidden_effect = {\n\tscope:rebel ?= {\n\t\tif = {\n\t\t\tlimit = { is_courtier_of = root }\n\t\t\tmove_to_pool_at = title:c_malaga.title_province\n\t\t}\n\t}\n}\n"
 
     ev(1, ("Le palmier", "The Palm Tree"),
        ("Il y a dans le jardin un palmier que mon ancêtre a planté de ses mains. Il était le dernier de sa famille ; on avait tué tous les autres à un banquet, et il avait traversé l'Euphrate à la nage pendant que son petit frère faisait demi-tour. Il disait à l'arbre : « Toi aussi, tu es loin de chez toi. » L'arbre est énorme à présent. À Bagdad, les petits-fils des assassins se font appeler califes. Ici, on dit seulement : l'émir.",
@@ -297,7 +299,7 @@ def events():
                pay("medium") + S.duel(10, "a", "martial", "scope:rebel", ("Il descend, enchaîné, et il plaisante", "He comes down, in chains, and makes jokes", E(15) + "add_prestige = major_prestige_gain\nhard_imprison_character_effect = {\n\tTARGET = scope:rebel\n\tIMPRISONER = root\n}\n"),
                       ("L'armée revient sans ses chevaux", "The army comes back without its horses", E(-10) + cmod("oumma_cordoba_bobastro_modifier", 15) + flag("bobastro"))), 45, poor("medium"), can_pay("medium")),
            opt("Lui offrir une charge dans ma garde.", "Offer him a post in my guard.", S.duel(10, "b", "diplomacy", "scope:rebel",
-                      ("Il sert deux ans, et c'est votre meilleur officier", "He serves for two years, and is your finest officer", E(10) + like("rebel", "respect", 40) + flag("rebel_served")),
+                      ("Il sert deux ans, et c'est votre meilleur officier", "He serves for two years, and is your finest officer", E(10) + "add_courtier = scope:rebel\n" + like("rebel", "respect", 40) + flag("rebel_served")),
                       ("Il part au bout d'une semaine. On lui servait du pain rassis", "He leaves within the week. They were serving him stale bread", E(-5) + cmod("oumma_cordoba_bobastro_modifier", 15) + flag("bobastro"))), 40),
            opt("Juger mes percepteurs.", "Put my tax collectors on trial.", "remove_short_term_gold = minor_gold_value\n" + J(15) + legit("minor_legitimacy_gain") + stress(just="-medium", greedy="minor"), 35),
        ], left=("root", "anger"), right=("scope:rebel", "laugh"), theme="war", bg="wilderness_mountains", trigger=GT, immediate=REBEL)

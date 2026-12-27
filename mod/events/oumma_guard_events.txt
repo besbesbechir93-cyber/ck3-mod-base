@@ -2296,7 +2296,10 @@ oumma_guard.0400 = {
 		name = oumma_guard.0400.b
 		trigger = {
 			short_term_gold >= major_gold_value
-			scope:story.var:wrath <= 50
+			custom_tooltip = {
+				text = oumma_guard_wrath_low_tt
+				scope:story.var:wrath <= 50
+			}
 		}
 		remove_short_term_gold = major_gold_value
 		oumma_guard_end_tamed_effect = yes
@@ -2431,9 +2434,12 @@ oumma_guard.0500 = {
 	option = {
 		name = oumma_guard.0500.d
 		trigger = {
-			scope:story = {
-				has_variable = boy_captain
-				var:boy ?= { is_alive = yes is_adult = yes }
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = {
+					has_variable = boy_captain
+					var:boy ?= { is_alive = yes is_adult = yes }
+				}
 			}
 		}
 		custom_tooltip = oumma_guard_night_boy_tt
@@ -3732,7 +3738,10 @@ oumma_guard.1010 = {
 	option = {
 		name = oumma_guard.1010.d
 		trigger = {
-			scope:story = { has_variable = plot_open }
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_open }
+			}
 		}
 		add_intrigue_lifestyle_xp = 750
 		custom_tooltip = oumma_guard_plot_p10
@@ -4296,7 +4305,10 @@ oumma_guard.1104 = {
 	option = {
 		name = oumma_guard.1104.b
 		trigger = {
-			scope:story = { has_variable = plot_servants }
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_servants }
+			}
 		}
 		custom_tooltip = oumma_guard_plot_p10
 		hidden_effect = {
@@ -4680,7 +4692,10 @@ oumma_guard.1200 = {
 	option = {
 		name = oumma_guard.1200.b
 		trigger = {
-			scope:story = { has_variable = plot_powder }
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_powder }
+			}
 		}
 		oumma_guard_begin_fight_effect = yes
 		custom_tooltip = oumma_guard_fight_p30
@@ -4765,7 +4780,10 @@ oumma_guard.1201 = {
 	option = {
 		name = oumma_guard.1201.a
 		trigger = {
-			scope:story = { has_variable = plot_people }
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_people }
+			}
 		}
 		custom_tooltip = oumma_guard_fight_p25
 		hidden_effect = {
@@ -4789,7 +4807,10 @@ oumma_guard.1201 = {
 	option = {
 		name = oumma_guard.1201.b
 		trigger = {
-			scope:story = { has_variable = plot_servants }
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_servants }
+			}
 		}
 		custom_tooltip = oumma_guard_fight_p20
 		hidden_effect = {
@@ -4806,7 +4827,10 @@ oumma_guard.1201 = {
 	option = {
 		name = oumma_guard.1201.c
 		trigger = {
-			scope:story = { has_variable = plot_officers }
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_officers }
+			}
 		}
 		custom_tooltip = oumma_guard_fight_p20
 		hidden_effect = {
@@ -4823,7 +4847,10 @@ oumma_guard.1201 = {
 	option = {
 		name = oumma_guard.1201.d
 		trigger = {
-			scope:story.var:prince ?= { is_alive = yes is_imprisoned = no }
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:prince ?= { is_alive = yes is_imprisoned = no }
+			}
 		}
 		random_list = {
 			65 = {
@@ -5013,8 +5040,11 @@ oumma_guard.1202 = {
 	option = {
 		name = oumma_guard.1202.b
 		trigger = {
-			scope:story.var:boy ?= { is_alive = yes is_imprisoned = no }
-			scope:story.var:boy_bond >= 3
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:boy ?= { is_alive = yes is_imprisoned = no }
+				scope:story.var:boy_bond >= 3
+			}
 		}
 		custom_tooltip = oumma_guard_fight_p15
 		hidden_effect = {
@@ -5142,7 +5172,10 @@ oumma_guard.1203 = {
 	option = {
 		name = oumma_guard.1203.a
 		trigger = {
-			scope:story.var:fight >= 55
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight >= 55
+			}
 		}
 		scope:chief ?= {
 			if = {
@@ -5167,7 +5200,10 @@ oumma_guard.1203 = {
 	option = {
 		name = oumma_guard.1203.b
 		trigger = {
-			scope:story.var:fight >= 55
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight >= 55
+			}
 		}
 		custom_tooltip = oumma_guard_wrath_m40
 		hidden_effect = {
@@ -5193,8 +5229,11 @@ oumma_guard.1203 = {
 	option = {
 		name = oumma_guard.1203.c
 		trigger = {
-			scope:story.var:fight >= 30
-			scope:story.var:fight < 55
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight >= 30
+				scope:story.var:fight < 55
+			}
 		}
 		duel = {
 			skill = prowess
@@ -5237,8 +5276,11 @@ oumma_guard.1203 = {
 	option = {
 		name = oumma_guard.1203.d
 		trigger = {
-			scope:story.var:fight >= 30
-			scope:story.var:fight < 55
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight >= 30
+				scope:story.var:fight < 55
+			}
 		}
 		duel = {
 			skill = diplomacy
@@ -5286,7 +5328,10 @@ oumma_guard.1203 = {
 	option = {
 		name = oumma_guard.1203.e
 		trigger = {
-			scope:story.var:fight >= 30
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight >= 30
+			}
 		}
 		custom_tooltip = oumma_guard_palace_p10
 		hidden_effect = {
@@ -5303,7 +5348,10 @@ oumma_guard.1203 = {
 	option = {
 		name = oumma_guard.1203.f
 		trigger = {
-			scope:story.var:fight < 30
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight < 30
+			}
 		}
 		random_list = {
 			55 = {
@@ -5338,7 +5386,10 @@ oumma_guard.1203 = {
 	option = {
 		name = oumma_guard.1203.g
 		trigger = {
-			scope:story.var:fight < 30
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight < 30
+			}
 		}
 		duel = {
 			skill = learning
@@ -5708,9 +5759,12 @@ oumma_guard.1400 = {
 	option = {
 		name = oumma_guard.1400.b
 		trigger = {
-			scope:story.var:boy ?= { is_alive = yes is_imprisoned = no }
-			scope:story.var:boy_bond >= 2
-			scope:story.var:boy ?= { is_adult = yes }
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:boy ?= { is_alive = yes is_imprisoned = no }
+				scope:story.var:boy_bond >= 2
+				scope:story.var:boy ?= { is_adult = yes }
+			}
 		}
 		custom_tooltip = oumma_guard_palace_p25
 		hidden_effect = {

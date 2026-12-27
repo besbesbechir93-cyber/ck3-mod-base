@@ -1633,7 +1633,10 @@ oumma_dawa.0040 = {
 	option = {
 		name = oumma_dawa.0040.a
 		trigger = {
-			scope:story = { NOT = { has_variable = c_friday } }
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = c_friday } }
+			}
 		}
 		hidden_effect = { scope:story = { set_variable = { name = c_friday value = yes } } }
 		duel = {
@@ -1689,7 +1692,10 @@ oumma_dawa.0040 = {
 	option = {
 		name = oumma_dawa.0040.b
 		trigger = {
-			scope:story = { NOT = { has_variable = c_rent } }
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = c_rent } }
+			}
 			short_term_gold >= medium_gold_value
 		}
 		hidden_effect = { scope:story = { set_variable = { name = c_rent value = yes } } }
@@ -1722,7 +1728,10 @@ oumma_dawa.0040 = {
 	option = {
 		name = oumma_dawa.0040.c
 		trigger = {
-			scope:story = { NOT = { has_variable = c_spies } }
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = c_spies } }
+			}
 			short_term_gold >= minor_gold_value
 		}
 		hidden_effect = { scope:story = { set_variable = { name = c_spies value = yes } } }
@@ -1780,7 +1789,10 @@ oumma_dawa.0040 = {
 	option = {
 		name = oumma_dawa.0040.d
 		trigger = {
-			scope:story = { NOT = { has_variable = c_clans } }
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = c_clans } }
+			}
 		}
 		hidden_effect = { scope:story = { set_variable = { name = c_clans value = yes } } }
 		duel = {
@@ -1851,7 +1863,10 @@ oumma_dawa.0041 = {
 	option = {
 		name = oumma_dawa.0041.a
 		trigger = {
-			scope:story = { NOT = { has_variable = w_wall } }
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = w_wall } }
+			}
 			short_term_gold >= medium_gold_value
 		}
 		hidden_effect = { scope:story = { set_variable = { name = w_wall value = yes } } }
@@ -1872,7 +1887,10 @@ oumma_dawa.0041 = {
 	option = {
 		name = oumma_dawa.0041.b
 		trigger = {
-			scope:story = { NOT = { has_variable = w_basins } }
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = w_basins } }
+			}
 			short_term_gold >= medium_gold_value
 		}
 		hidden_effect = { scope:story = { set_variable = { name = w_basins value = yes } } }
@@ -1897,7 +1915,10 @@ oumma_dawa.0041 = {
 	option = {
 		name = oumma_dawa.0041.c
 		trigger = {
-			scope:story = { NOT = { has_variable = w_ribats } }
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = w_ribats } }
+			}
 			short_term_gold >= minor_gold_value
 		}
 		hidden_effect = { scope:story = { set_variable = { name = w_ribats value = yes } } }
@@ -1926,7 +1947,10 @@ oumma_dawa.0041 = {
 	option = {
 		name = oumma_dawa.0041.d
 		trigger = {
-			scope:story = { NOT = { has_variable = camels } }
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = camels } }
+			}
 			short_term_gold >= minor_gold_value
 		}
 		hidden_effect = { scope:story = { set_variable = { name = camels value = yes } } }
@@ -3086,7 +3110,10 @@ oumma_dawa.0109 = {
 	option = {
 		name = oumma_dawa.0109.a
 		trigger = {
-			scope:story = { NOT = { has_variable = camels } }
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = camels } }
+			}
 		}
 		add_gold = medium_gold_value
 		oumma_dawa_flight_effect = yes
@@ -3097,7 +3124,10 @@ oumma_dawa.0109 = {
 	option = {
 		name = oumma_dawa.0109.b
 		trigger = {
-			scope:story = { has_variable = camels }
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { has_variable = camels }
+			}
 		}
 		random_list = {
 			70 = {

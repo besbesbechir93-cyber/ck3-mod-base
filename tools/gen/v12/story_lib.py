@@ -92,6 +92,23 @@ class Story:
                            + (f"\ttrigger = {{\n{ind(trigger, 2)}\t}}\n" if trigger else "")
                            + f"\timmediate = {{\n{ind(immediate, 2)}\t}}\n}}\n")
 
+    def shown(self, trig):
+        """Le jeu n'a pas de texte pour comparer une variable de récit : ces conditions reçoivent une phrase."""
+        parts, depth, cur = [], 0, []
+        for ln in trig.strip("\n").split("\n"):
+            cur.append(ln)
+            depth += ln.count("{") - ln.count("}")
+            if depth == 0:
+                parts.append("\n".join(cur))
+                cur = []
+        raw = [p for p in parts if ("var:" in p or "has_variable" in p) and not p.startswith("custom_tooltip")]
+        if not raw:
+            return trig
+        key = f"{self.ns}_past_choice_tt"
+        self.text(key, "La situation et vos choix passés le permettent", "The situation and your past choices allow it")
+        rest = [p for p in parts if p not in raw]
+        return "\n".join([block("custom_tooltip", f"text = {key}\n" + "\n".join(raw)).rstrip("\n")] + rest)
+
     def ev(self, n, title, desc, options, left=("root", "thinking"), right=None, low=None, theme="realm", bg="throne_room",
            trigger="", immediate="", once=False, variants=()):
         """options : dicts opt(). variants : (trigger, FR, EN) placés avant le texte commun."""
@@ -122,6 +139,7 @@ class Story:
             self.text(name, op["fr"], op["en"])
             o += f"\toption = {{\n\t\tname = {name}\n"
             if op["trig"]:
+                op["trig"] = self.shown(op["trig"])
                 o += f"\t\ttrigger = {{\n{ind(op['trig'], 3)}\t\t}}\n"
             if op["eff"].strip():
                 o += ind(op["eff"], 2)

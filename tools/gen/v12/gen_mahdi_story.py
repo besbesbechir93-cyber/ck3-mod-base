@@ -397,7 +397,11 @@ oumma_mahdi_donkey_factor = {
 }
 
 oumma_mahdi_donkey_levies = {
-	value = scope:defender.max_military_strength
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.max_military_strength
+	}
 	multiply = oumma_mahdi_donkey_factor
 	min = 3500
 	max = 18000
@@ -405,7 +409,11 @@ oumma_mahdi_donkey_levies = {
 }
 
 oumma_mahdi_donkey_companies = {
-	value = scope:defender.max_military_strength
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.max_military_strength
+	}
 	multiply = oumma_mahdi_donkey_factor
 	divide = 900
 	min = 3

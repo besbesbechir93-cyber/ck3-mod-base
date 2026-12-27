@@ -24,7 +24,11 @@ oumma_guard_revolt_factor = {
 }
 
 oumma_guard_revolt_levies = {
-	value = scope:defender.max_military_strength
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.max_military_strength
+	}
 	multiply = oumma_guard_revolt_factor
 	multiply = 0.6
 	min = 1200
@@ -34,7 +38,11 @@ oumma_guard_revolt_levies = {
 
 # Des soldats de métier, pas des paysans.
 oumma_guard_revolt_companies = {
-	value = scope:defender.max_military_strength
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.max_military_strength
+	}
 	multiply = oumma_guard_revolt_factor
 	divide = 500
 	min = 3
