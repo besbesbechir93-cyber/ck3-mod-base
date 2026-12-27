@@ -2,9 +2,9 @@
 
 Read this first, then `AGENTS.md`. It replaces the status lines in `DEV_STATE.md` wherever they differ: many of them still say "nothing seen in game" about things that have since been played.
 
-- **Version:** 0.16.0, on `master`. The mod code is commit `c7d4b4d8b`; pull requests 13 to 22 are all merged.
-- **Static checks on `master`, run 27 December:** `check_mod` 0 errors (498 warnings), `check_refs` 0, `check_tooltips` 0, `check_regen` 0 differences on 42 generators.
-- **Installed on Malek's PC:** the same 0.16.0. It has never been started there. It needs a **new game**.
+- **Version:** 0.16.0, on `master`, plus the story fixes of pull request 23 merged afterwards. Pull requests 13 to 23 are all merged.
+- **Static checks, run 27 December after merging PR 23:** `check_mod` 0 errors (498 warnings), `check_refs` 0, `check_tooltips` 0, `check_regen` 0 differences on 42 generators.
+- **Installed on Malek's PC:** 0.16.0 (`c7d4b4d8b`), **without** PR 23. It has never been started there. It needs a **new game**.
 - **Last game played:** 0.15.0 (`e23b3786f`), automatic, 867 to 950.
 
 "Seen" below means seen in a running game. "Ready" means written and clean in the static checks, but never seen.
@@ -27,7 +27,7 @@ Seen on versions up to 0.15.0. Do not rewrite these without a reason.
 
 ## 2. Ready, waiting for a test
 
-Full tables: `tests/campagne-lots-0.9.1.md`. Known risks: `KNOWN_ERRORS.md`, by number. All of this is in `master` and installed.
+Full tables: `tests/campagne-lots-0.9.1.md`. Known risks: `KNOWN_ERRORS.md`, by number. All of this is in `master` and installed. Section 3 is also waiting for a test, but must be installed first.
 
 | Order | What to test | Table | Risks |
 |---|---|---|---|
@@ -45,9 +45,9 @@ Full tables: `tests/campagne-lots-0.9.1.md`. Known risks: `KNOWN_ERRORS.md`, by 
 
 Turn on the game rule "Le Destin de l'Oumma : journal de test" (and "Test observateur des interactions" for an automatic game). Traces go to `error.log` as `OUMMA|v=...|event=...`. To see whether the frontier armies are balanced, note the size of the khan's army, the contingents and the king from the sea.
 
-## 3. Written but not merged: pull request 23
+## 3. Merged but not installed: the story fixes of pull request 23
 
-[PR 23](https://github.com/besbesbechir93-cyber/ck3-mod-base/pull/23) is an open draft on branch `claude/project-thread-pcoqia`. It is **not** in `master` and **not** installed on Malek's PC. It passes the static checks and has never been seen in game. It answers three faults of the 0.15.0 game:
+[PR 23](https://github.com/besbesbechir93-cyber/ck3-mod-base/pull/23) is in `master` but **not** installed on Malek's PC. It passes the static checks and has never been seen in game. It answers three faults of the 0.15.0 game:
 
 | Fault seen | Change in PR 23 |
 |---|---|
@@ -55,7 +55,7 @@ Turn on the game rule "Le Destin de l'Oumma : journal de test" (and "Test observ
 | Córdoba's story appears in 948 instead of 929 | The story follows the reigning Umayyad, not one title. This is the most likely cause, not a proven one |
 | The Fatimids never march on Egypt | AI rulers prepare the road slowly and have until 975 |
 
-Do not redo this work. Review the pull request; Malek decides when it is merged. If it is merged, move it to section 2 (table 16, E-138).
+Do not redo this work. Test table: 16. Known risks: E-138. It needs a new install and a new game, when Malek asks for one.
 
 ## 4. Needs fixing or checking
 
@@ -103,4 +103,4 @@ Technical traps:
 
 ## 7. Message to start with
 
-> Work on my CK3 mod in the GitHub repository `besbesbechir93-cyber/ck3-mod-base`. Read `HANDOFF.md`, then `AGENTS.md`, on `master`. Check for open pull requests before you start. Begin by reviewing pull request 23 if it is still open, then take section 4 in order of priority. Work on a new branch, change the generators rather than the generated files, run the four checks, and open a pull request. Do not ask me for a test game. Tell me in plain words what changed and update `HANDOFF.md`.
+> Work on my CK3 mod in the GitHub repository `besbesbechir93-cyber/ck3-mod-base`. Read `HANDOFF.md`, then `AGENTS.md`, on `master`. Check for open pull requests before you start. Take section 4 in order of priority, then section 5. Work on a new branch, change the generators rather than the generated files, run the four checks, and open a pull request. Do not ask me for a test game. Tell me in plain words what changed and update `HANDOFF.md`.
