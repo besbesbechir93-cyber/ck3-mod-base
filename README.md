@@ -1,5 +1,7 @@
 # Le Destin de l'Oumma
 
+**Version actuelle du mod : 0.16.0.**
+
 Mod pour **Crusader Kings III** (version 1.21.*) qui donne au monde musulman des mécaniques propres et un cycle historique évolutif.
 
 ## Contenu
@@ -60,6 +62,7 @@ Sans cette règle, la partie se joue comme en 0.8.8. Elle se choisit au lancemen
 
 | Version | Contenu |
 |---|---|
+| 0.16.0 | Récits des comtes et ducs, des frontières, des confréries et de la vie de cour ; corrections des récits de Cordoue, du prétendant au califat et de la marche fatimide sur l’Égypte |
 | 0.9.0 | Refonte par lots L01–L05 sous la règle « Accords négociés » : accords politiques, Dar al-Islam politique, ordre politique et mouvements, couche civilisationnelle, réseaux entre fronts ; journal d'observation des couches et contrôles d'intégration (L06) |
 | 0.8.1 – 0.8.8 | Corrections en jeu, campagne observateur, phases d'au moins 10 ans |
 | 0.8.0 | Examens, khutba, caravane du hajj et réconciliation deviennent de vraies activités ; les anciennes décisions sont cachées |
@@ -71,7 +74,7 @@ Sans cette règle, la partie se joue comme en 0.8.8. Elle se choisit au lancemen
 | 0.4.x | Indicateurs, mouvements, fenêtre de la situation |
 | 0.2 – 0.3 | Première version complète, fronts générés depuis une table |
 
-L'état des tests en jeu est suivi dans les guides de campagne (dossier de tests du projet). La 0.9.0 n'a pas encore été testée en jeu : voir [les notes de version](docs/dev/L06_RELEASE.md) pour les scénarios à jouer.
+La version 0.16.0 exige une nouvelle partie. Voir [l’état de la validation](HANDOFF.md) et le [guide de campagne](tests/campagne-lots-0.9.1.md).
 
 ## Outils
 
