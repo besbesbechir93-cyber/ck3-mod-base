@@ -411,9 +411,13 @@ oumma_caliphal_grant_office_effect = {
 					limit = { oumma_caliphal_office_law_settled_trigger = no }
 					oumma_caliphal_reject_office_holder_effect = { REASON = flag:law_invalid }
 				}
-				else_if = {
-					limit = { var:oumma_caliphal_territory ?= title:h_dar_al_islam }
-					oumma_caliphal_seat_title_holder_effect = yes
+				else = {
+					scope:oumma_office_nominee = { oumma_caliphal_join_service_effect = yes }
+					# Validate the council seat after the nominee's final government change.
+					if = {
+						limit = { var:oumma_caliphal_territory ?= title:h_dar_al_islam }
+						oumma_caliphal_seat_title_holder_effect = yes
+					}
 				}
 				if = {
 					limit = {
@@ -423,7 +427,6 @@ oumma_caliphal_grant_office_effect = {
 						}
 						oumma_caliphal_office_law_settled_trigger = yes
 					}
-					scope:oumma_office_nominee = { oumma_caliphal_join_service_effect = yes }
 					# The jurisdiction window keeps the history of these two branches.
 					if = {
 						limit = {
