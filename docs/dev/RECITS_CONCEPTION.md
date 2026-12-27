@@ -62,3 +62,17 @@ Vérification des cinq récits. Corrigé : thé remplacé (inconnu en Occident m
 **L'Égypte.** Jauge « Route de l'Égypte », préparation, Jawhar, Ibn Killis, crue basse, archers de Takin. À 60, vraie guerre pour le royaume, avant ou après la révolte. Prise du Nil : prêche, fondation du Caire, départ ou non, vice-roi ziride, al-Azhar, Qarmates, Turcs et Kutama. Fins : âge d'or (foi + paix à 110), règne ordinaire, route non prise. Bagdad apprend la nouvelle et la colère de sa garde monte.
 
 **La garde.** Takin, enfant khazar (futur gouverneur d'Égypte, 910), grandit au palais. Le complot (jauge, quatre alliés possibles, risque mensuel d'être découvert) permet de frapper le premier. Le combat se joue en une nuit : lieu, alliés réellement recrutés, enfant pris en otage, face-à-face selon la jauge. En cage : lettre, second nom sur la monnaie, flacon du médecin, pigeons ; celui qui délivre devient grand émir. Suites après la fin : caserne vide, fils des gardes, lettre du Nil.
+
+## Confréries, sens caché et vie de cour (0.16.0)
+
+| Récit | Qui | Jauges | Voies | Fins |
+| --- | --- | --- | --- | --- |
+| Soufis | Souverain musulman qui accueille un maître | Ferveur, Confiance des savants | Sobre, ivre, ribat, blâme | Ordre fondé, dispersion, procès |
+| Le sens caché | Souverain musulman non ismaélien, comté ou plus | Toile, Secret | Écouter, chasser, vendre | Proclamation, abdication, vallée perdue, dernière porte, départ |
+| La Maison des livres | Souverain musulman, par décision | Livres, Éclat | Soirées, livres, reliques | Âge d'or, waqf, oubli |
+
+« Le sens caché » prolonge le visiteur du Mahdi (`oumma_mahdi.0400`) : qui a gardé un cercle secret est choisi en priorité et lit un autre texte. Poignards et garnisons soudoyées par la peur n'arrivent qu'après septembre 1090.
+
+**Sources lues** : al-Nasafi et Nasr II, robes d'honneur, Ibn Attash, Hasan-i Sabbah, Abu Sa'id, hôpitaux (essai de la viande, sortie au poulet). **Anecdotes connues de la tradition, non recontrôlées dans une source** : sandale d'al-Mahdi, clé d'Ibn Khalawayh, quatre cents chameaux d'Ibn Abbad, mille dinars du Livre des chansons, poison de Hunayn, grenade d'Ibn Tulun, Épiphanie du Nil, prix du sang, poignard de Sanjar, élève de Fakhr al-Din Razi. Elles arrivent à des personnages de la partie, jamais à leurs héros d'origine.
+
+Coût : tirages une fois par an, fermés par une variable globale ; un seul souverain IA tiré à la fois ; suites des robes réservées au joueur.

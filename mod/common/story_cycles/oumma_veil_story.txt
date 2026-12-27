@@ -1,0 +1,126 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_veil_story.py : ne pas modifier à la main.
+
+oumma_story_veil = {
+	visible = yes
+	icon = { reference = "gfx/interface/icons/story_cycles/oumma_story_veil.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/alley.dds" }
+	visualization = {
+		custom_string_key = oumma_veil_story_info
+		character_list = { variable_name = "figures" label = "oumma_veil_figures_label" }
+		basic_counter = {
+			variable_name = "web"
+			min = 0
+			max = 100
+			label = "oumma_veil_web_label"
+			tooltip = "oumma_veil_web_label_tt"
+		}
+		basic_counter = {
+			variable_name = "secret"
+			min = 0
+			max = 100
+			label = "oumma_veil_secret_label"
+			tooltip = "oumma_veil_secret_label_tt"
+		}
+	}
+	on_setup = {
+		set_variable = { name = web value = 25 }
+		set_variable = { name = secret value = 70 }
+		set_variable = { name = phase value = 1 }
+		set_variable = { name = beats value = 0 }
+	}
+	on_end = {}
+	on_owner_death = {
+		save_scope_as = story
+		if = {
+			limit = { story_owner.player_heir ?= { is_alive = yes is_landed = yes oumma_is_muslim_trigger = yes } }
+			make_story_owner = story_owner.player_heir
+			story_owner = { trigger_event = { id = oumma_veil.0090 days = 20 } }
+		}
+		else = { end_story = yes }
+	}
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				oumma_veil_upkeep_effect = yes
+			}
+		}
+	}
+	effect_group = {
+		days = { 130 240 }
+		trigger = {
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:beats = 0
+					has_variable = path_listen
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = oumma_veil.0010 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:beats = 0
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = oumma_veil.0100 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					has_variable = path_listen
+					var:beats >= 11
+				}
+				effect = {
+					story_owner = { trigger_event = oumma_veil.0390 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					has_variable = path_listen
+					var:beats >= 4
+					NOT = { has_variable = asked_oath }
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = oumma_veil.0020 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					has_variable = path_listen
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_veil_listen_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:beats >= 13
+				}
+				effect = {
+					story_owner = { trigger_event = oumma_veil.0395 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					always = yes
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_veil_hunt_events } }
+				}
+			}
+		}
+	}
+}

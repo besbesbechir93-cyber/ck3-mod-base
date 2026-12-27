@@ -1,0 +1,3766 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_veil_story.py : ne pas modifier à la main.
+namespace = oumma_veil
+
+oumma_veil.0001 = {
+	type = character_event
+	title = oumma_veil.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_character_modifier = oumma_mahdi_secret_circle_modifier
+				}
+				desc = oumma_veil.0001.desc_1
+			}
+			desc = oumma_veil.0001.desc
+		}
+	}
+	theme = secret
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		oumma_veil_target_trigger = yes
+	}
+	option = {
+		name = oumma_veil.0001.a
+		oumma_veil_start_effect = { PATH = listen }
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+			cynical = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_zeal = -0.4 }
+		}
+	}
+	option = {
+		name = oumma_veil.0001.b
+		oumma_veil_start_effect = { PATH = hunt }
+		stress_and_fulfillment_impact = {
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0001.c
+		oumma_veil_start_effect = { PATH = sell }
+		add_gold = medium_gold_value
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_greed = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_veil.0001.d
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_veil.0090 = {
+	type = character_event
+	title = oumma_veil.0090.t
+	desc = oumma_veil.0090.desc
+	theme = secret
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		character = scope:dai
+		animation = personality_rational
+	}
+	trigger = {
+		any_owned_story = {
+			story_type = oumma_story_veil
+		}
+	}
+	immediate = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_veil }
+			save_scope_as = story
+		}
+		scope:story.var:dai ?= { save_scope_as = dai }
+	}
+	option = {
+		name = oumma_veil.0090.a
+		hidden_effect = {
+			scope:story = {
+				set_variable = { name = path_listen value = yes }
+				set_variable = { name = beats value = 1 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 15 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_veil.0090.b
+		hidden_effect = {
+			scope:story = {
+				remove_variable = path_listen
+				set_variable = { name = beats value = 1 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -20 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0090.c
+		add_stress = medium_stress_gain
+		add_piety = medium_piety_gain
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_veil.0010 = {
+	type = character_event
+	title = oumma_veil.0010.t
+	desc = oumma_veil.0010.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:dai
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+	}
+	immediate = {
+		hidden_effect = {
+			scope:story = {
+				oumma_veil_companion_effect = { ROLE = dai AGE = 46 EDUCATION = education_learning_4 FEMALE = 0 FAITH = faith:shia RITE = rite:ismaili }
+			}
+		}
+		scope:story.var:dai ?= { save_scope_as = dai }
+	}
+	option = {
+		name = oumma_veil.0010.a
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 1000
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_gain
+			cynical = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0010.b
+		duel = {
+			skill = learning
+			target = scope:dai
+			50 = {
+				desc = oumma_veil.0010.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0010.b_win
+					left_icon = root
+					custom_tooltip = oumma_veil_web_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = 5 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_veil_secret_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = -5 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = knows_chain value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_veil.0010.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0010.b_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_web_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = 5 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0010.c
+		custom_tooltip = oumma_veil_secret_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_veil.0020 = {
+	type = character_event
+	title = oumma_veil.0020.t
+	desc = oumma_veil.0020.desc
+	theme = secret
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	right_portrait = {
+		character = scope:dai
+		animation = preaching_no_book
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+		scope:story.var:dai ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:dai ?= { save_scope_as = dai }
+		hidden_effect = { scope:story = { set_variable = { name = asked_oath value = yes } } }
+	}
+	option = {
+		name = oumma_veil.0020.a
+		custom_tooltip = oumma_veil_oath_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { faith = faith:shia } }
+				make_character_crypto_religionist_effect = { CRYPTO_RELIGION = faith:shia }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = sworn value = yes } } }
+		custom_tooltip = oumma_veil_web_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_veil_initiate_modifier years = 20 }
+		stress_and_fulfillment_impact = {
+			zealous = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+			cynical = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0020.b
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_veil_tolerant_modifier years = 15 }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0020.c
+		custom_tooltip = oumma_veil_web_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		scope:dai ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -20 } }
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_veil.0030 = {
+	type = character_event
+	title = oumma_veil.0030.t
+	desc = oumma_veil.0030.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+
+		scope:story = { NOT = { has_variable = seen_30 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_30 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0030.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		custom_tooltip = oumma_veil_secret_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0030.b
+		duel = {
+			skill = intrigue
+			value = average_skill_rating
+			50 = {
+				desc = oumma_veil.0030.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0030.b_win
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = 15 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_veil.0030.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0030.b_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = -15 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0030.c
+		random_list = {
+			55 = {
+				desc = oumma_veil.0030.c_1
+				send_interface_toast = {
+					title = oumma_veil.0030.c_1
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = 5 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_veil_web_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = 5 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					add_stress = major_stress_loss
+				}
+			}
+			45 = {
+				desc = oumma_veil.0030.c_2
+				send_interface_toast = {
+					title = oumma_veil.0030.c_2
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_m30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = -30 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_tale_ulema_m10_tt
+					hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -10 } }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_veil.0031 = {
+	type = character_event
+	title = oumma_veil.0031.t
+	desc = oumma_veil.0031.desc
+	theme = stewardship
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+
+		scope:story = { NOT = { has_variable = seen_31 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_31 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0031.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_veil_web_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			generous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0031.b
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_veil.0031.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0031.b_win
+					left_icon = root
+					hidden_effect = { scope:story = { set_variable = { name = knows_list value = yes } } }
+					add_intrigue_lifestyle_xp = 750
+				}
+			}
+			50 = {
+				desc = oumma_veil.0031.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0031.b_lose
+					left_icon = root
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0031.c
+		custom_tooltip = oumma_veil_secret_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 15 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_web_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_veil.0032 = {
+	type = character_event
+	title = oumma_veil.0032.t
+	desc = oumma_veil.0032.desc
+	theme = family
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:partner
+		animation = eyeroll
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+		exists = primary_spouse
+
+		scope:story = { NOT = { has_variable = seen_32 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_32 value = yes } }
+		primary_spouse ?= { save_scope_as = partner }
+	}
+	option = {
+		name = oumma_veil.0032.a
+		custom_tooltip = oumma_veil_secret_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_loss
+		primary_spouse ?= { add_opinion = { target = root modifier = trust_opinion opinion = 30 } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			paranoid = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0032.b
+		custom_tooltip = oumma_veil_secret_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		primary_spouse ?= { add_opinion = { target = root modifier = suspicion_opinion opinion = -20 } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_veil.0032.c
+		custom_tooltip = oumma_veil_secret_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		primary_spouse ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -30 } }
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_veil.0033 = {
+	type = character_event
+	title = oumma_veil.0033.t
+	desc = oumma_veil.0033.desc
+	theme = secret
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:convert
+		animation = obsequious_bow
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+		scope:story = { NOT = { has_variable = convert } }
+
+		scope:story = { NOT = { has_variable = seen_33 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_33 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				oumma_veil_companion_effect = { ROLE = convert AGE = 31 EDUCATION = education_intrigue_3 FEMALE = 0 FAITH = scope:host.faith RITE = scope:host.rite }
+			}
+		}
+		scope:story.var:convert ?= { save_scope_as = convert }
+	}
+	option = {
+		name = oumma_veil.0033.a
+		custom_tooltip = oumma_veil_web_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		scope:convert ?= { add_opinion = { target = root modifier = trust_opinion opinion = 50 } }
+		hidden_effect = { scope:story = { set_variable = { name = friend_inside value = yes } } }
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0033.b
+		custom_tooltip = oumma_veil_secret_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 20 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		scope:convert ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		hidden_effect = { scope:story = { set_variable = { name = friend_inside value = yes } } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0033.c
+		custom_tooltip = oumma_veil_secret_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_web_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		scope:convert ?= { move_to_pool = yes }
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_veil.0034 = {
+	type = character_event
+	title = oumma_veil.0034.t
+	desc = oumma_veil.0034.desc
+	theme = martial
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:officer
+		animation = personality_dishonorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+		scope:story = { NOT = { has_variable = officer } }
+
+		scope:story = { NOT = { has_variable = seen_34 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_34 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				oumma_veil_companion_effect = { ROLE = officer AGE = 39 EDUCATION = education_martial_3 FEMALE = 0 FAITH = scope:host.faith RITE = scope:host.rite }
+			}
+		}
+		scope:story.var:officer ?= { save_scope_as = officer }
+	}
+	option = {
+		name = oumma_veil.0034.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_veil_secret_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 15 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		scope:officer ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+		stress_and_fulfillment_impact = {
+			temperate = medium_stress_impact_gain
+			gregarious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0034.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_veil_secret_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 20 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = officer_bought value = yes } } }
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_veil.0034.c
+		custom_tooltip = oumma_veil_secret_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -20 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		scope:officer ?= { add_opinion = { target = root modifier = insult_opinion opinion = -30 } }
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_veil.0035 = {
+	type = character_event
+	title = oumma_veil.0035.t
+	desc = oumma_veil.0035.desc
+	theme = party
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+
+		scope:story = { NOT = { has_variable = seen_35 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_35 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0035.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_veil_secret_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 15 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0035.b
+		duel = {
+			skill = diplomacy
+			value = average_skill_rating
+			50 = {
+				desc = oumma_veil.0035.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0035.b_win
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = 10 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_veil.0035.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0035.b_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = -15 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_veil.0035.c
+		custom_tooltip = oumma_veil_web_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -20 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_veil.0036 = {
+	type = character_event
+	title = oumma_veil.0036.t
+	desc = oumma_veil.0036.desc
+	theme = stewardship
+	override_background = { reference = village }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:dai
+		animation = personality_compassionate
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+		scope:story.var:dai ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_36 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_36 value = yes } }
+		scope:story.var:dai ?= { save_scope_as = dai }
+	}
+	option = {
+		name = oumma_veil.0036.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		custom_tooltip = oumma_veil_web_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 1 }
+		remove_short_term_gold = minor_gold_value
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_veil.0036.b
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_veil_web_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0036.c
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_stewardship_lifestyle_xp = 1000
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_veil.0037 = {
+	type = character_event
+	title = oumma_veil.0037.t
+	desc = oumma_veil.0037.desc
+	theme = diplomacy
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+		scope:story = {
+			has_variable = sworn
+		}
+		exists = title:d_shiite.holder
+
+		scope:story = { NOT = { has_variable = seen_37 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_37 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0037.a
+		custom_tooltip = oumma_veil_web_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		title:d_shiite.holder ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 50 } }
+		add_gold = medium_gold_value
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_veil.0037.b
+		custom_tooltip = oumma_veil_secret_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			stubborn = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0037.c
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		duel = {
+			skill = intrigue
+			value = average_skill_rating
+			50 = {
+				desc = oumma_veil.0037.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0037.c_win
+					left_icon = root
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_veil.0037.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0037.c_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -10 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_veil.0038 = {
+	type = character_event
+	title = oumma_veil.0038.t
+	desc = oumma_veil.0038.desc
+	theme = prison
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:dai
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+		scope:story.var:dai ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_38 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_38 value = yes } }
+		scope:story.var:dai ?= { save_scope_as = dai }
+	}
+	option = {
+		name = oumma_veil.0038.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_veil_web_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_veil.0038.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		duel = {
+			skill = stewardship
+			value = average_skill_rating
+			50 = {
+				desc = oumma_veil.0038.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0038.b_win
+					left_icon = root
+					add_prestige = minor_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_veil.0038.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0038.b_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -10 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_veil.0038.c
+		custom_tooltip = oumma_veil_web_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -20 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_veil.0040 = {
+	type = character_event
+	title = oumma_veil.0040.t
+	desc = oumma_veil.0040.desc
+	theme = learning
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_veil.0040.a
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 1000
+		stress_and_fulfillment_impact = {
+			cynical = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0040.b
+		duel = {
+			skill = learning
+			value = average_skill_rating
+			50 = {
+				desc = oumma_veil.0040.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0040.b_win
+					left_icon = root
+					custom_tooltip = oumma_veil_web_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = 10 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					add_learning_lifestyle_xp = 1500
+				}
+			}
+			50 = {
+				desc = oumma_veil.0040.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0040.b_lose
+					left_icon = root
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0040.c
+		custom_tooltip = oumma_veil_secret_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_veil.0041 = {
+	type = character_event
+	title = oumma_veil.0041.t
+	desc = oumma_veil.0041.desc
+	theme = faith
+	override_background = { reference = terrain }
+	left_portrait = {
+		character = root
+		animation = boredom
+	}
+	right_portrait = {
+		character = scope:dai
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:dai ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:dai ?= { save_scope_as = dai }
+	}
+	option = {
+		name = oumma_veil.0041.a
+		custom_tooltip = oumma_veil_web_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_veil.0041.b
+		custom_tooltip = oumma_veil_web_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0041.c
+		custom_tooltip = oumma_veil_web_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 500
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_veil.0042 = {
+	type = character_event
+	title = oumma_veil.0042.t
+	desc = oumma_veil.0042.desc
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_veil.0042.a
+		custom_tooltip = oumma_veil_secret_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 15 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0042.b
+		custom_tooltip = oumma_veil_secret_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_intrigue_lifestyle_xp = 750
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0042.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_veil_secret_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_web_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_veil.0200 = {
+	type = character_event
+	title = oumma_veil.0200.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					current_date < 943.1.1
+				}
+				desc = oumma_veil.0200.desc_1
+			}
+			desc = oumma_veil.0200.desc
+		}
+	}
+	theme = murder_scheme
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	right_portrait = {
+		character = scope:convert
+		animation = worry
+	}
+	lower_right_portrait = {
+		character = scope:officer
+		animation = scheme
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:officer ?= { is_alive = yes }
+		scope:story.var:convert ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:officer ?= { save_scope_as = officer }
+		scope:story.var:convert ?= { save_scope_as = convert }
+	}
+	option = {
+		name = oumma_veil.0200.a
+		trigger_event = { id = oumma_veil.0201 days = 2 }
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_veil.0200.b
+		trigger = {
+			player_heir ?= {
+				is_adult = yes
+				is_alive = yes
+			}
+		}
+		trigger_event = { id = oumma_veil.0202 days = 2 }
+		stress_and_fulfillment_impact = {
+			ambitious = major_stress_impact_gain
+			content = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_veil.0200.c
+		hidden_effect = {
+			if = {
+				limit = { any_secret = { type = secret_crypto_religionist } }
+				random_secret = {
+					type = secret_crypto_religionist
+					remove_secret = yes
+				}
+				remove_character_secret_faith = yes
+			}
+		}
+		custom_tooltip = oumma_veil_web_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -30 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		hidden_effect = {
+			scope:story = {
+				remove_variable = sworn
+				set_variable = { name = secret value = 60 }
+			}
+		}
+		add_prestige = major_prestige_loss
+		add_piety = medium_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		custom_tooltip = oumma_tale_ulema_p15_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 15 } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			stubborn = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_veil.0201 = {
+	type = character_event
+	title = oumma_veil.0201.t
+	desc = oumma_veil.0201.desc
+	theme = murder_scheme
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = personality_callous
+	}
+	right_portrait = {
+		character = scope:officer
+		animation = fear
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:officer ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:officer ?= { save_scope_as = officer }
+	}
+	option = {
+		name = oumma_veil.0201.a
+		scope:officer ?= { death = { death_reason = death_execution } }
+		add_dread = massive_dread_gain
+		custom_tooltip = oumma_veil_secret_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 30 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_veil.0201.b
+		duel = {
+			skill = intrigue
+			target = scope:officer
+			50 = {
+				desc = oumma_veil.0201.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0201.b_win
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_p35
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = 35 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					scope:officer ?= { add_opinion = { target = root modifier = scared_opinion opinion = 30 } }
+				}
+			}
+			50 = {
+				desc = oumma_veil.0201.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0201.b_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = 10 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+					increase_wounds_no_death_effect = { REASON = fight }
+					scope:officer ?= { death = { death_reason = death_fight } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0201.c
+		custom_tooltip = oumma_veil_secret_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_web_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			eccentric = medium_stress_impact_loss
+			paranoid = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_veil.0202 = {
+	type = character_event
+	title = oumma_veil.0202.t
+	desc = oumma_veil.0202.desc
+	theme = family
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:heir
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		player_heir ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:dai ?= { save_scope_as = dai }
+		scope:story.var:officer ?= { save_scope_as = officer }
+		player_heir ?= { save_scope_as = heir }
+	}
+	option = {
+		name = oumma_veil.0202.a
+		custom_tooltip = oumma_veil_web_m60
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -60 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		scope:dai ?= { death = { death_reason = death_execution } }
+		scope:heir ?= { add_character_modifier = { modifier = oumma_veil_vigilant_modifier years = 20 } }
+		custom_tooltip = oumma_veil_abdicate_tt
+		hidden_effect = {
+			scope:story = { end_story = yes }
+			depose = yes
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0202.b
+		custom_tooltip = oumma_veil_secret_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		trigger_event = oumma_veil.0201
+		scope:heir ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -40 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_veil.0210 = {
+	type = character_event
+	title = oumma_veil.0210.t
+	desc = oumma_veil.0210.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = preaching_no_book
+	}
+	right_portrait = {
+		character = scope:dai
+		animation = prayer
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+		NOT = { has_title = title:d_sunni }
+	}
+	immediate = {
+		scope:story.var:dai ?= { save_scope_as = dai }
+	}
+	option = {
+		name = oumma_veil.0210.a
+		custom_tooltip = oumma_veil_proclaim_tt
+		hidden_effect = {
+			oumma_veil_proclaim_effect = yes
+		}
+		house ?= { add_house_modifier = { modifier = oumma_veil_house_modifier years = 100 } }
+		add_piety = massive_piety_gain
+		title:d_shiite.holder ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 80 } }
+		stress_and_fulfillment_impact = {
+			brave = major_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = oumma_veil.0210.b
+		custom_tooltip = oumma_veil_web_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -20 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_gain
+		scope:dai ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -50 } }
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_veil.0210.c
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -30 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		add_prestige = medium_prestige_loss
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_veil.0211 = {
+	type = character_event
+	title = oumma_veil.0211.t
+	desc = oumma_veil.0211.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	option = {
+		name = oumma_veil.0211.a
+		add_stress = major_stress_loss
+		add_piety = major_piety_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0211.b
+		add_prestige = major_prestige_gain
+		add_diplomacy_lifestyle_xp = 1000
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_veil.0390 = {
+	type = character_event
+	title = oumma_veil.0390.t
+	desc = oumma_veil.0390.desc
+	theme = friendly
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:dai
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_listen
+		}
+	}
+	immediate = {
+		scope:story.var:dai ?= { save_scope_as = dai }
+	}
+	option = {
+		name = oumma_veil.0390.a
+		add_character_modifier = { modifier = oumma_veil_tolerant_modifier years = 30 }
+		add_prestige = medium_prestige_gain
+		add_learning_lifestyle_xp = 2000
+		scope:dai ?= { move_to_pool = yes }
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_veil.0390.b
+		add_character_modifier = { modifier = oumma_veil_initiate_modifier years = 30 }
+		add_stress = major_stress_loss
+		scope:dai ?= { move_to_pool = yes }
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_veil.0100 = {
+	type = character_event
+	title = oumma_veil.0100.t
+	desc = oumma_veil.0100.desc
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:dai
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+	}
+	immediate = {
+		hidden_effect = {
+			scope:story = {
+				oumma_veil_companion_effect = { ROLE = dai AGE = 46 EDUCATION = education_learning_4 FEMALE = 0 FAITH = faith:shia RITE = rite:ismaili }
+			}
+		}
+		scope:story.var:dai ?= { save_scope_as = dai }
+	}
+	option = {
+		name = oumma_veil.0100.a
+		custom_tooltip = oumma_veil_secret_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -20 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_veil_ears_modifier years = 15 }
+		stress_and_fulfillment_impact = {
+			impatient = medium_stress_impact_gain
+			patient = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0100.b
+		custom_tooltip = oumma_veil_web_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		add_character_modifier = { modifier = oumma_veil_innocent_modifier years = 5 }
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_veil.0100.c
+		duel = {
+			skill = learning
+			target = scope:dai
+			50 = {
+				desc = oumma_veil.0100.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0100.c_win
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = -15 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_veil_web_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -5 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_veil.0100.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0100.c_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = 5 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_veil.0110 = {
+	type = character_event
+	title = oumma_veil.0110.t
+	desc = oumma_veil.0110.desc
+	theme = prison
+	override_background = { reference = dungeon }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+
+		scope:story = { NOT = { has_variable = seen_110 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_110 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0110.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_veil_web_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			just = medium_stress_impact_loss
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0110.b
+		custom_tooltip = oumma_veil_web_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		stress_and_fulfillment_impact = {
+			vengeful = minor_stress_impact_loss
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0110.c
+		custom_tooltip = oumma_veil_web_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_veil_innocent_modifier years = 10 }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			just = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_veil.0111 = {
+	type = character_event
+	title = oumma_veil.0111.t
+	desc = oumma_veil.0111.desc
+	theme = learning
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+
+		scope:story = { NOT = { has_variable = seen_111 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_111 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0111.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_veil_web_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_p10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }
+		add_dread = minor_dread_gain
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0111.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		random_list = {
+			65 = {
+				desc = oumma_veil.0111.b_1
+				send_interface_toast = {
+					title = oumma_veil.0111.b_1
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -20 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					add_learning_lifestyle_xp = 1500
+					add_piety = major_piety_gain
+				}
+			}
+			35 = {
+				desc = oumma_veil.0111.b_2
+				send_interface_toast = {
+					title = oumma_veil.0111.b_2
+					left_icon = root
+					custom_tooltip = oumma_veil_web_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = 15 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_tale_ulema_m5_tt
+					hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0111.c
+		custom_tooltip = oumma_veil_web_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_veil.0112 = {
+	type = character_event
+	title = oumma_veil.0112.t
+	desc = oumma_veil.0112.desc
+	theme = martial
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+		NOT = { scope:story = { has_variable = valley } }
+
+		scope:story = { NOT = { has_variable = seen_112 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_112 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0112.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_veil_web_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -25 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_veil.0112.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		duel = {
+			skill = learning
+			value = average_skill_rating
+			50 = {
+				desc = oumma_veil.0112.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0112.b_win
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -15 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					add_learning_lifestyle_xp = 750
+				}
+			}
+			50 = {
+				desc = oumma_veil.0112.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0112.b_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_web_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = 10 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_veil.0112.c
+		custom_tooltip = oumma_veil_web_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 20 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_veil.0113 = {
+	type = character_event
+	title = oumma_veil.0113.t
+	desc = oumma_veil.0113.desc
+	theme = disaster
+	override_background = { reference = burning_building }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+
+		scope:story = { NOT = { has_variable = seen_113 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_113 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0113.a
+		duel = {
+			skill = martial
+			value = average_skill_rating
+			50 = {
+				desc = oumma_veil.0113.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0113.a_win
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -10 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_gain
+					}
+					capital_county ?= { change_county_control = 10 }
+				}
+			}
+			50 = {
+				desc = oumma_veil.0113.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0113.a_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -10 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					increase_wounds_no_death_effect = { REASON = fight }
+					capital_county ?= { change_county_control = -15 }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0113.b
+		custom_tooltip = oumma_veil_web_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -25 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_veil_innocent_modifier years = 15 }
+		add_dread = major_dread_gain
+		capital_county ?= { change_prosperity_level = -1 }
+		stress_and_fulfillment_impact = {
+			compassionate = massive_stress_impact_gain
+			callous = medium_stress_impact_loss
+			just = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_veil.0113.c
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_veil_web_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 1 }
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+}
+
+oumma_veil.0114 = {
+	type = character_event
+	title = oumma_veil.0114.t
+	desc = oumma_veil.0114.desc
+	theme = learning
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+
+		scope:story = { NOT = { has_variable = seen_114 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_114 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0114.a
+		custom_tooltip = oumma_veil_web_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = teacher_taken value = yes } } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0114.b
+		custom_tooltip = oumma_veil_web_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -20 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_veil_innocent_modifier years = 5 }
+		add_dread = medium_dread_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_veil.0114.c
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -15 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 1250
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_veil.0115 = {
+	type = character_event
+	title = oumma_veil.0115.t
+	desc = oumma_veil.0115.desc
+	theme = prison
+	override_background = { reference = dungeon }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+
+		scope:story = { NOT = { has_variable = seen_115 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_115 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0115.a
+		duel = {
+			skill = intrigue
+			value = average_skill_rating
+			50 = {
+				desc = oumma_veil.0115.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0115.a_win
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -20 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_veil_secret_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = -20 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_veil.0115.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0115.a_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_web_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = 5 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0115.b
+		custom_tooltip = oumma_veil_web_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		random_list = {
+			30 = {
+				desc = oumma_veil.0115.b_1
+				send_interface_toast = {
+					title = oumma_veil.0115.b_1
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_m25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = -25 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			70 = {
+				desc = oumma_veil.0115.b_2
+				send_interface_toast = {
+					title = oumma_veil.0115.b_2
+					left_icon = root
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_veil.0115.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		random_list = {
+			50 = {
+				desc = oumma_veil.0115.c_1
+				send_interface_toast = {
+					title = oumma_veil.0115.c_1
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -15 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					add_piety = medium_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_veil.0115.c_2
+				send_interface_toast = {
+					title = oumma_veil.0115.c_2
+					left_icon = root
+					custom_tooltip = oumma_veil_web_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = 10 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_veil.0116 = {
+	type = character_event
+	title = oumma_veil.0116.t
+	desc = oumma_veil.0116.desc
+	theme = faith
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+
+		scope:story = { NOT = { has_variable = seen_116 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_116 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0116.a
+		custom_tooltip = oumma_veil_web_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -25 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			forgiving = medium_stress_impact_loss
+			vengeful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0116.b
+		custom_tooltip = oumma_veil_secret_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -25 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		random_list = {
+			60 = {
+				desc = oumma_veil.0116.b_1
+				send_interface_toast = {
+					title = oumma_veil.0116.b_1
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -15 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			40 = {
+				desc = oumma_veil.0116.b_2
+				send_interface_toast = {
+					title = oumma_veil.0116.b_2
+					left_icon = root
+					custom_tooltip = oumma_veil_web_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = 5 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_veil.0116.c
+		custom_tooltip = oumma_veil_web_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_veil.0120 = {
+	type = character_event
+	title = oumma_veil.0120.t
+	desc = oumma_veil.0120.desc
+	theme = murder_scheme
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+		current_date >= 1090.9.1
+
+		scope:story = { NOT = { has_variable = seen_120 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_120 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0120.a
+		custom_tooltip = oumma_veil_web_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = truce value = yes } } }
+		if = {
+			limit = { has_character_modifier = oumma_veil_fear_modifier }
+			remove_character_modifier = oumma_veil_fear_modifier
+		}
+		add_stress = medium_stress_loss
+		add_prestige = medium_prestige_loss
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0120.b
+		add_character_modifier = { modifier = oumma_veil_fear_modifier years = 10 }
+		custom_tooltip = oumma_veil_web_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_gain
+		stress_and_fulfillment_impact = {
+			paranoid = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_veil.0120.c
+		custom_tooltip = oumma_veil_web_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		add_dread = medium_dread_gain
+		trigger_event = { id = oumma_veil.0123 days = { 60 200 } }
+		stress_and_fulfillment_impact = {
+			brave = major_stress_impact_loss
+			craven = massive_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_veil.0121 = {
+	type = character_event
+	title = oumma_veil.0121.t
+	desc = oumma_veil.0121.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+		current_date >= 1090.9.1
+
+		scope:story = { NOT = { has_variable = seen_121 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_121 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0121.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_veil_web_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_m10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -10 } }
+		hidden_effect = { scope:story = { set_variable = { name = truce value = yes } } }
+		add_stress = major_stress_loss
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0121.b
+		custom_tooltip = oumma_veil_web_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		custom_tooltip = oumma_tale_ulema_p10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }
+		trigger_event = { id = oumma_veil.0123 days = { 60 240 } }
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_veil.0121.c
+		trigger = {
+			short_term_gold >= medium_gold_value
+			any_relation = { type = rival is_alive = yes }
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = 5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		random_relation = {
+			type = rival
+			limit = { is_alive = yes }
+			increase_wounds_no_death_effect = { REASON = fight }
+		}
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			deceitful = medium_stress_impact_loss
+			vengeful = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_veil.0122 = {
+	type = character_event
+	title = oumma_veil.0122.t
+	desc = oumma_veil.0122.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+		current_date >= 1090.9.1
+
+		scope:story = { NOT = { has_variable = seen_122 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_122 value = yes } }
+	}
+	option = {
+		name = oumma_veil.0122.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_veil_web_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_p10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_veil.0122.b
+		custom_tooltip = oumma_veil_web_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		random_list = {
+			60 = {
+				desc = oumma_veil.0122.b_1
+				send_interface_toast = {
+					title = oumma_veil.0122.b_1
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -10 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			40 = {
+				desc = oumma_veil.0122.b_2
+				send_interface_toast = {
+					title = oumma_veil.0122.b_2
+					left_icon = root
+					custom_tooltip = oumma_veil_web_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = 5 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_veil.0122.c
+		add_gold = minor_gold_value
+		custom_tooltip = oumma_veil_web_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = 5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_veil.0123 = {
+	type = character_event
+	title = oumma_veil.0123.t
+	desc = oumma_veil.0123.desc
+	theme = murder_scheme
+	override_background = { reference = relaxing_room }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+		scope:story = { NOT = { has_variable = truce } }
+	}
+	option = {
+		name = oumma_veil.0123.a
+		duel = {
+			skill = prowess
+			value = average_skill_rating
+			50 = {
+				desc = oumma_veil.0123.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0123.a_win
+					left_icon = root
+					add_prestige = major_prestige_gain
+					custom_tooltip = oumma_veil_web_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -10 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_veil.0123.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0123.a_lose
+					left_icon = root
+					increase_wounds_no_death_effect = { REASON = fight }
+					increase_wounds_no_death_effect = { REASON = fight }
+					add_character_modifier = { modifier = oumma_veil_fear_modifier years = 10 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_veil.0123.b
+		duel = {
+			skill = diplomacy
+			value = high_skill_rating
+			50 = {
+				desc = oumma_veil.0123.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0123.b_win
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -25 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_veil_secret_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = -20 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+					add_piety = major_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_veil.0123.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0123.b_lose
+					left_icon = root
+					increase_wounds_no_death_effect = { REASON = fight }
+					increase_wounds_no_death_effect = { REASON = fight }
+					add_stress = major_stress_gain
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			callous = medium_stress_impact_gain
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_veil.0130 = {
+	type = character_event
+	title = oumma_veil.0130.t
+	desc = oumma_veil.0130.desc
+	theme = intrigue
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+	}
+	option = {
+		name = oumma_veil.0130.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_veil_web_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0130.b
+		duel = {
+			skill = intrigue
+			value = average_skill_rating
+			50 = {
+				desc = oumma_veil.0130.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0130.b_win
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -20 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_veil_secret_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = -10 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_veil.0130.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_veil.0130.b_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_secret_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = secret add = 5 }
+							clamp_variable = { name = secret min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0130.c
+		custom_tooltip = oumma_veil_secret_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -15 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_web_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -5 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_intrigue_lifestyle_xp = 1000
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_veil.0131 = {
+	type = character_event
+	title = oumma_veil.0131.t
+	desc = oumma_veil.0131.desc
+	theme = family
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+	}
+	option = {
+		name = oumma_veil.0131.a
+		custom_tooltip = oumma_veil_web_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -15 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			sadistic = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0131.b
+		custom_tooltip = oumma_veil_web_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -25 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_dread = minor_dread_gain
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_veil.0131.c
+		custom_tooltip = oumma_veil_secret_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -5 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_veil.0132 = {
+	type = character_event
+	title = oumma_veil.0132.t
+	desc = oumma_veil.0132.desc
+	theme = secret
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:dai
+		animation = schadenfreude
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+		scope:story.var:dai ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:dai ?= { save_scope_as = dai }
+	}
+	option = {
+		name = oumma_veil.0132.a
+		custom_tooltip = oumma_veil_secret_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -30 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_web_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -10 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_intrigue_lifestyle_xp = 1500
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_loss
+			wrathful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0132.b
+		custom_tooltip = oumma_veil_web_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -20 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		add_stress = minor_stress_gain
+		stress_and_fulfillment_impact = {
+			trusting = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_veil.0132.c
+		custom_tooltip = oumma_veil_web_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -20 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_veil_secret_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = secret add = -10 }
+				clamp_variable = { name = secret min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_veil.0150 = {
+	type = character_event
+	title = oumma_veil.0150.t
+	desc = oumma_veil.0150.desc
+	theme = war
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+	right_portrait = {
+		character = scope:dai
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+	}
+	immediate = {
+		scope:story.var:dai ?= { save_scope_as = dai }
+	}
+	option = {
+		name = oumma_veil.0150.a
+		trigger = {
+			custom_tooltip = {
+				text = oumma_veil_past_choice_tt
+				scope:story.var:dai ?= { is_alive = yes }
+			}
+			any_held_title = {
+				tier = tier_county
+				count >= 2
+			}
+		}
+		custom_tooltip = oumma_veil_valley_tt
+		hidden_effect = {
+			oumma_veil_lose_valley_effect = yes
+		}
+		custom_tooltip = oumma_veil_web_m40
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -40 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		add_martial_lifestyle_xp = 1500
+		stress_and_fulfillment_impact = {
+			wrathful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_veil.0150.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_veil_past_choice_tt
+				scope:story.var:dai ?= { is_alive = yes }
+			}
+			any_held_title = {
+				tier = tier_county
+				count >= 2
+			}
+		}
+		duel = {
+			skill = martial
+			value = high_skill_rating
+			45 = {
+				desc = oumma_veil.0150.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -44 }
+				send_interface_toast = {
+					title = oumma_veil.0150.b_win
+					left_icon = root
+					custom_tooltip = oumma_veil_web_m50
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -50 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+					add_prestige = massive_prestige_gain
+					scope:dai ?= { death = { death_reason = death_battle } }
+				}
+			}
+			55 = {
+				desc = oumma_veil.0150.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -54 }
+				send_interface_toast = {
+					title = oumma_veil.0150.b_lose
+					left_icon = root
+					custom_tooltip = oumma_veil_valley_tt
+					hidden_effect = {
+						oumma_veil_lose_valley_effect = yes
+					}
+					increase_wounds_no_death_effect = { REASON = fight }
+					custom_tooltip = oumma_veil_web_m40
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = web add = -40 }
+							clamp_variable = { name = web min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_veil.0150.c
+		capital_county ?= { change_county_control = -30 }
+		capital_county ?= { change_prosperity_level = -2 }
+		custom_tooltip = oumma_veil_web_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = web add = -30 }
+				clamp_variable = { name = web min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_veil.0170 = {
+	type = character_event
+	title = oumma_veil.0170.t
+	desc = oumma_veil.0170.desc
+	theme = faith
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	option = {
+		name = oumma_veil.0170.a
+		add_character_modifier = { modifier = oumma_veil_vigilant_modifier years = 30 }
+		add_piety = massive_piety_gain
+		custom_tooltip = oumma_tale_ulema_p15_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 15 } }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_veil.0170.b
+		add_character_modifier = { modifier = oumma_veil_tolerant_modifier years = 25 }
+		add_piety = medium_piety_gain
+		add_stress = major_stress_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			callous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_veil.0395 = {
+	type = character_event
+	title = oumma_veil.0395.t
+	desc = oumma_veil.0395.desc
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = boredom
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = path_listen } }
+	}
+	immediate = {
+		scope:story.var:dai ?= { save_scope_as = dai }
+	}
+	option = {
+		name = oumma_veil.0395.a
+		add_character_modifier = { modifier = oumma_veil_ears_modifier years = 25 }
+		add_stress = medium_stress_loss
+		add_prestige = medium_prestige_gain
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_veil.0395.b
+		add_piety = medium_piety_gain
+		add_learning_lifestyle_xp = 1500
+		house ?= { add_house_modifier = { modifier = oumma_veil_house_ears_modifier years = 60 } }
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 40
+		}
+	}
+}

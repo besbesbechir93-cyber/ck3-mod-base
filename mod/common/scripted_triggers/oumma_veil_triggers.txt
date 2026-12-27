@@ -1,0 +1,20 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_veil_story.py : ne pas modifier à la main.
+
+# scope = souverain chez qui un missionnaire ismaélien peut s'installer. Les tests simples d'abord.
+oumma_veil_target_trigger = {
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+	oumma_is_muslim_trigger = yes
+	NOT = { rite = rite:ismaili }
+	NOT = { rite = rite:nizari }
+	is_adult = yes
+	is_imprisoned = no
+	NOT = {
+		any_owned_story = {
+			OR = {
+				story_type = oumma_story_veil
+				story_type = oumma_story_dawa
+			}
+		}
+	}
+}

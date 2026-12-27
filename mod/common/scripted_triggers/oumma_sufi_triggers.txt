@@ -1,0 +1,11 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_sufi_story.py : ne pas modifier à la main.
+
+# scope = souverain qui peut accueillir un maître. Les tests simples d'abord : l'IA lit cette condition souvent.
+oumma_sufi_host_trigger = {
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+	oumma_is_muslim_trigger = yes
+	is_adult = yes
+	is_imprisoned = no
+	NOT = { any_owned_story = { story_type = oumma_story_sufi } }
+}

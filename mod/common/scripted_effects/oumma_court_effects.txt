@@ -1,0 +1,96 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_court_story.py : ne pas modifier à la main.
+
+# scope = récit. Les visages montrés dans la fenêtre.
+oumma_court_figures_effect = {
+	clear_variable_list = figures
+	if = {
+		limit = { var:poet ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:poet }
+	}
+	if = {
+		limit = { var:copyist ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:copyist }
+	}
+	if = {
+		limit = { var:translator ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:translator }
+	}
+}
+
+# scope = récit. Une figure du récit rejoint la cour. $FEMALE$ : chance sur cent d'une femme.
+oumma_court_companion_effect = {
+	story_owner = { save_scope_as = host }
+	create_character = {
+		employer = scope:host
+		gender_female_chance = $FEMALE$
+		age = $AGE$
+		faith = $FAITH$
+		rite = $RITE$
+		culture = scope:host.culture
+		dynasty = none
+		trait = $EDUCATION$
+		random_traits = yes
+		save_scope_as = companion
+	}
+	set_variable = { name = $ROLE$ value = scope:companion }
+	oumma_court_figures_effect = yes
+}
+
+# scope = personnage. $PATH$ : la voie choisie.
+oumma_court_start_effect = {
+	custom_tooltip = oumma_court_start_tt
+	# Le récit n'existe pas encore quand le jeu affiche l'infobulle.
+	hidden_effect = {
+		create_story = {
+			type = oumma_story_court
+			save_scope_as = story
+		}
+		scope:story ?= { set_variable = { name = path_$PATH$ value = yes } }
+		set_global_variable = { name = oumma_court_recent value = yes years = 8 }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=oumma_court_start |path= $PATH$ |who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# scope = récit, chaque mois. Une maison qu'on ne nourrit pas perd de son éclat.
+oumma_court_upkeep_effect = {
+	save_scope_as = story
+	oumma_court_figures_effect = yes
+	if = {
+		limit = { story_owner = { employs_court_position = oumma_khazin_court_position } }
+		change_variable = { name = shine subtract = 0.15 }
+	}
+	else = { change_variable = { name = shine subtract = 0.3 } }
+	clamp_variable = { name = shine min = 0 max = 100 }
+	if = {
+		limit = {
+			story_owner = {
+				OR = {
+					oumma_is_muslim_trigger = no
+					is_landed = no
+				}
+			}
+		}
+		end_story = yes
+	}
+	else_if = {
+		limit = {
+			var:beats >= 4
+			var:shine <= 1
+		}
+		story_owner = { trigger_event = oumma_court.0320 }
+		end_story = yes
+	}
+	else_if = {
+		limit = {
+			var:books >= 80
+			var:shine >= 65
+		}
+		var:poet ?= { save_scope_as = poet }
+		story_owner = { trigger_event = oumma_court.0300 }
+		end_story = yes
+	}
+}

@@ -1,0 +1,83 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_veil_story.py : ne pas modifier à la main.
+
+yearly_global_pulse = {
+	on_actions = { oumma_veil_arrival }
+}
+
+oumma_veil_arrival = {
+	trigger = {
+		current_date >= 875.1.1
+		NOT = { has_global_variable = oumma_veil_recent }
+	}
+	effect = {
+		every_player = {
+			limit = { oumma_veil_target_trigger = yes }
+			random = {
+				chance = 10
+				modifier = { factor = 5 has_character_modifier = oumma_mahdi_secret_circle_modifier }
+				trigger_event = { id = oumma_veil.0001 days = { 5 300 } }
+			}
+		}
+		random = {
+			chance = 30
+			random_independent_ruler = {
+				limit = {
+					is_ai = yes
+					highest_held_title_tier >= tier_duchy
+					oumma_veil_target_trigger = yes
+				}
+				weight = {
+					base = 1
+					modifier = { add = 10 has_character_modifier = oumma_mahdi_secret_circle_modifier }
+					modifier = { add = 3 culture = { has_cultural_pillar = heritage_iranian } }
+				}
+				trigger_event = { id = oumma_veil.0001 days = { 5 300 } }
+			}
+		}
+	}
+}
+
+oumma_veil_listen_events = {
+	random_events = {
+		100 = oumma_veil.0030
+		100 = oumma_veil.0031
+		100 = oumma_veil.0032
+		100 = oumma_veil.0033
+		100 = oumma_veil.0034
+		100 = oumma_veil.0035
+		100 = oumma_veil.0036
+		100 = oumma_veil.0037
+		100 = oumma_veil.0038
+	}
+}
+
+oumma_veil_session_events = {
+	random_events = {
+		100 = oumma_veil.0040
+		100 = oumma_veil.0041
+		100 = oumma_veil.0042
+	}
+}
+
+oumma_veil_hunt_events = {
+	random_events = {
+		100 = oumma_veil.0110
+		100 = oumma_veil.0111
+		100 = oumma_veil.0112
+		100 = oumma_veil.0113
+		100 = oumma_veil.0114
+		100 = oumma_veil.0115
+		100 = oumma_veil.0116
+		200 = oumma_veil.0120
+		200 = oumma_veil.0121
+		200 = oumma_veil.0122
+	}
+}
+
+oumma_veil_informer_events = {
+	random_events = {
+		100 = oumma_veil.0130
+		100 = oumma_veil.0131
+		100 = oumma_veil.0132
+	}
+}

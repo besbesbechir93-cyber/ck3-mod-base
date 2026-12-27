@@ -188,3 +188,20 @@ Nouvelle partie. Rien n'a été vu en jeu.
 | Takin | Il a onze ans, revient chaque année, choisit son maître à seize ans |
 | Calife en cage : faire sortir une lettre | L'armée du vassal arrive ; il devient grand émir |
 | Vue d'ensemble sur 100 ans, sans joueur | Le Mahdi gagne encore dans une partie sur deux environ ; Bagdad fonde encore le Dar vers 883-890 |
+
+## 13. Confréries, sens caché et vie de cour (0.16.0)
+
+Nouvelle partie. Chargement : aucune ligne `oumma_sufi`, `oumma_veil`, `oumma_court`, `oumma_robe`, `oumma_ways` au journal d'erreurs.
+
+| À faire | Attendu |
+| --- | --- |
+| Accueillir un maître soufi, suivre les trois temps | Fenêtre à deux jauges, visages, icône ; décisions entre les évènements |
+| `event oumma_veil.0001`, écouter, prêter serment | Secret de foi visible par le joueur ; à Secret 25, banquet des officiers |
+| Même récit, chasser ; laisser la toile monter à 75 | Un comté de montagne hors capitale passe au missionnaire, indépendant ; revendication gardée |
+| Toile à 5 après quatre évènements | « La dernière porte », fin du récit |
+| Ouvrir une maison des livres, trois voies | Poète, copiste, traducteur chrétien d'Orient à la cour ; objets dans l'inventaire |
+| Offrir chaque robe ; la noire comme calife seulement | Une option à la fois, coût suivant la robe, cinq ans d'attente par personne |
+| Recevoir une robe d'un voisin peu aimé | « La robe du poète-roi » |
+| Fenêtre de la cour | Trois postes nouveaux, icônes et personnages animés |
+| Hôpital (`event oumma_ways.0022`) | « Un poulet entier », puis la grenade |
+| Vue d'ensemble sur 50 ans, sans joueur | Pas de ralentissement ; quelques récits IA, qui finissent |

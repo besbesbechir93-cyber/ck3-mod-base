@@ -1,0 +1,70 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_sufi_story.py : ne pas modifier à la main.
+
+yearly_global_pulse = {
+	on_actions = { oumma_sufi_arrival }
+}
+
+oumma_sufi_arrival = {
+	trigger = { NOT = { has_global_variable = oumma_sufi_recent } }
+	effect = {
+		every_player = {
+			limit = {
+				oumma_sufi_host_trigger = yes
+				NOT = { has_character_flag = oumma_sufi_knocked }
+			}
+			random = {
+				chance = 12
+				trigger_event = { id = oumma_sufi.0002 days = { 5 300 } }
+			}
+		}
+	}
+}
+
+oumma_sufi_circle_events = {
+	random_events = {
+		100 = oumma_sufi.0100
+		100 = oumma_sufi.0101
+		100 = oumma_sufi.0102
+		100 = oumma_sufi.0103
+		100 = oumma_sufi.0104
+		250 = oumma_sufi.0110
+		250 = oumma_sufi.0111
+		250 = oumma_sufi.0112
+		250 = oumma_sufi.0113
+	}
+}
+
+oumma_sufi_lesson_events = {
+	random_events = {
+		100 = oumma_sufi.0120
+		100 = oumma_sufi.0121
+		100 = oumma_sufi.0122
+	}
+}
+
+oumma_sufi_lodge_events = {
+	random_events = {
+		100 = oumma_sufi.0201
+		100 = oumma_sufi.0202
+		100 = oumma_sufi.0203
+		100 = oumma_sufi.0204
+		100 = oumma_sufi.0205
+		100 = oumma_sufi.0206
+		100 = oumma_sufi.0207
+		100 = oumma_sufi.0208
+		100 = oumma_sufi.0209
+		200 = oumma_sufi.0210
+	}
+}
+
+oumma_sufi_order_events = {
+	random_events = {
+		100 = oumma_sufi.0302
+		100 = oumma_sufi.0303
+		100 = oumma_sufi.0304
+		100 = oumma_sufi.0305
+		100 = oumma_sufi.0306
+		100 = oumma_sufi.0307
+		60 = oumma_sufi.0308
+	}
+}

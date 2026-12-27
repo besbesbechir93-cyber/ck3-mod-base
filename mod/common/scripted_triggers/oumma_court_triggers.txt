@@ -1,0 +1,9 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_court_story.py : ne pas modifier à la main.
+
+# scope = souverain qui peut ouvrir une maison des livres.
+oumma_court_host_trigger = {
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+	oumma_is_muslim_trigger = yes
+	NOT = { any_owned_story = { story_type = oumma_story_court } }
+}
