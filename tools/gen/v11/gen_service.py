@@ -260,10 +260,10 @@ root = {
        combined=(("[recipient.GetShortUINameNoTooltip|U]", "[recipient.GetShortUINameNoTooltip|U]"), ("Des officiers méritent une promotion", "Officers deserve a promotion")))
     al("dismiss_officer", each(sep, "every_vassal", "any_held_title = { has_variable = oumma_caliphal_territory }\noumma_caliphal_blamed_twice_trigger = yes"),
        VIEW_INTERACTION.format("oumma_caliphal_dismiss_officer_interaction"),
-       ("Juger un officier fautif", "Judge a Failing Officer"), ("[recipient.GetShortUIName|U] a reçu deux blâmes", "[recipient.GetShortUIName|U] has two blames"),
+       ("Juger un officier fautif", "Judge a Failing Officer"), ("[recipient.GetShortUIName|U] a reçu deux blâmes", "[recipient.GetShortUIName|U] has been blamed twice"),
        ("Après deux blâmes, cet officier peut être renvoyé sans que sa famille vous en veuille.", "After two blames, this officer can be dismissed without their family resenting you."),
        clk_i, icon="generic_reactive_advice", prio=440,
-       combined=(("[recipient.GetShortUINameNoTooltip|U]", "[recipient.GetShortUINameNoTooltip|U]"), ("Des officiers ont reçu deux blâmes", "Officers have two blames")))
+       combined=(("[recipient.GetShortUINameNoTooltip|U]", "[recipient.GetShortUINameNoTooltip|U]"), ("Des officiers ont reçu deux blâmes", "Officers have been blamed twice")))
     al("mission", """if = {
 	limit = {
 		has_variable = oumma_mission_type
@@ -358,7 +358,7 @@ def events():
     T(100, ("L'émir ouvre ses greniers", "The governor opens the granaries"), ("L'émir vous rit au nez", "The governor laughs in your face"))
     ev(100, ("Les greniers fermés", "The Locked Granaries"),
        ("Ma garnison de [county.GetNameNoTier] mange du pain moisi depuis dix jours. Les greniers sont pleins, mais [emir.GetTitledFirstName] garde la clef : le grain est civil, et je ne suis que soldat.",
-        "My garrison in [county.GetNameNoTier] has eaten mouldy bread for ten days. The granaries are full, but [emir.GetTitledFirstName] keeps the key: the grain is civil, and I am only a soldier."),
+        "My garrison in [county.GetNameNoTier] has eaten moldy bread for ten days. The granaries are full, but [emir.GetTitledFirstName] keeps the key: the grain is civil, and I am only a soldier."),
        ("root", "anger"), [
            (("Enfoncez la porte. Mes hommes d'abord.", "Break the door down. My men come first."), ctl(10) + cmod("scope:county", "oumma_siyasa_flight_modifier", 2) + op_("emir", "angry", -30) + M("minor"), 30, "ai_value_modifier = { ai_boldness = 0.5 }\n"),
            (("Je vais lui parler, sans témoin.", "I will talk to them, without witnesses."), duel("diplomacy", k % 100, M("medium") + op_("emir", "respect", 15), "add_prestige = minor_prestige_loss\n" + op_("emir", "annoyed", -10)), 60),
@@ -406,10 +406,10 @@ def events():
         "The first swears the sheep was white. The second swears it was black. Both swore on the Book, and one of them stands to lose a hand. In the hall, nobody breathes."),
        ("root", "reading"), [
            (("Je les interrogerai séparément, toute la nuit.", "I will question them separately, all night long."), duel("learning", k % 111, M("medium") + "add_piety = minor_piety_gain\nadd_learning_lifestyle_xp = 200\n", M("loss") + "add_stress = medium_stress_gain\n"), 60),
-           (("Le doute profite à l'accusé.", "Doubt favours the accused."), "add_piety = medium_piety_gain\n" + stress("arbitrary", "minor") + stress("compassionate", "minor", "loss"), 50, "ai_value_modifier = { ai_compassion = 0.5 }\n"),
+           (("Le doute profite à l'accusé.", "Doubt favors the accused."), "add_piety = medium_piety_gain\n" + stress("arbitrary", "minor") + stress("compassionate", "minor", "loss"), 50, "ai_value_modifier = { ai_compassion = 0.5 }\n"),
            (("Le plus pauvre des deux ment.", "The poorer of the two is lying."), "add_dread = minor_dread_gain\n" + ctl(5) + M("loss") + stress("just", "major"), 10, HON % -1),
        ], bg="council_chamber", theme="faith", cooldown=8, trigger=jus, immediate=fj)
-    ev(112, ("Le vin du voisin", "The Neighbour's Wine"),
+    ev(112, ("Le vin du voisin", "The Neighbor's Wine"),
        ("Un tanneur chrétien de [county.GetNameNoTier] a vu ses jarres brisées par des jeunes gens pieux. Il demande le prix de son vin. Les jeunes gens demandent le paradis. Leurs pères demandent mon indulgence.",
         "A Christian tanner of [county.GetNameNoTier] had his jars smashed by pious youths. He asks for the price of his wine. The youths ask for paradise. Their fathers ask for my leniency."),
        ("root", "eyeroll"), [
@@ -454,13 +454,13 @@ def events():
            (("Il rendra l'argent, et gardera son poste.", "He will return the money, and keep his post."), "add_gold = minor_gold_value\n" + M("loss") + stress("just", "minor"), 30, GRE % 1),
            (("Quel percepteur ? Il est parti hier.", "What tax collector? He left yesterday."), ctl(10) + cmod("scope:county", "oumma_siyasa_flight_modifier", 1) + stress("honest", "medium") + "add_dread = minor_dread_gain\n", 20, HON % -1),
        ], bg="council_chamber", theme="stewardship", cooldown=12, trigger=gov + "title:h_dar_al_islam = { has_variable = oumma_caliphal_justice_ratified }\n", immediate=fg)
-    T(123, ("L'eau arrive jusqu'aux dernières terrasses", "The water reaches the last terraces"), ("La digue cède à la première crue", "The dyke gives way at the first flood"))
+    T(123, ("L'eau arrive jusqu'aux dernières terrasses", "The water reaches the last terraces"), ("La digue cède à la première crue", "The dike gives way at the first flood"))
     ev(123, ("L'eau de l'ancien canal", "The Water of the Old Canal"),
        ("Un vieil homme me montre une ligne de pierres dans la poussière de [county.GetNameNoTier]. « Mon grand-père pêchait ici. » Mon ingénieur s'agenouille, creuse un peu, et relève la tête en souriant.",
         "An old man shows me a line of stones in the dust of [county.GetNameNoTier]. \"My grandfather used to fish here.\" My engineer kneels, digs a little, and looks up smiling."),
        ("root", "interested"), [
            (("Rouvrons ce canal, et bien.", "Let us reopen this canal, and do it well."), "remove_short_term_gold = medium_gold_value\n" + "scope:county = { change_prosperity_level = 10 }\n" + M("medium"), 50, AIG),
-           (("Chaque village donnera dix jours de travail.", "Each village will give ten days of labour."), duel("stewardship", k % 123, "scope:county = { change_prosperity_level = 8 }\n" + M("medium"), cmod("scope:county", "oumma_siyasa_flight_modifier", 2) + M("loss")), 50),
+           (("Chaque village donnera dix jours de travail.", "Each village will give ten days of labor."), duel("stewardship", k % 123, "scope:county = { change_prosperity_level = 8 }\n" + M("medium"), cmod("scope:county", "oumma_siyasa_flight_modifier", 2) + M("loss")), 50),
            (("Belle histoire. Au dossier suivant.", "A fine story. Next matter."), "change_influence = miniscule_influence_gain\n", 30),
        ], bg="courtyard", theme="stewardship", cooldown=15, trigger=gov, immediate=fg)
 
@@ -474,9 +474,9 @@ def events():
         return f"scope:{who} = {{ {M(n).strip()} }}\n"
     ev(130, ("L'épée et le registre", "The Sword and the Ledger"),
        ("[officer.GetTitledFirstName|U] et [emir.GetTitledFirstName] ne se sont pas salués. L'armée veut les chevaux de la province, la province répond qu'ils tirent les charrues. Il faut que je tranche, et chacun attend de voir l'autre humilié.",
-        "[officer.GetTitledFirstName|U] and [emir.GetTitledFirstName] did not greet each other. The army wants the horses of the province, the province answers that they pull the ploughs. Both expect me to decide, and the other to be humbled."),
+        "[officer.GetTitledFirstName|U] and [emir.GetTitledFirstName] did not greet each other. The army wants the horses of the province, the province answers that they pull the plows. Both expect me to decide, and the other to be humbled."),
        ("scope:officer", "anger"), [
-           (("L'armée passe avant les charrues.", "The army comes before the ploughs."), op_("officer", "pleased", 25) + op_("emir", "angry", -25) + "add_prestige = minor_prestige_gain\n", 40, "ai_value_modifier = { ai_boldness = 0.5 }\n"),
+           (("L'armée passe avant les charrues.", "The army comes before the plows."), op_("officer", "pleased", 25) + op_("emir", "angry", -25) + "add_prestige = minor_prestige_gain\n", 40, "ai_value_modifier = { ai_boldness = 0.5 }\n"),
            (("Sans blé, il n'y a pas d'armée.", "Without wheat there is no army."), op_("emir", "pleased", 25) + op_("officer", "angry", -25) + g.LEG.format("minor_legitimacy_gain"), 40),
            (("Vous partagerez, et vous dînerez ensemble ce soir.", "You will share, and you will dine together tonight."), duel("diplomacy", k % 130, op_("officer", "respect", 15) + op_("emir", "respect", 15), op_("officer", "annoyed", -15) + op_("emir", "annoyed", -15)), 50),
        ], right=("scope:emir", "disapproval"), cooldown=8, trigger=hg + any_off % "command" + any_gov, immediate=get_off % "command" + get_gov)
@@ -495,7 +495,7 @@ def events():
        ("Pas une lettre, pas un plaignant, l'impôt arrivé en avance. On a d'abord cru à une erreur. Non : [emir.GetTitledFirstName] fait son travail. À la cour, on commence à trouver cela suspect.",
         "Not one letter, not one plaintiff, the tax arrived early. At first it was thought a mistake. No: [emir.GetTitledFirstName] does the work. At court, some begin to find that suspicious."),
        ("root", "admiration"), [
-           (("Une robe d'honneur, devant toute la cour.", "A robe of honour, before the whole court."), GOLD + op_("emir", "grateful", 35) + om("emir", "medium"), 50, AIG),
+           (("Une robe d'honneur, devant toute la cour.", "A robe of honor, before the whole court."), GOLD + op_("emir", "grateful", 35) + om("emir", "medium"), 50, AIG),
            (("Que les autres prennent exemple.", "Let the others follow this example."), op_("emir", "pleased", 15) + om("emir", "minor") + "every_vassal = {\n\tlimit = {\n\t\toumma_caliphal_is_governor_trigger = yes\n\t\tthis != scope:emir\n\t}\n\tcustom = oumma_service_other_governors\n\tadd_opinion = { target = root modifier = annoyed_opinion opinion = -5 }\n}\n" + g.LEG.format("minor_legitimacy_gain"), 40),
            (("Personne n'est aussi propre. Gardons un œil sur cette province.", "Nobody is that clean. Keep an eye on that province."), "add_dread = minor_dread_gain\n" + op_("emir", "annoyed", -15) + stress("trusting", "minor"), 20, HON % "-0.5"),
        ], right=("scope:emir", "personality_honorable"), cooldown=10, trigger=hg + any_gov, immediate=get_gov)
