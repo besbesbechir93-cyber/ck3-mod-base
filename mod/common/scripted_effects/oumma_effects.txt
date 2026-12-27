@@ -555,3 +555,34 @@ oumma_khutba_legitimacy_effect = {
 		oumma_v07_change_legitimacy_effect = { VALUE = $VALUE$ }
 	}
 }
+
+# Character scope. The county modifier owns the active waqf; the character
+# counter records personal foundations for the patron trait.
+oumma_register_waqf_effect = {
+	if = {
+		limit = {
+			$COUNTY$ ?= {
+				holder = prev
+				NOT = { has_county_modifier = oumma_waqf_modifier }
+			}
+		}
+		$COUNTY$ = { add_county_modifier = { modifier = oumma_waqf_modifier } }
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_variable = oumma_waqf_count } }
+				set_variable = { name = oumma_waqf_count value = 0 }
+			}
+			change_variable = { name = oumma_waqf_count add = 1 }
+			oumma_county_catalyst_effect = { COUNTY = $COUNTY$ CATALYST = oumma_catalyst_waqf_founded }
+			if = {
+				limit = { NOT = { has_global_variable = oumma_waqfs_total } }
+				set_global_variable = { name = oumma_waqfs_total value = 0 }
+			}
+			change_global_variable = { name = oumma_waqfs_total add = 1 }
+		}
+		if = {
+			limit = { var:oumma_waqf_count >= 3 NOT = { has_trait = oumma_waqf_patron } }
+			add_trait = oumma_waqf_patron
+		}
+	}
+}

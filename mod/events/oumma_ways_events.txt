@@ -739,6 +739,7 @@ oumma_ways.0022 = {
 		}
 		remove_short_term_gold = major_gold_value
 		scope:place ?= { add_county_modifier = { modifier = oumma_ways_hospital_modifier years = 60 } }
+		oumma_register_waqf_effect = { COUNTY = scope:place }
 		add_piety = major_piety_gain
 		custom_tooltip = oumma_ways_hospital_tt
 		hidden_effect = {

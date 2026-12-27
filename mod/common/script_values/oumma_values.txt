@@ -190,14 +190,19 @@ oumma_waqf_gold_cost = {
 	}
 }
 
-oumma_waqf_yearly_piety = {
+# Character scope. Endowments follow their counties when the holder changes.
+oumma_active_waqfs = {
 	value = 0
-	if = {
-		limit = { has_variable = oumma_waqf_count }
-		value = var:oumma_waqf_count
-		multiply = 15
-		multiply = oumma_link_waqf_income_mult
+	every_held_title = {
+		limit = { tier = tier_county has_county_modifier = oumma_waqf_modifier }
+		add = 1
 	}
+}
+
+oumma_waqf_yearly_piety = {
+	value = oumma_active_waqfs
+	multiply = 15
+	multiply = oumma_link_waqf_income_mult
 }
 
 oumma_mamluk_regiment_cost = {

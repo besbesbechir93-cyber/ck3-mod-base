@@ -42,16 +42,18 @@ STEP1 = "\n\t\t".join([
     # Préparation
     "add_gold = 5000 add_piety = 3000 add_prestige = 3000",
     # A5.4 / waqf : trois fondations -> compteur, modificateur, trait
-    "set_variable = { name = oumma_waqf_count value = 2 }",  # comme si 2 waqfs existaient déjà
+    "set_variable = { name = oumma_waqf_count value = 2 }",  # deux fondations personnelles antérieures
+    "save_scope_value_as = { name = oumma_waqfs_before value = oumma_active_waqfs }",
     run("A5.4a", "oumma_found_waqf_decision", "found waqf 3"),
     # La décision a 5 ans d'attente : un seul waqf par essai.
     check("A5.4", "has_variable = oumma_waqf_count var:oumma_waqf_count >= 3", "waqf count >= 3"),
     check("A5.4t", "has_trait = oumma_waqf_patron", "trait Waqf Patron at the 3rd waqf"),
-    check("A5.4m", "any_held_title = { tier = tier_county has_county_modifier = oumma_waqf_modifier }", "a county has the waqf modifier"),
+    check("A5.4m", "oumma_active_waqfs = { value = scope:oumma_waqfs_before add = 1 }", "one active county waqf added"),
     # A6.3 confiscation
     run("A6.3", "oumma_v07_confiscate_waqf_decision", "confiscate waqf"),
     check("A6.3", "has_character_modifier = oumma_v07_waqf_confiscated_modifier", "confiscation modifier"),
-    check("A6.3c", "var:oumma_waqf_count = 2", "waqf count back to 2"),
+    check("A6.3c", "oumma_active_waqfs = scope:oumma_waqfs_before", "active waqfs back to baseline"),
+    check("A6.3p", "var:oumma_waqf_count = 3", "confiscation does not undo the founder's credit"),
     # A6.4 école juridique
     check("A6.4", "can_execute_decision = oumma_choose_madhhab_decision", "school of law decision valid"),
     # A7.1 marché et achat
