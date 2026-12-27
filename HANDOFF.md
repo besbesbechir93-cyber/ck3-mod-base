@@ -4,7 +4,7 @@ Read this first, then `AGENTS.md`. It replaces the status lines in `DEV_STATE.md
 
 - **Version:** 0.16.0, on `master`, plus the story fixes of pull request 23 merged afterwards. Pull requests 13 to 23 are all merged.
 - **Static checks, run 27 December after merging PR 23:** `check_mod` 0 errors (498 warnings), `check_refs` 0, `check_tooltips` 0, `check_regen` 0 differences on 42 generators.
-- **Installed on Malek's PC:** 0.16.0 (`c7d4b4d8b`), **without** PR 23. It has never been started there. It needs a **new game**.
+- **Installed on Malek's PC:** 0.16.0 **with** PR 23 (`mod/` of `41f62377d`), installed 27 December at 22:42 UTC. It has never been started there. It needs a **new game**.
 - **Last game played:** 0.15.0 (`e23b3786f`), automatic, 867 to 950.
 
 "Seen" below means seen in a running game. "Ready" means written and clean in the static checks, but never seen.
@@ -27,7 +27,7 @@ Seen on versions up to 0.15.0. Do not rewrite these without a reason.
 
 ## 2. Ready, waiting for a test
 
-Full tables: `tests/campagne-lots-0.9.1.md`. Known risks: `KNOWN_ERRORS.md`, by number. All of this is in `master` and installed. Section 3 is also waiting for a test, but must be installed first.
+Full tables: `tests/campagne-lots-0.9.1.md`. Known risks: `KNOWN_ERRORS.md`, by number. All of this is in `master` and installed. Section 3 is also installed and waiting for a test.
 
 | Order | What to test | Table | Risks |
 |---|---|---|---|
@@ -45,9 +45,9 @@ Full tables: `tests/campagne-lots-0.9.1.md`. Known risks: `KNOWN_ERRORS.md`, by 
 
 Turn on the game rule "Le Destin de l'Oumma : journal de test" (and "Test observateur des interactions" for an automatic game). Traces go to `error.log` as `OUMMA|v=...|event=...`. To see whether the frontier armies are balanced, note the size of the khan's army, the contingents and the king from the sea.
 
-## 3. Merged but not installed: the story fixes of pull request 23
+## 3. Installed, waiting for a test: the story fixes of pull request 23
 
-[PR 23](https://github.com/besbesbechir93-cyber/ck3-mod-base/pull/23) is in `master` but **not** installed on Malek's PC. It passes the static checks and has never been seen in game. It answers three faults of the 0.15.0 game:
+[PR 23](https://github.com/besbesbechir93-cyber/ck3-mod-base/pull/23) is in `master` and installed on Malek's PC. It passes the static checks and has never been seen in game. It answers three faults of the 0.15.0 game:
 
 | Fault seen | Change in PR 23 |
 |---|---|
@@ -55,7 +55,7 @@ Turn on the game rule "Le Destin de l'Oumma : journal de test" (and "Test observ
 | Córdoba's story appears in 948 instead of 929 | The story follows the reigning Umayyad, not one title. This is the most likely cause, not a proven one |
 | The Fatimids never march on Egypt | AI rulers prepare the road slowly and have until 975 |
 
-Do not redo this work. Test table: 16. Known risks: E-138. It needs a new install and a new game, when Malek asks for one.
+Do not redo this work. Test table: 16. Known risks: E-138. It needs a new game, when Malek asks for one.
 
 ## 4. Needs fixing or checking
 
