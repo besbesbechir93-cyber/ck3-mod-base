@@ -1,0 +1,6076 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_lords_goals.py : ne pas modifier à la main.
+namespace = oumma_goal
+
+oumma_goal.0010 = {
+	type = character_event
+	title = oumma_goal.0010.t
+	desc = oumma_goal.0010.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0010.a
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_loss
+			content = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_goal.0010.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_gold = minor_gold_value
+		custom_tooltip = oumma_goal_envy_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 5 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0020 = {
+	type = character_event
+	title = oumma_goal.0020.t
+	desc = oumma_goal.0020.desc
+	theme = stewardship
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0020.a
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_progress_with_overflow = 25 }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_goal.0020.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_gold = minor_gold_value
+		custom_tooltip = oumma_goal_envy_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 5 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0030 = {
+	type = character_event
+	title = oumma_goal.0030.t
+	desc = oumma_goal.0030.desc
+	theme = stewardship
+	override_background = { reference = bp1_courtyard_mena }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0030.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 5 }
+		remove_short_term_gold = minor_gold_value
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_goal.0030.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = heard_steward value = yes } } }
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_goal.0040 = {
+	type = character_event
+	title = oumma_goal.0040.t
+	desc = oumma_goal.0040.desc
+	theme = family
+	override_background = { reference = bp1_relaxing_room_mena }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = storyteller
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_goal.0040.a
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 5 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			vengeful = minor_stress_impact_loss
+			forgiving = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0040.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = knows_truth value = yes } } }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0050 = {
+	type = character_event
+	title = oumma_goal.0050.t
+	desc = oumma_goal.0050.desc
+	theme = travel
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0050.a
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_progress_with_overflow = 10 }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_goal.0050.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		scope:helper ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0060 = {
+	type = character_event
+	title = oumma_goal.0060.t
+	desc = oumma_goal.0060.desc
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_goal.0060.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_envy_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -30 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		liege ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0060.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_goal.0060.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0060.b_win
+					left_icon = root
+					custom_tooltip = oumma_goal_envy_m35
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = -35 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_goal.0060.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0060.b_lose
+					left_icon = root
+					custom_tooltip = oumma_goal_envy_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = 10 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_goal_watched_modifier years = 5 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0060.c
+		custom_tooltip = oumma_goal_envy_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_goal_watched_modifier years = 5 }
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_goal.0061 = {
+	type = character_event
+	title = oumma_goal.0061.t
+	desc = oumma_goal.0061.desc
+	theme = crown
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:liege
+		animation = personality_callous
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+	}
+	immediate = {
+		liege = { save_scope_as = liege }
+	}
+	option = {
+		name = oumma_goal.0061.a
+		duel = {
+			skill = stewardship
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_goal.0061.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0061.a_win
+					left_icon = root
+					custom_tooltip = oumma_goal_envy_m45
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = -45 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_goal_work_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 5 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					liege ?= { add_opinion = { target = root modifier = respect_opinion opinion = 20 } }
+				}
+			}
+			50 = {
+				desc = oumma_goal.0061.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0061.a_lose
+					left_icon = root
+					custom_tooltip = oumma_goal_envy_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = -20 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+					remove_short_term_gold = medium_gold_value
+					liege ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -15 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0061.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_envy_m35
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -35 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0061.c
+		custom_tooltip = oumma_goal_envy_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -5 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		liege ?= { add_opinion = { target = root modifier = insult_opinion opinion = -30 } }
+		add_character_modifier = { modifier = oumma_goal_watched_modifier years = 10 }
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = medium_stress_impact_gain
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+}
+
+oumma_goal.0062 = {
+	type = character_event
+	title = oumma_goal.0062.t
+	desc = oumma_goal.0062.desc
+	theme = intrigue
+	override_background = { reference = wilderness }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0062.a
+		custom_tooltip = oumma_goal_envy_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -30 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			shy = medium_stress_impact_gain
+			gregarious = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0062.b
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_goal.0062.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0062.b_win
+					left_icon = root
+					custom_tooltip = oumma_goal_envy_m45
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = -45 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_goal.0062.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0062.b_lose
+					left_icon = root
+					custom_tooltip = oumma_goal_envy_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = 5 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0062.c
+		custom_tooltip = oumma_goal_envy_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_county_control = 5 }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_goal.0070 = {
+	type = character_event
+	title = oumma_goal.0070.t
+	desc = oumma_goal.0070.desc
+	theme = family
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0070.a
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_goal.0070.b
+		add_stress = minor_stress_loss
+		oumma_goal_end_effect = { HOW = heir_refused }
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_goal.0071 = {
+	type = character_event
+	title = oumma_goal.0071.t
+	desc = oumma_goal.0071.desc
+	theme = death
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = obsequious_bow
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0071.a
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		scope:helper ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 25 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0071.b
+		add_piety = minor_piety_gain
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0072 = {
+	type = character_event
+	title = oumma_goal.0072.t
+	desc = oumma_goal.0072.desc
+	theme = realm
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_goal.0072.a
+		add_stress = medium_stress_loss
+		add_prestige = medium_prestige_gain
+		capital_county = { add_popular_opinion = 10 }
+		oumma_goal_end_effect = { HOW = good_enough }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_goal.0072.b
+		hidden_effect = { scope:story = { set_variable = { name = beats value = 26 } } }
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 30
+			modifier = { add = 60 has_trait = stubborn }
+		}
+	}
+}
+
+oumma_goal.0080 = {
+	type = character_event
+	title = oumma_goal.0080.t
+	desc = oumma_goal.0080.desc
+	theme = realm
+	override_background = { reference = terrain }
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0080.a
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0080.b
+		random_list = {
+			60 = {
+				desc = oumma_goal.0080.b_1
+				send_interface_toast = {
+					title = oumma_goal.0080.b_1
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 10 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			40 = {
+				desc = oumma_goal.0080.b_2
+				send_interface_toast = {
+					title = oumma_goal.0080.b_2
+					left_icon = root
+					add_stress = minor_stress_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0081 = {
+	type = character_event
+	title = oumma_goal.0081.t
+	desc = oumma_goal.0081.desc
+	theme = court
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = boredom
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = eyeroll
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0081.a
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			cynical = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0081.b
+		capital_county = { add_popular_opinion = 5 }
+		add_piety = minor_piety_loss
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_goal.0081.c
+		add_piety = minor_piety_gain
+		custom_tooltip = oumma_goal_envy_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -5 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_goal.0082 = {
+	type = character_event
+	title = oumma_goal.0082.t
+	desc = oumma_goal.0082.desc
+	theme = friendly
+	override_background = { reference = bp1_relaxing_room_mena }
+	left_portrait = {
+		character = root
+		animation = eating
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_82 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_82 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0082.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		scope:helper ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0082.b
+		add_stress = minor_stress_loss
+		scope:helper ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0100 = {
+	type = character_event
+	title = oumma_goal.0100.t
+	desc = oumma_goal.0100.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = page_flipping
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_100 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_100 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+		liege = { save_scope_as = liege }
+	}
+	option = {
+		name = oumma_goal.0100.a
+		custom_tooltip = oumma_goal_envy_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		liege ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 15 } }
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0100.b
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = two_ledgers value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			greedy = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0100.c
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		capital_county = { change_prosperity_progress_with_overflow = 15 }
+		custom_tooltip = oumma_goal_envy_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 5 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0101 = {
+	type = character_event
+	title = oumma_goal.0101.t
+	desc = oumma_goal.0101.desc
+	theme = family
+	override_background = { reference = bp2_nursery }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:liege
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+		any_child = { is_adult = no }
+		scope:story = { NOT = { has_variable = seen_101 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_101 value = yes } }
+		liege = { save_scope_as = liege }
+	}
+	option = {
+		name = oumma_goal.0101.a
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -25 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		liege ?= { add_opinion = { target = root modifier = trust_opinion opinion = 25 } }
+		hidden_effect = { scope:story = { set_variable = { name = child_at_court value = yes } } }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0101.b
+		custom_tooltip = oumma_goal_envy_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		liege ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -10 } }
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0101.c
+		duel = {
+			skill = diplomacy
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_goal.0101.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0101.c_win
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 10 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_goal_envy_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = -10 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_goal.0101.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0101.c_lose
+					left_icon = root
+					custom_tooltip = oumma_goal_envy_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = 10 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_goal.0102 = {
+	type = character_event
+	title = oumma_goal.0102.t
+	desc = oumma_goal.0102.desc
+	theme = family
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+		scope:story = { has_variable = child_at_court }
+
+		scope:story = { NOT = { has_variable = seen_102 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_102 value = yes } }
+	}
+	option = {
+		name = oumma_goal.0102.a
+		custom_tooltip = oumma_goal_envy_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0102.b
+		custom_tooltip = oumma_goal_envy_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 20 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_goal.0102.c
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = palace_friend value = yes } } }
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_goal.0103 = {
+	type = character_event
+	title = oumma_goal.0103.t
+	desc = oumma_goal.0103.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = fear
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_103 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_103 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0103.a
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 25 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_gain
+			arrogant = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_goal.0103.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 5 }
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0103.c
+		random_list = {
+			50 = {
+				desc = oumma_goal.0103.c_1
+				send_interface_toast = {
+					title = oumma_goal.0103.c_1
+					left_icon = root
+					custom_tooltip = oumma_goal_envy_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = -5 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_goal.0103.c_2
+				send_interface_toast = {
+					title = oumma_goal.0103.c_2
+					left_icon = root
+					custom_tooltip = oumma_goal_envy_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = -20 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = palace_friend value = yes } } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0104 = {
+	type = character_event
+	title = oumma_goal.0104.t
+	desc = oumma_goal.0104.desc
+	theme = intrigue
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = scheme
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_104 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_104 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0104.a
+		custom_tooltip = oumma_goal_envy_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -25 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0104.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_envy_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -20 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0104.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_goal_past_choice_tt
+				scope:story = { NOT = { has_variable = two_ledgers } }
+			}
+		}
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0104.d
+		custom_tooltip = oumma_goal_envy_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 20 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		liege ?= { add_opinion = { target = root modifier = insult_opinion opinion = -15 } }
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_goal.0105 = {
+	type = character_event
+	title = oumma_goal.0105.t
+	desc = oumma_goal.0105.desc
+	theme = martial
+	override_background = { reference = armory }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+
+		scope:story = { NOT = { has_variable = seen_105 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_105 value = yes } }
+	}
+	option = {
+		name = oumma_goal.0105.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_goal_allies_modifier years = 15 }
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0105.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		liege ?= { add_opinion = { target = root modifier = respect_opinion opinion = 10 } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0105.c
+		custom_tooltip = oumma_goal_envy_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -5 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_goal.0106 = {
+	type = character_event
+	title = oumma_goal.0106.t
+	desc = oumma_goal.0106.desc
+	theme = court
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+
+		scope:story = { NOT = { has_variable = seen_106 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_106 value = yes } }
+	}
+	option = {
+		name = oumma_goal.0106.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 5 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0106.b
+		duel = {
+			skill = intrigue
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_goal.0106.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0106.b_win
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 15 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_goal_envy_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = -20 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_goal.0106.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0106.b_lose
+					left_icon = root
+					custom_tooltip = oumma_goal_envy_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = 10 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0106.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_goal_past_choice_tt
+				scope:story = { has_variable = palace_friend }
+			}
+		}
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 80
+		}
+	}
+}
+
+oumma_goal.0107 = {
+	type = character_event
+	title = oumma_goal.0107.t
+	desc = oumma_goal.0107.desc
+	theme = stewardship
+	override_background = { reference = bp1_courtyard_mena }
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_107 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_107 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0107.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 15 }
+		custom_tooltip = oumma_goal_envy_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 5 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0107.b
+		custom_tooltip = oumma_goal_envy_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = -15 }
+		capital_county = { change_county_control = -5 }
+		add_gold = minor_gold_value
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_goal.0107.c
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0181 = {
+	type = character_event
+	title = oumma_goal.0181.t
+	desc = oumma_goal.0181.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = writing
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = page_flipping
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0181.a
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_goal_tax_farm_modifier years = 15 }
+		capital_county = { add_popular_opinion = 5 }
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_goal.0181.b
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_goal_tax_farm_modifier years = 15 }
+		add_gold = major_gold_value
+		capital_county = { add_popular_opinion = -20 }
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0181.c
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_goal.0182 = {
+	type = character_event
+	title = oumma_goal.0182.t
+	desc = oumma_goal.0182.desc
+	theme = crown
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+		liege = { save_scope_as = liege }
+	}
+	option = {
+		name = oumma_goal.0182.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 20 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_prestige = medium_prestige_gain
+		hidden_effect = { scope:story = { set_variable = { name = heir_named value = yes } } }
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0182.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		liege ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 15 } }
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0183 = {
+	type = character_event
+	title = oumma_goal.0183.t
+	desc = oumma_goal.0183.desc
+	theme = crown
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:liege
+		animation = eating
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_goal_has_liege_trigger = yes
+	}
+	immediate = {
+		liege = { save_scope_as = liege }
+	}
+	option = {
+		name = oumma_goal.0183.a
+		house = { add_house_modifier = { modifier = oumma_goal_house_modifier years = 60 } }
+		dynasty ?= { add_dynasty_prestige = medium_dynasty_prestige_gain }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		liege ?= { add_opinion = { target = root modifier = respect_opinion opinion = 10 } }
+		oumma_goal_end_effect = { HOW = hereditary }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0183.b
+		add_character_modifier = { modifier = oumma_goal_pillar_modifier years = 40 }
+		liege ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 50 } }
+		add_prestige = major_prestige_gain
+		if = {
+			limit = {
+				can_add_hook = {
+					target = scope:liege
+					type = favor_hook
+				}
+			}
+			add_hook = {
+				type = favor_hook
+				target = scope:liege
+			}
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_gain
+			content = medium_stress_impact_loss
+		}
+		oumma_goal_end_effect = { HOW = pillar }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0183.c
+		trigger = {
+			oumma_goal_may_leave_trigger = yes
+			max_military_strength >= oumma_goal_quarter_of_liege
+		}
+		oumma_goal_free_emir_effect = yes
+		add_prestige = major_prestige_gain
+		house = { add_house_modifier = { modifier = oumma_goal_house_modifier years = 60 } }
+		oumma_goal_end_effect = { HOW = free_emir }
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_goal.0190 = {
+	type = character_event
+	title = oumma_goal.0190.t
+	desc = oumma_goal.0190.desc
+	theme = crown
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = idle
+	}
+	trigger = {
+		is_alive = yes
+		scope:helper ?= { is_alive = yes }
+	}
+	option = {
+		name = oumma_goal.0190.a
+		add_prestige = medium_prestige_gain
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0200 = {
+	type = character_event
+	title = oumma_goal.0200.t
+	desc = oumma_goal.0200.desc
+	theme = stewardship
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_200 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_200 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0200.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_county_modifier = { modifier = oumma_goal_water_modifier years = 40 } }
+		capital_county = { change_prosperity_progress_with_overflow = 40 }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0200.b
+		random_list = {
+			55 = {
+				desc = oumma_goal.0200.b_1
+				send_interface_toast = {
+					title = oumma_goal.0200.b_1
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 20 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					capital_county = { add_county_modifier = { modifier = oumma_goal_water_modifier years = 40 } }
+				}
+			}
+			45 = {
+				desc = oumma_goal.0200.b_2
+				send_interface_toast = {
+					title = oumma_goal.0200.b_2
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 5 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					capital_county = { add_popular_opinion = -10 }
+					hidden_effect = { scope:story = { set_variable = { name = tunnel_dead value = yes } } }
+					stress_and_fulfillment_impact = {
+						compassionate = major_stress_impact_gain
+						callous = minor_stress_impact_gain
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_goal.0200.c
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_progress_with_overflow = 15 }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0201 = {
+	type = character_event
+	title = oumma_goal.0201.t
+	desc = oumma_goal.0201.desc
+	theme = death
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story = { has_variable = tunnel_dead }
+
+		scope:story = { NOT = { has_variable = seen_201 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_201 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0201.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 15 }
+		capital_county = { add_county_modifier = { modifier = oumma_goal_water_modifier years = 40 } }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0201.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		capital_county = { add_county_modifier = { modifier = oumma_goal_water_modifier years = 40 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0201.c
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_goal.0202 = {
+	type = character_event
+	title = oumma_goal.0202.t
+	desc = oumma_goal.0202.desc
+	theme = stewardship
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = disbelief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_202 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_202 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0202.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		capital_county = { change_county_control = 5 }
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_goal.0202.b
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_goal.0202.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0202.b_win
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 5 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					add_gold = medium_gold_value
+				}
+			}
+			50 = {
+				desc = oumma_goal.0202.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0202.b_lose
+					left_icon = root
+					capital_county = { add_popular_opinion = -5 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0203 = {
+	type = character_event
+	title = oumma_goal.0203.t
+	desc = oumma_goal.0203.desc
+	theme = stewardship
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_203 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_203 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0203.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 15 }
+		capital_county = { change_county_control = 5 }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0203.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_gold = minor_gold_value
+		capital_county = { change_prosperity_progress_with_overflow = 15 }
+		capital_county = { add_popular_opinion = -5 }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0203.c
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = -10 }
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_goal.0204 = {
+	type = character_event
+	title = oumma_goal.0204.t
+	desc = oumma_goal.0204.desc
+	theme = learning
+	override_background = { reference = physicians_study }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = disgust
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		current_date >= 900.1.1
+		scope:story = { NOT = { has_variable = seen_204 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_204 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0204.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_county_modifier = { modifier = oumma_goal_hospital_modifier years = 50 } }
+		hidden_effect = { scope:story = { set_variable = { name = hospital value = yes } } }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0204.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0204.c
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 15 }
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_goal.0205 = {
+	type = character_event
+	title = oumma_goal.0205.t
+	desc = oumma_goal.0205.desc
+	theme = learning
+	override_background = { reference = physicians_study }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = writing
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		current_date >= 873.1.1
+		current_date < 900.1.1
+		scope:story = { NOT = { has_variable = seen_205 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_205 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0205.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_county_modifier = { modifier = oumma_goal_hospital_modifier years = 50 } }
+		hidden_effect = { scope:story = { set_variable = { name = hospital value = yes } } }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0205.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0205.c
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_goal.0206 = {
+	type = character_event
+	title = oumma_goal.0206.t
+	desc = oumma_goal.0206.desc
+	theme = learning
+	override_background = { reference = physicians_study }
+	left_portrait = {
+		character = root
+		animation = pain
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story = { has_variable = hospital }
+
+		scope:story = { NOT = { has_variable = seen_206 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_206 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0206.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		stress_and_fulfillment_impact = {
+			forgiving = medium_stress_impact_loss
+			wrathful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0206.b
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 25
+			modifier = { add = 40 has_trait = wrathful }
+		}
+	}
+	option = {
+		name = oumma_goal.0206.c
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_piety = minor_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_goal.0207 = {
+	type = character_event
+	title = oumma_goal.0207.t
+	desc = oumma_goal.0207.desc
+	theme = disaster
+	override_background = { reference = burning_building }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_207 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_207 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+		capital_county = { change_prosperity_progress_with_overflow = -20 }
+	}
+	option = {
+		name = oumma_goal.0207.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_progress_with_overflow = 25 }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0207.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 20 }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0207.c
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_county_control = 10 }
+		capital_county = { add_popular_opinion = -5 }
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_goal.0208 = {
+	type = character_event
+	title = oumma_goal.0208.t
+	desc = oumma_goal.0208.desc
+	theme = stewardship
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = admiration
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_208 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_208 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0208.a
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_progress_with_overflow = 40 }
+		capital_county = { add_popular_opinion = -10 }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			paranoid = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0208.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_progress_with_overflow = 20 }
+		custom_tooltip = oumma_goal_envy_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 5 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0208.c
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_progress_with_overflow = 10 }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_goal.0281 = {
+	type = character_event
+	title = oumma_goal.0281.t
+	desc = oumma_goal.0281.desc
+	theme = stewardship
+	override_background = { reference = terrain }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0281.a
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_level = 1 }
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 3 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0281.b
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_progress_with_overflow = 50 }
+		add_piety = medium_piety_gain
+		capital_county = { add_popular_opinion = 10 }
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 3 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0282 = {
+	type = character_event
+	title = oumma_goal.0282.t
+	desc = oumma_goal.0282.desc
+	theme = stewardship
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = admiration
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0282.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_level = 1 }
+		custom_tooltip = oumma_goal_envy_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 3 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0282.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_county_control = -10 }
+		capital_county = { change_prosperity_progress_with_overflow = 50 }
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 3 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0283 = {
+	type = character_event
+	title = oumma_goal.0283.t
+	desc = oumma_goal.0283.desc
+	theme = realm
+	override_background = { reference = fp3_courtyard_night }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = drink
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0283.a
+		capital_county = { add_county_modifier = { modifier = oumma_goal_city_modifier } }
+		capital_county = { change_prosperity_level = 2 }
+		give_nickname = nick_the_builder
+		add_prestige = major_prestige_gain
+		oumma_goal_end_effect = { HOW = city_market }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0283.b
+		capital_county = { add_county_modifier = { modifier = oumma_goal_city_modifier years = 50 } }
+		add_character_modifier = { modifier = oumma_goal_scholars_modifier years = 60 }
+		add_piety = major_piety_gain
+		oumma_goal_end_effect = { HOW = city_scholars }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0283.c
+		capital_county = { add_county_modifier = { modifier = oumma_goal_city_modifier years = 50 } }
+		add_stress = major_stress_loss
+		dynasty ?= { add_dynasty_prestige = medium_dynasty_prestige_gain }
+		oumma_goal_end_effect = { HOW = city_quiet }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_goal.0300 = {
+	type = character_event
+	title = oumma_goal.0300.t
+	desc = oumma_goal.0300.desc
+	theme = stewardship
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_300 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_300 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0300.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = bell_girl value = yes } } }
+		stress_and_fulfillment_impact = {
+			lazy = medium_stress_impact_gain
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_goal.0300.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 5 }
+		hidden_effect = { scope:story = { set_variable = { name = bell_girl value = yes } } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0300.c
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_goal.0301 = {
+	type = character_event
+	title = oumma_goal.0301.t
+	desc = oumma_goal.0301.desc
+	theme = stewardship
+	override_background = { reference = bp1_courtyard_mena }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story = { has_variable = bell_girl }
+
+		scope:story = { NOT = { has_variable = seen_301 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_301 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0301.a
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		hidden_effect = { scope:story = { set_variable = { name = orphan value = yes } } }
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_loss
+			compassionate = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_goal.0301.b
+		duel = {
+			skill = diplomacy
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_goal.0301.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0301.b_win
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 15 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = orphan value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_goal.0301.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0301.b_lose
+					left_icon = root
+					custom_tooltip = oumma_goal_work_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = -5 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0301.c
+		custom_tooltip = oumma_goal_work_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_gain
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_goal.0302 = {
+	type = character_event
+	title = oumma_goal.0302.t
+	desc = oumma_goal.0302.desc
+	theme = stewardship
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_302 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_302 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0302.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 25 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 20 }
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_loss
+			greedy = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0302.b
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_goal.0302.c
+		custom_tooltip = oumma_goal_work_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_gold = medium_gold_value
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_goal.0303 = {
+	type = character_event
+	title = oumma_goal.0303.t
+	desc = oumma_goal.0303.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_303 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_303 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0303.a
+		custom_tooltip = oumma_goal_work_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 25 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		add_prestige = minor_prestige_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			humble = major_stress_impact_loss
+			arrogant = major_stress_impact_gain
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0303.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		remove_short_term_gold = minor_gold_value
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0303.c
+		custom_tooltip = oumma_goal_work_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_tyranny = medium_tyranny_gain
+		scope:helper = { add_opinion = { target = root modifier = betrayed_me_opinion opinion = -50 } }
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_gain
+			arrogant = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_goal.0304 = {
+	type = character_event
+	title = oumma_goal.0304.t
+	desc = oumma_goal.0304.desc
+	theme = family
+	override_background = { reference = bp1_courtyard_mena }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		house ?= { any_house_member = { count >= 2 } }
+		scope:story = { NOT = { has_variable = seen_304 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_304 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0304.a
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 15 }
+		add_prestige = medium_prestige_loss
+		hidden_effect = { scope:story = { set_variable = { name = potter value = yes } } }
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_goal.0304.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0304.c
+		custom_tooltip = oumma_goal_work_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = -15 }
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_gain
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_goal.0305 = {
+	type = character_event
+	title = oumma_goal.0305.t
+	desc = oumma_goal.0305.desc
+	theme = family
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story = { has_variable = potter }
+
+		scope:story = { NOT = { has_variable = seen_305 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_305 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0305.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 5 }
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_goal.0305.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0306 = {
+	type = character_event
+	title = oumma_goal.0306.t
+	desc = oumma_goal.0306.desc
+	theme = stewardship
+	override_background = { reference = bp3_riverside }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_306 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_306 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0306.a
+		duel = {
+			skill = learning
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_goal.0306.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0306.a_win
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 20 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					capital_county = { add_popular_opinion = 10 }
+				}
+			}
+			50 = {
+				desc = oumma_goal.0306.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0306.a_lose
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 5 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					capital_county = { change_county_control = -10 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0306.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_county_control = 10 }
+		capital_county = { add_popular_opinion = 10 }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0306.c
+		capital_county = { change_county_control = 10 }
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_goal.0307 = {
+	type = character_event
+	title = oumma_goal.0307.t
+	desc = oumma_goal.0307.desc
+	theme = stewardship
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = idle
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		current_date >= 907.1.1
+		scope:story = { NOT = { has_variable = seen_307 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_307 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0307.a
+		random_list = {
+			70 = {
+				desc = oumma_goal.0307.a_1
+				send_interface_toast = {
+					title = oumma_goal.0307.a_1
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 20 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					capital_county = { add_popular_opinion = 10 }
+				}
+			}
+			30 = {
+				desc = oumma_goal.0307.a_2
+				send_interface_toast = {
+					title = oumma_goal.0307.a_2
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 10 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					capital_county = { add_popular_opinion = 15 }
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_goal.0307.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		scope:helper ?= { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_goal.0307.c
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_goal.0381 = {
+	type = character_event
+	title = oumma_goal.0381.t
+	desc = oumma_goal.0381.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = throne_room_ruler
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0381.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_goal_bench_modifier years = 40 }
+		capital_county = { add_popular_opinion = 10 }
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_goal.0381.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 5 }
+		add_stress = minor_stress_loss
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0382 = {
+	type = character_event
+	title = oumma_goal.0382.t
+	desc = oumma_goal.0382.desc
+	theme = diplomacy
+	override_background = { reference = bp1_courtyard_mena }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0382.a
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 25 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0382.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_gain
+			honest = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_goal.0383 = {
+	type = character_event
+	title = oumma_goal.0383.t
+	desc = oumma_goal.0383.desc
+	theme = stewardship
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0383.a
+		add_character_modifier = { modifier = oumma_goal_just_modifier years = 60 }
+		give_nickname = nick_the_just
+		capital_county = { add_popular_opinion = 20 }
+		add_piety = major_piety_gain
+		oumma_goal_end_effect = { HOW = just }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_goal.0383.b
+		house = { add_house_modifier = { modifier = oumma_goal_house_modifier years = 60 } }
+		add_character_modifier = { modifier = oumma_goal_just_modifier years = 60 }
+		dynasty ?= { add_dynasty_prestige = medium_dynasty_prestige_gain }
+		oumma_goal_end_effect = { HOW = just_book }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0400 = {
+	type = character_event
+	title = oumma_goal.0400.t
+	desc = oumma_goal.0400.desc
+	theme = family
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story.var:rival ?= { is_alive = yes }
+		scope:story = { has_variable = knows_truth }
+
+		scope:story = { NOT = { has_variable = seen_400 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_400 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_goal.0400.a
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = horse_secret value = yes } } }
+		add_stress = minor_stress_gain
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0400.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		scope:rival = { add_opinion = { target = root modifier = pleased_opinion opinion = 25 } }
+		hidden_effect = { scope:story = { set_variable = { name = foal value = yes } } }
+		stress_and_fulfillment_impact = {
+			vengeful = medium_stress_impact_gain
+			forgiving = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0400.c
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 5 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			vengeful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0401 = {
+	type = character_event
+	title = oumma_goal.0401.t
+	desc = oumma_goal.0401.desc
+	theme = war
+	override_background = { reference = alley_day }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:rival
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story.var:rival ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_401 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_401 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_goal.0401.a
+		duel = {
+			skill = prowess
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_goal.0401.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0401.a_win
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 15 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_goal.0401.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0401.a_lose
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 5 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					capital_county = { change_county_control = -10 }
+					increase_wounds_effect = { REASON = fight }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0401.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_county_control = -10 }
+		add_dread = medium_dread_gain
+		scope:rival = { add_opinion = { target = root modifier = angry_opinion opinion = -20 } }
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_goal.0401.c
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			wrathful = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0402 = {
+	type = character_event
+	title = oumma_goal.0402.t
+	desc = oumma_goal.0402.desc
+	theme = diplomacy
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = disapproval
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story.var:rival ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_402 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_402 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_goal.0402.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_goal_allies_modifier years = 15 }
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0402.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_goal.0402.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0402.b_win
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 15 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = butcher value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_goal.0402.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0402.b_lose
+					left_icon = root
+					custom_tooltip = oumma_goal_work_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = -5 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0402.c
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = butcher value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_goal.0403 = {
+	type = character_event
+	title = oumma_goal.0403.t
+	desc = oumma_goal.0403.desc
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = schadenfreude
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story.var:rival ?= { is_alive = yes }
+		scope:story = { has_variable = butcher }
+
+		scope:story = { NOT = { has_variable = seen_403 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_403 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_goal.0403.a
+		if = {
+			limit = {
+				can_add_hook = {
+					target = scope:rival
+					type = threat_hook
+				}
+			}
+			add_hook = {
+				type = threat_hook
+				target = scope:rival
+			}
+		}
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_goal.0403.b
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		scope:rival = {
+			add_prestige = medium_prestige_loss
+			add_opinion = { target = root modifier = hate_opinion opinion = -40 }
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_goal.0403.c
+		custom_tooltip = oumma_goal_envy_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -20 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		scope:rival = { add_opinion = { target = root modifier = respect_opinion opinion = 25 } }
+		hidden_effect = { scope:story = { set_variable = { name = foal value = yes } } }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_goal.0404 = {
+	type = character_event
+	title = oumma_goal.0404.t
+	desc = oumma_goal.0404.desc
+	theme = friendly
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:rival
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story.var:rival ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_404 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_404 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_goal.0404.a
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -20 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		scope:rival = { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+		hidden_effect = { scope:story = { set_variable = { name = foal value = yes } } }
+		stress_and_fulfillment_impact = {
+			vengeful = medium_stress_impact_gain
+			gregarious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0404.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 5 }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0404.c
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = -15 }
+		capital_county = { change_county_control = 5 }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_goal.0405 = {
+	type = character_event
+	title = oumma_goal.0405.t
+	desc = oumma_goal.0405.desc
+	theme = death
+	override_background = { reference = bp3_riverside }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = anger
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story.var:rival ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_405 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_405 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_goal.0405.a
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 20 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		scope:rival = { add_opinion = { target = root modifier = hate_opinion opinion = -40 } }
+		hidden_effect = { scope:story = { set_variable = { name = blood value = yes } } }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			vengeful = medium_stress_impact_loss
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_vengefulness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_goal.0405.b
+		duel = {
+			skill = diplomacy
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_goal.0405.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0405.b_win
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 15 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					add_gold = medium_gold_value
+					custom_tooltip = oumma_goal_envy_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = envy add = -10 }
+							clamp_variable = { name = envy min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_goal.0405.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0405.b_lose
+					left_icon = root
+					custom_tooltip = oumma_goal_work_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = -5 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0405.c
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 10 }
+		add_stress = medium_stress_gain
+		custom_tooltip = oumma_goal_envy_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0406 = {
+	type = character_event
+	title = oumma_goal.0406.t
+	desc = oumma_goal.0406.desc
+	theme = court
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = schadenfreude
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story.var:rival ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_406 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_406 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_goal.0406.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		scope:rival = { add_prestige = medium_prestige_loss }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0406.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_loss
+			arrogant = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0406.c
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_loss
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_goal.0407 = {
+	type = character_event
+	title = oumma_goal.0407.t
+	desc = oumma_goal.0407.desc
+	theme = friendly
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:rival
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story.var:rival ?= { is_alive = yes }
+		scope:story = { has_variable = foal }
+
+		scope:story = { NOT = { has_variable = seen_407 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_407 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_goal.0407.a
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		scope:rival = { add_opinion = { target = root modifier = trust_opinion opinion = 25 } }
+		hidden_effect = { scope:story = { set_variable = { name = trust value = yes } } }
+		stress_and_fulfillment_impact = {
+			vengeful = minor_stress_impact_gain
+			trusting = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_goal.0407.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			paranoid = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_goal.0481 = {
+	type = character_event
+	title = oumma_goal.0481.t
+	desc = oumma_goal.0481.desc
+	theme = martial
+	override_background = { reference = bp1_relaxing_room_mena }
+	left_portrait = {
+		character = root
+		animation = chess_cocky
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = storyteller
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0481.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_goal_allies_modifier years = 20 }
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0481.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0482 = {
+	type = character_event
+	title = oumma_goal.0482.t
+	desc = oumma_goal.0482.desc
+	theme = diplomacy
+	override_background = { reference = bath_house }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:rival
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:rival ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_goal.0482.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -20 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = trust value = yes } } }
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0482.b
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 20 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		scope:rival = { add_opinion = { target = root modifier = scared_opinion opinion = -20 } }
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_goal.0483 = {
+	type = character_event
+	title = oumma_goal.0483.t
+	desc = oumma_goal.0483.desc
+	theme = family
+	override_background = { reference = bp1_relaxing_room_mena }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story.var:rival ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_goal.0483.a
+		trigger = {
+			custom_tooltip = {
+				text = oumma_goal_past_choice_tt
+				scope:story = { has_variable = trust }
+			}
+		}
+		scope:rival = {
+			add_opinion = { target = root modifier = trust_opinion opinion = 50 }
+		}
+		if = {
+			limit = { NOT = { is_allied_to = scope:rival } }
+			create_alliance = {
+				target = scope:rival
+				allied_through_owner = root
+				allied_through_target = scope:rival
+			}
+		}
+		add_character_modifier = { modifier = oumma_goal_town_modifier years = 40 }
+		capital_county = { add_popular_opinion = 20 }
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			forgiving = major_stress_impact_loss
+			vengeful = major_stress_impact_gain
+		}
+		oumma_goal_end_effect = { HOW = peace }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0483.b
+		trigger = {
+			oumma_goal_has_liege_trigger = yes
+			liege ?= {
+				opinion = {
+					target = root
+					value >= 20
+				}
+			}
+		}
+		duel = {
+			skill = diplomacy
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_goal.0483.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0483.b_win
+					left_icon = root
+					add_gold = major_gold_value
+					add_character_modifier = { modifier = oumma_goal_town_modifier years = 30 }
+				}
+			}
+			50 = {
+				desc = oumma_goal.0483.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0483.b_lose
+					left_icon = root
+					add_prestige = medium_prestige_loss
+					remove_short_term_gold = medium_gold_value
+				}
+			}
+		}
+		oumma_goal_end_effect = { HOW = judgment }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_goal.0483.c
+		trigger = {
+			is_at_war = no
+			NOT = { is_allied_to = scope:rival }
+			NOT = { has_truce = scope:rival }
+			NOT = { target_is_liege_or_above = scope:rival }
+		}
+		oumma_goal_house_war_effect = yes
+		stress_and_fulfillment_impact = {
+			vengeful = major_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_goal.0483.d
+		add_stress = medium_stress_loss
+		add_prestige = minor_prestige_loss
+		oumma_goal_end_effect = { HOW = dropped }
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_goal.0490 = {
+	type = character_event
+	title = oumma_goal.0490.t
+	desc = oumma_goal.0490.desc
+	theme = war
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_goal.0490.a
+		add_character_modifier = { modifier = oumma_goal_town_modifier years = 40 }
+		add_piety = medium_piety_gain
+		oumma_goal_end_effect = { HOW = won }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0490.b
+		add_character_modifier = { modifier = oumma_goal_town_modifier years = 40 }
+		dynasty ?= { add_dynasty_prestige = medium_dynasty_prestige_gain }
+		stress_and_fulfillment_impact = {
+			vengeful = medium_stress_impact_loss
+		}
+		oumma_goal_end_effect = { HOW = won }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0491 = {
+	type = character_event
+	title = oumma_goal.0491.t
+	desc = oumma_goal.0491.desc
+	theme = war
+	override_background = { reference = alley_day }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		is_alive = yes
+	}
+	option = {
+		name = oumma_goal.0491.a
+		add_prestige = medium_prestige_loss
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0491.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_piety = medium_piety_gain
+		capital_county = { add_popular_opinion = 10 }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_goal.0500 = {
+	type = character_event
+	title = oumma_goal.0500.t
+	desc = oumma_goal.0500.desc
+	theme = travel
+	override_background = { reference = ep2_travel_nomad_settlement_desert }
+	left_portrait = {
+		character = root
+		animation = drink
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_500 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_500 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0500.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = tribe_friend value = yes } } }
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0500.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_goal.0500.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0500.b_win
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 15 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = tribe_friend value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_goal.0500.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0500.b_lose
+					left_icon = root
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0500.c
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_county_control = -10 }
+		hidden_effect = { scope:story = { set_variable = { name = tribe_foe value = yes } } }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_goal.0501 = {
+	type = character_event
+	title = oumma_goal.0501.t
+	desc = oumma_goal.0501.desc
+	theme = martial
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story = { has_variable = tribe_friend }
+
+		scope:story = { NOT = { has_variable = seen_501 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_501 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0501.a
+		duel = {
+			skill = martial
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_goal.0501.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0501.a_win
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 25 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+					capital_county = { change_county_control = 10 }
+				}
+			}
+			50 = {
+				desc = oumma_goal.0501.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_goal.0501.a_lose
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 10 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					increase_wounds_effect = { REASON = fight }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = medium_stress_impact_gain
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0501.b
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0501.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		remove_short_term_gold = minor_gold_value
+		hidden_effect = { scope:story = { set_variable = { name = tribe_blood value = yes } } }
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+}
+
+oumma_goal.0502 = {
+	type = character_event
+	title = oumma_goal.0502.t
+	desc = oumma_goal.0502.desc
+	theme = travel
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story = { has_variable = tribe_foe }
+
+		scope:story = { NOT = { has_variable = seen_502 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_502 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0502.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_loss
+		hidden_effect = { scope:story = { set_variable = { name = tribe_friend value = yes } } }
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			humble = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0502.b
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_county_control = 10 }
+		add_dread = medium_dread_gain
+		add_gold = minor_gold_value
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_goal.0502.c
+		custom_tooltip = oumma_goal_work_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_goal.0503 = {
+	type = character_event
+	title = oumma_goal.0503.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					current_date >= 952.1.1
+				}
+				desc = oumma_goal.0503.desc_1
+			}
+			desc = oumma_goal.0503.desc
+		}
+	}
+	theme = stewardship
+	override_background = { reference = gdp_mena_merchant_domicile }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_503 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_503 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0503.a
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_gold = medium_gold_value
+		hidden_effect = { scope:story = { set_variable = { name = letter value = yes } } }
+		stress_and_fulfillment_impact = {
+			trusting = minor_stress_impact_loss
+			paranoid = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0503.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = letter_safe value = yes } } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0503.c
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_goal.0504 = {
+	type = character_event
+	title = oumma_goal.0504.t
+	desc = oumma_goal.0504.desc
+	theme = stewardship
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+		scope:story = { has_variable = letter }
+
+		scope:story = { NOT = { has_variable = seen_504 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_504 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0504.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 25 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			greedy = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_goal.0504.b
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0504.c
+		custom_tooltip = oumma_goal_work_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_goal_credit_modifier years = 10 }
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_goal.0505 = {
+	type = character_event
+	title = oumma_goal.0505.t
+	desc = oumma_goal.0505.desc
+	theme = stewardship
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_505 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_505 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0505.a
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = -5 }
+		capital_county = { change_county_control = -5 }
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0505.b
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = -5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_popular_opinion = 5 }
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_goal.0505.c
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0506 = {
+	type = character_event
+	title = oumma_goal.0506.t
+	desc = oumma_goal.0506.desc
+	theme = faith
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_506 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_506 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0506.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 15 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0506.b
+		remove_short_term_gold = minor_gold_value
+		add_piety = medium_piety_gain
+		add_stress = minor_stress_loss
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_goal.0506.c
+		add_piety = minor_piety_loss
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_goal.0507 = {
+	type = character_event
+	title = oumma_goal.0507.t
+	desc = oumma_goal.0507.desc
+	theme = learning
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = disgust
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_507 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_507 value = yes } }
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0507.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 20 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0507.b
+		add_gold = minor_gold_value
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_goal.0507.c
+		random_list = {
+			60 = {
+				desc = oumma_goal.0507.c_1
+				send_interface_toast = {
+					title = oumma_goal.0507.c_1
+					left_icon = root
+					custom_tooltip = oumma_goal_work_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = 15 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					add_gold = medium_gold_value
+				}
+			}
+			40 = {
+				desc = oumma_goal.0507.c_2
+				send_interface_toast = {
+					title = oumma_goal.0507.c_2
+					left_icon = root
+					custom_tooltip = oumma_goal_work_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = work add = -15 }
+							clamp_variable = { name = work min = 0 max = 100 }
+						}
+					}
+					capital_county = { add_popular_opinion = -20 }
+					capital_county = { change_prosperity_progress_with_overflow = -50 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_goal.0581 = {
+	type = character_event
+	title = oumma_goal.0581.t
+	desc = oumma_goal.0581.desc
+	theme = travel
+	override_background = { reference = ep2_travel_settlement_desert }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0581.a
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_progress_with_overflow = 40 }
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_goal.0581.b
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_goal_work_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 5 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_goal_escort_modifier years = 10 }
+		custom_tooltip = oumma_goal_envy_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 10 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_piety = minor_piety_loss
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_goal.0582 = {
+	type = character_event
+	title = oumma_goal.0582.t
+	desc = oumma_goal.0582.desc
+	theme = martial
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0582.a
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_goal_escort_modifier years = 30 }
+		custom_tooltip = oumma_goal_envy_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = 15 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0582.b
+		custom_tooltip = oumma_goal_work_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = work add = 10 }
+				clamp_variable = { name = work min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_goal_envy_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = envy add = -25 }
+				clamp_variable = { name = envy min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		hidden_effect = {
+			scope:story = {
+				change_variable = { name = phase add = 1 }
+				if = {
+					limit = { has_variable = goal_city }
+					set_variable = { name = target_level value = story_owner.capital_county.prosperity_level }
+					change_variable = { name = target_level add = 2 }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+			generous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_goal.0583 = {
+	type = character_event
+	title = oumma_goal.0583.t
+	desc = oumma_goal.0583.desc
+	theme = travel
+	override_background = { reference = gdp_mena_merchant_domicile }
+	left_portrait = {
+		character = root
+		animation = storyteller
+	}
+	right_portrait = {
+		character = scope:helper
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:helper ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:helper ?= { save_scope_as = helper }
+	}
+	option = {
+		name = oumma_goal.0583.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		add_character_modifier = { modifier = oumma_goal_road_modifier years = 60 }
+		capital_county = { change_prosperity_level = 2 }
+		oumma_goal_end_effect = { HOW = road_stone }
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_goal.0583.b
+		remove_short_term_gold = medium_gold_value
+		add_character_modifier = { modifier = oumma_goal_road_modifier years = 40 }
+		add_gold = medium_gold_value
+		dynasty ?= { add_dynasty_prestige = medium_dynasty_prestige_gain }
+		oumma_goal_end_effect = { HOW = road_house }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_goal.0583.c
+		add_character_modifier = { modifier = oumma_goal_road_modifier years = 30 }
+		add_stress = major_stress_loss
+		add_prestige = medium_prestige_gain
+		oumma_goal_end_effect = { HOW = road_sea }
+		ai_chance = {
+			base = 30
+		}
+	}
+}

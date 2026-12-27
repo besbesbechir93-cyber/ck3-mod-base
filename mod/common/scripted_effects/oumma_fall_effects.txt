@@ -1,0 +1,341 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_fall_story.py : ne pas modifier à la main.
+
+# scope = récit. Les visages montrés dans la fenêtre.
+oumma_fall_figures_effect = {
+	clear_variable_list = figures
+	if = {
+		limit = { var:general ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:general }
+	}
+	if = {
+		limit = { var:cousin ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:cousin }
+	}
+	if = {
+		limit = { var:challenger ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:challenger }
+	}
+}
+
+# scope = souverain. Ouvre le récit.
+oumma_fall_start_effect = {
+	save_scope_as = host
+	create_story = {
+		type = oumma_story_fall
+		save_scope_as = story
+	}
+	scope:story ?= {
+		set_variable = { name = seat value = scope:host.primary_title }
+		set_variable = { name = city value = scope:host.capital_county }
+	}
+	create_character = {
+		employer = scope:host
+		gender_female_chance = 0
+		age = 58
+		faith = scope:host.faith
+		rite = scope:host.rite
+		culture = scope:host.culture
+		dynasty = none
+		trait = education_martial_3
+		random_traits = yes
+		save_scope_as = general
+	}
+	scope:story ?= { set_variable = { name = general value = scope:general } }
+	random_close_or_extended_family_member = {
+		limit = {
+			is_alive = yes
+			is_adult = yes
+			is_imprisoned = no
+			house ?= scope:host.house
+			this != scope:host.primary_heir
+		}
+		scope:story = { set_variable = { name = cousin value = prev } }
+	}
+	# 867 : Muhammad ibn Tahir à Nichapour, Yaqub ibn al-Layth déjà en marche.
+	if = {
+		limit = {
+			this = character:163100
+			character:163101 ?= { is_alive = yes }
+			is_at_war_with = character:163101
+		}
+		scope:story = {
+			set_variable = { name = tahirid value = yes }
+			set_variable = { name = phase value = 3 }
+			set_variable = { name = war_started value = yes }
+			set_variable = { name = challenger value = character:163101 }
+			set_variable = { name = city value = title:c_nishapur }
+		}
+	}
+	scope:story ?= { oumma_fall_figures_effect = yes }
+	set_global_variable = { name = oumma_fall_recent value = yes years = 25 }
+	trigger_event = { id = oumma_fall.0001 days = 6 }
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.13.0|event=fall_start|who=[THIS.Char.GetLogName]"
+		oumma_log_date_effect = yes
+	}
+}
+
+# scope = récit. Qui viendra ? Le voisin le plus proche en force, sinon un grand vassal.
+oumma_fall_find_challenger_effect = {
+	story_owner = {
+		save_scope_as = host
+		random_neighboring_top_liege_realm_owner = {
+			limit = {
+				is_ai = yes
+				oumma_fall_challenger_trigger = yes
+				max_military_strength >= scope:host.oumma_fall_half_strength
+			}
+			weight = {
+				base = 1
+				modifier = { add = 5 has_trait = ambitious }
+				modifier = { add = 5 is_at_war = no }
+			}
+			save_scope_as = challenger
+		}
+		if = {
+			limit = { NOT = { exists = scope:challenger } }
+			ordered_vassal = {
+				limit = {
+					is_ai = yes
+					highest_held_title_tier >= tier_county
+					oumma_fall_challenger_trigger = yes
+				}
+				order_by = max_military_strength
+				save_scope_as = challenger
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:challenger }
+		set_variable = { name = challenger value = scope:challenger }
+	}
+	oumma_fall_figures_effect = yes
+	# Un joueur vassal reçoit la visite de ceux qui cherchent un maître.
+	story_owner = {
+		every_vassal = {
+			limit = {
+				is_ai = no
+				oumma_is_muslim_trigger = yes
+				is_adult = yes
+			}
+			trigger_event = { id = oumma_fall.0700 days = 20 }
+		}
+	}
+}
+
+# scope = souverain menacé. La guerre, ou la fin de la menace.
+oumma_fall_challenge_effect = {
+	save_scope_as = host
+	random_owned_story = {
+		limit = { story_type = oumma_story_fall }
+		save_scope_as = story
+	}
+	if = {
+		limit = {
+			is_independent_ruler = yes
+			scope:story.var:challenger ?= {
+				is_alive = yes
+				is_landed = yes
+				is_at_war = no
+				is_imprisoned = no
+				oumma_fall_challenger_trigger = yes
+			}
+			has_title = scope:story.var:seat
+		}
+		scope:story = {
+			var:challenger = { save_scope_as = challenger }
+			var:seat = { save_scope_as = seat }
+			set_variable = { name = war_started value = yes }
+		}
+		scope:challenger = {
+			if = {
+				limit = { is_independent_ruler = no }
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = change
+					add_claim_on_loss = no
+				}
+				becomes_independent = { change = scope:change }
+				resolve_title_and_vassal_change = scope:change
+			}
+			add_pressed_claim = scope:seat
+			start_war = {
+				cb = claim_cb
+				target = scope:host
+				claimant = scope:challenger
+				target_title = scope:seat
+			}
+			spawn_army = {
+				name = oumma_fall_army
+				levies = oumma_fall_army_levies
+				men_at_arms = { type = light_horsemen stacks = 4 }
+				location = scope:challenger.capital_province
+				uses_supply = no
+				inheritable = yes
+			}
+		}
+		trigger_event = { id = oumma_fall.0310 days = 2 }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.13.0|event=fall_war|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+	else = {
+		# Personne n'est venu : la maison est jugée sur ce qu'elle a gardé.
+		oumma_fall_judge_effect = yes
+	}
+}
+
+# scope = souverain qui tient encore son siège. Renouveau ou sursis.
+oumma_fall_judge_effect = {
+	if = {
+		limit = { NOT = { exists = scope:story } }
+		random_owned_story = {
+			limit = { story_type = oumma_story_fall }
+			save_scope_as = story
+		}
+	}
+	scope:story = { set_variable = { name = phase value = 4 } }
+	if = {
+		limit = { scope:story.oumma_fall_total >= 100 }
+		trigger_event = { id = oumma_fall.0400 days = 5 }
+	}
+	else = { trigger_event = { id = oumma_fall.0410 days = 5 } }
+}
+
+# scope = récit, chaque mois.
+oumma_fall_upkeep_effect = {
+	save_scope_as = story
+	if = {
+		limit = {
+			story_owner = {
+				OR = {
+					oumma_is_muslim_trigger = no
+					AND = {
+						is_landed = no
+						is_landless_adventurer = no
+					}
+				}
+			}
+		}
+		end_story = yes
+	}
+	# La maison a perdu son titre ou sa ville.
+	else_if = {
+		limit = {
+			var:phase < 5
+			OR = {
+				# Un souverain passé à un titre plus grand n'est pas tombé.
+				story_owner = {
+					NOT = { has_title = scope:story.var:seat }
+					highest_held_title_tier < scope:story.var:seat.tier
+				}
+				AND = {
+					has_variable = war_started
+					OR = {
+						NOT = { story_owner = { has_title = scope:story.var:seat } }
+						NOT = { var:city.holder = { target_is_same_character_or_above = scope:story.story_owner } }
+					}
+				}
+			}
+		}
+		set_variable = { name = phase value = 5 }
+		set_variable = { name = beats value = 0 }
+		oumma_fall_figures_effect = yes
+		var:seat.holder ?= { save_scope_as = victor }
+		story_owner = {
+			save_scope_as = fallen
+			add_character_modifier = { modifier = oumma_fall_exile_modifier years = 25 }
+			trigger_event = { id = oumma_fall.0500 days = 4 }
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.13.0|event=fall_end|how=fallen|who=[THIS.Char.GetLogName]"
+				oumma_log_date_effect = yes
+			}
+		}
+		if = {
+			limit = {
+				has_variable = tahirid
+				character:163101 ?= { is_alive = yes }
+				title:c_nishapur.holder ?= { target_is_same_character_or_above = character:163101 }
+			}
+			character:163101 = { trigger_event = { id = oumma_fall.0610 days = 15 } }
+		}
+		else_if = {
+			limit = {
+				exists = scope:victor
+				scope:victor != story_owner
+			}
+			scope:victor = { trigger_event = { id = oumma_fall.0600 days = 15 } }
+		}
+	}
+	# L'exil est fini : la maison a repris son siège.
+	else_if = {
+		limit = {
+			var:phase = 5
+			has_variable = returning
+			story_owner = { has_title = scope:story.var:seat }
+		}
+		remove_variable = returning
+		story_owner = { trigger_event = oumma_fall.0595 }
+	}
+	# La guerre est finie et le siège tient.
+	else_if = {
+		limit = {
+			var:phase = 3
+			has_variable = war_started
+			story_owner = { is_at_war = no }
+		}
+		remove_variable = war_started
+		if = {
+			limit = { has_variable = tahirid }
+			remove_variable = tahirid
+			set_variable = { name = phase value = 1 }
+			set_variable = { name = beats value = 0 }
+			story_owner = { trigger_event = oumma_fall.0390 }
+		}
+		else = { story_owner = { oumma_fall_judge_effect = yes } }
+	}
+}
+
+# scope = maison en exil. Revenir, avec la guerre de revendication du jeu.
+oumma_fall_return_effect = {
+	custom_tooltip = oumma_fall_return_tt
+	hidden_effect = {
+		save_scope_as = host
+		scope:story.var:seat = { save_scope_as = seat }
+		scope:seat.holder.top_liege = { save_scope_as = victor }
+		scope:story = { set_variable = { name = returning value = yes } }
+		add_pressed_claim = scope:seat
+		start_war = {
+			cb = claim_cb
+			target = scope:victor
+			claimant = scope:host
+			target_title = scope:seat
+		}
+		spawn_army = {
+			name = oumma_fall_return_army
+			levies = oumma_fall_return_levies
+			men_at_arms = { type = light_horsemen stacks = 3 }
+			location = scope:host.location
+			uses_supply = no
+			inheritable = yes
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.13.0|event=fall_return|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+oumma_fall_end_effect = {
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.13.0|event=fall_end|how= $HOW$ |who=[THIS.Char.GetLogName]"
+		oumma_log_date_effect = yes
+	}
+	hidden_effect = { scope:story ?= { end_story = yes } }
+}

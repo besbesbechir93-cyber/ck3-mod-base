@@ -188,3 +188,23 @@ Nouvelle partie. Rien n'a été vu en jeu.
 | Takin | Il a onze ans, revient chaque année, choisit son maître à seize ans |
 | Calife en cage : faire sortir une lettre | L'armée du vassal arrive ; il devient grand émir |
 | Vue d'ensemble sur 100 ans, sans joueur | Le Mahdi gagne encore dans une partie sur deux environ ; Bagdad fonde encore le Dar vers 883-890 |
+
+## 12. Comtes et ducs, chute d'une maison (E-130)
+
+Nouvelle partie en 867.
+
+| Essai | Attendu |
+| --- | --- |
+| Chargement | Aucune ligne `oumma_goal`, `oumma_life` ou `oumma_fall` dans error.log |
+| Comte musulman vassal, décision de choix d'un dessein | Cinq buts en liste, comme les décisions du jeu ; un but impossible dit pourquoi |
+| Chaque but, étapes à 35, 70 et 100 | La décision demande un état réel, puis fait avancer ; une fin différente selon les choix |
+| Méfiance à 70 | Le suzerain ou les voisins réagissent |
+| Mourir en cours de dessein | L'héritier le reprend, jauges gardées |
+| Maison d'en face, choisir la guerre | Guerre dans le même royaume, paix propre |
+| Émir libre | Indépendant hors du Dar ; option absente dans le Dar |
+| Dix ans de comte sans dessein | Des évènements de province, puis leurs suites |
+| Tahirides en 867 | Texte propre, Yaqub nommé, dîner la veille, verdict ou exil |
+| Exil, puis 50 d'esprit de corps | Le retour est possible, « La clef ouvre toujours » |
+| Vassal d'une maison qui tombe | Quatre visiteurs ; prévenir, attendre ou prendre la tête |
+| Yaqub joué, Nichapour prise | Scène de l'épée |
+| Vue d'ensemble 100 ans | Quelques chutes, pas une avalanche ; vitesse du jeu inchangée |

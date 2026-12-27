@@ -1,0 +1,359 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_lords_goals.py : ne pas modifier à la main.
+
+# scope = récit. Les visages montrés dans la fenêtre.
+oumma_goal_figures_effect = {
+	clear_variable_list = figures
+	if = {
+		limit = { var:helper ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:helper }
+	}
+	if = {
+		limit = { var:rival ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:rival }
+	}
+}
+
+# scope = seigneur. GOAL, puis AGE, FEMALE et EDUCATION du compagnon.
+oumma_goal_start_effect = {
+	save_scope_as = lord
+	hidden_effect = {
+		create_story = {
+			type = oumma_story_goal
+			save_scope_as = story
+		}
+		scope:story ?= {
+			set_variable = { name = goal_$GOAL$ value = yes }
+			set_variable = { name = target_level value = scope:lord.capital_county.prosperity_level }
+			change_variable = { name = target_level add = 1 }
+		}
+		if = {
+			limit = { scope:story ?= { has_variable = goal_house } }
+			oumma_goal_pick_stake_effect = yes
+		}
+		create_character = {
+			employer = scope:lord
+			gender_female_chance = $FEMALE$
+			age = $AGE$
+			faith = scope:lord.faith
+			rite = scope:lord.rite
+			culture = scope:lord.capital_county.culture
+			dynasty = none
+			trait = $EDUCATION$
+			random_traits = yes
+			save_scope_as = helper
+		}
+		scope:story ?= {
+			set_variable = { name = helper value = scope:helper }
+			oumma_goal_figures_effect = yes
+		}
+		oumma_goal_open_effect = yes
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.13.0|event=goal_start|goal= $GOAL$ |who=[THIS.Char.GetLogName]"
+		oumma_log_date_effect = yes
+	}
+}
+
+# scope = seigneur. La scène d'ouverture de chaque dessein.
+oumma_goal_open_effect = {
+	if = {
+		limit = { scope:story = { has_variable = goal_governor } }
+		trigger_event = { id = oumma_goal.0010 days = 3 }
+	}
+	if = {
+		limit = { scope:story = { has_variable = goal_city } }
+		trigger_event = { id = oumma_goal.0020 days = 3 }
+	}
+	if = {
+		limit = { scope:story = { has_variable = goal_justice } }
+		trigger_event = { id = oumma_goal.0030 days = 3 }
+	}
+	if = {
+		limit = { scope:story = { has_variable = goal_house } }
+		trigger_event = { id = oumma_goal.0040 days = 3 }
+	}
+	if = {
+		limit = { scope:story = { has_variable = goal_road } }
+		trigger_event = { id = oumma_goal.0050 days = 3 }
+	}
+}
+
+# scope = seigneur, sur la décision : lit l'option choisie dans la liste.
+oumma_goal_choose_effect = {
+	if = {
+		limit = { scope:oumma_goal_governor = yes }
+		custom_tooltip = oumma_goal_start_governor_tt
+		oumma_goal_start_effect = { GOAL = governor AGE = 41 FEMALE = 0 EDUCATION = education_stewardship_3 }
+	}
+	else_if = {
+		limit = { scope:oumma_goal_city = yes }
+		custom_tooltip = oumma_goal_start_city_tt
+		oumma_goal_start_effect = { GOAL = city AGE = 38 FEMALE = 0 EDUCATION = education_learning_3 }
+	}
+	else_if = {
+		limit = { scope:oumma_goal_justice = yes }
+		custom_tooltip = oumma_goal_start_justice_tt
+		oumma_goal_start_effect = { GOAL = justice AGE = 57 FEMALE = 0 EDUCATION = education_learning_4 }
+	}
+	else_if = {
+		limit = { scope:oumma_goal_house = yes }
+		custom_tooltip = oumma_goal_start_house_tt
+		oumma_goal_start_effect = { GOAL = house AGE = 63 FEMALE = 100 EDUCATION = education_intrigue_2 }
+	}
+	else_if = {
+		limit = { scope:oumma_goal_road = yes }
+		custom_tooltip = oumma_goal_start_road_tt
+		oumma_goal_start_effect = { GOAL = road AGE = 45 FEMALE = 0 EDUCATION = education_stewardship_4 }
+	}
+}
+
+# scope = vassal choisi par le tirage annuel.
+oumma_goal_ai_start_effect = {
+	random_list = {
+		30 = {
+			modifier = { factor = 3 has_trait = generous }
+			oumma_goal_start_effect = { GOAL = city AGE = 38 FEMALE = 0 EDUCATION = education_learning_3 }
+		}
+		25 = {
+			modifier = { factor = 3 has_trait = just }
+			oumma_goal_start_effect = { GOAL = justice AGE = 57 FEMALE = 0 EDUCATION = education_learning_4 }
+		}
+		20 = {
+			modifier = { factor = 3 has_trait = greedy }
+			oumma_goal_start_effect = { GOAL = road AGE = 45 FEMALE = 0 EDUCATION = education_stewardship_4 }
+		}
+		25 = {
+			trigger = { oumma_goal_has_liege_trigger = yes }
+			modifier = { factor = 3 has_trait = ambitious }
+			oumma_goal_start_effect = { GOAL = governor AGE = 41 FEMALE = 0 EDUCATION = education_stewardship_3 }
+		}
+		20 = {
+			trigger = { oumma_goal_has_rival_trigger = yes }
+			modifier = { factor = 3 has_trait = vengeful }
+			oumma_goal_start_effect = { GOAL = house AGE = 63 FEMALE = 100 EDUCATION = education_intrigue_2 }
+		}
+	}
+}
+
+# scope = seigneur. La ville d'en face : un comté voisin tenu par une autre maison musulmane.
+oumma_goal_pick_stake_effect = {
+	save_scope_as = lord
+	capital_county = {
+		random_neighboring_county = {
+			limit = { holder = { oumma_goal_rival_trigger = yes } }
+			weight = {
+				base = 1
+				modifier = { add = 20 holder.top_liege = scope:lord.top_liege }
+			}
+			scope:story = { set_variable = { name = stake value = prev } }
+			holder = { save_scope_as = rival }
+		}
+	}
+	scope:story = { set_variable = { name = rival value = scope:rival } }
+}
+
+# scope = seigneur. L'étape suivante du dessein « governor ».
+oumma_goal_governor_step_effect = {
+	if = {
+		limit = { scope:story.var:phase = 1 }
+		trigger_event = oumma_goal.0181
+	}
+	else_if = {
+		limit = { scope:story.var:phase = 2 }
+		trigger_event = oumma_goal.0182
+	}
+	else = { trigger_event = oumma_goal.0183 }
+}
+
+# scope = seigneur. L'étape suivante du dessein « city ».
+oumma_goal_city_step_effect = {
+	if = {
+		limit = { scope:story.var:phase = 1 }
+		trigger_event = oumma_goal.0281
+	}
+	else_if = {
+		limit = { scope:story.var:phase = 2 }
+		trigger_event = oumma_goal.0282
+	}
+	else = { trigger_event = oumma_goal.0283 }
+}
+
+# scope = seigneur. L'étape suivante du dessein « justice ».
+oumma_goal_justice_step_effect = {
+	if = {
+		limit = { scope:story.var:phase = 1 }
+		trigger_event = oumma_goal.0381
+	}
+	else_if = {
+		limit = { scope:story.var:phase = 2 }
+		trigger_event = oumma_goal.0382
+	}
+	else = { trigger_event = oumma_goal.0383 }
+}
+
+# scope = seigneur. L'étape suivante du dessein « house ».
+oumma_goal_house_step_effect = {
+	if = {
+		limit = { scope:story.var:phase = 1 }
+		trigger_event = oumma_goal.0481
+	}
+	else_if = {
+		limit = { scope:story.var:phase = 2 }
+		trigger_event = oumma_goal.0482
+	}
+	else = { trigger_event = oumma_goal.0483 }
+}
+
+# scope = seigneur. L'étape suivante du dessein « road ».
+oumma_goal_road_step_effect = {
+	if = {
+		limit = { scope:story.var:phase = 1 }
+		trigger_event = oumma_goal.0581
+	}
+	else_if = {
+		limit = { scope:story.var:phase = 2 }
+		trigger_event = oumma_goal.0582
+	}
+	else = { trigger_event = oumma_goal.0583 }
+}
+
+# scope = récit, chaque mois.
+oumma_goal_upkeep_effect = {
+	save_scope_as = story
+	change_variable = { name = envy add = -0.4 }
+	clamp_variable = { name = envy min = 0 max = 100 }
+	if = {
+		limit = {
+			story_owner = {
+				OR = {
+					is_landed = no
+					oumma_is_muslim_trigger = no
+				}
+			}
+		}
+		end_story = yes
+	}
+	# Un gouverneur devenu souverain n'a plus de gouvernorat à rendre héréditaire.
+	else_if = {
+		limit = {
+			has_variable = goal_governor
+			story_owner = { is_independent_ruler = yes }
+		}
+		var:helper ?= { save_scope_as = helper }
+		story_owner = { trigger_event = oumma_goal.0190 }
+		end_story = yes
+	}
+	else_if = {
+		limit = {
+			has_variable = goal_house
+			NOT = { has_variable = stake_won }
+		}
+		if = {
+			limit = { var:stake.holder = { target_is_same_character_or_above = scope:story.story_owner } }
+			set_variable = { name = stake_won value = yes }
+			story_owner = { trigger_event = oumma_goal.0490 }
+		}
+		# Le seigneur d'en face change : la querelle, non.
+		else_if = {
+			limit = { NOT = { var:rival ?= var:stake.holder } }
+			set_variable = { name = rival value = var:stake.holder }
+		}
+	}
+	# Un compagnon mort est remplacé par l'un de ses élèves, au bout d'un temps de deuil.
+	if = {
+		limit = {
+			NOT = { var:helper ?= { is_alive = yes } }
+			NOT = { has_variable = mourning }
+			story_owner = { is_alive = yes }
+		}
+		set_variable = { name = mourning value = yes years = 1 }
+		story_owner = {
+			save_scope_as = lord
+			create_character = {
+				employer = scope:lord
+				gender_female_chance = 0
+				age = 30
+				faith = scope:lord.faith
+				rite = scope:lord.rite
+				culture = scope:lord.capital_county.culture
+				dynasty = none
+				trait = education_stewardship_2
+				random_traits = yes
+				save_scope_as = helper
+			}
+			trigger_event = { id = oumma_goal.0071 days = 10 }
+		}
+		set_variable = { name = helper value = scope:helper }
+	}
+	oumma_goal_figures_effect = yes
+}
+
+# scope = seigneur. Marcher contre la maison d'en face avec la guerre de revendication du jeu.
+oumma_goal_house_war_effect = {
+	custom_tooltip = oumma_goal_house_war_tt
+	hidden_effect = {
+		save_scope_as = lord
+		scope:story = {
+			var:stake = { save_scope_as = stake }
+			var:rival = { save_scope_as = rival }
+			set_variable = { name = phase value = 4 }
+		}
+		add_pressed_claim = scope:stake
+		start_war = {
+			cb = claim_cb
+			target = scope:rival
+			claimant = scope:lord
+			target_title = scope:stake
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.13.0|event=goal_house_war|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# scope = récit. La guerre des deux maisons est finie sans que la ville change de main.
+oumma_goal_war_watch_effect = {
+	save_scope_as = story
+	if = {
+		limit = {
+			NOT = { has_variable = stake_won }
+			story_owner = { is_at_war = no }
+		}
+		story_owner = { trigger_event = oumma_goal.0491 }
+		end_story = yes
+	}
+}
+
+# scope = seigneur. Le suzerain reconnaît la terre comme un émirat : départ sans guerre, effet du jeu.
+oumma_goal_free_emir_effect = {
+	custom_tooltip = oumma_goal_free_emir_tt
+	hidden_effect = {
+		save_scope_as = lord
+		liege = { save_scope_as = former_liege }
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		becomes_independent = { change = scope:change }
+		resolve_title_and_vassal_change = scope:change
+		add_truce_both_ways = {
+			character = scope:former_liege
+			years = 10
+			name = oumma_goal_free_emir_truce
+		}
+	}
+}
+
+# scope = seigneur. Fin du récit. $HOW$ : une clé pour le journal.
+oumma_goal_end_effect = {
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.13.0|event=goal_end|how= $HOW$ |who=[THIS.Char.GetLogName]"
+		oumma_log_date_effect = yes
+	}
+	hidden_effect = { scope:story ?= { end_story = yes } }
+}

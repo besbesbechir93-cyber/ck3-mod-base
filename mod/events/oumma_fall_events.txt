@@ -1,0 +1,3051 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_fall_story.py : ne pas modifier à la main.
+namespace = oumma_fall
+
+oumma_fall.0001 = {
+	type = character_event
+	title = oumma_fall.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:story = { has_variable = tahirid }
+				}
+				desc = oumma_fall.0001.desc_1
+			}
+			desc = oumma_fall.0001.desc
+		}
+	}
+	theme = family
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:general
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0001.a
+		custom_tooltip = oumma_fall_bond_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0001.b
+		custom_tooltip = oumma_fall_grip_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		remove_short_term_gold = minor_gold_value
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0001.c
+		custom_tooltip = oumma_fall_bond_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -5 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_fall.0090 = {
+	type = character_event
+	title = oumma_fall.0090.t
+	desc = oumma_fall.0090.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_fall.0090.a
+		custom_tooltip = oumma_fall_bond_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0090.b
+		custom_tooltip = oumma_fall_grip_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			paranoid = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_fall.0100 = {
+	type = character_event
+	title = oumma_fall.0100.t
+	desc = oumma_fall.0100.desc
+	theme = court
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_100 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_100 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0100.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		add_stress = major_stress_loss
+		add_prestige = medium_prestige_gain
+		custom_tooltip = oumma_fall_grip_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = mud value = yes } } }
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_fall.0100.b
+		custom_tooltip = oumma_fall_bond_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_loss
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0100.c
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_fall_grip_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_fall.0101 = {
+	type = character_event
+	title = oumma_fall.0101.t
+	desc = oumma_fall.0101.desc
+	theme = martial
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:general
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_101 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_101 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0101.a
+		custom_tooltip = oumma_fall_bond_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 20 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_fall.0101.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_fall_bond_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 20 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = freedmen value = yes } } }
+		custom_tooltip = oumma_fall_grip_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_fall.0101.c
+		custom_tooltip = oumma_fall_bond_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			callous = minor_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_fall.0102 = {
+	type = character_event
+	title = oumma_fall.0102.t
+	desc = oumma_fall.0102.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_102 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_102 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0102.a
+		custom_tooltip = oumma_fall_grip_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 20 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+			lazy = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0102.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_fall_grip_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_bond_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 5 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_fall.0102.c
+		custom_tooltip = oumma_fall_grip_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -15 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			lazy = minor_stress_impact_loss
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_fall.0103 = {
+	type = character_event
+	title = oumma_fall.0103.t
+	desc = oumma_fall.0103.desc
+	theme = family
+	override_background = { reference = armory }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:general
+		animation = drink
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_103 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_103 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0103.a
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		create_artifact = {
+			name = oumma_fall_cup
+			description = oumma_fall_cup_desc
+			type = goblet
+			visuals = goblet
+			modifier = oumma_fall_cup_modifier
+			wealth = 30
+			quality = 30
+			decaying = no
+			generate_history = no
+			save_scope_as = newly_created_artifact
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_fall.0103.b
+		custom_tooltip = oumma_fall_bond_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		scope:general ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 50 } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0103.c
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_fall_bond_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_fall.0104 = {
+	type = character_event
+	title = oumma_fall.0104.t
+	desc = oumma_fall.0104.desc
+	theme = court
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	right_portrait = {
+		character = scope:general
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+		current_date >= 940.1.1
+		scope:story = { NOT = { has_variable = seen_104 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_104 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0104.a
+		custom_tooltip = oumma_fall_bond_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 20 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_grip_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			impatient = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_fall.0104.b
+		custom_tooltip = oumma_fall_bond_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = {
+			gluttonous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_fall.0104.c
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_fall_bond_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_grip_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+}
+
+oumma_fall.0105 = {
+	type = character_event
+	title = oumma_fall.0105.t
+	desc = oumma_fall.0105.desc
+	theme = family
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:cousin
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+		scope:story.var:cousin ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_105 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_105 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0105.a
+		custom_tooltip = oumma_fall_grip_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 20 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		scope:cousin ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		hidden_effect = { scope:story = { set_variable = { name = cousin_trusted value = yes } } }
+		stress_and_fulfillment_impact = {
+			paranoid = major_stress_impact_gain
+			trusting = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0105.b
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_fall_grip_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_bond_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 5 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		scope:cousin ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -20 } }
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_fall.0105.c
+		custom_tooltip = oumma_fall_bond_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = cousin_watched value = yes } } }
+		add_dread = minor_dread_gain
+		stress_and_fulfillment_impact = {
+			paranoid = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_fall.0106 = {
+	type = character_event
+	title = oumma_fall.0106.t
+	desc = oumma_fall.0106.desc
+	theme = friendly
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_106 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_106 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0106.a
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		hidden_effect = { scope:story = { set_variable = { name = rope value = yes } } }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_fall.0106.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_fall_bond_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_grip_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = tribe value = yes } } }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_fall.0106.c
+		custom_tooltip = oumma_fall_bond_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -5 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_fall.0200 = {
+	type = character_event
+	title = oumma_fall.0200.t
+	desc = oumma_fall.0200.desc
+	theme = realm
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:general
+		animation = disapproval
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0200.a
+		custom_tooltip = oumma_fall_grip_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0200.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_fall_grip_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_bond_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 5 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_fall.0200.c
+		custom_tooltip = oumma_fall_grip_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_fall.0210 = {
+	type = character_event
+	title = oumma_fall.0210.t
+	desc = oumma_fall.0210.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_210 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_210 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0210.a
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_fall.0210.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_fall.0210.a_win
+					left_icon = root
+					custom_tooltip = oumma_fall_grip_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = grip add = 20 }
+							clamp_variable = { name = grip min = 0 max = 100 }
+						}
+					}
+					add_gold = medium_gold_value
+				}
+			}
+			50 = {
+				desc = oumma_fall.0210.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_fall.0210.a_lose
+					left_icon = root
+					custom_tooltip = oumma_fall_grip_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = grip add = -10 }
+							clamp_variable = { name = grip min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0210.b
+		add_gold = minor_gold_value
+		custom_tooltip = oumma_fall_grip_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0210.c
+		custom_tooltip = oumma_fall_grip_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_fall.0211 = {
+	type = character_event
+	title = oumma_fall.0211.t
+	desc = oumma_fall.0211.desc
+	theme = martial
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:general
+		animation = disapproval
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_211 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_211 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0211.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_fall_grip_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 25 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_bond_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = mamluks value = yes } } }
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_fall.0211.b
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		custom_tooltip = oumma_fall_grip_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0211.c
+		custom_tooltip = oumma_fall_grip_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_fall.0212 = {
+	type = character_event
+	title = oumma_fall.0212.t
+	desc = oumma_fall.0212.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:general
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_212 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_212 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0212.a
+		custom_tooltip = oumma_fall_grip_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 15 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_bond_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 5 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0212.b
+		add_gold = major_gold_value
+		custom_tooltip = oumma_fall_grip_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -20 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = bad_coin value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			greedy = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_fall.0212.c
+		custom_tooltip = oumma_fall_grip_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_fall.0213 = {
+	type = character_event
+	title = oumma_fall.0213.t
+	desc = oumma_fall.0213.desc
+	theme = stewardship
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+		scope:story = { has_variable = bad_coin }
+
+		scope:story = { NOT = { has_variable = seen_213 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_213 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0213.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_fall_grip_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 20 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0213.b
+		add_stress = medium_stress_gain
+		custom_tooltip = oumma_fall_grip_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_bond_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 5 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0213.c
+		custom_tooltip = oumma_fall_grip_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -15 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_tyranny = minor_tyranny_gain
+		add_dread = medium_dread_gain
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_fall.0214 = {
+	type = character_event
+	title = oumma_fall.0214.t
+	desc = oumma_fall.0214.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:general
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_214 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_214 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0214.a
+		custom_tooltip = oumma_fall_grip_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 20 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_bond_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -20 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_loss
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_fall.0214.b
+		duel = {
+			skill = diplomacy
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_fall.0214.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_fall.0214.b_win
+					left_icon = root
+					add_gold = major_gold_value
+				}
+			}
+			50 = {
+				desc = oumma_fall.0214.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_fall.0214.b_lose
+					left_icon = root
+					custom_tooltip = oumma_fall_grip_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = grip add = -5 }
+							clamp_variable = { name = grip min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_fall_bond_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = bond add = -10 }
+							clamp_variable = { name = bond min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_fall.0214.c
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_fall.0215 = {
+	type = character_event
+	title = oumma_fall.0215.t
+	desc = oumma_fall.0215.desc
+	theme = family
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:cousin
+		animation = writing
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+		scope:story.var:cousin ?= { is_alive = yes }
+		scope:story = { has_variable = cousin_trusted }
+
+		scope:story = { NOT = { has_variable = seen_215 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_215 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0215.a
+		custom_tooltip = oumma_fall_bond_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 20 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_grip_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		scope:cousin ?= { add_opinion = { target = root modifier = trust_opinion opinion = 40 } }
+		stress_and_fulfillment_impact = {
+			paranoid = major_stress_impact_gain
+			arrogant = medium_stress_impact_gain
+		}
+		hidden_effect = { scope:story = { set_variable = { name = cousin_general value = yes } } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0215.b
+		custom_tooltip = oumma_fall_grip_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_fall.0215.c
+		custom_tooltip = oumma_fall_grip_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -15 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_bond_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		scope:cousin ?= { add_opinion = { target = root modifier = betrayed_me_opinion opinion = -60 } }
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_fall.0216 = {
+	type = character_event
+	title = oumma_fall.0216.t
+	desc = oumma_fall.0216.desc
+	theme = court
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_216 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_216 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0216.a
+		custom_tooltip = oumma_fall_grip_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 15 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_gold = minor_gold_value
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_fall.0216.b
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0216.c
+		custom_tooltip = oumma_fall_grip_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_fall.0300 = {
+	type = character_event
+	title = oumma_fall.0300.t
+	desc = oumma_fall.0300.desc
+	theme = war
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:challenger
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+		scope:story.var:challenger ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0300.a
+		custom_tooltip = oumma_fall_bond_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_grip_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = medium_stress_impact_gain
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0300.b
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_fall_grip_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 15 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		scope:challenger ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 30 } }
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_fall.0300.c
+		custom_tooltip = oumma_fall_grip_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_fall.0301 = {
+	type = character_event
+	title = oumma_fall.0301.t
+	desc = oumma_fall.0301.desc
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		character = scope:general
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0301.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_fall.0301.b
+		custom_tooltip = oumma_fall_bond_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_grip_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			trusting = minor_stress_impact_loss
+			paranoid = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0301.c
+		custom_tooltip = oumma_fall_grip_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_bond_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_fall.0310 = {
+	type = character_event
+	title = oumma_fall.0310.t
+	desc = oumma_fall.0310.desc
+	theme = war
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = war_defender
+	}
+	right_portrait = {
+		character = scope:challenger
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0310.a
+		custom_tooltip = oumma_fall_loyal_army_tt
+		hidden_effect = {
+			spawn_army = {
+				name = oumma_fall_loyal_army
+				levies = oumma_fall_loyal_levies
+				men_at_arms = { type = armored_footmen stacks = 3 }
+				location = root.capital_province
+				uses_supply = no
+				inheritable = yes
+			}
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = oumma_fall.0310.b
+		add_gold = major_gold_value
+		add_prestige = major_prestige_loss
+		custom_tooltip = oumma_fall_bond_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_fall.0320 = {
+	type = character_event
+	title = oumma_fall.0320.t
+	desc = oumma_fall.0320.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	right_portrait = {
+		character = scope:general
+		animation = anger
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_320 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_320 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0320.a
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_fall.0320.b
+		custom_tooltip = oumma_fall_grip_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		scope:general ?= { add_opinion = { target = root modifier = respect_opinion opinion = 20 } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0320.c
+		custom_tooltip = oumma_fall_bond_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_fall.0321 = {
+	type = character_event
+	title = oumma_fall.0321.t
+	desc = oumma_fall.0321.desc
+	theme = intrigue
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:challenger ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_321 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_321 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0321.a
+		duel = {
+			skill = intrigue
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_fall.0321.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_fall.0321.a_win
+					left_icon = root
+					custom_tooltip = oumma_fall_grip_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = grip add = 15 }
+							clamp_variable = { name = grip min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_fall_bond_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = bond add = 10 }
+							clamp_variable = { name = bond min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_fall.0321.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_fall.0321.a_lose
+					left_icon = root
+					custom_tooltip = oumma_fall_grip_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = grip add = -10 }
+							clamp_variable = { name = grip min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0321.b
+		custom_tooltip = oumma_fall_grip_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = -5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = medium_stress_impact_loss
+		}
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_fall.0321.c
+		custom_tooltip = oumma_fall_grip_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_bond_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_tyranny = medium_tyranny_gain
+		add_dread = medium_dread_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_fall.0322 = {
+	type = character_event
+	title = oumma_fall.0322.t
+	desc = oumma_fall.0322.desc
+	theme = stewardship
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_322 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_322 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0322.a
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_fall.0322.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_fall.0322.a_win
+					left_icon = root
+					custom_tooltip = oumma_fall_bond_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = bond add = 5 }
+							clamp_variable = { name = bond min = 0 max = 100 }
+						}
+					}
+					add_gold = medium_gold_value
+				}
+			}
+			50 = {
+				desc = oumma_fall.0322.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_fall.0322.a_lose
+					left_icon = root
+					remove_short_term_gold = medium_gold_value
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0322.b
+		custom_tooltip = oumma_fall_grip_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 15 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		remove_short_term_gold = minor_gold_value
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_fall.0323 = {
+	type = character_event
+	title = oumma_fall.0323.t
+	desc = oumma_fall.0323.desc
+	theme = war
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = tribe }
+
+		scope:story = { NOT = { has_variable = seen_323 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_323 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0323.a
+		random_list = {
+			65 = {
+				desc = oumma_fall.0323.a_1
+				send_interface_toast = {
+					title = oumma_fall.0323.a_1
+					left_icon = root
+					custom_tooltip = oumma_fall_bond_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = bond add = 15 }
+							clamp_variable = { name = bond min = 0 max = 100 }
+						}
+					}
+					spawn_army = {
+						name = oumma_fall_loyal_army
+						levies = 200
+						men_at_arms = { type = light_horsemen stacks = 8 }
+						location = root.capital_province
+						uses_supply = no
+						inheritable = yes
+					}
+				}
+			}
+			35 = {
+				desc = oumma_fall.0323.a_2
+				send_interface_toast = {
+					title = oumma_fall.0323.a_2
+					left_icon = root
+					custom_tooltip = oumma_fall_bond_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = bond add = -5 }
+							clamp_variable = { name = bond min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_fall.0323.b
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_grip_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 5 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_fall.0330 = {
+	type = character_event
+	title = oumma_fall.0330.t
+	desc = oumma_fall.0330.desc
+	theme = war
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:challenger
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = tahirid }
+		scope:story.var:challenger ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_330 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_330 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0330.a
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			lazy = major_stress_impact_gain
+			diligent = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0330.b
+		duel = {
+			skill = diplomacy
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_fall.0330.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_fall.0330.b_win
+					left_icon = root
+					custom_tooltip = oumma_fall_grip_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = grip add = 15 }
+							clamp_variable = { name = grip min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_fall.0330.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_fall.0330.b_lose
+					left_icon = root
+					custom_tooltip = oumma_fall_grip_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = grip add = -5 }
+							clamp_variable = { name = grip min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0330.c
+		custom_tooltip = oumma_fall_bond_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = -15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_fall.0331 = {
+	type = character_event
+	title = oumma_fall.0331.t
+	desc = oumma_fall.0331.desc
+	theme = crown
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:general
+		animation = eyeroll
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = tahirid }
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_331 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_331 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0331.a
+		custom_tooltip = oumma_fall_grip_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 15 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0331.b
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0331.c
+		random_list = {
+			25 = {
+				desc = oumma_fall.0331.c_1
+				send_interface_toast = {
+					title = oumma_fall.0331.c_1
+					left_icon = root
+					add_gold = medium_gold_value
+					custom_tooltip = oumma_fall_grip_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = grip add = 5 }
+							clamp_variable = { name = grip min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			75 = {
+				desc = oumma_fall.0331.c_2
+				send_interface_toast = {
+					title = oumma_fall.0331.c_2
+					left_icon = root
+					custom_tooltip = oumma_fall_grip_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = grip add = -5 }
+							clamp_variable = { name = grip min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_fall.0390 = {
+	type = character_event
+	title = oumma_fall.0390.t
+	desc = oumma_fall.0390.desc
+	theme = war
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:general
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0390.a
+		custom_tooltip = oumma_fall_bond_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_fall_grip_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 10 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_fall.0390.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_stress = major_stress_loss
+		custom_tooltip = oumma_fall_bond_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 5 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_fall_garden_modifier years = 5 }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_fall.0400 = {
+	type = character_event
+	title = oumma_fall.0400.t
+	desc = oumma_fall.0400.desc
+	theme = family
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:general
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0400.a
+		house = { add_house_modifier = { modifier = oumma_fall_founder_modifier years = 80 } }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		dynasty ?= { add_dynasty_prestige = major_dynasty_prestige_gain }
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_loss
+		}
+		oumma_fall_end_effect = { HOW = refounded }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_fall.0400.b
+		house = { add_house_modifier = { modifier = oumma_fall_founder_modifier years = 80 } }
+		add_prestige = massive_prestige_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_loss
+		}
+		oumma_fall_end_effect = { HOW = refounded }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_fall.0410 = {
+	type = character_event
+	title = oumma_fall.0410.t
+	desc = oumma_fall.0410.desc
+	theme = family
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+	}
+	option = {
+		name = oumma_fall.0410.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		add_prestige = major_prestige_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		oumma_fall_end_effect = { HOW = repaired }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0410.b
+		add_character_modifier = { modifier = oumma_fall_reprieve_modifier years = 20 }
+		add_stress = medium_stress_loss
+		oumma_fall_end_effect = { HOW = reprieve }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_fall.0500 = {
+	type = character_event
+	title = oumma_fall.0500.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:story = { has_variable = tahirid }
+				}
+				desc = oumma_fall.0500.desc_1
+			}
+			desc = oumma_fall.0500.desc
+		}
+	}
+	theme = crown
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0500.a
+		custom_tooltip = oumma_fall_bond_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			stubborn = minor_stress_impact_loss
+			ambitious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_fall.0500.b
+		add_piety = medium_piety_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_fall.0510 = {
+	type = character_event
+	title = oumma_fall.0510.t
+	desc = oumma_fall.0510.desc
+	theme = family
+	override_background = { reference = bp1_relaxing_room_mena }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_510 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_510 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0510.a
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_loss
+			arrogant = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_fall.0510.b
+		add_gold = minor_gold_value
+		custom_tooltip = oumma_fall_bond_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 5 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0510.c
+		add_prestige = major_prestige_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_fall.0511 = {
+	type = character_event
+	title = oumma_fall.0511.t
+	desc = oumma_fall.0511.desc
+	theme = friendly
+	override_background = { reference = bp1_courtyard_mena }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_511 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_511 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0511.a
+		custom_tooltip = oumma_fall_bond_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 25 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		stress_and_fulfillment_impact = {
+			content = medium_stress_impact_gain
+			ambitious = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_fall.0511.b
+		add_stress = major_stress_loss
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_fall.0512 = {
+	type = character_event
+	title = oumma_fall.0512.t
+	desc = oumma_fall.0512.desc
+	theme = court
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = storyteller
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_512 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_512 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0512.a
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_fall.0512.b
+		add_gold = medium_gold_value
+		add_prestige = medium_prestige_loss
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_fall.0512.c
+		custom_tooltip = oumma_fall_bond_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 5 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_fall.0513 = {
+	type = character_event
+	title = oumma_fall.0513.t
+	desc = oumma_fall.0513.desc
+	theme = friendly
+	override_background = { reference = bp1_relaxing_room_mena }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:general
+		animation = storyteller
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:general ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_513 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_513 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0513.a
+		custom_tooltip = oumma_fall_bond_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 20 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			craven = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_fall.0513.b
+		custom_tooltip = oumma_fall_bond_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 10 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_loss
+		scope:general ?= { add_opinion = { target = root modifier = trust_opinion opinion = 30 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_fall.0514 = {
+	type = character_event
+	title = oumma_fall.0514.t
+	desc = oumma_fall.0514.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_514 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_514 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0514.a
+		remove_short_term_gold = minor_gold_value
+		add_piety = medium_piety_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_fall.0514.b
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0514.c
+		add_stress = major_stress_loss
+		custom_tooltip = oumma_fall_bond_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 5 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_fall.0590 = {
+	type = character_event
+	title = oumma_fall.0590.t
+	desc = oumma_fall.0590.desc
+	theme = family
+	override_background = { reference = bp1_courtyard_mena }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0590.a
+		add_stress = massive_stress_loss
+		add_piety = medium_piety_gain
+		remove_character_modifier = oumma_fall_exile_modifier
+		oumma_fall_end_effect = { HOW = peace }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_fall.0590.b
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = beats value = 1 } } }
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_loss
+			content = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_fall.0595 = {
+	type = character_event
+	title = oumma_fall.0595.t
+	desc = oumma_fall.0595.desc
+	theme = crown
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:general ?= { save_scope_as = general }
+		scope:story.var:cousin ?= { save_scope_as = cousin }
+		scope:story.var:challenger ?= { save_scope_as = challenger }
+	}
+	option = {
+		name = oumma_fall.0595.a
+		house = { add_house_modifier = { modifier = oumma_fall_founder_modifier years = 80 } }
+		add_prestige = massive_prestige_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		if = {
+			limit = { has_character_modifier = oumma_fall_exile_modifier }
+			remove_character_modifier = oumma_fall_exile_modifier
+		}
+		oumma_fall_end_effect = { HOW = returned }
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+oumma_fall.0600 = {
+	type = character_event
+	title = oumma_fall.0600.t
+	desc = oumma_fall.0600.desc
+	theme = war
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+	}
+	option = {
+		name = oumma_fall.0600.a
+		add_character_modifier = { modifier = oumma_fall_heir_modifier years = 20 }
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			content = minor_stress_impact_loss
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_fall.0600.b
+		add_gold = major_gold_value
+		add_stress = medium_stress_loss
+		add_character_modifier = { modifier = oumma_fall_heir_modifier years = 5 }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_fall.0600.c
+		remove_short_term_gold = minor_gold_value
+		add_piety = medium_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_character_modifier = { modifier = oumma_fall_heir_modifier years = 10 }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_fall.0610 = {
+	type = character_event
+	title = oumma_fall.0610.t
+	desc = oumma_fall.0610.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = throne_room_ruler
+	}
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+	}
+	option = {
+		name = oumma_fall.0610.a
+		add_dread = major_dread_gain
+		add_prestige = major_prestige_gain
+		add_character_modifier = { modifier = oumma_fall_heir_modifier years = 25 }
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_gain
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = oumma_fall.0610.b
+		remove_short_term_gold = medium_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		add_character_modifier = { modifier = oumma_fall_heir_modifier years = 10 }
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_fall.0610.c
+		add_piety = medium_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_character_modifier = { modifier = oumma_fall_heir_modifier years = 15 }
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_fall.0700 = {
+	type = character_event
+	title = oumma_fall.0700.t
+	desc = oumma_fall.0700.desc
+	theme = intrigue
+	override_background = { reference = bp1_courtyard_mena }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = liege
+		liege = { any_owned_story = { story_type = oumma_story_fall } }
+	}
+	immediate = {
+		liege = { save_scope_as = host }
+		scope:host = {
+			random_owned_story = {
+				limit = { story_type = oumma_story_fall }
+				save_scope_as = story
+			}
+		}
+	}
+	option = {
+		name = oumma_fall.0700.a
+		trigger = {
+			exists = scope:story
+			is_at_war = no
+			oumma_fall_challenger_trigger = yes
+		}
+		custom_tooltip = oumma_fall_join_tt
+		hidden_effect = {
+			scope:story ?= {
+				set_variable = { name = challenger value = root }
+				set_variable = { name = beats value = 0 }
+				oumma_fall_figures_effect = yes
+			}
+			trigger_event = { id = oumma_fall.0701 days = 90 }
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_loss
+			content = medium_stress_impact_gain
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_fall.0700.b
+		scope:host = { add_opinion = { target = root modifier = trust_opinion opinion = 50 } }
+		scope:story ?= {
+			hidden_effect = {
+				change_variable = { name = grip add = 15 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = {
+				can_add_hook = {
+					target = scope:host
+					type = favor_hook
+				}
+			}
+			add_hook = {
+				type = favor_hook
+				target = scope:host
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0700.c
+		add_gold = minor_gold_value
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_fall.0701 = {
+	type = character_event
+	title = oumma_fall.0701.t
+	desc = oumma_fall.0701.desc
+	theme = war
+	override_background = { reference = armory }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	trigger = {
+		scope:host ?= {
+			is_alive = yes
+			any_owned_story = { story_type = oumma_story_fall var:phase = 3 }
+		}
+	}
+	option = {
+		name = oumma_fall.0701.a
+		trigger = {
+			is_at_war = no
+			scope:host = { is_alive = yes }
+		}
+		custom_tooltip = oumma_fall_join_tt
+		hidden_effect = { scope:host = { oumma_fall_challenge_effect = yes } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_fall.0701.b
+		add_prestige = medium_prestige_loss
+		add_stress = medium_stress_loss
+		hidden_effect = {
+			scope:story ?= {
+				remove_variable = challenger
+				oumma_fall_figures_effect = yes
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}

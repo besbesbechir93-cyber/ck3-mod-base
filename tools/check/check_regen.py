@@ -47,6 +47,9 @@ GENERATORS = [
     "tools/gen/v12/gen_claimant_story.py",
     "tools/gen/v12/gen_cordoba_story.py",
     "tools/gen/v12/gen_almohad_story.py",
+    "tools/gen/v12/gen_lords_goals.py",
+    "tools/gen/v12/gen_lords_life.py",
+    "tools/gen/v12/gen_fall_story.py",
     "tools/gen/l05/gen_l05.py",
     "tools/gen/l06/gen_l06_observer.py",
 ]
