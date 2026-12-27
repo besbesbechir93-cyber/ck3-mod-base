@@ -32,7 +32,7 @@ UNSWEAR = ("hidden_effect = {\n\tif = {\n\t\tlimit = { any_secret = { type = sec
 def scripts():
     fig = cycle(S, KEY, "oumma_story_veil", "alley", [("web", 25), ("secret", 70)], ("dai", "convert", "officer"), "",
                 """if = {
-	limit = { story_owner.player_heir ?= { is_alive = yes is_landed = yes oumma_is_muslim_trigger = yes } }
+	limit = { story_owner.player_heir ?= { is_alive = yes is_landed = yes oumma_is_muslim_trigger = yes NOT = { any_owned_story = { story_type = oumma_story_veil } } } }
 	make_story_owner = story_owner.player_heir
 	story_owner = { trigger_event = { id = oumma_veil.0090 days = 20 } }
 }
@@ -226,6 +226,9 @@ oumma_veil_target_trigger = {
 	NOT = { rite = rite:nizari }
 	is_adult = yes
 	is_imprisoned = no
+	oumma_story_room_trigger = yes
+	# Kairouan a son propre prêcheur (récit du Mahdi).
+	NOT = { title:c_kairwan.holder.top_liege ?= this }
 	NOT = {
 		any_owned_story = {
 			OR = {
@@ -252,7 +255,7 @@ oumma_veil_target_trigger = {
                     ("Rejoindre ouvertement l'imam des Ismaéliens", "Openly join the imam of the Ismailis"), ("Monter en chaire", "Climb the Pulpit"),
                     S.owns("has_variable = path_listen\nhas_variable = sworn"), S.find() + "trigger_event = oumma_veil.0210\n",
                     valid=S.need("web_55", "La toile des missionnaires atteint 55", "The web of the missionaries is at least 55", "var:web >= 55")
-                    + "custom_tooltip = {\n\ttext = oumma_veil_not_sunni_tt\n\tNOT = { has_title = title:d_sunni }\n}\n", cost="prestige = 200", years=5, ai=10,
+                    + "custom_tooltip = {\n\ttext = oumma_veil_not_sunni_tt\n\toumma_is_caliph_trigger = no\n}\n", cost="prestige = 200", years=5, ai=10,
                     ai_mods="ai_value_modifier = { ai_zeal = 0.3 }", picture="decision_major_religion", sort=92)
     S.put("common/decisions/oumma_veil_decisions.txt", "\n" + dec)
     S.texts(
@@ -267,7 +270,7 @@ oumma_veil_target_trigger = {
         (NS + "_secret_label", "Secret", "Secrecy"),
         (NS + "_secret_label_tt", "Ce que la ville ne sait pas encore, ou ce que vous ne savez pas encore vous-même.", "What the city does not know yet, or what you do not know yet yourself."),
         (NS + "_start_tt", "Le récit « Le sens caché » commence.", "The story \"The Hidden Meaning\" begins."),
-        (NS + "_not_sunni_tt", "Vous n'êtes pas le calife des sunnites", "You are not the caliph of the Sunnis"),
+        (NS + "_not_sunni_tt", "Vous n'êtes pas calife vous-même", "You are not a caliph yourself"),
     )
     S.modifiers("common/modifiers/oumma_veil_modifiers.txt", (
         ("oumma_veil_initiate_modifier", "learning_positive", "learning = 2\nintrigue = 2\nstress_gain_mult = 0.1", "Initié", "Initiate",
@@ -525,7 +528,7 @@ def banquet():
                + housemod("oumma_veil_house_modifier", 100) + "add_piety = massive_piety_gain\ntitle:d_shiite.holder ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 80 } }\n" + stress(brave="-major", craven="major"), 70),
            opt("Dire l'ancien nom, et redescendre.", "Speak the old name, and climb back down.", W(-20) + C(5) + STRESS("major") + like("dai", "disappointed", -50), 25),
            opt("Ne dire aucun nom.", "Speak no name at all.", W(5) + C(-30) + legit("medium_legitimacy_loss") + "add_prestige = medium_prestige_loss\n", 10),
-       ], left=("root", "preaching_no_book"), right=("scope:dai", "prayer"), theme="faith", bg="temple_mosque", trigger=GT + LISTEN + "NOT = { has_title = title:d_sunni }\n", immediate=DAI)
+       ], left=("root", "preaching_no_book"), right=("scope:dai", "prayer"), theme="faith", bg="temple_mosque", trigger=GT + LISTEN + "oumma_is_caliph_trigger = no\n", immediate=DAI)
     ev(211, ("La lampe allumée", "The Lamp Is Lit"),
        ("On entre maintenant par la grande porte. Les séances ont lieu à midi, avec des coussins, et la moitié de la ville y assiste pour être vue. Le lampiste est venu m'en parler. Il est heureux, bien sûr. Il compte toujours juste. Seulement, il m'a demandé s'il pourrait y avoir encore, de temps en temps, une séance dans le noir.",
         "People come in through the main gate now. The sessions are held at noon, with cushions, and half the city attends in order to be seen. The lamplighter came to talk to me about it. He is happy, of course. He still comes out right every time. Only, he asked me whether there might still be, now and then, a session in the dark."),

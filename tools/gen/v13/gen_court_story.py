@@ -30,7 +30,7 @@ def keep(tag, key, visuals, wealth, name, desc):
 def scripts():
     fig = cycle(S, KEY, "oumma_story_court", "study", [("books", 20), ("shine", 20)], ("poet", "copyist", "translator"), "",
                 """if = {
-	limit = { story_owner.player_heir ?= { is_alive = yes is_landed = yes oumma_is_muslim_trigger = yes } }
+	limit = { story_owner.player_heir ?= { is_alive = yes is_landed = yes oumma_is_muslim_trigger = yes NOT = { any_owned_story = { story_type = oumma_story_court } } } }
 	make_story_owner = story_owner.player_heir
 	story_owner = { trigger_event = { id = oumma_court.0090 days = 25 } }
 }
@@ -101,8 +101,8 @@ oumma_court_host_trigger = {
                     "A room, lamps, paper from Samarkand, and people who agree on nothing. The great courts of Islam began this way. Some of them even went on."),
                    ("Commencer le récit d'une cour de lettrés", "Begin the story of a court of letters"), ("Allumer les lampes", "Light the Lamps"),
                    "oumma_court_host_trigger = yes\n", "trigger_event = oumma_court.0001\n", cost="gold = medium_gold_value", years=10, ai=0, picture="decision_erudition", sort=89,
-                   ai_mods="modifier = {\n\tadd = 12\n\tNOT = { has_global_variable = oumma_court_recent }\n\thighest_held_title_tier >= tier_duchy\n\tlearning >= high_skill_rating\n}\n"
-                           "modifier = {\n\tadd = 8\n\tNOT = { has_global_variable = oumma_court_recent }\n\thighest_held_title_tier >= tier_kingdom\n}\n")
+                   ai_mods="modifier = {\n\tadd = 12\n\tNOT = { has_global_variable = oumma_court_recent }\n\toumma_story_room_trigger = yes\n\thighest_held_title_tier >= tier_duchy\n\tlearning >= high_skill_rating\n}\n"
+                           "modifier = {\n\tadd = 8\n\tNOT = { has_global_variable = oumma_court_recent }\n\toumma_story_room_trigger = yes\n\thighest_held_title_tier >= tier_kingdom\n}\n")
     dec += decision(S, "oumma_court_evening_decision", ("Donner une soirée", "Hold an Evening"),
                     ("Des coussins, de la glace pilée, un sujet de dispute. Le protocole s'arrête à la porte, la mémoire non.", "Cushions, crushed ice, a subject to quarrel over. Protocol stops at the door; memory does not."),
                     ("Réunir poètes, musiciens et mauvaises langues", "Gather poets, musicians and sharp tongues"), ("Faire porter les invitations", "Send Out the Invitations"),

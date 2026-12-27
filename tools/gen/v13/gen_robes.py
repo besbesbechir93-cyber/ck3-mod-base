@@ -86,6 +86,7 @@ ai_frequency_by_tier = {
 }
 """ + block("is_available", """trigger_if = {
 	limit = { is_ai = yes }
+	oumma_is_muslim_trigger = yes
 	short_term_gold >= major_gold_value
 	is_available_at_peace_ai_adult = yes
 }

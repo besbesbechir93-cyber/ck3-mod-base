@@ -22,12 +22,14 @@ oumma_court_open_decision = {
 		modifier = {
 			add = 12
 			NOT = { has_global_variable = oumma_court_recent }
+			oumma_story_room_trigger = yes
 			highest_held_title_tier >= tier_duchy
 			learning >= high_skill_rating
 		}
 		modifier = {
 			add = 8
 			NOT = { has_global_variable = oumma_court_recent }
+			oumma_story_room_trigger = yes
 			highest_held_title_tier >= tier_kingdom
 		}
 	}

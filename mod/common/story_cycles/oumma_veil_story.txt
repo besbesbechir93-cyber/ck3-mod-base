@@ -32,7 +32,7 @@ oumma_story_veil = {
 	on_owner_death = {
 		save_scope_as = story
 		if = {
-			limit = { story_owner.player_heir ?= { is_alive = yes is_landed = yes oumma_is_muslim_trigger = yes } }
+			limit = { story_owner.player_heir ?= { is_alive = yes is_landed = yes oumma_is_muslim_trigger = yes NOT = { any_owned_story = { story_type = oumma_story_veil } } } }
 			make_story_owner = story_owner.player_heir
 			story_owner = { trigger_event = { id = oumma_veil.0090 days = 20 } }
 		}

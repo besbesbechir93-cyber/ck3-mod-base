@@ -207,6 +207,7 @@ def main():
 		is_landed = yes
 		oumma_is_muslim_trigger = yes
 		NOT = { has_variable = oumma_ways_recent }
+		oumma_story_room_trigger = yes
 	}
 	random = {
 		chance = 55

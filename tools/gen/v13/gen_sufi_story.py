@@ -29,7 +29,7 @@ def path(p):
 def scripts():
     fig = cycle(S, KEY, "oumma_story_sufi", "mosque", [("fervor", 30), ("trust", 50)], ("master", "jurist", "disciple"), "",
                 """if = {
-	limit = { story_owner.player_heir ?= { is_alive = yes is_landed = yes oumma_is_muslim_trigger = yes } }
+	limit = { story_owner.player_heir ?= { is_alive = yes is_landed = yes oumma_is_muslim_trigger = yes NOT = { any_owned_story = { story_type = oumma_story_sufi } } } }
 	make_story_owner = story_owner.player_heir
 	change_variable = { name = fervor add = -5 }
 	clamp_variable = { name = fervor min = 5 max = 100 }
@@ -119,7 +119,7 @@ oumma_sufi_host_trigger = {
                     "They own nothing, and people crowd at their doors. Some speak softly in Baghdad, some cry out among ruins, some guard the frontiers, and some pass themselves off as scoundrels. It is enough to invite one to sit down. After that, one chooses very little."),
                    ("Commencer un récit : un cercle soufi, puis peut-être un ordre", "Begin a story: a Sufi circle, then perhaps an order"), ("Ouvrir la porte", "Open the Door"),
                    "oumma_sufi_host_trigger = yes\n", "trigger_event = oumma_sufi.0001\n", cost="piety = 100", years=10, ai=0,
-                   ai_mods="modifier = {\n\tadd = 8\n\tNOT = { has_global_variable = oumma_sufi_recent }\n\tai_zeal >= 25\n}\nmodifier = {\n\tadd = 15\n\tNOT = { has_global_variable = oumma_sufi_recent }\n\thas_trait = oumma_sufi\n}",
+                   ai_mods="modifier = {\n\tadd = 8\n\tNOT = { has_global_variable = oumma_sufi_recent }\n\toumma_story_room_trigger = yes\n\tai_zeal >= 25\n}\nmodifier = {\n\tadd = 15\n\tNOT = { has_global_variable = oumma_sufi_recent }\n\toumma_story_room_trigger = yes\n\thas_trait = oumma_sufi\n}",
                    picture="decision_personal_religious", sort=91)
     own = S.owns()
     dec += decision(S, "oumma_sufi_sit_decision", ("S'asseoir avec le maître", "Sit with the Master"),
@@ -180,7 +180,7 @@ oumma_sufi_host_trigger = {
         block("yearly_global_pulse", "on_actions = { oumma_sufi_arrival }\n"),
         # Un joueur voit parfois arriver un maître sans l'avoir invité.
         block("oumma_sufi_arrival", "trigger = { NOT = { has_global_variable = oumma_sufi_recent } }\n" + block("effect",
-              "every_player = {\n\tlimit = {\n\t\toumma_sufi_host_trigger = yes\n\t\tNOT = { has_character_flag = oumma_sufi_knocked }\n\t}\n"
+              "every_player = {\n\tlimit = {\n\t\toumma_sufi_host_trigger = yes\n\t\toumma_story_room_trigger = yes\n\t\tNOT = { has_character_flag = oumma_sufi_knocked }\n\t}\n"
               "\trandom = {\n\t\tchance = 12\n\t\ttrigger_event = { id = oumma_sufi.0002 days = { 5 300 } }\n\t}\n}\n")),
         pool("oumma_sufi_circle_events", *((100, f"oumma_sufi.{n:04d}") for n in (100, 101, 102, 103, 104)), *((250, f"oumma_sufi.{n:04d}") for n in (110, 111, 112, 113))),
         pool("oumma_sufi_lesson_events", *((100, f"oumma_sufi.{n:04d}") for n in (120, 121, 122))),

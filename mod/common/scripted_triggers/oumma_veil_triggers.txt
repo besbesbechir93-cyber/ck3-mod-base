@@ -9,6 +9,9 @@ oumma_veil_target_trigger = {
 	NOT = { rite = rite:nizari }
 	is_adult = yes
 	is_imprisoned = no
+	oumma_story_room_trigger = yes
+	# Kairouan a son propre prêcheur (récit du Mahdi).
+	NOT = { title:c_kairwan.holder.top_liege ?= this }
 	NOT = {
 		any_owned_story = {
 			OR = {

@@ -22,11 +22,13 @@ oumma_sufi_welcome_decision = {
 		modifier = {
 			add = 8
 			NOT = { has_global_variable = oumma_sufi_recent }
+			oumma_story_room_trigger = yes
 			ai_zeal >= 25
 		}
 		modifier = {
 			add = 15
 			NOT = { has_global_variable = oumma_sufi_recent }
+			oumma_story_room_trigger = yes
 			has_trait = oumma_sufi
 		}
 	}

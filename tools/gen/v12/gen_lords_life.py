@@ -311,6 +311,7 @@ oumma_life_yearly = {
 		is_ai = no
 		oumma_goal_lord_trigger = yes
 		is_available_adult = yes
+		oumma_story_room_trigger = yes
 	}
 	effect = {
 		random = {
