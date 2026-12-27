@@ -15,6 +15,7 @@ oumma_ijaza_merit_effect = {
 # refuses the government to a few rulers: after a second attempt they are left
 # alone for five years, and the test log says who they are.
 oumma_caliphal_join_service_effect = {
+	oumma_service_style_effect = yes
 	if = {
 		limit = {
 			oumma_caliphal_in_service_trigger = yes
@@ -82,6 +83,7 @@ oumma_caliphal_join_service_effect = {
 
 # Whoever leaves the service, or becomes hegemon, goes back to the common form.
 oumma_caliphal_leave_service_effect = {
+	oumma_service_style_effect = yes
 	if = {
 		limit = {
 			has_government = oumma_caliphal_service_government

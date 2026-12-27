@@ -1,0 +1,43 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_service.py : ne pas modifier à la main.
+
+yearly_playable_pulse = { on_actions = { oumma_service_style oumma_service_yearly } }
+
+oumma_service_style = {
+	trigger = {
+		OR = {
+			oumma_caliphal_in_service_trigger = yes
+			has_character_flag = oumma_dar_command_flag
+			has_character_flag = oumma_dar_justice_flag
+		}
+	}
+	effect = { oumma_service_style_effect = yes }
+}
+
+oumma_service_yearly = {
+	trigger = {
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		is_available_adult = yes
+		OR = {
+			has_title = title:h_dar_al_islam
+			oumma_caliphal_in_service_trigger = yes
+		}
+	}
+	random_events = {
+		chance_to_happen = 40
+		100 = oumma_service.0100
+		100 = oumma_service.0101
+		100 = oumma_service.0102
+		100 = oumma_service.0103
+		100 = oumma_service.0110
+		100 = oumma_service.0111
+		100 = oumma_service.0112
+		100 = oumma_service.0113
+		100 = oumma_service.0120
+		100 = oumma_service.0121
+		100 = oumma_service.0122
+		100 = oumma_service.0123
+		100 = oumma_service.0130
+		100 = oumma_service.0131
+		100 = oumma_service.0132
+	}
+}

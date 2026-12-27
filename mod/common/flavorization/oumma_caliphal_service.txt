@@ -1,0 +1,421 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_service.py : ne pas modifier à la main.
+oumma_dar_spouse_administrative_female = {
+	type = character
+	gender = female
+	special = holder
+	priority = 26
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+oumma_dar_prince_king_male_administrative = {
+	type = character
+	gender = male
+	special = ruler_child
+	tier = kingdom
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	priority = 35
+	flavourization_rules = {
+		top_liege = no
+		only_independent = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_prince_king_female_administrative = {
+	type = character
+	gender = female
+	special = ruler_child
+	tier = kingdom
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	priority = 35
+	flavourization_rules = {
+		top_liege = no
+		only_independent = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_prince_emperor_male_administrative = {
+	type = character
+	gender = male
+	special = ruler_child
+	tier = empire
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	priority = 35
+	flavourization_rules = {
+		top_liege = no
+		only_independent = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_prince_emperor_female_administrative = {
+	type = character
+	gender = female
+	special = ruler_child
+	tier = empire
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	priority = 35
+	flavourization_rules = {
+		top_liege = no
+		only_independent = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_prince_hegemon_male_administrative = {
+	type = character
+	gender = male
+	special = ruler_child
+	tier = hegemony
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	priority = 35
+	flavourization_rules = {
+		top_liege = no
+		only_independent = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_prince_hegemon_female_administrative = {
+	type = character
+	gender = female
+	special = ruler_child
+	tier = hegemony
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	priority = 35
+	flavourization_rules = {
+		top_liege = no
+		only_independent = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_governor_county_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 120
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	flavourization_rules = {
+		top_liege = yes
+		ignore_top_liege_government = yes
+		only_vassals = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_governor_county_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 120
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	flavourization_rules = {
+		top_liege = yes
+		ignore_top_liege_government = yes
+		only_vassals = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_governor_duchy_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 120
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	flavourization_rules = {
+		top_liege = yes
+		ignore_top_liege_government = yes
+		only_vassals = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_governor_duchy_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 120
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	flavourization_rules = {
+		top_liege = yes
+		ignore_top_liege_government = yes
+		only_vassals = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_governor_duchy = {
+	type = title
+	tier = duchy
+	priority = 120
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	flavourization_rules = {
+		top_liege = yes
+		ignore_top_liege_government = yes
+		only_vassals = yes
+	}
+}
+
+oumma_dar_governor_kingdom_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 120
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	flavourization_rules = {
+		top_liege = yes
+		ignore_top_liege_government = yes
+		only_vassals = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_governor_kingdom_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 120
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	flavourization_rules = {
+		top_liege = yes
+		ignore_top_liege_government = yes
+		only_vassals = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_governor_kingdom = {
+	type = title
+	tier = kingdom
+	priority = 120
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	flavourization_rules = {
+		top_liege = yes
+		ignore_top_liege_government = yes
+		only_vassals = yes
+	}
+}
+
+oumma_dar_governor_empire_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 120
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	flavourization_rules = {
+		top_liege = yes
+		ignore_top_liege_government = yes
+		only_vassals = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_governor_empire_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 120
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	flavourization_rules = {
+		top_liege = yes
+		ignore_top_liege_government = yes
+		only_vassals = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_governor_empire = {
+	type = title
+	tier = empire
+	priority = 120
+	governments = { oumma_caliphal_government oumma_caliphal_service_government }
+	flavourization_rules = {
+		top_liege = yes
+		ignore_top_liege_government = yes
+		only_vassals = yes
+	}
+}
+
+oumma_dar_command_duchy_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 480
+	flag = oumma_dar_command_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_command_duchy_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 480
+	flag = oumma_dar_command_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_command_kingdom_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 480
+	flag = oumma_dar_command_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_command_kingdom_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 480
+	flag = oumma_dar_command_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_command_empire_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 480
+	flag = oumma_dar_command_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_command_empire_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 480
+	flag = oumma_dar_command_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_justice_duchy_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 480
+	flag = oumma_dar_justice_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_justice_duchy_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 480
+	flag = oumma_dar_justice_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_justice_kingdom_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 480
+	flag = oumma_dar_justice_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_justice_kingdom_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 480
+	flag = oumma_dar_justice_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_justice_empire_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 480
+	flag = oumma_dar_justice_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
+oumma_dar_justice_empire_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 480
+	flag = oumma_dar_justice_flag
+	flavourization_rules = {
+		top_liege = no
+		only_holder = yes
+		spouse_takes_title = no
+	}
+}
+
