@@ -229,6 +229,27 @@ oumma_rival_mahdi_rise_effect = {
 				limit = { exists = dynasty:589.dynast.house }
 				scope:oumma_rival_mahdi = { set_house = dynasty:589.dynast.house }
 			}
+			# Muhammad, le futur al-Qaim, né en 893 : sans héritier, le califat fatimide s'éteindrait avec le Mahdi.
+			create_character = {
+				name = Muhammad
+				age = 15
+				gender_female_chance = 0
+				faith = scope:oumma_rival_mahdi.faith
+				rite = scope:oumma_rival_mahdi.rite
+				culture = scope:oumma_rival_mahdi.culture
+				dynasty = none
+				trait = sayyid
+				random_traits = yes
+				location = title:c_constantine.title_province
+				save_scope_as = oumma_rival_heir
+			}
+			scope:oumma_rival_heir = {
+				set_father = scope:oumma_rival_mahdi
+				if = {
+					limit = { exists = scope:oumma_rival_mahdi.house }
+					set_house = scope:oumma_rival_mahdi.house
+				}
+			}
 		}
 		title:d_shiite = {
 			set_landless_title = yes
@@ -258,6 +279,10 @@ oumma_rival_mahdi_rise_effect = {
 				resolve_title_and_vassal_change = scope:oumma_rival_independence
 			}
 			add_gold = 300
+			if = {
+				limit = { exists = scope:oumma_rival_heir }
+				add_courtier = scope:oumma_rival_heir
+			}
 			# Abu Abdallah al-Shi'i, le missionnaire qui mène les Kutama, et ses compagnons.
 			# Sans cour, le Mahdi n'aurait ni commandant ni chevalier.
 			create_character = {
