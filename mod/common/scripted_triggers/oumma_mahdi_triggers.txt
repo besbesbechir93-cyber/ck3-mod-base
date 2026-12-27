@@ -11,6 +11,7 @@ oumma_dawa_host_trigger = {
 
 # scope = récit du Mahdi. L'Homme à l'âne se montre une génération après la victoire, plus tôt si le Mahdi est mort.
 oumma_mahdi_donkey_due_trigger = {
+	var:phase <= 2
 	OR = {
 		var:beats >= 28
 		AND = {

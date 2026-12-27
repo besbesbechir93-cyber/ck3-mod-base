@@ -1,0 +1,252 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+# scope = souverain fatimide. Jawhar, esclave slave devenu scribe, puis général.
+oumma_mahdi_create_jawhar_effect = {
+	if = {
+		limit = { NOT = { scope:story.var:jawhar ?= { is_alive = yes } } }
+		create_character = {
+			name = Jawhar
+			age = { 34 44 }
+			gender_female_chance = 0
+			faith = root.faith
+			rite = root.rite
+			culture = culture:croatian
+			dynasty = none
+			employer = root
+			trait = education_martial_4
+			trait = patient
+			trait = diligent
+			trait = just
+			trait = logistician
+			random_traits = no
+			save_scope_as = jawhar
+		}
+		scope:jawhar = {
+			add_martial_skill = 6
+			add_stewardship_skill = 6
+		}
+		scope:story = { set_variable = { name = jawhar value = scope:jawhar } }
+	}
+}
+
+# scope = souverain fatimide. Le frère du prêcheur : celui que Kairouan a tenu en prison, ou un inconnu du même nom.
+oumma_mahdi_find_brother_effect = {
+	if = {
+		limit = {
+			NOT = { scope:story.var:brother ?= { is_alive = yes } }
+			global_var:oumma_dawa_brother ?= {
+				is_alive = yes
+				is_ruler = no
+			}
+		}
+		global_var:oumma_dawa_brother = {
+			save_scope_as = brother
+			if = {
+				limit = { is_imprisoned = yes }
+				release_from_prison = yes
+			}
+		}
+		add_courtier = scope:brother
+		scope:story = { set_variable = { name = brother value = scope:brother } }
+	}
+	else_if = {
+		limit = { NOT = { scope:story.var:brother ?= { is_alive = yes } } }
+		create_character = {
+			name = Muhammad
+			age = { 48 56 }
+			gender_female_chance = 0
+			faith = root.faith
+			rite = root.rite
+			culture = culture:yemeni
+			dynasty = none
+			employer = root
+			trait = education_learning_4
+			trait = gregarious
+			trait = arrogant
+			trait = impatient
+			random_traits = no
+			save_scope_as = brother
+		}
+		scope:story = { set_variable = { name = brother value = scope:brother } }
+	}
+}
+
+# scope = souverain fatimide. L'armée de Jawhar part pour le Nil.
+oumma_mahdi_egypt_march_effect = {
+	custom_tooltip = oumma_mahdi_egypt_march_tt
+	hidden_effect = {
+		title:c_cairo.holder.top_liege = { save_scope_as = defender }
+		scope:story = {
+			set_variable = { name = nile_war value = yes }
+			set_variable = { name = nile_war_begins value = yes days = 40 }
+			set_variable = { name = nile_tried value = yes days = 2920 }
+		}
+		start_war = {
+			cb = oumma_mahdi_egypt_war
+			target = scope:defender
+			target_title = title:k_egypt
+		}
+		spawn_army = {
+			name = oumma_mahdi_nile_army
+			levies = oumma_mahdi_nile_levies
+			men_at_arms = { type = mubarizun stacks = oumma_mahdi_nile_companies }
+			men_at_arms = { type = light_horsemen stacks = oumma_mahdi_nile_companies }
+			men_at_arms = { type = camel_rider stacks = 3 }
+			men_at_arms = { type = onager stacks = 3 }
+			location = title:c_barqa.title_province
+			uses_supply = no
+			inheritable = yes
+			save_scope_as = nile_army
+		}
+		if = {
+			limit = {
+				scope:story.var:jawhar ?= {
+					is_alive = yes
+					is_imprisoned = no
+					is_courtier_of = root
+				}
+			}
+			scope:nile_army ?= { assign_commander = scope:story.var:jawhar }
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.13.0|event=nile_march|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# scope = récit. L'Égypte est prise : les bords du Nil deviennent son théâtre.
+oumma_mahdi_enter_egypt_effect = {
+	save_scope_as = story
+	remove_variable = nile_war
+	set_variable = { name = phase value = 4 }
+	set_variable = { name = beats value = 0 }
+	story_owner = { trigger_event = { id = oumma_mahdi.0520 days = 10 } }
+}
+
+# scope = souverain fatimide. La cour s'installe au bord du Nil, et le récit avec elle.
+oumma_mahdi_move_to_cairo_effect = {
+	save_scope_as = founder
+	scope:story = { set_variable = { name = seat value = title:k_egypt } }
+	if = {
+		limit = { has_title = title:k_egypt }
+		if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			set_primary_title_to = title:k_egypt
+		}
+	}
+	if = {
+		limit = { has_title = title:c_cairo }
+		set_realm_capital = title:c_cairo
+	}
+	title:c_cairo = {
+		add_county_modifier = { modifier = oumma_mahdi_cairo_modifier }
+		change_prosperity_level = 4
+	}
+}
+
+# scope = souverain fatimide. L'Ifriqiya va au fils de Ziri, vice-roi. Un empereur le garde pour vassal ;
+# un roi ne peut pas avoir un roi pour vassal : Buluggin règne alors seul, en ami.
+oumma_mahdi_leave_africa_effect = {
+	save_scope_as = giver
+	create_character = {
+		name = Buluggin
+		age = { 32 40 }
+		gender_female_chance = 0
+		faith = root.faith
+		rite = root.rite
+		culture = culture:baranis
+		dynasty = none
+		location = title:c_kairwan.title_province
+		trait = education_martial_4
+		trait = brave
+		trait = ambitious
+		random_traits = yes
+		save_scope_as = viceroy
+	}
+	create_title_and_vassal_change = {
+		type = granted
+		save_scope_as = change
+		add_claim_on_loss = no
+	}
+	if = {
+		limit = { has_title = title:c_kairwan }
+		title:c_kairwan = {
+			change_title_holder = { holder = scope:viceroy change = scope:change take_baronies = yes }
+		}
+	}
+	else_if = {
+		limit = { has_title = title:c_mahdiya }
+		title:c_mahdiya = {
+			change_title_holder = { holder = scope:viceroy change = scope:change take_baronies = yes }
+		}
+	}
+	title:k_africa = {
+		change_title_holder = { holder = scope:viceroy change = scope:change }
+	}
+	every_vassal = {
+		limit = {
+			this != scope:viceroy
+			highest_held_title_tier < tier_kingdom
+			highest_held_title_tier >= tier_county
+			capital_county.kingdom ?= title:k_africa
+		}
+		change_liege = { liege = scope:viceroy change = scope:change }
+	}
+	if = {
+		limit = { highest_held_title_tier >= tier_empire }
+		scope:viceroy = { change_liege = { liege = scope:giver change = scope:change } }
+	}
+	else = {
+		scope:viceroy = { becomes_independent = { change = scope:change } }
+	}
+	resolve_title_and_vassal_change = scope:change
+	scope:viceroy = {
+		if = {
+			limit = {
+				is_landed = yes
+				NOT = { government_has_flag = government_is_clan }
+			}
+			change_government = clan_government
+		}
+		add_opinion = { target = scope:giver modifier = grateful_opinion opinion = 80 }
+	}
+	add_truce_both_ways = {
+		character = scope:viceroy
+		days = 7300
+		name = oumma_mahdi_viceroy_truce
+	}
+}
+
+# scope = province du Caire. Le grand district d'al-Azhar, comme la décision du jeu.
+oumma_mahdi_azhar_effect = {
+	if = {
+		limit = {
+			has_special_district_slot = no
+			NOT = { exists = var:university }
+		}
+		add_special_district_slot = al_azhar_university_district
+		set_variable = { name = university value = yes }
+	}
+}
+
+# scope = souverain fatimide.
+oumma_mahdi_end_story_effect = {
+	random_owned_story = {
+		limit = { story_type = oumma_story_mahdi }
+		end_story = yes
+	}
+}
+
+# scope = récit. La révolte de l'Homme à l'âne est finie, le royaume est debout, la route de l'Est est libre.
+oumma_mahdi_after_donkey_effect = {
+	remove_variable = donkey_war
+	set_variable = { name = donkey value = 2 }
+	set_variable = { name = phase value = 3 }
+	set_variable = { name = beats value = 0 }
+	change_variable = { name = order add = 15 }
+	change_variable = { name = nile add = 10 }
+	clamp_variable = { name = order min = 0 max = 100 }
+	clamp_variable = { name = nile min = 0 max = 100 }
+}

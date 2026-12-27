@@ -300,7 +300,7 @@ oumma_almohad_town_trigger = {
         ("oumma_almohad_giralda_modifier", "county_modifier_opinion_positive", "popular_opinion_add = 15\nprosperity_growth_factor = 0.15", "Le minaret que l'on gravit à cheval", "The Minaret One Climbs on Horseback", "Trente-cinq rampes, et tout en haut quatre pommes d'or.", "Thirty-five ramps, and at the very top four golden apples."),
         ("oumma_almohad_hospital_modifier", "county_modifier_prosperity_positive", "popular_opinion_add = 15\nprosperity_growth_factor = 0.1", "L'hôpital de Marrakech", "The Hospital of Marrakesh", "De l'eau dans chaque salle, des habits pour l'hiver et d'autres pour l'été, et le calife chaque vendredi.", "Water in every ward, clothes for winter and others for summer, and the caliph every Friday."),
         ("oumma_almohad_victory_modifier", "prestige_positive", "monthly_prestige_gain_mult = 0.2\ncontrolled_province_advantage = 3", "Le Jour d'Alarcos", "The Day of Alarcos", "Le roi de Castille avait envoyé une lettre insolente. On lui a répondu au dos.", "The king of Castile had sent an insolent letter. The reply was written on its back."),
-        ("oumma_almohad_unity_modifier", "piety_positive", "monthly_dynasty_prestige_mult = 0.15\nmonthly_legitimacy_add = 0.5\nvassal_opinion = 5", "Les gens de l'Unicité", "The People of Oneness", "Un Dieu, une parole, un seul prêche de Tripoli à Tolède.", "One God, one word, one sermon from Tripoli to Toledo."),
+        ("oumma_almohad_unity_modifier", "piety_positive", "monthly_dynasty_prestige_mult = 0.15\nmonthly_legitimacy_add = 0.5\nvassal_opinion = 5", "Les gens de l'Unicité", "The People of Oneness", "Un Dieu, une parole, un seul prêche de Tripoli à Séville.", "One God, one word, one sermon from Tripoli to Seville."),
     )
     S.put("common/modifiers/oumma_almohad_modifiers.txt", "\n" + mods_file(rows))
     for k, _, _, fr, en, dfr, den in rows:
@@ -375,7 +375,7 @@ def events():
        trigger="NOT = { has_global_variable = oumma_almohad_traveler_seen }", immediate="set_global_variable = { name = oumma_almohad_traveler_seen value = yes }\n")
 
     # La montagne ----------------------------------------------------------------------------
-    ev(1, ("Sous l'arbre de Tinmal", "Beneath the Tree at Tinmal"),
+    ev(1, ("Sous le caroubier", "Beneath the Carob Tree"),
        ("J'ai été chassé de Bougie, de Fès, de Marrakech. Ici, la vallée se ferme derrière vous comme une main. J'ai décrit aux gens de la montagne l'homme qui doit venir remplir la terre de justice : son nom, son père, son visage. Je n'ai rien ajouté. Il y a eu un silence, puis dix hommes se sont levés, sous un caroubier, et ils ont dit que tout cela se trouvait déjà devant eux. [pupil.GetFirstName|U] a tendu la main le premier.",
         "I have been driven out of Béjaïa, out of Fez, out of Marrakesh. Here, the valley closes behind you like a hand. I described to the people of the mountain the man who must come to fill the earth with justice: his name, his father, his face. I added nothing. There was a silence, then ten men rose, beneath a carob tree, and said that all of this was already before them. [pupil.GetFirstName|U] was the first to hold out his hand."),
        [

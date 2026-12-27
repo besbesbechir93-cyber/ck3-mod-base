@@ -1,0 +1,57 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+oumma_dawa_counsel_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_erudition.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_dawa
+			NOT = { has_variable = war }
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_dawa }
+			save_scope_as = story
+		}
+		trigger_event = oumma_dawa.0040
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 60
+	}
+}
+
+oumma_dawa_works_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_dawa
+			NOT = { has_variable = war }
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_dawa }
+			save_scope_as = story
+		}
+		trigger_event = oumma_dawa.0041
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 60
+	}
+}

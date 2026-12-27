@@ -283,7 +283,7 @@ oumma_cordoba.0011 = {
 	trigger = {
 		exists = scope:story
 		scope:story.story_owner = root
-
+		current_date < 889.1.1
 		scope:story = { NOT = { has_variable = seen_11 } }
 	}
 	immediate = {
@@ -399,7 +399,8 @@ oumma_cordoba.0012 = {
 	trigger = {
 		exists = scope:story
 		scope:story.story_owner = root
-		current_date < 890.1.1
+		current_date >= 870.1.1
+		current_date < 888.1.1
 		scope:story = { NOT = { has_variable = seen_12 } }
 	}
 	immediate = {

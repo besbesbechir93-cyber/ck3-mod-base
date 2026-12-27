@@ -1,55 +1,18 @@
-"""Récits « Le prêcheur de la montagne » et « Le Mahdi » (0.13.0).
+"""Récits « Le prêcheur de la montagne » et « Le Mahdi » (0.13.0, allongés en 0.15.0).
 
 Avant : dès 893, Abu Abdallah prêche chez les Kutama. Le souverain de Kairouan vit ce récit ; la force qu'il laisse
 à la prédication (oumma_dawa, 0 à 100) règle l'armée du soulèvement de gen E-089 (oumma_rival_mahdi_war).
 Le calife de Bagdad, lui, poursuit l'imam caché.
 Après : si le Mahdi gagne, son récit commence. Promesse, doutes, ville nouvelle, succession, puis la révolte de
-l'Homme à l'âne, vraie guerre où le royaume peut se perdre.
+l'Homme à l'âne, vraie guerre où le royaume peut se perdre. Puis l'Égypte et la fondation du Caire.
+Les actes ajoutés sont dans mahdi_war.py (la guerre vue de Kairouan) et mahdi_nile.py (décisions, Égypte, Caire).
 
     python3 tools/gen/v12/gen_mahdi_story.py
 """
-from story_lib import Story, can_pay, later, legit, like, log, mods_file, opt, pay, poor, stress, write_loc
-
-A = Story("oumma_dawa", "gen_mahdi_story.py", {
-    "dawa": ("Prédication chez les Kutama", "Preaching Among the Kutama", -1,
-             "change_global_variable = {{ name = oumma_dawa add = {n} }}\nclamp_global_variable = {{ name = oumma_dawa min = 0 max = 100 }}"),
-})
-M = Story("oumma_mahdi", "gen_mahdi_story.py", {
-    "fervor": ("Foi des Kutama", "Faith of the Kutama", 1, ""),
-    "order": ("Paix de l'Ifriqiya", "Peace of Ifriqiya", 1, ""),
-})
-D = lambda n: A.g("dawa", n)    # noqa: E731
-F = lambda n: M.g("fervor", n)  # noqa: E731
-O = lambda n: M.g("order", n)   # noqa: E731
-
-GT = "exists = scope:story\nscope:story.story_owner = root\n"
-ALIVE = "{ is_alive = yes is_imprisoned = no }\n"
-
-
-def ref(var, name=None):
-    return f"scope:story.var:{var} ?= {{ save_scope_as = {name or var} }}\n"
-
-
-def has(var):
-    return f"scope:story.var:{var} ?= {ALIVE}"
-
-
-def setv(name, value="yes"):
-    return f"hidden_effect = {{ scope:story = {{ set_variable = {{ name = {name} value = {value} }} }} }}\n"
-
-
-def flagged(name):
-    return f"scope:story = {{ has_variable = {name} }}\n"
-
-
-def cmod(key, years):
-    return f"add_character_modifier = {{ modifier = {key} years = {years} }}\n"
-
-
-PRE = ref("preacher")
-MIS = ref("missionary")
-YAZ = ref("donkey_man")
-DESERT = "scope:donkey_man ?= {\n\tadd_character_modifier = { modifier = oumma_mahdi_desertion_modifier years = 5 }\n}\n"
+from mahdi_common import (A, D, DESERT, F, GT, M, MIS, N, O, PRE, V, YAZ, cmod, flagged, has, ref, setv)
+from story_lib import can_pay, later, legit, like, log, mods_file, opt, pay, poor, stress, write_loc
+import mahdi_nile
+import mahdi_war
 
 
 ###############################################################################
@@ -66,6 +29,7 @@ oumma_story_dawa = {
 	visualization = {
 		custom_string_key = oumma_dawa_story_info
 		character = { variable_name = "preacher" label = "oumma_dawa_preacher_label" }
+		character = { variable_name = "brother" label = "oumma_dawa_brother_label" }
 		basic_counter = {
 			variable_name = "dawa"
 			min = 0
@@ -73,10 +37,18 @@ oumma_story_dawa = {
 			label = "oumma_dawa_dawa_label"
 			tooltip = "oumma_dawa_dawa_label_tt"
 		}
+		basic_counter = {
+			variable_name = "will"
+			min = 0
+			max = 100
+			label = "oumma_dawa_will_label"
+			tooltip = "oumma_dawa_will_label_tt"
+		}
 	}
 
 	on_setup = {
 		set_variable = { name = dawa value = 40 }
+		set_variable = { name = will value = 50 }
 		set_global_variable = { name = oumma_dawa value = 40 }
 	}
 	on_end = {}
@@ -94,9 +66,45 @@ oumma_story_dawa = {
 		}
 	}
 
+	# La guerre du soulèvement, vue du palais.
+	effect_group = {
+		days = { 60 100 }
+		trigger = {
+			has_variable = war
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:will <= 25
+					NOT = { has_variable = merchants_came }
+				}
+				effect = {
+					set_variable = { name = merchants_came value = yes days = 400 }
+					story_owner = { trigger_event = oumma_dawa.0108 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:will >= 70
+					NOT = { has_variable = seen_111 }
+				}
+				effect = { story_owner = { trigger_event = oumma_dawa.0111 } }
+			}
+			triggered_effect = {
+				trigger = { always = yes }
+				effect = { story_owner = { trigger_event = { on_action = oumma_dawa_war_events } } }
+			}
+		}
+	}
+
 	effect_group = {
 		days = { 260 460 }
 		trigger = {
+			NOT = { has_variable = war }
 			story_owner = {
 				is_alive = yes
 				is_imprisoned = no
@@ -142,6 +150,13 @@ oumma_story_mahdi = {
 			label = "oumma_mahdi_order_label"
 			tooltip = "oumma_mahdi_order_label_tt"
 		}
+		basic_counter = {
+			variable_name = "nile"
+			min = 0
+			max = 100
+			label = "oumma_mahdi_nile_label"
+			tooltip = "oumma_mahdi_nile_label_tt"
+		}
 	}
 
 	on_setup = {
@@ -151,12 +166,14 @@ oumma_story_mahdi = {
 		set_variable = { name = beats value = 0 }
 		set_variable = { name = mahdia value = 0 }
 		set_variable = { name = donkey value = 0 }
+		set_variable = { name = nile value = 0 }
+		set_variable = { name = seat value = title:k_africa }
 	}
 	on_end = {}
 
 	on_owner_death = {
 		save_scope_as = story
-		title:k_africa = { trigger_event = { id = oumma_mahdi.9980 delayed = yes } }
+		var:seat = { trigger_event = { id = oumma_mahdi.9980 delayed = yes } }
 	}
 
 	effect_group = {
@@ -183,10 +200,27 @@ oumma_story_mahdi = {
 		}
 	}
 
+	# L'armée de Jawhar est en route.
+	effect_group = {
+		days = { 70 120 }
+		trigger = {
+			has_variable = nile_war
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { story_owner = { trigger_event = { on_action = oumma_mahdi_nile_war_events } } }
+		}
+	}
+
 	effect_group = {
 		days = { 190 320 }
 		trigger = {
 			NOT = { has_variable = donkey_war }
+			NOT = { has_variable = nile_war }
 			story_owner = {
 				is_alive = yes
 				is_imprisoned = no
@@ -203,6 +237,32 @@ oumma_story_mahdi = {
 					story_owner = { trigger_event = oumma_mahdi.0103 }
 				}
 			}
+			# Le Caire : deux issues, selon ce que l'on a gardé des deux promesses.
+			triggered_effect = {
+				trigger = { var:phase = 4 var:beats >= 14 }
+				effect = {
+					if = {
+						limit = { oumma_mahdi_final_value >= 110 }
+						story_owner = { trigger_event = oumma_mahdi.0530 }
+					}
+					else = { story_owner = { trigger_event = oumma_mahdi.0531 } }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 4 }
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_mahdi_cairo_events } }
+				}
+			}
+			# L'Égypte est déjà à lui, par une autre guerre ou un héritage.
+			triggered_effect = {
+				trigger = {
+					var:phase >= 2
+					title:c_cairo.holder ?= story_owner
+				}
+				effect = { oumma_mahdi_enter_egypt_effect = yes }
+			}
 			# L'Homme à l'âne : une rumeur, une prison, une armée.
 			triggered_effect = {
 				trigger = { oumma_mahdi_donkey_due_trigger = yes var:donkey = 0 }
@@ -212,9 +272,20 @@ oumma_story_mahdi = {
 				}
 			}
 			triggered_effect = {
-				trigger = { var:donkey = 1 }
+				trigger = { var:donkey = 1 var:phase <= 2 }
 				effect = {
 					story_owner = { trigger_event = oumma_mahdi.0301 }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 3 var:beats >= 26 }
+				effect = { story_owner = { trigger_event = oumma_mahdi.0532 } }
+			}
+			triggered_effect = {
+				trigger = { var:phase = 3 }
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_mahdi_nile_events } }
 				}
 			}
 			triggered_effect = {
@@ -256,8 +327,8 @@ oumma_story_mahdi = {
         ("oumma_story_dawa", "Le prêcheur de la montagne", "The Preacher in the Mountains"),
         ("oumma_story_dawa_desc", "Dans les montagnes des Kutama, un inconnu venu du Yémen annonce un maître que personne n'a vu. Les villages cessent un à un d'envoyer l'impôt à Kairouan.",
          "In the mountains of the Kutama, a stranger from Yemen announces a master nobody has seen. One by one, the villages stop sending their taxes to Kairouan."),
-        ("oumma_dawa_story_info", "Vers 908, le Mahdi se soulève et attaque le souverain de Kairouan. Plus la prédication est forte à ce moment-là, plus son armée est grande. Sous 10, le soulèvement est retardé d'un an.",
-         "Around 908, the Mahdi rises and attacks the ruler of Kairouan. The stronger the preaching is by then, the larger his army. Below 10, the rising is delayed by a year."),
+        ("oumma_dawa_story_info", "Vers 908, le Mahdi se soulève et attaque le souverain de Kairouan. Plus la prédication est forte à ce moment-là, plus son armée est grande. Sous 10, le soulèvement est retardé d'un an. Le récit continue pendant la guerre : la fermeté de Kairouan décidera de ce que la ville supportera pour vous.",
+         "Around 908, the Mahdi rises and attacks the ruler of Kairouan. The stronger the preaching is by then, the larger his army. Below 10, the rising is delayed by a year. The story goes on during the war: the resolve of Kairouan will decide how much the city is willing to bear for you."),
         ("oumma_dawa_preacher_label", "Le prêcheur", "The Preacher"),
         ("oumma_dawa_dawa_label", "Prédication chez les Kutama", "Preaching Among the Kutama"),
         ("oumma_dawa_dawa_label_tt", "Monte un peu chaque année. Règle la taille de l'armée du Mahdi.", "Rises a little every year. Sets the size of the Mahdi's army."),
@@ -276,6 +347,7 @@ oumma_dawa_host_trigger = {
 
 # scope = récit du Mahdi. L'Homme à l'âne se montre une génération après la victoire, plus tôt si le Mahdi est mort.
 oumma_mahdi_donkey_due_trigger = {
+	var:phase <= 2
 	OR = {
 		var:beats >= 28
 		AND = {
@@ -409,10 +481,31 @@ oumma_dawa_transfer_effect = {
 	else = { end_story = yes }
 }
 
-# scope = récit, chaque mois.
+# scope = récit, chaque mois. Le soulèvement n'arrête pas le récit : il continue pendant la guerre.
 oumma_dawa_upkeep_effect = {
 	save_scope_as = story
 	if = {
+		limit = {
+			story_owner = {
+				is_alive = yes
+				any_character_war = {
+					using_cb = oumma_rival_mahdi_war
+					primary_defender = scope:story.story_owner
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = war } }
+			set_variable = { name = war value = yes }
+			story_owner = { trigger_event = { id = oumma_dawa.0100 days = 5 } }
+		}
+		else = {
+			change_variable = { name = will add = -1 }
+			clamp_variable = { name = will min = 0 max = 100 }
+		}
+		set_variable = { name = dawa value = global_var:oumma_dawa }
+	}
+	else_if = {
 		limit = {
 			OR = {
 				has_global_variable = oumma_rival_mahdi_done
@@ -472,20 +565,28 @@ oumma_mahdi_figures_effect = {
 		limit = { var:donkey_man ?= { is_alive = yes } }
 		add_to_variable_list = { name = figures target = var:donkey_man }
 	}
+	if = {
+		limit = { var:brother ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:brother }
+	}
+	if = {
+		limit = { var:jawhar ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:jawhar }
+	}
 }
 
 oumma_mahdi_transfer_effect = {
 	save_scope_as = story
 	if = {
 		limit = {
-			title:k_africa.holder ?= {
+			var:seat.holder ?= {
 				is_alive = yes
 				is_landed = yes
 				dynasty ?= scope:story.var:founder.dynasty
 				NOT = { any_owned_story = { story_type = oumma_story_mahdi } }
 			}
 		}
-		title:k_africa.holder = { save_scope_as = new_host }
+		var:seat.holder = { save_scope_as = new_host }
 		make_story_owner = scope:new_host
 		oumma_mahdi_figures_effect = yes
 		if = {
@@ -493,6 +594,17 @@ oumma_mahdi_transfer_effect = {
 			set_variable = { name = heir_reigns value = yes }
 			scope:new_host = { trigger_event = { id = oumma_mahdi.0250 days = 3 } }
 		}
+	}
+	# Le siège est perdu, mais l'autre rive tient encore.
+	else_if = {
+		limit = {
+			var:seat = title:k_egypt
+			story_owner = {
+				is_alive = yes
+				has_title = title:k_africa
+			}
+		}
+		set_variable = { name = seat value = title:k_africa }
 	}
 	# Le royaume est passé à une autre maison.
 	else = {
@@ -514,8 +626,19 @@ oumma_mahdi_transfer_effect = {
 # scope = récit, chaque mois.
 oumma_mahdi_upkeep_effect = {
 	save_scope_as = story
+	# L'expédition a pris fin sans vainqueur : le maître du Nil a changé.
 	if = {
-		limit = { NOT = { title:k_africa.holder ?= story_owner } }
+		limit = {
+			has_variable = nile_war
+			NOT = { has_variable = nile_war_begins }
+			story_owner = {
+				NOT = { any_character_war = { using_cb = oumma_mahdi_egypt_war } }
+			}
+		}
+		remove_variable = nile_war
+	}
+	if = {
+		limit = { NOT = { var:seat.holder ?= story_owner } }
 		oumma_mahdi_transfer_effect = yes
 	}
 	else = {
@@ -523,11 +646,13 @@ oumma_mahdi_upkeep_effect = {
 		change_variable = { name = order add = 0.1 }
 		clamp_variable = { name = fervor min = 0 max = 100 }
 		clamp_variable = { name = order min = 0 max = 100 }
+		clamp_variable = { name = nile min = 0 max = 100 }
 		oumma_mahdi_figures_effect = yes
 		if = {
 			limit = {
 				var:fervor <= 15
 				NOT = { has_variable = kutama_leaving }
+				var:phase < 4
 				story_owner = { has_character_modifier = oumma_rival_kutama_state_modifier }
 			}
 			set_variable = { name = kutama_leaving value = yes days = 120 }
@@ -542,7 +667,7 @@ oumma_mahdi_upkeep_effect = {
 				}
 			}
 			story_owner = { trigger_event = oumma_mahdi.0310 }
-			end_story = yes
+			oumma_mahdi_after_donkey_effect = yes
 		}
 		# Pendant la guerre, les villes choisissent leur camp, une fois.
 		else_if = {
@@ -694,8 +819,8 @@ oumma_mahdi_dai_target_trigger = {
         ("oumma_story_mahdi", "Le Mahdi", "The Mahdi"),
         ("oumma_story_mahdi_desc", "Il devait remplir la terre de justice comme elle avait été remplie d'iniquité. Il a pris Kairouan. Reste à gouverner des hommes qui attendaient la fin des temps.",
          "He was to fill the earth with justice as it had been filled with wrong. He has taken Kairouan. What remains is to govern men who were waiting for the end of time."),
-        ("oumma_mahdi_story_info", "Les Kutama veulent un prophète, les villes veulent un roi, et ce qui plaît aux uns fâche les autres. Une génération après la victoire, une grande révolte menacera le royaume : sa taille dépendra de ces deux jauges. Ce récit passe à vos héritiers.",
-         "The Kutama want a prophet, the cities want a king, and what pleases one angers the other. A generation after the victory, a great revolt will threaten the kingdom: its size will depend on these two gauges. This story passes to your heirs."),
+        ("oumma_mahdi_story_info", "Les Kutama veulent un prophète, les villes veulent un roi, et ce qui plaît aux uns fâche les autres. Une génération après la victoire, une grande révolte menacera le royaume : sa taille dépendra de ces deux jauges. Au-delà du désert, l'Égypte attend celui qui aura préparé la route : on peut y aller avant la révolte, ou après, ou jamais. Ce récit passe à vos héritiers.",
+         "The Kutama want a prophet, the cities want a king, and what pleases one angers the other. A generation after the victory, a great revolt will threaten the kingdom: its size will depend on these two gauges. Beyond the desert, Egypt waits for the one who has prepared the road: go before the revolt, or after it, or never. This story passes to your heirs."),
         ("oumma_mahdi_figures_label", "Autour du trône", "Around the Throne"),
         ("oumma_mahdi_fervor_label", "Foi des Kutama", "Faith of the Kutama"),
         ("oumma_mahdi_fervor_label_tt", "S'use avec le temps. À 15, les Kutama rentrent chez eux.", "Wears away with time. At 15, the Kutama go home."),
@@ -865,7 +990,7 @@ oumma_mahdi_donkey_war = {
 				trigger_event = { id = oumma_mahdi.0310 days = 2 }
 				random_owned_story = {
 					limit = { story_type = oumma_story_mahdi }
-					end_story = yes
+					oumma_mahdi_after_donkey_effect = yes
 				}
 			}
 			""" + lg("donkey_war", "|won_by=fatimids") + """
@@ -943,9 +1068,9 @@ def dawa_events():
        ("Il ne prêche plus seulement contre Bagdad. Il prêche contre moi. Mes coupes, mes chanteuses, ce que j'ai fait à mes frères ou ce qu'on dit que j'ai fait : tout y est, avec des chiffres. Le pire est que les gens de Kairouan, qui détestent les hérétiques, hochent la tête en écoutant. L'imam de la grande mosquée me demande une audience. Il a cet air doux qu'on prend avec les malades.",
         "He no longer preaches only against Baghdad. He preaches against me. My cups, my singing girls, what I did to my kin or what they say I did: it is all there, with figures. The worst of it is that the people of Kairouan, who hate heretics, nod as they listen. The imam of the great mosque requests an audience. He wears that gentle look one keeps for the sick."),
        [
-           opt("Qu'on vide les jarres dans la cour, devant tout le monde.", "Pour out the jars in the courtyard, before everyone.", D(-20) + "add_piety = major_piety_gain\n" + cmod("oumma_dawa_penitent_modifier", 10) + stress(drunkard="major", temperate="-major", zealous="-medium", arrogant="medium"), 40),
-           opt("Remettre les taxes que la Loi ne prévoit pas.", "Lift the taxes that the Law does not allow.", pay("medium") + D(-15) + legit("minor_legitimacy_gain") + stress(greedy="medium", generous="-minor"), 40, poor("medium"), can_pay("medium")),
-           opt("Que l'imam boive avec moi. Nous verrons son air doux.", "Let the imam drink with me. We shall see about that gentle look.", D(20) + "add_piety = major_piety_loss\nadd_stress = medium_stress_loss\n", 15),
+           opt("Qu'on vide les jarres dans la cour, devant tout le monde.", "Pour out the jars in the courtyard, before everyone.", D(-20) + V(15) + "add_piety = major_piety_gain\n" + cmod("oumma_dawa_penitent_modifier", 10) + stress(drunkard="major", temperate="-major", zealous="-medium", arrogant="medium"), 40),
+           opt("Remettre les taxes que la Loi ne prévoit pas.", "Lift the taxes that the Law does not allow.", pay("medium") + D(-15) + V(10) + legit("minor_legitimacy_gain") + stress(greedy="medium", generous="-minor"), 40, poor("medium"), can_pay("medium")),
+           opt("Que l'imam boive avec moi. Nous verrons son air doux.", "Let the imam drink with me. We shall see about that gentle look.", D(20) + V(-15) + "add_piety = major_piety_loss\nadd_stress = medium_stress_loss\n", 15),
        ], left=("root", "drink_goblet"), theme="faith", bg="relaxing_room", trigger=GT, once=True)
 
     ev(12, ("Mila est tombée", "Mila Has Fallen"),
@@ -978,9 +1103,9 @@ def dawa_events():
        ("Quarante mille hommes, me dit-on. J'en compte moins. Les cavaliers arabes ont de belles robes et de vieux griefs, les gardes noirs n'ont pas été payés depuis l'été, et mon meilleur général a demandé hier, d'un ton léger, si l'Égypte était agréable en hiver. Là-bas, dans la montagne, on ne passe pas de revues. On compte les jours.",
         "Forty thousand men, they tell me. I count fewer. The Arab horsemen have fine robes and old grievances, the black guards have not been paid since summer, and yesterday my best general asked, in a light tone, whether Egypt was pleasant in winter. Over there, in the mountains, they hold no reviews. They count the days."),
        [
-           opt("Payez tout le monde. Tout de suite, tout.", "Pay everyone. Now, in full.", pay("major") + D(-15) + cmod("oumma_dawa_watchtowers_modifier", 10), 55, poor("major"), can_pay("major")),
+           opt("Payez tout le monde. Tout de suite, tout.", "Pay everyone. Now, in full.", pay("major") + D(-15) + V(15) + cmod("oumma_dawa_watchtowers_modifier", 10), 55, poor("major"), can_pay("major")),
            opt("Le général restera à mes côtés. Il n'ira pas en Égypte.", "The general will stay by my side. He will not see Egypt.", D(-5) + "add_dread = medium_dread_gain\n" + stress(trusting="minor", paranoid="-medium"), 40),
-           opt("Préparez trente chameaux, sans bruit.", "Ready thirty camels, quietly.", D(15) + "add_gold = medium_gold_value\nadd_prestige = major_prestige_loss\n" + stress(brave="major", craven="-medium"), 15, "ai_value_modifier = { ai_boldness = -0.5 }"),
+           opt("Préparez trente chameaux, sans bruit.", "Ready thirty camels, quietly.", D(15) + V(-15) + setv("camels") + "add_gold = medium_gold_value\nadd_prestige = major_prestige_loss\n" + stress(brave="major", craven="-medium"), 15, "ai_value_modifier = { ai_boldness = -0.5 }"),
        ], left=("root", "marshal"), theme="war", bg="army_camp", trigger=GT + "current_date >= 904.1.1", once=True)
 
     ev(15, ("Le percepteur ne monte plus", "The Collector Climbs No More"),
@@ -988,7 +1113,7 @@ def dawa_events():
         "Three more valleys. Not a thief is to be found there anymore, nor a jar of wine, nor a seal bearing my name. The men give the preacher a fifth of their goods and call it \"the deposit\". A deposit is returned to its owner. I would like to know what they intend to do with me on the day the owner comes."),
        [
            opt("Fermez les marchés de la plaine aux Kutama.", "Close the markets of the plain to the Kutama.", D(-10) + "add_gold = minor_gold_loss\n", 40),
-           opt("Offrez la même justice dans mes villes.", "Offer the same justice in my own cities.", pay("minor") + D(-10) + legit("miniscule_legitimacy_gain") + stress(just="-minor", arbitrary="minor"), 40, "", can_pay("minor")),
+           opt("Offrez la même justice dans mes villes.", "Offer the same justice in my own cities.", pay("minor") + D(-10) + V(10) + legit("miniscule_legitimacy_gain") + stress(just="-minor", arbitrary="minor"), 40, "", can_pay("minor")),
            opt("L'an prochain. Il y a plus pressé.", "Next year. There are more pressing matters.", D(10), 40),
        ], left=("root", "personality_rational"), theme="stewardship", bg="council_chamber", trigger=GT + "NOT = { has_character_flag = oumma_dawa_collector }", immediate="add_character_flag = { flag = oumma_dawa_collector years = 4 }\n")
 
@@ -1005,7 +1130,7 @@ def dawa_events():
            opt("Arrêtez-le. Avant ce soir.", "Arrest him. Before tonight.",
                A.duel(20, "a", "intrigue", "decent_skill_rating",
                       ("La maison est vide, mais le coffre à lettres est plein", "The house is empty, but the letter chest is full", D(-20) + step(1) + "add_prestige = medium_prestige_gain\n"),
-                      ("Le thé est encore chaud", "The tea is still warm", D(5) + step(1))), 50),
+                      ("Le pain est encore chaud", "The bread is still warm", D(5) + step(1))), 50),
            opt("Ne le touchez pas. Lisez ses lettres.", "Do not touch him. Read his letters.", D(-10) + step(1) + "add_intrigue_lifestyle_xp = 1000\n" + stress(patient="-minor", impatient="minor"), 40),
            opt("Un drapier. Vous me réveillez pour un drapier.", "A draper. You woke me for a draper.", D(10) + step(9), 25),
        ], left=("root", "reading"), theme="intrigue", bg="study", trigger=BT + "NOT = { has_global_variable = oumma_dawa_hunt }")
@@ -1040,7 +1165,7 @@ def dawa_events():
 
 def mahdi_events():
     ev = M.ev
-    N = "oumma_mahdi"
+    NS = "oumma_mahdi"
     # La promesse --------------------------------------------------------------
     ev(1, ("L'attendu", "The Awaited One"),
        ("Ils ont vidé les rues pour me voir et maintenant ils se taisent. Je sais ce qu'ils cherchent sur mon visage : un grain de beauté, une lumière, un signe décrit dans un livre. Pendant des années j'ai été un nom que l'on chuchotait. Un nom ne transpire pas, ne boite pas après une longue étape. Au premier rang, un vieux Kutama pleure et tend la main vers ma botte. Il a perdu deux fils pour m'amener jusqu'ici.",
@@ -1080,9 +1205,9 @@ def mahdi_events():
            opt("Le recevoir seul. Lui rappeler les années de prison.", "Receive him alone. Remind him of the years in prison.",
                M.duel(103, "a", "diplomacy", "scope:missionary",
                       ("Il pleure, et demande pardon d'avoir douté", "He weeps, and asks forgiveness for doubting", F(20) + like("missionary", "trust", 40) + setv("missionary_loyal")),
-                      ("« Je ne sais plus qui j'ai délivré », dit-il", "\"I no longer know whom I set free,\" he says", F(-10) + later(104, N, "{ 60 150 }"))), 40, "ai_value_modifier = { ai_compassion = 0.5 }"),
-           opt("Le couvrir d'honneurs, et l'éloigner de l'armée.", "Shower him with honors, and keep him away from the army.", pay("medium") + F(-5) + O(5) + later(104, N, "{ 120 240 }"), 35, poor("medium"), can_pay("medium")),
-           opt("Il en sait trop, et il est trop aimé.", "He knows too much, and is loved too well.", later(105, N, "{ 10 30 }") + stress(compassionate="medium", honest="medium", paranoid="-medium"), 35, "ai_value_modifier = { ai_honor = -0.5 }"),
+                      ("« Je ne sais plus qui j'ai délivré », dit-il", "\"I no longer know whom I set free,\" he says", F(-10) + later(104, NS, "{ 60 150 }"))), 40, "ai_value_modifier = { ai_compassion = 0.5 }"),
+           opt("Le couvrir d'honneurs, et l'éloigner de l'armée.", "Shower him with honors, and keep him away from the army.", pay("medium") + F(-5) + O(5) + later(104, NS, "{ 120 240 }"), 35, poor("medium"), can_pay("medium")),
+           opt("Il en sait trop, et il est trop aimé.", "He knows too much, and is loved too well.", later(105, NS, "{ 10 30 }") + stress(compassionate="medium", honest="medium", paranoid="-medium"), 35, "ai_value_modifier = { ai_honor = -0.5 }"),
        ], left=("root", "worry"), right=("scope:missionary", "shame"), theme="faith", bg="corridor_day", trigger=GT + has("missionary"), immediate=MIS)
 
     ev(104, ("Le serment des tentes", "The Oath in the Tents"),
@@ -1092,9 +1217,9 @@ def mahdi_events():
            opt("Entrer sous la tente, seul, et m'asseoir parmi eux.", "Walk into the tent, alone, and sit down among them.",
                M.duel(104, "a", "prowess", "scope:missionary",
                       ("Personne ne dégaine. L'un après l'autre, ils baissent les yeux", "Nobody draws. One after another, they lower their eyes", F(25) + "add_prestige = massive_prestige_gain\n" + setv("missionary_loyal")),
-                      ("Un couteau sort trop tôt. Vos gardes, qui suivaient, font le reste", "A knife comes out too soon. Your guards, who had followed, do the rest", "increase_wounds_no_death_effect = { REASON = fight }\n" + F(-20) + M.tip("missionary_dies", "[missionary.GetFirstName|U] meurt.", "[missionary.GetFirstName|U] dies.", "scope:missionary = { death = { death_reason = death_execution killer = root } }\nscope:story = { set_variable = { name = martyr value = yes } }\n")))
+                      ("Un couteau sort trop tôt. Vos gardes, qui suivaient, font le reste", "A knife comes out too soon. Your guards, who had followed, do the rest", "increase_wounds_no_death_effect = { REASON = fight }\n" + F(-20) + M.tip("missionary_dies", "[missionary.GetFirstName|U] meurt.", "[missionary.GetFirstName|U] dies.", "scope:missionary = { death = { death_reason = death_execution killer = root } }\nscope:story.var:brother ?= {\n\tif = {\n\t\tlimit = { is_alive = yes is_courtier_of = root }\n\t\tdeath = { death_reason = death_execution killer = root }\n\t}\n}\nscope:story = { set_variable = { name = martyr value = yes } }\n")))
                + stress(brave="-major", craven="major"), 25, "ai_value_modifier = { ai_boldness = 0.5 }"),
-           opt("L'inviter à déjeuner.", "Invite him to dine.", later(105, N, "{ 5 10 }") + stress(honest="medium", compassionate="medium"), 60),
+           opt("L'inviter à déjeuner.", "Invite him to dine.", later(105, NS, "{ 5 10 }") + stress(honest="medium", compassionate="medium"), 60),
            opt("Lui offrir un navire et un exil : qu'il retourne au Yémen.", "Offer him a ship and exile: let him go back to Yemen.", pay("minor") + F(-15) + O(5) + like("missionary", "grateful", 20) + "scope:missionary = { move_to_pool = yes }\n", 30, "ai_value_modifier = { ai_compassion = 0.5 }", can_pay("minor")),
        ], left=("root", "shock"), right=("scope:missionary", "grief"), theme="intrigue", bg="army_camp", trigger=GT + has("missionary"), immediate=MIS)
 
@@ -1102,7 +1227,7 @@ def mahdi_events():
        ("La table est mise pour deux. Entre la porte du jardin et la salle, il y a trente pas, et mes gardes attendent au vingtième. [missionary.GetFirstName|U] arrive à l'heure, dans sa vieille robe de laine, celle qu'il portait sous l'arbre. Il regarde les hommes, puis la fenêtre où je me tiens. « Fais vite, mon fils, dit-il au premier garde. Celui à qui tu m'as ordonné d'obéir t'ordonne cela. »",
         "The table is laid for two. Between the garden gate and the hall there are thirty paces, and my guards wait at the twentieth. [missionary.GetFirstName|U] arrives on time, in his old woolen robe, the one he wore under the tree. He looks at the men, then at the window where I stand. \"Be quick, my son,\" he says to the first guard. \"The one whom I taught you to obey has commanded it.\""),
        [
-           opt("Fermer les yeux.", "Close my eyes.", M.tip("missionary_dies", "[missionary.GetFirstName|U] meurt.", "[missionary.GetFirstName|U] dies.", "scope:missionary = { death = { death_reason = death_execution killer = root } }\nscope:story = { set_variable = { name = martyr value = yes } }\n") + F(-25) + O(10) + "add_dread = major_dread_gain\nadd_stress = major_stress_gain\n", 65),
+           opt("Fermer les yeux.", "Close my eyes.", M.tip("missionary_dies", "[missionary.GetFirstName|U] meurt.", "[missionary.GetFirstName|U] dies.", "scope:missionary = { death = { death_reason = death_execution killer = root } }\nscope:story.var:brother ?= {\n\tif = {\n\t\tlimit = { is_alive = yes is_courtier_of = root }\n\t\tdeath = { death_reason = death_execution killer = root }\n\t}\n}\nscope:story = { set_variable = { name = martyr value = yes } }\n") + F(-25) + O(10) + "add_dread = major_dread_gain\nadd_stress = major_stress_gain\n", 65),
            opt("Arrêtez ! Qu'il monte. Le repas refroidit.", "Stop! Let him come up. The meal is getting cold.",
                M.chances(105, "b",
                          (60, "", "Vous mangez en silence, et vous vous comprenez", "You eat in silence, and you understand each other", F(20) + setv("missionary_loyal") + like("missionary", "grateful", 60) + "add_stress = major_stress_loss\n"),
@@ -1142,10 +1267,10 @@ def mahdi_events():
        ], left=("root", "thinking"), theme="faith", bg="army_camp", trigger=GT + "NOT = { scope:story = { has_variable = heir_reigns } }", once=True)
 
     ev(108, ("Le parfum de Raqqada", "The Scent of Raqqada"),
-       ("Dans les coffres des anciens émirs, il y a des soies de Constantinople, des échiquiers de cristal, un arbre d'argent dont les oiseaux chantent quand l'eau coule. Mon fils joue avec les oiseaux. Les Kutama regardent par les fenêtres. Ils ont suivi un homme en robe de laine, et ce soir le cuisinier me demande si je préfère la gazelle aux abricots ou au miel.",
-        "In the coffers of the old emirs there are silks from Constantinople, crystal chessboards, a silver tree whose birds sing when the water runs. My son plays with the birds. The Kutama look in through the windows. They followed a man in a woolen robe, and tonight the cook asks me whether I prefer the gazelle with apricots or with honey."),
+       ("Dans les coffres des anciens émirs, il y a des soies de Constantinople, des échiquiers de cristal, des brûle-parfums d'argent en forme d'oiseaux. Mon fils joue avec les oiseaux. Les Kutama regardent par les fenêtres. Ils ont suivi un homme en robe de laine, et ce soir le cuisinier me demande si je préfère la gazelle aux abricots ou au miel.",
+        "In the coffers of the old emirs there are silks from Constantinople, crystal chessboards, silver incense burners shaped like birds. My son plays with the birds. The Kutama look in through the windows. They followed a man in a woolen robe, and tonight the cook asks me whether I prefer the gazelle with apricots or with honey."),
        [
-           opt("Du pain et des olives. Et que l'arbre soit fondu en monnaie.", "Bread and olives. And melt the tree into coins.", F(15) + "add_gold = medium_gold_value\nadd_piety = medium_piety_gain\n" + stress(greedy="medium", gluttonous="medium", temperate="-medium", humble="-minor"), 45),
+           opt("Du pain et des olives. Et que les oiseaux soient fondus en monnaie.", "Bread and olives. And melt the birds into coins.", F(15) + "add_gold = medium_gold_value\nadd_piety = medium_piety_gain\n" + stress(greedy="medium", gluttonous="medium", temperate="-medium", humble="-minor"), 45),
            opt("Un calife doit éblouir. Ouvrez les portes, qu'on admire.", "A caliph must dazzle. Open the doors, let them admire.", F(-15) + O(10) + "add_prestige = major_prestige_gain\n" + stress(arrogant="-medium", humble="medium"), 40),
            opt("Aux abricots. Et tirez les rideaux.", "With apricots. And draw the curtains.", F(-20) + "add_stress = major_stress_loss\n", 20),
        ], left=("root", "interested"), theme="crown", bg="relaxing_room", trigger=GT, once=True)
@@ -1190,17 +1315,20 @@ def mahdi_events():
            opt("Le trésor à Mahdia, et moi à Kairouan, parmi les gens.", "The treasury in Mahdia, and I in Kairouan, among the people.", M.tip("mahdia_done", "Mahdia prospère, prête à vous abriter.", "Mahdia prospers, ready to shelter you.", "title:c_mahdiya = { add_county_modifier = { modifier = oumma_mahdi_city_modifier } }\nscope:story = { set_variable = { name = mahdia value = 3 } }\n") + O(20) + "add_prestige = medium_prestige_gain\n", 30),
        ], left=("root", "personality_content"), theme="crown", bg="docks", trigger=GT + "scope:story.var:mahdia = 2\ntitle:c_mahdiya.holder ?= {\n\tOR = {\n\t\tthis = root\n\t\ttarget_is_liege_or_above = root\n\t}\n}")
 
-    ev(210, ("Une généalogie", "A Genealogy"),
-       ("Le document vient de Bagdad, avec quarante signatures : juges, savants, et même des descendants du Prophète. Il établit, en termes choisis, que mon aïeul était forgeron, ou juif, ou peut-être les deux, les signataires n'ayant pu s'accorder. On en a déjà collé des copies au marché de Kairouan. Mon secrétaire me demande où est notre généalogie à nous. Je lui réponds qu'elle est cachée, comme l'étaient mes pères. Il note : « cachée ».",
-        "The document comes from Baghdad, with forty signatures: judges, scholars, even descendants of the Prophet. It establishes, in choice terms, that my forefather was a blacksmith, or a Jew, or perhaps both, the signatories having failed to agree. Copies are already posted in the market of Kairouan. My secretary asks where our own genealogy is. I answer that it is hidden, as my fathers were. He writes down: \"hidden\"."),
+    ev(210, ("Le nom de mes pères", "The Names of My Fathers"),
+       ("Une lettre de Bagdad, puis dix. On y lit que je ne descends de personne : mon aïeul aurait été oculiste, ou forgeron, selon le secrétaire de service. Le marché de Kairouan en fait des plaisanteries. Mon propre scribe me demande, la plume levée, quels noms il faut écrire. Mes pères ont vécu cachés sous ceux d'autres hommes, et ils ont si bien réussi que même les fidèles s'y perdent.",
+        "One letter from Baghdad, then ten. They say that I descend from nobody: my forefather was an eye doctor, or a blacksmith, depending on which secretary was on duty. The market of Kairouan makes jokes of it. My own scribe asks me, pen raised, which names he should write. My fathers lived hidden under the names of other men, and did it so well that even the faithful lose their way."),
        [
-           opt("Ouvrir la main : une épée. « Voici mon aïeul. »", "Open my hand: a sword. \"Here is my forefather.\"", "add_dread = major_dread_gain\n" + F(15) + O(-10) + "add_prestige = medium_prestige_gain\n", 40, "ai_value_modifier = { ai_boldness = 0.5 }"),
-           opt("L'autre main : de l'or. « Et voici ma lignée. »", "The other hand: gold. \"And here is my lineage.\"", pay("major") + O(20) + legit("minor_legitimacy_gain"), 40, poor("major"), can_pay("major")),
-           opt("Publier les noms, tous, jusqu'à Ali.", "Publish the names, all of them, back to Ali.",
+           opt("« Si je ne suis personne, pourquoi m'ont-ils cherché de prison en prison ? »", "\"If I am nobody, why did they hunt me from prison to prison?\"",
+               M.duel(210, "a", "diplomacy", "decent_skill_rating",
+                      ("Le marché change de plaisanterie", "The market changes its joke", O(15) + "add_prestige = medium_prestige_gain\n"),
+                      ("« Pour vos dettes », répond le marché", "\"For your debts,\" the market replies", O(-10) + "add_prestige = minor_prestige_loss\n")), 45),
+           opt("Le premier qui en parle parlera à ma garde.", "The first to speak of it will speak to my guard.", "add_dread = major_dread_gain\n" + F(10) + O(-15), 30, "ai_value_modifier = { ai_boldness = 0.5 }"),
+           opt("Écrire aux fidèles du Yémen, avec tous les vrais noms, jusqu'à Ali.", "Write to the faithful of Yemen, with all the true names, back to Ali.",
                M.duel(210, "c", "learning", "decent_skill_rating",
-                      ("Les savants cherchent la faille, et ne la trouvent pas", "The scholars look for the flaw, and do not find it", legit("major_legitimacy_gain") + F(5) + O(10)),
-                      ("Un nom y figure deux fois", "One name appears twice", legit("medium_legitimacy_loss") + F(-10) + O(-10))), 35),
-       ], left=("root", "laugh"), theme="learning", bg="study", trigger=GT, once=True)
+                      ("La lettre est recopiée avec respect", "The letter is copied with reverence", legit("major_legitimacy_gain") + F(10)),
+                      ("Les noms ne sont pas ceux qu'on leur avait enseignés", "The names are not the ones they had been taught", legit("medium_legitimacy_loss") + F(-15))), 40),
+       ], left=("root", "personality_cynical"), theme="learning", bg="study", trigger=GT, once=True)
 
     ev(211, ("Les gens de Bahreïn", "The People of Bahrain"),
        ("Eux aussi attendaient un Mahdi. Ils ont cessé de m'écrire le jour où j'ai dit que c'était moi. Depuis, les Qarmates coupent les routes du hajj, et la rumeur dit qu'ils ont porté la main sur la Kaaba elle-même. Tout l'Islam me regarde : de loin, un ismaélien ressemble à un autre. Leur envoyé est assis devant moi. Il ne m'a pas appelé « imam ». Il m'a appelé « cousin ».",
@@ -1218,8 +1346,8 @@ def mahdi_events():
        ("Ce royaume n'est qu'une étape, je l'ai toujours dit. Mes missionnaires sont sur le Nil depuis des années. Ils écrivent que le Nil a été mauvais, que les soldats sont payés en promesses, et que dans certaines maisons on prie déjà à notre manière, volets fermés. Entre eux et moi, il y a trente étapes de désert, et des puits que l'on peut empoisonner.",
         "This kingdom is only a halt on the way; I have always said so. My missionaries have been on the Nile for years. They write that the flood was poor, that the soldiers are paid in promises, and that in certain houses people already pray as we do, behind closed shutters. Between them and me lie thirty marches of desert, and wells that can be poisoned."),
        [
-           opt("Les Kutama creuseront les puits. Moi, je suivrai.", "The Kutama will dig the wells. I will follow.", pay("major") + "add_pressed_claim = title:k_egypt\n" + cmod("oumma_mahdi_east_modifier", 8) + F(20), 50, poor("major") + "\nmodifier = { factor = 0.3 is_at_war = yes }", can_pay("major")),
-           opt("D'abord les cœurs, ensuite les murs. Doublez les missionnaires.", "Hearts first, walls later. Double the missionaries.", pay("medium") + "add_unpressed_claim = title:k_egypt\n" + F(10) + O(5), 45, poor("medium"), can_pay("medium")),
+           opt("Les Kutama creuseront les puits. Moi, je suivrai.", "The Kutama will dig the wells. I will follow.", pay("major") + "add_pressed_claim = title:k_egypt\n" + cmod("oumma_mahdi_east_modifier", 8) + F(20) + N(15), 50, poor("major") + "\nmodifier = { factor = 0.3 is_at_war = yes }", can_pay("major")),
+           opt("D'abord les cœurs, ensuite les murs. Doublez les missionnaires.", "Hearts first, walls later. Double the missionaries.", pay("medium") + "add_unpressed_claim = title:k_egypt\n" + F(10) + O(5) + N(20), 45, poor("medium"), can_pay("medium")),
            opt("L'Égypte a tué des hommes plus pressés que moi.", "Egypt has killed men in less of a hurry than I.", F(-15) + O(10), 30),
        ], left=("root", "personality_bold"), theme="war", bg="wilderness_desert", trigger=GT + "NOT = { title:k_egypt.holder ?= root }\nNOT = { has_title = title:c_cairo }", once=True)
 
@@ -1316,8 +1444,8 @@ def mahdi_events():
                   DONKEY[1] + " So this is why the Mahdi built upon the sea. \"For one hour,\" he had said, \"on a certain day.\" The day has come."),))
 
     ev(302, ("Kairouan ouvre ses portes", "Kairouan Opens Its Gates"),
-       ("Le marché a fermé à midi, ce qui n'arrive jamais. Une délégation est allée au-devant des révoltés avec du pain. Les juristes ont prononcé que combattre avec un hérétique contre un pire hérétique était permis, et ils ont mis une heure à décider lequel était le pire. Mon gouverneur a été jeté du haut de sa terrasse. Une phrase court la ville : « Nous avons retrouvé la voix du muezzin. »",
-        "The market closed at noon, which never happens. A delegation went out to meet the rebels with bread. The jurists ruled that fighting beside a heretic against a worse heretic was permitted, and took an hour to decide which one was worse. My governor was thrown from his own terrace. A phrase runs through the city: \"The muezzin has found his voice again.\""),
+       ("Le marché a fermé à midi, ce qui n'arrive jamais. Une délégation est allée au-devant des révoltés avec du pain. Les juristes ont prononcé que combattre avec un hérétique contre un pire hérétique était permis, et ils ont mis une heure à décider lequel était le pire. Mon gouverneur s'est rendu, et il a été exécuté. Une phrase court la ville : « Nous avons retrouvé la voix du muezzin. »",
+        "The market closed at noon, which never happens. A delegation went out to meet the rebels with bread. The jurists ruled that fighting beside a heretic against a worse heretic was permitted, and took an hour to decide which one was worse. My governor surrendered, and was put to death. A phrase runs through the city: \"The muezzin has found his voice again.\""),
        [
            opt("Pardonner d'avance à qui rentrera chez soi.", "Pardon in advance any man who goes home.", O(20) + "add_prestige = medium_prestige_loss\n" + stress(forgiving="-medium", vengeful="medium"), 45),
            opt("Rappeler aux juristes ce que ses hommes font des juristes.", "Remind the jurists of what his men do to jurists.",
@@ -1348,6 +1476,7 @@ def mahdi_events():
                "spawn_army = {\n\tname = oumma_mahdi_ziri_army\n\tlevies = 1500\n\tmen_at_arms = { type = light_horsemen stacks = 6 }\n\tlocation = root.capital_province\n\tuses_supply = no\n\tinheritable = yes\n}\n") + cmod("oumma_mahdi_zirid_modifier", 30), 70),
            opt("Le blé, je le paie. La ville, nous en reparlerons.", "The grain I will pay for. The city we will discuss later.", pay("medium") + O(10), 35, poor("medium"), can_pay("medium")),
        ], left=("root", "interested"), theme="war", bg="throne_room", trigger=GT, once=True)
+    M.text("Makhlad", "Makhlad", "Makhlad")
     M.text("oumma_mahdi_ziri_army", "Cavaliers sanhaja", "Sanhaja Riders")
     M.text("oumma_mahdi_kutama_army", "Kutama fidèles", "Faithful Kutama")
 
@@ -1412,11 +1541,11 @@ def mahdi_events():
        ("Il est médecin, dit-il, ou poète, cela dépend des soirs. Il a soigné mon intendant et refusé d'être payé. À table, il ne contredit personne ; il demande. Pourquoi sept cieux ? Pourquoi sept versets dans la première sourate ? Quand on lui retourne la question, il sourit et parle du temps qu'il fait. Mon chapelain ne dort plus. Il m'a glissé un mot : « Celui-là vient de l'imam d'Ifriqiya. »",
         "He is a physician, he says, or a poet, depending on the evening. He healed my steward and refused to be paid. At table, he contradicts nobody; he asks. Why seven heavens? Why seven verses in the first chapter? When the question is turned back on him, he smiles and speaks of the weather. My chaplain no longer sleeps. He slipped me a note: \"That one comes from the imam of Ifriqiya.\""),
        [
-           opt("Reste. Tes questions me plaisent.", "Stay. I like your questions.", M.tip("dai_stays", "L'étranger s'installe à votre cour. Vous le reverrez.", "The stranger settles at your court. You will see him again.", later(401, N, "{ 300 600 }")) + "add_learning_lifestyle_xp = 750\n" + stress(cynical="-minor", zealous="medium"), 30),
+           opt("Reste. Tes questions me plaisent.", "Stay. I like your questions.", M.tip("dai_stays", "L'étranger s'installe à votre cour. Vous le reverrez.", "The stranger settles at your court. You will see him again.", later(401, NS, "{ 300 600 }")) + "add_learning_lifestyle_xp = 750\n" + stress(cynical="-minor", zealous="medium"), 30),
            opt("Dispute publique, vendredi, avec mon chapelain.", "A public debate, on Friday, with my chaplain.",
                M.duel(400, "b", "learning", "decent_skill_rating",
                       ("On découvre le missionnaire sous le médecin", "The missionary is uncovered beneath the physician", "add_piety = major_piety_gain\n" + legit("minor_legitimacy_gain")),
-                      ("Le chapelain bafouille, et la salle s'en souvient", "The chaplain stammers, and the hall remembers", "add_piety = medium_piety_loss\n" + later(401, N, "{ 300 600 }"))), 40),
+                      ("Le chapelain bafouille, et la salle s'en souvient", "The chaplain stammers, and the hall remembers", "add_piety = medium_piety_loss\n" + later(401, NS, "{ 300 600 }"))), 40),
            opt("Son maître paie bien. Et s'il me payait aussi ?", "His master pays well. What if he paid me too?", "add_gold = minor_gold_value\nadd_piety = medium_piety_loss\n" + stress(greedy="-minor", honest="medium"), 20, "ai_value_modifier = { ai_greed = 0.5 }"),
            opt("Hors de mes terres, avant la nuit.", "Off my lands, before nightfall.", "add_dread = minor_dread_gain\nadd_piety = minor_piety_gain\n", 45),
        ], left=("root", "interested"), theme="faith", bg="feast", trigger=DT, immediate="add_character_flag = { flag = oumma_mahdi_met_dai years = 12 }\n")
@@ -1519,6 +1648,9 @@ oumma_dawa_kairouan_events = {
 		100 = oumma_dawa.0011
 		120 = oumma_dawa.0012
 		100 = oumma_dawa.0013
+		140 = oumma_dawa.0030
+		160 = oumma_dawa.0031
+		200 = oumma_dawa.0032
 		300 = oumma_dawa.0014
 		60 = oumma_dawa.0015
 	}
@@ -1540,6 +1672,9 @@ oumma_mahdi_promise_events = {
 		200 = oumma_mahdi.0106
 		100 = oumma_mahdi.0107
 		100 = oumma_mahdi.0108
+		160 = oumma_mahdi.0120
+		160 = oumma_mahdi.0121
+		80 = oumma_mahdi.0122
 	}
 }
 
@@ -1554,6 +1689,13 @@ oumma_mahdi_city_events = {
 		100 = oumma_mahdi.0210
 		100 = oumma_mahdi.0211
 		150 = oumma_mahdi.0212
+		120 = oumma_mahdi.0122
+		100 = oumma_mahdi.0217
+		140 = oumma_mahdi.0501
+		80 = oumma_mahdi.0503
+		80 = oumma_mahdi.0504
+		80 = oumma_mahdi.0505
+		80 = oumma_mahdi.0507
 		100 = oumma_mahdi.0213
 		100 = oumma_mahdi.0214
 		60 = oumma_mahdi.0215
@@ -1576,8 +1718,12 @@ def main():
     dawa_scripts()
     effects()
     war()
+    mahdi_war.files()
+    mahdi_nile.scripts()
     dawa_events()
+    mahdi_war.events()
     mahdi_events()
+    mahdi_nile.events()
     on_actions()
     A.write_events("events/oumma_dawa_events.txt")
     M.write_events("events/oumma_mahdi_events.txt")

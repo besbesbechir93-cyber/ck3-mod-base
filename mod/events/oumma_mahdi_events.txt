@@ -510,6 +510,12 @@ oumma_mahdi.0104 = {
 					custom_tooltip = oumma_mahdi_missionary_dies_tt
 					hidden_effect = {
 						scope:missionary = { death = { death_reason = death_execution killer = root } }
+						scope:story.var:brother ?= {
+							if = {
+								limit = { is_alive = yes is_courtier_of = root }
+								death = { death_reason = death_execution killer = root }
+							}
+						}
 						scope:story = { set_variable = { name = martyr value = yes } }
 					}
 				}
@@ -591,6 +597,12 @@ oumma_mahdi.0105 = {
 		custom_tooltip = oumma_mahdi_missionary_dies_tt
 		hidden_effect = {
 			scope:missionary = { death = { death_reason = death_execution killer = root } }
+			scope:story.var:brother ?= {
+				if = {
+					limit = { is_alive = yes is_courtier_of = root }
+					death = { death_reason = death_execution killer = root }
+				}
+			}
 			scope:story = { set_variable = { name = martyr value = yes } }
 		}
 		custom_tooltip = oumma_mahdi_fervor_m25
@@ -1332,7 +1344,7 @@ oumma_mahdi.0210 = {
 	override_background = { reference = study }
 	left_portrait = {
 		character = root
-		animation = laugh
+		animation = personality_cynical
 	}
 	trigger = {
 		exists = scope:story
@@ -1345,47 +1357,66 @@ oumma_mahdi.0210 = {
 	}
 	option = {
 		name = oumma_mahdi.0210.a
-		add_dread = major_dread_gain
-		custom_tooltip = oumma_mahdi_fervor_p15
-		hidden_effect = {
-			scope:story ?= {
-				change_variable = { name = fervor add = 15 }
-				clamp_variable = { name = fervor min = 0 max = 100 }
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_mahdi.0210.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0210.a_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_order_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = 15 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0210.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0210.a_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_order_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = -10 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
 			}
 		}
-		custom_tooltip = oumma_mahdi_order_m10
-		hidden_effect = {
-			scope:story ?= {
-				change_variable = { name = order add = -10 }
-				clamp_variable = { name = order min = 0 max = 100 }
-			}
-		}
-		add_prestige = medium_prestige_gain
 		ai_chance = {
-			base = 40
-			ai_value_modifier = { ai_boldness = 0.5 }
+			base = 45
 		}
 	}
 	option = {
 		name = oumma_mahdi.0210.b
-		trigger = {
-			short_term_gold >= major_gold_value
-		}
-		remove_short_term_gold = major_gold_value
-		custom_tooltip = oumma_mahdi_order_p20
+		add_dread = major_dread_gain
+		custom_tooltip = oumma_mahdi_fervor_p10
 		hidden_effect = {
 			scope:story ?= {
-				change_variable = { name = order add = 20 }
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -15 }
 				clamp_variable = { name = order min = 0 max = 100 }
 			}
 		}
-		if = {
-			limit = { has_legitimacy = yes }
-			add_legitimacy = minor_legitimacy_gain
-		}
 		ai_chance = {
-			base = 40
-			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
 		}
 	}
 	option = {
@@ -1403,18 +1434,11 @@ oumma_mahdi.0210 = {
 						limit = { has_legitimacy = yes }
 						add_legitimacy = major_legitimacy_gain
 					}
-					custom_tooltip = oumma_mahdi_fervor_p5
+					custom_tooltip = oumma_mahdi_fervor_p10
 					hidden_effect = {
 						scope:story ?= {
-							change_variable = { name = fervor add = 5 }
+							change_variable = { name = fervor add = 10 }
 							clamp_variable = { name = fervor min = 0 max = 100 }
-						}
-					}
-					custom_tooltip = oumma_mahdi_order_p10
-					hidden_effect = {
-						scope:story ?= {
-							change_variable = { name = order add = 10 }
-							clamp_variable = { name = order min = 0 max = 100 }
 						}
 					}
 				}
@@ -1429,25 +1453,18 @@ oumma_mahdi.0210 = {
 						limit = { has_legitimacy = yes }
 						add_legitimacy = medium_legitimacy_loss
 					}
-					custom_tooltip = oumma_mahdi_fervor_m10
+					custom_tooltip = oumma_mahdi_fervor_m15
 					hidden_effect = {
 						scope:story ?= {
-							change_variable = { name = fervor add = -10 }
+							change_variable = { name = fervor add = -15 }
 							clamp_variable = { name = fervor min = 0 max = 100 }
-						}
-					}
-					custom_tooltip = oumma_mahdi_order_m10
-					hidden_effect = {
-						scope:story ?= {
-							change_variable = { name = order add = -10 }
-							clamp_variable = { name = order min = 0 max = 100 }
 						}
 					}
 				}
 			}
 		}
 		ai_chance = {
-			base = 35
+			base = 40
 		}
 	}
 }
@@ -1602,6 +1619,13 @@ oumma_mahdi.0212 = {
 				clamp_variable = { name = fervor min = 0 max = 100 }
 			}
 		}
+		custom_tooltip = oumma_mahdi_nile_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 15 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
 		ai_chance = {
 			base = 50
 			modifier = { factor = 0.2 short_term_gold < major_gold_value }
@@ -1627,6 +1651,13 @@ oumma_mahdi.0212 = {
 			scope:story ?= {
 				change_variable = { name = order add = 5 }
 				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_nile_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 20 }
+				clamp_variable = { name = nile min = 0 max = 100 }
 			}
 		}
 		ai_chance = {
@@ -3282,5 +3313,3085 @@ oumma_mahdi.9980 = {
 	}
 	immediate = {
 		scope:story = { oumma_mahdi_transfer_effect = yes }
+	}
+}
+
+oumma_mahdi.0120 = {
+	type = character_event
+	title = oumma_mahdi.0120.t
+	desc = oumma_mahdi.0120.desc
+	theme = intrigue
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:brother
+		animation = personality_cynical
+	}
+	lower_right_portrait = {
+		character = scope:missionary
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:missionary ?= { is_alive = yes is_imprisoned = no }
+
+		scope:story = { NOT = { has_variable = seen_120 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_120 value = yes } }
+		scope:story.var:missionary ?= { save_scope_as = missionary }
+		oumma_mahdi_find_brother_effect = yes
+	}
+	option = {
+		name = oumma_mahdi.0120.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		duel = {
+			skill = diplomacy
+			target = scope:brother
+			50 = {
+				desc = oumma_mahdi.0120.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0120.a_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_order_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = 10 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = brother_tamed value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0120.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0120.a_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_mahdi.0120.b
+		duel = {
+			skill = learning
+			target = scope:brother
+			50 = {
+				desc = oumma_mahdi.0120.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0120.b_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 15 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0120.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0120.b_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -15 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_mahdi.0120.c
+		custom_tooltip = oumma_mahdi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		scope:missionary ?= { add_opinion = { target = root modifier = insult_opinion opinion = -30 } }
+		hidden_effect = { scope:story = { set_variable = { name = brother_tamed value = yes } } }
+		scope:brother = { move_to_pool = yes }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_mahdi.0121 = {
+	type = character_event
+	title = oumma_mahdi.0121.t
+	desc = oumma_mahdi.0121.desc
+	theme = intrigue
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		character = scope:brother
+		animation = storyteller
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:missionary ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:brother ?= { is_alive = yes is_imprisoned = no }
+		scope:story = { NOT = { has_variable = brother_tamed } }
+
+		scope:story = { NOT = { has_variable = seen_121 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_121 value = yes } }
+		scope:story.var:missionary ?= { save_scope_as = missionary }
+		scope:story.var:brother ?= { save_scope_as = brother }
+	}
+	option = {
+		name = oumma_mahdi.0121.a
+		duel = {
+			skill = diplomacy
+			target = scope:brother
+			50 = {
+				desc = oumma_mahdi.0121.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0121.a_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 25 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0121.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0121.a_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -15 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_mahdi.0121.b
+		duel = {
+			skill = intrigue
+			target = scope:missionary
+			50 = {
+				desc = oumma_mahdi.0121.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0121.b_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = missionary_loyal value = yes } } }
+					scope:brother = { move_to_pool = yes }
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0121.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0121.b_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -15 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					trigger_event = { id = oumma_mahdi.0104 days = { 30 90 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_mahdi.0121.c
+		custom_tooltip = oumma_mahdi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_intrigue_lifestyle_xp = 1000
+		add_dread = minor_dread_gain
+		stress_and_fulfillment_impact = {
+			paranoid = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_mahdi.0122 = {
+	type = character_event
+	title = oumma_mahdi.0122.t
+	desc = oumma_mahdi.0122.desc
+	theme = family
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:heir
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		primary_heir ?= {
+			is_alive = yes
+			is_adult = yes
+			is_child_of = root
+		}
+
+		scope:story = { NOT = { has_variable = seen_122 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_122 value = yes } }
+		primary_heir = { save_scope_as = heir }
+	}
+	option = {
+		name = oumma_mahdi.0122.a
+		custom_tooltip = oumma_mahdi_order_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 15 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		scope:heir ?= { add_prestige = major_prestige_gain }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_mahdi.0122.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_mahdi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		scope:heir ?= {
+			add_martial_skill = 3
+			add_opinion = { target = root modifier = grateful_opinion opinion = 40 }
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0122.c
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -10 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			deceitful = minor_stress_impact_loss
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_mahdi.0217 = {
+	type = character_event
+	title = oumma_mahdi.0217.t
+	desc = oumma_mahdi.0217.desc
+	theme = war
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		current_date >= 930.1.1
+		scope:story.var:mahdia >= 1
+		title:c_almeria.holder.top_liege ?= title:c_cordoba.holder.top_liege
+		title:c_cordoba.holder.top_liege ?= {
+			this != root
+			oumma_is_muslim_trigger = yes
+		}
+
+		scope:story = { NOT = { has_variable = seen_217 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_217 value = yes } }
+	}
+	option = {
+		name = oumma_mahdi.0217.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_mahdi.0217.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0217.a_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 20 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					add_gold = medium_gold_value
+					custom_tooltip = oumma_mahdi_almeria_tt
+					hidden_effect = {
+						title:c_cordoba.holder.top_liege ?= { trigger_event = { id = oumma_mahdi.0220 days = 30 } }
+					}
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0217.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0217.a_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -5 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0217.b
+		custom_tooltip = oumma_mahdi_order_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 10 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		title:c_cordoba.holder.top_liege ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 25 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_mahdi.0217.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_mahdi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_mahdi.0220 = {
+	type = character_event
+	title = oumma_mahdi.0220.t
+	desc = oumma_mahdi.0220.desc
+	theme = disaster
+	override_background = { reference = burning_building }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		is_landed = yes
+		oumma_is_muslim_trigger = yes
+	}
+	option = {
+		name = oumma_mahdi.0220.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_mahdi.0220.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0220.a_win
+					left_icon = root
+					add_prestige = major_prestige_gain
+					add_gold = minor_gold_value
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0220.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0220.a_lose
+					left_icon = root
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		title:d_shiite.holder ?= { add_opinion = { target = root modifier = angry_opinion opinion = -40 } }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0220.b
+		add_piety = medium_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		random_owned_story = {
+			limit = { story_type = oumma_story_cordoba }
+			change_variable = { name = fuqaha add = 10 }
+			clamp_variable = { name = fuqaha min = 0 max = 100 }
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_mahdi.0220.c
+		add_prestige = minor_prestige_loss
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_mahdi.0230 = {
+	type = character_event
+	title = oumma_mahdi.0230.t
+	desc = oumma_mahdi.0230.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_mahdi.0230.a
+		trigger = {
+			scope:story = { NOT = { has_variable = w_arsenal } }
+			short_term_gold >= major_gold_value
+		}
+		hidden_effect = { scope:story = { set_variable = { name = w_arsenal value = yes } } }
+		remove_short_term_gold = major_gold_value
+		add_character_modifier = { modifier = oumma_mahdi_arsenal_modifier years = 40 }
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_nile_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 5 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0230.b
+		trigger = {
+			scope:story = { NOT = { has_variable = w_cisterns } }
+			short_term_gold >= major_gold_value
+		}
+		hidden_effect = { scope:story = { set_variable = { name = w_cisterns value = yes } } }
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_mahdi_order_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 25 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_cisterns_tt
+		hidden_effect = {
+			title:c_kairwan = { change_prosperity_level = 3 }
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0230.c
+		trigger = {
+			scope:story = { NOT = { has_variable = w_zawila } }
+			short_term_gold >= medium_gold_value
+		}
+		hidden_effect = { scope:story = { set_variable = { name = w_zawila value = yes } } }
+		remove_short_term_gold = medium_gold_value
+		add_character_modifier = { modifier = oumma_mahdi_zawila_modifier years = 40 }
+		custom_tooltip = oumma_mahdi_order_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -10 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			trusting = medium_stress_impact_gain
+			paranoid = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_mahdi.0230.d
+		custom_tooltip = oumma_mahdi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_mahdi.0240 = {
+	type = character_event
+	title = oumma_mahdi.0240.t
+	desc = oumma_mahdi.0240.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = preaching
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_mahdi.0240.a
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_mahdi.0240.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0240.a_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 20 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_mahdi_order_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = -5 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0240.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0240.a_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 5 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_mahdi_order_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = -5 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 40
+				scope:story.var:fervor <= 40
+			}
+		}
+	}
+	option = {
+		name = oumma_mahdi.0240.b
+		duel = {
+			skill = stewardship
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_mahdi.0240.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0240.b_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_order_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = 20 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_mahdi_fervor_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -5 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0240.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0240.b_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_order_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = 5 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_mahdi_fervor_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -5 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 40
+				scope:story.var:order <= 40
+			}
+		}
+	}
+	option = {
+		name = oumma_mahdi.0240.c
+		trigger = {
+			scope:story.var:phase >= 2
+			scope:story.var:phase < 4
+		}
+		custom_tooltip = oumma_mahdi_nile_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 10 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -5 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_mahdi.0240.d
+		duel = {
+			skill = learning
+			value = high_skill_rating
+			50 = {
+				desc = oumma_mahdi.0240.d_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0240.d_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 15 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_mahdi_order_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = 15 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+					add_piety = major_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0240.d_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0240.d_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_mahdi_order_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = -10 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+}
+
+oumma_mahdi.0500 = {
+	type = character_event
+	title = oumma_mahdi.0500.t
+	desc = oumma_mahdi.0500.desc
+	theme = war
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_mahdi.0500.a
+		trigger = {
+			scope:story = { NOT = { has_variable = n_wells } }
+			short_term_gold >= medium_gold_value
+		}
+		hidden_effect = { scope:story = { set_variable = { name = n_wells value = yes } } }
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_mahdi_nile_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 20 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_mahdi_nile_road_modifier years = 20 }
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0500.b
+		trigger = {
+			scope:story = { NOT = { has_variable = n_banners } }
+		}
+		hidden_effect = { scope:story = { set_variable = { name = n_banners value = yes } } }
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_mahdi.0500.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0500.b_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_nile_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = nile add = 20 }
+							clamp_variable = { name = nile min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = banners value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0500.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0500.b_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_nile_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = nile add = 5 }
+							clamp_variable = { name = nile min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_mahdi.0500.c
+		trigger = {
+			scope:story = { NOT = { has_variable = n_barley } }
+			short_term_gold >= medium_gold_value
+		}
+		hidden_effect = { scope:story = { set_variable = { name = n_barley value = yes } } }
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_mahdi_nile_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 15 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -5 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0500.d
+		add_gold = major_gold_value
+		custom_tooltip = oumma_mahdi_nile_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 10 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -20 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_mahdi.0500.e
+		custom_tooltip = oumma_mahdi_nile_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 10 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_fervor_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 0
+				scope:story.var:fervor <= 40
+			}
+		}
+	}
+}
+
+oumma_mahdi.0501 = {
+	type = character_event
+	title = oumma_mahdi.0501.t
+	desc = oumma_mahdi.0501.desc
+	theme = martial
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:jawhar
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:phase >= 2
+		scope:story = { has_variable = heir_reigns }
+
+		scope:story = { NOT = { has_variable = seen_501 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_501 value = yes } }
+		oumma_mahdi_create_jawhar_effect = yes
+	}
+	option = {
+		name = oumma_mahdi.0501.a
+		custom_tooltip = oumma_mahdi_nile_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 10 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		scope:jawhar ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 60 } }
+		hidden_effect = { scope:story = { set_variable = { name = jawhar_west value = yes } } }
+		trigger_event = { id = oumma_mahdi.0502 days = { 300 600 } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_mahdi.0501.b
+		custom_tooltip = oumma_mahdi_nile_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 5 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		scope:jawhar ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 80 } }
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_mahdi.0501.c
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 5 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_mahdi.0502 = {
+	type = character_event
+	title = oumma_mahdi.0502.t
+	desc = oumma_mahdi.0502.desc
+	theme = travel
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = jawhar_west }
+		scope:story.var:jawhar ?= { is_alive = yes is_imprisoned = no }
+
+		scope:story = { NOT = { has_variable = seen_502 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_502 value = yes } }
+		scope:story.var:jawhar ?= { save_scope_as = jawhar }
+	}
+	option = {
+		name = oumma_mahdi.0502.a
+		add_prestige = massive_prestige_gain
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_nile_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 5 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_mahdi.0502.b
+		custom_tooltip = oumma_mahdi_nile_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 15 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+oumma_mahdi.0503 = {
+	type = character_event
+	title = oumma_mahdi.0503.t
+	desc = oumma_mahdi.0503.desc
+	theme = stewardship
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		current_date >= 930.1.1
+		scope:story.var:nile >= 20
+		oumma_mahdi_egypt_foreign_trigger = yes
+
+		scope:story = { NOT = { has_variable = seen_503 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_503 value = yes } }
+	}
+	option = {
+		name = oumma_mahdi.0503.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_mahdi_nile_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 20 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = killis value = yes } } }
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_mahdi.0503.b
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_mahdi.0503.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0503.b_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_nile_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = nile add = 20 }
+							clamp_variable = { name = nile min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = killis value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0503.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0503.b_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_nile_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = nile add = -5 }
+							clamp_variable = { name = nile min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_rationality = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0503.c
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_mahdi.0504 = {
+	type = character_event
+	title = oumma_mahdi.0504.t
+	desc = oumma_mahdi.0504.desc
+	theme = disaster
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:phase >= 2
+		oumma_mahdi_egypt_foreign_trigger = yes
+
+		scope:story = { NOT = { has_variable = seen_504 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_504 value = yes } }
+	}
+	option = {
+		name = oumma_mahdi.0504.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_mahdi_nile_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 20 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -5 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0504.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_mahdi_nile_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 15 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0504.c
+		custom_tooltip = oumma_mahdi_nile_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 10 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_loss
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+}
+
+oumma_mahdi.0505 = {
+	type = character_event
+	title = oumma_mahdi.0505.t
+	desc = oumma_mahdi.0505.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:egypt
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:phase >= 2
+		oumma_mahdi_egypt_foreign_trigger = yes
+
+		scope:story = { NOT = { has_variable = seen_505 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_505 value = yes } }
+		title:c_cairo.holder.top_liege = { save_scope_as = egypt }
+	}
+	option = {
+		name = oumma_mahdi.0505.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_mahdi_nile_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 10 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		scope:egypt ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 40 } }
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0505.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		duel = {
+			skill = intrigue
+			target = scope:egypt
+			50 = {
+				desc = oumma_mahdi.0505.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0505.b_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_nile_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = nile add = 20 }
+							clamp_variable = { name = nile min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0505.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0505.b_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_nile_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = nile add = -5 }
+							clamp_variable = { name = nile min = 0 max = 100 }
+						}
+					}
+					scope:egypt ?= { add_opinion = { target = root modifier = angry_opinion opinion = -30 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0505.c
+		custom_tooltip = oumma_mahdi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		scope:egypt ?= { add_opinion = { target = root modifier = angry_opinion opinion = -20 } }
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_mahdi.0507 = {
+	type = character_event
+	title = oumma_mahdi.0507.t
+	desc = oumma_mahdi.0507.desc
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:phase >= 2
+		current_date >= 920.1.1
+		oumma_mahdi_egypt_foreign_trigger = yes
+
+		scope:story = { NOT = { has_variable = seen_507 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_507 value = yes } }
+	}
+	option = {
+		name = oumma_mahdi.0507.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_mahdi_nile_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 15 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_mahdi.0507.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_mahdi_nile_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = nile add = 15 }
+				clamp_variable = { name = nile min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_fervor_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_guard_new_army_modifier years = 15 }
+		hidden_effect = { scope:story = { set_variable = { name = turks value = yes } } }
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0507.c
+		custom_tooltip = oumma_mahdi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_mahdi.0510 = {
+	type = character_event
+	title = oumma_mahdi.0510.t
+	desc = oumma_mahdi.0510.desc
+	theme = war
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:jawhar
+		animation = throne_room_bow_1
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_mahdi_egypt_foreign_trigger = yes
+	}
+	immediate = {
+		oumma_mahdi_create_jawhar_effect = yes
+		scope:story.var:jawhar ?= { save_scope_as = jawhar }
+	}
+	option = {
+		name = oumma_mahdi.0510.a
+		oumma_mahdi_egypt_march_effect = yes
+		custom_tooltip = oumma_mahdi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = oumma_mahdi.0510.b
+		oumma_mahdi_egypt_march_effect = yes
+		custom_tooltip = oumma_mahdi_fervor_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 25 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -20 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		add_character_modifier = { modifier = oumma_mahdi_east_modifier years = 5 }
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0510.c
+		custom_tooltip = oumma_mahdi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_mahdi.0512 = {
+	type = character_event
+	title = oumma_mahdi.0512.t
+	desc = oumma_mahdi.0512.desc
+	theme = diplomacy
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = writing
+	}
+	right_portrait = {
+		character = scope:egypt
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = nile_war }
+
+		scope:story = { NOT = { has_variable = seen_512 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_512 value = yes } }
+		random_character_war = {
+			limit = { using_cb = oumma_mahdi_egypt_war }
+			primary_defender = { save_scope_as = egypt }
+		}
+		oumma_mahdi_create_jawhar_effect = yes
+		scope:story.var:jawhar ?= { save_scope_as = jawhar }
+	}
+	option = {
+		name = oumma_mahdi.0512.a
+		custom_tooltip = oumma_mahdi_aman_nile_tt
+		hidden_effect = {
+			scope:egypt = { add_character_modifier = { modifier = oumma_mahdi_nile_desert_modifier years = 3 } }
+		}
+		hidden_effect = { scope:story = { set_variable = { name = aman_kept value = yes } } }
+		custom_tooltip = oumma_mahdi_order_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 5 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+			zealous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_mahdi.0512.b
+		custom_tooltip = oumma_mahdi_aman_nile_tt
+		hidden_effect = {
+			scope:egypt = { add_character_modifier = { modifier = oumma_mahdi_nile_desert_modifier years = 3 } }
+		}
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_mahdi.0512.c
+		custom_tooltip = oumma_mahdi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_zeal = 0.4 }
+		}
+	}
+}
+
+oumma_mahdi.0513 = {
+	type = character_event
+	title = oumma_mahdi.0513.t
+	desc = oumma_mahdi.0513.desc
+	theme = travel
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = nile_war }
+
+		scope:story = { NOT = { has_variable = seen_513 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_513 value = yes } }
+		random_character_war = {
+			limit = { using_cb = oumma_mahdi_egypt_war }
+			primary_defender = { save_scope_as = egypt }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0513.a
+		trigger = {
+			scope:story = { has_variable = n_wells }
+		}
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_mahdi.0513.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_mahdi_bedouins_tt
+		hidden_effect = {
+			spawn_army = {
+				name = oumma_mahdi_nile_army
+				levies = 1000
+				men_at_arms = { type = camel_rider stacks = 4 }
+				location = title:c_barqa.title_province
+				uses_supply = no
+				inheritable = yes
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0513.c
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_mahdi.0513.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0513.c_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_mahdi_nile_road_modifier years = 2 }
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0513.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0513.c_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -20 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_mahdi.0514 = {
+	type = character_event
+	title = oumma_mahdi.0514.t
+	desc = oumma_mahdi.0514.desc
+	theme = battle
+	override_background = { reference = bp3_riverside }
+	left_portrait = {
+		character = root
+		animation = war_attacker
+	}
+	right_portrait = {
+		character = scope:egypt
+		animation = war_defender
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = nile_war }
+
+		scope:story = { NOT = { has_variable = seen_514 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_514 value = yes } }
+		random_character_war = {
+			limit = { using_cb = oumma_mahdi_egypt_war }
+			primary_defender = { save_scope_as = egypt }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0514.a
+		duel = {
+			skill = martial
+			target = scope:egypt
+			50 = {
+				desc = oumma_mahdi.0514.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0514.a_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 20 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					hidden_effect = { scope:egypt = { add_character_modifier = { modifier = oumma_mahdi_nile_desert_modifier years = 3 } } }
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0514.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0514.a_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -20 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_boldness = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0514.b
+		trigger = {
+			scope:story = { has_variable = banners }
+		}
+		custom_tooltip = oumma_mahdi_banners_tt
+		hidden_effect = {
+			spawn_army = {
+				name = oumma_mahdi_nile_army
+				levies = 2000
+				men_at_arms = { type = bowmen stacks = 4 }
+				location = title:c_giza.title_province
+				uses_supply = no
+				inheritable = yes
+			}
+			scope:egypt = { add_character_modifier = { modifier = oumma_mahdi_nile_desert_modifier years = 3 } }
+		}
+		ai_chance = {
+			base = 90
+		}
+	}
+	option = {
+		name = oumma_mahdi.0514.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_mahdi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_mahdi.0520 = {
+	type = character_event
+	title = oumma_mahdi.0520.t
+	desc = oumma_mahdi.0520.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_mahdi.0520.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_mahdi_order_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 20 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		trigger_event = { id = oumma_mahdi.0522 days = { 60 120 } }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_mahdi.0520.b
+		custom_tooltip = oumma_mahdi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		trigger_event = { id = oumma_mahdi.0522 days = { 60 120 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_mahdi.0522 = {
+	type = character_event
+	title = oumma_mahdi.0522.t
+	desc = oumma_mahdi.0522.desc
+	theme = stewardship
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_mahdi.0522.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		hidden_effect = { scope:story = { set_variable = { name = cairo value = yes } } }
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_prestige = massive_prestige_gain
+		custom_tooltip = oumma_mahdi_cairo_city_tt
+		hidden_effect = {
+			title:c_cairo = {
+				add_county_modifier = { modifier = oumma_mahdi_cairo_modifier }
+				change_prosperity_level = 3
+			}
+		}
+		trigger_event = { id = oumma_mahdi.0523 days = { 200 400 } }
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_mahdi.0522.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		hidden_effect = { scope:story = { set_variable = { name = cairo value = yes } } }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		custom_tooltip = oumma_mahdi_cairo_city_tt
+		hidden_effect = {
+			title:c_cairo = {
+				add_county_modifier = { modifier = oumma_mahdi_cairo_modifier }
+				change_prosperity_level = 3
+			}
+		}
+		trigger_event = { id = oumma_mahdi.0523 days = { 200 400 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_mahdi.0522.c
+		custom_tooltip = oumma_mahdi_order_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 25 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_loss
+			arrogant = medium_stress_impact_gain
+		}
+		trigger_event = { id = oumma_mahdi.0523 days = { 200 400 } }
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_mahdi.0523 = {
+	type = character_event
+	title = oumma_mahdi.0523.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:story = { NOT = { has_variable = heir_reigns } }
+				}
+				desc = oumma_mahdi.0523.desc_1
+			}
+			desc = oumma_mahdi.0523.desc
+		}
+	}
+	theme = travel
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_mahdi.0523.a
+		trigger = {
+			has_title = title:k_africa
+			has_title = title:k_egypt
+			has_title = title:c_cairo
+		}
+		custom_tooltip = oumma_mahdi_leave_africa_tt
+		hidden_effect = {
+			oumma_mahdi_move_to_cairo_effect = yes
+			oumma_mahdi_leave_africa_effect = yes
+		}
+		custom_tooltip = oumma_mahdi_order_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 20 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_mahdi.0523.b
+		trigger = {
+			has_title = title:k_egypt
+			has_title = title:c_cairo
+		}
+		custom_tooltip = oumma_mahdi_move_cairo_tt
+		hidden_effect = {
+			oumma_mahdi_move_to_cairo_effect = yes
+		}
+		custom_tooltip = oumma_mahdi_order_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -15 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_prestige = massive_prestige_gain
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			ambitious = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_mahdi.0523.c
+		custom_tooltip = oumma_mahdi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 10 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			content = medium_stress_impact_loss
+			ambitious = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_mahdi.0524 = {
+	type = character_event
+	title = oumma_mahdi.0524.t
+	desc = oumma_mahdi.0524.desc
+	theme = learning
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:phase = 4
+		title:c_cairo.holder.top_liege ?= root
+
+		scope:story = { NOT = { has_variable = seen_524 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_524 value = yes } }
+	}
+	option = {
+		name = oumma_mahdi.0524.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		add_character_modifier = { modifier = oumma_mahdi_azhar_modifier years = 60 }
+		custom_tooltip = oumma_mahdi_azhar_tt
+		hidden_effect = {
+			title:b_cairo.title_province = { oumma_mahdi_azhar_effect = yes }
+		}
+		add_piety = major_piety_gain
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = azhar value = yes } } }
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0524.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_mahdi_order_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 25 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_mahdi_azhar_modifier years = 30 }
+		custom_tooltip = oumma_mahdi_azhar_tt
+		hidden_effect = {
+			title:b_cairo.title_province = { oumma_mahdi_azhar_effect = yes }
+		}
+		hidden_effect = { scope:story = { set_variable = { name = azhar value = yes } } }
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_mahdi.0524.c
+		custom_tooltip = oumma_mahdi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_mahdi.0525 = {
+	type = character_event
+	title = oumma_mahdi.0525.t
+	desc = oumma_mahdi.0525.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:phase = 4
+
+		scope:story = { NOT = { has_variable = seen_525 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_525 value = yes } }
+	}
+	option = {
+		name = oumma_mahdi.0525.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		add_prestige = massive_prestige_gain
+		add_dread = medium_dread_gain
+		custom_tooltip = oumma_mahdi_order_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 5 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_mahdi.0525.b
+		duel = {
+			skill = learning
+			value = high_skill_rating
+			50 = {
+				desc = oumma_mahdi.0525.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0525.b_win
+					left_icon = root
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = massive_legitimacy_gain
+					}
+					custom_tooltip = oumma_mahdi_order_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = 20 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0525.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0525.b_lose
+					left_icon = root
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_loss
+					}
+					custom_tooltip = oumma_mahdi_order_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = -10 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_honor = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0525.c
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -5 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_mahdi.0526 = {
+	type = character_event
+	title = oumma_mahdi.0526.t
+	desc = oumma_mahdi.0526.desc
+	theme = stewardship
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = steward
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:phase = 4
+
+		scope:story = { NOT = { has_variable = seen_526 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_526 value = yes } }
+	}
+	option = {
+		name = oumma_mahdi.0526.a
+		custom_tooltip = oumma_mahdi_order_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 20 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_mahdi_grain_modifier years = 20 }
+		add_gold = minor_gold_loss
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_mahdi.0526.b
+		custom_tooltip = oumma_mahdi_order_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 10 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			vengeful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_mahdi.0526.c
+		trigger = {
+			scope:story = { has_variable = killis }
+		}
+		custom_tooltip = oumma_mahdi_order_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 25 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_gold = major_gold_value
+		ai_chance = {
+			base = 90
+		}
+	}
+	option = {
+		name = oumma_mahdi.0526.d
+		custom_tooltip = oumma_mahdi_order_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -20 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_gold = medium_gold_value
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_mahdi.0527 = {
+	type = character_event
+	title = oumma_mahdi.0527.t
+	desc = oumma_mahdi.0527.desc
+	theme = battle
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:phase = 4
+
+		scope:story = { NOT = { has_variable = seen_527 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_527 value = yes } }
+	}
+	option = {
+		name = oumma_mahdi.0527.a
+		duel = {
+			skill = martial
+			value = high_skill_rating
+			60 = {
+				desc = oumma_mahdi.0527.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -59 }
+				send_interface_toast = {
+					title = oumma_mahdi.0527.a_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_fervor_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 20 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_mahdi_order_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = 20 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+					add_prestige = massive_prestige_gain
+				}
+			}
+			40 = {
+				desc = oumma_mahdi.0527.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -39 }
+				send_interface_toast = {
+					title = oumma_mahdi.0527.a_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_order_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = -20 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_mahdi_fervor_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_gold = medium_gold_loss
+					title:c_cairo = { change_prosperity_level = -2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_mahdi.0527.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_mahdi.0527.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0527.b_win
+					left_icon = root
+					custom_tooltip = oumma_mahdi_order_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = 15 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+					stress_and_fulfillment_impact = {
+						deceitful = minor_stress_impact_loss
+						honest = medium_stress_impact_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0527.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0527.b_lose
+					left_icon = root
+					custom_tooltip = oumma_mahdi_order_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = order add = -15 }
+							clamp_variable = { name = order min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+					title:c_cairo = { change_prosperity_level = -1 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_mahdi.0527.c
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_mahdi_fervor_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 5 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+}
+
+oumma_mahdi.0528 = {
+	type = character_event
+	title = oumma_mahdi.0528.t
+	desc = oumma_mahdi.0528.desc
+	theme = martial
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:phase = 4
+
+		scope:story = { NOT = { has_variable = seen_528 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_528 value = yes } }
+	}
+	option = {
+		name = oumma_mahdi.0528.a
+		add_character_modifier = { modifier = oumma_mahdi_turks_modifier years = 30 }
+		custom_tooltip = oumma_mahdi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 5 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_mahdi.0528.b
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 5 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_mahdi.0528.c
+		custom_tooltip = oumma_mahdi_fervor_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 25 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = -5 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_mahdi.0521 = {
+	type = character_event
+	title = oumma_mahdi.0521.t
+	desc = oumma_mahdi.0521.desc
+	theme = death
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story = {
+			remove_variable = nile_war
+			change_variable = { name = nile add = -40 }
+			clamp_variable = { name = nile min = 0 max = 100 }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0521.a
+		custom_tooltip = oumma_mahdi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			stubborn = medium_stress_impact_loss
+			ambitious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_mahdi.0521.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_mahdi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_mahdi_order_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = order add = 10 }
+				clamp_variable = { name = order min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_mahdi.0521.c
+		custom_tooltip = oumma_mahdi_fervor_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		stress_and_fulfillment_impact = {
+			paranoid = minor_stress_impact_loss
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_mahdi.0530 = {
+	type = character_event
+	title = oumma_mahdi.0530.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:story = { NOT = { has_variable = heir_reigns } }
+				}
+				desc = oumma_mahdi.0530.desc_1
+			}
+			desc = oumma_mahdi.0530.desc
+		}
+	}
+	theme = crown
+	override_background = { reference = terrain }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_mahdi.0530.a
+		add_character_modifier = { modifier = oumma_mahdi_nile_golden_modifier years = 80 }
+		add_prestige = massive_prestige_gain
+		add_stress = massive_stress_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		dynasty ?= { add_dynasty_prestige = 1500 }
+		oumma_mahdi_end_story_effect = yes
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_mahdi.0530.b
+		add_character_modifier = { modifier = oumma_mahdi_nile_golden_modifier years = 50 }
+		add_character_modifier = { modifier = oumma_mahdi_east_modifier years = 20 }
+		add_piety = massive_piety_gain
+		oumma_mahdi_end_story_effect = yes
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_loss
+			content = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_mahdi.0531 = {
+	type = character_event
+	title = oumma_mahdi.0531.t
+	desc = oumma_mahdi.0531.desc
+	theme = crown
+	override_background = { reference = bp3_riverside }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_mahdi.0531.a
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_character_modifier = { modifier = oumma_mahdi_grain_modifier years = 20 }
+		add_prestige = major_prestige_gain
+		oumma_mahdi_end_story_effect = yes
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_mahdi.0531.b
+		add_piety = massive_piety_gain
+		add_character_modifier = { modifier = oumma_mahdi_secret_circle_modifier years = 30 }
+		oumma_mahdi_end_story_effect = yes
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_mahdi.0532 = {
+	type = character_event
+	title = oumma_mahdi.0532.t
+	desc = oumma_mahdi.0532.desc
+	theme = realm
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_mahdi.0532.a
+		add_character_modifier = { modifier = oumma_mahdi_promise_modifier years = 60 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_stress = major_stress_loss
+		oumma_mahdi_end_story_effect = yes
+		stress_and_fulfillment_impact = {
+			content = medium_stress_impact_loss
+			ambitious = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_mahdi.0532.b
+		add_pressed_claim = title:k_egypt
+		add_prestige = major_prestige_gain
+		oumma_mahdi_end_story_effect = yes
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_mahdi.0540 = {
+	type = character_event
+	title = oumma_mahdi.0540.t
+	desc = oumma_mahdi.0540.desc
+	theme = realm
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		has_title = title:d_sunni
+		is_landed = yes
+	}
+	immediate = {
+		if = {
+			limit = { any_owned_story = { story_type = oumma_story_guard } }
+			random_owned_story = {
+				limit = { story_type = oumma_story_guard }
+				change_variable = { name = wrath add = 10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+	}
+	option = {
+		name = oumma_mahdi.0540.a
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_mahdi.0540.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0540.a_win
+					left_icon = root
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+					title:d_shiite.holder ?= {
+						if = {
+							limit = { has_legitimacy = yes }
+							add_legitimacy = medium_legitimacy_loss
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_mahdi.0540.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_mahdi.0540.a_lose
+					left_icon = root
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_loss
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_mahdi.0540.b
+		add_pressed_claim = title:k_egypt
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_mahdi.0540.c
+		title:d_shiite.holder ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 30 } }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_loss
+			arrogant = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
 	}
 }

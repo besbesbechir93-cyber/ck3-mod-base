@@ -1,4 +1,4 @@
-"""Récit « Le calife et ses gardes turcs » (0.13.0).
+"""Récit « Le calife et ses gardes turcs » (0.13.0, allongé en 0.15.0).
 
 Samarra, 867 : les gardes font et défont les califes. Le récit suit le SIÈGE du calife, pas l'homme :
 un calife déposé ou mort laisse les gardes, leur chef et leur colère à son successeur.
@@ -6,39 +6,13 @@ un calife déposé ou mort laisse les gardes, leur chef et leur colère à son s
 Quatre temps : la solde, les deux chefs, l'armée du calife, le jour de la revue. À tout moment, si la colère
 des gardes atteint 80, ils entrent au palais la nuit. Fins : gardes brisés (vraie guerre), gardes liés par
 la terre, ou calife en cage, dont on peut encore sortir.
+guard_plot.py ajoute les décisions, le complot, le combat au palais, l'enfant Takin et la vie en cage.
 
     python3 tools/gen/v12/gen_guard_story.py
 """
-from story_lib import Story, block, can_pay, ind, later, legit, like, log, mods_file, opt, pay, poor, stress, write_loc
-
-NS = "oumma_guard"
-S = Story(NS, "gen_guard_story.py", {
-    "wrath": ("Colère des gardes", "Anger of the Guards", -1, ""),
-    "palace": ("Emprise du calife", "Grip of the Caliph", 1, ""),
-})
-W = lambda n: S.g("wrath", n)   # noqa: E731
-P = lambda n: S.g("palace", n)  # noqa: E731
-
-GT = "exists = scope:story\nscope:story.story_owner = root\n"
-CHIEF = "scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }\n"
-RIVAL = "scope:story.var:rival ?= { is_alive = yes is_imprisoned = no }\n"
-PRINCE = "scope:story.var:prince ?= { is_alive = yes is_imprisoned = no }\n"
-SC = "scope:story.var:chief ?= { save_scope_as = chief }\n"
-SR = "scope:story.var:rival ?= { save_scope_as = rival }\n"
-SP = "scope:story.var:prince ?= { save_scope_as = prince }\n"
-
-
-def next_(n, days):
-    return later(n, NS, days)
-
-
-def flag(name):
-    return f"hidden_effect = {{ scope:story = {{ set_variable = {{ name = {name} value = yes }} }} }}\n"
-
-
-DEPOSE = "oumma_guard_depose_effect = yes\n"
-END = {k: f"oumma_guard_end_{k}_effect = yes\n" for k in ("broken", "tamed", "cage")}
-REVOLT = "oumma_guard_revolt_effect = yes\n"
+from guard_common import (CHIEF, DEPOSE, END, GT, NS, P, PRINCE, REVOLT, RIVAL, S, SC, SP, SR, W, flag, next_)
+from story_lib import block, can_pay, ind, legit, like, log, mods_file, opt, pay, poor, stress, write_loc
+import guard_plot
 
 
 ###############################################################################
@@ -70,6 +44,13 @@ oumma_story_guard = {
 			label = "oumma_guard_palace_label"
 			tooltip = "oumma_guard_palace_label_tt"
 		}
+		basic_counter = {
+			variable_name = "plot"
+			min = 0
+			max = 100
+			label = "oumma_guard_plot_label"
+			tooltip = "oumma_guard_plot_label_tt"
+		}
 	}
 
 	on_setup = {
@@ -78,6 +59,10 @@ oumma_story_guard = {
 		set_variable = { name = phase value = 1 }
 		set_variable = { name = beats value = 0 }
 		set_variable = { name = depositions value = 0 }
+		set_variable = { name = plot value = 0 }
+		set_variable = { name = fight value = 0 }
+		set_variable = { name = boy_step value = 0 }
+		set_variable = { name = boy_bond value = 0 }
 	}
 
 	on_end = {
@@ -131,6 +116,88 @@ oumma_story_guard = {
 			effect = {
 				set_variable = { name = quiet value = yes months = 18 }
 				story_owner = { trigger_event = oumma_guard.0500 }
+			}
+		}
+	}
+
+	# Le complot du calife contre sa garde.
+	effect_group = {
+		days = { 60 110 }
+		trigger = {
+			has_variable = plot_open
+			var:phase < 5
+			story_owner = {
+				is_alive = yes
+				oumma_guard_host_trigger = yes
+				is_imprisoned = no
+			}
+			NOR = {
+				has_variable = revolt
+				has_variable = just_deposed
+			}
+			var:chief ?= { is_alive = yes }
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { story_owner = { trigger_event = { on_action = oumma_guard_plot_events } } }
+		}
+	}
+
+	# Un enfant du palais grandit.
+	effect_group = {
+		days = { 300 420 }
+		trigger = {
+			story_owner = {
+				is_alive = yes
+				oumma_guard_host_trigger = yes
+				is_imprisoned = no
+			}
+			NOR = {
+				has_variable = revolt
+				has_variable = just_deposed
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = { var:boy_step = 0 var:phase < 5 }
+				effect = {
+					set_variable = { name = boy_step value = 1 }
+					story_owner = { trigger_event = oumma_guard.1000 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:boy_step = 1
+					var:boy ?= { is_alive = yes }
+				}
+				effect = {
+					set_variable = { name = boy_step value = 2 }
+					story_owner = { trigger_event = oumma_guard.1001 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:boy_step = 2
+					var:boy ?= { is_alive = yes }
+					var:chief ?= { is_alive = yes }
+				}
+				effect = {
+					set_variable = { name = boy_step value = 3 }
+					story_owner = { trigger_event = oumma_guard.1002 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:boy_step = 3
+					var:boy ?= {
+						is_alive = yes
+						is_adult = yes
+					}
+				}
+				effect = {
+					set_variable = { name = boy_step value = 4 }
+					story_owner = { trigger_event = oumma_guard.1003 }
+				}
 			}
 		}
 	}
@@ -216,8 +283,8 @@ oumma_story_guard = {
         ("oumma_story_guard", "Le calife et ses gardes turcs", "The Caliph and His Turkish Guards"),
         ("oumma_story_guard_desc", "Achetés enfants aux confins de la steppe, les gardes turcs devaient protéger le calife. Ils ont compris depuis que celui qui garde la porte choisit aussi qui la franchit.",
          "Bought as boys at the edge of the steppe, the Turkish guards were meant to protect the caliph. They have since understood that whoever holds the door also chooses who walks through it."),
-        ("oumma_guard_story_info", "À 80 de colère, les gardes entrent au palais la nuit et peuvent déposer le calife. Votre emprise décide de ceux qui vous resteront fidèles ce soir-là, et de la taille de la révolte si vous voulez briser la garde. Ce récit passe au calife suivant si vous mourez ou si l'on vous dépose.",
-         "At 80 anger, the guards enter the palace by night and may depose the caliph. Your grip decides who stays loyal that evening, and how large the revolt will be if you choose to break the guard. This story passes to the next caliph if you die or are deposed."),
+        ("oumma_guard_story_info", "À 80 de colère, les gardes entrent au palais la nuit et peuvent déposer le calife. Vous pouvez attendre, négocier, ou monter un complot et frapper le premier. Votre emprise décide de ceux qui vous resteront fidèles ce soir-là, et de la taille de la révolte si vous voulez briser la garde. Ce récit passe au calife suivant si vous mourez ou si l'on vous dépose.",
+         "At 80 anger, the guards enter the palace by night and may depose the caliph. You can wait, bargain, or build a plot and strike first. Your grip decides who stays loyal that evening, and how large the revolt will be if you choose to break the guard. This story passes to the next caliph if you die or are deposed."),
         ("oumma_guard_chief_label", "Chef des gardes", "Commander of the Guards"),
         ("oumma_guard_figures_label", "Au palais", "In the Palace"),
         ("oumma_guard_wrath_label", "Colère des gardes", "Anger of the Guards"),
@@ -269,6 +336,11 @@ oumma_guard_revolt_factor = {
 		subtract = {
 			value = scope:story.var:palace
 			divide = 250
+		}
+		# Une garde surprise dans son propre palais part avec moins d'hommes.
+		if = {
+			limit = { scope:story = { has_variable = struck_first } }
+			subtract = 0.15
 		}
 	}
 	min = 0.2
@@ -392,6 +464,10 @@ oumma_guard_figures_effect = {
 		limit = { var:prince ?= { is_alive = yes } }
 		add_to_variable_list = { name = figures target = var:prince }
 	}
+	if = {
+		limit = { var:boy ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:boy }
+	}
 }
 
 # scope = récit. Un parent sans terre, le meilleur soldat, qui n'est pas l'héritier.
@@ -448,6 +524,20 @@ oumma_guard_transfer_effect = {
 			limit = { var:prince ?= scope:new_host }
 			remove_variable = prince
 		}
+		var:boy ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					is_ruler = no
+					is_imprisoned = no
+					NOT = { employer ?= scope:new_host }
+				}
+				set_employer = scope:new_host
+			}
+		}
+		# Le complot meurt avec celui qui le menait.
+		remove_variable = plot_open
+		set_variable = { name = plot value = 0 }
 		oumma_guard_figures_effect = yes
 		if = {
 			limit = { has_variable = just_deposed }
@@ -533,6 +623,24 @@ oumma_guard_upkeep_effect = {
 			}
 			clamp_variable = { name = wrath min = 0 max = 100 }
 		}
+		# Un secret que l'on garde longtemps finit par sortir.
+		if = {
+			limit = {
+				has_variable = plot_open
+				NOT = { has_variable = plot_quiet }
+				var:phase < 5
+				NOT = { has_variable = revolt }
+			}
+			random = {
+				chance = 1
+				modifier = { add = 2 var:plot >= 40 }
+				modifier = { add = 3 var:plot >= 70 }
+				modifier = { add = -1 has_variable = plot_boy }
+				modifier = { add = -1 has_variable = boy_listens }
+				set_variable = { name = plot_quiet value = yes months = 12 }
+				story_owner = { trigger_event = oumma_guard.1106 }
+			}
+		}
 		# La guerre a pu finir autrement que par une victoire ou une défaite.
 		if = {
 			limit = {
@@ -558,6 +666,8 @@ oumma_guard_depose_effect = {
 			change_variable = { name = palace add = -10 }
 			clamp_variable = { name = palace min = 0 max = 100 }
 			set_variable = { name = just_deposed value = yes }
+			set_variable = { name = fallen value = scope:fallen }
+			remove_variable = plot_open
 		}
 		every_player = {
 			limit = {
@@ -661,12 +771,16 @@ oumma_guard_end_broken_effect = {
 		}
 	}
 	trigger_event = { id = oumma_guard.0900 days = 2 }
+	trigger_event = { id = oumma_guard.1502 days = { 700 1000 } }
+	trigger_event = { id = oumma_guard.1500 days = { 1500 2200 } }
 	scope:story ?= { end_story = yes }
 	""" + log("guard_end", "|how=broken").replace("\n", "\n\t").rstrip("\t") + """}
 
 oumma_guard_end_tamed_effect = {
 	custom_tooltip = oumma_guard_tamed_tt
 	trigger_event = { id = oumma_guard.0901 days = 2 }
+	trigger_event = { id = oumma_guard.1501 days = { 2500 3600 } }
+	trigger_event = { id = oumma_guard.1500 days = { 1500 2200 } }
 	scope:story ?= { end_story = yes }
 	""" + log("guard_end", "|how=tamed").replace("\n", "\n\t").rstrip("\t") + """}
 
@@ -1088,10 +1202,11 @@ def events():
                       ("Le premier rang s'agenouille. [chief.GetFirstName|U] froisse la feuille", "The front rank kneels. [chief.GetFirstName|U] crumples the sheet", W(-40) + P(20) + "add_piety = major_piety_gain\n" + legit("minor_legitimacy_gain")),
                       ("On vous ôte le manteau des épaules, avec soin", "They lift the mantle from your shoulders, with care", DEPOSE)), 40),
            opt("« À moi ! » On verra bien qui vient.", "\"To me!\" We shall see who comes.",
-               S.chances(500, "c",
-                         (0, "modifier = { add = oumma_guard_night_loyal }", "Vos fidèles arrivent, épée au poing", "Your loyal men arrive, swords drawn", P(10) + REVOLT),
-                         (0, "modifier = { add = oumma_guard_night_lost }", "Personne ne vient", "Nobody comes", DEPOSE))
+               S.tip("night_fight", "#V Vous vous battez dans le palais.#! Votre emprise et votre courage décident de vos premiers défenseurs.", "#V You fight inside the palace.#! Your grip and your courage decide who first comes to your defense.", "scope:story = { set_variable = { name = fight value = oumma_guard_fight_defend } }\ntrigger_event = oumma_guard.1201\n")
                + stress(brave="-medium", craven="medium"), 25, "modifier = { add = 50 scope:story.var:palace >= 50 }"),
+           opt("« Takin ! » Il dort en travers de ma porte.", "\"Takin!\" He sleeps across my doorway.",
+               S.tip("night_boy", "#V Vous vous battez dans le palais#!, et vous n'êtes pas seul.", "#V You fight inside the palace#!, and you are not alone.", "scope:story = {\n\tset_variable = { name = fight value = oumma_guard_fight_defend }\n\tchange_variable = { name = fight add = 25 }\n}\ntrigger_event = oumma_guard.1201\n"),
+               80, "", "scope:story = {\n\thas_variable = boy_captain\n\tvar:boy ?= { is_alive = yes is_adult = yes }\n}\n"),
            opt("Donnez-moi la plume.", "Give me the pen.", DEPOSE + "add_piety = medium_piety_gain\n" + stress(arrogant="major", ambitious="major", content="-medium"), 5, "modifier = { add = 25 has_trait = craven }"),
        ], left=("root", "fear"), right=("scope:chief", "threatening"), theme="crown", bg="bedchamber", trigger=GT + CHIEF, immediate=SC)
 
@@ -1265,6 +1380,8 @@ oumma_guard_wages_events = {
 		100 = oumma_guard.0104
 		200 = oumma_guard.0105
 		100 = oumma_guard.0106
+		150 = oumma_guard.1300
+		120 = oumma_guard.1301
 	}
 }
 
@@ -1273,6 +1390,8 @@ oumma_guard_commanders_events = {
 		1000 = oumma_guard.0201
 		100 = oumma_guard.0203
 		100 = oumma_guard.0204
+		150 = oumma_guard.1300
+		120 = oumma_guard.1301
 		50 = oumma_guard.0100
 	}
 	effect = { oumma_guard_ask_vassal_effect = yes }
@@ -1285,6 +1404,8 @@ oumma_guard_army_events = {
 		300 = oumma_guard.0303
 		300 = oumma_guard.0304
 		100 = oumma_guard.0305
+		150 = oumma_guard.1300
+		120 = oumma_guard.1301
 		50 = oumma_guard.0100
 	}
 	effect = { oumma_guard_ask_vassal_effect = yes }
@@ -1294,6 +1415,10 @@ oumma_guard_cage_events = {
 	random_events = {
 		100 = oumma_guard.0910
 		100 = oumma_guard.0911
+		80 = oumma_guard.1300
+		80 = oumma_guard.1402
+		80 = oumma_guard.1403
+		60 = oumma_guard.1404
 	}
 }
 """)
@@ -1375,7 +1500,9 @@ def main():
     story()
     scripts()
     war()
+    guard_plot.scripts()
     events()
+    guard_plot.events()
     extra_effects()
     on_actions()
     S.write_events("events/oumma_guard_events.txt")

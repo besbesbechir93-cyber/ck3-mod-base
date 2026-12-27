@@ -88,6 +88,10 @@ oumma_guard_figures_effect = {
 		limit = { var:prince ?= { is_alive = yes } }
 		add_to_variable_list = { name = figures target = var:prince }
 	}
+	if = {
+		limit = { var:boy ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:boy }
+	}
 }
 
 # scope = récit. Un parent sans terre, le meilleur soldat, qui n'est pas l'héritier.
@@ -144,6 +148,20 @@ oumma_guard_transfer_effect = {
 			limit = { var:prince ?= scope:new_host }
 			remove_variable = prince
 		}
+		var:boy ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					is_ruler = no
+					is_imprisoned = no
+					NOT = { employer ?= scope:new_host }
+				}
+				set_employer = scope:new_host
+			}
+		}
+		# Le complot meurt avec celui qui le menait.
+		remove_variable = plot_open
+		set_variable = { name = plot value = 0 }
 		oumma_guard_figures_effect = yes
 		if = {
 			limit = { has_variable = just_deposed }
@@ -229,6 +247,24 @@ oumma_guard_upkeep_effect = {
 			}
 			clamp_variable = { name = wrath min = 0 max = 100 }
 		}
+		# Un secret que l'on garde longtemps finit par sortir.
+		if = {
+			limit = {
+				has_variable = plot_open
+				NOT = { has_variable = plot_quiet }
+				var:phase < 5
+				NOT = { has_variable = revolt }
+			}
+			random = {
+				chance = 1
+				modifier = { add = 2 var:plot >= 40 }
+				modifier = { add = 3 var:plot >= 70 }
+				modifier = { add = -1 has_variable = plot_boy }
+				modifier = { add = -1 has_variable = boy_listens }
+				set_variable = { name = plot_quiet value = yes months = 12 }
+				story_owner = { trigger_event = oumma_guard.1106 }
+			}
+		}
 		# La guerre a pu finir autrement que par une victoire ou une défaite.
 		if = {
 			limit = {
@@ -254,6 +290,8 @@ oumma_guard_depose_effect = {
 			change_variable = { name = palace add = -10 }
 			clamp_variable = { name = palace min = 0 max = 100 }
 			set_variable = { name = just_deposed value = yes }
+			set_variable = { name = fallen value = scope:fallen }
+			remove_variable = plot_open
 		}
 		every_player = {
 			limit = {
@@ -367,6 +405,8 @@ oumma_guard_end_broken_effect = {
 		}
 	}
 	trigger_event = { id = oumma_guard.0900 days = 2 }
+	trigger_event = { id = oumma_guard.1502 days = { 700 1000 } }
+	trigger_event = { id = oumma_guard.1500 days = { 1500 2200 } }
 	scope:story ?= { end_story = yes }
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
@@ -378,6 +418,8 @@ oumma_guard_end_broken_effect = {
 oumma_guard_end_tamed_effect = {
 	custom_tooltip = oumma_guard_tamed_tt
 	trigger_event = { id = oumma_guard.0901 days = 2 }
+	trigger_event = { id = oumma_guard.1501 days = { 2500 3600 } }
+	trigger_event = { id = oumma_guard.1500 days = { 1500 2200 } }
 	scope:story ?= { end_story = yes }
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }

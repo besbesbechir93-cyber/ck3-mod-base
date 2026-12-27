@@ -68,10 +68,31 @@ oumma_dawa_transfer_effect = {
 	else = { end_story = yes }
 }
 
-# scope = récit, chaque mois.
+# scope = récit, chaque mois. Le soulèvement n'arrête pas le récit : il continue pendant la guerre.
 oumma_dawa_upkeep_effect = {
 	save_scope_as = story
 	if = {
+		limit = {
+			story_owner = {
+				is_alive = yes
+				any_character_war = {
+					using_cb = oumma_rival_mahdi_war
+					primary_defender = scope:story.story_owner
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = war } }
+			set_variable = { name = war value = yes }
+			story_owner = { trigger_event = { id = oumma_dawa.0100 days = 5 } }
+		}
+		else = {
+			change_variable = { name = will add = -1 }
+			clamp_variable = { name = will min = 0 max = 100 }
+		}
+		set_variable = { name = dawa value = global_var:oumma_dawa }
+	}
+	else_if = {
 		limit = {
 			OR = {
 				has_global_variable = oumma_rival_mahdi_done
@@ -136,20 +157,28 @@ oumma_mahdi_figures_effect = {
 		limit = { var:donkey_man ?= { is_alive = yes } }
 		add_to_variable_list = { name = figures target = var:donkey_man }
 	}
+	if = {
+		limit = { var:brother ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:brother }
+	}
+	if = {
+		limit = { var:jawhar ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:jawhar }
+	}
 }
 
 oumma_mahdi_transfer_effect = {
 	save_scope_as = story
 	if = {
 		limit = {
-			title:k_africa.holder ?= {
+			var:seat.holder ?= {
 				is_alive = yes
 				is_landed = yes
 				dynasty ?= scope:story.var:founder.dynasty
 				NOT = { any_owned_story = { story_type = oumma_story_mahdi } }
 			}
 		}
-		title:k_africa.holder = { save_scope_as = new_host }
+		var:seat.holder = { save_scope_as = new_host }
 		make_story_owner = scope:new_host
 		oumma_mahdi_figures_effect = yes
 		if = {
@@ -157,6 +186,17 @@ oumma_mahdi_transfer_effect = {
 			set_variable = { name = heir_reigns value = yes }
 			scope:new_host = { trigger_event = { id = oumma_mahdi.0250 days = 3 } }
 		}
+	}
+	# Le siège est perdu, mais l'autre rive tient encore.
+	else_if = {
+		limit = {
+			var:seat = title:k_egypt
+			story_owner = {
+				is_alive = yes
+				has_title = title:k_africa
+			}
+		}
+		set_variable = { name = seat value = title:k_africa }
 	}
 	# Le royaume est passé à une autre maison.
 	else = {
@@ -178,8 +218,19 @@ oumma_mahdi_transfer_effect = {
 # scope = récit, chaque mois.
 oumma_mahdi_upkeep_effect = {
 	save_scope_as = story
+	# L'expédition a pris fin sans vainqueur : le maître du Nil a changé.
 	if = {
-		limit = { NOT = { title:k_africa.holder ?= story_owner } }
+		limit = {
+			has_variable = nile_war
+			NOT = { has_variable = nile_war_begins }
+			story_owner = {
+				NOT = { any_character_war = { using_cb = oumma_mahdi_egypt_war } }
+			}
+		}
+		remove_variable = nile_war
+	}
+	if = {
+		limit = { NOT = { var:seat.holder ?= story_owner } }
 		oumma_mahdi_transfer_effect = yes
 	}
 	else = {
@@ -187,11 +238,13 @@ oumma_mahdi_upkeep_effect = {
 		change_variable = { name = order add = 0.1 }
 		clamp_variable = { name = fervor min = 0 max = 100 }
 		clamp_variable = { name = order min = 0 max = 100 }
+		clamp_variable = { name = nile min = 0 max = 100 }
 		oumma_mahdi_figures_effect = yes
 		if = {
 			limit = {
 				var:fervor <= 15
 				NOT = { has_variable = kutama_leaving }
+				var:phase < 4
 				story_owner = { has_character_modifier = oumma_rival_kutama_state_modifier }
 			}
 			set_variable = { name = kutama_leaving value = yes days = 120 }
@@ -206,7 +259,7 @@ oumma_mahdi_upkeep_effect = {
 				}
 			}
 			story_owner = { trigger_event = oumma_mahdi.0310 }
-			end_story = yes
+			oumma_mahdi_after_donkey_effect = yes
 		}
 		# Pendant la guerre, les villes choisissent leur camp, une fois.
 		else_if = {

@@ -1,4 +1,4 @@
-# Grands récits (0.13.0)
+# Grands récits (0.13.0, 0.14.0, 0.15.0)
 
 Deux récits longs sur le modèle des story cycles du jeu (l'eunuque de l'empereur, le Cid). Le joueur les voit dans la fenêtre du personnage : figures, jauges, explication. L'ordinateur les vit aussi, avec ses propres choix. Code produit par `tools/gen/v12/`. État : contrôles statiques seulement.
 
@@ -50,3 +50,15 @@ Les jauges se contrarient : ce qui plaît aux savants ternit la ville, ce qui in
 Le récit almohade ne remplace pas celui du jeu (`story_almohad_invasion`), qui garde les guerres, la mort d'Ibn Tumart et Marrakech. Il s'y ajoute et suit le siège.
 
 Suite prévue : allonger « Le Mahdi » (guerre vue de Kairouan, conquête de l'Égypte et fondation du Caire) et « La garde turque » (décisions, complot, combats du palais).
+
+## Le Mahdi et la garde allongés (0.15.0)
+
+Vérification des cinq récits. Corrigé : thé remplacé (inconnu en Occident musulman à ces dates), Tinmal après 1124 seulement, girafe, origine d'Ibn Hafsun, dates d'Ibn Firnas et de Baqi ibn Makhlad, manifeste de Bagdad (1011) ramené à des rumeurs du temps du Mahdi, scène de l'épée et de l'or replacée en Égypte. Les légendes (corbeau du Caire, épée et or) sont racontées comme des légendes. Les bifurcations restent des hypothèses vraisemblables.
+
+**Kairouan.** Jauge « Fermeté de Kairouan » à côté de la prédication. Avant la guerre : Abu al-Abbas prisonnier (évadé en 906), deux décisions à mesures uniques. Pendant : or sous la coupole, Baghaya, fausse victoire, le prince à la tête de l'armée, lettre du prêcheur, le lit du torrent (al-Urbus), le vizir, la fuite aux torches. Après : exil ou Mahdi captif.
+
+**Après la victoire.** Le frère et l'héritier mal présenté, chantiers et prêches en décisions, navire de Cordoue et raid d'Almería (955) qui touche le récit de Cordoue. L'Homme à l'âne vaincu ne clôt plus le récit.
+
+**L'Égypte.** Jauge « Route de l'Égypte », préparation, Jawhar, Ibn Killis, crue basse, archers de Takin. À 60, vraie guerre pour le royaume, avant ou après la révolte. Prise du Nil : prêche, fondation du Caire, départ ou non, vice-roi ziride, al-Azhar, Qarmates, Turcs et Kutama. Fins : âge d'or (foi + paix à 110), règne ordinaire, route non prise. Bagdad apprend la nouvelle et la colère de sa garde monte.
+
+**La garde.** Takin, enfant khazar (futur gouverneur d'Égypte, 910), grandit au palais. Le complot (jauge, quatre alliés possibles, risque mensuel d'être découvert) permet de frapper le premier. Le combat se joue en une nuit : lieu, alliés réellement recrutés, enfant pris en otage, face-à-face selon la jauge. En cage : lettre, second nom sur la monnaie, flacon du médecin, pigeons ; celui qui délivre devient grand émir. Suites après la fin : caserne vide, fils des gardes, lettre du Nil.

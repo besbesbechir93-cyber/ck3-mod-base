@@ -167,3 +167,24 @@ Nouvelle partie. Rien n'a été vu en jeu.
 | 1178, calife almohade | Le récit commence avec les héritiers ; al-Andalus, Averroès, Alarcos |
 | Renoncer au Mahdi | Conversion au sunnisme, siège détruit, vassaux partis, récit clos |
 | Après une fin | Le récit de Cordoue ou des Almohades ne recommence pas |
+
+## 11. Le Mahdi et la garde allongés (0.15.0)
+
+Nouvelle partie. Rien n'a été vu en jeu.
+
+| À faire | Attendu |
+| --- | --- |
+| 893, émir de Kairouan : « Répondre au prêcheur », « Préparer Kairouan » | Deux décisions, chaque mesure offerte une seule fois, jauge « Fermeté de Kairouan » |
+| Vers 908, le Mahdi se soulève | Le récit de Kairouan continue pendant la guerre, un évènement tous les deux ou trois mois |
+| Fermeté sous 25 | Les marchands viennent à l'aube ; la fuite met fin à la guerre |
+| Guerre gagnée, puis perdue (deux parties) | « Le Mahdi dans une cage », ou la route de l'Égypte |
+| Mahdi vainqueur | Le frère du prêcheur est le prisonnier de Kairouan s'il vit encore |
+| Homme à l'âne vaincu | Le récit continue, avec la route de l'Égypte |
+| Route de l'Égypte à 60, puis marcher | Guerre pour le royaume d'Égypte, armée à Barqa menée par Jawhar ; défaite : nouvel essai huit ans plus tard |
+| Égypte prise | Prêche, ville nouvelle, choix de la capitale, al-Azhar, Qarmates, une des deux fins |
+| Laisser l'Ifriqiya à Buluggin, roi puis empereur | Indépendant avec trêve, ou vassal ; aucun comté isolé |
+| Calife en 867 : comploter, atteindre 40, frapper | Trois ou quatre évènements la même nuit, puis fin, accord, révolte ou déposition |
+| Colère à 80, « À moi ! » | Le même combat, en défense |
+| Takin | Il a onze ans, revient chaque année, choisit son maître à seize ans |
+| Calife en cage : faire sortir une lettre | L'armée du vassal arrive ; il devient grand émir |
+| Vue d'ensemble sur 100 ans, sans joueur | Le Mahdi gagne encore dans une partie sur deux environ ; Bagdad fonde encore le Dar vers 883-890 |

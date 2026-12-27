@@ -103,6 +103,8 @@ oumma_rival_mahdi_war = {
 				}
 				oumma_rival_mahdi_found_state_effect = yes
 			}
+			# Récit de Kairouan : l'exil.
+			scope:defender = { trigger_event = { id = oumma_dawa.0120 days = 1 } }
 			if = {
 				limit = { oumma_test_log_on_trigger = yes }
 				scope:attacker = { error_log = "OUMMA|v=0.10.0|event=mahdi_war_won|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]" }
@@ -117,7 +119,10 @@ oumma_rival_mahdi_war = {
 	on_defeat_desc = oumma_rival_mahdi_war_defeat_desc
 	on_defeat = {
 		on_defeat_effect = yes
-		scope:defender = { add_prestige = 500 }
+		scope:defender = {
+			add_prestige = 500
+			trigger_event = { id = oumma_dawa.0121 days = 2 }
+		}
 		if = {
 			limit = {
 				scope:attacker = {

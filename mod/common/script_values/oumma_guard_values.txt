@@ -13,6 +13,11 @@ oumma_guard_revolt_factor = {
 			value = scope:story.var:palace
 			divide = 250
 		}
+		# Une garde surprise dans son propre palais part avec moins d'hommes.
+		if = {
+			limit = { scope:story = { has_variable = struck_first } }
+			subtract = 0.15
+		}
 	}
 	min = 0.2
 	max = 0.9

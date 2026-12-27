@@ -290,8 +290,8 @@ def events():
 
     # Les émirs --------------------------------------------------------------------------
     ev(10, ("Le rire sur la montagne", "Laughter on the Mountain"),
-       ("Son grand-père était chrétien, son père musulman, et lui, cela dépend des saisons. [rebel.GetFirstName] a tué un voisin pour une histoire de cochons, il a fui, il est revenu. Il tient maintenant un nid d'aigle au-dessus de Malaga, et les villages montent à lui avec leurs plaintes contre mes percepteurs. On me dit qu'une femme peut y voyager seule, couverte de bijoux. Je n'en dirais pas autant de mes routes.",
-        "His grandfather was a Christian, his father a Muslim, and he himself depends on the season. [rebel.GetFirstName] killed a neighbor over some pigs, fled, and came back. He now holds an eagle's nest above Malaga, and the villages climb up to him with their complaints against my tax collectors. They say a woman can travel there alone, covered in jewels. I could not say as much for my own roads."),
+       ("Ses ancêtres étaient chrétiens, son père est musulman, et lui, cela dépend des saisons. [rebel.GetFirstName] a tué un homme dans une querelle, il a passé la mer, il est revenu. Il tient maintenant un nid d'aigle au-dessus de Malaga, et les villages montent à lui avec leurs plaintes contre mes percepteurs. On me dit qu'une femme peut y voyager seule, couverte de bijoux. Je n'en dirais pas autant de mes routes.",
+        "His forefathers were Christians, his father is a Muslim, and he himself depends on the season. [rebel.GetFirstName] killed a man in a quarrel, fled across the sea, and came back. He now holds an eagle's nest above Malaga, and the villages climb up to him with their complaints against my tax collectors. They say a woman can travel there alone, covered in jewels. I could not say as much for my own roads."),
        [
            opt("Une armée, avant qu'il n'y ait une histoire à raconter.", "An army, before there is a story to tell.",
                pay("medium") + S.duel(10, "a", "martial", "scope:rebel", ("Il descend, enchaîné, et il plaisante", "He comes down, in chains, and makes jokes", E(15) + "add_prestige = major_prestige_gain\nhard_imprison_character_effect = {\n\tTARGET = scope:rebel\n\tIMPRISONER = root\n}\n"),
@@ -310,7 +310,7 @@ def events():
            opt("Le livre au feu, l'homme en exil.", "The book to the fire, the man into exile.", J(25) + E(-15) + cmod("oumma_cordoba_school_modifier", 20), 35, "ai_value_modifier = { ai_zeal = 0.4 }"),
            opt("Un débat. Que chacun apporte ses preuves et un coussin.", "A debate. Let everyone bring proofs, and a cushion.",
                S.duel(11, "c", "learning", "decent_skill_rating", ("Ils sortent fâchés, mais ensemble", "They leave angry, but together", J(10) + E(10)), ("On se jette les coussins", "The cushions fly", J(-10) + "add_prestige = minor_prestige_loss\n")), 35),
-       ], left=("root", "page_flipping"), theme="debate", bg="study", trigger=GT, once=True)
+       ], left=("root", "page_flipping"), theme="debate", bg="study", trigger=GT + "current_date < 889.1.1", once=True)
 
     ev(12, ("L'homme aux plumes", "The Man with Feathers"),
        ("Ibn Firnas a cousu des plumes de vautour sur de la soie, il est monté sur la colline, et il a sauté. Je l'ai vu voler. Je le jure devant Dieu : il a volé, le temps de dire une prière. Puis il a rencontré le sol. Il a soixante-cinq ans et deux côtes cassées, et il dicte déjà : il avait oublié la queue. « Les oiseaux se posent sur leur queue », répète-t-il, furieux.",
@@ -319,7 +319,7 @@ def events():
            opt("De la soie, des plumes, et tout ce qu'il voudra.", "Silk, feathers, and anything he likes.", pay("minor") + E(20) + J(-5), 50, "", can_pay("minor")),
            opt("Interdire le ciel aux vieillards.", "Forbid the sky to old men.", J(10) + E(-5) + stress(compassionate="-minor"), 30),
            opt("Lui demander ce qu'il a vu.", "Ask him what he saw.", E(10) + "add_stress = major_stress_loss\nadd_learning_lifestyle_xp = 750\n" + stress(patient="-minor"), 40),
-       ], left=("root", "admiration"), theme="learning", bg="garden", trigger=GT + "current_date < 890.1.1", once=True)
+       ], left=("root", "admiration"), theme="learning", bg="garden", trigger=GT + "current_date >= 870.1.1\ncurrent_date < 888.1.1", once=True)
 
     ev(13, ("Le tapis de l'exécution", "The Execution Rug"),
        ("Mon frère a comploté, dit la lettre. Mon frère n'a pas comploté, dit mon frère. Dans ma famille, on déroule un certain tapis de cuir, et la question ne se pose plus. L'usage est ancien. Il a épargné bien des guerres civiles à ce pays, m'explique le vizir, et il ajoute que les princes qui ne l'ont pas suivi n'ont malheureusement pas laissé de mémoires.",
@@ -331,12 +331,12 @@ def events():
        ], left=("root", "paranoia"), theme="family", bg="corridor_night", trigger=GT, once=True)
 
     ev(14, ("Le chemin de Saragosse", "The Road to Zaragoza"),
-       ("À la frontière du Nord, les seigneurs portent mes robes d'honneur et font ce qu'ils veulent. L'un d'eux se présente lui-même comme « le troisième roi d'Espagne », après moi et les Francs, en plaisantant, dit-il. Il envoie l'impôt quand il a plu. Il a aussi envoyé une girafe.",
-        "On the northern frontier, the lords wear my robes of honor and do as they please. One of them introduces himself as \"the third king of Spain\", after me and the Franks; he says it is a joke. He sends the taxes when it has rained. He has also sent a giraffe."),
+       ("À la frontière du Nord, les seigneurs portent mes robes d'honneur et font ce qu'ils veulent. Le vieux Musa, de la famille des Banu Qasi, se faisait appeler « le troisième roi d'Espagne ». Il est mort, mais ses fils ont gardé la formule. Ils envoient l'impôt quand il a plu. Cette année, ils ont envoyé un cheval.",
+        "On the northern frontier, the lords wear my robes of honor and do as they please. Old Musa, of the Banu Qasi, used to have himself called \"the third king of Spain\". He is dead, but his sons have kept the phrase. They send the taxes when it has rained. This year they sent a horse."),
        [
-           opt("Aller le voir, avec dix mille hommes, pour le remercier de la girafe.", "Pay him a visit, with ten thousand men, to thank him for the giraffe.", pay("medium") + E(15) + "add_dread = medium_dread_gain\nadd_prestige = medium_prestige_gain\n", 45, poor("medium"), can_pay("medium")),
-           opt("Garder un de ses fils à ma cour. Il aime les études.", "Keep one of his sons at my court. The boy loves his studies.", E(5) + legit("minor_legitimacy_gain") + stress(compassionate="minor"), 45),
-           opt("C'est une très belle girafe.", "It is a very fine giraffe.", E(10) + "add_stress = medium_stress_loss\nadd_prestige = minor_prestige_loss\n", 25),
+           opt("Aller les voir, avec dix mille hommes, pour les remercier du cheval.", "Pay them a visit, with ten thousand men, to thank them for the horse.", pay("medium") + E(15) + "add_dread = medium_dread_gain\nadd_prestige = medium_prestige_gain\n", 45, poor("medium"), can_pay("medium")),
+           opt("Garder un de leurs fils à ma cour. Il aime les études.", "Keep one of their sons at my court. The boy loves his studies.", E(5) + legit("minor_legitimacy_gain") + stress(compassionate="minor"), 45),
+           opt("C'est un très beau cheval.", "It is a very fine horse.", E(10) + "add_stress = medium_stress_loss\nadd_prestige = minor_prestige_loss\n", 25),
        ], left=("root", "eyeroll"), theme="realm", bg="courtyard", trigger=GT, once=True)
 
     ev(15, ("Une prière sous la fenêtre", "A Prayer Beneath the Window"),
@@ -358,8 +358,8 @@ def events():
        ], left=("root", "personality_bold"), right=("scope:rebel", "personality_content"), theme="war", bg="wilderness_mountains", trigger=GT + alive("rebel") + "scope:story = { has_variable = bobastro }", immediate=ref("rebel"), once=True)
 
     ev(20, ("Les malikites sont assis", "The Malikis Are Seated"),
-       ("Ils sont neuf, ils ont l'âge de leurs manteaux. Le thé refroidit. Ils ont une liste : les vendeurs de vin près de la mosquée, un philosophe, l'héritage d'une veuve, le prix du pain, et la longueur de mes manches. Je les soupçonne d'avoir mis les manches pour que je puisse céder sur quelque chose.",
-        "There are nine of them, each as old as his coat. The tea is getting cold. They have a list: the wine sellers near the mosque, a philosopher, a widow's inheritance, the price of bread, and the length of my sleeves. I suspect they added the sleeves so that I could give way on something."),
+       ("Ils sont neuf, ils ont l'âge de leurs manteaux. L'agneau refroidit. Ils ont une liste : les vendeurs de vin près de la mosquée, un philosophe, l'héritage d'une veuve, le prix du pain, et la longueur de mes manches. Je les soupçonne d'avoir mis les manches pour que je puisse céder sur quelque chose.",
+        "There are nine of them, each as old as his coat. The lamb is getting cold. They have a list: the wine sellers near the mosque, a philosopher, a widow's inheritance, the price of bread, and the length of my sleeves. I suspect they added the sleeves so that I could give way on something."),
        [
            opt("Le pain et la veuve. Aujourd'hui.", "The bread and the widow. Today.", pay("minor") + J(15) + stress(just="-minor", generous="-minor"), 50, "", can_pay("minor")),
            opt("Le philosophe.", "The philosopher.", J(20) + E(-15) + cmod("oumma_cordoba_school_modifier", 10), 30),
@@ -443,8 +443,8 @@ def events():
        ], left=("root", "thinking"), theme="faith", bg="council_chamber", trigger=GT, once=True)
 
     ev(106, ("Le catalogue", "The Catalogue"),
-       ("J'ai des agents au Caire, à Damas, à Bagdad, et ils ont ordre de payer n'importe quel prix. Un livre écrit en Perse m'est arrivé avant d'être lu en Perse. Le bibliothécaire, une femme nommée Lubna, tient le catalogue de mémoire et me reprend sur mes citations. Ce matin, je me suis aperçu que j'avais passé la nuit à annoter une généalogie, et qu'une délégation de généraux dormait dans l'antichambre.",
-        "I have agents in Cairo, in Damascus, in Baghdad, with orders to pay any price. A book written in Persia reached me before it was read in Persia. The librarian, a woman named Lubna, knows the catalogue by heart and corrects my quotations. This morning I realized that I had spent the night annotating a genealogy, and that a delegation of generals was asleep in the antechamber."),
+       ("J'ai des agents en Égypte, à Damas, à Bagdad, et ils ont ordre de payer n'importe quel prix. Un livre écrit en Perse m'est arrivé avant d'être lu en Perse. Le bibliothécaire, une femme nommée Lubna, tient le catalogue de mémoire et me reprend sur mes citations. Ce matin, je me suis aperçu que j'avais passé la nuit à annoter une généalogie, et qu'une délégation de généraux dormait dans l'antichambre.",
+        "I have agents in Egypt, in Damascus, in Baghdad, with orders to pay any price. A book written in Persia reached me before it was read in Persia. The librarian, a woman named Lubna, knows the catalogue by heart and corrects my quotations. This morning I realized that I had spent the night annotating a genealogy, and that a delegation of generals was asleep in the antechamber."),
        [
            opt("Encore une page.", "One more page.", E(25) + "add_learning_lifestyle_xp = 2000\nadd_prestige = medium_prestige_loss\n" + stress(diligent="-minor"), 45),
            opt("Ouvrir vingt-sept écoles gratuites pour les pauvres.", "Open twenty-seven free schools for the poor.", pay("major") + E(20) + J(15) + city("oumma_cordoba_library_modifier", 80) + flag("library"), 45, poor("major"), can_pay("major")),
@@ -538,8 +538,8 @@ def events():
        ], left=("root", "boredom"), right=("scope:clerk", "obsequious_bow"), theme="crown", bg="throne_room", trigger=GT + alive("clerk"), immediate=ref("clerk"), once=True)
 
     ev(206, ("Le fils du secrétaire", "The Secretary's Son"),
-       ("Le père avait le génie de ne jamais demander le titre. Le fils n'a hérité que du reste. Il est venu avec un notaire. Il voudrait être mon héritier, par écrit : le prochain calife de Cordoue, lui, dont le grand-père copiait des lettres. Le notaire est malikite. Il a rédigé l'acte dans un arabe irréprochable, et il a l'air de vouloir disparaître.",
-        "The father's genius was never to ask for the title. The son inherited only the rest. He has come with a notary. He would like to be my heir, in writing: the next caliph of Córdoba, he, whose grandfather copied out letters. The notary is a Maliki. He has drafted the deed in flawless Arabic, and looks as if he would like to vanish."),
+       ("Le père avait le génie de ne jamais demander le titre. Le fils n'a hérité que du reste. Il est venu avec un notaire. Il voudrait être mon héritier, par écrit : le prochain calife de Cordoue, lui, dont le père copiait des lettres à la porte du palais. Le notaire est malikite. Il a rédigé l'acte dans un arabe irréprochable, et il a l'air de vouloir disparaître.",
+        "The father's genius was never to ask for the title. The son inherited only the rest. He has come with a notary. He would like to be my heir, in writing: the next caliph of Córdoba, he, whose father copied out letters at the palace gate. The notary is a Maliki. He has drafted the deed in flawless Arabic, and looks as if he would like to vanish."),
        [
            opt("Déchirer l'acte.", "Tear up the deed.", J(15) + legit("medium_legitimacy_gain") + "add_character_modifier = { modifier = oumma_claim_hunted_modifier years = 5 }\n" + stress(brave="-minor", craven="medium"), 55),
            opt("Signer.", "Sign.", J(-30) + E(-10) + legit("major_legitimacy_loss") + "add_gold = major_gold_value\n" + flag("clerk_king"), 10),
