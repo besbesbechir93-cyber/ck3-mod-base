@@ -1,0 +1,328 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_thughur_story.py : ne pas modifier à la main.
+
+# scope = récit. Les visages montrés dans la fenêtre.
+oumma_thughur_figures_effect = {
+	clear_variable_list = figures
+	if = {
+		limit = { var:general ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:general }
+	}
+	if = {
+		limit = { var:akrites ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:akrites }
+	}
+	if = {
+		limit = { var:captive ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:captive }
+	}
+	if = {
+		limit = { var:guest ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:guest }
+	}
+}
+
+# scope = récit. Un personnage du récit, gardé dans la variable $ROLE$.
+oumma_thughur_person_effect = {
+	story_owner = { save_scope_as = host }
+	create_character = {
+		employer = scope:host
+		name = $NAME$
+		gender_female_chance = 0
+		age = $AGE$
+		faith = $FAITH$
+		rite = $RITE$
+		culture = $CULTURE$
+		dynasty = none
+		trait = $EDUCATION$
+		trait = $TRAIT$
+		random_traits = yes
+		save_scope_as = new_person
+	}
+	set_variable = { name = $ROLE$ value = scope:new_person }
+	oumma_thughur_figures_effect = yes
+}
+
+# scope = récit. Un personnage du récit, gardé dans la variable $ROLE$.
+oumma_thughur_stranger_effect = {
+	story_owner = { save_scope_as = host }
+	create_character = {
+		location = scope:host.capital_province
+		gender_female_chance = 0
+		age = $AGE$
+		faith = $FAITH$
+		rite = $RITE$
+		culture = $CULTURE$
+		dynasty = none
+		trait = $EDUCATION$
+		trait = $TRAIT$
+		random_traits = yes
+		save_scope_as = new_person
+	}
+	set_variable = { name = $ROLE$ value = scope:new_person }
+	oumma_thughur_figures_effect = yes
+}
+
+# scope = récit. Le siège a changé de main, ou son titulaire n'est plus sur la frontière.
+oumma_thughur_transfer_effect = {
+	save_scope_as = story
+	if = {
+		limit = { var:seat.holder ?= { oumma_thughur_host_trigger = yes } }
+		var:seat.holder = { save_scope_as = new_host }
+	}
+
+	if = {
+		limit = { exists = scope:new_host }
+		make_story_owner = scope:new_host
+		oumma_thughur_figures_effect = yes
+		scope:new_host = { trigger_event = { id = oumma_thughur.0090 days = 12 } }
+	}
+	else = { end_story = yes }
+}
+
+# Portée nulle, au lancement puis chaque année. Un seul émir à la fois porte la frontière.
+oumma_thughur_start_effect = {
+	if = {
+		limit = {
+			current_date < 1180.1.1
+			NOT = { has_global_variable = oumma_thughur_quiet }
+			title:e_byzantium.holder ?= { oumma_is_muslim_trigger = no }
+		}
+		if = {
+			limit = { title:d_cilicia.holder ?= { oumma_thughur_host_trigger = yes } }
+			title:d_cilicia = { save_scope_as = seat }
+		}
+		else_if = {
+			limit = { title:d_mesopotamia.holder ?= { oumma_thughur_host_trigger = yes } }
+			title:d_mesopotamia = { save_scope_as = seat }
+		}
+		else_if = {
+			limit = { title:d_aleppo.holder ?= { oumma_thughur_host_trigger = yes } }
+			title:d_aleppo = { save_scope_as = seat }
+		}
+		if = {
+			limit = { exists = scope:seat }
+			set_global_variable = { name = oumma_thughur_quiet value = yes years = 25 }
+			scope:seat.holder = {
+				save_scope_as = host
+				create_story = {
+					type = oumma_story_thughur
+					save_scope_as = story
+				}
+				scope:story = { set_variable = { name = seat value = scope:seat } }
+				trigger_event = { id = oumma_thughur.0001 days = 25 }
+				if = {
+					limit = { oumma_test_log_on_trigger = yes }
+					error_log = "OUMMA|v=0.16.0|event=thughur_story|who=[THIS.Char.GetLogName]"
+					oumma_log_date_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# scope = récit, chaque mois.
+oumma_thughur_upkeep_effect = {
+	save_scope_as = story
+	oumma_thughur_figures_effect = yes
+	if = {
+		limit = { NOT = { exists = title:e_byzantium.holder } }
+		end_story = yes
+	}
+	# La guerre vient de finir : l'émir vaincu a encore un évènement à vivre.
+	else_if = {
+		limit = { has_variable = closing }
+		set_global_variable = { name = oumma_thughur_emir value = story_owner }
+	}
+	else_if = {
+		limit = { NOT = { var:seat.holder ?= story_owner } }
+		oumma_thughur_transfer_effect = yes
+	}
+	else_if = {
+		limit = { has_variable = war }
+		# La guerre a pu s'éteindre sans vainqueur, ou par une paix blanche.
+		if = {
+			limit = {
+				NOT = { has_variable = war_begins }
+				title:e_byzantium.holder = {
+					NOT = {
+						any_character_war = {
+							OR = {
+								using_cb = oumma_thughur_rum_war
+								using_cb = oumma_thughur_push_war
+							}
+						}
+					}
+				}
+			}
+			remove_variable = war
+			story_owner = { trigger_event = oumma_thughur.0220 }
+		}
+		set_global_variable = { name = oumma_thughur_emir value = story_owner }
+	}
+	else = {
+		change_variable = { name = zeal add = -0.3 }
+		clamp_variable = { name = zeal min = 0 max = 100 }
+		set_global_variable = { name = oumma_thughur_emir value = story_owner }
+	}
+}
+
+# scope = récit. Quinze saisons ont passé : ce que la frontière est devenue.
+oumma_thughur_ending_effect = {
+	save_scope_as = story
+	if = {
+		limit = { var:lamos >= 60 }
+		story_owner = { trigger_event = oumma_thughur.0200 }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=thughur_end|how=river"
+			oumma_log_date_effect = yes
+		}
+	}
+	else_if = {
+		limit = { var:zeal >= 60 }
+		story_owner = { trigger_event = oumma_thughur.0201 }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=thughur_end|how=gate"
+			oumma_log_date_effect = yes
+		}
+	}
+	else = {
+		story_owner = { trigger_event = oumma_thughur.0202 }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=thughur_end|how=grass"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# scope = émir. Un comté de l'empire au-delà des cols est ravagé.
+oumma_thughur_burn_effect = {
+	title:k_anatolia = {
+		random_de_jure_county = {
+			limit = {
+				holder.top_liege ?= title:e_byzantium.holder
+				NOT = { has_county_modifier = oumma_thughur_burnt_modifier }
+			}
+			add_county_modifier = { modifier = oumma_thughur_burnt_modifier years = $YEARS$ }
+		}
+	}
+}
+
+# scope = empereur. L'armée d'Orient passe le Taurus contre le suzerain de l'émir.
+oumma_thughur_rum_march_effect = {
+	custom_tooltip = oumma_thughur_rum_march_tt
+	hidden_effect = {
+		save_scope_as = emperor
+		scope:story = {
+			set_variable = { name = war value = yes }
+			set_variable = { name = war_begins value = yes days = 40 }
+			var:seat = { save_scope_as = seat }
+			story_owner = { save_scope_as = emir }
+		}
+		scope:emir.top_liege = { save_scope_as = defender }
+		set_global_variable = { name = oumma_thughur_emir value = scope:emir }
+		set_variable = { name = oumma_thughur_city value = scope:seat.title_capital_county }
+		start_war = {
+			cb = oumma_thughur_rum_war
+			target = scope:defender
+			target_title = scope:seat
+		}
+		spawn_army = {
+			name = oumma_thughur_rum_army
+			levies = oumma_thughur_rum_levies
+			men_at_arms = { type = armored_horsemen stacks = oumma_thughur_rum_companies }
+			men_at_arms = { type = armored_footmen stacks = oumma_thughur_rum_companies }
+			men_at_arms = { type = mangonel stacks = 3 }
+			location = capital_province
+			uses_supply = no
+			inheritable = yes
+		}
+		# Les volontaires de la frontière se rangent sous l'étendard de celui qui défend le pays.
+		scope:defender = {
+			spawn_army = {
+				name = oumma_thughur_ghazi_army
+				levies = oumma_thughur_ghazi_levies
+				men_at_arms = { type = light_horsemen stacks = oumma_thughur_ghazi_companies }
+				men_at_arms = { type = bowmen stacks = oumma_thughur_ghazi_companies }
+				location = scope:seat.title_capital_county.title_province
+				uses_supply = no
+				inheritable = yes
+			}
+		}
+		scope:emir = { trigger_event = { id = oumma_thughur.0101 days = 3 } }
+		title:d_sunni.holder ?= {
+			if = {
+				limit = {
+					is_landed = yes
+					this != scope:emir
+				}
+				trigger_event = { id = oumma_thughur.0140 days = 30 }
+			}
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=thughur_rum_war|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# scope = émir indépendant. Il porte la guerre au-delà des cols, avec tous les volontaires de la frontière.
+oumma_thughur_push_effect = {
+	custom_tooltip = oumma_thughur_push_tt
+	hidden_effect = {
+		save_scope_as = emir
+		set_global_variable = { name = oumma_thughur_emir value = scope:emir }
+		title:e_byzantium.holder = { save_scope_as = defender }
+		oumma_thughur_pick_theme_effect = yes
+		scope:story = {
+			set_variable = { name = war value = yes }
+			set_variable = { name = war_begins value = yes days = 40 }
+			set_variable = { name = pushed value = yes years = 12 }
+			var:seat = { save_scope_as = seat }
+		}
+		set_variable = { name = oumma_thughur_city value = scope:theme.title_capital_county }
+		start_war = {
+			cb = oumma_thughur_push_war
+			target = scope:defender
+			target_title = scope:theme
+		}
+		spawn_army = {
+			name = oumma_thughur_ghazi_army
+			levies = oumma_thughur_ghazi_levies
+			men_at_arms = { type = light_horsemen stacks = oumma_thughur_ghazi_companies }
+			men_at_arms = { type = bowmen stacks = oumma_thughur_ghazi_companies }
+			men_at_arms = { type = onager stacks = 2 }
+			location = scope:seat.title_capital_county.title_province
+			uses_supply = no
+			inheritable = yes
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=thughur_push_war|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# Pose scope:theme : le premier thème impérial au-delà des cols.
+oumma_thughur_pick_theme_effect = {
+	if = {
+		limit = { title:d_cilicia.title_capital_county.holder.top_liege ?= title:e_byzantium.holder }
+		title:d_cilicia = { save_scope_as = theme }
+	}
+	else_if = {
+		limit = { title:d_cappadocia.title_capital_county.holder.top_liege ?= title:e_byzantium.holder }
+		title:d_cappadocia = { save_scope_as = theme }
+	}
+	else_if = {
+		limit = { title:d_charsianon.title_capital_county.holder.top_liege ?= title:e_byzantium.holder }
+		title:d_charsianon = { save_scope_as = theme }
+	}
+	else_if = {
+		limit = { title:d_anatolia.title_capital_county.holder.top_liege ?= title:e_byzantium.holder }
+		title:d_anatolia = { save_scope_as = theme }
+	}
+}

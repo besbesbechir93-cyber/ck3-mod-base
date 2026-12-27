@@ -188,3 +188,18 @@ Nouvelle partie. Rien n'a été vu en jeu.
 | Takin | Il a onze ans, revient chaque année, choisit son maître à seize ans |
 | Calife en cage : faire sortir une lettre | L'armée du vassal arrive ; il devient grand émir |
 | Vue d'ensemble sur 100 ans, sans joueur | Le Mahdi gagne encore dans une partie sur deux environ ; Bagdad fonde encore le Dar vers 883-890 |
+
+## 12. Les frontières (0.16.0)
+
+| Situation | Attendu |
+| --- | --- |
+| Souverain de l'est pillé par la steppe | Récit « steppe », jauges faim et mur, décisions ribats, présents et frappe ; plus de tirage au sort |
+| Le khan attaque | Vraie guerre, une armée sur la carte menée par le khan, fin propre dans tous les cas, titre temporaire disparu |
+| Khan vainqueur | Gouvernement de clan, islam, choix de continuer avec lui |
+| 867, émir de Tarse ou de Malatya | Récit du Taurus, raids, échanges de captifs, guerre de l'empereur |
+| Des Francs tiennent Jérusalem | Récit du plus fort souverain musulman voisin, sans doublon |
+| Union et appel à 110 | Marche sur Jérusalem ouverte ; contingents et volontaires sur la carte |
+| Jérusalem prise | Choix de la porte, puis chaire si elle a été commandée, puis le roi venu de la mer |
+| Guerre du roi : évènement « Trois ans et huit mois » | La main tendue arrête la guerre par une paix blanche |
+| Croisade du jeu contre un musulman | Trois évènements chez lui, un chez chaque voisin, renforts réels |
+| Vue d'ensemble sur 100 ans, sans joueur | Pas de ralentissement ; l'est n'est pas toujours conquis par la steppe |

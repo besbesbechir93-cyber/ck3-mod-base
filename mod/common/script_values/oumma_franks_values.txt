@@ -1,0 +1,90 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_franks_story.py : ne pas modifier à la main.
+
+# scope:story = récit du champion. L'union fait les contingents, l'appel fait les volontaires.
+oumma_franks_emirs_levies = {
+	value = 500
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:unity
+			multiply = 55
+		}
+	}
+	round = yes
+}
+
+oumma_franks_emirs_companies = {
+	value = 1
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:unity
+			divide = 10
+		}
+	}
+	round = yes
+}
+
+oumma_franks_volunteers_levies = {
+	value = 500
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:fervor
+			multiply = 40
+		}
+	}
+	round = yes
+}
+
+# Le roi venu de la mer, à la mesure du vainqueur de Jérusalem.
+oumma_franks_sea_levies = {
+	value = 8000
+	if = {
+		limit = { exists = scope:defender }
+		value = scope:defender.oumma_rival_opposition_value
+	}
+	multiply = 1.1
+	# Une ville massacrée amène plus de croisés, une ville rançonnée moins.
+	if = {
+		limit = {
+			exists = scope:story
+			scope:story = { has_variable = blood }
+		}
+		multiply = 1.25
+	}
+	else_if = {
+		limit = {
+			exists = scope:story
+			scope:story = { has_variable = mercy }
+		}
+		multiply = 0.9
+	}
+	min = 6000
+	max = 18000
+	round = yes
+}
+
+oumma_franks_sea_companies = {
+	value = 8
+	if = {
+		limit = { exists = scope:defender }
+		value = scope:defender.oumma_rival_opposition_value
+		divide = 700
+	}
+	min = 6
+	max = 16
+	round = yes
+}
+
+# scope = champion. Ses forces et les renforts promis, pour que l'IA ne marche pas à sa perte.
+oumma_franks_hope = {
+	value = max_military_strength
+	add = 6000
+}
+
+# scope = récit. Il faut 110 pour marcher.
+oumma_franks_total = {
+	value = var:unity
+	add = var:fervor
+}

@@ -1,4 +1,4 @@
-# Grands récits (0.13.0, 0.14.0, 0.15.0)
+# Grands récits (0.13.0 à 0.16.0)
 
 Deux récits longs sur le modèle des story cycles du jeu (l'eunuque de l'empereur, le Cid). Le joueur les voit dans la fenêtre du personnage : figures, jauges, explication. L'ordinateur les vit aussi, avec ses propres choix. Code produit par `tools/gen/v12/`. État : contrôles statiques seulement.
 
@@ -62,3 +62,19 @@ Vérification des cinq récits. Corrigé : thé remplacé (inconnu en Occident m
 **L'Égypte.** Jauge « Route de l'Égypte », préparation, Jawhar, Ibn Killis, crue basse, archers de Takin. À 60, vraie guerre pour le royaume, avant ou après la révolte. Prise du Nil : prêche, fondation du Caire, départ ou non, vice-roi ziride, al-Azhar, Qarmates, Turcs et Kutama. Fins : âge d'or (foi + paix à 110), règne ordinaire, route non prise. Bagdad apprend la nouvelle et la colère de sa garde monte.
 
 **La garde.** Takin, enfant khazar (futur gouverneur d'Égypte, 910), grandit au palais. Le complot (jauge, quatre alliés possibles, risque mensuel d'être découvert) permet de frapper le premier. Le combat se joue en une nuit : lieu, alliés réellement recrutés, enfant pris en otage, face-à-face selon la jauge. En cage : lettre, second nom sur la monnaie, flacon du médecin, pigeons ; celui qui délivre devient grand émir. Suites après la fin : caserne vide, fils des gardes, lettre du Nil.
+
+## Les frontières (0.16.0)
+
+Trois récits, 114 évènements, 11 décisions, six casus belli. Générateurs : `tools/gen/v13_frontiers/`, base commune `frontier_common.py`. Chaque récit appartient à un siège (`var:seat`) et passe au nouveau titulaire.
+
+| Récit | Début | Jauges | Guerres | Fins |
+| --- | --- | --- | --- | --- |
+| La steppe (`oumma_story_steppe`) | Raid des steppes de la mécanique INV-01, qui n'est plus un tirage | Faim des clans, mur | Le khan attaque avec une vraie armée, pour le royaume pillé ou un duché | Khan battu, installé, vainqueur converti, paix des pâturages ; on peut continuer avec le khan |
+| Le Taurus (`oumma_story_thughur`) | Un émir tient la Cilicie, la haute Mésopotamie ou Alep face à Constantinople | Zèle, Lamos (échanges), captifs | L'empereur attaque le suzerain ; l'émir peut pousser en Anatolie | Place perdue, tenue, poussée gagnée ou perdue |
+| La réponse aux Francs (`oumma_story_franks`) | Des chrétiens autres que l'empereur de Constantinople tiennent Jérusalem | Union des émirs, appel au jihad | Marche sur Jérusalem à 110 ; puis un roi débarque sur la côte | Six fins, dont la trêve, l'habitude et l'empereur qui parlait arabe |
+
+À part : dès qu'une croisade du jeu (`undirected_great_holy_war`, `directed_great_holy_war`) vise un souverain musulman, ce souverain reçoit trois évènements et de vrais renforts, et chaque voisin musulman de rang duc ou plus choisit d'aider ou non.
+
+Sources des scènes dans l'en-tête de chaque générateur. Restent des hypothèses : les effectifs, et toute suite si le joueur gagne ou perd autrement que l'histoire. Le poignard des Assassins est une histoire célèbre, invérifiable.
+
+Coût : départs testés une fois par an avec la condition la moins chère d'abord ; aucune boucle sur tous les souverains hors de ces départs.

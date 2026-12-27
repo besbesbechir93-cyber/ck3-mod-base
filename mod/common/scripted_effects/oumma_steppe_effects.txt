@@ -1,0 +1,390 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_steppe_story.py : ne pas modifier à la main.
+
+# scope = récit. Les visages montrés dans la fenêtre.
+oumma_steppe_figures_effect = {
+	clear_variable_list = figures
+	if = {
+		limit = { var:khan ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:khan }
+	}
+	if = {
+		limit = { var:brother ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:brother }
+	}
+	if = {
+		limit = { var:guest ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:guest }
+	}
+}
+
+# scope = récit. Un personnage du récit, gardé dans la variable $ROLE$.
+oumma_steppe_person_effect = {
+	story_owner = { save_scope_as = host }
+	create_character = {
+		employer = scope:host
+		name = $NAME$
+		gender_female_chance = 0
+		age = $AGE$
+		faith = $FAITH$
+		rite = $RITE$
+		culture = $CULTURE$
+		dynasty = none
+		trait = $EDUCATION$
+		trait = $TRAIT$
+		random_traits = yes
+		save_scope_as = new_person
+	}
+	set_variable = { name = $ROLE$ value = scope:new_person }
+	oumma_steppe_figures_effect = yes
+}
+
+# scope = récit. Un personnage du récit, gardé dans la variable $ROLE$.
+oumma_steppe_stranger_effect = {
+	story_owner = { save_scope_as = host }
+	create_character = {
+		location = scope:host.capital_province
+		gender_female_chance = 0
+		age = $AGE$
+		faith = $FAITH$
+		rite = $RITE$
+		culture = $CULTURE$
+		dynasty = none
+		trait = $EDUCATION$
+		trait = $TRAIT$
+		random_traits = yes
+		save_scope_as = new_person
+	}
+	set_variable = { name = $ROLE$ value = scope:new_person }
+	oumma_steppe_figures_effect = yes
+}
+
+# scope = récit. Le siège a changé de main, ou son titulaire n'est plus sur la frontière.
+oumma_steppe_transfer_effect = {
+	save_scope_as = story
+	if = {
+		limit = { var:seat.holder ?= { oumma_steppe_host_trigger = yes } }
+		var:seat.holder = { save_scope_as = new_host }
+	}
+
+	if = {
+		limit = { exists = scope:new_host }
+		make_story_owner = scope:new_host
+		oumma_steppe_figures_effect = yes
+		scope:new_host = { trigger_event = { id = oumma_steppe.0090 days = 12 } }
+	}
+	else = { end_story = yes }
+}
+
+# scope = souverain frappé par un raid ; scope:oumma_invasion_county = comté pillé. Le raid peut ouvrir le récit.
+oumma_steppe_raided_effect = {
+	if = {
+		limit = {
+			oumma_steppe_host_trigger = yes
+			NOT = { has_global_variable = oumma_steppe_quiet }
+		}
+		set_global_variable = { name = oumma_steppe_quiet value = yes years = 12 }
+		create_story = {
+			type = oumma_story_steppe
+			save_scope_as = story
+		}
+		scope:story = {
+			set_variable = { name = seat value = scope:story.story_owner.primary_title }
+			set_variable = { name = gate value = scope:oumma_invasion_county }
+			# La guerre vise le royaume de droit pillé, ou un seul duché s'il s'agit du cœur du pays.
+			if = {
+				limit = {
+					exists = scope:oumma_invasion_county.kingdom
+					story_owner = { NOT = { capital_county.kingdom ?= scope:oumma_invasion_county.kingdom } }
+				}
+				set_variable = { name = prize value = scope:oumma_invasion_county.kingdom }
+			}
+			else = { set_variable = { name = prize value = scope:oumma_invasion_county.duchy } }
+			oumma_steppe_create_khan_effect = yes
+		}
+		trigger_event = { id = oumma_steppe.0001 days = 6 }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=steppe_story|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+	else = { trigger_event = oumma_steppe.0002 }
+}
+
+# scope = récit. Le chef des Turcs d'au-delà du fleuve. Avant 950, il suit encore les usages de la steppe.
+oumma_steppe_create_khan_effect = {
+	story_owner = { save_scope_as = host }
+	if = {
+		limit = { current_date < 950.1.1 }
+		create_character = {
+			location = var:gate.title_province
+			gender_female_chance = 0
+			age = { 30 42 }
+			faith = faith:tengri_pagan
+			rite = rite:tengrism_generic_rite
+			culture = culture:turkish
+			dynasty = generate
+			trait = education_martial_4
+			trait = brave
+			trait = ambitious
+			random_traits = yes
+			save_scope_as = khan
+		}
+	}
+	else = {
+		create_character = {
+			location = var:gate.title_province
+			gender_female_chance = 0
+			age = { 30 42 }
+			faith = scope:host.faith
+			rite = scope:host.rite
+			culture = culture:turkish
+			dynasty = generate
+			trait = education_martial_4
+			trait = brave
+			trait = ambitious
+			random_traits = yes
+			save_scope_as = khan
+		}
+		set_variable = { name = khan_muslim value = yes }
+	}
+	scope:khan = {
+		add_martial_skill = 5
+		add_gold = 200
+		game_rule_create_spouse_and_children = { CHARACTER = this LOCATION = this }
+	}
+	set_variable = { name = khan value = scope:khan }
+	oumma_steppe_figures_effect = yes
+}
+
+# scope = récit, chaque mois.
+oumma_steppe_upkeep_effect = {
+	save_scope_as = story
+	oumma_steppe_figures_effect = yes
+	# La guerre vient de finir : le souverain a encore un évènement à vivre.
+	if = {
+		limit = { has_variable = closing }
+		clamp_variable = { name = hunger min = 0 max = 100 }
+	}
+	else_if = {
+		limit = { NOT = { var:seat.holder ?= story_owner } }
+		oumma_steppe_transfer_effect = yes
+	}
+	else_if = {
+		limit = { has_variable = war }
+		# La guerre a pu s'éteindre sans vainqueur.
+		if = {
+			limit = {
+				NOT = { has_variable = war_begins }
+				story_owner = {
+					NOT = {
+						any_character_war = {
+							OR = {
+								using_cb = oumma_steppe_kingdom_war
+								using_cb = oumma_steppe_duchy_war
+							}
+						}
+					}
+				}
+			}
+			remove_variable = war
+			story_owner = { trigger_event = oumma_steppe.0230 }
+		}
+	}
+	else = {
+		change_variable = { name = hunger add = 0.5 }
+		clamp_variable = { name = hunger min = 0 max = 100 }
+		if = {
+			limit = { NOT = { var:khan ?= { is_alive = yes is_ruler = no } } }
+			oumma_steppe_create_khan_effect = yes
+		}
+	}
+}
+
+# scope = souverain. La horde passe le fleuve.
+oumma_steppe_war_effect = {
+	custom_tooltip = oumma_steppe_war_tt
+	hidden_effect = {
+		save_scope_as = defender
+		scope:story = {
+			if = {
+				limit = { NOT = { var:khan ?= { is_alive = yes is_ruler = no } } }
+				oumma_steppe_create_khan_effect = yes
+			}
+			set_variable = { name = war value = yes }
+			set_variable = { name = war_begins value = yes days = 40 }
+			var:khan = { save_scope_as = khan }
+			var:gate = { save_scope_as = gate }
+			var:prize = { save_scope_as = prize }
+		}
+		scope:khan = { set_variable = { name = oumma_gate value = scope:gate } }
+		if = {
+			limit = { scope:prize = { tier = tier_kingdom } }
+			scope:khan = {
+				if = {
+					limit = { is_imprisoned = yes }
+					release_from_prison = yes
+				}
+			}
+			create_dynamic_title = {
+				tier = duchy
+				name = oumma_steppe_horde_title
+				adj = oumma_steppe_horde_title_adj
+			}
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			scope:new_title = {
+				set_capital_county = scope:gate
+				set_landless_title = yes
+				set_destroy_on_gain_same_tier = yes
+				set_no_automatic_claims = yes
+				set_can_be_named_after_dynasty = no
+				change_title_holder = { holder = scope:khan change = scope:change }
+			}
+			resolve_title_and_vassal_change = scope:change
+			scope:new_title = {
+				generate_coa = yes
+				set_variable = { name = temporary_title value = yes }
+			}
+			scope:khan = {
+				start_war = {
+					cb = oumma_steppe_kingdom_war
+					target = scope:defender
+					target_title = scope:prize
+				}
+
+			}
+		}
+		else = {
+			scope:khan = {
+				if = {
+					limit = { is_imprisoned = yes }
+					release_from_prison = yes
+				}
+			}
+			create_dynamic_title = {
+				tier = duchy
+				name = oumma_steppe_horde_title
+				adj = oumma_steppe_horde_title_adj
+			}
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			scope:new_title = {
+				set_capital_county = scope:gate
+				set_landless_title = yes
+				set_destroy_on_gain_same_tier = yes
+				set_no_automatic_claims = yes
+				set_can_be_named_after_dynasty = no
+				change_title_holder = { holder = scope:khan change = scope:change }
+			}
+			resolve_title_and_vassal_change = scope:change
+			scope:new_title = {
+				generate_coa = yes
+				set_variable = { name = temporary_title value = yes }
+			}
+			scope:khan = {
+				start_war = {
+					cb = oumma_steppe_duchy_war
+					target = scope:defender
+					target_title = scope:prize
+				}
+
+			}
+		}
+		scope:khan = {
+			spawn_army = {
+				name = oumma_steppe_horde_army
+				levies = oumma_steppe_horde_levies
+				men_at_arms = { type = horse_archers stacks = oumma_steppe_horde_companies }
+				men_at_arms = { type = light_horsemen stacks = oumma_steppe_horde_companies }
+				men_at_arms = { type = onager stacks = 2 }
+				location = scope:gate.title_province
+				uses_supply = no
+				inheritable = yes
+				save_scope_as = khan_army
+			}
+			if = {
+				limit = { exists = scope:khan_army }
+				scope:khan_army = { assign_commander = scope:khan }
+			}
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=steppe_war|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# scope = souverain. Une armée qui rejoint la défense : volontaires des ribats ou clan installé.
+oumma_steppe_allies_army_effect = {
+	spawn_army = {
+		name = $NAME$
+		levies = oumma_steppe_allies_levies
+		men_at_arms = { type = $TYPE$ stacks = $COMPANIES$ }
+		location = capital_province
+		uses_supply = no
+		inheritable = yes
+	}
+}
+
+# Portée nulle. Une paix conclue pendant la guerre : le khan garde le pays pillé, et rien de plus.
+oumma_steppe_pasture_peace_effect = {
+	custom_tooltip = oumma_steppe_pasture_peace_tt
+	hidden_effect = {
+		scope:story = {
+			set_variable = { name = pasture value = yes }
+			remove_variable = war
+		}
+		random_character_war = {
+			limit = {
+				using_cb = oumma_steppe_kingdom_war
+				primary_defender = prev
+			}
+			end_war = white_peace
+		}
+		random_character_war = {
+			limit = {
+				using_cb = oumma_steppe_duchy_war
+				primary_defender = prev
+			}
+			end_war = white_peace
+		}
+		trigger_event = { id = oumma_steppe.0230 days = 8 }
+	}
+}
+
+# scope = khan victorieux. Le vainqueur prend la foi des villes qu'il a prises, comme les Turcs de Bukhara et de Merv.
+oumma_steppe_settle_effect = {
+	if = {
+		limit = { NOT = { government_has_flag = government_is_clan } }
+		change_government = clan_government
+	}
+	if = {
+		limit = { oumma_is_muslim_trigger = no }
+		set_character_faith_with_conversion = scope:defender.faith
+		set_character_rite = scope:defender.rite
+	}
+	add_character_modifier = { modifier = oumma_steppe_conqueror_modifier years = 20 }
+	add_gold = 250
+	every_neighboring_top_liege_realm_owner = {
+		limit = {
+			this != scope:attacker
+			NOT = { is_at_war_with = scope:attacker }
+		}
+		add_truce_both_ways = {
+			character = scope:attacker
+			days = 1825
+			name = oumma_steppe_truce
+		}
+	}
+	trigger_event = { id = oumma_steppe.0300 days = { 200 320 } }
+	trigger_event = { id = oumma_steppe.0301 days = { 700 900 } }
+	trigger_event = { id = oumma_steppe.0302 days = { 1300 1700 } }
+}

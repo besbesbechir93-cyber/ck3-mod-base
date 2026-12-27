@@ -1,0 +1,311 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_steppe_story.py : ne pas modifier à la main.
+
+# Modèles : fp3_seljuk_invasion_cb (la horde s'installe) et fp3_zanj_rebellion_war (attaquant sans terre).
+
+oumma_steppe_kingdom_war = {
+	icon = invasion
+	group = event
+	ai = no
+	allow_hostages = no
+	combine_into_one = yes
+	target_titles = all
+	target_title_tier = kingdom
+	target_de_jure_regions_above = yes
+	ignore_effect = change_title_holder
+	use_de_jure_wargoal_only = yes
+
+	allowed_for_character = { always = yes }
+	allowed_against_character = { always = yes }
+	valid_to_start = { always = no }
+
+	max_attacker_score_from_battles = 75
+	max_defender_score_from_battles = 100
+	max_attacker_score_from_occupation = 150
+	max_defender_score_from_occupation = 50
+	landless_attacker_needs_armies = yes
+	attacker_capital_gives_war_score = no
+	full_occupation_by_defender_gives_victory = no
+	defender_ticking_warscore_delay = { months = 18 }
+
+	should_invalidate = {
+		scope:defender = { is_landed = no }
+	}
+	on_invalidated_desc = oumma_steppe_kingdom_war_invalidated
+	on_invalidated = {
+		scope:attacker = { oumma_guard_clean_title_effect = yes }
+	}
+
+	on_declaration = { on_declared_war = yes }
+
+	on_victory_desc = oumma_steppe_kingdom_war_victory_desc
+	on_victory = {
+		on_victory_effect = yes
+		custom_tooltip = oumma_steppe_war_victory_tt
+		hidden_effect = {
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = change
+				add_claim_on_loss = yes
+			}
+			setup_invasion_cb = {
+				titles = target_titles
+				attacker = scope:attacker
+				defender = scope:defender
+				change = scope:change
+				take_occupied = no
+			}
+			resolve_title_and_vassal_change = scope:change
+			if = {
+				limit = {
+					scope:attacker = { is_landed = no }
+					scope:attacker.var:oumma_gate.holder ?= { target_is_same_character_or_above = scope:defender }
+				}
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = spoils
+					add_claim_on_loss = yes
+				}
+				scope:attacker.var:oumma_gate = {
+					change_title_holder = { holder = scope:attacker change = scope:spoils take_baronies = yes }
+				}
+				resolve_title_and_vassal_change = scope:spoils
+			}
+			scope:attacker = {
+				if = {
+					limit = { is_landed = yes }
+					oumma_guard_clean_title_effect = yes
+					oumma_steppe_settle_effect = yes
+				}
+			}
+			scope:defender = {
+				save_scope_as = loser
+				random_owned_story = {
+					limit = { story_type = oumma_story_steppe }
+					save_scope_as = story
+					remove_variable = war
+					set_variable = { name = closing value = yes days = 60 }
+				}
+				scope:attacker = { save_scope_as = khan }
+				trigger_event = { id = oumma_steppe.0220 days = 2 }
+			}
+			title:d_sunni.holder ?= {
+				if = {
+					limit = {
+						is_landed = yes
+						this != scope:defender
+						this != scope:attacker
+					}
+					trigger_event = { id = oumma_steppe.0310 days = { 60 120 } }
+				}
+			}
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.16.0|event=steppe_war_end|won_by=horde"
+				oumma_log_date_effect = yes
+			}
+		}
+	}
+
+	on_white_peace_desc = oumma_steppe_kingdom_war_white_peace_desc
+	on_white_peace = {
+		scope:attacker = { oumma_guard_clean_title_effect = yes }
+		hidden_effect = {
+			scope:attacker = { add_prestige = 0 }
+		}
+	}
+
+	on_defeat_desc = oumma_steppe_kingdom_war_defeat_desc
+	on_defeat = {
+		on_defeat_effect = yes
+		scope:attacker = { oumma_guard_clean_title_effect = yes }
+		scope:attacker = { add_prestige = major_prestige_loss }
+		scope:defender = { add_prestige = major_prestige_gain }
+		hidden_effect = {
+			scope:defender = {
+				random_owned_story = {
+					limit = { story_type = oumma_story_steppe }
+					save_scope_as = story
+					remove_variable = war
+					set_variable = { name = closing value = yes days = 60 }
+				}
+				scope:attacker = { save_scope_as = khan }
+				hard_imprison_character_effect = {
+					TARGET = scope:attacker
+					IMPRISONER = scope:defender
+				}
+				trigger_event = { id = oumma_steppe.0210 days = 2 }
+			}
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.16.0|event=steppe_war_end|won_by=host"
+				oumma_log_date_effect = yes
+			}
+		}
+	}
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "OUMMA_STEPPE_WAR_NAME"
+	war_name_base = "OUMMA_STEPPE_WAR_NAME"
+	cb_name = "OUMMA_STEPPE_WAR_NAME"
+	interface_priority = 80
+	attacker_wargoal_percentage = 0.8
+}
+
+oumma_steppe_duchy_war = {
+	icon = invasion
+	group = event
+	ai = no
+	allow_hostages = no
+	combine_into_one = yes
+	target_titles = all
+	target_title_tier = duchy
+	target_de_jure_regions_above = yes
+	ignore_effect = change_title_holder
+	use_de_jure_wargoal_only = yes
+
+	allowed_for_character = { always = yes }
+	allowed_against_character = { always = yes }
+	valid_to_start = { always = no }
+
+	max_attacker_score_from_battles = 75
+	max_defender_score_from_battles = 100
+	max_attacker_score_from_occupation = 150
+	max_defender_score_from_occupation = 50
+	landless_attacker_needs_armies = yes
+	attacker_capital_gives_war_score = no
+	full_occupation_by_defender_gives_victory = no
+	defender_ticking_warscore_delay = { months = 18 }
+
+	should_invalidate = {
+		scope:defender = { is_landed = no }
+	}
+	on_invalidated_desc = oumma_steppe_duchy_war_invalidated
+	on_invalidated = {
+		scope:attacker = { oumma_guard_clean_title_effect = yes }
+	}
+
+	on_declaration = { on_declared_war = yes }
+
+	on_victory_desc = oumma_steppe_duchy_war_victory_desc
+	on_victory = {
+		on_victory_effect = yes
+		custom_tooltip = oumma_steppe_war_victory_tt
+		hidden_effect = {
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = change
+				add_claim_on_loss = yes
+			}
+			setup_invasion_cb = {
+				titles = target_titles
+				attacker = scope:attacker
+				defender = scope:defender
+				change = scope:change
+				take_occupied = no
+			}
+			resolve_title_and_vassal_change = scope:change
+			if = {
+				limit = {
+					scope:attacker = { is_landed = no }
+					scope:attacker.var:oumma_gate.holder ?= { target_is_same_character_or_above = scope:defender }
+				}
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = spoils
+					add_claim_on_loss = yes
+				}
+				scope:attacker.var:oumma_gate = {
+					change_title_holder = { holder = scope:attacker change = scope:spoils take_baronies = yes }
+				}
+				resolve_title_and_vassal_change = scope:spoils
+			}
+			scope:attacker = {
+				if = {
+					limit = { is_landed = yes }
+					oumma_guard_clean_title_effect = yes
+					oumma_steppe_settle_effect = yes
+				}
+			}
+			scope:defender = {
+				save_scope_as = loser
+				random_owned_story = {
+					limit = { story_type = oumma_story_steppe }
+					save_scope_as = story
+					remove_variable = war
+					set_variable = { name = closing value = yes days = 60 }
+				}
+				scope:attacker = { save_scope_as = khan }
+				trigger_event = { id = oumma_steppe.0220 days = 2 }
+			}
+			title:d_sunni.holder ?= {
+				if = {
+					limit = {
+						is_landed = yes
+						this != scope:defender
+						this != scope:attacker
+					}
+					trigger_event = { id = oumma_steppe.0310 days = { 60 120 } }
+				}
+			}
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.16.0|event=steppe_war_end|won_by=horde"
+				oumma_log_date_effect = yes
+			}
+		}
+	}
+
+	on_white_peace_desc = oumma_steppe_duchy_war_white_peace_desc
+	on_white_peace = {
+		scope:attacker = { oumma_guard_clean_title_effect = yes }
+		hidden_effect = {
+			scope:attacker = { add_prestige = 0 }
+		}
+	}
+
+	on_defeat_desc = oumma_steppe_duchy_war_defeat_desc
+	on_defeat = {
+		on_defeat_effect = yes
+		scope:attacker = { oumma_guard_clean_title_effect = yes }
+		scope:attacker = { add_prestige = major_prestige_loss }
+		scope:defender = { add_prestige = major_prestige_gain }
+		hidden_effect = {
+			scope:defender = {
+				random_owned_story = {
+					limit = { story_type = oumma_story_steppe }
+					save_scope_as = story
+					remove_variable = war
+					set_variable = { name = closing value = yes days = 60 }
+				}
+				scope:attacker = { save_scope_as = khan }
+				hard_imprison_character_effect = {
+					TARGET = scope:attacker
+					IMPRISONER = scope:defender
+				}
+				trigger_event = { id = oumma_steppe.0210 days = 2 }
+			}
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.16.0|event=steppe_war_end|won_by=host"
+				oumma_log_date_effect = yes
+			}
+		}
+	}
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "OUMMA_STEPPE_WAR_NAME"
+	war_name_base = "OUMMA_STEPPE_WAR_NAME"
+	cb_name = "OUMMA_STEPPE_WAR_NAME"
+	interface_priority = 80
+	attacker_wargoal_percentage = 0.8
+}

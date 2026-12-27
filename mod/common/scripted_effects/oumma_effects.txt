@@ -536,7 +536,7 @@ oumma_steppe_invasion_effect = {
 	if = {
 		limit = { exists = scope:oumma_invasion_county }
 		scope:oumma_invasion_county.holder.top_liege = {
-			trigger_event = oumma_mech.0501
+			oumma_steppe_raided_effect = yes
 		}
 	}
 	if = {

@@ -1,0 +1,39 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_thughur_story.py : ne pas modifier à la main.
+
+# scope = personnage : l'émir de la frontière, vassal ou non.
+oumma_thughur_host_trigger = {
+	is_alive = yes
+	is_landed = yes
+	oumma_is_muslim_trigger = yes
+	NOT = { any_owned_story = { story_type = oumma_story_thughur } }
+}
+
+oumma_thughur_story_trigger = {
+	any_owned_story = {
+		story_type = oumma_story_thughur
+		NOT = { has_variable = war }
+	}
+}
+
+# scope = récit. L'empereur a les mains libres, et le suzerain de l'émir n'est pas déjà son ennemi.
+oumma_thughur_emperor_free_trigger = {
+	save_temporary_scope_as = march_story
+	title:e_byzantium.holder ?= {
+		is_at_war = no
+		is_adult = yes
+		is_imprisoned = no
+		this != scope:march_story.story_owner.top_liege
+		NOT = { has_truce = scope:march_story.story_owner.top_liege }
+	}
+}
+
+# Un thème impérial est à portée.
+oumma_thughur_theme_near_trigger = {
+	exists = title:e_byzantium.holder
+	OR = {
+		title:d_cilicia.title_capital_county.holder.top_liege ?= title:e_byzantium.holder
+		title:d_cappadocia.title_capital_county.holder.top_liege ?= title:e_byzantium.holder
+		title:d_charsianon.title_capital_county.holder.top_liege ?= title:e_byzantium.holder
+		title:d_anatolia.title_capital_county.holder.top_liege ?= title:e_byzantium.holder
+	}
+}

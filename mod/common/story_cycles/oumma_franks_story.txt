@@ -1,0 +1,138 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_franks_story.py : ne pas modifier à la main.
+
+oumma_story_franks = {
+	visible = yes
+	icon = { reference = "gfx/interface/icons/story_cycles/story_icon_conqueror.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/ep2_holysite_jerusalem.dds" }
+	visualization = {
+		custom_string_key = oumma_franks_story_info
+		character_list = { variable_name = "figures" label = "oumma_franks_figures_label" }
+		basic_counter = {
+			variable_name = "unity"
+			min = 0
+			max = 100
+			label = "oumma_franks_unity_label"
+			tooltip = "oumma_franks_unity_label_tt"
+		}
+		basic_counter = {
+			variable_name = "fervor"
+			min = 0
+			max = 100
+			label = "oumma_franks_fervor_label"
+			tooltip = "oumma_franks_fervor_label_tt"
+		}
+	}
+	on_setup = {
+		set_variable = { name = unity value = 20 }
+		set_variable = { name = fervor value = 25 }
+		set_variable = { name = phase value = 1 }
+		set_variable = { name = beats value = 0 }
+	}
+	on_end = {}
+	on_owner_death = {
+		save_scope_as = story
+		var:seat = { trigger_event = { id = oumma_franks.9980 delayed = yes } }
+	}
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				oumma_franks_upkeep_effect = yes
+			}
+		}
+	}
+	effect_group = {
+		days = { 60 100 }
+		trigger = {
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+			OR = {
+				has_variable = war
+				has_variable = sea_war
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					has_variable = war
+				}
+				effect = {
+					story_owner = { trigger_event = { on_action = oumma_franks_war_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					always = yes
+				}
+				effect = {
+					story_owner = { trigger_event = { on_action = oumma_franks_sea_events } }
+				}
+			}
+		}
+	}
+	effect_group = {
+		days = { 170 290 }
+		trigger = {
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+			NOR = {
+				has_variable = war
+				has_variable = sea_war
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:phase = 2
+					var:beats >= 3
+					NOT = { has_variable = king_came }
+					story_owner = { is_at_war = no }
+				}
+				effect = {
+					set_variable = { name = king_came value = yes }
+					story_owner = { trigger_event = oumma_franks.0170 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:phase = 2
+					var:beats >= 7
+				}
+				effect = {
+					story_owner = { trigger_event = oumma_franks.0214 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:phase = 2
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_franks_city_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:beats >= 20
+				}
+				effect = {
+					story_owner = { trigger_event = oumma_franks.0206 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					always = yes
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_franks_years_events } }
+				}
+			}
+		}
+	}
+}
