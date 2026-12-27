@@ -852,7 +852,7 @@ ai_chance = {
        ("root", "thinking"), [
            (("Vous l'avez gagnée. Prêtez serment.", "You have earned it. Swear the oath."),
             "scope:iqta = { oumma_end_iqta_effect = yes }\ncreate_title_and_vassal_change = {\n\ttype = granted\n\tsave_scope_as = change\n\tadd_claim_on_loss = no\n}\nscope:iqta = {\n\tchange_title_holder = {\n\t\tholder = scope:soldier\n\t\tchange = scope:change\n\t}\n}\nscope:soldier = {\n\tchange_liege = {\n\t\tliege = root\n\t\tchange = scope:change\n\t}\n}\nresolve_title_and_vassal_change = scope:change\n" + op_("soldier", "grateful", 80), 20,
-            "opinion_modifier = {\n\topinion_target = scope:soldier\n\tmultiplier = 0.5\n}", "scope:iqta != capital_county"),
+            "opinion_modifier = {\n\topinion_target = scope:soldier\n\tmultiplier = 0.5\n}", "scope:iqta != capital_county\nhighest_held_title_tier > tier_county"),
            (("Encore dix ans, aux mêmes conditions.", "Ten more years, on the same terms."), "scope:iqta = {\n\tset_variable = {\n\t\tname = oumma_iqta_since\n\t\tvalue = current_year\n\t}\n}\nscope:soldier = { pay_short_term_gold = { target = root gold = minor_gold_value } }\n" + op_("soldier", "annoyed", -15), 50),
            (("La terre est au trésor. Rendez-la.", "The land belongs to the treasury. Return it."), "scope:iqta = { oumma_end_iqta_effect = yes }\n" + op_("soldier", "hate", -60) + "add_dread = minor_dread_gain\n", 25, "ai_value_modifier = { ai_compassion = -0.5 }"),
        ], right=("scope:soldier", "personality_honorable"), theme="crown", trigger=IQ, immediate=HOLD)

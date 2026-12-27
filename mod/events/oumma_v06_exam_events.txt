@@ -922,6 +922,7 @@ oumma_exam.0040 = {
 	}
 	cooldown = { months = 8 }
 	trigger = {
+		exists = involved_activity
 		is_in_guest_subset = { name = guests }
 		this != scope:host
 		scope:activity = { any_guest_subset = { name = entrants oumma_exam_is_mine_trigger = yes } }
@@ -1005,6 +1006,7 @@ oumma_exam.0041 = {
 	}
 	cooldown = { months = 8 }
 	trigger = {
+		exists = involved_activity
 		is_in_guest_subset = { name = guests }
 		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
 	}
@@ -1924,6 +1926,7 @@ oumma_exam.0080 = {
 	}
 	cooldown = { months = 8 }
 	trigger = {
+		exists = involved_activity
 		is_in_guest_subset = { name = guests }
 		this != scope:host
 		scope:activity = { any_guest_subset = { name = entrants oumma_exam_is_mine_trigger = yes } }
@@ -1987,6 +1990,7 @@ oumma_exam.0081 = {
 	}
 	cooldown = { months = 8 }
 	trigger = {
+		exists = involved_activity
 		is_in_guest_subset = { name = guests }
 		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
 	}
@@ -3276,6 +3280,7 @@ oumma_exam.0131 = {
 	}
 	cooldown = { months = 8 }
 	trigger = {
+		exists = involved_activity
 		is_in_guest_subset = { name = guests }
 		scope:activity = { any_guest_subset = { name = entrants is_ai = yes this != root } }
 	}
