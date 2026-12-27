@@ -1,6 +1,6 @@
 ﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_claimant_story.py : ne pas modifier à la main.
 
-# Les fidèles en armes, selon la renommée : 800 à 5 300.
+# Les fidèles en armes, selon la renommée et la force de l'adversaire : 800 à 10 300.
 oumma_claim_levies = {
 	value = 800
 	if = {
@@ -10,5 +10,49 @@ oumma_claim_levies = {
 			multiply = 45
 		}
 	}
+	# Plus le maître est grand, plus il a de mécontents. scope:foe = souverain attaqué.
+	if = {
+		limit = {
+			exists = scope:story
+			exists = scope:foe
+		}
+		add = {
+			value = scope:foe.max_military_strength
+			multiply = {
+				value = scope:story.var:renown
+				divide = 200
+			}
+			max = 5000
+		}
+	}
 	round = yes
+}
+
+oumma_claim_companies = {
+	value = 3
+	if = {
+		limit = { exists = scope:foe }
+		add = {
+			value = scope:foe.max_military_strength
+			divide = 2000
+			max = 5
+		}
+	}
+	round = yes
+}
+
+# scope = prétendant IA : ses forces et les fidèles attendus.
+oumma_claim_hope = {
+	value = max_military_strength
+	add = 5000
+	multiply = 1.25
+}
+
+# scope = souverain visé : déjà en guerre, il ne peut opposer que la moitié de ses forces.
+oumma_claim_foe_weight = {
+	value = max_military_strength
+	if = {
+		limit = { is_at_war = yes }
+		multiply = 0.5
+	}
 }

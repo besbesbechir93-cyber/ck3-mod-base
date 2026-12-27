@@ -278,7 +278,7 @@ oumma_story_mahdi = {
 				}
 			}
 			triggered_effect = {
-				trigger = { var:phase = 3 var:beats >= 26 }
+				trigger = { var:phase = 3 var:beats >= 26 current_date >= 975.1.1 }
 				effect = { story_owner = { trigger_event = oumma_mahdi.0532 } }
 			}
 			triggered_effect = {
@@ -652,6 +652,18 @@ oumma_mahdi_upkeep_effect = {
 	else = {
 		change_variable = { name = fervor add = -0.2 }
 		change_variable = { name = order add = 0.1 }
+		# Un souverain IA prépare aussi la route, sans hâte : soixante en une quinzaine d'années.
+		if = {
+			limit = {
+				var:phase = 3
+				var:nile < 75
+				story_owner = {
+					is_ai = yes
+					title:c_cairo.holder.top_liege ?= { this != root.story_owner.top_liege }
+				}
+			}
+			change_variable = { name = nile add = 0.35 }
+		}
 		clamp_variable = { name = fervor min = 0 max = 100 }
 		clamp_variable = { name = order min = 0 max = 100 }
 		clamp_variable = { name = nile min = 0 max = 100 }

@@ -2,7 +2,8 @@
 
 Émirs assiégés par les rebelles, califes d'une ville qui éblouit, puis un enfant sur le trône et un secrétaire
 trop doué. Deux jauges qui se contrarient : la faveur des malikites et l'éclat de Cordoue. Deux fins : le siècle
-d'or ou la fitna, où les provinces partent vraiment. Le récit suit k_andalusia dans la dynastie 597.
+d'or ou la fitna, où les provinces partent vraiment. Le récit suit le souverain omeyyade de Cordoue
+(dynastie 597), émir, roi ou empereur : k_andalusia peut passer à un vassal (E-138).
 
     python3 tools/gen/v12/gen_cordoba_story.py
 """
@@ -42,7 +43,7 @@ def city(k, y):
 
 def scripts():
     fig = cycle(S, KEY, "story_icon_palace_politics", "fp2_courtyard", [("fuqaha", 50), ("splendor", 35)], ("cadi", "physician", "clerk", "rebel"), "",
-                "title:k_andalusia = { trigger_event = { id = oumma_cordoba.9980 delayed = yes } }\n", "oumma_cordoba_upkeep_effect = yes\n", [
+                "title:c_cordoba = { trigger_event = { id = oumma_cordoba.9980 delayed = yes } }\n", "oumma_cordoba_upkeep_effect = yes\n", [
                     pulse("240 420", [
                         ("var:phase = 1\nvar:beats = 0", beat("oumma_cordoba.0010")),
                         ("var:phase = 1", beat("oumma_cordoba_emir_events")),
@@ -55,15 +56,33 @@ def scripts():
                         ("always = yes", beat("oumma_cordoba_clerk_events")),
                     ])])
     S.put("common/scripted_effects/oumma_cordoba_effects.txt", fig + """
+# L'Omeyyade qui règne : à Cordoue d'abord, sinon sur al-Andalus ou sur l'empire d'Espagne. En jeu, l'émir devenu
+# empereur avait confié k_andalusia à un vassal, et le récit s'éteignait avant le califat.
+oumma_cordoba_find_host_effect = {
+	if = {
+		limit = { title:c_cordoba.holder.top_liege ?= { oumma_cordoba_host_trigger = yes } }
+		title:c_cordoba.holder.top_liege = { save_scope_as = new_host }
+	}
+	else_if = {
+		limit = { title:k_andalusia.holder.top_liege ?= { oumma_cordoba_host_trigger = yes } }
+		title:k_andalusia.holder.top_liege = { save_scope_as = new_host }
+	}
+	else_if = {
+		limit = { title:e_spain.holder.top_liege ?= { oumma_cordoba_host_trigger = yes } }
+		title:e_spain.holder.top_liege = { save_scope_as = new_host }
+	}
+}
+
 # Portée nulle, au lancement puis chaque année.
 oumma_cordoba_start_effect = {
 	if = {
 		limit = {
 			current_date < 1031.1.1
 			NOT = { has_global_variable = oumma_cordoba_done }
-			title:k_andalusia.holder ?= { oumma_cordoba_host_trigger = yes }
+			oumma_cordoba_no_story_trigger = yes
 		}
-		title:k_andalusia.holder = {
+		oumma_cordoba_find_host_effect = yes
+		scope:new_host ?= {
 			save_scope_as = host
 			create_story = {
 				type = oumma_story_cordoba
@@ -78,9 +97,9 @@ oumma_cordoba_start_effect = {
 # scope = récit. Le trône est passé à un autre Omeyyade, ou à une autre maison.
 oumma_cordoba_transfer_effect = {
 	save_scope_as = story
+	oumma_cordoba_find_host_effect = yes
 	if = {
-		limit = { title:k_andalusia.holder ?= { oumma_cordoba_host_trigger = yes } }
-		title:k_andalusia.holder = { save_scope_as = new_host }
+		limit = { exists = scope:new_host }
 		make_story_owner = scope:new_host
 		oumma_cordoba_figures_effect = yes
 		scope:new_host = { trigger_event = { id = oumma_cordoba.0090 days = 15 } }
@@ -93,7 +112,7 @@ oumma_cordoba_upkeep_effect = {
 	save_scope_as = story
 	oumma_cordoba_figures_effect = yes
 	if = {
-		limit = { NOT = { title:k_andalusia.holder ?= story_owner } }
+		limit = { NOT = { story_owner ?= { oumma_cordoba_reigns_trigger = yes } } }
 		oumma_cordoba_transfer_effect = yes
 	}
 	else_if = {
@@ -185,6 +204,27 @@ oumma_cordoba_host_trigger = {
 	dynasty ?= dynasty:597
 	highest_held_title_tier >= tier_kingdom
 	NOT = { any_owned_story = { story_type = oumma_story_cordoba } }
+}
+
+# scope = porteur du récit : règne-t-il encore, même si k_andalusia est passé à un vassal ?
+oumma_cordoba_reigns_trigger = {
+	is_alive = yes
+	is_landed = yes
+	dynasty ?= dynasty:597
+	OR = {
+		has_title = title:k_andalusia
+		has_title = title:e_spain
+		title:c_cordoba.holder.top_liege ?= this
+	}
+}
+
+# Portée nulle. Aucun des trois trônes ne porte déjà le récit.
+oumma_cordoba_no_story_trigger = {
+	NOR = {
+		title:c_cordoba.holder.top_liege ?= { oumma_cordoba_story_trigger = yes }
+		title:k_andalusia.holder ?= { oumma_cordoba_story_trigger = yes }
+		title:e_spain.holder ?= { oumma_cordoba_story_trigger = yes }
+	}
 }
 
 oumma_cordoba_story_trigger = {

@@ -28,6 +28,35 @@ oumma_claim_story_trigger = {
 	}
 }
 
+# scope = récit. La terre visée est tenue ; sans terre visée, l'indépendance est acquise.
+oumma_claim_banner_won_trigger = {
+	trigger_if = {
+		limit = { has_variable = banner_goal }
+		OR = {
+			var:banner_goal.holder ?= story_owner
+			# Un aventurier reçoit les comtés, le titre de duché ne suit pas toujours.
+			AND = {
+				has_variable = banner_landless
+				story_owner = { is_landed = yes }
+			}
+		}
+	}
+	trigger_else = { story_owner = { is_independent_ruler = yes is_landed = yes } }
+}
+
+# scope = prétendant IA. Il attend une chance : un maître faible, ou occupé ailleurs.
+oumma_claim_banner_chance_trigger = {
+	trigger_if = {
+		limit = { is_landless_adventurer = yes }
+		location.county.holder.top_liege ?= { oumma_claim_foe_weight <= root.oumma_claim_hope }
+	}
+	trigger_else_if = {
+		limit = { is_independent_ruler = no }
+		liege ?= { oumma_claim_foe_weight <= root.oumma_claim_hope }
+	}
+	trigger_else = { always = yes }
+}
+
 # scope = prétendant qui tient une terre à lui.
 oumma_claim_ready_land_trigger = {
 	is_landed = yes

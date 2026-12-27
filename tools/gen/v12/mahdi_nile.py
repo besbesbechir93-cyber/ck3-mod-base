@@ -61,6 +61,11 @@ oumma_mahdi_nile_levies = {
 	}
 	min = 4000
 	max = 14000
+	# Les expéditions de 914, 919 et 935 ont échoué. Celle de 969 trouve une Égypte affamée et sans maître.
+	if = {
+		limit = { current_date >= 955.1.1 }
+		add = 4000
+	}
 	round = yes
 }
 
@@ -85,6 +90,12 @@ oumma_mahdi_nile_hope = {
 		min = 4000
 		max = 14000
 	}
+	if = {
+		limit = { current_date >= 955.1.1 }
+		add = 4000
+	}
+	# Le maître lointain de l'Égypte n'envoie jamais tout ce qu'il a.
+	multiply = 1.5
 }
 
 # scope = récit. Ce qu'il reste d'une promesse au bord du Nil.
