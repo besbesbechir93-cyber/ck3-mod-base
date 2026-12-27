@@ -127,3 +127,23 @@ Une nouvelle partie normale, sans scénario, de 867 à 960 environ, avec la règ
 | `dar_size` : `outside` ; revenu et armée de l'hégémon dans la sauvegarde | Sous 100 comtés hors du socle ; à comparer à 75 par mois et 18 562 en 947 |
 
 À la main : se présenter à un majlis et à une furusiyya, ouvrir la vue « Dar al-Islam » (assise sur 3), construire une Localité sur un emplacement vide.
+
+## 9. Récits de la 0.13.0
+
+Même partie que la section 8, à refaire depuis 867. Rien n'a encore été joué.
+
+| À lire dans le journal | Attendu |
+|---|---|
+| `guard_story_start` | En 867, chez le calife de Bagdad |
+| `guard_end` | Une fin dans les vingt à trente ans ; Bagdad garde ses terres et le Dar est fondé vers 883-890 comme avant |
+| `dawa_start` | En 893, chez le souverain de Kairouan |
+| `mahdi_rises` | Vers 908, armée entre 0,6 et 1,4 fois celle de la 0.12.0 |
+| `mahdi_story_start` | Seulement si le Mahdi gagne |
+| `donkey_revolt`, puis `donkey_war` | Dix à vingt ans après la victoire ; les deux issues doivent se voir sur plusieurs parties |
+
+À la main :
+
+- Calife en 867 : le récit apparaît dans la fenêtre du personnage avec ses jauges, le premier évènement arrive en quelques jours, les portraits et fonds s'affichent.
+- Émir de Kairouan en 893 : même contrôle, la jauge de prédication bouge selon les choix.
+- À la victoire du Mahdi, un joueur musulman reçoit « La vie du Mahdi » et peut le devenir.
+- À la mort du Mahdi, l'héritier reçoit « La fin des temps est remise » et garde le récit.

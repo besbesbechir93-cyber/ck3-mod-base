@@ -42,6 +42,8 @@ GENERATORS = [
     "tools/gen/v11/gen_great_emir.py",
     "tools/gen/v11/gen_siyasa.py",
     "tools/gen/v11/gen_service.py",
+    "tools/gen/v12/gen_guard_story.py",
+    "tools/gen/v12/gen_mahdi_story.py",
     "tools/gen/l05/gen_l05.py",
     "tools/gen/l06/gen_l06_observer.py",
 ]

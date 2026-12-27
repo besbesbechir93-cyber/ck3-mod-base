@@ -6,6 +6,8 @@ oumma_v07_on_death = {
 		oumma_is_muslim_trigger = yes
 		exists = primary_heir
 		any_courtier = { oumma_v07_coup_candidate_trigger = yes }
+		# Le récit de la garde turque a sa propre succession (gen_guard_story.py).
+		oumma_guard_in_story_trigger = no
 	}
 	effect = {
 		primary_heir = { trigger_event = { id = oumma_mam.0001 days = 1 } }

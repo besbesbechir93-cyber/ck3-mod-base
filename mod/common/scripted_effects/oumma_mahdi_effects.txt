@@ -1,0 +1,348 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+############################
+# Avant le soulèvement
+############################
+
+# Portée nulle, une fois par an entre 893 et 905.
+oumma_dawa_start_yearly_effect = {
+	if = {
+		limit = {
+			current_date >= 893.1.1
+			current_date < 905.1.1
+			NOT = { has_global_variable = oumma_dawa }
+			NOT = { has_global_variable = oumma_rival_mahdi_done }
+			title:c_kairwan.holder.top_liege ?= { oumma_dawa_host_trigger = yes }
+		}
+		title:c_kairwan.holder.top_liege = {
+			save_scope_as = host
+			create_story = {
+				type = oumma_story_dawa
+				save_scope_as = story
+			}
+			# Abu Abdallah al-Shi'i, de Sanaa, mènera l'armée du Mahdi (oumma_rival_mahdi_rise_effect).
+			create_character = {
+				template = new_commander_character
+				name = Abu_Abdallah
+				gender_female_chance = 0
+				faith = faith:shia
+				rite = rite:ismaili
+				culture = culture:yemeni
+				location = title:c_constantine.title_province
+				save_scope_as = preacher
+			}
+			scope:preacher = {
+				add_martial_skill = 6
+				add_learning_skill = 8
+			}
+			scope:story = { set_variable = { name = preacher value = scope:preacher } }
+			set_global_variable = { name = oumma_dawa_preacher value = scope:preacher }
+			trigger_event = { id = oumma_dawa.0001 days = { 5 40 } }
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.13.0|event=dawa_start|who=[THIS.Char.GetLogName]"
+				oumma_log_date_effect = yes
+			}
+
+		}
+	}
+	# Sans récit pour la porter, la prédication continue dans l'ombre.
+	else_if = {
+		limit = {
+			has_global_variable = oumma_dawa
+			NOT = { has_global_variable = oumma_rival_mahdi_done }
+		}
+		change_global_variable = { name = oumma_dawa add = 2 }
+		clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+	}
+}
+
+# scope = récit. Le souverain de Kairouan a changé.
+oumma_dawa_transfer_effect = {
+	save_scope_as = story
+	if = {
+		limit = { title:c_kairwan.holder.top_liege ?= { oumma_dawa_host_trigger = yes } }
+		title:c_kairwan.holder.top_liege = { save_scope_as = new_host }
+		make_story_owner = scope:new_host
+	}
+	else = { end_story = yes }
+}
+
+# scope = récit, chaque mois.
+oumma_dawa_upkeep_effect = {
+	save_scope_as = story
+	if = {
+		limit = {
+			OR = {
+				has_global_variable = oumma_rival_mahdi_done
+				current_date >= 930.1.1
+				NOT = { exists = title:c_kairwan.holder }
+			}
+		}
+		end_story = yes
+	}
+	else_if = {
+		limit = { NOT = { title:c_kairwan.holder.top_liege ?= story_owner } }
+		oumma_dawa_transfer_effect = yes
+	}
+	else = { set_variable = { name = dawa value = global_var:oumma_dawa } }
+}
+
+############################
+# Après la victoire
+############################
+
+# scope = le Mahdi vainqueur, maître de l'Ifriqiya.
+oumma_mahdi_start_effect = {
+	save_scope_as = mahdi
+	create_story = {
+		type = oumma_story_mahdi
+		save_scope_as = story
+	}
+	scope:story = { set_variable = { name = founder value = scope:mahdi } }
+	if = {
+		limit = { var:oumma_rival_missionary ?= { is_alive = yes } }
+		scope:story = { set_variable = { name = missionary value = scope:mahdi.var:oumma_rival_missionary } }
+	}
+	scope:story = { oumma_mahdi_figures_effect = yes }
+	trigger_event = { id = oumma_mahdi.0001 days = 10 }
+	# Une autre vie est proposée aux joueurs que cette histoire touche.
+	every_player = {
+		limit = {
+			this != scope:mahdi
+			oumma_is_muslim_trigger = yes
+		}
+		trigger_event = { id = oumma_mahdi.0410 days = 5 }
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.13.0|event=mahdi_story_start|who=[THIS.Char.GetLogName]"
+		oumma_log_date_effect = yes
+	}
+}
+
+# scope = récit.
+oumma_mahdi_figures_effect = {
+	clear_variable_list = figures
+	if = {
+		limit = { var:missionary ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:missionary }
+	}
+	if = {
+		limit = { story_owner.primary_heir ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = story_owner.primary_heir }
+	}
+	if = {
+		limit = { var:donkey_man ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:donkey_man }
+	}
+}
+
+oumma_mahdi_transfer_effect = {
+	save_scope_as = story
+	if = {
+		limit = {
+			title:k_africa.holder ?= {
+				is_alive = yes
+				is_landed = yes
+				dynasty ?= scope:story.var:founder.dynasty
+				NOT = { any_owned_story = { story_type = oumma_story_mahdi } }
+			}
+		}
+		title:k_africa.holder = { save_scope_as = new_host }
+		make_story_owner = scope:new_host
+		oumma_mahdi_figures_effect = yes
+		if = {
+			limit = { NOT = { has_variable = heir_reigns } }
+			set_variable = { name = heir_reigns value = yes }
+			scope:new_host = { trigger_event = { id = oumma_mahdi.0250 days = 3 } }
+		}
+	}
+	# Le royaume est passé à une autre maison.
+	else = {
+		if = {
+			limit = {
+				NOT = { has_variable = donkey_war }
+				story_owner = { is_alive = yes }
+			}
+			story_owner = { trigger_event = oumma_mahdi.0390 }
+		}
+		else_if = {
+			limit = { title:d_shiite.holder ?= { is_alive = yes } }
+			title:d_shiite.holder = { trigger_event = oumma_mahdi.0390 }
+		}
+		end_story = yes
+	}
+}
+
+# scope = récit, chaque mois.
+oumma_mahdi_upkeep_effect = {
+	save_scope_as = story
+	if = {
+		limit = { NOT = { title:k_africa.holder ?= story_owner } }
+		oumma_mahdi_transfer_effect = yes
+	}
+	else = {
+		change_variable = { name = fervor add = -0.2 }
+		change_variable = { name = order add = 0.1 }
+		clamp_variable = { name = fervor min = 0 max = 100 }
+		clamp_variable = { name = order min = 0 max = 100 }
+		oumma_mahdi_figures_effect = yes
+		if = {
+			limit = {
+				var:fervor <= 15
+				NOT = { has_variable = kutama_leaving }
+				story_owner = { has_character_modifier = oumma_rival_kutama_state_modifier }
+			}
+			set_variable = { name = kutama_leaving value = yes days = 120 }
+			story_owner = { trigger_event = oumma_mahdi.0115 }
+		}
+		if = {
+			limit = {
+				has_variable = donkey_war
+				NOT = { has_variable = donkey_war_begins }
+				story_owner = {
+					NOT = { any_character_war = { using_cb = oumma_mahdi_donkey_war } }
+				}
+			}
+			story_owner = { trigger_event = oumma_mahdi.0310 }
+			end_story = yes
+		}
+		# Pendant la guerre, les villes choisissent leur camp, une fois.
+		else_if = {
+			limit = {
+				has_variable = donkey_war
+				NOT = { has_variable = donkey_war_begins }
+				NOT = { has_variable = cities_chose }
+				OR = {
+					var:order <= 30
+					var:order >= 70
+				}
+			}
+			set_variable = { name = cities_chose value = yes }
+			if = {
+				limit = { var:order <= 30 }
+				story_owner = { trigger_event = oumma_mahdi.0306 }
+			}
+			else = { story_owner = { trigger_event = oumma_mahdi.0307 } }
+		}
+	}
+}
+
+# scope = récit. Un missionnaire se présente chez un souverain musulman, joueurs d'abord.
+oumma_mahdi_send_missionaries_effect = {
+	save_scope_as = story
+	story_owner = { save_scope_as = mahdi }
+	every_player = {
+		limit = { oumma_mahdi_dai_target_trigger = yes }
+		random = {
+			chance = 60
+			trigger_event = { id = oumma_mahdi.0400 days = { 5 60 } }
+		}
+	}
+	random_independent_ruler = {
+		limit = {
+			is_ai = yes
+			oumma_mahdi_dai_target_trigger = yes
+			highest_held_title_tier >= tier_duchy
+		}
+		trigger_event = { id = oumma_mahdi.0400 days = { 5 60 } }
+	}
+}
+
+# scope = souverain fatimide. L'Homme à l'âne : titre temporaire et armée, comme la révolte des Zanj.
+oumma_mahdi_donkey_revolt_effect = {
+	custom_tooltip = oumma_mahdi_donkey_revolt_tt
+	hidden_effect = {
+		save_scope_as = defender
+		scope:story = {
+			set_variable = { name = donkey_war value = yes }
+			set_variable = { name = donkey_war_begins value = yes days = 40 }
+			var:donkey_man = { save_scope_as = rebel }
+		}
+		scope:rebel = {
+			if = {
+				limit = { is_imprisoned = yes }
+				release_from_prison = yes
+			}
+		}
+		create_dynamic_title = {
+			tier = duchy
+			name = oumma_mahdi_donkey_title
+			adj = oumma_mahdi_donkey_title_adj
+		}
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		scope:new_title = {
+			set_capital_county = title:c_tabassa
+			set_landless_title = yes
+			set_destroy_on_gain_same_tier = yes
+			set_no_automatic_claims = yes
+			set_can_be_named_after_dynasty = no
+			change_title_holder = { holder = scope:rebel change = scope:change }
+		}
+		resolve_title_and_vassal_change = scope:change
+		scope:new_title = {
+			generate_coa = yes
+			set_variable = { name = temporary_title value = yes }
+		}
+		scope:rebel = {
+			start_war = {
+				cb = oumma_mahdi_donkey_war
+				target = scope:defender
+				target_title = title:k_africa
+			}
+			spawn_army = {
+				name = oumma_mahdi_donkey_army
+				levies = oumma_mahdi_donkey_levies
+				men_at_arms = { type = light_horsemen stacks = oumma_mahdi_donkey_companies }
+				men_at_arms = { type = bowmen stacks = oumma_mahdi_donkey_companies }
+				men_at_arms = { type = onager stacks = 2 }
+				location = title:c_tabassa.title_province
+				uses_supply = no
+				inheritable = yes
+			}
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.13.0|event=donkey_revolt|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+
+	}
+}
+
+# scope = souverain fatimide. La ville du Mahdi devient sa capitale.
+oumma_mahdi_move_to_mahdia_effect = {
+	save_scope_as = founder
+	if = {
+		limit = {
+			NOT = { has_title = title:c_mahdiya }
+			title:c_mahdiya.holder ?= { target_is_liege_or_above = scope:founder }
+		}
+		create_title_and_vassal_change = {
+			type = granted
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		title:c_mahdiya = {
+			change_title_holder = {
+				holder = scope:founder
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+	}
+	if = {
+		limit = { has_title = title:c_mahdiya }
+		set_realm_capital = title:c_mahdiya
+	}
+	title:c_mahdiya = {
+		add_county_modifier = { modifier = oumma_mahdi_city_modifier }
+		change_prosperity_level = 4
+	}
+}

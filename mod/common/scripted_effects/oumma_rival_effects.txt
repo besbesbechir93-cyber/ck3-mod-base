@@ -100,6 +100,11 @@ oumma_rival_history_yearly_effect = {
 			current_date < 930.1.1
 			NOT = { has_global_variable = oumma_rival_mahdi_done }
 			exists = title:c_kairwan.holder
+			# Le prêcheur a échoué chez les Kutama : le Mahdi attend une année de plus (récit oumma_story_dawa).
+			trigger_if = {
+				limit = { has_global_variable = oumma_dawa }
+				global_var:oumma_dawa >= 10
+			}
 		}
 		oumma_rival_mahdi_rise_effect = yes
 	}
@@ -126,6 +131,7 @@ oumma_rival_mahdi_found_state_effect = {
 				name = oumma_rival_mahdi_truce
 			}
 		}
+		oumma_mahdi_start_effect = yes
 	}
 }
 
@@ -137,7 +143,10 @@ oumma_rival_mahdi_state_yearly_effect = {
 			limit = { title:k_africa.holder ?= { house ?= global_var:oumma_rival_mahdi_state.house } }
 			title:k_africa.holder = {
 				if = {
-					limit = { NOT = { has_character_modifier = oumma_rival_kutama_state_modifier } }
+					limit = {
+						NOT = { has_character_modifier = oumma_rival_kutama_state_modifier }
+						NOT = { has_global_variable = oumma_rival_kutama_gone }
+					}
 					add_character_modifier = { modifier = oumma_rival_kutama_state_modifier years = 15 }
 				}
 			}
@@ -335,16 +344,29 @@ oumma_rival_mahdi_rise_effect = {
 				add_courtier = scope:oumma_rival_heir
 			}
 			# Abu Abdallah al-Shi'i, le missionnaire qui mène les Kutama, et ses compagnons.
-			# Sans cour, le Mahdi n'aurait ni commandant ni chevalier.
-			create_character = {
-				template = new_commander_character
-				name = Abu_Abdallah
-				gender_female_chance = 0
-				faith = scope:oumma_rival_mahdi.faith
-				rite = scope:oumma_rival_mahdi.rite
-				culture = title:c_constantine.culture
-				employer = scope:oumma_rival_mahdi
-				save_scope_as = oumma_rival_missionary
+			# Sans cour, le Mahdi n'aurait ni commandant ni chevalier. S'il a prêché dans le récit, c'est le même homme.
+			if = {
+				limit = {
+					global_var:oumma_dawa_preacher ?= {
+						is_alive = yes
+						is_imprisoned = no
+						is_ruler = no
+					}
+				}
+				global_var:oumma_dawa_preacher = { save_scope_as = oumma_rival_missionary }
+				add_courtier = scope:oumma_rival_missionary
+			}
+			else = {
+				create_character = {
+					template = new_commander_character
+					name = Abu_Abdallah
+					gender_female_chance = 0
+					faith = scope:oumma_rival_mahdi.faith
+					rite = scope:oumma_rival_mahdi.rite
+					culture = title:c_constantine.culture
+					employer = scope:oumma_rival_mahdi
+					save_scope_as = oumma_rival_missionary
+				}
 			}
 			scope:oumma_rival_missionary = { add_martial_skill = 8 }
 			set_variable = { name = oumma_rival_missionary value = scope:oumma_rival_missionary }

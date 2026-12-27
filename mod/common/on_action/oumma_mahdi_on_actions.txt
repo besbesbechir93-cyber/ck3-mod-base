@@ -1,0 +1,64 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+yearly_global_pulse = { on_actions = { oumma_dawa_yearly } }
+
+oumma_dawa_yearly = {
+	effect = { oumma_dawa_start_yearly_effect = yes }
+}
+
+oumma_dawa_kairouan_events = {
+	random_events = {
+		100 = oumma_dawa.0010
+		100 = oumma_dawa.0011
+		120 = oumma_dawa.0012
+		100 = oumma_dawa.0013
+		300 = oumma_dawa.0014
+		60 = oumma_dawa.0015
+	}
+}
+
+oumma_dawa_baghdad_events = {
+	random_events = {
+		60 = 0
+		100 = oumma_dawa.0020
+		100 = oumma_dawa.0021
+		100 = oumma_dawa.0022
+	}
+}
+
+oumma_mahdi_promise_events = {
+	random_events = {
+		200 = oumma_mahdi.0101
+		200 = oumma_mahdi.0102
+		200 = oumma_mahdi.0106
+		100 = oumma_mahdi.0107
+		100 = oumma_mahdi.0108
+	}
+}
+
+oumma_mahdi_city_events = {
+	random_events = {
+		60 = 0
+		300 = oumma_mahdi.0201
+		300 = oumma_mahdi.0202
+		100 = oumma_mahdi.0106
+		100 = oumma_mahdi.0107
+		60 = oumma_mahdi.0108
+		100 = oumma_mahdi.0210
+		100 = oumma_mahdi.0211
+		150 = oumma_mahdi.0212
+		100 = oumma_mahdi.0213
+		100 = oumma_mahdi.0214
+		60 = oumma_mahdi.0215
+		100 = oumma_mahdi.0216
+	}
+}
+
+oumma_mahdi_war_events = {
+	random_events = {
+		100 = oumma_mahdi.0302
+		100 = oumma_mahdi.0303
+		100 = oumma_mahdi.0304
+		100 = oumma_mahdi.0305
+	}
+}

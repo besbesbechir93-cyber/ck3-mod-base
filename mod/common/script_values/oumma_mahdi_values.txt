@@ -1,0 +1,56 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+# Portée nulle. La prédication d'Abu Abdallah règle l'armée du Mahdi : 0,6 à 1,4. Sans récit, 1.
+oumma_dawa_army_factor = {
+	value = 1
+	if = {
+		limit = { has_global_variable = oumma_dawa }
+		value = global_var:oumma_dawa
+		divide = 125
+		add = 0.6
+	}
+}
+
+# L'armée de l'Homme à l'âne. scope:defender = souverain fatimide, scope:story = son récit.
+# Des villes en paix et des Kutama fidèles lui ôtent des partisans.
+oumma_mahdi_donkey_factor = {
+	value = 1.15
+	if = {
+		limit = { exists = scope:story }
+		subtract = {
+			value = scope:story.var:order
+			divide = 125
+		}
+		subtract = {
+			value = scope:story.var:fervor
+			divide = 400
+		}
+		if = {
+			limit = { scope:story = { has_variable = donkey_jailed } }
+			subtract = 0.2
+		}
+		if = {
+			limit = { scope:story = { has_variable = donkey_horse } }
+			subtract = 0.1
+		}
+	}
+	min = 0.35
+	max = 1.2
+}
+
+oumma_mahdi_donkey_levies = {
+	value = scope:defender.max_military_strength
+	multiply = oumma_mahdi_donkey_factor
+	min = 3500
+	max = 18000
+	round = yes
+}
+
+oumma_mahdi_donkey_companies = {
+	value = scope:defender.max_military_strength
+	multiply = oumma_mahdi_donkey_factor
+	divide = 900
+	min = 3
+	max = 12
+	round = yes
+}
