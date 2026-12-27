@@ -866,7 +866,7 @@ def events():
        ("Le Nil est encore bas, et les marchands de grain ont les yeux baissés, eux aussi, de peur que l'on y lise des chiffres. Mon inspecteur a trouvé onze entrepôts pleins derrière onze boutiques vides. La foule est devant, silencieuse, avec des paniers. En Ifriqiya on se révoltait pour Dieu. Ici, je l'apprends, on se révolte à midi, quand le pain n'est pas arrivé.",
         "The Nile is still low, and the grain merchants keep their eyes low as well, for fear that figures might be read there. My inspector found eleven full warehouses behind eleven empty shops. The crowd stands outside, silent, with baskets. In Ifriqiya people rose up for God. Here, I am learning, they rise up at noon, when the bread has not arrived."),
        [
-           opt("Un seul marché, une seule balance, et mes hommes derrière chaque sac.", "One market, one scale, and my men behind every sack.", O(20) + cmod("oumma_mahdi_grain_modifier", 20) + "add_gold = minor_gold_loss\n", 55),
+           opt("Un seul marché, une seule balance, et mes hommes derrière chaque sac.", "One market, one scale, and my men behind every sack.", O(20) + cmod("oumma_mahdi_grain_modifier", 20) + "remove_short_term_gold = minor_gold_value\n", 55),
            opt("Fouettez les onze. En public, à midi.", "Flog the eleven. In public, at noon.", O(10) + "add_dread = major_dread_gain\n" + stress(compassionate="medium", vengeful="-minor"), 40),
            opt("Que Yaqub ibn Killis s'en occupe. Il sait où ils cachent le reste.", "Let Yaqub ibn Killis see to it. He knows where they hide the rest.", O(25) + "add_gold = major_gold_value\n", 90, "", flagged("killis")),
            opt("Le marché se corrigera.", "The market will correct itself.", O(-20) + "add_gold = medium_gold_value\n" + stress(greedy="-minor", compassionate="medium"), 15),
@@ -879,7 +879,7 @@ def events():
            opt("Attendre qu'ils s'épuisent, et sortir au coucher du soleil.", "Wait until they tire, and come out at sunset.",
                M.duel(527, "a", "martial", "high_skill_rating",
                       ("Ils laissent leurs tentes, leurs vers et leurs chevaux", "They leave behind their tents, their verses and their horses", F(20) + O(20) + "add_prestige = massive_prestige_gain\n"),
-                      ("Ils repartent chargés, et reviendront", "They leave laden, and will be back", O(-20) + F(-10) + "add_gold = medium_gold_loss\ntitle:c_cairo = { change_prosperity_level = -2 }\n"), base=60), 55),
+                      ("Ils repartent chargés, et reviendront", "They leave laden, and will be back", O(-20) + F(-10) + "remove_short_term_gold = medium_gold_value\ntitle:c_cairo = { change_prosperity_level = -2 }\n"), base=60), 55),
            opt("Acheter les bédouins qui les suivent. Avec de la fausse monnaie.", "Buy the Bedouins who follow them. With false coins.",
                pay("minor") + M.duel(527, "b", "intrigue", "decent_skill_rating",
                       ("Ils quittent le champ au milieu de la bataille, enchantés", "They leave the field in mid-battle, delighted", O(15) + "add_prestige = medium_prestige_gain\n" + stress(deceitful="-minor", honest="medium")),

@@ -1120,7 +1120,7 @@ def dawa_events():
        ("Trois vallées de plus. On n'y trouve plus un voleur, plus une jarre de vin, plus un sceau à mon nom. Les hommes y donnent au prêcheur le cinquième de leurs biens et l'appellent « le dépôt ». Un dépôt, cela se rend à son propriétaire. J'aimerais savoir ce qu'ils feront de moi le jour où le propriétaire viendra.",
         "Three more valleys. Not a thief is to be found there anymore, nor a jar of wine, nor a seal bearing my name. The men give the preacher a fifth of their goods and call it \"the deposit\". A deposit is returned to its owner. I would like to know what they intend to do with me on the day the owner comes."),
        [
-           opt("Fermez les marchés de la plaine aux Kutama.", "Close the markets of the plain to the Kutama.", D(-10) + "add_gold = minor_gold_loss\n", 40),
+           opt("Fermez les marchés de la plaine aux Kutama.", "Close the markets of the plain to the Kutama.", D(-10) + "remove_short_term_gold = minor_gold_value\n", 40),
            opt("Offrez la même justice dans mes villes.", "Offer the same justice in my own cities.", pay("minor") + D(-10) + V(10) + legit("miniscule_legitimacy_gain") + stress(just="-minor", arbitrary="minor"), 40, "", can_pay("minor")),
            opt("L'an prochain. Il y a plus pressé.", "Next year. There are more pressing matters.", D(10), 40),
        ], left=("root", "personality_rational"), theme="stewardship", bg="council_chamber", trigger=GT + "NOT = { has_character_flag = oumma_dawa_collector }", immediate="add_character_flag = { flag = oumma_dawa_collector years = 4 }\n")

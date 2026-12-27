@@ -39,7 +39,7 @@ oumma_service_style_effect = {
 oumma_service_log_effect = {
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		error_log = "OUMMA|v=0.11.0|event=service_event|id=$EVENT$|who=[ROOT.Char.GetLogName]"
+		error_log = "OUMMA|v=0.11.0|event=service_event|id= $EVENT$ |who=[THIS.Char.GetLogName]"
 		oumma_log_date_effect = yes
 	}
 }

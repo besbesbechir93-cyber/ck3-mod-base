@@ -232,7 +232,8 @@ oumma_caliphal_localities_pilot_has_pending_registration_trigger = {
 # Title scope: a duchy whose counties all answer to the hegemon.
 oumma_caliphal_duchy_in_dar_trigger = {
 	tier = tier_duchy
-	any_de_jure_county = { }
+	# Listing the counties of a duchy is slow: its capital rules out most of the world first.
+	title_capital_county ?= { oumma_caliphal_county_in_dar_trigger = yes }
 	any_de_jure_county = {
 		count = all
 		holder ?= {
@@ -247,19 +248,20 @@ oumma_caliphal_duchy_in_dar_trigger = {
 # Title scope: a duchy that can still enter the register.
 oumma_caliphal_locality_extension_duchy_trigger = {
 	save_temporary_scope_as = oumma_locality_duchy_seen
-	oumma_caliphal_duchy_in_dar_trigger = yes
 	title:h_dar_al_islam = {
 		NOT = { is_target_in_variable_list = { name = oumma_caliphal_locality_duchies target = scope:oumma_locality_duchy_seen } }
 	}
+	oumma_caliphal_duchy_in_dar_trigger = yes
 }
 
 # Title scope. The hegemon opens any duchy, a ruler of the Dar only their own.
+# Runs on every duchy of the world for each ruler: keep the cheap checks first.
 oumma_caliphal_locality_extension_open_trigger = {
-	oumma_caliphal_locality_extension_duchy_trigger = yes
 	OR = {
 		$RULER$ = { has_title = title:h_dar_al_islam }
 		holder ?= $RULER$
 	}
+	oumma_caliphal_locality_extension_duchy_trigger = yes
 }
 
 # Character scope.

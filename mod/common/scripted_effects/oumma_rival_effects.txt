@@ -112,12 +112,33 @@ oumma_rival_history_yearly_effect = {
 	oumma_rival_mahdi_state_yearly_effect = yes
 }
 
+# Portée : le Mahdi. À la tête de sa maison, il n'a pas de raison de fonder une branche cadette : en jeu,
+# les califes de Tunis portaient le nom « Tuniside » au lieu de « Fatimide » (E-124).
+# Un joueur ou un souverain de rang royal garde la tête de la maison.
+oumma_rival_mahdi_house_head_effect = {
+	if = {
+		limit = {
+			exists = house
+			is_house_head = no
+			trigger_if = {
+				limit = { exists = house.house_head }
+				house.house_head = {
+					is_ai = yes
+					highest_held_title_tier < tier_kingdom
+				}
+			}
+		}
+		house = { set_house_head = prev }
+	}
+}
+
 # Racine : le Mahdi vainqueur. Son royaume était tombé en quatorze ans (E-115) : les Kutama le
 # défendent pendant une génération et ses voisins le laissent d'abord s'installer.
 oumma_rival_mahdi_found_state_effect = {
 	if = {
 		limit = { has_title = title:k_africa }
 		set_global_variable = { name = oumma_rival_mahdi_state value = this years = 25 }
+		oumma_rival_mahdi_house_head_effect = yes
 		add_gold = 300
 		add_character_modifier = { modifier = oumma_rival_kutama_state_modifier years = 25 }
 		every_neighboring_top_liege_realm_owner = {
@@ -188,9 +209,26 @@ oumma_rival_mahdi_army_effect = {
 				is_alive = yes
 				is_imprisoned = no
 				is_courtier_of = prev
+				can_be_commander_now_trigger = { ARMY_OWNER = prev }
 			}
 		}
 		scope:oumma_rival_army ?= { assign_commander = prev.var:oumma_rival_missionary }
+	}
+	# Encore en chemin vers la cour, le missionnaire laisse l'armée au meilleur de ses compagnons (E-124).
+	else = {
+		save_scope_as = oumma_rival_army_owner
+		ordered_courtier = {
+			limit = { can_be_commander_now_trigger = { ARMY_OWNER = scope:oumma_rival_army_owner } }
+			order_by = martial
+			save_scope_as = oumma_rival_captain
+		}
+		if = {
+			limit = {
+				exists = scope:oumma_rival_army
+				exists = scope:oumma_rival_captain
+			}
+			scope:oumma_rival_army = { assign_commander = scope:oumma_rival_captain }
+		}
 	}
 }
 
@@ -338,9 +376,14 @@ oumma_rival_mahdi_rise_effect = {
 				becomes_independent = { change = scope:oumma_rival_independence }
 				resolve_title_and_vassal_change = scope:oumma_rival_independence
 			}
+			oumma_rival_mahdi_house_head_effect = yes
 			add_gold = 300
 			if = {
-				limit = { exists = scope:oumma_rival_heir }
+				limit = {
+					scope:oumma_rival_heir ?= {
+						NOT = { is_courtier_of = scope:oumma_rival_mahdi }
+					}
+				}
 				add_courtier = scope:oumma_rival_heir
 			}
 			# Abu Abdallah al-Shi'i, le missionnaire qui mène les Kutama, et ses compagnons.

@@ -5813,7 +5813,7 @@ oumma_mahdi.0526 = {
 			}
 		}
 		add_character_modifier = { modifier = oumma_mahdi_grain_modifier years = 20 }
-		add_gold = minor_gold_loss
+		remove_short_term_gold = minor_gold_value
 		ai_chance = {
 			base = 55
 		}
@@ -5944,7 +5944,7 @@ oumma_mahdi.0527 = {
 							clamp_variable = { name = fervor min = 0 max = 100 }
 						}
 					}
-					add_gold = medium_gold_loss
+					remove_short_term_gold = medium_gold_value
 					title:c_cairo = { change_prosperity_level = -2 }
 				}
 			}
