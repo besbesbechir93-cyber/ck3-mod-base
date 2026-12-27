@@ -289,6 +289,15 @@ oumma_caliphal_extend_localities_decision = {
 		custom_tooltip = oumma_caliphal_extend_localities_effect_tt
 		hidden_effect = { oumma_caliphal_extend_localities_effect = yes }
 	}
-	ai_potential = { title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_pilot_reform_completed } }
+	# Kept narrow: every ruler in the world runs this check, and the duchy list behind it is long.
+	ai_potential = {
+		highest_held_title_tier >= tier_duchy
+		is_at_war = no
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_localities_pilot_reform_completed }
+		OR = {
+			has_title = title:h_dar_al_islam
+			top_liege = title:h_dar_al_islam.holder
+		}
+	}
 	ai_will_do = { base = 60 }
 }

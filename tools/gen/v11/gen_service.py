@@ -114,7 +114,7 @@ def titles():
 oumma_service_log_effect = {
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		error_log = "OUMMA|v=0.11.0|event=service_event|id=$EVENT$|who=[ROOT.Char.GetLogName]"
+		error_log = "OUMMA|v=0.11.0|event=service_event|id= $EVENT$ |who=[THIS.Char.GetLogName]"
 		oumma_log_date_effect = yes
 	}
 }
@@ -185,7 +185,7 @@ def alerts():
     def al(k, body, effect, name, label, desc, click, kind="action", icon="action_take_decision", prio=500, danger=False, combined=None):
         k = "oumma_action_" + k
         out.append(f"{k} = {{\n\ttype = {kind}\n\ticon = {icon}\n\tpriority = {prio}\n"
-                   + ("\tis_dangerous = yes\n" if danger else "") + ("\tcombine_into_one = yes\n" if combined else "")
+                   + ("\tis_dangerous = yes\n" if danger else "") + ("\tcombine_into_one = yes\n" if combined and kind == "action" else "")
                    + f"\n\tcheck_create_action = {{\n{ind(body.replace('KEY', k), 2)}\t}}\n\n\teffect = {{\n{ind(effect, 2)}\t}}\n}}\n\n")
         for suf, txt in (("", name), ("_label", label), ("_desc", desc), ("_click", click)):
             L.add(k + suf, *txt)
@@ -317,8 +317,7 @@ is_character_interaction_valid = {{
        ("Un émir trop puissant", "An Overmighty Emir"), ("[recipient.GetShortUIName|U] peut exiger vos armées", "[recipient.GetShortUIName|U] can demand your armies"),
        ("Cet émir est assez fort pour devenir votre grand émir, avec ou sans votre accord.\\n\\n#help Gagnez de la [legitimacy|E], remboursez vos dettes, finissez vos guerres ou renforcez votre armée.#!",
         "This emir is strong enough to become your Great Emir, with or without your consent.\\n\\n#help Gain [legitimacy|E], pay off your debts, end your wars or strengthen your army.#!"),
-       ("Cliquer pour voir ce personnage", "Click to see this character"), kind="alert", icon="action_dangerous_faction_targeting_me", prio=850, danger=True,
-       combined=(("[recipient.GetShortUINameNoTooltip|U]", "[recipient.GetShortUINameNoTooltip|U]"), ("Des émirs peuvent exiger vos armées", "Emirs can demand your armies")))
+       ("Cliquer pour voir ce personnage", "Click to see this character"), kind="alert", icon="action_dangerous_faction_targeting_me", prio=850, danger=True)
     put("common/important_actions/oumma_caliphal_actions.txt", "".join(out))
 
 
