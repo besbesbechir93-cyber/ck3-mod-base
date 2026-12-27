@@ -104,6 +104,57 @@ oumma_rival_history_yearly_effect = {
 		oumma_rival_mahdi_rise_effect = yes
 	}
 	else = { oumma_rival_mahdi_wave_effect = yes }
+	oumma_rival_mahdi_state_yearly_effect = yes
+}
+
+# Racine : le Mahdi vainqueur. Son royaume était tombé en quatorze ans (E-115) : les Kutama le
+# défendent pendant une génération et ses voisins le laissent d'abord s'installer.
+oumma_rival_mahdi_found_state_effect = {
+	if = {
+		limit = { has_title = title:k_africa }
+		set_global_variable = { name = oumma_rival_mahdi_state value = this years = 25 }
+		add_gold = 300
+		add_character_modifier = { modifier = oumma_rival_kutama_state_modifier years = 25 }
+		every_neighboring_top_liege_realm_owner = {
+			limit = {
+				NOT = { this = scope:defender }
+				NOT = { is_at_war_with = scope:attacker }
+			}
+			add_truce_both_ways = {
+				character = scope:attacker
+				days = 3650
+				name = oumma_rival_mahdi_truce
+			}
+		}
+	}
+}
+
+# Portée nulle, une fois par an : l'héritier garde les Kutama de son père ; la perte du royaume est tracée.
+oumma_rival_mahdi_state_yearly_effect = {
+	if = {
+		limit = { exists = global_var:oumma_rival_mahdi_state }
+		if = {
+			limit = { title:k_africa.holder ?= { house ?= global_var:oumma_rival_mahdi_state.house } }
+			title:k_africa.holder = {
+				if = {
+					limit = { NOT = { has_character_modifier = oumma_rival_kutama_state_modifier } }
+					add_character_modifier = { modifier = oumma_rival_kutama_state_modifier years = 15 }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				if = {
+					limit = { exists = title:k_africa.holder }
+					title:k_africa.holder = { error_log = "OUMMA|v=0.12.0|event=mahdi_state_lost|reason=other_holder|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]" }
+				}
+				else = { error_log = "OUMMA|v=0.12.0|event=mahdi_state_lost|reason=title_destroyed" }
+				oumma_log_date_effect = yes
+			}
+			remove_global_variable = oumma_rival_mahdi_state
+		}
+	}
 }
 
 # Racine : le Mahdi en guerre. scope:war et scope:defender sont posés. Abu Abdallah commande, comme

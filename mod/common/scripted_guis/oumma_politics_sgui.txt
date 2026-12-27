@@ -25,6 +25,7 @@ oumma_politics_refresh = {
 		set_variable = { name = oumma_politics_covered value = 0 }
 		set_variable = { name = oumma_politics_needed value = 0 }
 		set_variable = { name = oumma_politics_cores value = 0 }
+		set_variable = { name = oumma_politics_weight value = 0 }
 		set_variable = { name = oumma_politics_members value = 0 }
 		situation:oumma_situation ?= {
 			oumma_mirror_globals_effect = yes
@@ -37,9 +38,11 @@ oumma_politics_refresh = {
 		}
 		title:h_dar_al_islam.holder ?= {
 			save_scope_value_as = { name = oumma_politics_cores_now value = oumma_dar_controlled_cores }
+			save_scope_value_as = { name = oumma_politics_weight_now value = oumma_dar_reform_weight }
 			save_scope_value_as = { name = oumma_politics_members_now value = oumma_l02_member_count }
 			root = {
 				set_variable = { name = oumma_politics_cores value = scope:oumma_politics_cores_now }
+				set_variable = { name = oumma_politics_weight value = scope:oumma_politics_weight_now }
 				set_variable = { name = oumma_politics_members value = scope:oumma_politics_members_now }
 			}
 		}

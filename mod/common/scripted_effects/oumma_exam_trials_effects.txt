@@ -23,7 +23,7 @@ oumma_exam_fetch_entrant_effect = {
 			save_scope_as = entrant
 		}
 	}
-	scope:entrant = { add_character_flag = oumma_exam_met }
+	scope:entrant ?= { add_character_flag = oumma_exam_met }
 }
 
 oumma_exam_fetch_relative_effect = {

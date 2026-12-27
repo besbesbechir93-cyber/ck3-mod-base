@@ -225,6 +225,7 @@ widget = {{
               project, "oumma_l02_found_coverage_tt"),
         section("OUMMA_POL_DAR_STATE", founded),
         gauge("OUMMA_POL_CORES", seen("oumma_politics_cores"), 4, founded, "OUMMA_POL_CORES_TT"),
+        gauge("OUMMA_POL_WEIGHT", seen("oumma_politics_weight"), 3, founded, "OUMMA_POL_WEIGHT_TT"),
         gauge("OUMMA_POL_MEMBERS", seen("oumma_politics_members"), value("oumma_l02_members_minimum"),
               founded, "OUMMA_POL_MEMBERS_TT"),
         gauge("OUMMA_POL_STRAIN", var(DAR, "oumma_l02_strain") + ".GetValue", value("oumma_l02_strain_years_max"),

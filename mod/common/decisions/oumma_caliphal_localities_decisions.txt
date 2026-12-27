@@ -17,12 +17,12 @@
 		}
 		trigger_if = {
 			limit = { title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_localities_mandated } } }
-			custom_tooltip = { text = oumma_dar_tier_one_tt oumma_dar_reform_cores_trigger = { CORES = 1 } }
+			custom_tooltip = { text = oumma_dar_tier_one_tt oumma_dar_reform_weight_trigger = { WEIGHT = 1 } }
 			custom_tooltip = { text = oumma_caliphal_localities_pilot_realm_tt oumma_caliphal_localities_pilot_in_dar_trigger = yes }
 		}
 		trigger_else_if = {
 			limit = { title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_localities_pilot_reform_completed } } }
-			custom_tooltip = { text = oumma_dar_tier_one_tt oumma_dar_reform_cores_trigger = { CORES = 1 } }
+			custom_tooltip = { text = oumma_dar_tier_one_tt oumma_dar_reform_weight_trigger = { WEIGHT = 1 } }
 			custom_tooltip = { text = oumma_caliphal_localities_pilot_realm_tt oumma_caliphal_localities_pilot_in_dar_trigger = yes }
 			custom_tooltip = {
 				text = oumma_caliphal_pilot_ready_tt
@@ -31,8 +31,8 @@
 		}
 		trigger_else_if = {
 			limit = { title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_separation_ratified } } }
-			custom_tooltip = { text = oumma_dar_tier_two_tt oumma_dar_reform_cores_trigger = { CORES = 2 } }
-			custom_tooltip = { text = oumma_dar_administrative_tt oumma_caliphal_has_administrative_family_trigger = yes }
+			custom_tooltip = { text = oumma_dar_tier_two_tt oumma_dar_reform_weight_trigger = { WEIGHT = 2 } }
+			custom_tooltip = { text = oumma_dar_can_be_administrative_tt oumma_caliphal_can_run_administration_trigger = yes }
 			custom_tooltip = {
 				text = oumma_caliphal_separation_term_tt
 				title:h_dar_al_islam = {
@@ -43,7 +43,7 @@
 		}
 		trigger_else_if = {
 			limit = { title:h_dar_al_islam = { NOT = { has_variable = oumma_caliphal_justice_ratified } } }
-			custom_tooltip = { text = oumma_dar_tier_three_tt oumma_dar_reform_cores_trigger = { CORES = 3 } }
+			custom_tooltip = { text = oumma_dar_tier_three_tt oumma_dar_reform_weight_trigger = { WEIGHT = 3 } }
 			custom_tooltip = { text = oumma_dar_administrative_tt oumma_caliphal_has_administrative_family_trigger = yes }
 			custom_tooltip = {
 				text = oumma_caliphal_justice_term_tt
@@ -150,6 +150,10 @@ oumma_caliphal_mandate_localities_decision = {
 		else_if = {
 			limit = { oumma_caliphal_separation_can_be_ratified_trigger = yes }
 			custom_tooltip = oumma_caliphal_separation_ratification_tt
+			if = {
+				limit = { oumma_caliphal_has_administrative_family_trigger = no }
+				custom_tooltip = oumma_caliphal_court_becomes_administrative_tt
+			}
 			hidden_effect = { oumma_caliphal_ratify_separation_effect = yes }
 		}
 		else_if = {

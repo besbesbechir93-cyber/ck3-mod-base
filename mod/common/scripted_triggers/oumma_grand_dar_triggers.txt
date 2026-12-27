@@ -16,6 +16,20 @@ oumma_dar_holds_region_trigger = {
 	}
 }
 
+oumma_dar_holds_region_share_trigger = {
+	save_temporary_scope_as = oumma_dar_region_ruler
+	any_county_in_region = {
+		region = $REGION$
+		percent >= $SHARE$
+		holder ?= {
+			OR = {
+				this = scope:oumma_dar_region_ruler
+				top_liege = scope:oumma_dar_region_ruler
+			}
+		}
+	}
+}
+
 oumma_dar_full_core_trigger = {
 	oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_arabia }
 	oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_persia }

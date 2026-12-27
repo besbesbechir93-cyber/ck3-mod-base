@@ -16,6 +16,8 @@
  OUMMA_POL_DAR_STATE:0 "State of the Dar"
  OUMMA_POL_CORES:0 "Core empires  #V [GetPlayer.MakeScope.Var('oumma_politics_cores').GetValue|0]#! / 4"
  OUMMA_POL_CORES_TT:0 "Empires entirely ruled by the Dar: Arabia, Persia, the Maghreb and Hispania. Independent signatories do not count."
+ OUMMA_POL_WEIGHT:0 "Reform base  #V [GetPlayer.MakeScope.Var('oumma_politics_weight').GetValue|0]#! / 3"
+ OUMMA_POL_WEIGHT_TT:0 "A core empire counts one once the Dar rules half of its counties, and two from four fifths.\nOne opens the Localities, two the careers of command, three the careers of justice. A reform sleeps while its base is missing."
  OUMMA_POL_MEMBERS:0 "Independent signatories  #V [GetPlayer.MakeScope.Var('oumma_politics_members').GetValue|0]#!"
  OUMMA_POL_MEMBERS_TT:0 "Without an established realm, the Dar is under strain with fewer than [GetPlayer.MakeScope.ScriptValue('oumma_l02_members_minimum')|0] active signatories."
  OUMMA_POL_STRAIN:0 "Strain on the Dar  #N [GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_l02_strain' ).GetValue|0]#! / [GetPlayer.MakeScope.ScriptValue('oumma_l02_strain_years_max')|0]"

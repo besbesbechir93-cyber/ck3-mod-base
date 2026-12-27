@@ -109,10 +109,16 @@ oumma_v06_exam_base_candidate_trigger = {{
 	age >= 14
 	is_imprisoned = no
 	# Courtisans, officiers et gouverneurs du Dar (leur rang de mérite en dépend) et joueurs.
+	# Comtes et ducs qui ont déjà le deuxième degré visent le troisième : en 947, 27 des
+	# 36 muallim étaient souverains et ne pouvaient plus se présenter nulle part (E-114).
 	OR = {{
 		is_ruler = no
 		is_ai = no
 		oumma_caliphal_in_service_trigger = yes
+		AND = {{
+			highest_held_title_tier <= tier_duchy
+			OR = {{ has_trait = oumma_faqih has_trait = oumma_muallim }}
+		}}
 	}}
 	oumma_is_muslim_trigger = yes
 	NOT = {{ has_character_flag = oumma_exam_recent }}
@@ -480,9 +486,16 @@ oumma_exam_gather_effect = {{
 			save_temporary_scope_as = temp_character
 			scope:activity = {{ add_to_guest_subset = {{ name = guests target = scope:temp_character }} }}
 		}}
-		# Tableau des scores : les dix plus aptes
+		# Tableau des scores : le joueur qui concourt y figure toujours, puis les dix plus aptes
+		every_guest_subset = {{
+			name = entrants
+			limit = {{ is_ai = no }}
+			save_temporary_scope_as = temp_character
+			scope:activity = {{ add_to_guest_subset = {{ name = oumma_scoreboard target = scope:temp_character }} }}
+		}}
 		ordered_guest_subset = {{
 			name = entrants
+			limit = {{ is_ai = yes }}
 			order_by = oumma_exam_aptitude
 			max = 10
 			check_range_bounds = no
@@ -1615,8 +1628,12 @@ def intents():
 """, ("Chercher des talents", "Vous prenez plus facilement les meilleurs diplômés à votre service, et vous remarquez les élèves pauvres."),
            ("Look for Talent", "You take the best graduates into your service more easily, and you notice poor students."))
     intent("oumma_exam_candidate_intent", "intent_study_hard", """	on_invalidated = { trigger_event = activity_system.0090 }
+	# Le résultat rend le candidat inéligible pour trois ans : l'intention reste valable jusqu'au départ.
 	is_valid = {
-		oumma_v06_exam_base_candidate_trigger = yes
+		OR = {
+			has_variable = oumma_exam_result
+			oumma_v06_exam_base_candidate_trigger = yes
+		}
 	}
 	ai_will_do = { value = 1000 }
 	scripted_animation = { animation = thinking }
@@ -1662,7 +1679,16 @@ def rules():
 		}
 		every_vassal = {
 			limit = {
-				oumma_caliphal_in_service_trigger = yes
+				OR = {
+					oumma_caliphal_in_service_trigger = yes
+					AND = {
+						OR = { has_trait = oumma_faqih has_trait = oumma_muallim }
+						OR = {
+							scope:oumma_majlis_scale ?= flag:oumma_majlis_grand
+							scope:oumma_furusiyya_scale ?= flag:oumma_furusiyya_grand
+						}
+					}
+				}
 				oumma_v06_exam_base_candidate_trigger = yes
 			}
 			add_to_list = characters

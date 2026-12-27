@@ -50,9 +50,16 @@ oumma_exam_gather_effect = {
 			save_temporary_scope_as = temp_character
 			scope:activity = { add_to_guest_subset = { name = guests target = scope:temp_character } }
 		}
-		# Tableau des scores : les dix plus aptes
+		# Tableau des scores : le joueur qui concourt y figure toujours, puis les dix plus aptes
+		every_guest_subset = {
+			name = entrants
+			limit = { is_ai = no }
+			save_temporary_scope_as = temp_character
+			scope:activity = { add_to_guest_subset = { name = oumma_scoreboard target = scope:temp_character } }
+		}
 		ordered_guest_subset = {
 			name = entrants
+			limit = { is_ai = yes }
 			order_by = oumma_exam_aptitude
 			max = 10
 			check_range_bounds = no

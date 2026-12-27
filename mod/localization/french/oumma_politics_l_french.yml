@@ -16,6 +16,8 @@
  OUMMA_POL_DAR_STATE:0 "État du Dar"
  OUMMA_POL_CORES:0 "Empires du socle  #V [GetPlayer.MakeScope.Var('oumma_politics_cores').GetValue|0]#! / 4"
  OUMMA_POL_CORES_TT:0 "Empires entièrement sous l'autorité du Dar : Arabie, Perse, Maghreb et Hispanie. Les signataires indépendants ne comptent pas."
+ OUMMA_POL_WEIGHT:0 "Assise des réformes  #V [GetPlayer.MakeScope.Var('oumma_politics_weight').GetValue|0]#! / 3"
+ OUMMA_POL_WEIGHT_TT:0 "Un empire du socle compte un dès que le Dar gouverne la moitié de ses comtés, et deux à partir des quatre cinquièmes.\nUn ouvre les Localités, deux les carrières de commandement, trois celles de justice. Une réforme sommeille tant que son assise manque."
  OUMMA_POL_MEMBERS:0 "Signataires indépendants  #V [GetPlayer.MakeScope.Var('oumma_politics_members').GetValue|0]#!"
  OUMMA_POL_MEMBERS_TT:0 "Sans royaume établi, le Dar est sous tension s'il a moins de [GetPlayer.MakeScope.ScriptValue('oumma_l02_members_minimum')|0] signataires actifs."
  OUMMA_POL_STRAIN:0 "Tension du Dar  #N [GetTitleByKey( 'h_dar_al_islam' ).MakeScope.Var( 'oumma_l02_strain' ).GetValue|0]#! / [GetPlayer.MakeScope.ScriptValue('oumma_l02_strain_years_max')|0]"

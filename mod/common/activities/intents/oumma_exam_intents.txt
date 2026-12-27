@@ -20,8 +20,12 @@ oumma_exam_candidate_intent = {
 	icon = intent_study_hard
 	auto_complete = yes
 	on_invalidated = { trigger_event = activity_system.0090 }
+	# Le résultat rend le candidat inéligible pour trois ans : l'intention reste valable jusqu'au départ.
 	is_valid = {
-		oumma_v06_exam_base_candidate_trigger = yes
+		OR = {
+			has_variable = oumma_exam_result
+			oumma_v06_exam_base_candidate_trigger = yes
+		}
 	}
 	ai_will_do = { value = 1000 }
 	scripted_animation = { animation = thinking }

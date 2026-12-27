@@ -198,6 +198,21 @@ types OummaPoliticsView
 					}
 					hbox = {
 						visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+						tooltip = "OUMMA_POL_WEIGHT_TT"
+						layoutpolicy_horizontal = expanding
+						margin = { 8 2 }
+						spacing = 10
+						text_single = { text = "OUMMA_POL_WEIGHT" align = left|nobaseline max_width = 330 }
+						expand = {}
+						progressbar_standard = {
+							size = { 180 16 }
+							min = 0
+							max = 3
+							value = "[GetPlayer.MakeScope.Var( 'oumma_politics_weight' ).GetValue]"
+						}
+					}
+					hbox = {
+						visible = "[GetScriptedGui( 'oumma_politics_dar_founded' ).IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 						tooltip = "OUMMA_POL_MEMBERS_TT"
 						layoutpolicy_horizontal = expanding
 						margin = { 8 2 }

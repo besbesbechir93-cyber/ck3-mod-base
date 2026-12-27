@@ -111,3 +111,19 @@ La vue « Dar al-Islam » et la fenêtre d'une charge n'affichent aucune clé br
 3. Noter tous les dix ans la durée d'une année à vitesse 5, la taille de la sauvegarde et la mémoire. Comparer avec la même partie en 0.10.0 sans les lots. Un écart de plus de 10 % est à examiner.
 
 La PR 14 peut être fusionnée si les sections 0 à 6 sont bonnes et si ces deux parties se terminent sans erreur répétée.
+
+## 8. Essai unique de la 0.12.0
+
+Une nouvelle partie normale, sans scénario, de 867 à 960 environ, avec la règle « Test observateur » pour les traces. Puis trente minutes à la main sur une de ses sauvegardes.
+
+| À lire dans le journal | Attendu |
+|---|---|
+| `dar_size` : `reform_weight` | 1 puis 2 dans les décennies qui suivent la fondation, sans socle complet |
+| `caliphal_court_administrative`, `caliphal_separation_ratified` | Présents avant 947 ; aucune erreur de gouvernement ou de loi le même jour |
+| `service_event`, missions | Présents dans les années qui suivent la séparation |
+| `locality_converted`, `locality_level` | Diyar Rabia puis d'autres duchés ; niveaux qui montent |
+| `exam_scale`, `exam_third_degree` | Des grands examens et quelques troisièmes degrés, pas des dizaines |
+| `mahdi_war_won` ou `mahdi_war_lost`, `mahdi_state_lost` | S'il gagne, il tient l'Ifriqiya jusqu'en 934 au moins |
+| `dar_size` : `outside` ; revenu et armée de l'hégémon dans la sauvegarde | Sous 100 comtés hors du socle ; à comparer à 75 par mois et 18 562 en 947 |
+
+À la main : se présenter à un majlis et à une furusiyya, ouvrir la vue « Dar al-Islam » (assise sur 3), construire une Localité sur un emplacement vide.

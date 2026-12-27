@@ -5,7 +5,7 @@
 oumma_dar_refresh_cores_effect = {
 	save_temporary_scope_as = oumma_dar_reviewed
 	title:h_dar_al_islam = {
-		set_variable = { name = oumma_dar_cores value = scope:oumma_dar_reviewed.oumma_dar_controlled_cores }
+		set_variable = { name = oumma_dar_reform_weight value = scope:oumma_dar_reviewed.oumma_dar_reform_weight }
 	}
 }
 
@@ -95,7 +95,7 @@ oumma_dar_start_apostasy_effect = {
 oumma_dar_yearly_stakes_effect = {
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
-		error_log = "OUMMA|v=0.10.0|event=dar_size|who=[THIS.Char.GetLogName]|outside=[THIS.Char.MakeScope.ScriptValue('oumma_dar_outside_counties_value')|0]|core=[THIS.Char.MakeScope.ScriptValue('oumma_dar_core_counties_value')|0]|core_total=[THIS.Char.MakeScope.ScriptValue('oumma_dar_core_total_value')|0]"
+		error_log = "OUMMA|v=0.10.0|event=dar_size|who=[THIS.Char.GetLogName]|outside=[THIS.Char.MakeScope.ScriptValue('oumma_dar_outside_counties_value')|0]|core=[THIS.Char.MakeScope.ScriptValue('oumma_dar_core_counties_value')|0]|reform_weight=[THIS.Char.MakeScope.ScriptValue('oumma_dar_reform_weight')|0]|core_total=[THIS.Char.MakeScope.ScriptValue('oumma_dar_core_total_value')|0]"
 		oumma_log_date_effect = yes
 	}
 	if = {

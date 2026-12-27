@@ -1,6 +1,6 @@
 ﻿# Vanilla root is the province where the building was completed.
 on_building_completed = {
-	on_actions = { oumma_caliphal_locality_building_completed }
+	on_actions = { oumma_caliphal_locality_building_completed oumma_locality_level_trace }
 }
 
 # A castle, city or temple built in a registered duchy opens as a locality.
@@ -10,4 +10,19 @@ oumma_caliphal_locality_building_completed = {
 		oumma_caliphal_locality_registered_trigger = yes
 	}
 	effect = { oumma_caliphal_locality_convert_effect = yes }
+}
+
+# Test trace: a locality founded from an empty holding, then each level it gains.
+oumma_locality_level_trace = {
+	trigger = {
+		oumma_test_log_on_trigger = yes
+		has_holding_type = oumma_locality_holding
+	}
+	effect = {
+		oumma_locality_level_trace_effect = { LEVEL = 1 }
+		oumma_locality_level_trace_effect = { LEVEL = 2 }
+		oumma_locality_level_trace_effect = { LEVEL = 3 }
+		oumma_locality_level_trace_effect = { LEVEL = 4 }
+		oumma_locality_level_trace_effect = { LEVEL = 5 }
+	}
 }

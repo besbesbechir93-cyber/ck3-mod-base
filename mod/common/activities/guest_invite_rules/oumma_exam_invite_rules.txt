@@ -17,7 +17,16 @@ activity_invite_rule_oumma_students = {
 		}
 		every_vassal = {
 			limit = {
-				oumma_caliphal_in_service_trigger = yes
+				OR = {
+					oumma_caliphal_in_service_trigger = yes
+					AND = {
+						OR = { has_trait = oumma_faqih has_trait = oumma_muallim }
+						OR = {
+							scope:oumma_majlis_scale ?= flag:oumma_majlis_grand
+							scope:oumma_furusiyya_scale ?= flag:oumma_furusiyya_grand
+						}
+					}
+				}
 				oumma_v06_exam_base_candidate_trigger = yes
 			}
 			add_to_list = characters

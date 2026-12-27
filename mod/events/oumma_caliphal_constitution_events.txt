@@ -6,3 +6,15 @@ oumma_caliphal_constitution.0001 = {
 	trigger = { is_alive = yes }
 	immediate = { oumma_caliphal_review_constitution_effect = yes }
 }
+
+# The day after a court became administrative with the vote on the careers.
+oumma_caliphal_constitution.0002 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		is_alive = yes
+		has_title = title:h_dar_al_islam
+		oumma_caliphal_separation_active_trigger = yes
+	}
+	immediate = { oumma_caliphal_open_separated_offices_effect = yes }
+}

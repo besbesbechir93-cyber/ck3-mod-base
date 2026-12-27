@@ -1,16 +1,17 @@
-﻿# Reform tiers. Character scope: the hegemon. One region opens the Localities
+﻿# Reform tiers. Character scope: the hegemon. A weight of one opens the Localities
 # under any government, two open the civil and military careers, three the
-# justice, and the proclamation opens the Caliphal Administration.
+# justice, and the proclamation opens the Caliphal Administration. The careers need an
+# administrative court: a clan or feudal crown adopts it by ratifying them.
 oumma_caliphal_localities_sponsor_trigger = {
 	oumma_l02_hegemon_trigger = yes
 	oumma_is_muslim_trigger = yes
-	oumma_dar_reform_cores_trigger = { CORES = 1 }
+	oumma_dar_reform_weight_trigger = { WEIGHT = 1 }
 }
 
 oumma_caliphal_separation_sponsor_trigger = {
 	oumma_caliphal_localities_sponsor_trigger = yes
 	oumma_caliphal_has_administrative_family_trigger = yes
-	oumma_dar_reform_cores_trigger = { CORES = 2 }
+	oumma_dar_reform_weight_trigger = { WEIGHT = 2 }
 }
 
 # Something is left to submit to the houses.

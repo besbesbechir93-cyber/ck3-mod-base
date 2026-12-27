@@ -10,10 +10,16 @@ oumma_v06_exam_base_candidate_trigger = {
 	age >= 14
 	is_imprisoned = no
 	# Courtisans, officiers et gouverneurs du Dar (leur rang de mérite en dépend) et joueurs.
+	# Comtes et ducs qui ont déjà le deuxième degré visent le troisième : en 947, 27 des
+	# 36 muallim étaient souverains et ne pouvaient plus se présenter nulle part (E-114).
 	OR = {
 		is_ruler = no
 		is_ai = no
 		oumma_caliphal_in_service_trigger = yes
+		AND = {
+			highest_held_title_tier <= tier_duchy
+			OR = { has_trait = oumma_faqih has_trait = oumma_muallim }
+		}
 	}
 	oumma_is_muslim_trigger = yes
 	NOT = { has_character_flag = oumma_exam_recent }
