@@ -500,7 +500,7 @@ def events():
        ], left=("root", "grief"), right=("scope:clerk", "personality_callous"), theme="learning", bg="burning_building", trigger=GT + alive("clerk"), immediate=ref("clerk"), once=True)
 
     ev(202, ("Les cloches de Compostelle", "The Bells of Compostela"),
-       ("Il fait deux campagnes par an, et il n'en a perdu aucune. Cette fois, il est allé jusqu'au bout du monde, à Saint-Jacques. La ville était vide, sauf un moine assis près du tombeau. « Que fais-tu là ? — Je tiens compagnie à Jacques. » [clerk.GetFirstName|U] a fait garder le tombeau et a tout brûlé alentour. Les cloches rentrent à Cordoue sur les épaules des captifs. La foule crie son nom. Pas le mien.",
+       ("Il fait deux campagnes par an, et il n'en a perdu aucune. Cette fois, il est allé jusqu'au bout du monde, à Saint-Jacques. La ville était vide, sauf un moine assis près du tombeau. « Que fais-tu là ? » « Je tiens compagnie à Jacques. » [clerk.GetFirstName|U] a fait garder le tombeau et a tout brûlé alentour. Les cloches rentrent à Cordoue sur les épaules des captifs. La foule crie son nom. Pas le mien.",
         "He leads two campaigns a year, and has yet to lose one. This time he went to the end of the world, to Santiago. The city was empty but for a monk sitting by the tomb. \"What are you doing here?\" \"Keeping James company.\" [clerk.GetFirstName|U] set a guard on the tomb and burned everything around it. The bells are coming back to Córdoba on the shoulders of captives. The crowd is shouting his name. Not mine."),
        [
            opt("Les pendre dans la mosquée, comme lampes.", "Hang them in the mosque, as lamps.", J(20) + E(10) + "add_prestige = major_prestige_gain\n" + flag("clerk_victor"), 50),

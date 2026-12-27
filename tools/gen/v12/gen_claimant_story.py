@@ -361,7 +361,7 @@ def events():
        immediate="hidden_effect = { scope:story = { oumma_claim_companion_effect = { ROLE = friend AGE = 34 EDUCATION = education_diplomacy_2 } } }\n" + FRD)
 
     ev(11, ("La voix", "The Voice"),
-       ("Je l'ai entendu avant de le voir. Il parlait au marché, monté sur une jarre retournée, et les vendeurs avaient cessé de crier. Il parlait de moi. Il disait des choses que je n'avais jamais faites, avec des détails magnifiques. Quand il est descendu, il m'a baisé la main et m'a dit s'appeler [preacher.GetFirstName]. « Tout cela est faux, lui ai-je dit. — Pas encore vrai », a-t-il corrigé.",
+       ("Je l'ai entendu avant de le voir. Il parlait au marché, monté sur une jarre retournée, et les vendeurs avaient cessé de crier. Il parlait de moi. Il disait des choses que je n'avais jamais faites, avec des détails magnifiques. Quand il est descendu, il m'a baisé la main et m'a dit s'appeler [preacher.GetFirstName]. « Tout cela est faux, lui ai-je dit. » « Pas encore vrai », a-t-il corrigé.",
         "I heard him before I saw him. He was speaking in the market, standing on an upturned jar, and the sellers had stopped shouting. He was speaking about me. He was telling of things I had never done, in magnificent detail. When he climbed down, he kissed my hand and said his name was [preacher.GetFirstName]. \"All of that is false,\" I told him. \"Not true yet,\" he corrected."),
        [
            opt("Parle. Mais laisse-moi relire.", "Speak. But let me read it first.", R(10) + Q(5), 50),

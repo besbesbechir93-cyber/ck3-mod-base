@@ -672,7 +672,7 @@ def events():
        ], left=("root", "worry"), theme="war", bg="wilderness_desert", trigger=GT + "scope:story = { var:beats >= 4 }", once=True)
 
     ev(210, ("Une question d'enfant", "A Child's Question"),
-       ("Je donnais la leçon à l'un des enfants du palais. Nous en étions au Mahdi, qui ne pouvait pas se tromper. « Jamais ? — Jamais. — Même quand il dormait ? » J'ai ouvert la bouche. Dans le couloir, un garde a cessé de marcher. Il y a dans cet empire des milliers de gens qui, depuis cent ans, ouvrent la bouche à cet endroit précis, et la referment.",
+       ("Je donnais la leçon à l'un des enfants du palais. Nous en étions au Mahdi, qui ne pouvait pas se tromper. « Jamais ? » « Jamais. » « Même quand il dormait ? » J'ai ouvert la bouche. Dans le couloir, un garde a cessé de marcher. Il y a dans cet empire des milliers de gens qui, depuis cent ans, ouvrent la bouche à cet endroit précis, et la referment.",
         "I was giving one of the palace children a lesson. We had come to the Mahdi, who could not be mistaken. \"Never?\" \"Never.\" \"Not even when he was asleep?\" I opened my mouth. In the corridor, a guard stopped walking. There are thousands of people in this empire who, for a hundred years, have opened their mouths at this very point, and closed them again."),
        [
            opt("« Même quand il dormait. »", "\"Not even when he was asleep.\"", C(15) + stress(honest="medium", zealous="-minor"), 50),
