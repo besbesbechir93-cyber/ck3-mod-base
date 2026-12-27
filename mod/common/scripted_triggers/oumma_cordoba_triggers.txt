@@ -11,6 +11,27 @@ oumma_cordoba_host_trigger = {
 	NOT = { any_owned_story = { story_type = oumma_story_cordoba } }
 }
 
+# scope = porteur du récit : règne-t-il encore, même si k_andalusia est passé à un vassal ?
+oumma_cordoba_reigns_trigger = {
+	is_alive = yes
+	is_landed = yes
+	dynasty ?= dynasty:597
+	OR = {
+		has_title = title:k_andalusia
+		has_title = title:e_spain
+		title:c_cordoba.holder.top_liege ?= this
+	}
+}
+
+# Portée nulle. Aucun des trois trônes ne porte déjà le récit.
+oumma_cordoba_no_story_trigger = {
+	NOR = {
+		title:c_cordoba.holder.top_liege ?= { oumma_cordoba_story_trigger = yes }
+		title:k_andalusia.holder ?= { oumma_cordoba_story_trigger = yes }
+		title:e_spain.holder ?= { oumma_cordoba_story_trigger = yes }
+	}
+}
+
 oumma_cordoba_story_trigger = {
 	any_owned_story = { story_type = oumma_story_cordoba }
 }

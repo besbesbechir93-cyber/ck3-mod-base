@@ -2258,6 +2258,179 @@ oumma_claim.0206 = {
 	}
 }
 
+oumma_claim.0207 = {
+	type = character_event
+	title = oumma_claim.0207.t
+	desc = oumma_claim.0207.desc
+	theme = war
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_claim.0207.a
+		custom_tooltip = oumma_claim_renown_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -15 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			callous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0207.b
+		custom_tooltip = oumma_claim_renown_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			stubborn = medium_stress_impact_loss
+			brave = minor_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0207.c
+		add_stress = medium_stress_loss
+		add_piety = medium_piety_gain
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_boldness = -0.3 }
+		}
+	}
+}
+
+oumma_claim.0208 = {
+	type = character_event
+	title = oumma_claim.0208.t
+	desc = oumma_claim.0208.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_claim.0208.a
+		custom_tooltip = oumma_claim_renown_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0208.b
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 15 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_claim.0209 = {
+	type = character_event
+	title = oumma_claim.0209.t
+	desc = oumma_claim.0209.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_claim.0209.a
+		add_stress = major_stress_loss
+		add_piety = major_piety_gain
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_claim.0209.b
+		add_prestige = major_prestige_gain
+		hidden_effect = { scope:story = { end_story = yes } }
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
 oumma_claim.0290 = {
 	type = character_event
 	title = oumma_claim.0290.t

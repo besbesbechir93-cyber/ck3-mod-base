@@ -56,10 +56,66 @@ oumma_claim_companion_effect = {
 	oumma_claim_figures_effect = yes
 }
 
+# scope = récit, chaque mois. La guerre de l'étendard est-elle finie, et comment ?
+oumma_claim_banner_outcome_effect = {
+	if = {
+		limit = {
+			has_variable = banner_war
+			story_owner = { any_character_war = { primary_attacker = root.story_owner } }
+		}
+		set_variable = { name = banner_fought value = yes }
+	}
+	# Aucune guerre n'a commencé (pas de voisin à attaquer) : ce n'est pas une défaite.
+	else_if = {
+		limit = {
+			has_variable = banner_war
+			NOT = { has_variable = banner_begins }
+			NOT = { has_variable = banner_fought }
+		}
+		remove_variable = banner_war
+	}
+	else_if = {
+		limit = {
+			has_variable = banner_war
+			has_variable = banner_fought
+			story_owner = {
+				is_alive = yes
+			}
+		}
+		remove_variable = banner_war
+		if = {
+			limit = { oumma_claim_banner_won_trigger = yes }
+			story_owner = { trigger_event = oumma_claim.0208 }
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.13.0|event=claimant_banner_end|how=won"
+				oumma_log_date_effect = yes
+			}
+
+		}
+		else = {
+			change_variable = { name = banners_lost add = 1 }
+			set_variable = { name = banner_defeat value = yes years = 10 }
+			if = {
+				limit = { var:banners_lost >= 3 }
+				story_owner = { trigger_event = oumma_claim.0209 }
+			}
+			else = { story_owner = { trigger_event = oumma_claim.0207 } }
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.13.0|event=claimant_banner_end|how=lost"
+				oumma_log_date_effect = yes
+			}
+
+		}
+	}
+}
+
 # scope = récit, chaque mois.
 oumma_claim_upkeep_effect = {
 	save_scope_as = story
 	oumma_claim_figures_effect = yes
+	oumma_claim_banner_outcome_effect = yes
 	if = {
 		limit = { story_owner = { oumma_is_muslim_trigger = no } }
 		end_story = yes
@@ -127,16 +183,41 @@ oumma_claim_raise_banner_effect = {
 				}
 			}
 		}
-		spawn_army = {
-			name = oumma_claim_army
-			levies = oumma_claim_levies
-			men_at_arms = { type = light_horsemen stacks = 3 }
-			men_at_arms = { type = bowmen stacks = 3 }
-			location = root.location
-			uses_supply = no
-			inheritable = yes
+		if = {
+			limit = {
+				exists = scope:foe
+				OR = {
+					exists = scope:goal
+					is_independent_ruler = no
+				}
+			}
+			spawn_army = {
+				name = oumma_claim_army
+				levies = oumma_claim_levies
+				men_at_arms = { type = light_horsemen stacks = oumma_claim_companies }
+				men_at_arms = { type = bowmen stacks = oumma_claim_companies }
+				location = root.location
+				uses_supply = no
+				inheritable = yes
+			}
 		}
-		scope:story = { set_variable = { name = banner value = yes years = 6 } }
+		scope:story = {
+			set_variable = { name = banner value = yes years = 6 }
+			# L'issue de la guerre est lue chaque mois par oumma_claim_banner_outcome_effect.
+			set_variable = { name = banner_war value = yes }
+			set_variable = { name = banner_begins value = yes days = 40 }
+			remove_variable = banner_fought
+			remove_variable = banner_goal
+			remove_variable = banner_landless
+			if = {
+				limit = { scope:claimant = { is_landless_adventurer = yes } }
+				set_variable = { name = banner_landless value = yes }
+			}
+			if = {
+				limit = { exists = scope:goal }
+				set_variable = { name = banner_goal value = scope:goal }
+			}
+		}
 		if = {
 			limit = { oumma_test_log_on_trigger = yes }
 			error_log = "OUMMA|v=0.13.0|event=claimant_banner|who=[THIS.Char.GetLogName]"
