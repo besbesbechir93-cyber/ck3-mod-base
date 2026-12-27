@@ -138,7 +138,10 @@ oumma_caliphal_keep_office_effect = {
 
 oumma_caliphal_set_office_law_effect = {
 	if = {
-		limit = { NOT = { has_title_law = oumma_caliphal_office_succession_law } }
+		limit = {
+			holder ?= { government_has_mechanic = administrative }
+			NOT = { has_title_law = oumma_caliphal_office_succession_law }
+		}
 		add_title_law = oumma_caliphal_office_succession_law
 	}
 }
@@ -158,7 +161,7 @@ oumma_caliphal_settle_officer_effect = {
 			resolve_title_and_vassal_change = scope:oumma_office_move
 		}
 		if = {
-			limit = { NOT = { government_has_mechanic = administrative } }
+			limit = { oumma_caliphal_can_leave_government_trigger = yes }
 			change_government = administrative_government
 		}
 		oumma_caliphal_join_service_effect = yes
@@ -398,7 +401,7 @@ oumma_caliphal_grant_office_effect = {
 				# fails once it is adopted. The office law needs an administrative holder.
 				scope:oumma_office_nominee = {
 					if = {
-						limit = { NOT = { government_has_mechanic = administrative } }
+						limit = { oumma_caliphal_can_leave_government_trigger = yes }
 						change_government = administrative_government
 					}
 					oumma_caliphal_join_service_effect = yes

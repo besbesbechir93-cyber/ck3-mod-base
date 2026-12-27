@@ -989,6 +989,7 @@ oumma_siyasa.0202 = {
 		name = oumma_siyasa.0202.a
 		trigger = {
 			scope:iqta != capital_county
+			highest_held_title_tier > tier_county
 		}
 		scope:iqta = { oumma_end_iqta_effect = yes }
 		create_title_and_vassal_change = {
