@@ -69,10 +69,10 @@ activity_oumma_majlis = {
 					}
 				}
 				ai_will_do = {
-					value = 100
+					value = 1000
 					if = {
-						limit = { short_term_gold < 250 }
-						add = -100
+						limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 150 } } }
+						add = -1000
 					}
 				}
 			}
@@ -111,6 +111,7 @@ activity_oumma_majlis = {
 					oumma_exam_gather_effect = yes
 					trigger_event = { on_action = oumma_exam_opening }
 					if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.11.0|event=majlis_start" debug_log_scopes = yes }
+					oumma_exam_log_scale_effect = yes
 				}
 			}
 			on_phase_active_activity = {
@@ -208,6 +209,14 @@ activity_oumma_majlis = {
 		if = { limit = { any_vassal = { oumma_caliphal_in_service_trigger = yes oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
 		if = { limit = { has_legitimacy = yes legitimacy_level < 3 } add = 20 }
 		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 50 } } } add = -50 }
+		# E-112 : comme l'empereur du jeu de base, qui part de 100 pour l'examen impérial
+		if = {
+			limit = {
+				oumma_exam_ai_grand_host_trigger = yes
+				can_make_expensive_purchase_trigger = { PRICE = 150 }
+			}
+			add = 60
+		}
 		add = activity_general_ai_will_do_value
 	}
 	ai_check_interval_by_tier = {
@@ -514,10 +523,10 @@ activity_oumma_furusiyya = {
 					}
 				}
 				ai_will_do = {
-					value = 100
+					value = 1000
 					if = {
-						limit = { short_term_gold < 250 }
-						add = -100
+						limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 150 } } }
+						add = -1000
 					}
 				}
 			}
@@ -556,6 +565,7 @@ activity_oumma_furusiyya = {
 					oumma_exam_gather_effect = yes
 					trigger_event = { on_action = oumma_exam_opening }
 					if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.11.0|event=furusiyya_start" debug_log_scopes = yes }
+					oumma_exam_log_scale_effect = yes
 				}
 			}
 			on_phase_active_activity = {
@@ -653,6 +663,14 @@ activity_oumma_furusiyya = {
 		if = { limit = { any_vassal = { oumma_caliphal_in_service_trigger = yes oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
 		if = { limit = { has_legitimacy = yes legitimacy_level < 3 } add = 20 }
 		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 50 } } } add = -50 }
+		# E-112 : comme l'empereur du jeu de base, qui part de 100 pour l'examen impérial
+		if = {
+			limit = {
+				oumma_exam_ai_grand_host_trigger = yes
+				can_make_expensive_purchase_trigger = { PRICE = 150 }
+			}
+			add = 60
+		}
 		add = activity_general_ai_will_do_value
 	}
 	ai_check_interval_by_tier = {

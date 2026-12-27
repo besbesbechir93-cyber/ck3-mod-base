@@ -23,6 +23,15 @@ oumma_v06_exam_base_candidate_trigger = {
 	}
 }
 
+# scope = hôte IA : il tient le grand examen sans bâtiment (E-108)
+oumma_exam_ai_grand_host_trigger = {
+	is_ai = yes
+	OR = {
+		oumma_is_caliph_trigger = yes
+		highest_held_title_tier >= tier_empire
+	}
+}
+
 # scope = activité
 oumma_exam_is_grand_trigger = {
 	OR = {

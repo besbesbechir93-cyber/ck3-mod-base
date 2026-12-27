@@ -122,6 +122,15 @@ oumma_v06_exam_base_candidate_trigger = {{
 	}}
 }}
 
+# scope = hôte IA : il tient le grand examen sans bâtiment (E-108)
+oumma_exam_ai_grand_host_trigger = {{
+	is_ai = yes
+	OR = {{
+		oumma_is_caliph_trigger = yes
+		highest_held_title_tier >= tier_empire
+	}}
+}}
+
 # scope = activité
 oumma_exam_is_grand_trigger = {{
 	OR = {{
@@ -607,6 +616,25 @@ oumma_exam_expel_effect = {{
 }}
 
 # Phase finale (scope = hôte) : les meilleurs seulement, comme palace_examination_scoreboard_setup_effect.
+oumma_exam_log_scale_effect = {{
+	if = {{
+		limit = {{ oumma_test_log_on_trigger = yes }}
+		if = {{
+			limit = {{ scope:activity = {{ oumma_exam_is_grand_trigger = yes }} }}
+			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=grand|host=[THIS.Char.GetLogName]"
+		}}
+		else_if = {{
+			limit = {{ oumma_exam_ai_grand_host_trigger = yes short_term_gold >= 150 }}
+			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_could_grand|host=[THIS.Char.GetLogName]"
+		}}
+		else_if = {{
+			limit = {{ oumma_exam_ai_grand_host_trigger = yes }}
+			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_poor|host=[THIS.Char.GetLogName]"
+		}}
+		else = {{ error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_no_right" }}
+	}}
+}}
+
 oumma_exam_pick_finalists_effect = {{
 	if = {{
 		limit = {{ oumma_test_log_on_trigger = yes }}
@@ -1198,6 +1226,7 @@ def activity(key, track, district, scale, scale_opts, header, bg, pulses, anims,
 					oumma_exam_gather_effect = yes
 					trigger_event = {{ on_action = oumma_exam_opening }}
 					{g8.log(key.replace("oumma_", "") + "_start").replace("v=" + g8.V, "v=0.11.0")}
+					oumma_exam_log_scale_effect = yes
 				}}
 			}}
 			on_phase_active_activity = {{
@@ -1295,6 +1324,14 @@ def activity(key, track, district, scale, scale_opts, header, bg, pulses, anims,
 		if = {{ limit = {{ any_vassal = {{ oumma_caliphal_in_service_trigger = yes oumma_v06_exam_base_candidate_trigger = yes }} }} add = 20 }}
 		if = {{ limit = {{ has_legitimacy = yes legitimacy_level < 3 }} add = 20 }}
 		if = {{ limit = {{ NOT = {{ can_make_expensive_purchase_trigger = {{ PRICE = 50 }} }} }} add = -50 }}
+		# E-112 : comme l'empereur du jeu de base, qui part de 100 pour l'examen impérial
+		if = {{
+			limit = {{
+				oumma_exam_ai_grand_host_trigger = yes
+				can_make_expensive_purchase_trigger = {{ PRICE = 150 }}
+			}}
+			add = 60
+		}}
 		add = activity_general_ai_will_do_value
 	}}
 {g8.AI_TIERS % (120, 96, 72, 60, 60)}
@@ -1421,11 +1458,12 @@ def activity(key, track, district, scale, scale_opts, header, bg, pulses, anims,
 
 
 # Les examens impériaux du jeu de base n'exigent aucun bâtiment de l'empereur : calife et empereur en sont dispensés.
+# E-112 : l'IA qui a le droit et l'or du grand examen le choisit presque toujours, sinon le troisième degré n'existe pas.
 AI_GRAND = """				ai_will_do = {
-					value = 100
+					value = 1000
 					if = {
-						limit = { short_term_gold < 250 }
-						add = -100
+						limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 150 } } }
+						add = -1000
 					}
 				}
 """
