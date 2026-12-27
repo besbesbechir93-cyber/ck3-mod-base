@@ -1,0 +1,307 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_service.py : ne pas modifier à la main.
+oumma_action_reform_ready = {
+	type = alert
+	icon = action_take_decision
+	priority = 900
+
+	check_create_action = {
+		if = {
+			limit = {
+				has_title = title:h_dar_al_islam
+				can_execute_decision = oumma_caliphal_open_localities_consultation_decision
+			}
+			try_create_important_action = {
+				important_action_type = oumma_action_reform_ready
+				actor = root
+			}
+		}
+	}
+
+	effect = {
+		decision:oumma_caliphal_open_localities_consultation_decision = { open_view_data = decision_detail }
+	}
+}
+
+oumma_action_cast_ballot = {
+	type = alert
+	icon = action_take_decision
+	priority = 950
+
+	check_create_action = {
+		if = {
+			limit = {
+				can_execute_decision = oumma_caliphal_cast_localities_ballot_decision
+			}
+			try_create_important_action = {
+				important_action_type = oumma_action_cast_ballot
+				actor = root
+			}
+		}
+	}
+
+	effect = {
+		decision:oumma_caliphal_cast_localities_ballot_decision = { open_view_data = decision_detail }
+	}
+}
+
+oumma_action_reform_voted = {
+	type = alert
+	icon = action_take_decision
+	priority = 940
+
+	check_create_action = {
+		if = {
+			limit = {
+				can_execute_decision = oumma_caliphal_mandate_localities_decision
+			}
+			try_create_important_action = {
+				important_action_type = oumma_action_reform_voted
+				actor = root
+			}
+		}
+	}
+
+	effect = {
+		decision:oumma_caliphal_mandate_localities_decision = { open_view_data = decision_detail }
+	}
+}
+
+oumma_action_vacant_office = {
+	type = alert
+	icon = action_empty_council_position
+	priority = 700
+
+	check_create_action = {
+		if = {
+			limit = {
+				has_title = title:h_dar_al_islam
+				any_held_title = { has_variable = oumma_caliphal_territory }
+			}
+			random_held_title = {
+				limit = { has_variable = oumma_caliphal_territory }
+				weight = {
+					base = 1
+					modifier = {
+						add = 100
+						tier >= tier_kingdom
+					}
+				}
+				try_create_important_action = {
+					important_action_type = oumma_action_vacant_office
+					actor = root
+					landed_title = this
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:landed_title = {
+			open_view_data = { view = title_view_window }
+		}
+	}
+}
+
+oumma_action_promote_officer = {
+	type = action
+	icon = generic_reactive_advice
+	priority = 450
+	combine_into_one = yes
+
+	check_create_action = {
+		if = {
+			limit = {
+				has_title = title:h_dar_al_islam
+				title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+			}
+			every_vassal = {
+				limit = {
+					any_held_title = { has_variable = oumma_caliphal_territory }
+					save_temporary_scope_as = oumma_alert_officer
+					root = {
+						is_character_interaction_valid = {
+							recipient = scope:oumma_alert_officer
+							interaction = oumma_caliphal_promote_officer_interaction
+						}
+					}
+				}
+				try_create_important_action = {
+					important_action_type = oumma_action_promote_officer
+					actor = root
+					recipient = this
+				}
+			}
+		}
+	}
+
+	effect = {
+		open_interaction_window = {
+			interaction = oumma_caliphal_promote_officer_interaction
+			actor = scope:actor
+			recipient = scope:recipient
+		}
+	}
+}
+
+oumma_action_dismiss_officer = {
+	type = action
+	icon = generic_reactive_advice
+	priority = 440
+	combine_into_one = yes
+
+	check_create_action = {
+		if = {
+			limit = {
+				has_title = title:h_dar_al_islam
+				title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+			}
+			every_vassal = {
+				limit = {
+					any_held_title = { has_variable = oumma_caliphal_territory }
+					oumma_caliphal_blamed_twice_trigger = yes
+				}
+				try_create_important_action = {
+					important_action_type = oumma_action_dismiss_officer
+					actor = root
+					recipient = this
+				}
+			}
+		}
+	}
+
+	effect = {
+		open_interaction_window = {
+			interaction = oumma_caliphal_dismiss_officer_interaction
+			actor = scope:actor
+			recipient = scope:recipient
+		}
+	}
+}
+
+oumma_action_mission = {
+	type = action
+	icon = generic_reactive_advice
+	priority = 600
+
+	check_create_action = {
+		if = {
+			limit = {
+				has_variable = oumma_mission_type
+				has_variable = oumma_mission_county
+			}
+			var:oumma_mission_county = {
+				try_create_important_action = {
+					important_action_type = oumma_action_mission
+					actor = root
+					landed_title = this
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:landed_title.title_province = {
+			open_view_data = { view = holding_view }
+		}
+	}
+}
+
+oumma_action_policy = {
+	type = action
+	icon = generic_reactive_advice
+	priority = 100
+
+	check_create_action = {
+		if = {
+			limit = {
+				oumma_siyasa_ruler_trigger = yes
+				is_at_war = no
+				NOT = { has_variable = oumma_siyasa_cooldown }
+				prestige >= 1000
+			}
+			try_create_important_action = {
+				important_action_type = oumma_action_policy
+				actor = root
+			}
+		}
+	}
+
+	effect = {
+		root = {
+			open_view_data = {
+				view = my_realm
+				data = flag:bookmark_laws
+			}
+		}
+	}
+}
+
+oumma_action_demand_emirate = {
+	type = alert
+	icon = action_take_decision
+	priority = 800
+
+	check_create_action = {
+		if = {
+			limit = {
+				is_landed = yes
+				is_independent_ruler = no
+				liege ?= { oumma_is_caliph_trigger = yes }
+				is_character_interaction_valid = {
+					recipient = liege
+					interaction = oumma_demand_great_emirate_interaction
+				}
+			}
+			try_create_important_action = {
+				important_action_type = oumma_action_demand_emirate
+				actor = root
+				recipient = liege
+			}
+		}
+	}
+
+	effect = {
+		open_interaction_window = {
+			interaction = oumma_demand_great_emirate_interaction
+			actor = scope:actor
+			recipient = scope:recipient
+		}
+	}
+}
+
+oumma_action_emir_threat = {
+	type = alert
+	icon = action_dangerous_faction_targeting_me
+	priority = 850
+	is_dangerous = yes
+
+	check_create_action = {
+		if = {
+			limit = {
+				oumma_is_caliph_trigger = yes
+				is_independent_ruler = yes
+			}
+			every_vassal = {
+				limit = {
+					highest_held_title_tier >= tier_duchy
+					is_character_interaction_valid = {
+						recipient = root
+						interaction = oumma_demand_great_emirate_interaction
+					}
+				}
+				try_create_important_action = {
+					important_action_type = oumma_action_emir_threat
+					actor = root
+					recipient = this
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:recipient = {
+			open_view_data = { view = character }
+		}
+	}
+}
+

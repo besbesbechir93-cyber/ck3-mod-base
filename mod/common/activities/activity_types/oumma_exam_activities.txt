@@ -1,0 +1,973 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
+activity_oumma_majlis = {
+	notify_player_can_join_activity = yes
+
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_playable_character = yes
+		oumma_is_muslim_trigger = yes
+		trigger_if = {
+			limit = { oumma_exam_ai_grand_host_trigger = no }
+			ai_activity_war_check = yes
+		}
+	}
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_oumma_majlis }
+		# D'après activity_imperial_examination : un souverain IA qui tient le grand examen le tient même en guerre.
+		trigger_if = {
+			limit = { oumma_exam_ai_grand_host_trigger = yes }
+			is_available_quick = {
+				adult = yes
+				alive = yes
+				travel = no
+				imprisoned = no
+				incapable = no
+			}
+			is_in_activity = no
+		}
+		trigger_else = { is_available_adult = yes }
+	}
+	is_valid = {
+		scope:host = {
+			is_playable_character = yes
+			is_physically_able_adult = yes
+		}
+		trigger_if = {
+			limit = { is_current_phase_active = yes }
+			has_attending_activity_guests = yes
+		}
+	}
+	on_invalidated = {
+		scope:activity = { oumma_exam_clean_activity_effect = yes }
+		invalidation_incapable_effect = yes
+		invalidation_unlanded_effect = yes
+		invalidation_imprisoned_effect = yes
+		invalidation_nobody_present_effect = yes
+		invalidation_host_isolated_effect = yes
+	}
+	on_host_death = {
+		scope:activity = { oumma_exam_clean_activity_effect = yes }
+		invalidation_host_death_effect = yes
+	}
+
+	wait_time_before_start = { months = 3 }
+	max_guest_arrival_delay_time = { months = 1 }
+	is_single_location = yes
+
+	options = {
+		oumma_majlis_scale = {
+			oumma_majlis_modest = {
+				default = yes
+				blocked_phases = { oumma_majlis_phase_final }
+				ai_will_do = { value = 50 }
+			}
+			oumma_majlis_grand = {
+				is_shown = {
+					OR = {
+						oumma_is_caliph_trigger = yes
+						highest_held_title_tier >= tier_kingdom
+					}
+				}
+				is_valid = {
+					custom_tooltip = {
+						text = oumma_majlis_grand_needs_madrasa_tt
+						OR = {
+							oumma_is_caliph_trigger = yes
+							highest_held_title_tier >= tier_empire
+							any_directly_owned_province = { has_building_or_higher = pb_oumma_madrasa_03 }
+						}
+					}
+				}
+				cost = {
+					gold = {
+						if = {
+							limit = { oumma_exam_ai_grand_host_trigger = no }
+							add = { value = 100 desc = oumma_majlis_grand }
+						}
+					}
+				}
+				ai_will_do = {
+					value = 1000
+					if = {
+						limit = {
+							oumma_exam_ai_grand_host_trigger = no
+							NOT = { can_make_expensive_purchase_trigger = { PRICE = 150 } }
+						}
+						add = -1000
+					}
+				}
+			}
+		}
+		oumma_exam_severity = {
+			oumma_exam_lenient = {
+				ai_will_do = {
+					value = 60
+					if = { limit = { has_trait = lazy } add = 60 }
+					if = { limit = { has_trait = compassionate } add = 30 }
+				}
+			}
+			oumma_exam_usual = {
+				default = yes
+				ai_will_do = { value = 100 }
+			}
+			oumma_exam_severe = {
+				ai_will_do = {
+					value = 60
+					if = { limit = { has_trait = ambitious } add = 30 }
+					if = { limit = { has_trait = diligent } add = 30 }
+					if = { limit = { has_legitimacy = yes legitimacy_level < 3 } add = 40 }
+				}
+			}
+		}
+	}
+
+	phases = {
+		# Réunion : maîtres, candidats et familles arrivent et se jaugent
+		oumma_majlis_phase_assembly = {
+			order = 1
+			is_predefined = yes
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+					oumma_exam_gather_effect = yes
+					trigger_event = { on_action = oumma_exam_opening }
+					if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.11.0|event=majlis_start" debug_log_scopes = yes }
+					oumma_exam_log_scale_effect = yes
+					if = {
+						limit = { oumma_exam_ai_grand_host_trigger = yes }
+						set_variable = { name = oumma_exam_grand_wait value = yes years = 4 }
+					}
+				}
+			}
+			on_phase_active_activity = {
+				progress_activity_phase_after = { days = imperial_examination_assembly_days }
+			}
+			on_weekly_pulse = {
+				trigger_event = { on_action = oumma_exam_assembly_pulse }
+			}
+		}
+
+		# Préparation : révisions, intrigues, tentations
+		oumma_majlis_phase_preparation = {
+			order = 2
+			is_predefined = yes
+			on_enter_phase = {
+				scope:activity = { progress_activity_phase_after = { days = 1 } }
+			}
+			on_phase_active = {
+				scope:activity = { progress_activity_phase_after = { days = imperial_examination_prep_days } }
+			}
+			on_weekly_pulse = {
+				trigger_event = { on_action = oumma_exam_preparation_pulse }
+			}
+		}
+
+		# Les trois épreuves
+		oumma_majlis_phase = {
+			order = 3
+			is_predefined = yes
+			on_enter_phase = {
+				scope:activity = { progress_activity_phase_after = { days = 1 } }
+			}
+			on_phase_active = {
+				scope:activity = { progress_activity_phase_after = { weeks = 5 } }
+			}
+			on_weekly_pulse = {
+				if = {
+					limit = { is_in_guest_subset = { name = entrants } }
+					trigger_event = { on_action = oumma_exam_trial_candidate_pulse }
+				}
+				else = { trigger_event = { on_action = oumma_exam_trial_other_pulse } }
+			}
+			on_end = {
+				if = {
+					limit = {
+						this = scope:host
+						scope:activity = { oumma_exam_is_grand_trigger = no }
+					}
+					oumma_exam_conclude_effect = yes
+				}
+			}
+		}
+
+		# Grand examen seulement : la dispute finale des meilleurs, comme l'examen du palais
+		oumma_majlis_phase_final = {
+			order = 4
+			is_predefined = yes
+			on_enter_phase = {
+				scope:activity = { progress_activity_phase_after = { days = 1 } }
+				if = {
+					limit = { this = scope:host }
+					oumma_exam_pick_finalists_effect = yes
+				}
+			}
+			on_phase_active = {
+				scope:activity = { progress_activity_phase_after = { weeks = 3 } }
+				if = {
+					limit = { this = scope:host }
+					trigger_event = oumma_exam.0200
+				}
+				else_if = {
+					limit = {
+						is_in_guest_subset = { name = entrants }
+						has_variable = oumma_exam_finalist
+					}
+					trigger_event = { id = oumma_exam.0201 days = { 7 10 } }
+				}
+				else_if = {
+					limit = { is_in_guest_subset = { name = entrants } }
+					trigger_event = oumma_exam.0202
+				}
+			}
+			on_end = {
+				if = {
+					limit = { this = scope:host }
+					oumma_exam_conclude_effect = yes
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 20
+		if = { limit = { any_courtier = { oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
+		if = { limit = { any_vassal = { oumma_caliphal_in_service_trigger = yes oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
+		if = { limit = { has_legitimacy = yes legitimacy_level < 3 } add = 20 }
+		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 50 } } } add = -50 }
+		# E-137 : comme l'empereur du jeu de base, 100 sans les malus généraux (peste, voyages), et un grand
+		# examen tous les quatre ans au plus, qu'il soit demandé par oumma_exam_grand_host_yearly ou non.
+		if = {
+			limit = { oumma_exam_ai_grand_host_trigger = yes }
+			value = 100
+			if = { limit = { has_variable = oumma_exam_grand_wait } add = -100 }
+		}
+		else = { add = activity_general_ai_will_do_value }
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 96
+		kingdom = 72
+		empire = 60
+		hegemony = 60
+	}
+
+	ai_will_select_province = {
+		value = 10
+		if = {
+			limit = { province_has_district = oumma_madrasa_district }
+			add = { value = 40 desc = activity_oumma_majlis_province_district_desc }
+		}
+	}
+	is_location_valid = {
+		custom_tooltip = {
+			text = oumma_v08_location_capital_or_district_tt
+			OR = {
+				this = scope:host.capital_province
+				oumma_v08_host_district_province_trigger = { DISTRICT = oumma_madrasa_district }
+			}
+		}
+	}
+	province_description = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { province_has_district = oumma_madrasa_district }
+				desc = activity_oumma_majlis_province_district_desc
+			}
+			triggered_desc = {
+				trigger = { this = scope:host.capital_province }
+				desc = activity_oumma_majlis_province_capital_desc
+			}
+		}
+	}
+	province_filter = domain
+	ai_province_filter = capital
+	max_province_icons = 5
+	cost = {
+		gold = {
+			if = {
+				limit = { oumma_exam_ai_grand_host_trigger = no }
+				add = {
+					value = 50
+					desc = hunt_base_cost
+				}
+			}
+		}
+	}
+	ui_predicted_cost = {
+		gold = {
+			if = {
+				limit = { oumma_exam_ai_grand_host_trigger = no }
+				add = 50
+			}
+		}
+	}
+	cooldown = { years = 3 }
+
+	pulse_actions = {
+		entries = { oumma_apa_recitation oumma_apa_dispute oumma_apa_night_lamp oumma_apa_master_smiles oumma_apa_nerves }
+		chance_of_no_event = 20
+	}
+
+	open_invite = yes
+	max_guests = {
+		value = 40
+		if = {
+			limit = { scope:oumma_majlis_scale ?= flag:oumma_majlis_grand }
+			add = 40
+		}
+	}
+	guest_invite_rules = {
+		defaults = {
+			1 = activity_invite_rule_oumma_students
+			2 = activity_invite_rule_oumma_scholars
+			3 = activity_invite_rule_oumma_foreign_masters
+			4 = activity_invite_rule_close_family
+		}
+		rules = {
+			5 = activity_invite_rule_oumma_muslim_vassals
+			6 = activity_invite_rule_friends
+		}
+	}
+	can_be_activity_guest = {
+		oumma_is_muslim_trigger = yes
+		age >= 14
+		is_available = yes
+		in_diplomatic_range = scope:host
+	}
+	guest_subsets = {
+		entrants
+		imperial_examiners
+		oumma_scoreboard
+		failees
+		guests
+	}
+
+	host_intents = {
+		intents = { oumma_examiner_intent oumma_exam_recruit_intent reduce_stress_intent }
+		default = oumma_examiner_intent
+	}
+	guest_intents = {
+		intents = { oumma_exam_candidate_intent oumma_exam_support_intent oumma_exam_audience_intent }
+		default = oumma_exam_audience_intent
+	}
+	guest_join_chance = {
+		base = 15
+		base_activity_modifier = yes
+		activity_guest_shared_ai_accept_modifier = yes
+		modifier = { add = 40 is_courtier_of = scope:host }
+	}
+
+	conclusion_description = {
+		desc = activity_oumma_majlis_conclusion.intro
+		desc = oumma_exam_conclusion.numbers
+		desc = {
+			first_valid = {
+				triggered_desc = {
+					trigger = { scope:activity = { exists = var:first_place_entrant } }
+					desc = oumma_exam_conclusion.first
+				}
+				desc = oumma_exam_conclusion.nobody
+			}
+		}
+	}
+
+	on_complete = {
+		if = {
+			limit = { this = scope:host }
+			if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.11.0|event=majlis_done" debug_log_scopes = yes }
+		}
+	}
+
+	activity_window_widgets = {
+		oumma_examination_scoreboard_widget = "window_activity_contestants_right_bar_container"
+		oumma_examination_progress_widget = "activity_plugin_widgets_summary"
+	}
+
+	map_entity = {
+		trigger = {
+			activity_location.culture = {
+				has_graphical_india_culture_group_trigger = yes
+			}
+		}
+		reference = "building_indian_feast_01_entity"
+	}
+	map_entity = "building_mena_feast_01_entity"
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_adult_education.dds"
+	background = {
+		texture = "gfx/interface/illustrations/event_scenes/bp2_university_mena.dds"
+		environment = "environment_bp2_university_mena"
+		ambience = "event:/SFX/Events/Backgrounds/meetingchamber_western"
+	}
+	window_characters = {
+		player_entrant = {
+			camera = camera_event_left
+			effect = {
+				scope:player ?= {
+					if = {
+						limit = {
+							this != scope:activity.activity_host
+							location = scope:activity.activity_location
+							is_in_guest_subset = { name = entrants }
+						}
+						add_to_list = characters
+					}
+				}
+			}
+			scripted_animation = { animation = page_flipping }
+		}
+		host = {
+			camera = camera_event_left
+			effect = {
+				if = {
+					limit = { scope:host.location = scope:activity.activity_location }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = { animation = personality_content }
+		}
+		travel_host = {
+			camera = camera_activity_horse
+			effect = {
+				if = {
+					limit = { NOT = { scope:host.location = scope:activity.activity_location } }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = horse_camel_activity_travel_animation
+		}
+		entrant = {
+			camera = camera_event_left_forward
+			effect = {
+				every_attending_character = {
+					limit = {
+						is_in_guest_subset = { name = entrants }
+						location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+			scripted_animation = {
+				# Une liste n'est lue que dans triggered_animation (local_examination.txt)
+				triggered_animation = {
+					trigger = { always = yes }
+					animation = { holding_scrolls reading throne_room_writer }
+				}
+				animation = pondering
+			}
+		}
+		guest = {
+			camera = camera_event_left_forward
+			effect = {
+				every_attending_character = {
+					limit = {
+						is_in_guest_subset = { name = guests }
+						location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+			scripted_animation = { animation = pondering }
+		}
+		examiner = {
+			camera = camera_event_very_right_activity
+			effect = {
+				every_attending_character = {
+					limit = {
+						is_in_guest_subset = { name = imperial_examiners }
+						location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+			scripted_animation = { animation = happy_teacher }
+		}
+	}
+}
+
+activity_oumma_furusiyya = {
+	notify_player_can_join_activity = yes
+
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_playable_character = yes
+		oumma_is_muslim_trigger = yes
+		trigger_if = {
+			limit = { oumma_exam_ai_grand_host_trigger = no }
+			ai_activity_war_check = yes
+		}
+	}
+	can_start_showing_failures_only = {
+		NOT = { is_activity_type_on_cooldown = activity_oumma_furusiyya }
+		# D'après activity_imperial_examination : un souverain IA qui tient le grand examen le tient même en guerre.
+		trigger_if = {
+			limit = { oumma_exam_ai_grand_host_trigger = yes }
+			is_available_quick = {
+				adult = yes
+				alive = yes
+				travel = no
+				imprisoned = no
+				incapable = no
+			}
+			is_in_activity = no
+		}
+		trigger_else = { is_available_adult = yes }
+	}
+	is_valid = {
+		scope:host = {
+			is_playable_character = yes
+			is_physically_able_adult = yes
+		}
+		trigger_if = {
+			limit = { is_current_phase_active = yes }
+			has_attending_activity_guests = yes
+		}
+	}
+	on_invalidated = {
+		scope:activity = { oumma_exam_clean_activity_effect = yes }
+		invalidation_incapable_effect = yes
+		invalidation_unlanded_effect = yes
+		invalidation_imprisoned_effect = yes
+		invalidation_nobody_present_effect = yes
+		invalidation_host_isolated_effect = yes
+	}
+	on_host_death = {
+		scope:activity = { oumma_exam_clean_activity_effect = yes }
+		invalidation_host_death_effect = yes
+	}
+
+	wait_time_before_start = { months = 3 }
+	max_guest_arrival_delay_time = { months = 1 }
+	is_single_location = yes
+
+	options = {
+		oumma_furusiyya_scale = {
+			oumma_furusiyya_modest = {
+				default = yes
+				blocked_phases = { oumma_furusiyya_phase_final }
+				ai_will_do = { value = 50 }
+			}
+			oumma_furusiyya_grand = {
+				is_shown = {
+					OR = {
+						oumma_is_caliph_trigger = yes
+						highest_held_title_tier >= tier_kingdom
+					}
+				}
+				is_valid = {
+					custom_tooltip = {
+						text = oumma_furusiyya_grand_needs_ribat_tt
+						OR = {
+							oumma_is_caliph_trigger = yes
+							highest_held_title_tier >= tier_empire
+							any_directly_owned_province = { province_has_district = oumma_ribat_district }
+						}
+					}
+				}
+				cost = {
+					gold = {
+						if = {
+							limit = { oumma_exam_ai_grand_host_trigger = no }
+							add = { value = 100 desc = oumma_furusiyya_grand }
+						}
+					}
+				}
+				ai_will_do = {
+					value = 1000
+					if = {
+						limit = {
+							oumma_exam_ai_grand_host_trigger = no
+							NOT = { can_make_expensive_purchase_trigger = { PRICE = 150 } }
+						}
+						add = -1000
+					}
+				}
+			}
+		}
+		oumma_exam_severity = {
+			oumma_exam_lenient = {
+				ai_will_do = {
+					value = 60
+					if = { limit = { has_trait = lazy } add = 60 }
+					if = { limit = { has_trait = compassionate } add = 30 }
+				}
+			}
+			oumma_exam_usual = {
+				default = yes
+				ai_will_do = { value = 100 }
+			}
+			oumma_exam_severe = {
+				ai_will_do = {
+					value = 60
+					if = { limit = { has_trait = ambitious } add = 30 }
+					if = { limit = { has_trait = diligent } add = 30 }
+					if = { limit = { has_legitimacy = yes legitimacy_level < 3 } add = 40 }
+				}
+			}
+		}
+	}
+
+	phases = {
+		# Réunion : maîtres, candidats et familles arrivent et se jaugent
+		oumma_furusiyya_phase_assembly = {
+			order = 1
+			is_predefined = yes
+			on_phase_active = {
+				if = {
+					limit = { this = scope:host }
+					oumma_exam_gather_effect = yes
+					trigger_event = { on_action = oumma_exam_opening }
+					if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.11.0|event=furusiyya_start" debug_log_scopes = yes }
+					oumma_exam_log_scale_effect = yes
+					if = {
+						limit = { oumma_exam_ai_grand_host_trigger = yes }
+						set_variable = { name = oumma_exam_grand_wait value = yes years = 4 }
+					}
+				}
+			}
+			on_phase_active_activity = {
+				progress_activity_phase_after = { days = imperial_examination_assembly_days }
+			}
+			on_weekly_pulse = {
+				trigger_event = { on_action = oumma_exam_assembly_pulse }
+			}
+		}
+
+		# Préparation : révisions, intrigues, tentations
+		oumma_furusiyya_phase_preparation = {
+			order = 2
+			is_predefined = yes
+			on_enter_phase = {
+				scope:activity = { progress_activity_phase_after = { days = 1 } }
+			}
+			on_phase_active = {
+				scope:activity = { progress_activity_phase_after = { days = imperial_examination_prep_days } }
+			}
+			on_weekly_pulse = {
+				trigger_event = { on_action = oumma_exam_preparation_pulse }
+			}
+		}
+
+		# Les trois épreuves
+		oumma_furusiyya_phase = {
+			order = 3
+			is_predefined = yes
+			on_enter_phase = {
+				scope:activity = { progress_activity_phase_after = { days = 1 } }
+			}
+			on_phase_active = {
+				scope:activity = { progress_activity_phase_after = { weeks = 5 } }
+			}
+			on_weekly_pulse = {
+				if = {
+					limit = { is_in_guest_subset = { name = entrants } }
+					trigger_event = { on_action = oumma_exam_trial_candidate_pulse }
+				}
+				else = { trigger_event = { on_action = oumma_exam_trial_other_pulse } }
+			}
+			on_end = {
+				if = {
+					limit = {
+						this = scope:host
+						scope:activity = { oumma_exam_is_grand_trigger = no }
+					}
+					oumma_exam_conclude_effect = yes
+				}
+			}
+		}
+
+		# Grand examen seulement : la dispute finale des meilleurs, comme l'examen du palais
+		oumma_furusiyya_phase_final = {
+			order = 4
+			is_predefined = yes
+			on_enter_phase = {
+				scope:activity = { progress_activity_phase_after = { days = 1 } }
+				if = {
+					limit = { this = scope:host }
+					oumma_exam_pick_finalists_effect = yes
+				}
+			}
+			on_phase_active = {
+				scope:activity = { progress_activity_phase_after = { weeks = 3 } }
+				if = {
+					limit = { this = scope:host }
+					trigger_event = oumma_exam.0200
+				}
+				else_if = {
+					limit = {
+						is_in_guest_subset = { name = entrants }
+						has_variable = oumma_exam_finalist
+					}
+					trigger_event = { id = oumma_exam.0201 days = { 7 10 } }
+				}
+				else_if = {
+					limit = { is_in_guest_subset = { name = entrants } }
+					trigger_event = oumma_exam.0202
+				}
+			}
+			on_end = {
+				if = {
+					limit = { this = scope:host }
+					oumma_exam_conclude_effect = yes
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 20
+		if = { limit = { any_courtier = { oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
+		if = { limit = { any_vassal = { oumma_caliphal_in_service_trigger = yes oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
+		if = { limit = { has_legitimacy = yes legitimacy_level < 3 } add = 20 }
+		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 50 } } } add = -50 }
+		# E-137 : comme l'empereur du jeu de base, 100 sans les malus généraux (peste, voyages), et un grand
+		# examen tous les quatre ans au plus, qu'il soit demandé par oumma_exam_grand_host_yearly ou non.
+		if = {
+			limit = { oumma_exam_ai_grand_host_trigger = yes }
+			value = 100
+			if = { limit = { has_variable = oumma_exam_grand_wait } add = -100 }
+		}
+		else = { add = activity_general_ai_will_do_value }
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 120
+		duchy = 96
+		kingdom = 72
+		empire = 60
+		hegemony = 60
+	}
+
+	ai_will_select_province = {
+		value = 10
+		if = {
+			limit = { province_has_district = oumma_ribat_district }
+			add = { value = 40 desc = activity_oumma_furusiyya_province_district_desc }
+		}
+	}
+	is_location_valid = {
+		custom_tooltip = {
+			text = oumma_v08_location_capital_or_district_tt
+			OR = {
+				this = scope:host.capital_province
+				oumma_v08_host_district_province_trigger = { DISTRICT = oumma_ribat_district }
+			}
+		}
+	}
+	province_description = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { province_has_district = oumma_ribat_district }
+				desc = activity_oumma_furusiyya_province_district_desc
+			}
+			triggered_desc = {
+				trigger = { this = scope:host.capital_province }
+				desc = activity_oumma_furusiyya_province_capital_desc
+			}
+		}
+	}
+	province_filter = domain
+	ai_province_filter = capital
+	max_province_icons = 5
+	cost = {
+		gold = {
+			if = {
+				limit = { oumma_exam_ai_grand_host_trigger = no }
+				add = {
+					value = 50
+					desc = hunt_base_cost
+				}
+			}
+		}
+	}
+	ui_predicted_cost = {
+		gold = {
+			if = {
+				limit = { oumma_exam_ai_grand_host_trigger = no }
+				add = 50
+			}
+		}
+	}
+	cooldown = { years = 3 }
+
+	pulse_actions = {
+		entries = { oumma_apa_horse_bolts oumma_apa_archery oumma_apa_night_lamp oumma_apa_master_smiles oumma_apa_nerves }
+		chance_of_no_event = 20
+	}
+
+	open_invite = yes
+	max_guests = {
+		value = 40
+		if = {
+			limit = { scope:oumma_furusiyya_scale ?= flag:oumma_furusiyya_grand }
+			add = 40
+		}
+	}
+	guest_invite_rules = {
+		defaults = {
+			1 = activity_invite_rule_oumma_students
+			2 = activity_invite_rule_knights
+			3 = activity_invite_rule_oumma_foreign_masters
+			4 = activity_invite_rule_close_family
+		}
+		rules = {
+			5 = activity_invite_rule_oumma_muslim_vassals
+			6 = activity_invite_rule_friends
+		}
+	}
+	can_be_activity_guest = {
+		oumma_is_muslim_trigger = yes
+		age >= 14
+		is_available = yes
+		in_diplomatic_range = scope:host
+	}
+	guest_subsets = {
+		entrants
+		imperial_examiners
+		oumma_scoreboard
+		failees
+		guests
+	}
+
+	host_intents = {
+		intents = { oumma_examiner_intent oumma_exam_recruit_intent reduce_stress_intent }
+		default = oumma_examiner_intent
+	}
+	guest_intents = {
+		intents = { oumma_exam_candidate_intent oumma_exam_support_intent oumma_exam_audience_intent }
+		default = oumma_exam_audience_intent
+	}
+	guest_join_chance = {
+		base = 15
+		base_activity_modifier = yes
+		activity_guest_shared_ai_accept_modifier = yes
+		modifier = { add = 40 is_courtier_of = scope:host }
+	}
+
+	conclusion_description = {
+		desc = activity_oumma_furusiyya_conclusion.intro
+		desc = oumma_exam_conclusion.numbers
+		desc = {
+			first_valid = {
+				triggered_desc = {
+					trigger = { scope:activity = { exists = var:first_place_entrant } }
+					desc = oumma_exam_conclusion.first
+				}
+				desc = oumma_exam_conclusion.nobody
+			}
+		}
+	}
+
+	on_complete = {
+		if = {
+			limit = { this = scope:host }
+			if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.11.0|event=furusiyya_done" debug_log_scopes = yes }
+		}
+	}
+
+	activity_window_widgets = {
+		oumma_examination_scoreboard_widget = "window_activity_contestants_right_bar_container"
+		oumma_examination_progress_widget = "activity_plugin_widgets_summary"
+	}
+
+	map_entity = {
+		trigger = {
+			activity_location.culture = {
+				has_graphical_india_culture_group_trigger = yes
+			}
+		}
+		reference = "building_indian_feast_01_entity"
+	}
+	map_entity = "building_mena_feast_01_entity"
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/activity_tournament.dds"
+	background = {
+		texture = "gfx/interface/illustrations/event_scenes/ep2_tournament_mena.dds"
+		environment = "environment_event_bp1_desert"
+		ambience = "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_feast_mena"
+	}
+	window_characters = {
+		player_entrant = {
+			camera = camera_event_left
+			effect = {
+				scope:player ?= {
+					if = {
+						limit = {
+							this != scope:activity.activity_host
+							location = scope:activity.activity_location
+							is_in_guest_subset = { name = entrants }
+						}
+						add_to_list = characters
+					}
+				}
+			}
+			scripted_animation = { animation = inspect_weapon }
+		}
+		host = {
+			camera = camera_event_left
+			effect = {
+				if = {
+					limit = { scope:host.location = scope:activity.activity_location }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = { animation = personality_content }
+		}
+		travel_host = {
+			camera = camera_activity_horse
+			effect = {
+				if = {
+					limit = { NOT = { scope:host.location = scope:activity.activity_location } }
+					scope:host = { add_to_list = characters }
+				}
+			}
+			scripted_animation = horse_camel_activity_travel_animation
+		}
+		entrant = {
+			camera = camera_event_left_forward
+			effect = {
+				every_attending_character = {
+					limit = {
+						is_in_guest_subset = { name = entrants }
+						location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+			scripted_animation = {
+				# Une liste n'est lue que dans triggered_animation (local_examination.txt)
+				triggered_animation = {
+					trigger = { always = yes }
+					animation = { marshal bow_idle inspect_weapon }
+				}
+				animation = pondering
+			}
+		}
+		guest = {
+			camera = camera_event_left_forward
+			effect = {
+				every_attending_character = {
+					limit = {
+						is_in_guest_subset = { name = guests }
+						location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+			scripted_animation = { animation = pondering }
+		}
+		examiner = {
+			camera = camera_event_very_right_activity
+			effect = {
+				every_attending_character = {
+					limit = {
+						is_in_guest_subset = { name = imperial_examiners }
+						location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+			scripted_animation = { animation = happy_teacher }
+		}
+	}
+}
+

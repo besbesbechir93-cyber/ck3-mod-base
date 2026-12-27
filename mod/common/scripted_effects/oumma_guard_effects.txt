@@ -1,0 +1,447 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_guard_story.py : ne pas modifier à la main.
+
+# scope = calife. Ouvre le récit.
+oumma_guard_start_effect = {
+	save_scope_as = host
+	create_story = {
+		type = oumma_story_guard
+		save_scope_as = story
+	}
+	if = {
+		limit = { faith.religious_head_title.holder ?= scope:host }
+		scope:story = { set_variable = { name = seat value = scope:host.faith.religious_head_title } }
+	}
+	else = {
+		scope:story = { set_variable = { name = seat value = scope:host.primary_title } }
+	}
+	# 867 : Salih ibn Wasif tient la garde de Samarra, Musa ibn Bugha l'armée du Jibal.
+	if = {
+		limit = {
+			has_title = title:d_sunni
+			current_date < 870.1.1
+			character:turkish000008 ?= { is_alive = yes is_ruler = no is_imprisoned = no }
+		}
+		character:turkish000008 = {
+			if = {
+				limit = { NOT = { employer ?= scope:host } }
+				set_employer = scope:host
+			}
+		}
+		scope:story = {
+			set_variable = { name = chief value = character:turkish000008 }
+			set_variable = { name = samarra value = yes }
+		}
+	}
+	if = {
+		limit = {
+			scope:story = { has_variable = samarra }
+			character:163132 ?= { is_alive = yes is_imprisoned = no }
+		}
+		scope:story = { set_variable = { name = rival value = character:163132 } }
+	}
+	scope:story = {
+		if = {
+			limit = { NOT = { exists = var:chief } }
+			oumma_guard_new_commander_effect = { ROLE = chief }
+		}
+		if = {
+			limit = { NOT = { exists = var:rival } }
+			oumma_guard_new_commander_effect = { ROLE = rival }
+		}
+		oumma_guard_figures_effect = yes
+	}
+	set_global_variable = { name = oumma_guard_recent value = yes years = 40 }
+	trigger_event = { id = oumma_guard.0001 days = 5 }
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.13.0|event=guard_story_start|who=[THIS.Char.GetLogName]"
+		oumma_log_date_effect = yes
+	}
+}
+
+# scope = récit. Un officier turc de la garde prend la place laissée vide.
+oumma_guard_new_commander_effect = {
+	story_owner = { save_scope_as = host }
+	create_character = {
+		template = new_commander_character
+		employer = scope:host
+		gender_female_chance = 0
+		faith = scope:host.faith
+		culture = culture:turkish
+		save_scope_as = new_commander
+	}
+	scope:new_commander = {
+		add_trait = oumma_mamluk_origin
+		add_martial_skill = 4
+	}
+	set_variable = { name = $ROLE$ value = scope:new_commander }
+}
+
+# scope = récit. Les visages montrés dans la fenêtre du récit.
+oumma_guard_figures_effect = {
+	clear_variable_list = figures
+	if = {
+		limit = { var:rival ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:rival }
+	}
+	if = {
+		limit = { var:prince ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:prince }
+	}
+	if = {
+		limit = { var:boy ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:boy }
+	}
+}
+
+# scope = récit. Un parent sans terre, le meilleur soldat, qui n'est pas l'héritier.
+oumma_guard_find_prince_effect = {
+	story_owner = { save_scope_as = host }
+	scope:host = {
+		ordered_close_family_member = {
+			limit = {
+				is_adult = yes
+				is_male = yes
+				is_ruler = no
+				is_imprisoned = no
+				NOT = { has_trait = incapable }
+				house ?= scope:host.house
+				NOT = { this = scope:host.primary_heir }
+			}
+			order_by = martial
+			check_range_bounds = no
+			save_scope_as = found_prince
+		}
+	}
+	if = {
+		limit = { exists = scope:found_prince }
+		set_variable = { name = prince value = scope:found_prince }
+		oumma_guard_figures_effect = yes
+	}
+}
+
+# scope = récit. Le siège a changé de main : par la mort, ou par la garde.
+oumma_guard_transfer_effect = {
+	save_scope_as = story
+	if = {
+		limit = {
+			var:seat.holder ?= {
+				is_alive = yes
+				oumma_guard_host_trigger = yes
+				oumma_guard_in_story_trigger = no
+			}
+		}
+		var:seat.holder = { save_scope_as = new_host }
+		make_story_owner = scope:new_host
+		var:chief ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					is_ruler = no
+					is_imprisoned = no
+					NOT = { employer ?= scope:new_host }
+				}
+				set_employer = scope:new_host
+			}
+		}
+		if = {
+			limit = { var:prince ?= scope:new_host }
+			remove_variable = prince
+		}
+		var:boy ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					is_ruler = no
+					is_imprisoned = no
+					NOT = { employer ?= scope:new_host }
+				}
+				set_employer = scope:new_host
+			}
+		}
+		# Le complot meurt avec celui qui le menait.
+		remove_variable = plot_open
+		set_variable = { name = plot value = 0 }
+		oumma_guard_figures_effect = yes
+		if = {
+			limit = { has_variable = just_deposed }
+			remove_variable = just_deposed
+			if = {
+				limit = { var:phase = 5 }
+				scope:new_host = {
+					add_character_modifier = { modifier = oumma_guard_cage_modifier }
+					trigger_event = { id = oumma_guard.0902 days = 3 }
+				}
+			}
+			else = { scope:new_host = { trigger_event = { id = oumma_guard.0510 days = 3 } } }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = revolt } }
+			if = {
+				limit = { var:phase = 5 }
+				scope:new_host = { add_character_modifier = { modifier = oumma_guard_cage_modifier } }
+			}
+			else = { scope:new_host = { trigger_event = { id = oumma_guard.0520 days = 10 } } }
+		}
+	}
+	else = { end_story = yes }
+}
+
+# scope = récit, chaque mois.
+oumma_guard_upkeep_effect = {
+	save_scope_as = story
+	if = {
+		limit = {
+			NOT = { exists = var:seat }
+		}
+		end_story = yes
+	}
+	# Pendant qu'un joueur déposé choisit la suite de sa vie, le titre peut rester en place quelques jours.
+	else_if = {
+		limit = {
+			NOT = { var:seat.holder ?= story_owner }
+		}
+		oumma_guard_transfer_effect = yes
+	}
+	else_if = {
+		limit = { story_owner = { oumma_guard_host_trigger = no } }
+		end_story = yes
+	}
+	else = {
+		if = {
+			limit = {
+				NOT = { has_variable = revolt }
+				NOT = { var:chief ?= { is_alive = yes is_imprisoned = no is_ruler = no } }
+			}
+			# Sans chef, la cage s'ouvre d'elle-même ; ailleurs, un autre officier s'avance.
+			if = {
+				limit = { var:phase = 5 }
+				story_owner = { trigger_event = oumma_guard.0903 }
+			}
+			else = {
+				if = {
+					limit = {
+						var:rival ?= {
+							is_alive = yes
+							is_ruler = no
+							is_imprisoned = no
+							employer ?= scope:story.story_owner
+						}
+					}
+					set_variable = { name = chief value = var:rival }
+					oumma_guard_new_commander_effect = { ROLE = rival }
+				}
+				else = { oumma_guard_new_commander_effect = { ROLE = chief } }
+				oumma_guard_figures_effect = yes
+			}
+		}
+		if = {
+			limit = {
+				var:phase < 5
+				NOT = { has_variable = revolt }
+			}
+			change_variable = { name = wrath add = 0.5 }
+			if = {
+				limit = { story_owner = { OR = { is_at_war = yes gold < 0 } } }
+				change_variable = { name = wrath add = 0.5 }
+			}
+			clamp_variable = { name = wrath min = 0 max = 100 }
+		}
+		# Un secret que l'on garde longtemps finit par sortir.
+		if = {
+			limit = {
+				has_variable = plot_open
+				NOT = { has_variable = plot_quiet }
+				var:phase < 5
+				NOT = { has_variable = revolt }
+			}
+			random = {
+				chance = 1
+				modifier = { add = 2 var:plot >= 40 }
+				modifier = { add = 3 var:plot >= 70 }
+				modifier = { add = -1 has_variable = plot_boy }
+				modifier = { add = -1 has_variable = boy_listens }
+				set_variable = { name = plot_quiet value = yes months = 12 }
+				story_owner = { trigger_event = oumma_guard.1106 }
+			}
+		}
+		# La guerre a pu finir autrement que par une victoire ou une défaite.
+		if = {
+			limit = {
+				has_variable = revolt
+				story_owner = {
+					NOT = { any_character_war = { using_cb = oumma_guard_revolt_war } }
+				}
+				NOT = { has_variable = just_deposed }
+			}
+			story_owner = { oumma_guard_end_broken_effect = yes }
+		}
+	}
+}
+
+# scope = calife, déposé par sa garde au profit de son héritier (effet du jeu, comme pour le grand émir).
+oumma_guard_depose_effect = {
+	save_scope_as = fallen
+	custom_tooltip = oumma_guard_depose_tt
+	hidden_effect = {
+		scope:story = {
+			change_variable = { name = depositions add = 1 }
+			set_variable = { name = wrath value = 40 }
+			change_variable = { name = palace add = -10 }
+			clamp_variable = { name = palace min = 0 max = 100 }
+			set_variable = { name = just_deposed value = yes }
+			set_variable = { name = fallen value = scope:fallen }
+			remove_variable = plot_open
+		}
+		every_player = {
+			limit = {
+				oumma_is_muslim_trigger = yes
+				this != scope:fallen
+				NOT = { this = scope:fallen.primary_heir }
+			}
+			trigger_event = { id = oumma_guard.0700 days = 10 }
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.13.0|event=guard_deposition|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+
+	}
+	depose_effect = { DEPOSER = scope:chief }
+}
+
+# scope = calife. La garde se soulève : titre temporaire et armée, comme la révolte des Zanj.
+oumma_guard_revolt_effect = {
+	custom_tooltip = oumma_guard_revolt_tt
+	hidden_effect = {
+		save_scope_as = defender
+		scope:story = {
+			set_variable = { name = revolt value = yes }
+			var:chief = { save_scope_as = rebel }
+		}
+		capital_county = { save_scope_as = rebel_county }
+		create_dynamic_title = {
+			tier = duchy
+			name = oumma_guard_revolt_title
+			adj = oumma_guard_revolt_title_adj
+		}
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		scope:new_title = {
+			set_capital_county = scope:rebel_county
+			set_landless_title = yes
+			set_destroy_on_gain_same_tier = yes
+			set_no_automatic_claims = yes
+			set_can_be_named_after_dynasty = no
+			change_title_holder = { holder = scope:rebel change = scope:change }
+		}
+		resolve_title_and_vassal_change = scope:change
+		scope:new_title = {
+			generate_coa = yes
+			set_variable = { name = temporary_title value = yes }
+		}
+		scope:rebel = {
+			start_war = {
+				cb = oumma_guard_revolt_war
+				target = scope:defender
+			}
+			spawn_army = {
+				name = oumma_guard_revolt_army
+				levies = oumma_guard_revolt_levies
+				men_at_arms = { type = armored_horsemen stacks = oumma_guard_revolt_companies }
+				men_at_arms = { type = light_horsemen stacks = oumma_guard_revolt_companies }
+				men_at_arms = { type = bowmen stacks = oumma_guard_revolt_companies }
+				men_at_arms = { type = onager stacks = 2 }
+				location = scope:rebel_county.title_province
+				uses_supply = no
+				inheritable = yes
+			}
+		}
+		# Chaque grand vassal doit choisir, les joueurs d'abord.
+		every_vassal = {
+			limit = { is_ai = no }
+			trigger_event = { id = oumma_guard.0601 days = 3 }
+		}
+		ordered_vassal = {
+			limit = {
+				is_ai = yes
+				oumma_is_muslim_trigger = yes
+				is_capable_adult = yes
+			}
+			order_by = max_military_strength
+			check_range_bounds = no
+			trigger_event = { id = oumma_guard.0601 days = 3 }
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.13.0|event=guard_revolt|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+
+	}
+}
+
+# scope = titulaire d'un titre temporaire.
+oumma_guard_clean_title_effect = {
+	save_scope_as = temporary_holder
+	every_held_title = {
+		limit = { has_variable = temporary_title }
+		save_scope_as = destroyable_title
+		scope:temporary_holder = { destroy_title = scope:destroyable_title }
+	}
+}
+
+# Les trois fins. scope = calife.
+oumma_guard_end_broken_effect = {
+	if = {
+		limit = { NOT = { exists = scope:story } }
+		random_owned_story = {
+			limit = { story_type = oumma_story_guard }
+			save_scope_as = story
+		}
+	}
+	trigger_event = { id = oumma_guard.0900 days = 2 }
+	trigger_event = { id = oumma_guard.1502 days = { 700 1000 } }
+	trigger_event = { id = oumma_guard.1500 days = { 1500 2200 } }
+	scope:story ?= { end_story = yes }
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.13.0|event=guard_end|how=broken"
+		oumma_log_date_effect = yes
+	}
+}
+
+oumma_guard_end_tamed_effect = {
+	custom_tooltip = oumma_guard_tamed_tt
+	trigger_event = { id = oumma_guard.0901 days = 2 }
+	trigger_event = { id = oumma_guard.1501 days = { 2500 3600 } }
+	trigger_event = { id = oumma_guard.1500 days = { 1500 2200 } }
+	scope:story ?= { end_story = yes }
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.13.0|event=guard_end|how=tamed"
+		oumma_log_date_effect = yes
+	}
+}
+
+oumma_guard_end_cage_effect = {
+	custom_tooltip = oumma_guard_cage_tt
+	add_character_modifier = { modifier = oumma_guard_cage_modifier }
+	hidden_effect = {
+		scope:story = {
+			set_variable = { name = phase value = 5 }
+			set_variable = { name = wrath value = 20 }
+			set_variable = { name = palace value = 10 }
+		}
+		trigger_event = { id = oumma_guard.0902 days = 10 }
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.13.0|event=guard_end|how=cage"
+		oumma_log_date_effect = yes
+	}
+}

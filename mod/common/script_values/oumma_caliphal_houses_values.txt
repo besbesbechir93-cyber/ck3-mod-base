@@ -1,0 +1,83 @@
+﻿# Lot 4 (0.9.1). Starting points for the balance campaigns.
+oumma_caliphal_vote_prestige = 250
+oumma_dar_claim_prestige = 500
+oumma_dar_claim_support_needed = 40
+oumma_phase_upkeep_deficits = 2
+oumma_phase_upkeep_reviews = 3
+
+# Votes already lost on the same reform, turned into support.
+oumma_caliphal_concession_weight = {
+	value = 0
+	if = {
+		limit = { title:h_dar_al_islam = { has_variable = oumma_caliphal_vote_concessions } }
+		add = title:h_dar_al_islam.var:oumma_caliphal_vote_concessions
+	}
+	multiply = 20
+	max = 60
+}
+
+# Decision scope: the investiture of an heir is a duty, not a campaign.
+oumma_caliphal_consultation_cost = {
+	value = oumma_caliphal_vote_prestige
+	if = {
+		limit = {
+			OR = {
+				oumma_caliphal_can_seek_investiture_trigger = yes
+				government_has_flag = government_has_influence
+			}
+		}
+		value = 0
+	}
+}
+
+# In an administrative realm the houses are moved by influence, not prestige.
+oumma_caliphal_consultation_influence = {
+	value = 0
+	if = {
+		limit = {
+			government_has_flag = government_has_influence
+			oumma_caliphal_can_seek_investiture_trigger = no
+		}
+		value = massive_influence_value
+	}
+}
+
+oumma_caliphal_house_vote_gold = {
+	value = medium_gold_value
+	min = 50
+}
+
+oumma_dar_crown_compensation_gold = {
+	value = major_gold_value
+	min = 150
+}
+
+# Character scope: the claimant. Houses that prefer the claimant to the
+# hegemon, in percent of the houses that would vote.
+oumma_dar_claim_support_share = {
+	value = 0
+	save_temporary_scope_as = oumma_dar_claimant_seen
+	title:h_dar_al_islam.holder ?= {
+		every_vassal_or_below = {
+			limit = { oumma_dar_house_prefers_claimant_trigger = yes }
+			add = 100
+		}
+	}
+	divide = {
+		value = 0
+		title:h_dar_al_islam.holder ?= {
+			every_vassal_or_below = {
+				limit = {
+					oumma_caliphal_localities_house_head_trigger = yes
+					this != scope:oumma_dar_claimant_seen
+				}
+				add = 1
+			}
+		}
+		min = 1
+	}
+}
+
+oumma_opinion_of_scheme_owner = {
+	value = "opinion(scope:owner)"
+}

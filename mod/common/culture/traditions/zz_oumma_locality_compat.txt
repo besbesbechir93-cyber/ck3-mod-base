@@ -1,0 +1,1060 @@
+﻿# Généré par tools/gen/v10/gen_locality_holding.py, ne pas modifier à la main.
+# 00_realm_traditions.txt
+tradition_republican_legacy = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = mediterranean
+		4 = laurel.dds
+	}
+
+	is_shown = {
+		culture_is_or_has_ancestor_trigger = { CULTURE = culture:roman }
+		NOT = { has_cultural_tradition = tradition_parochialism }
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+	}
+	
+	parameters = {
+		can_make_republican_vassals = yes
+		more_willing_to_create_republics = yes
+		republican_vassals_pay_more = yes
+		more_parochial_vassals = yes
+		city_buildings_more_powerful = yes
+		next_level_cities = yes
+		unlock_innovation_pike_columns = yes
+		trade_league_cohesion_bonus = yes
+		county_tier_trade_league_founding = yes
+	}
+	character_modifier = {
+		city_holding_build_gold_cost = -0.05
+		city_holding_holding_build_gold_cost = -0.05
+		barons_and_minor_landholders_opinion = -20
+		parochial_opinion = -20
+		parochial_tax_contribution_mult = 0.1
+		parochial_levy_contribution_mult = 0.1
+		republic_government_vassal_opinion = -10
+		artisan_tax_mult = 0.1
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								percent >= 0.9
+								culture = scope:character.culture
+								any_county_province = {
+									OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = 90_percent_cities_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_republican_legacy }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.15
+							culture = scope:character.culture
+							any_county_province = {
+								OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_vassal = {
+							primary_title.tier > tier_county
+							government_has_flag = government_is_republic
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+# 00_realm_traditions.txt
+tradition_parochialism = {
+	category = realm
+
+	layers = {
+		0 = intrigue
+		1 = mediterranean
+		4 = city.dds
+	}
+
+	is_shown = {
+		NOR = {
+			has_cultural_tradition = tradition_republican_legacy
+			culture_is_or_has_ancestor_trigger = { CULTURE = culture:roman }
+		}
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+	}
+	
+	parameters = {
+		more_willing_to_create_republics = yes
+		more_parochial_vassals = yes
+		city_buildings_more_powerful = yes
+		next_level_cities = yes
+	}
+	character_modifier = {
+		city_holding_build_gold_cost = -0.05
+		city_holding_holding_build_gold_cost = -0.05
+		barons_and_minor_landholders_opinion = -20
+		parochial_opinion = -20
+		parochial_tax_contribution_mult = 0.1
+		parochial_levy_contribution_mult = 0.1
+		republic_government_vassal_opinion = -10
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								percent >= 0.9
+								culture = scope:character.culture
+								any_county_province = {
+									OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = 90_percent_cities_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_parochialism }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.15
+							culture = scope:character.culture
+							any_county_province = {
+								OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_vassal = {
+							primary_title.tier > tier_county
+							government_has_flag = government_is_republic
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+# 00_realm_traditions.txt
+tradition_hidden_cities = {
+	category = realm
+
+	layers = {
+		0 = steward
+		1 = mena
+		4 = city2.dds
+	}
+
+	is_shown = {
+		OR = {
+			has_cultural_pillar = heritage_akan
+			has_cultural_pillar = heritage_yoruba
+		}
+		NOT = { has_cultural_tradition = tradition_jungle_dwellers }
+	}
+	can_pick = {
+		custom_description = {
+			text = culture_in_jungle_desc
+			any_culture_county = {
+				county_has_province_with_terrain = {
+					terrain = jungle
+				}
+			}
+		}
+	}
+	
+	parameters = {
+		tribal_holding_fort_level_in_jungle_bonus = yes
+		castle_holding_fort_level_in_jungle_bonus = yes
+		hidden_cities_urban_housing_building_slot = yes
+	}
+	character_modifier = {
+		jungle_travel_danger = jungle_high_danger_reduction
+	}
+	county_modifier = {
+		jungle_prosperity_growth_factor = 0.35
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOT = {	culture_pillar:ethos_bureaucratic = { is_in_list = traits }	}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_inventive_desc
+				}
+			}	
+			if = {
+				limit = {
+					NOT = {
+						any_culture_county = {
+							percent >= 0.3
+							county_has_province_with_terrain = {
+								terrain = jungle
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = jungle_percentage_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_hidden_cities }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant		
+		}
+	}
+	
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = {
+				NOT = {
+					any_culture_county = {
+						percent >= 0.3
+						county_has_province_with_terrain = {
+							terrain = jungle
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							culture = scope:character.culture
+							any_county_province = {
+								OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding } 
+								terrain = jungle
+							}
+						}
+					}
+				}
+			}
+			multiply = 0.25
+		}
+		else_if = {
+			limit = {
+				any_culture_county = {
+					percent >= 0.6
+					county_has_province_with_terrain = {
+						terrain = jungle
+					}
+				}
+			}
+			multiply = 8
+		}
+
+	}
+}
+
+# 00_ritual_traditions.txt
+tradition_religious_patronage = {
+	category = ritual
+
+	layers = {
+		0 = steward
+		1 = indian
+		4 = temple.dds
+	}
+	
+	can_pick = {
+		custom_tooltip = {
+			any_culture_county = {
+				percent >= 0.2
+				any_county_province = {
+					OR = { has_holding_type = church_holding has_holding_type = oumma_locality_holding }
+				}
+			}
+			text = 20_percent_churches
+		}
+	}
+	
+	parameters = {
+		extra_piety_from_temple_construction = yes
+		renown_from_temple_construction = yes
+		consolidate_rule_decision = yes
+		cheaper_grand_cathedral_construction = yes
+	}
+	character_modifier = {
+		monthly_piety_from_buildings_mult = 0.25
+	}
+	
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_spiritual = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_courtly_communal_or_spiritual_desc
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							scope:character = {
+								is_ai = no
+							}
+						}
+						NOT = {
+							any_ruler = {
+								count >= 5
+								culture_filter = root
+								primary_title.tier >= tier_county
+								faith = scope:character.faith
+								has_trait = zealous
+							}
+						}
+					}
+					trigger_else = {
+						always = no
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = rulers_with_same_faith_zealous_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_religious_patronage }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+			
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = {
+				scope:character = {
+					government_has_flag = government_is_tribal
+				}
+			}
+			multiply = 0
+		}
+	}
+}
+
+# 11_gdp_traditions.txt
+tradition_roman_law = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = mediterranean
+		4 = roman_law_tradition.dds
+	}
+
+	is_shown = {
+		has_gdp_dlc_trigger = yes
+		has_cultural_pillar = heritage_latin
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		custom_description = {
+			text = culture_has_university_desc
+			any_culture_county = {
+				any_county_province = {
+					has_university_building_trigger = yes
+				}
+			}
+		}
+	}
+
+	parameters = {
+		cheaper_to_change_laws = yes
+
+		roman_law_legal_buildings_in_guild_district = yes
+		roman_law_legal_buildings_popular_opinion = yes
+		roman_law_notariate_domicile_building = yes
+
+		roman_law_cheaper_university = yes
+		roman_law_university_bonuses = yes
+
+		just_trait_gives_bonuses = yes
+		roman_law_education_bonuses = yes
+	}
+	county_modifier = {
+		trade_good_books_paper_production_mult = 0.25
+	}
+	character_modifier = {
+		monthly_prestige_gain_per_dread_mult = -0.01
+		tyranny_gain_mult = 0.25
+		monthly_learning_lifestyle_xp_gain_mult = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_egalitarian_or_courtly_desc
+				}
+			}
+			# City requirement.
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								percent >= 0.9
+								culture = scope:character.culture
+								any_county_province = {
+									OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = 90_percent_cities_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_roman_law }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.15
+							culture = scope:character.culture
+							any_county_province = {
+								OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				scope:character = {
+					any_vassal = {
+						OR = {
+							government_has_flag = government_is_republic
+							government_has_flag = government_is_merchant
+						}
+					}
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
+# 11_gdp_traditions.txt
+tradition_civic_religion = {
+	category = regional
+
+	layers = {
+		0 = learning
+		1 = mediterranean
+		4 = communal_liberties.dds
+	}
+
+	is_shown = {
+		has_gdp_dlc_trigger = yes
+		has_cultural_pillar = heritage_latin
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		custom_tooltip = {
+			text = cannot_have_artisans_and_civic_religion
+			trigger_if = {
+				limit = {
+					OR = {
+						NOT = { exists = scope:replacing }
+						NOT = { scope:replacing = culture_tradition:tradition_artisans }
+					}
+				}
+				NOT = { culture_tradition:tradition_artisans = { is_in_list = traits } }
+			}
+		}
+	}
+	can_pick_for_hybridization = {
+		custom_tooltip = {
+			text = cannot_have_artisans_and_civic_religion
+			NOT = { culture_tradition:tradition_artisans = { is_in_list = traits } }
+		}
+	}
+
+	parameters = {
+		civic_religion_guild_building_slots = yes
+		civic_religion_guild_charity_buildings = yes
+		civic_religion_basilica = yes
+
+		civic_religion_temple_district_restriction = yes
+		civic_religion_cathedral_civic_tax = yes
+
+		unlock_improved_republic_militia = yes
+		unlock_carnival_activity = yes
+
+		civic_religion_reduced_tenet_change_stress = yes
+		civic_religion_education_piety_bonuses = yes
+		civic_religion_trait_piety_bonuses = yes
+	}
+	character_modifier = {
+		character_spiritual_fulfillment_loss_mult = -0.15
+		character_spiritual_fulfillment_gain_mult = 0.15
+		clergy_opinion = -10
+
+		religious_tax_mult = -0.25
+		civic_tax_mult = 0.1
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+						culture_pillar:ethos_bureaucratic = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_egalitarian_or_bureaucratic_desc
+				}
+			}
+			# City requirement.
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								percent >= 0.9
+								culture = scope:character.culture
+								any_county_province = {
+									OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = 90_percent_cities_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_civic_religion }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.15
+							culture = scope:character.culture
+							any_county_province = {
+								OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				scope:character = {
+					any_vassal = {
+						OR = {
+							government_has_flag = government_is_republic
+							government_has_flag = government_is_merchant
+						}
+					}
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
+# 11_gdp_traditions.txt
+tradition_contado = {
+	category = regional
+
+	layers = {
+		0 = steward
+		1 = mediterranean
+		4 = urban_patriciate.dds
+	}
+
+	is_shown = {
+		has_gdp_dlc_trigger = yes
+		has_cultural_pillar = heritage_latin
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_not_nomadic_government_type
+			scope:character = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+	}
+
+	parameters = {
+		contado_castello_buildings = yes
+		contado_borghi_buildings = yes
+		contado_towers_domicile_building = yes
+	}
+	character_modifier = {
+		domicile_monthly_gold_mult = 0.05
+	}
+	county_modifier = {
+		agricultural_tax_mult = 0.1
+		villages_district_district_build_gold_cost = -0.15
+		trade_good_cheese_production_mult = 0.15
+		trade_good_meat_production_mult = 0.15
+		trade_good_wine_production_mult = 0.15
+		trade_good_oil_production_mult = 0.15
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_courtly = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_or_courtly_desc
+				}
+			}
+			# City requirement.
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								percent >= 0.9
+								culture = scope:character.culture
+								any_county_province = {
+									OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = 90_percent_cities_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_contado }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				scope:character = {
+					any_vassal = {
+						OR = {
+							government_has_flag = government_is_republic
+							government_has_flag = government_is_merchant
+						}
+					}
+				}
+			}
+			multiply = 2
+		}
+	}
+}
+
+# 11_gdp_traditions.txt
+tradition_contract_warfare = {
+	category = regional
+
+	layers = {
+		0 = martial
+		1 = mediterranean
+		4 = knight.dds
+	}
+
+	is_shown = {
+		has_gdp_dlc_trigger = yes
+		has_cultural_pillar = heritage_latin
+	}
+	can_pick = {
+		custom_tooltip = {
+			text = cultrad_republic_government_type
+			scope:character = {
+				government_has_flag = government_is_republic
+			}
+		}
+		scope:character = {
+			has_realm_law = republic_army_organization_4_merc
+		}
+		custom_tooltip = {
+			text = cultrad_has_military_district
+			scope:character = {
+				any_directly_owned_province = {
+					province_has_district = military_district
+				}
+			}
+		}
+	}
+
+	parameters = {
+		martial_education_more_valued = yes
+		prowess_traits_more_valued = yes
+		mercenary_courtiers_gain_extra_skills = yes
+		unlock_voluntary_laampdom = yes
+		knights_slightly_more_prone_to_injury = yes
+		unlock_innovation_condottieri = yes
+		contract_warfare_single_combat = yes
+	}
+	character_modifier = {
+		mercenary_hire_limit = 2
+		knight_limit = 2
+		same_culture_mercenary_hire_cost_mult = -0.15
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = tradition_base_cost
+				desc = BASE
+				format = "BASE_VALUE_FORMAT"
+			}
+			# Ethos requirement.
+			if = {
+				limit = {
+					NOR = {
+						culture_pillar:ethos_communal = { is_in_list = traits }
+						culture_pillar:ethos_egalitarian = { is_in_list = traits }
+					}
+				}
+				add = {
+					value = tradition_incompatible_ethos_penalty
+					desc = not_communal_or_egalitarian_desc
+				}
+			}
+			# City requirement.
+			if = {
+				limit = {
+					NOT = {
+						scope:character = {
+							any_sub_realm_county = {
+								percent >= 0.9
+								culture = scope:character.culture
+								any_county_province = {
+									OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+								}
+							}
+						}
+					}
+				}
+				add = {
+					value = tradition_unfulfilled_criteria_penalty
+					desc = 90_percent_cities_desc
+				}
+			}
+
+			if = {
+				limit = {
+					culture_tradition_reduction_trigger = { TRADITION = tradition_contract_warfare }
+				}
+				multiply = {
+					value = 0.5
+					desc = inspired_by_culture_desc
+				}
+			}
+
+			multiply = tradition_replacement_cost_if_relevant
+		}
+	}
+
+	ai_will_do = {
+		value = 200
+		if = {
+			limit = {
+				NOT = {
+					scope:character = {
+						any_sub_realm_county = {
+							percent >= 0.15
+							culture = scope:character.culture
+							any_county_province = {
+								OR = { has_holding_type = city_holding has_holding_type = oumma_locality_holding }
+							}
+						}
+					}
+				}
+			}
+			multiply = 0
+		}
+		if = {
+			limit = {
+				scope:character = {
+					any_vassal = {
+						OR = {
+							government_has_flag = government_is_republic
+							government_has_flag = government_is_merchant
+						}
+					}
+				}
+			}
+			multiply = 2
+		}
+	}
+}

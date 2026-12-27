@@ -1,0 +1,1096 @@
+﻿# Généré par tools/gen/v10/gen_locality_holding.py, ne pas modifier à la main.
+# Province scope. Levels of the main district's buildings, before the conversion.
+oumma_locality_remember_buildings_effect = {
+	if = {
+		limit = { has_building_or_higher = oath_faithful_building_04 }
+		set_variable = { name = oumma_kept_oath_faithful_building value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = oath_faithful_building_03 }
+		set_variable = { name = oumma_kept_oath_faithful_building value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = oath_faithful_building_02 }
+		set_variable = { name = oumma_kept_oath_faithful_building value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = oath_faithful_building_01 }
+		set_variable = { name = oumma_kept_oath_faithful_building value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = castle_court_5 }
+		set_variable = { name = oumma_kept_castle_court value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_court_4 }
+		set_variable = { name = oumma_kept_castle_court value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_court_3 }
+		set_variable = { name = oumma_kept_castle_court value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_court_2 }
+		set_variable = { name = oumma_kept_castle_court value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_court_1 }
+		set_variable = { name = oumma_kept_castle_court value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = castle_citadel_5 }
+		set_variable = { name = oumma_kept_castle_citadel value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_citadel_4 }
+		set_variable = { name = oumma_kept_castle_citadel value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_citadel_3 }
+		set_variable = { name = oumma_kept_castle_citadel value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_citadel_2 }
+		set_variable = { name = oumma_kept_castle_citadel value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_citadel_1 }
+		set_variable = { name = oumma_kept_castle_citadel value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = castle_larder_5 }
+		set_variable = { name = oumma_kept_castle_larder value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_larder_4 }
+		set_variable = { name = oumma_kept_castle_larder value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_larder_3 }
+		set_variable = { name = oumma_kept_castle_larder value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_larder_2 }
+		set_variable = { name = oumma_kept_castle_larder value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_larder_1 }
+		set_variable = { name = oumma_kept_castle_larder value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = oath_warriors_building_04 }
+		set_variable = { name = oumma_kept_oath_warriors_building value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = oath_warriors_building_03 }
+		set_variable = { name = oumma_kept_oath_warriors_building value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = oath_warriors_building_02 }
+		set_variable = { name = oumma_kept_oath_warriors_building value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = oath_warriors_building_01 }
+		set_variable = { name = oumma_kept_oath_warriors_building value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = oath_poor_building_04 }
+		set_variable = { name = oumma_kept_oath_poor_building value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = oath_poor_building_03 }
+		set_variable = { name = oumma_kept_oath_poor_building value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = oath_poor_building_02 }
+		set_variable = { name = oumma_kept_oath_poor_building value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = oath_poor_building_01 }
+		set_variable = { name = oumma_kept_oath_poor_building value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = castle_garrison_5 }
+		set_variable = { name = oumma_kept_castle_garrison value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_garrison_4 }
+		set_variable = { name = oumma_kept_castle_garrison value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_garrison_3 }
+		set_variable = { name = oumma_kept_castle_garrison value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_garrison_2 }
+		set_variable = { name = oumma_kept_castle_garrison value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_garrison_1 }
+		set_variable = { name = oumma_kept_castle_garrison value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = castle_great_hall_5 }
+		set_variable = { name = oumma_kept_castle_great_hall value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_great_hall_4 }
+		set_variable = { name = oumma_kept_castle_great_hall value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_great_hall_3 }
+		set_variable = { name = oumma_kept_castle_great_hall value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_great_hall_2 }
+		set_variable = { name = oumma_kept_castle_great_hall value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_great_hall_1 }
+		set_variable = { name = oumma_kept_castle_great_hall value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = castle_training_grounds_5 }
+		set_variable = { name = oumma_kept_castle_training_grounds value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_training_grounds_4 }
+		set_variable = { name = oumma_kept_castle_training_grounds value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_training_grounds_3 }
+		set_variable = { name = oumma_kept_castle_training_grounds value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_training_grounds_2 }
+		set_variable = { name = oumma_kept_castle_training_grounds value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = castle_training_grounds_1 }
+		set_variable = { name = oumma_kept_castle_training_grounds value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = city_local_shrine_5 }
+		set_variable = { name = oumma_kept_city_local_shrine value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_local_shrine_4 }
+		set_variable = { name = oumma_kept_city_local_shrine value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_local_shrine_3 }
+		set_variable = { name = oumma_kept_city_local_shrine value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_local_shrine_2 }
+		set_variable = { name = oumma_kept_city_local_shrine value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_local_shrine_1 }
+		set_variable = { name = oumma_kept_city_local_shrine value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = city_magistrate_5 }
+		set_variable = { name = oumma_kept_city_magistrate value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_magistrate_4 }
+		set_variable = { name = oumma_kept_city_magistrate value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_magistrate_3 }
+		set_variable = { name = oumma_kept_city_magistrate value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_magistrate_2 }
+		set_variable = { name = oumma_kept_city_magistrate value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_magistrate_1 }
+		set_variable = { name = oumma_kept_city_magistrate value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = city_town_market_5 }
+		set_variable = { name = oumma_kept_city_town_market value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_town_market_4 }
+		set_variable = { name = oumma_kept_city_town_market value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_town_market_3 }
+		set_variable = { name = oumma_kept_city_town_market value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_town_market_2 }
+		set_variable = { name = oumma_kept_city_town_market value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_town_market_1 }
+		set_variable = { name = oumma_kept_city_town_market value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = city_town_watch_5 }
+		set_variable = { name = oumma_kept_city_town_watch value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_town_watch_4 }
+		set_variable = { name = oumma_kept_city_town_watch value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_town_watch_3 }
+		set_variable = { name = oumma_kept_city_town_watch value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_town_watch_2 }
+		set_variable = { name = oumma_kept_city_town_watch value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_town_watch_1 }
+		set_variable = { name = oumma_kept_city_town_watch value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = city_council_hall_5 }
+		set_variable = { name = oumma_kept_city_council_hall value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_council_hall_4 }
+		set_variable = { name = oumma_kept_city_council_hall value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_council_hall_3 }
+		set_variable = { name = oumma_kept_city_council_hall value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_council_hall_2 }
+		set_variable = { name = oumma_kept_city_council_hall value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = city_council_hall_1 }
+		set_variable = { name = oumma_kept_city_council_hall value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = temple_hostels_5 }
+		set_variable = { name = oumma_kept_temple_hostels value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_hostels_4 }
+		set_variable = { name = oumma_kept_temple_hostels value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_hostels_3 }
+		set_variable = { name = oumma_kept_temple_hostels value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_hostels_2 }
+		set_variable = { name = oumma_kept_temple_hostels value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_hostels_1 }
+		set_variable = { name = oumma_kept_temple_hostels value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = temple_reliquary_5 }
+		set_variable = { name = oumma_kept_temple_reliquary value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_reliquary_4 }
+		set_variable = { name = oumma_kept_temple_reliquary value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_reliquary_3 }
+		set_variable = { name = oumma_kept_temple_reliquary value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_reliquary_2 }
+		set_variable = { name = oumma_kept_temple_reliquary value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_reliquary_1 }
+		set_variable = { name = oumma_kept_temple_reliquary value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = temple_religious_fairs_5 }
+		set_variable = { name = oumma_kept_temple_religious_fairs value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_religious_fairs_4 }
+		set_variable = { name = oumma_kept_temple_religious_fairs value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_religious_fairs_3 }
+		set_variable = { name = oumma_kept_temple_religious_fairs value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_religious_fairs_2 }
+		set_variable = { name = oumma_kept_temple_religious_fairs value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_religious_fairs_1 }
+		set_variable = { name = oumma_kept_temple_religious_fairs value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = temple_hospices_5 }
+		set_variable = { name = oumma_kept_temple_hospices value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_hospices_4 }
+		set_variable = { name = oumma_kept_temple_hospices value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_hospices_3 }
+		set_variable = { name = oumma_kept_temple_hospices value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_hospices_2 }
+		set_variable = { name = oumma_kept_temple_hospices value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = temple_hospices_1 }
+		set_variable = { name = oumma_kept_temple_hospices value = 1 }
+	}
+	if = {
+		limit = { has_building_or_higher = megalith_5 }
+		set_variable = { name = oumma_kept_megalith value = 5 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = megalith_4 }
+		set_variable = { name = oumma_kept_megalith value = 4 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = megalith_3 }
+		set_variable = { name = oumma_kept_megalith value = 3 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = megalith_2 }
+		set_variable = { name = oumma_kept_megalith value = 2 }
+	}
+	else_if = {
+		limit = { has_building_or_higher = megalith_1 }
+		set_variable = { name = oumma_kept_megalith value = 1 }
+	}
+}
+
+# Province scope. Puts back what the new main district lost.
+oumma_locality_restore_buildings_effect = {
+	if = {
+		limit = { has_variable = oumma_kept_oath_faithful_building }
+		if = {
+			limit = {
+				var:oumma_kept_oath_faithful_building = 4
+				NOT = { has_building_or_higher = oath_faithful_building_04 }
+			}
+			holding_district = { add_building = oath_faithful_building_04 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_oath_faithful_building = 3
+				NOT = { has_building_or_higher = oath_faithful_building_03 }
+			}
+			holding_district = { add_building = oath_faithful_building_03 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_oath_faithful_building = 2
+				NOT = { has_building_or_higher = oath_faithful_building_02 }
+			}
+			holding_district = { add_building = oath_faithful_building_02 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_oath_faithful_building = 1
+				NOT = { has_building_or_higher = oath_faithful_building_01 }
+			}
+			holding_district = { add_building = oath_faithful_building_01 }
+		}
+		remove_variable = oumma_kept_oath_faithful_building
+	}
+	if = {
+		limit = { has_variable = oumma_kept_castle_court }
+		if = {
+			limit = {
+				var:oumma_kept_castle_court = 5
+				NOT = { has_building_or_higher = castle_court_5 }
+			}
+			holding_district = { add_building = castle_court_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_court = 4
+				NOT = { has_building_or_higher = castle_court_4 }
+			}
+			holding_district = { add_building = castle_court_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_court = 3
+				NOT = { has_building_or_higher = castle_court_3 }
+			}
+			holding_district = { add_building = castle_court_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_court = 2
+				NOT = { has_building_or_higher = castle_court_2 }
+			}
+			holding_district = { add_building = castle_court_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_court = 1
+				NOT = { has_building_or_higher = castle_court_1 }
+			}
+			holding_district = { add_building = castle_court_1 }
+		}
+		remove_variable = oumma_kept_castle_court
+	}
+	if = {
+		limit = { has_variable = oumma_kept_castle_citadel }
+		if = {
+			limit = {
+				var:oumma_kept_castle_citadel = 5
+				NOT = { has_building_or_higher = castle_citadel_5 }
+			}
+			holding_district = { add_building = castle_citadel_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_citadel = 4
+				NOT = { has_building_or_higher = castle_citadel_4 }
+			}
+			holding_district = { add_building = castle_citadel_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_citadel = 3
+				NOT = { has_building_or_higher = castle_citadel_3 }
+			}
+			holding_district = { add_building = castle_citadel_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_citadel = 2
+				NOT = { has_building_or_higher = castle_citadel_2 }
+			}
+			holding_district = { add_building = castle_citadel_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_citadel = 1
+				NOT = { has_building_or_higher = castle_citadel_1 }
+			}
+			holding_district = { add_building = castle_citadel_1 }
+		}
+		remove_variable = oumma_kept_castle_citadel
+	}
+	if = {
+		limit = { has_variable = oumma_kept_castle_larder }
+		if = {
+			limit = {
+				var:oumma_kept_castle_larder = 5
+				NOT = { has_building_or_higher = castle_larder_5 }
+			}
+			holding_district = { add_building = castle_larder_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_larder = 4
+				NOT = { has_building_or_higher = castle_larder_4 }
+			}
+			holding_district = { add_building = castle_larder_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_larder = 3
+				NOT = { has_building_or_higher = castle_larder_3 }
+			}
+			holding_district = { add_building = castle_larder_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_larder = 2
+				NOT = { has_building_or_higher = castle_larder_2 }
+			}
+			holding_district = { add_building = castle_larder_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_larder = 1
+				NOT = { has_building_or_higher = castle_larder_1 }
+			}
+			holding_district = { add_building = castle_larder_1 }
+		}
+		remove_variable = oumma_kept_castle_larder
+	}
+	if = {
+		limit = { has_variable = oumma_kept_oath_warriors_building }
+		if = {
+			limit = {
+				var:oumma_kept_oath_warriors_building = 4
+				NOT = { has_building_or_higher = oath_warriors_building_04 }
+			}
+			holding_district = { add_building = oath_warriors_building_04 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_oath_warriors_building = 3
+				NOT = { has_building_or_higher = oath_warriors_building_03 }
+			}
+			holding_district = { add_building = oath_warriors_building_03 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_oath_warriors_building = 2
+				NOT = { has_building_or_higher = oath_warriors_building_02 }
+			}
+			holding_district = { add_building = oath_warriors_building_02 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_oath_warriors_building = 1
+				NOT = { has_building_or_higher = oath_warriors_building_01 }
+			}
+			holding_district = { add_building = oath_warriors_building_01 }
+		}
+		remove_variable = oumma_kept_oath_warriors_building
+	}
+	if = {
+		limit = { has_variable = oumma_kept_oath_poor_building }
+		if = {
+			limit = {
+				var:oumma_kept_oath_poor_building = 4
+				NOT = { has_building_or_higher = oath_poor_building_04 }
+			}
+			holding_district = { add_building = oath_poor_building_04 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_oath_poor_building = 3
+				NOT = { has_building_or_higher = oath_poor_building_03 }
+			}
+			holding_district = { add_building = oath_poor_building_03 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_oath_poor_building = 2
+				NOT = { has_building_or_higher = oath_poor_building_02 }
+			}
+			holding_district = { add_building = oath_poor_building_02 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_oath_poor_building = 1
+				NOT = { has_building_or_higher = oath_poor_building_01 }
+			}
+			holding_district = { add_building = oath_poor_building_01 }
+		}
+		remove_variable = oumma_kept_oath_poor_building
+	}
+	if = {
+		limit = { has_variable = oumma_kept_castle_garrison }
+		if = {
+			limit = {
+				var:oumma_kept_castle_garrison = 5
+				NOT = { has_building_or_higher = castle_garrison_5 }
+			}
+			holding_district = { add_building = castle_garrison_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_garrison = 4
+				NOT = { has_building_or_higher = castle_garrison_4 }
+			}
+			holding_district = { add_building = castle_garrison_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_garrison = 3
+				NOT = { has_building_or_higher = castle_garrison_3 }
+			}
+			holding_district = { add_building = castle_garrison_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_garrison = 2
+				NOT = { has_building_or_higher = castle_garrison_2 }
+			}
+			holding_district = { add_building = castle_garrison_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_garrison = 1
+				NOT = { has_building_or_higher = castle_garrison_1 }
+			}
+			holding_district = { add_building = castle_garrison_1 }
+		}
+		remove_variable = oumma_kept_castle_garrison
+	}
+	if = {
+		limit = { has_variable = oumma_kept_castle_great_hall }
+		if = {
+			limit = {
+				var:oumma_kept_castle_great_hall = 5
+				NOT = { has_building_or_higher = castle_great_hall_5 }
+			}
+			holding_district = { add_building = castle_great_hall_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_great_hall = 4
+				NOT = { has_building_or_higher = castle_great_hall_4 }
+			}
+			holding_district = { add_building = castle_great_hall_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_great_hall = 3
+				NOT = { has_building_or_higher = castle_great_hall_3 }
+			}
+			holding_district = { add_building = castle_great_hall_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_great_hall = 2
+				NOT = { has_building_or_higher = castle_great_hall_2 }
+			}
+			holding_district = { add_building = castle_great_hall_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_great_hall = 1
+				NOT = { has_building_or_higher = castle_great_hall_1 }
+			}
+			holding_district = { add_building = castle_great_hall_1 }
+		}
+		remove_variable = oumma_kept_castle_great_hall
+	}
+	if = {
+		limit = { has_variable = oumma_kept_castle_training_grounds }
+		if = {
+			limit = {
+				var:oumma_kept_castle_training_grounds = 5
+				NOT = { has_building_or_higher = castle_training_grounds_5 }
+			}
+			holding_district = { add_building = castle_training_grounds_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_training_grounds = 4
+				NOT = { has_building_or_higher = castle_training_grounds_4 }
+			}
+			holding_district = { add_building = castle_training_grounds_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_training_grounds = 3
+				NOT = { has_building_or_higher = castle_training_grounds_3 }
+			}
+			holding_district = { add_building = castle_training_grounds_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_training_grounds = 2
+				NOT = { has_building_or_higher = castle_training_grounds_2 }
+			}
+			holding_district = { add_building = castle_training_grounds_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_castle_training_grounds = 1
+				NOT = { has_building_or_higher = castle_training_grounds_1 }
+			}
+			holding_district = { add_building = castle_training_grounds_1 }
+		}
+		remove_variable = oumma_kept_castle_training_grounds
+	}
+	if = {
+		limit = { has_variable = oumma_kept_city_local_shrine }
+		if = {
+			limit = {
+				var:oumma_kept_city_local_shrine = 5
+				NOT = { has_building_or_higher = city_local_shrine_5 }
+			}
+			holding_district = { add_building = city_local_shrine_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_local_shrine = 4
+				NOT = { has_building_or_higher = city_local_shrine_4 }
+			}
+			holding_district = { add_building = city_local_shrine_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_local_shrine = 3
+				NOT = { has_building_or_higher = city_local_shrine_3 }
+			}
+			holding_district = { add_building = city_local_shrine_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_local_shrine = 2
+				NOT = { has_building_or_higher = city_local_shrine_2 }
+			}
+			holding_district = { add_building = city_local_shrine_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_local_shrine = 1
+				NOT = { has_building_or_higher = city_local_shrine_1 }
+			}
+			holding_district = { add_building = city_local_shrine_1 }
+		}
+		remove_variable = oumma_kept_city_local_shrine
+	}
+	if = {
+		limit = { has_variable = oumma_kept_city_magistrate }
+		if = {
+			limit = {
+				var:oumma_kept_city_magistrate = 5
+				NOT = { has_building_or_higher = city_magistrate_5 }
+			}
+			holding_district = { add_building = city_magistrate_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_magistrate = 4
+				NOT = { has_building_or_higher = city_magistrate_4 }
+			}
+			holding_district = { add_building = city_magistrate_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_magistrate = 3
+				NOT = { has_building_or_higher = city_magistrate_3 }
+			}
+			holding_district = { add_building = city_magistrate_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_magistrate = 2
+				NOT = { has_building_or_higher = city_magistrate_2 }
+			}
+			holding_district = { add_building = city_magistrate_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_magistrate = 1
+				NOT = { has_building_or_higher = city_magistrate_1 }
+			}
+			holding_district = { add_building = city_magistrate_1 }
+		}
+		remove_variable = oumma_kept_city_magistrate
+	}
+	if = {
+		limit = { has_variable = oumma_kept_city_town_market }
+		if = {
+			limit = {
+				var:oumma_kept_city_town_market = 5
+				NOT = { has_building_or_higher = city_town_market_5 }
+			}
+			holding_district = { add_building = city_town_market_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_town_market = 4
+				NOT = { has_building_or_higher = city_town_market_4 }
+			}
+			holding_district = { add_building = city_town_market_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_town_market = 3
+				NOT = { has_building_or_higher = city_town_market_3 }
+			}
+			holding_district = { add_building = city_town_market_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_town_market = 2
+				NOT = { has_building_or_higher = city_town_market_2 }
+			}
+			holding_district = { add_building = city_town_market_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_town_market = 1
+				NOT = { has_building_or_higher = city_town_market_1 }
+			}
+			holding_district = { add_building = city_town_market_1 }
+		}
+		remove_variable = oumma_kept_city_town_market
+	}
+	if = {
+		limit = { has_variable = oumma_kept_city_town_watch }
+		if = {
+			limit = {
+				var:oumma_kept_city_town_watch = 5
+				NOT = { has_building_or_higher = city_town_watch_5 }
+			}
+			holding_district = { add_building = city_town_watch_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_town_watch = 4
+				NOT = { has_building_or_higher = city_town_watch_4 }
+			}
+			holding_district = { add_building = city_town_watch_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_town_watch = 3
+				NOT = { has_building_or_higher = city_town_watch_3 }
+			}
+			holding_district = { add_building = city_town_watch_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_town_watch = 2
+				NOT = { has_building_or_higher = city_town_watch_2 }
+			}
+			holding_district = { add_building = city_town_watch_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_town_watch = 1
+				NOT = { has_building_or_higher = city_town_watch_1 }
+			}
+			holding_district = { add_building = city_town_watch_1 }
+		}
+		remove_variable = oumma_kept_city_town_watch
+	}
+	if = {
+		limit = { has_variable = oumma_kept_city_council_hall }
+		if = {
+			limit = {
+				var:oumma_kept_city_council_hall = 5
+				NOT = { has_building_or_higher = city_council_hall_5 }
+			}
+			holding_district = { add_building = city_council_hall_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_council_hall = 4
+				NOT = { has_building_or_higher = city_council_hall_4 }
+			}
+			holding_district = { add_building = city_council_hall_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_council_hall = 3
+				NOT = { has_building_or_higher = city_council_hall_3 }
+			}
+			holding_district = { add_building = city_council_hall_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_council_hall = 2
+				NOT = { has_building_or_higher = city_council_hall_2 }
+			}
+			holding_district = { add_building = city_council_hall_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_city_council_hall = 1
+				NOT = { has_building_or_higher = city_council_hall_1 }
+			}
+			holding_district = { add_building = city_council_hall_1 }
+		}
+		remove_variable = oumma_kept_city_council_hall
+	}
+	if = {
+		limit = { has_variable = oumma_kept_temple_hostels }
+		if = {
+			limit = {
+				var:oumma_kept_temple_hostels = 5
+				NOT = { has_building_or_higher = temple_hostels_5 }
+			}
+			holding_district = { add_building = temple_hostels_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_hostels = 4
+				NOT = { has_building_or_higher = temple_hostels_4 }
+			}
+			holding_district = { add_building = temple_hostels_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_hostels = 3
+				NOT = { has_building_or_higher = temple_hostels_3 }
+			}
+			holding_district = { add_building = temple_hostels_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_hostels = 2
+				NOT = { has_building_or_higher = temple_hostels_2 }
+			}
+			holding_district = { add_building = temple_hostels_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_hostels = 1
+				NOT = { has_building_or_higher = temple_hostels_1 }
+			}
+			holding_district = { add_building = temple_hostels_1 }
+		}
+		remove_variable = oumma_kept_temple_hostels
+	}
+	if = {
+		limit = { has_variable = oumma_kept_temple_reliquary }
+		if = {
+			limit = {
+				var:oumma_kept_temple_reliquary = 5
+				NOT = { has_building_or_higher = temple_reliquary_5 }
+			}
+			holding_district = { add_building = temple_reliquary_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_reliquary = 4
+				NOT = { has_building_or_higher = temple_reliquary_4 }
+			}
+			holding_district = { add_building = temple_reliquary_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_reliquary = 3
+				NOT = { has_building_or_higher = temple_reliquary_3 }
+			}
+			holding_district = { add_building = temple_reliquary_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_reliquary = 2
+				NOT = { has_building_or_higher = temple_reliquary_2 }
+			}
+			holding_district = { add_building = temple_reliquary_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_reliquary = 1
+				NOT = { has_building_or_higher = temple_reliquary_1 }
+			}
+			holding_district = { add_building = temple_reliquary_1 }
+		}
+		remove_variable = oumma_kept_temple_reliquary
+	}
+	if = {
+		limit = { has_variable = oumma_kept_temple_religious_fairs }
+		if = {
+			limit = {
+				var:oumma_kept_temple_religious_fairs = 5
+				NOT = { has_building_or_higher = temple_religious_fairs_5 }
+			}
+			holding_district = { add_building = temple_religious_fairs_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_religious_fairs = 4
+				NOT = { has_building_or_higher = temple_religious_fairs_4 }
+			}
+			holding_district = { add_building = temple_religious_fairs_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_religious_fairs = 3
+				NOT = { has_building_or_higher = temple_religious_fairs_3 }
+			}
+			holding_district = { add_building = temple_religious_fairs_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_religious_fairs = 2
+				NOT = { has_building_or_higher = temple_religious_fairs_2 }
+			}
+			holding_district = { add_building = temple_religious_fairs_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_religious_fairs = 1
+				NOT = { has_building_or_higher = temple_religious_fairs_1 }
+			}
+			holding_district = { add_building = temple_religious_fairs_1 }
+		}
+		remove_variable = oumma_kept_temple_religious_fairs
+	}
+	if = {
+		limit = { has_variable = oumma_kept_temple_hospices }
+		if = {
+			limit = {
+				var:oumma_kept_temple_hospices = 5
+				NOT = { has_building_or_higher = temple_hospices_5 }
+			}
+			holding_district = { add_building = temple_hospices_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_hospices = 4
+				NOT = { has_building_or_higher = temple_hospices_4 }
+			}
+			holding_district = { add_building = temple_hospices_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_hospices = 3
+				NOT = { has_building_or_higher = temple_hospices_3 }
+			}
+			holding_district = { add_building = temple_hospices_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_hospices = 2
+				NOT = { has_building_or_higher = temple_hospices_2 }
+			}
+			holding_district = { add_building = temple_hospices_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_temple_hospices = 1
+				NOT = { has_building_or_higher = temple_hospices_1 }
+			}
+			holding_district = { add_building = temple_hospices_1 }
+		}
+		remove_variable = oumma_kept_temple_hospices
+	}
+	if = {
+		limit = { has_variable = oumma_kept_megalith }
+		if = {
+			limit = {
+				var:oumma_kept_megalith = 5
+				NOT = { has_building_or_higher = megalith_5 }
+			}
+			holding_district = { add_building = megalith_5 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_megalith = 4
+				NOT = { has_building_or_higher = megalith_4 }
+			}
+			holding_district = { add_building = megalith_4 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_megalith = 3
+				NOT = { has_building_or_higher = megalith_3 }
+			}
+			holding_district = { add_building = megalith_3 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_megalith = 2
+				NOT = { has_building_or_higher = megalith_2 }
+			}
+			holding_district = { add_building = megalith_2 }
+		}
+		else_if = {
+			limit = {
+				var:oumma_kept_megalith = 1
+				NOT = { has_building_or_higher = megalith_1 }
+			}
+			holding_district = { add_building = megalith_1 }
+		}
+		remove_variable = oumma_kept_megalith
+	}
+}

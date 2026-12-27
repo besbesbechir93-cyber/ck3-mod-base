@@ -1,0 +1,65 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_guard_story.py : ne pas modifier à la main.
+
+# Révolte des gardes. scope:defender = calife, scope:story = récit.
+oumma_guard_revolt_factor = {
+	value = 0.45
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:wrath
+			divide = 200
+		}
+		subtract = {
+			value = scope:story.var:palace
+			divide = 250
+		}
+		# Une garde surprise dans son propre palais part avec moins d'hommes.
+		if = {
+			limit = { scope:story = { has_variable = struck_first } }
+			subtract = 0.15
+		}
+	}
+	min = 0.2
+	max = 0.9
+}
+
+oumma_guard_revolt_levies = {
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.max_military_strength
+	}
+	multiply = oumma_guard_revolt_factor
+	multiply = 0.6
+	min = 1200
+	max = 9000
+	round = yes
+}
+
+# Des soldats de métier, pas des paysans.
+oumma_guard_revolt_companies = {
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.max_military_strength
+	}
+	multiply = oumma_guard_revolt_factor
+	divide = 500
+	min = 3
+	max = 14
+	round = yes
+}
+
+# La troupe qui choisit le calife la nuit du palais.
+oumma_guard_night_loyal = {
+	value = scope:story.var:palace
+	add = martial
+	add = prowess
+	min = 5
+	max = 90
+}
+
+oumma_guard_night_lost = {
+	value = 100
+	subtract = oumma_guard_night_loyal
+}

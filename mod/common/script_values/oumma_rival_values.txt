@@ -1,0 +1,51 @@
+﻿# Califats rivaux (E-089).
+
+# Character scope. Au-delà de cette taille, l'IA n'ose pas défier le chef de sa foi.
+oumma_rival_reach_value = {
+	value = sub_realm_size
+	multiply = 3
+}
+
+# Portée : souverain attaqué par le Mahdi. Ses soldats, et la moitié de ceux de ses alliés.
+oumma_rival_opposition_value = {
+	value = max_military_strength
+	every_ally = {
+		add = {
+			value = max_military_strength
+			multiply = 0.5
+		}
+	}
+}
+
+# Armée du Mahdi, à la mesure de cette opposition, que max_military_strength sous-estime
+# (2956 calculés en jeu pour 5233 hommes au combat). scope:defender : souverain attaqué.
+oumma_rival_mahdi_levies = {
+	value = scope:defender.oumma_rival_opposition_value
+	multiply = 2
+	min = 8000
+	max = 20000
+	multiply = oumma_dawa_army_factor
+	round = yes
+}
+
+# Compagnies de métier : les levées seules cèdent devant les régiments et chevaliers d'un roi.
+oumma_rival_mahdi_companies = {
+	value = scope:defender.oumma_rival_opposition_value
+	divide = 600
+	min = 8
+	max = 18
+	multiply = oumma_dawa_army_factor
+	round = yes
+}
+
+# Nouvelle levée des Kutama : la moitié de la première armée.
+oumma_rival_mahdi_wave_levies = {
+	value = oumma_rival_mahdi_levies
+	multiply = 0.5
+}
+
+oumma_rival_mahdi_wave_companies = {
+	value = oumma_rival_mahdi_companies
+	multiply = 0.5
+	round = yes
+}

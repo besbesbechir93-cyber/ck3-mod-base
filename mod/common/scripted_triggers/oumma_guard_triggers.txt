@@ -1,0 +1,23 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_guard_story.py : ne pas modifier à la main.
+
+# scope = personnage : un calife maître chez lui, donc à la merci de sa propre garde.
+# Cordoue avait ses gardes slaves, et une autre histoire.
+oumma_guard_host_trigger = {
+	is_landed = yes
+	is_independent_ruler = yes
+	oumma_l01_caliph_trigger = yes
+	highest_held_title_tier >= tier_kingdom
+	NOT = { capital_province ?= { geographical_region = oumma_grand_dar_hispania } }
+	NOT = {
+		any_owned_story = {
+			OR = {
+				story_type = oumma_story_claimant
+				story_type = oumma_story_almohad
+			}
+		}
+	}
+}
+
+oumma_guard_in_story_trigger = {
+	any_owned_story = { story_type = oumma_story_guard }
+}

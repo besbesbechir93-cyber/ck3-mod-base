@@ -1,0 +1,51 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_ways.py : ne pas modifier à la main.
+
+yearly_global_pulse = {
+	on_actions = { oumma_ways_arrival }
+}
+
+# Un évènement au plus tous les deux ans par joueur, et un souverain IA par an dans le monde.
+oumma_ways_arrival = {
+	effect = {
+		every_player = {
+			limit = {
+				is_landed = yes
+				oumma_is_muslim_trigger = yes
+				NOT = { has_variable = oumma_ways_recent }
+				oumma_story_room_trigger = yes
+			}
+			random = {
+				chance = 55
+				set_variable = { name = oumma_ways_recent value = yes years = 2 }
+				trigger_event = { on_action = oumma_ways_events days = { 5 330 } }
+			}
+		}
+		random_independent_ruler = {
+			limit = {
+				is_ai = yes
+				highest_held_title_tier >= tier_duchy
+				oumma_is_muslim_trigger = yes
+			}
+			trigger_event = { on_action = oumma_ways_events days = { 5 330 } }
+		}
+	}
+}
+
+oumma_ways_events = {
+	random_events = {
+		100 = 0
+		100 = oumma_ways.0001
+		80 = oumma_ways.0002
+		100 = oumma_ways.0003
+		120 = oumma_ways.0005
+		150 = oumma_ways.0006
+		150 = oumma_ways.0007
+		150 = oumma_ways.0020
+		60 = oumma_ways.0021
+		100 = oumma_ways.0022
+		120 = oumma_ways.0040
+		80 = oumma_ways.0041
+		80 = oumma_ways.0042
+		80 = oumma_ways.0043
+	}
+}

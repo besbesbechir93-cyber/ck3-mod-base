@@ -1,0 +1,79 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_robes.py : ne pas modifier à la main.
+
+# scope = celui qui offre ; scope:recipient = celui qui reçoit. Un refus n'est possible que d'un souverain indépendant.
+oumma_robe_give_effect = {
+	save_scope_as = giver
+	scope:recipient = { save_scope_as = wearer }
+	add_prestige = $GIVES$
+	scope:wearer = {
+		set_variable = { name = oumma_robe_recent value = yes years = 5 }
+		add_opinion = {
+			target = scope:giver
+			modifier = grateful_opinion
+			opinion = $OPINION$
+		}
+		add_prestige = $GETS$
+		add_character_modifier = {
+			modifier = oumma_robe_$GRADE$_modifier
+			years = 10
+		}
+	}
+	# Un bon atelier choisit la couleur que l'autre n'osait pas demander.
+	if = {
+		limit = { employs_court_position = oumma_tiraz_court_position }
+		custom_tooltip = oumma_robe_tiraz_bonus_tt
+		hidden_effect = {
+			scope:wearer = {
+				add_opinion = {
+					target = scope:giver
+					modifier = pleased_opinion
+					opinion = 10
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:robe_black = yes
+			scope:wearer = { has_legitimacy = yes }
+		}
+		custom_tooltip = oumma_robe_diploma_tt
+		hidden_effect = {
+			scope:wearer = { add_legitimacy = medium_legitimacy_gain }
+		}
+	}
+	hidden_effect = {
+		# Le joueur qui reçoit décide de ce qu'il en fait.
+		if = {
+			limit = { scope:wearer = { is_ai = no } }
+			scope:wearer = {
+				if = {
+					limit = { scope:robe_black = yes }
+					trigger_event = { id = oumma_robe.0002 days = 1 }
+				}
+				else_if = {
+					limit = {
+						opinion = {
+							target = scope:giver
+							value < 25
+						}
+						is_independent_ruler = yes
+					}
+					trigger_event = { id = oumma_robe.0003 days = 1 }
+				}
+				else = { trigger_event = { id = oumma_robe.0001 days = 1 } }
+			}
+		}
+		# Le joueur qui donne apprend parfois ce que la robe est devenue.
+		else_if = {
+			limit = { is_ai = no }
+			random = {
+				chance = 45
+				trigger_event = {
+					on_action = oumma_robe_news
+					days = { 20 200 }
+				}
+			}
+		}
+	}
+}

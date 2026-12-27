@@ -1,0 +1,147 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+oumma_mahdi_works_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/ep3_decision_city.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	cooldown = { years = 4 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_mahdi
+			NOT = { has_variable = donkey_war }
+			NOT = { has_variable = nile_war }
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_mahdi }
+			save_scope_as = story
+		}
+		trigger_event = oumma_mahdi.0230
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 50
+	}
+}
+
+oumma_mahdi_sermon_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	cooldown = { years = 3 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_mahdi
+			NOT = { has_variable = donkey_war }
+			NOT = { has_variable = nile_war }
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_mahdi }
+			save_scope_as = story
+		}
+		trigger_event = oumma_mahdi.0240
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 60
+	}
+}
+
+oumma_mahdi_nile_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	cooldown = { years = 1 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_mahdi
+			NOT = { has_variable = donkey_war }
+			NOT = { has_variable = nile_war }
+			var:phase >= 2
+			var:phase < 4
+		}
+		oumma_mahdi_egypt_foreign_trigger = yes
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_mahdi }
+			save_scope_as = story
+		}
+		trigger_event = oumma_mahdi.0500
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 70
+	}
+}
+
+oumma_mahdi_march_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_siege_warfare.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	cooldown = { years = 1 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_mahdi
+			NOT = { has_variable = donkey_war }
+			NOT = { has_variable = nile_war }
+			var:phase >= 2
+			var:phase < 4
+			var:nile >= 40
+		}
+		oumma_mahdi_egypt_foreign_trigger = yes
+	}
+	is_valid = {
+		is_independent_ruler = yes
+		is_at_war = no
+		custom_tooltip = {
+			text = oumma_mahdi_nile_ready_tt
+			any_owned_story = {
+				story_type = oumma_story_mahdi
+				var:nile >= 60
+			}
+		}
+		custom_tooltip = {
+			text = oumma_mahdi_nile_retry_tt
+			any_owned_story = {
+				story_type = oumma_story_mahdi
+				NOT = { has_variable = nile_tried }
+			}
+		}
+		NOT = { has_truce = title:c_cairo.holder.top_liege }
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_mahdi }
+			save_scope_as = story
+		}
+		trigger_event = oumma_mahdi.0510
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 100
+		modifier = {
+			factor = 0
+			oumma_mahdi_nile_hope < title:c_cairo.holder.top_liege.oumma_rival_opposition_value
+		}
+	}
+}

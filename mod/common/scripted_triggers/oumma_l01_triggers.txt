@@ -1,6 +1,4 @@
-﻿oumma_l01_enabled_trigger = {
-	has_game_rule = oumma_l01_on
-}
+﻿# Accords politiques entre souverains (jeu normal depuis la 0.10).
 
 oumma_l01_sovereign_trigger = {
 	is_alive = yes
@@ -17,9 +15,26 @@ oumma_l01_signing_trigger = {
 
 oumma_l01_caliphate_title_trigger = {
 	OR = {
+		oumma_l01_head_seat_trigger = yes
+		pam_title_is_antipope_office_trigger = yes
+	}
+}
+
+# Title scope : siège de chef de la foi, sunnite, chiite ou almohade.
+oumma_l01_head_seat_trigger = {
+	OR = {
 		this = title:d_sunni
 		this = title:d_shiite
+		this = title:d_masmudi
 	}
+}
+
+# Character scope : calife rival, prétendant natif (« challenger ») au siège de
+# sa foi. Le drapeau natif, moins cher à lire, passe avant les titres.
+oumma_l01_rival_caliph_trigger = {
+	has_character_flag = antipope_flag
+	oumma_is_muslim_trigger = yes
+	any_held_title = { pam_title_is_antipope_office_trigger = yes }
 }
 
 oumma_l01_caliph_trigger = {
@@ -28,6 +43,8 @@ oumma_l01_caliph_trigger = {
 	OR = {
 		has_title = title:d_sunni
 		has_title = title:d_shiite
+		has_title = title:d_masmudi
+		oumma_l01_rival_caliph_trigger = yes
 	}
 }
 
@@ -95,6 +112,7 @@ oumma_l01_project_active_trigger = {
 	holder ?= {
 		this = prev.var:oumma_l01_project_holder
 		oumma_l01_sovereign_trigger = yes
+		oumma_l01_caliph_trigger = yes
 		primary_title = prev
 	}
 }
@@ -112,41 +130,65 @@ oumma_l01_support_active_trigger = {
 }
 
 oumma_l01_caliphal_offer_trigger = {
-	oumma_l01_enabled_trigger = yes
 	exists = $SEAT$
 	$SEAT$ = {
 		oumma_l01_caliphate_title_trigger = yes
-		holder = scope:recipient
+		holder = $CALIPH$
 	}
-	scope:actor != scope:recipient
-	scope:actor = {
+	oumma_l01_caliphal_pair_trigger = { RULER = $RULER$ CALIPH = $CALIPH$ }
+}
+
+oumma_l01_caliphal_pair_trigger = {
+	$RULER$ != $CALIPH$
+	$RULER$ = {
 		oumma_l01_sovereign_trigger = yes
 		oumma_l01_signing_trigger = yes
-		faith = scope:recipient.faith
-		NOT = { is_at_war_with = scope:recipient }
+		faith = $CALIPH$.faith
+		NOT = { is_at_war_with = $CALIPH$ }
 	}
-	scope:recipient = {
+	$CALIPH$ = {
 		oumma_l01_caliph_trigger = yes
 		oumma_l01_signing_trigger = yes
 	}
 }
 
+# Title scope : titre principal d'un souverain libre de reconnaître $SEAT$. Un
+# souverain ne reconnaît qu'un calife ; il peut en changer la dernière année.
+oumma_l01_free_to_recognize_trigger = {
+	OR = {
+		oumma_l01_recognition_active_trigger = no
+		NOT = { has_variable = oumma_l01_recognition_recent }
+	}
+}
+
 oumma_l01_can_recognize_trigger = {
-	oumma_l01_caliphal_offer_trigger = { SEAT = $SEAT$ }
-	scope:actor = { prestige >= oumma_l01_recognition_cost }
-	scope:actor.primary_title = {
+	oumma_l01_caliphal_offer_trigger = { SEAT = $SEAT$ RULER = scope:actor CALIPH = scope:recipient }
+	scope:actor = {
+		oumma_l01_caliph_trigger = no
+		prestige >= oumma_l01_recognition_cost
+	}
+	scope:actor.primary_title = { oumma_l01_free_to_recognize_trigger = yes }
+}
+
+# Le calife démarche un souverain. Un calife rival ne se soumet qu'à l'hégémon.
+# Le siège n'est pas une cible à choisir : run_interaction n'en transmet aucune.
+oumma_l01_can_seek_recognition_trigger = {
+	oumma_l01_caliphal_pair_trigger = { RULER = scope:recipient CALIPH = scope:actor }
+	scope:actor = { gold >= oumma_l01_recognition_gift }
+	scope:recipient = {
 		OR = {
-			oumma_l01_recognition_active_trigger = no
+			oumma_l01_caliph_trigger = no
 			AND = {
-				var:oumma_l01_recognition_partner = $SEAT$
-				NOT = { has_variable = oumma_l01_recognition_recent }
+				oumma_l01_rival_caliph_trigger = yes
+				scope:actor = { oumma_l02_hegemon_trigger = yes }
 			}
 		}
+		primary_title = { oumma_l01_free_to_recognize_trigger = yes }
 	}
 }
 
 oumma_l01_can_invest_trigger = {
-	oumma_l01_caliphal_offer_trigger = { SEAT = $SEAT$ }
+	oumma_l01_caliphal_offer_trigger = { SEAT = $SEAT$ RULER = scope:actor CALIPH = scope:recipient }
 	scope:actor = { gold >= oumma_v07_investiture_gold }
 	scope:actor.primary_title = {
 		oumma_l01_recognition_active_trigger = yes
@@ -156,10 +198,10 @@ oumma_l01_can_invest_trigger = {
 }
 
 oumma_l01_can_protect_trigger = {
-	oumma_l01_enabled_trigger = yes
 	exists = $SEAT$
+	# Un calife rival est un souverain armé : seul un chef de la foi a un protecteur.
 	$SEAT$ = {
-		oumma_l01_caliphate_title_trigger = yes
+		oumma_l01_head_seat_trigger = yes
 		holder = $CALIPH$
 		oumma_l01_protection_active_trigger = no
 	}
@@ -195,7 +237,6 @@ oumma_l01_can_renew_protection_trigger = {
 }
 
 oumma_l01_can_request_support_trigger = {
-	oumma_l01_enabled_trigger = yes
 	scope:actor != scope:recipient
 	scope:actor = {
 		oumma_l01_signing_trigger = yes
@@ -230,7 +271,6 @@ oumma_l01_matching_protection_trigger = {
 }
 
 oumma_l01_request_current_trigger = {
-	oumma_l01_enabled_trigger = yes
 	exists = scope:oumma_l01_owner
 	exists = scope:oumma_l01_partner
 	exists = scope:oumma_l01_owner_tenure
@@ -248,7 +288,6 @@ oumma_l01_request_current_trigger = {
 }
 
 oumma_l01_can_call_defender_trigger = {
-	oumma_l01_enabled_trigger = yes
 	exists = $SEAT$
 	$SEAT$ = {
 		oumma_l01_matching_protection_trigger = { CALIPH = scope:actor PROTECTOR = scope:recipient }
@@ -279,21 +318,17 @@ oumma_l01_call_current_trigger = {
 }
 
 oumma_l01_main_caliph_protector_exists_trigger = {
-	trigger_if = {
-		limit = { oumma_l01_enabled_trigger = yes }
-		exists = global_var:oumma_main_caliph
-		OR = {
-			title:d_sunni ?= {
-				oumma_l01_protection_active_trigger = yes
-				holder = global_var:oumma_main_caliph
-			}
-			title:d_shiite ?= {
-				oumma_l01_protection_active_trigger = yes
-				holder = global_var:oumma_main_caliph
-			}
+	exists = global_var:oumma_main_caliph
+	OR = {
+		title:d_sunni ?= {
+			oumma_l01_protection_active_trigger = yes
+			holder = global_var:oumma_main_caliph
+		}
+		title:d_shiite ?= {
+			oumma_l01_protection_active_trigger = yes
+			holder = global_var:oumma_main_caliph
 		}
 	}
-	trigger_else = { exists = global_var:oumma_v07_protector }
 }
 
 oumma_l01_is_protector_trigger = {
@@ -306,14 +341,11 @@ oumma_l01_is_protector_trigger = {
 }
 
 oumma_l01_khutba_protector_current_trigger = {
-	trigger_if = {
-		limit = { oumma_l01_enabled_trigger = yes }
-		exists = scope:oumma_khutba_mandate_revision
-		scope:oumma_khutba_mandate ?= {
-			oumma_l01_protection_active_trigger = yes
-			holder = scope:oumma_khutba_caliph
-			var:oumma_l01_protection_signer = scope:oumma_khutba_protector
-			var:oumma_l01_protection_revision = scope:oumma_khutba_mandate_revision
-		}
+	exists = scope:oumma_khutba_mandate_revision
+	scope:oumma_khutba_mandate ?= {
+		oumma_l01_protection_active_trigger = yes
+		holder = scope:oumma_khutba_caliph
+		var:oumma_l01_protection_signer = scope:oumma_khutba_protector
+		var:oumma_l01_protection_revision = scope:oumma_khutba_mandate_revision
 	}
 }

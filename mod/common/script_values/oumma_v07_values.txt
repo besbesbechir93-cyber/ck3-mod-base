@@ -25,7 +25,7 @@ oumma_v07_ulema_target = {
 	add = { value = piety_level multiply = 3 }
 	if = { limit = { oumma_v07_muslim_war_trigger = yes } add = -15 }
 	if = { limit = { has_character_modifier = oumma_v07_waqf_confiscated_modifier } add = -25 }
-	if = { limit = { has_variable = oumma_v07_anticaliph } add = -15 }
+	if = { limit = { oumma_l01_rival_caliph_trigger = yes } add = -15 }
 	min = 0
 	max = 100
 }
@@ -48,7 +48,7 @@ oumma_v07_ulema_step = {
 
 oumma_v07_investiture_gold = 100
 oumma_v07_protector_prestige = 500
-oumma_v07_anticaliph_piety = 1000
+oumma_v07_anticaliph_piety = 750
 
 ############################
 # Mamelouks (MAM-02)
@@ -161,21 +161,11 @@ oumma_v07_madhhab_cost = {
 # 0.8.5 : puissance d'un membre dans son mouvement (tri, chef, affichage)
 oumma_v08_mv_power = {
 	value = 0
-	if = { # L03-2 : comtés attribués au membre, sans double comptage
-		limit = {
-			oumma_l01_enabled_trigger = yes
-			has_variable = oumma_l03_mv_counties
-		}
+	if = { # comtés attribués au membre, sans double comptage (oumma_cycle_effects.txt)
+		limit = { has_variable = oumma_l03_mv_counties }
 		add = {
 			value = var:oumma_l03_mv_counties
 			desc = OUMMA_L03_POWER_COUNTIES
-		}
-	}
-	else_if = {
-		limit = { oumma_l01_enabled_trigger = no }
-		add = {
-			value = realm_size
-			desc = OUMMA_V08_POWER_REALM
 		}
 	}
 	add = {

@@ -1,0 +1,3168 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_thughur_story.py : ne pas modifier à la main.
+namespace = oumma_thughur
+
+oumma_thughur.0001 = {
+	type = character_event
+	title = oumma_thughur.0001.t
+	desc = oumma_thughur.0001.desc
+	theme = realm
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_thughur.0001.a
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_thughur.0001.b
+		custom_tooltip = oumma_thughur_lamos_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 10 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_diplomacy_lifestyle_xp = 500
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_thughur.0001.c
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_thughur_zeal_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_thughur.0090 = {
+	type = character_event
+	title = oumma_thughur.0090.t
+	desc = oumma_thughur.0090.desc
+	theme = martial
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_thughur.0090.a
+		custom_tooltip = oumma_thughur_zeal_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 15 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_thughur.0090.b
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -5 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_thughur.0090.c
+		custom_tooltip = oumma_thughur_lamos_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 10 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_gain
+			craven = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_thughur.0010 = {
+	type = character_event
+	title = oumma_thughur.0010.t
+	desc = oumma_thughur.0010.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_10 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_10 value = yes } }
+	}
+	option = {
+		name = oumma_thughur.0010.a
+		custom_tooltip = oumma_thughur_zeal_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 20 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -5 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_thughur_braid_modifier years = 10 }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_thughur.0010.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_thughur_zeal_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+}
+
+oumma_thughur.0011 = {
+	type = character_event
+	title = oumma_thughur.0011.t
+	desc = oumma_thughur.0011.desc
+	theme = diplomacy
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		current_date < 879.1.1
+		scope:story = { NOT = { has_variable = seen_11 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_11 value = yes } }
+	}
+	option = {
+		name = oumma_thughur.0011.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -15 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { oumma_thughur_burn_effect = { YEARS = 10 } }
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_thughur.0011.b
+		custom_tooltip = oumma_thughur_lamos_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -5 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 2 }
+		add_piety = minor_piety_loss
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_gain
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_thughur.0011.c
+		custom_tooltip = oumma_thughur_lamos_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 25 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_captives_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = captives add = 10 }
+				clamp_variable = { name = captives min = 0 max = 100 }
+			}
+		}
+		add_dread = minor_dread_gain
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			compassionate = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_thughur.0012 = {
+	type = character_event
+	title = oumma_thughur.0012.t
+	desc = oumma_thughur.0012.desc
+	theme = court
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:guest
+		animation = storyteller
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		current_date >= 930.1.1
+		scope:story = { NOT = { has_variable = seen_12 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_12 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:guest ?= { is_alive = yes } } }
+					oumma_thughur_person_effect = { ROLE = guest NAME = Ahmad AGE = 32 FAITH = scope:host.faith RITE = scope:host.rite CULTURE = culture:bedouin EDUCATION = education_learning_4 TRAIT = arrogant }
+				}
+			}
+		}
+		scope:story.var:guest ?= { save_scope_as = guest }
+	}
+	option = {
+		name = oumma_thughur.0012.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_thughur_zeal_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 20 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		add_courtier = scope:guest
+		scope:guest ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 50 } }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_thughur.0012.b
+		custom_tooltip = oumma_thughur_zeal_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_loss
+			arrogant = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_thughur.0012.c
+		add_prestige = medium_prestige_loss
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_thughur.0013 = {
+	type = character_event
+	title = oumma_thughur.0013.t
+	desc = oumma_thughur.0013.desc
+	theme = friendly
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:akrites
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_13 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_13 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:akrites ?= { is_alive = yes } } }
+					oumma_thughur_person_effect = { ROLE = akrites NAME = Basileios AGE = 26 FAITH = faith:orthodox RITE = rite:byzantine_rite CULTURE = culture:greek EDUCATION = education_martial_4 TRAIT = gregarious }
+				}
+			}
+		}
+		scope:story.var:akrites ?= { save_scope_as = akrites }
+	}
+	option = {
+		name = oumma_thughur.0013.a
+		duel = {
+			skill = prowess
+			target = scope:akrites
+			50 = {
+				desc = oumma_thughur.0013.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0013.a_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 15 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					custom_tooltip = oumma_thughur_lamos_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = 5 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0013.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0013.a_lose
+					left_icon = root
+					increase_wounds_effect = { REASON = duel }
+					custom_tooltip = oumma_thughur_lamos_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = 10 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = medium_stress_impact_gain
+			brave = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_thughur.0013.b
+		custom_tooltip = oumma_thughur_lamos_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 20 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = friend value = yes } } }
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_thughur.0013.c
+		duel = {
+			skill = diplomacy
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_thughur.0013.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0013.c_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 10 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_lamos_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = -10 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+					add_courtier = scope:akrites
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0013.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0013.c_lose
+					left_icon = root
+					custom_tooltip = oumma_thughur_lamos_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = 5 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_thughur.0014 = {
+	type = character_event
+	title = oumma_thughur.0014.t
+	desc = oumma_thughur.0014.desc
+	theme = faith
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		current_date >= 935.1.1
+		current_date < 1000.1.1
+		title:c_edessa.holder.top_liege ?= root.top_liege
+		scope:story = { NOT = { has_variable = seen_14 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_14 value = yes } }
+	}
+	option = {
+		name = oumma_thughur.0014.a
+		custom_tooltip = oumma_thughur_lamos_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 30 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_gold = medium_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_thughur.0014.b
+		custom_tooltip = oumma_thughur_lamos_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -20 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 15 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			zealous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_thughur.0014.c
+		custom_tooltip = oumma_thughur_lamos_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 20 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_loss
+		add_learning_lifestyle_xp = 750
+		stress_and_fulfillment_impact = {
+			cynical = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_thughur.0015 = {
+	type = character_event
+	title = oumma_thughur.0015.t
+	desc = oumma_thughur.0015.desc
+	theme = intrigue
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:general
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_15 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_15 value = yes } }
+		title:e_byzantium.holder ?= { save_scope_as = emperor }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:general ?= { is_alive = yes } } }
+					oumma_thughur_person_effect = { ROLE = general NAME = Andronikos AGE = 41 FAITH = faith:orthodox RITE = rite:byzantine_rite CULTURE = culture:greek EDUCATION = education_martial_4 TRAIT = just }
+				}
+			}
+		}
+		scope:story.var:general ?= { save_scope_as = general }
+	}
+	option = {
+		name = oumma_thughur.0015.a
+		custom_tooltip = oumma_thughur_lamos_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -20 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_thughur_general_modifier years = 15 }
+		add_courtier = scope:general
+		scope:general ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 80 } }
+		hidden_effect = { scope:story = { set_variable = { name = general_here value = yes } } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_thughur.0015.b
+		custom_tooltip = oumma_thughur_lamos_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 30 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			just = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_thughur.0015.c
+		duel = {
+			skill = intrigue
+			target = scope:general
+			50 = {
+				desc = oumma_thughur.0015.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0015.c_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_lamos_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = -5 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_zeal_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 10 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_thughur_general_modifier years = 25 }
+					add_courtier = scope:general
+					hidden_effect = { scope:story = { set_variable = { name = general_here value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0015.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0015.c_lose
+					left_icon = root
+					custom_tooltip = oumma_thughur_lamos_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = 10 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_zeal_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = -15 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_thughur.0016 = {
+	type = character_event
+	title = oumma_thughur.0016.t
+	desc = oumma_thughur.0016.desc
+	theme = family
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:captive
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_16 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_16 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:captive ?= { is_alive = yes } } }
+					oumma_thughur_person_effect = { ROLE = captive NAME = Harith AGE = 27 FAITH = scope:host.faith RITE = scope:host.rite CULTURE = scope:host.culture EDUCATION = education_martial_3 TRAIT = brave }
+				}
+			}
+		}
+		scope:story.var:captive ?= { save_scope_as = captive }
+	}
+	option = {
+		name = oumma_thughur.0016.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_thughur_lamos_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 5 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_thughur.0016.b
+		custom_tooltip = oumma_thughur_zeal_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 15 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		hidden_effect = { scope:story = { set_variable = { name = cousin value = yes } } }
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+			honest = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_thughur.0016.c
+		duel = {
+			skill = learning
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_thughur.0016.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0016.c_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 10 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					hidden_effect = { scope:story = { set_variable = { name = cousin value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0016.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0016.c_lose
+					left_icon = root
+					add_prestige = minor_prestige_loss
+					hidden_effect = { scope:story = { set_variable = { name = cousin value = yes } } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_thughur.0017 = {
+	type = character_event
+	title = oumma_thughur.0017.t
+	desc = oumma_thughur.0017.desc
+	theme = martial
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_17 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_17 value = yes } }
+	}
+	option = {
+		name = oumma_thughur.0017.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_thughur_zeal_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_thughur_beacons_modifier years = 25 }
+		hidden_effect = { scope:story = { set_variable = { name = beacons value = yes } } }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_thughur.0017.b
+		duel = {
+			skill = intrigue
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_thughur.0017.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0017.b_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 10 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_lamos_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = -10 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+					hidden_effect = { scope:story = { set_variable = { name = false_fires value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0017.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0017.b_lose
+					left_icon = root
+					custom_tooltip = oumma_thughur_lamos_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = -15 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_zeal_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = -10 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_thughur.0017.c
+		custom_tooltip = oumma_thughur_lamos_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 15 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 1000
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_thughur.0018 = {
+	type = character_event
+	title = oumma_thughur.0018.t
+	desc = oumma_thughur.0018.desc
+	theme = diplomacy
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_18 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_18 value = yes } }
+	}
+	option = {
+		name = oumma_thughur.0018.a
+		custom_tooltip = oumma_thughur_lamos_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 20 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_compassion = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_thughur.0018.b
+		custom_tooltip = oumma_thughur_lamos_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 10 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = friend value = yes } } }
+		stress_and_fulfillment_impact = {
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_thughur.0018.c
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -10 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			zealous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_thughur.0019 = {
+	type = character_event
+	title = oumma_thughur.0019.t
+	desc = oumma_thughur.0019.desc
+	theme = stewardship
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:captives >= 15
+
+		scope:story = { NOT = { has_variable = seen_19 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_19 value = yes } }
+	}
+	option = {
+		name = oumma_thughur.0019.a
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_thughur_zeal_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 20 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_honor = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_thughur.0019.b
+		add_gold = minor_gold_value
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_thughur.0019.c
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_thughur_zeal_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -25 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+			greedy = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_greed = 0.5 }
+		}
+	}
+}
+
+oumma_thughur.0020 = {
+	type = character_event
+	title = oumma_thughur.0020.t
+	desc = oumma_thughur.0020.desc
+	theme = martial
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:guest
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		current_date < 965.1.1
+		scope:story = { NOT = { has_variable = seen_20 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_20 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:guest ?= { is_alive = yes } } }
+					oumma_thughur_person_effect = { ROLE = guest NAME = Bishr AGE = 38 FAITH = scope:host.faith RITE = scope:host.rite CULTURE = culture:greek EDUCATION = education_martial_4 TRAIT = brave }
+				}
+			}
+		}
+		scope:story.var:guest ?= { save_scope_as = guest }
+	}
+	option = {
+		name = oumma_thughur.0020.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		duel = {
+			skill = martial
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_thughur.0020.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0020.a_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_captives_p45
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = captives add = 45 }
+							clamp_variable = { name = captives min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_zeal_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 25 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_lamos_m35
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = -35 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+					add_gold = massive_gold_value
+					add_prestige = massive_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0020.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0020.a_lose
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = -15 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_lamos_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = -20 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_thughur.0020.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_thughur_captives_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = captives add = 15 }
+				clamp_variable = { name = captives min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -15 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_gold = medium_gold_value
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_thughur.0020.c
+		custom_tooltip = oumma_thughur_lamos_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 10 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_gold = medium_gold_value
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			brave = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_thughur.0030 = {
+	type = character_event
+	title = oumma_thughur.0030.t
+	desc = oumma_thughur.0030.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_thughur.0030.a
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -10 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_captives_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = captives add = 15 }
+				clamp_variable = { name = captives min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { oumma_thughur_burn_effect = { YEARS = 5 } }
+		add_gold = minor_gold_value
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_thughur.0030.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		duel = {
+			skill = martial
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_thughur.0030.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0030.b_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 20 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_lamos_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = -20 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_captives_p30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = captives add = 30 }
+							clamp_variable = { name = captives min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { oumma_thughur_burn_effect = { YEARS = 10 } }
+					add_gold = major_gold_value
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0030.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0030.b_lose
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = -10 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_lamos_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = -15 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+					increase_wounds_effect = { REASON = battle }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_thughur.0030.c
+		duel = {
+			skill = intrigue
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_thughur.0030.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0030.c_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 25 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_lamos_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = lamos add = -15 }
+							clamp_variable = { name = lamos min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_captives_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = captives add = 25 }
+							clamp_variable = { name = captives min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					add_gold = medium_gold_value
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0030.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0030.c_lose
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = -15 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_thughur_captives_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = captives add = -10 }
+							clamp_variable = { name = captives min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_thughur.0030.d
+		trigger = {
+			custom_tooltip = {
+				text = oumma_thughur_past_choice_tt
+				scope:story = { has_variable = false_fires }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 20 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -20 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_captives_p35
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = captives add = 35 }
+				clamp_variable = { name = captives min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { oumma_thughur_burn_effect = { YEARS = 10 } }
+		add_gold = major_gold_value
+		add_prestige = major_prestige_gain
+		hidden_effect = { scope:story = { remove_variable = false_fires } }
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+oumma_thughur.0035 = {
+	type = character_event
+	title = oumma_thughur.0035.t
+	desc = oumma_thughur.0035.desc
+	theme = diplomacy
+	override_background = { reference = bp3_riverside }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:captive ?= { save_scope_as = captive }
+	}
+	option = {
+		name = oumma_thughur.0035.a
+		custom_tooltip = oumma_thughur_captives_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = captives add = -25 }
+				clamp_variable = { name = captives min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 25 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_piety = major_piety_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_thughur.0035.b
+		custom_tooltip = oumma_thughur_captives_m60
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = captives add = -60 }
+				clamp_variable = { name = captives min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_p40
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 40 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -15 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_piety = massive_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			greedy = medium_stress_impact_gain
+			zealous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_compassion = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_thughur.0035.c
+		custom_tooltip = oumma_thughur_captives_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = captives add = -20 }
+				clamp_variable = { name = captives min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 5 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = oumma_thughur.0035.d
+		trigger = {
+			custom_tooltip = {
+				text = oumma_thughur_past_choice_tt
+				scope:story = { has_variable = cousin }
+				scope:story.var:captive ?= { is_alive = yes }
+			}
+		}
+		custom_tooltip = oumma_thughur_captives_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = captives add = -25 }
+				clamp_variable = { name = captives min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 25 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_loss
+		add_prestige = major_prestige_gain
+		custom_tooltip = oumma_thughur_cousin_home_tt
+		hidden_effect = {
+			scope:captive ?= { add_opinion = { target = root modifier = love_opinion opinion = 60 } }
+			if = {
+				limit = { exists = scope:captive }
+				add_courtier = scope:captive
+			}
+			scope:story = { remove_variable = cousin }
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+oumma_thughur.0037 = {
+	type = character_event
+	title = oumma_thughur.0037.t
+	desc = oumma_thughur.0037.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = writing
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_thughur.0037.a
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_thughur_zeal_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 20 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_thughur_houses_modifier years = 20 }
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_thughur.0037.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_thughur.0037.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0037.b_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 20 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					add_gold = medium_gold_value
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0037.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0037.b_lose
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 5 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					add_piety = minor_piety_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_thughur.0039 = {
+	type = character_event
+	title = oumma_thughur.0039.t
+	desc = oumma_thughur.0039.desc
+	theme = war
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_thughur_theme_near_trigger = yes
+	}
+	option = {
+		name = oumma_thughur.0039.a
+		oumma_thughur_push_effect = yes
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -30 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 90
+		}
+	}
+	option = {
+		name = oumma_thughur.0039.b
+		custom_tooltip = oumma_thughur_zeal_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -20 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_thughur.0100 = {
+	type = character_event
+	title = oumma_thughur.0100.t
+	desc = oumma_thughur.0100.desc
+	theme = emperor
+	override_background = { reference = ep3_byzantium_throneroom }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner ?= { is_alive = yes is_landed = yes }
+	}
+	option = {
+		name = oumma_thughur.0100.a
+		oumma_thughur_rum_march_effect = yes
+		ai_chance = {
+			base = 75
+		}
+	}
+	option = {
+		name = oumma_thughur.0100.b
+		custom_tooltip = oumma_thughur_rum_waits_tt
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 15 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_thughur.0101 = {
+	type = character_event
+	title = oumma_thughur.0101.t
+	desc = oumma_thughur.0101.desc
+	theme = war
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = war_defender
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_thughur.0101.a
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			gluttonous = major_stress_impact_gain
+			temperate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_thughur.0101.b
+		duel = {
+			skill = martial
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_thughur.0101.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0101.b_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 20 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0101.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0101.b_lose
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = -15 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					top_liege = { add_character_modifier = { modifier = oumma_thughur_famine_modifier years = 1 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_thughur.0101.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_thughur_past_choice_tt
+				scope:story = { has_variable = beacons }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 15 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+oumma_thughur.0110 = {
+	type = character_event
+	title = oumma_thughur.0110.t
+	desc = oumma_thughur.0110.desc
+	theme = war
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_110 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_110 value = yes } }
+	}
+	option = {
+		name = oumma_thughur.0110.a
+		duel = {
+			skill = martial
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_thughur.0110.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0110.a_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 25 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					add_prestige = massive_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0110.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0110.a_lose
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = -20 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_thughur.0110.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_thughur_zeal_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 20 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_thughur.0110.c
+		custom_tooltip = oumma_thughur_zeal_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -15 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_loss
+			zealous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_thughur.0111 = {
+	type = character_event
+	title = oumma_thughur.0111.t
+	desc = oumma_thughur.0111.desc
+	theme = battle
+	override_background = { reference = battlefield }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_111 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_111 value = yes } }
+		scope:story.var:general ?= { save_scope_as = general }
+	}
+	option = {
+		name = oumma_thughur.0111.a
+		duel = {
+			skill = prowess
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_thughur.0111.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0111.a_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 20 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					add_prestige = massive_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0111.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0111.a_lose
+					left_icon = root
+					increase_wounds_effect = { REASON = battle }
+					custom_tooltip = oumma_thughur_zeal_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = -10 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = major_stress_impact_gain
+			brave = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_thughur.0111.b
+		duel = {
+			skill = martial
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_thughur.0111.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0111.b_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 15 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0111.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0111.b_lose
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = -15 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_thughur.0111.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_thughur_past_choice_tt
+				scope:story = { has_variable = general_here }
+				scope:story.var:general ?= { is_alive = yes }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 15 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+oumma_thughur.0112 = {
+	type = character_event
+	title = oumma_thughur.0112.t
+	desc = oumma_thughur.0112.desc
+	theme = war
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = aggressive_sword
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_112 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_112 value = yes } }
+		scope:story.var:akrites ?= { save_scope_as = akrites }
+	}
+	option = {
+		name = oumma_thughur.0112.a
+		custom_tooltip = oumma_thughur_zeal_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 15 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		add_dread = medium_dread_gain
+		custom_tooltip = oumma_thughur_captives_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = captives add = 10 }
+				clamp_variable = { name = captives min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_thughur.0112.b
+		duel = {
+			skill = intrigue
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_thughur.0112.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0112.b_win
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 20 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					add_piety = major_piety_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0112.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_thughur.0112.b_lose
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = -10 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					increase_wounds_effect = { REASON = battle }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_thughur.0112.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_thughur_past_choice_tt
+				scope:story = { has_variable = friend }
+				scope:story.var:akrites ?= { is_alive = yes }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 15 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 80
+		}
+	}
+}
+
+oumma_thughur.0113 = {
+	type = character_event
+	title = oumma_thughur.0113.t
+	desc = oumma_thughur.0113.desc
+	theme = war
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_113 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_113 value = yes } }
+	}
+	option = {
+		name = oumma_thughur.0113.a
+		custom_tooltip = oumma_thughur_zeal_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 20 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+			generous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_thughur.0113.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_thughur_zeal_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_thughur.0113.c
+		add_gold = major_gold_value
+		custom_tooltip = oumma_thughur_zeal_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -25 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_loss
+			compassionate = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_greed = 0.5 }
+		}
+	}
+}
+
+oumma_thughur.0114 = {
+	type = character_event
+	title = oumma_thughur.0114.t
+	desc = oumma_thughur.0114.desc
+	theme = diplomacy
+	override_background = { reference = ep3_military_tent }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+		title:e_byzantium.holder = {
+			any_character_war = {
+				using_cb = oumma_thughur_rum_war
+				primary_attacker = prev
+			}
+		}
+		is_independent_ruler = yes
+
+		scope:story = { NOT = { has_variable = seen_114 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_114 value = yes } }
+	}
+	option = {
+		name = oumma_thughur.0114.a
+		custom_tooltip = oumma_thughur_lamos_p35
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 35 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_zeal_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -20 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_loss
+		custom_tooltip = oumma_thughur_rum_peace_tt
+		hidden_effect = {
+			scope:story = { remove_variable = war }
+			title:e_byzantium.holder = {
+				random_character_war = {
+					limit = {
+						using_cb = oumma_thughur_rum_war
+						primary_attacker = prev
+					}
+					end_war = white_peace
+				}
+			}
+			trigger_event = { id = oumma_thughur.0220 days = 8 }
+		}
+		ai_chance = {
+			base = 35
+			modifier = { add = 30 scope:story.var:zeal <= 35 }
+		}
+	}
+	option = {
+		name = oumma_thughur.0114.b
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_thughur.0114.c
+		custom_tooltip = oumma_thughur_lamos_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 10 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_thughur.0115 = {
+	type = character_event
+	title = oumma_thughur.0115.t
+	desc = oumma_thughur.0115.desc
+	theme = war
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_115 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_115 value = yes } }
+	}
+	option = {
+		name = oumma_thughur.0115.a
+		random_list = {
+			45 = {
+				desc = oumma_thughur.0115.a_1
+				modifier = { add = 20 scope:story.var:zeal >= 60 }
+				send_interface_toast = {
+					title = oumma_thughur.0115.a_1
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_p30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = 30 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+					top_liege = { remove_character_modifier = oumma_thughur_famine_modifier }
+				}
+			}
+			55 = {
+				desc = oumma_thughur.0115.a_2
+				send_interface_toast = {
+					title = oumma_thughur.0115.a_2
+					left_icon = root
+					custom_tooltip = oumma_thughur_zeal_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = zeal add = -20 }
+							clamp_variable = { name = zeal min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_loss
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_thughur.0115.b
+		custom_tooltip = oumma_thughur_zeal_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		add_stress = major_stress_gain
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			deceitful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_thughur.0115.c
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_thughur.0140 = {
+	type = character_event
+	title = oumma_thughur.0140.t
+	desc = oumma_thughur.0140.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		is_landed = yes
+		exists = scope:story
+	}
+	option = {
+		name = oumma_thughur.0140.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		add_piety = major_piety_gain
+		custom_tooltip = oumma_thughur_caliph_helps_tt
+		hidden_effect = {
+			scope:defender ?= {
+				add_gold = 200
+				spawn_army = {
+					name = oumma_thughur_ghazi_army
+					levies = oumma_thughur_ghazi_levies
+					men_at_arms = { type = light_horsemen stacks = 6 }
+					location = capital_province
+					uses_supply = no
+					inheritable = yes
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_thughur.0140.b
+		add_piety = medium_piety_gain
+		custom_tooltip = oumma_thughur_caliph_prays_tt
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_thughur.0140.c
+		add_dread = medium_dread_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_thughur.0210 = {
+	type = character_event
+	title = oumma_thughur.0210.t
+	desc = oumma_thughur.0210.desc
+	theme = war
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = war_over_win
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_thughur.0210.a
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_captives_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = captives add = 20 }
+				clamp_variable = { name = captives min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		add_prestige = massive_prestige_gain
+		add_stress = major_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_thughur.0210.b
+		custom_tooltip = oumma_thughur_zeal_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 25 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = -10 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_captives_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = captives add = 25 }
+				clamp_variable = { name = captives min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { oumma_thughur_burn_effect = { YEARS = 10 } }
+		add_prestige = massive_prestige_gain
+		add_gold = major_gold_value
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_gain
+			wrathful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_boldness = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_thughur.0210.c
+		custom_tooltip = oumma_thughur_lamos_p35
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 35 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_piety = major_piety_gain
+		add_prestige = major_prestige_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			vengeful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_compassion = 0.4 }
+		}
+	}
+}
+
+oumma_thughur.0211 = {
+	type = character_event
+	title = oumma_thughur.0211.t
+	desc = oumma_thughur.0211.desc
+	theme = war
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:emperor
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		title:e_byzantium.holder ?= { save_scope_as = emperor }
+	}
+	option = {
+		name = oumma_thughur.0211.a
+		add_piety = major_piety_gain
+		add_character_modifier = { modifier = oumma_thughur_exile_modifier years = 15 }
+		add_character_modifier = { modifier = oumma_claim_hunted_modifier years = 3 }
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_gain
+		}
+		hidden_effect = {
+			set_global_variable = { name = oumma_thughur_quiet value = yes years = 25 }
+			scope:story ?= { end_story = yes }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_thughur.0211.b
+		random_list = {
+			50 = {
+				desc = oumma_thughur.0211.b_1
+				send_interface_toast = {
+					title = oumma_thughur.0211.b_1
+					left_icon = root
+					add_piety = massive_piety_gain
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_thughur.0211.b_2
+				send_interface_toast = {
+					title = oumma_thughur.0211.b_2
+					left_icon = root
+					add_piety = massive_piety_gain
+					increase_wounds_effect = { REASON = battle }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = major_stress_impact_gain
+			zealous = major_stress_impact_loss
+		}
+		hidden_effect = {
+			set_global_variable = { name = oumma_thughur_quiet value = yes years = 25 }
+			scope:story ?= { end_story = yes }
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_zeal = 0.4 }
+		}
+	}
+}
+
+oumma_thughur.0212 = {
+	type = character_event
+	title = oumma_thughur.0212.t
+	desc = oumma_thughur.0212.desc
+	theme = realm
+	override_background = { reference = village }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=thughur_end|how=themes"
+			oumma_log_date_effect = yes
+		}
+	}
+	option = {
+		name = oumma_thughur.0212.a
+		add_character_modifier = { modifier = oumma_thughur_themes_modifier years = 40 }
+		add_prestige = massive_prestige_gain
+		house ?= { add_house_modifier = { modifier = oumma_thughur_themes_modifier years = 50 } }
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_loss
+		}
+		hidden_effect = {
+			set_global_variable = { name = oumma_thughur_quiet value = yes years = 25 }
+			scope:story ?= { end_story = yes }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_thughur.0212.b
+		add_character_modifier = { modifier = oumma_thughur_themes_modifier years = 40 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		add_stress = medium_stress_loss
+		add_piety = major_piety_gain
+		hidden_effect = {
+			set_global_variable = { name = oumma_thughur_quiet value = yes years = 25 }
+			scope:story ?= { end_story = yes }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_thughur.0212.c
+		custom_tooltip = oumma_thughur_zeal_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = -20 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_thughur.0220 = {
+	type = character_event
+	title = oumma_thughur.0220.t
+	desc = oumma_thughur.0220.desc
+	theme = war
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_thughur.0220.a
+		custom_tooltip = oumma_thughur_zeal_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 5 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_thughur_lamos_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 10 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_thughur.0220.b
+		custom_tooltip = oumma_thughur_lamos_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = lamos add = 20 }
+				clamp_variable = { name = lamos min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_thughur.0220.c
+		custom_tooltip = oumma_thughur_zeal_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = zeal add = 10 }
+				clamp_variable = { name = zeal min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_thughur.0200 = {
+	type = character_event
+	title = oumma_thughur.0200.t
+	desc = oumma_thughur.0200.desc
+	theme = diplomacy
+	override_background = { reference = bp3_riverside }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_thughur.0200.a
+		add_character_modifier = { modifier = oumma_thughur_customs_modifier years = 40 }
+		add_gold = major_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_stress = major_stress_loss
+		add_prestige = major_prestige_gain
+		hidden_effect = {
+			set_global_variable = { name = oumma_thughur_quiet value = yes years = 25 }
+			scope:story ?= { end_story = yes }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_thughur.0200.b
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		add_character_modifier = { modifier = oumma_thughur_customs_modifier years = 80 }
+		house ?= { add_house_modifier = { modifier = oumma_thughur_customs_modifier years = 60 } }
+		add_prestige = massive_prestige_gain
+		hidden_effect = {
+			set_global_variable = { name = oumma_thughur_quiet value = yes years = 25 }
+			scope:story ?= { end_story = yes }
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+}
+
+oumma_thughur.0201 = {
+	type = character_event
+	title = oumma_thughur.0201.t
+	desc = oumma_thughur.0201.desc
+	theme = faith
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_thughur.0201.a
+		add_character_modifier = { modifier = oumma_thughur_gate_modifier years = 50 }
+		add_piety = massive_piety_gain
+		add_prestige = major_prestige_gain
+		house ?= { add_house_modifier = { modifier = oumma_thughur_gate_modifier years = 50 } }
+		hidden_effect = {
+			set_global_variable = { name = oumma_thughur_quiet value = yes years = 25 }
+			scope:story ?= { end_story = yes }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_thughur.0201.b
+		add_character_modifier = { modifier = oumma_thughur_gate_modifier years = 30 }
+		add_stress = major_stress_loss
+		add_piety = major_piety_gain
+		hidden_effect = {
+			set_global_variable = { name = oumma_thughur_quiet value = yes years = 25 }
+			scope:story ?= { end_story = yes }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_thughur.0202 = {
+	type = character_event
+	title = oumma_thughur.0202.t
+	desc = oumma_thughur.0202.desc
+	theme = realm
+	override_background = { reference = alley_day }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_thughur.0202.a
+		capital_county ?= { change_prosperity_level = 3 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		add_stress = medium_stress_loss
+		hidden_effect = {
+			set_global_variable = { name = oumma_thughur_quiet value = yes years = 25 }
+			scope:story ?= { end_story = yes }
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_thughur.0202.b
+		add_piety = medium_piety_gain
+		add_prestige = minor_prestige_gain
+		hidden_effect = {
+			set_global_variable = { name = oumma_thughur_quiet value = yes years = 25 }
+			scope:story ?= { end_story = yes }
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_thughur.9980 = {
+	scope = landed_title
+	hidden = yes
+	trigger = {
+		exists = scope:story
+	}
+	immediate = {
+		scope:story = { oumma_thughur_transfer_effect = yes }
+	}
+}

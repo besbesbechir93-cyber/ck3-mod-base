@@ -1,0 +1,64 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
+activity_invite_rule_oumma_students = {
+	effect = {
+		every_courtier = {
+			limit = {
+				oumma_v06_exam_base_candidate_trigger = yes
+				bannable_serving_diarch_trigger = no
+			}
+			add_to_list = characters
+		}
+		every_vassal = {
+			limit = { highest_held_title_tier >= tier_county }
+			every_courtier = {
+				limit = { oumma_v06_exam_base_candidate_trigger = yes }
+				add_to_list = characters
+			}
+		}
+		every_vassal = {
+			limit = {
+				OR = {
+					oumma_caliphal_in_service_trigger = yes
+					AND = {
+						OR = { has_trait = oumma_faqih has_trait = oumma_muallim }
+						OR = {
+							scope:oumma_majlis_scale ?= flag:oumma_majlis_grand
+							scope:oumma_furusiyya_scale ?= flag:oumma_furusiyya_grand
+						}
+					}
+				}
+				oumma_v06_exam_base_candidate_trigger = yes
+			}
+			add_to_list = characters
+		}
+	}
+}
+
+# Grand examen : les diplômés des royaumes musulmans voisins viennent juger ou se présenter
+activity_invite_rule_oumma_foreign_masters = {
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					scope:oumma_majlis_scale ?= flag:oumma_majlis_grand
+					scope:oumma_furusiyya_scale ?= flag:oumma_furusiyya_grand
+				}
+			}
+			every_neighboring_top_liege_realm_owner = {
+				limit = { oumma_is_muslim_trigger = yes }
+				every_courtier = {
+					limit = {
+						is_adult = yes
+						OR = {
+							has_trait = oumma_faqih
+							has_trait = oumma_mujtahid
+							has_trait = oumma_muallim
+							has_trait = oumma_ustadh
+						}
+					}
+					add_to_list = characters
+				}
+			}
+		}
+	}
+}

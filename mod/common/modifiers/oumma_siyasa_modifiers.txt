@@ -1,0 +1,54 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_siyasa.py : ne pas modifier à la main.
+
+oumma_iqta_county_modifier = {
+	icon = county_modifier_control_mixed
+	urban_tax_mult = -0.4
+	agricultural_tax_mult = -0.4
+	civic_tax_mult = -0.4
+	levy_size = 0.75
+	garrison_size = 0.25
+	popular_opinion_add = -10
+}
+
+oumma_iqta_soldier_modifier = {
+	icon = economy_positive
+	monthly_income = 0.5
+	monthly_prestige = 0.25
+	opinion_of_liege = 15
+}
+
+oumma_siyasa_drought_modifier = {
+	icon = county_modifier_prosperity_negative
+	agricultural_tax_mult = -0.3
+	prosperity_growth_factor = -0.25
+}
+
+oumma_siyasa_relief_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 20
+}
+
+oumma_siyasa_flight_modifier = {
+	icon = county_modifier_prosperity_negative
+	agricultural_tax_mult = -0.2
+	prosperity_growth_factor = -0.15
+	popular_opinion_add = -10
+}
+
+oumma_siyasa_road_modifier = {
+	icon = county_modifier_corruption_negative
+	urban_tax_mult = -0.2
+	travel_danger = 15
+}
+
+oumma_siyasa_preacher_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -20
+	control_baseline_add = -10
+}
+
+oumma_siyasa_debased_modifier = {
+	icon = economy_negative
+	monthly_income_mult = -0.05
+	character_capital_popular_opinion_add = -10
+}

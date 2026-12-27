@@ -1,0 +1,7 @@
+﻿# Banc de la campagne observateur « mécaniques ».
+yearly_global_pulse = { on_actions = { oumma_qa_timeline_yearly } }
+
+oumma_qa_timeline_yearly = {
+	trigger = { has_game_rule = oumma_qa_timeline_on }
+	events = { oumma_qa_timeline.0001 }
+}

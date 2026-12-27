@@ -1,0 +1,62 @@
+﻿# Territorial title scope. Keep the ten latest changes per branch, newest first.
+# All fields belong to the same row and only move when a change is recorded.
+oumma_caliphal_shift_history_entry_effect = {
+	if = {
+		limit = { has_variable = oumma_history_$BRANCH$_$FROM$_year }
+		set_variable = { name = oumma_history_$BRANCH$_$TO$_year value = var:oumma_history_$BRANCH$_$FROM$_year }
+		set_variable = { name = oumma_history_$BRANCH$_$TO$_month value = var:oumma_history_$BRANCH$_$FROM$_month }
+		set_variable = { name = oumma_history_$BRANCH$_$TO$_day value = var:oumma_history_$BRANCH$_$FROM$_day }
+		set_variable = { name = oumma_history_$BRANCH$_$TO$_kind value = var:oumma_history_$BRANCH$_$FROM$_kind }
+		set_variable = { name = oumma_history_$BRANCH$_$TO$_reason value = var:oumma_history_$BRANCH$_$FROM$_reason }
+		set_variable = { name = oumma_history_$BRANCH$_$TO$_authority value = var:oumma_history_$BRANCH$_$FROM$_authority }
+		set_variable = { name = oumma_history_$BRANCH$_$TO$_outgoing value = var:oumma_history_$BRANCH$_$FROM$_outgoing }
+		set_variable = { name = oumma_history_$BRANCH$_$TO$_incoming value = var:oumma_history_$BRANCH$_$FROM$_incoming }
+	}
+}
+
+oumma_caliphal_record_history_effect = {
+	oumma_caliphal_shift_history_entry_effect = { BRANCH = $BRANCH$ FROM = 9 TO = 10 }
+	oumma_caliphal_shift_history_entry_effect = { BRANCH = $BRANCH$ FROM = 8 TO = 9 }
+	oumma_caliphal_shift_history_entry_effect = { BRANCH = $BRANCH$ FROM = 7 TO = 8 }
+	oumma_caliphal_shift_history_entry_effect = { BRANCH = $BRANCH$ FROM = 6 TO = 7 }
+	oumma_caliphal_shift_history_entry_effect = { BRANCH = $BRANCH$ FROM = 5 TO = 6 }
+	oumma_caliphal_shift_history_entry_effect = { BRANCH = $BRANCH$ FROM = 4 TO = 5 }
+	oumma_caliphal_shift_history_entry_effect = { BRANCH = $BRANCH$ FROM = 3 TO = 4 }
+	oumma_caliphal_shift_history_entry_effect = { BRANCH = $BRANCH$ FROM = 2 TO = 3 }
+	oumma_caliphal_shift_history_entry_effect = { BRANCH = $BRANCH$ FROM = 1 TO = 2 }
+	set_variable = { name = oumma_history_$BRANCH$_1_year value = current_year }
+	set_variable = { name = oumma_history_$BRANCH$_1_month value = current_month }
+	set_variable = { name = oumma_history_$BRANCH$_1_day value = current_day }
+	set_variable = { name = oumma_history_$BRANCH$_1_kind value = $KIND$ }
+	set_variable = { name = oumma_history_$BRANCH$_1_reason value = $REASON$ }
+	set_variable = { name = oumma_history_$BRANCH$_1_authority value = $AUTHORITY$ }
+	set_variable = { name = oumma_history_$BRANCH$_1_outgoing value = $OUTGOING$ }
+	set_variable = { name = oumma_history_$BRANCH$_1_incoming value = $INCOMING$ }
+}
+
+# Office title scope after the holder has actually lost the title.
+oumma_caliphal_record_office_removal_effect = {
+	var:oumma_caliphal_territory ?= {
+		oumma_caliphal_record_history_effect = {
+			BRANCH = $BRANCH$
+			KIND = $KIND$
+			REASON = $REASON$
+			AUTHORITY = $AUTHORITY$
+			OUTGOING = scope:oumma_history_removed_holder
+			INCOMING = flag:none
+		}
+	}
+}
+
+# Territorial title scope in on_title_gain. The native transfer reports a
+# cause and holders, but does not supply the person who authorised the change.
+oumma_caliphal_record_native_history_effect = {
+	oumma_caliphal_record_history_effect = {
+		BRANCH = $BRANCH$
+		KIND = scope:oumma_history_native_kind
+		REASON = scope:oumma_history_native_reason
+		AUTHORITY = scope:oumma_history_native_authority
+		OUTGOING = scope:oumma_history_native_outgoing
+		INCOMING = root
+	}
+}

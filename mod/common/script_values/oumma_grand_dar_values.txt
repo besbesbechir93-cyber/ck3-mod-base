@@ -8,8 +8,23 @@ oumma_dar_confirmation_prestige = 150
 # does not move with de jure drift or with the religious Vanilla decision.
 oumma_dar_controlled_cores = {
 	value = 0
-	if = { limit = { completely_controls_region = oumma_grand_dar_arabia } add = 1 }
-	if = { limit = { completely_controls_region = oumma_grand_dar_persia } add = 1 }
-	if = { limit = { completely_controls_region = oumma_grand_dar_maghreb } add = 1 }
-	if = { limit = { completely_controls_region = oumma_grand_dar_hispania } add = 1 }
+	if = { limit = { oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_arabia } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_persia } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_maghreb } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_trigger = { REGION = oumma_grand_dar_hispania } } add = 1 }
+}
+
+# Character scope. What carries the reforms (E-113): a core region counts one from a
+# majority of its counties, two from four fifths. Whole regions are never held for long,
+# so no ordinary game ever reached the careers when the tiers asked for them.
+oumma_dar_reform_weight = {
+	value = 0
+	if = { limit = { oumma_dar_holds_region_share_trigger = { REGION = oumma_grand_dar_arabia SHARE = 0.5 } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_share_trigger = { REGION = oumma_grand_dar_arabia SHARE = 0.8 } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_share_trigger = { REGION = oumma_grand_dar_persia SHARE = 0.5 } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_share_trigger = { REGION = oumma_grand_dar_persia SHARE = 0.8 } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_share_trigger = { REGION = oumma_grand_dar_maghreb SHARE = 0.5 } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_share_trigger = { REGION = oumma_grand_dar_maghreb SHARE = 0.8 } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_share_trigger = { REGION = oumma_grand_dar_hispania SHARE = 0.5 } } add = 1 }
+	if = { limit = { oumma_dar_holds_region_share_trigger = { REGION = oumma_grand_dar_hispania SHARE = 0.8 } } add = 1 }
 }

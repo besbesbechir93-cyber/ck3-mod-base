@@ -1,28 +1,4 @@
 ﻿# FICHIER GÉNÉRÉ par tools/gen/v08/gen_v08.py : ne pas modifier à la main.
-oumma_examiner_intent = {
-	icon = intent_knowledge
-	auto_complete = yes
-	ai_will_do = { value = 60 }
-	scripted_animation = { animation = personality_rational }
-}
-
-oumma_exam_candidate_intent = {
-	icon = intent_study_hard
-	auto_complete = yes
-	is_valid = {
-		oumma_v06_exam_base_candidate_trigger = yes
-	}
-	ai_will_do = { value = 100 }
-	scripted_animation = { animation = thinking }
-}
-
-oumma_exam_audience_intent = {
-	icon = intent_curiosity
-	auto_complete = yes
-	ai_will_do = { value = 30 }
-	scripted_animation = { animation = admiration }
-}
-
 oumma_seek_peace_intent = {
 	icon = intent_diplomacy
 	auto_complete = yes

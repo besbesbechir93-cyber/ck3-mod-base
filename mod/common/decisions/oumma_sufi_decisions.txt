@@ -1,0 +1,149 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_sufi_story.py : ne pas modifier à la main.
+
+oumma_sufi_welcome_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" }
+	decision_group_type = oumma
+	sort_order = 91
+	ai_check_interval = 24
+	cooldown = { years = 10 }
+	is_shown = {
+		oumma_sufi_host_trigger = yes
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { piety = 100 }
+	effect = {
+		trigger_event = oumma_sufi.0001
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 8
+			NOT = { has_global_variable = oumma_sufi_recent }
+			oumma_story_room_trigger = yes
+			ai_zeal >= 25
+		}
+		modifier = {
+			add = 15
+			NOT = { has_global_variable = oumma_sufi_recent }
+			oumma_story_room_trigger = yes
+			has_trait = oumma_sufi
+		}
+	}
+}
+oumma_sufi_sit_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_sufi
+			var:phase < 3
+			var:beats >= 1
+		}
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_sufi_master_alive_tt
+			any_owned_story = {
+				story_type = oumma_story_sufi
+				var:master ?= { is_alive = yes }
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_sufi }
+			save_scope_as = story
+		}
+		trigger_event = { on_action = oumma_sufi_lesson_events }
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 40
+	}
+}
+oumma_sufi_endow_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_spend_money.dds" }
+	decision_group_type = oumma
+	sort_order = 89
+	ai_check_interval = 24
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_sufi
+			var:phase >= 2
+			NOT = { has_variable = endowed }
+		}
+	}
+	is_valid = {
+		short_term_gold >= medium_gold_value
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_sufi }
+			save_scope_as = story
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { add_county_modifier = { modifier = oumma_sufi_endowed_modifier years = 40 } }
+		add_piety = major_piety_gain
+		custom_tooltip = oumma_tale_ulema_p10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }
+		hidden_effect = { scope:story = { set_variable = { name = endowed value = yes } } }
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 60
+		modifier = { factor = 0.2 short_term_gold < major_gold_value }
+	}
+}
+oumma_sufi_defend_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_erudition.dds" }
+	decision_group_type = oumma
+	sort_order = 88
+	ai_check_interval = 24
+	cooldown = { years = 4 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_sufi
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { prestige = 100 }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_sufi }
+			save_scope_as = story
+		}
+		trigger_event = oumma_sufi.0130
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 35
+	}
+}

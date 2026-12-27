@@ -1,149 +1,32 @@
 ﻿# FICHIER GÉNÉRÉ par tools/gen/v07/gen_v07.py : ne pas modifier à la main.
-oumma_v07_seek_investiture_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
-	decision_group_type = oumma
-	sort_order = 79
-	ai_check_interval = 60
-	is_shown = {
-		oumma_l01_enabled_trigger = no
-		oumma_muslim_ruler_trigger = yes
-		oumma_is_caliph_trigger = no
-		is_independent_ruler = yes
-		oumma_v07_caliph_exists_trigger = yes
-		highest_held_title_tier >= tier_duchy
-		NOT = { has_character_modifier = oumma_v07_invested_modifier }
-	}
-	is_valid = {
-		gold >= oumma_v07_investiture_gold
-		custom_tooltip = {
-			text = oumma_v07_same_faith_caliph_tt
-			faith = global_var:oumma_main_caliph.faith
-		}
-		custom_tooltip = {
-			text = oumma_v07_not_at_war_caliph_tt
-			NOT = { is_at_war_with = global_var:oumma_main_caliph }
-		}
-		custom_tooltip = {
-			text = oumma_v07_caliph_opinion_tt
-			global_var:oumma_main_caliph = { opinion = { target = root value >= -25 } }
-		}
-	}
-	is_valid_showing_failures_only = {
-		is_imprisoned = no
-		is_capable_adult = yes
-	}
-	effect = {
-		global_var:oumma_main_caliph = { save_scope_as = oumma_v07_caliph }
-		pay_short_term_gold = { target = scope:oumma_v07_caliph gold = oumma_v07_investiture_gold }
-		add_character_modifier = { modifier = oumma_v07_invested_modifier years = 20 }
-		scope:oumma_v07_caliph = {
-			add_prestige = 100
-			add_opinion = { target = root modifier = respect_opinion opinion = 20 }
-		}
-		oumma_v07_change_legitimacy_effect = { VALUE = 2 }
-		oumma_v07_change_ulema_effect = { VALUE = 5 }
-		custom_tooltip = oumma_v07_seek_investiture_decision_effect_tt
-		hidden_effect = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=investiture" debug_log_scopes = yes } }
-	}
-	ai_potential = { is_independent_ruler = yes }
-	ai_will_do = {
-		base = 15
-		modifier = { add = 20 ai_zeal >= 25 }
-		modifier = { add = 15 oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_caliphate } }
-		modifier = { factor = 0 gold < 250 }
-	}
-}
-
-oumma_v07_become_protector_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
-	decision_group_type = oumma
-	sort_order = 78
-	ai_check_interval = 120
-	is_shown = {
-		oumma_l01_enabled_trigger = no
-		oumma_muslim_ruler_trigger = yes
-		oumma_is_caliph_trigger = no
-		is_independent_ruler = yes
-		oumma_v07_caliph_exists_trigger = yes
-		highest_held_title_tier >= tier_kingdom
-		NOT = { global_var:oumma_v07_protector ?= { is_alive = yes } }
-	}
-	is_valid = {
-		prestige >= oumma_v07_protector_prestige
-		custom_tooltip = {
-			text = oumma_v07_same_faith_caliph_tt
-			faith = global_var:oumma_main_caliph.faith
-		}
-		custom_tooltip = {
-			text = oumma_v07_not_at_war_caliph_tt
-			NOT = { is_at_war_with = global_var:oumma_main_caliph }
-		}
-		custom_tooltip = {
-			text = oumma_v07_stronger_than_caliph_tt
-			max_military_strength > global_var:oumma_main_caliph.max_military_strength
-		}
-	}
-	is_valid_showing_failures_only = {
-		is_imprisoned = no
-		is_capable_adult = yes
-	}
-	cost = { prestige = oumma_v07_protector_prestige }
-	effect = {
-		set_global_variable = { name = oumma_v07_protector value = root }
-		add_character_modifier = { modifier = oumma_v07_caliph_protector_modifier }
-		if = {
-			limit = { NOT = { has_character_modifier = oumma_v07_invested_modifier } }
-			add_character_modifier = { modifier = oumma_v07_invested_modifier years = 20 }
-		}
-		oumma_v07_change_legitimacy_effect = { VALUE = -10 }
-		custom_tooltip = oumma_v07_become_protector_decision_effect_tt
-		save_scope_as = oumma_v07_rival
-		hidden_effect = {
-			global_var:oumma_main_caliph = { trigger_event = oumma_cal.0003 }
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=protector" debug_log_scopes = yes }
-		}
-	}
-	ai_potential = { highest_held_title_tier >= tier_kingdom }
-	ai_will_do = {
-		base = 10
-		modifier = { add = 20 ai_greed >= 25 }
-		modifier = { factor = 0 is_at_war = yes }
-	}
-}
-
-oumma_v07_renounce_protector_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
-	decision_group_type = oumma
-	sort_order = 77
-	ai_check_interval = 0
-	is_shown = { oumma_l01_enabled_trigger = no oumma_v07_is_protector_trigger = yes }
-	is_valid = { always = yes }
-	effect = {
-		remove_character_modifier = oumma_v07_caliph_protector_modifier
-		remove_global_variable = oumma_v07_protector
-	}
-	ai_will_do = { base = 0 }
-}
-
 oumma_v07_proclaim_anticaliph_decision = {
 	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
 	decision_group_type = oumma
 	sort_order = 76
-	ai_check_interval = 120
+	ai_check_interval = 36
 	is_shown = {
-		oumma_muslim_ruler_trigger = yes
+		oumma_l01_sovereign_trigger = yes
 		oumma_is_caliph_trigger = no
-		is_independent_ruler = yes
-		oumma_v07_caliph_exists_trigger = yes
 		highest_held_title_tier >= tier_kingdom
-		NOT = { has_variable = oumma_v07_anticaliph }
+		exists = faith.religious_head_title
 		oumma_v07_is_protector_trigger = no
+		oumma_l02_is_member_trigger = no
 	}
 	is_valid = {
 		piety >= oumma_v07_anticaliph_piety
 		custom_tooltip = {
-			text = oumma_v07_anticaliph_phase_tt
-			OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+			text = oumma_v07_anticaliph_ground_tt
+			OR = {
+				OR = { oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation } oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis } }
+				highest_held_title_tier >= tier_empire
+				has_trait = sayyid
+				AND = { has_global_variable = oumma_caliph_legitimacy global_var:oumma_caliph_legitimacy < 50 }
+				NOT = { exists = faith.religious_head }
+			}
+		}
+		custom_tooltip = {
+			text = pam_antipope_clerical_gender_tt
+			rite = { rite_has_allowed_gender_for_clergy = root }
 		}
 	}
 	is_valid_showing_failures_only = {
@@ -152,50 +35,27 @@ oumma_v07_proclaim_anticaliph_decision = {
 	}
 	cost = { piety = oumma_v07_anticaliph_piety }
 	effect = {
-		set_variable = { name = oumma_v07_anticaliph value = yes }
-		add_character_modifier = { modifier = oumma_v07_anticaliph_modifier }
-		oumma_v07_change_legitimacy_effect = { VALUE = -15 }
-		if = {
-			limit = { has_global_variable = oumma_unity }
-			change_global_variable = { name = oumma_unity add = -15 }
-			clamp_global_variable = { name = oumma_unity min = 0 max = 100 }
-		}
-		if = {
-			limit = { has_global_variable = oumma_united_years }
-			set_global_variable = { name = oumma_united_years value = 0 }
-		}
 		custom_tooltip = oumma_v07_proclaim_anticaliph_decision_effect_tt
-		save_scope_as = oumma_v07_rival
-		global_var:oumma_main_caliph = {
-			add_opinion = { target = root modifier = angry_opinion opinion = -50 }
-			hidden_effect = { trigger_event = oumma_cal.0002 }
+		hidden_effect = {
+			oumma_rival_proclaim_effect = yes
+			if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=anticaliph" debug_log_scopes = yes }
 		}
-		hidden_effect = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=anticaliph" debug_log_scopes = yes } }
 	}
 	ai_potential = { highest_held_title_tier >= tier_kingdom }
 	ai_will_do = {
 		base = 0
+		modifier = { add = 25 highest_held_title_tier >= tier_empire }
+		modifier = { add = 15 has_trait = sayyid }
 		modifier = { add = 15 ai_zeal >= 50 }
 		modifier = { add = 10 ai_boldness >= 50 }
+		modifier = { add = 25 NOT = { exists = faith.religious_head } }
+		# Il existe déjà deux prétendants dans cette foi.
+		modifier = { factor = 0.1 faith = { any_religious_head_challenger = { count >= 2 } } }
+		modifier = { factor = 0.3 primary_title = { oumma_l01_recognition_active_trigger = yes } }
+		# Le siège chiite vacant attend le Mahdi fatimide.
+		modifier = { factor = 0 oumma_rival_seat_awaits_mahdi_trigger = yes }
 		modifier = { factor = 0 is_at_war = yes }
-		modifier = { factor = 0 max_military_strength < global_var:oumma_main_caliph.max_military_strength }
-	}
-}
-
-oumma_v07_renounce_anticaliph_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
-	decision_group_type = oumma
-	sort_order = 75
-	ai_check_interval = 120
-	is_shown = { has_variable = oumma_v07_anticaliph }
-	is_valid = { is_at_war = no }
-	effect = {
-		oumma_v07_end_anticaliph_effect = yes
-		add_prestige = -200
-	}
-	ai_will_do = {
-		base = 0
-		modifier = { add = 20 global_var:oumma_main_caliph ?= { max_military_strength > root.max_military_strength } }
+		modifier = { factor = 0 faith.religious_head ?= { sub_realm_size > root.oumma_rival_reach_value } }
 	}
 }
 
@@ -222,7 +82,7 @@ oumma_v07_buy_mamluk_boys_decision = {
 			oumma_v07_buy_mamluk_boy_effect = yes
 			oumma_v07_buy_mamluk_boy_effect = yes
 			oumma_v07_buy_mamluk_boy_effect = yes
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=mamluk_boys" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=mamluk_boys" debug_log_scopes = yes }
 		}
 	}
 	ai_potential = { highest_held_title_tier >= tier_duchy }
@@ -275,7 +135,7 @@ oumma_v07_confiscate_waqf_decision = {
 				limit = { has_global_variable = oumma_waqfs_total }
 				change_global_variable = { name = oumma_waqfs_total add = -1 }
 			}
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=waqf_confiscated" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=waqf_confiscated" debug_log_scopes = yes }
 		}
 	}
 	ai_potential = { gold < 0 }
@@ -317,57 +177,9 @@ oumma_v07_islamic_quarter_slot_decision = {
 			add_province_modifier = { modifier = oumma_v07_islamic_quarter_slot_modifier }
 		}
 		hidden_effect = {
-			if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=islamic_quarter_slot" debug_log_scopes = yes }
+			if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.8.4|event=islamic_quarter_slot" debug_log_scopes = yes }
 		}
 	}
 	ai_will_do = { base = 0 }
-}
-
-oumma_v07_change_own_allegiance_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
-	decision_group_type = oumma
-	sort_order = 81
-	ai_check_interval = 120
-	cooldown = { years = 10 }
-	is_shown = {
-		oumma_muslim_ruler_trigger = yes
-		oumma_is_caliph_trigger = no
-		oumma_v07_caliph_exists_trigger = yes
-		oumma_character_in_awake_front_trigger = yes
-	}
-	is_valid = {
-		is_at_war = no
-		trigger_if = {
-			limit = { has_trait = fp3_struggle_detractor }
-			piety >= 150
-		}
-		trigger_else = {
-			prestige >= 150
-		}
-	}
-	is_valid_showing_failures_only = {
-		is_imprisoned = no
-		is_capable_adult = yes
-	}
-	effect = {
-		if = {
-			limit = { has_trait = fp3_struggle_detractor }
-			add_piety = -150
-			oumma_v07_become_supporter_effect = yes
-			global_var:oumma_main_caliph = { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }
-		}
-		else = {
-			add_prestige = -150
-			oumma_v07_become_detractor_effect = yes
-			global_var:oumma_main_caliph = { add_opinion = { target = root modifier = angry_opinion opinion = -15 } }
-		}
-		hidden_effect = { if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=0.8.4|event=change_own_allegiance" debug_log_scopes = yes } }
-	}
-	ai_potential = { highest_held_title_tier >= tier_duchy }
-	ai_will_do = {
-		base = 0
-		modifier = { add = 10 has_trait = fp3_struggle_supporter global_var:oumma_main_caliph = { opinion = { target = root value <= -25 } } }
-		modifier = { add = 10 has_trait = fp3_struggle_detractor global_var:oumma_main_caliph = { opinion = { target = root value >= 40 } } }
-	}
 }
 

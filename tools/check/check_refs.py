@@ -145,9 +145,11 @@ def main():
                     continue
                 line = t.count("\n", 0, m.start()) + 1
                 errs.append(f"{rel}:{line} : {kind} inconnu : {name}")
+        # Un fichier d'évènements peut définir ses propres déclencheurs et effets.
+        local = set(re.findall(r"^scripted_(?:trigger|effect)\s+(\w+)\s*=", t, re.M))
         for m in re.finditer(r"\b([a-z_0-9]+_(?:trigger|effect))\s*=\s*(?:yes|no|\{)", t):
             name = m.group(1)
-            if name in defs["scripted"] or name.startswith(("trigger", "effect")):
+            if name in defs["scripted"] or name in local or name == "ai_target_quick_trigger" or name.startswith(("trigger", "effect")):
                 continue
             if name in ("custom_tooltip_trigger",):
                 continue
@@ -155,7 +157,7 @@ def main():
             errs.append(f"{rel}:{line} : effet ou déclencheur scripté inconnu : {name}")
     # Images citées (gfx/...) : le fichier doit exister dans le jeu ou le mod
     for p in srcs + files(MOD, "gui", ".gui"):
-        t = read(p)
+        t = strip(read(p))
         for m in re.finditer(r'"(gfx/[^"\[\]]+\.(?:dds|png|tga))"', t):
             path = m.group(1)
             if not (os.path.exists(os.path.join(BASE, path)) or os.path.exists(os.path.join(MOD, path))):

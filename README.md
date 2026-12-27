@@ -9,17 +9,20 @@ Aucun DLC n'est requis. Le jeu se joue en anglais ou en français (textes FR + E
 - **Une situation cyclique** de l'Ibérie au Khorasan : des fronts régionaux, six phases (conquête et califat, coexistence, fragmentation, sultans et guerre sainte, crise, renouveau). Elle peut remplacer les luttes ibérique et perse du jeu de base : leurs effets, partisans du calife et fins passent alors sur les fronts.
 - **Indicateurs et mouvements** : chaque front a 4 indicateurs (Cohésion, Autorité, Prospérité, Pression) qui pilotent les phases, et 5 mouvements (Légitimistes, Émirs, Ghazis, Oulémas, Protégés) dont on voit les membres.
 - **Oulémas** : jauge d'approbation de chaque souverain musulman, paliers « Soutenu » et « Contesté », fatwa hostile sous 10.
-- **Califat vivant** : légitimité du calife, investiture, protecteur du calife, anti-calife, guerre de légitimité.
+- **Califat vivant** : légitimité du calife, investiture, protecteur du calife, calife rival, guerre de légitimité.
 - **Mamelouks** : achat de jeunes garçons, formation, coup d'État à la mort du maître.
 - **Hajj** : choix de la route, événements de voyage, retour ; communautés protégées par comté ; waqfs ; écoles juridiques.
 - **Quartiers islamiques** (districts) : madrasa, souk, mosquée-waqf, ribat, plus une décision pour ouvrir un emplacement dans une ville pleine.
 - **Mode de vie Dîn** (7ᵉ mode de vie, 3 arbres) et traits de savant et de cavalier (Hafiz, Talib, Faqih, Mujtahid, Faris, Muʿallim), avec un vrai secret de diplôme acheté.
 - **Activités** (menu Activities), sans DLC :
-  - *Majlis al-ʿIlm* : les invités qui choisissent « Passer l'examen » affrontent récitation, droit et débat ; option « Grand majlis du calife ».
+  - *Majlis al-ʿIlm* : les invités qui choisissent « Passer l'examen » passent les épreuves comme aux examens impériaux du jeu de base : place, copie, tricherie, puis remise de l'ijâza ; option « Grand majlis du calife ».
   - *Épreuve de furusiyya* : équitation, arc, tactique.
   - *Khutba du vendredi* : le nom cité (calife, protecteur, soi-même, personne) change la légitimité du calife et l'approbation des oulémas.
   - *Caravane du hajj* : le groupe voyage jusqu'à La Mecque et devient hajji.
   - *Conseil de réconciliation* : paix blanche possible entre musulmans en guerre.
+- **Grand émir** : un vassal puissant peut dominer le calife par la fenêtre de partage du pouvoir du jeu, prendre la charge par la guerre et changer de calife.
+- **Politique du royaume** : cinq politiques dans la fenêtre du royaume, chacune contente un groupe et en fâche un autre (hommes de guerre, savants, gouverneurs). Les mécontents forment une faction et peuvent se révolter.
+- **Iqta** : l'impôt d'un comté paie les cavaliers d'un soldat, qui voudra un jour garder la terre.
 - **Rayonnement, Dar al-Islam par l'unité, invasions des steppes, commerce et caravanes, chronique régionale.**
 
 ### Accords négociés (0.9, règle de nouvelle partie)
@@ -62,7 +65,7 @@ Sans cette règle, la partie se joue comme en 0.8.8. Elle se choisit au lancemen
 | 0.8.0 | Examens, khutba, caravane du hajj et réconciliation deviennent de vraies activités ; les anciennes décisions sont cachées |
 | 0.7.4 | Les quartiers islamiques apparaissent dans le menu de construction |
 | 0.7.3 | Corrections trouvées en jeu ; icônes des postes Cadi et Grand mufti ; décision pour ouvrir un emplacement de quartier |
-| 0.7.0 – 0.7.2 | Oulémas, califat (investiture, protecteur, anti-calife), mamelouks, route du hajj, communautés protégées par comté ; membres des mouvements visibles |
+| 0.7.0 – 0.7.2 | Oulémas, califat (investiture, protecteur, calife rival), mamelouks, route du hajj, communautés protégées par comté ; membres des mouvements visibles |
 | 0.6.0 – 0.6.5 | Luttes vanilla branchées sur les fronts, quartiers, examens, mode de vie Dîn, tri des effets des luttes, revue complète |
 | 0.5.4 | Audit des sociétés de chaque front, indicateurs lissés, journal des phases (importée de l'extérieur du dépôt) |
 | 0.4.x | Indicateurs, mouvements, fenêtre de la situation |

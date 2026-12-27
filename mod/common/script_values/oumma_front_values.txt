@@ -1,11 +1,25 @@
 ﻿# FICHIER GÉNÉRÉ par tools/gen/gen_fronts.py depuis tools/gen/fronts.py : ne pas modifier à la main.
 
 # Stabilité d'un front pour les textes (EmptyScope.ScriptValue), 0 si le front dort.
-oumma_display_stab_iberia = {
+oumma_display_stab_persia = {
 	value = 0
 	if = {
-		limit = { has_global_variable = oumma_stab_iberia }
-		value = global_var:oumma_stab_iberia
+		limit = { has_global_variable = oumma_stab_persia }
+		value = global_var:oumma_stab_persia
+	}
+}
+oumma_display_stab_arabia = {
+	value = 0
+	if = {
+		limit = { has_global_variable = oumma_stab_arabia }
+		value = global_var:oumma_stab_arabia
+	}
+}
+oumma_display_stab_turan = {
+	value = 0
+	if = {
+		limit = { has_global_variable = oumma_stab_turan }
+		value = global_var:oumma_stab_turan
 	}
 }
 oumma_display_stab_maghreb = {
@@ -15,46 +29,11 @@ oumma_display_stab_maghreb = {
 		value = global_var:oumma_stab_maghreb
 	}
 }
-oumma_display_stab_levant = {
+oumma_display_stab_spain = {
 	value = 0
 	if = {
-		limit = { has_global_variable = oumma_stab_levant }
-		value = global_var:oumma_stab_levant
-	}
-}
-oumma_display_stab_anatolia = {
-	value = 0
-	if = {
-		limit = { has_global_variable = oumma_stab_anatolia }
-		value = global_var:oumma_stab_anatolia
-	}
-}
-oumma_display_stab_iraq = {
-	value = 0
-	if = {
-		limit = { has_global_variable = oumma_stab_iraq }
-		value = global_var:oumma_stab_iraq
-	}
-}
-oumma_display_stab_iran = {
-	value = 0
-	if = {
-		limit = { has_global_variable = oumma_stab_iran }
-		value = global_var:oumma_stab_iran
-	}
-}
-oumma_display_stab_transoxiana = {
-	value = 0
-	if = {
-		limit = { has_global_variable = oumma_stab_transoxiana }
-		value = global_var:oumma_stab_transoxiana
-	}
-}
-oumma_display_stab_balkans = {
-	value = 0
-	if = {
-		limit = { has_global_variable = oumma_stab_balkans }
-		value = global_var:oumma_stab_balkans
+		limit = { has_global_variable = oumma_stab_spain }
+		value = global_var:oumma_stab_spain
 	}
 }
 oumma_display_stab_britannia = {
@@ -69,6 +48,13 @@ oumma_display_stab_germany = {
 	if = {
 		limit = { has_global_variable = oumma_stab_germany }
 		value = global_var:oumma_stab_germany
+	}
+}
+oumma_display_stab_byzantium = {
+	value = 0
+	if = {
+		limit = { has_global_variable = oumma_stab_byzantium }
+		value = global_var:oumma_stab_byzantium
 	}
 }
 oumma_display_stab_italy = {
@@ -322,58 +308,42 @@ oumma_front_raid_mult = {
 	value = 1
 	if = {
 		limit = {
-			var:oumma_front ?= flag:maghreb
-			current_date >= 1045.1.1
-			current_date <= 1070.1.1
+			var:oumma_front ?= flag:persia
+			current_date >= 1030.1.1
+			current_date <= 1060.1.1
 		}
 		multiply = 3
 	}
 	if = {
 		limit = {
-			var:oumma_front ?= flag:anatolia
+			var:oumma_front ?= flag:persia
+			current_date >= 1215.1.1
+			current_date <= 1260.1.1
+		}
+		multiply = 4
+	}
+	if = {
+		limit = {
+			var:oumma_front ?= flag:turan
+			current_date >= 1030.1.1
+			current_date <= 1060.1.1
+		}
+		multiply = 3
+	}
+	if = {
+		limit = {
+			var:oumma_front ?= flag:turan
+			current_date >= 1215.1.1
+			current_date <= 1260.1.1
+		}
+		multiply = 4
+	}
+	if = {
+		limit = {
+			var:oumma_front ?= flag:byzantium
 			current_date >= 1060.1.1
 			current_date <= 1100.1.1
 		}
 		multiply = 3
-	}
-	if = {
-		limit = {
-			var:oumma_front ?= flag:iraq
-			current_date >= 1215.1.1
-			current_date <= 1260.1.1
-		}
-		multiply = 4
-	}
-	if = {
-		limit = {
-			var:oumma_front ?= flag:iran
-			current_date >= 1030.1.1
-			current_date <= 1060.1.1
-		}
-		multiply = 3
-	}
-	if = {
-		limit = {
-			var:oumma_front ?= flag:iran
-			current_date >= 1215.1.1
-			current_date <= 1260.1.1
-		}
-		multiply = 4
-	}
-	if = {
-		limit = {
-			var:oumma_front ?= flag:transoxiana
-			current_date >= 1030.1.1
-			current_date <= 1060.1.1
-		}
-		multiply = 3
-	}
-	if = {
-		limit = {
-			var:oumma_front ?= flag:transoxiana
-			current_date >= 1215.1.1
-			current_date <= 1260.1.1
-		}
-		multiply = 4
 	}
 }

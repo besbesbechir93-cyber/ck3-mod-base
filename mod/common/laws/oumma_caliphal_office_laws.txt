@@ -1,0 +1,14 @@
+﻿oumma_caliphal_office_succession_law = {
+	law_group_type = title_succession_laws
+	index = 70
+	can_have = { government_has_mechanic = administrative }
+	can_pass = { always = no }
+	can_title_have = { has_variable = oumma_caliphal_territory }
+	can_realm_have = { always = no }
+	can_remove_from_title = { always = no }
+	succession = {
+		order_of_succession = appointment
+		appointment_type = oumma_caliphal_office_appointment
+	}
+	flag = appointment_type_succession
+}

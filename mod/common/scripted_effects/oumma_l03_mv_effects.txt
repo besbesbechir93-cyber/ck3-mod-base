@@ -1,175 +1,6 @@
-﻿# L03-2 — Mouvements et actions concrètes (règle « Accords négociés »).
-# Écrivain unique des variables oumma_l03_mv_* (front et personnages) ; réécrit
-# oumma_mv_share_* et oumma_leader_* sous la règle, après le calcul 0.8.8.
+﻿# L03-2 — Mouvements : choix de l'IA, services rendus, et actions concrètes.
+# Les parts, chefs et comtés des mouvements sont comptés par oumma_cycle_effects.txt.
 
-# Front scope. Chaque comté du front compte pour un seul mouvement : celui du
-# membre le plus proche en remontant la chaîne vassal -> suzerain (pas de double comptage).
-oumma_l03_mv_count_effect = {
-	save_scope_as = oumma_l03_mvf
-	set_variable = { name = oumma_l03_mv_total value = 0 }
-	set_variable = { name = oumma_l03_mv_n_legitimists value = 0 }
-	set_variable = { name = oumma_l03_mv_n_emirs value = 0 }
-	set_variable = { name = oumma_l03_mv_n_ghazis value = 0 }
-	set_variable = { name = oumma_l03_mv_n_ulema value = 0 }
-	set_variable = { name = oumma_l03_mv_n_protected value = 0 }
-	every_situation_sub_region_participant = {
-		limit = {
-			has_variable = oumma_l03_mv_counties
-			exists = capital_county
-			scope:oumma_l03_mvf = { situation_sub_region_has_county = prev.capital_county }
-		}
-		remove_variable = oumma_l03_mv_counties
-	}
-	every_situation_sub_region_county = {
-		limit = { exists = holder }
-		scope:oumma_l03_mvf = { change_variable = { name = oumma_l03_mv_total add = 1 } }
-		holder = {
-			if = {
-				limit = { oumma_l03_mv_counts_here_trigger = yes }
-				oumma_l03_mv_attribute_effect = yes
-			}
-			else_if = {
-				limit = { liege ?= { oumma_l03_mv_counts_here_trigger = yes } }
-				liege = { oumma_l03_mv_attribute_effect = yes }
-			}
-			else_if = {
-				limit = { liege.liege ?= { oumma_l03_mv_counts_here_trigger = yes } }
-				liege.liege = { oumma_l03_mv_attribute_effect = yes }
-			}
-			else_if = {
-				limit = { liege.liege.liege ?= { oumma_l03_mv_counts_here_trigger = yes } }
-				liege.liege.liege = { oumma_l03_mv_attribute_effect = yes }
-			}
-			else_if = {
-				limit = { liege.liege.liege.liege ?= { oumma_l03_mv_counts_here_trigger = yes } }
-				liege.liege.liege.liege = { oumma_l03_mv_attribute_effect = yes }
-			}
-		}
-	}
-}
-
-# Character scope : un comté de plus pour ce membre et son mouvement.
-oumma_l03_mv_attribute_effect = {
-	if = {
-		limit = { NOT = { has_variable = oumma_l03_mv_counties } }
-		set_variable = { name = oumma_l03_mv_counties value = 0 }
-	}
-	change_variable = { name = oumma_l03_mv_counties add = 1 }
-	if = {
-		limit = { var:oumma_movement = flag:legitimists }
-		scope:oumma_l03_mvf = { change_variable = { name = oumma_l03_mv_n_legitimists add = 1 } }
-	}
-	else_if = {
-		limit = { var:oumma_movement = flag:emirs }
-		scope:oumma_l03_mvf = { change_variable = { name = oumma_l03_mv_n_emirs add = 1 } }
-	}
-	else_if = {
-		limit = { var:oumma_movement = flag:ghazis }
-		scope:oumma_l03_mvf = { change_variable = { name = oumma_l03_mv_n_ghazis add = 1 } }
-	}
-	else_if = {
-		limit = { var:oumma_movement = flag:ulema }
-		scope:oumma_l03_mvf = { change_variable = { name = oumma_l03_mv_n_ulema add = 1 } }
-	}
-	else_if = {
-		limit = { var:oumma_movement = flag:protected }
-		scope:oumma_l03_mvf = { change_variable = { name = oumma_l03_mv_n_protected add = 1 } }
-	}
-}
-
-# Front scope, après le calcul 0.8.8 : parts et chefs selon les comtés attribués.
-oumma_l03_mv_apply_effect = {
-	if = {
-		limit = { var:oumma_l03_mv_total > 0 }
-		set_variable = { name = oumma_mv_share_legitimists value = { value = var:oumma_l03_mv_n_legitimists divide = var:oumma_l03_mv_total } }
-	}
-	else = { set_variable = { name = oumma_mv_share_legitimists value = 0 } }
-	if = {
-		limit = { has_variable_list = oumma_mv_members_legitimists }
-		ordered_in_list = {
-			variable = oumma_mv_members_legitimists
-			order_by = oumma_v08_mv_power
-			max = 1
-			scope:oumma_l03_mvf = { set_variable = { name = oumma_leader_legitimists value = prev } }
-		}
-	}
-	else_if = {
-		limit = { exists = var:oumma_leader_legitimists }
-		remove_variable = oumma_leader_legitimists
-	}
-	if = {
-		limit = { var:oumma_l03_mv_total > 0 }
-		set_variable = { name = oumma_mv_share_emirs value = { value = var:oumma_l03_mv_n_emirs divide = var:oumma_l03_mv_total } }
-	}
-	else = { set_variable = { name = oumma_mv_share_emirs value = 0 } }
-	if = {
-		limit = { has_variable_list = oumma_mv_members_emirs }
-		ordered_in_list = {
-			variable = oumma_mv_members_emirs
-			order_by = oumma_v08_mv_power
-			max = 1
-			scope:oumma_l03_mvf = { set_variable = { name = oumma_leader_emirs value = prev } }
-		}
-	}
-	else_if = {
-		limit = { exists = var:oumma_leader_emirs }
-		remove_variable = oumma_leader_emirs
-	}
-	if = {
-		limit = { var:oumma_l03_mv_total > 0 }
-		set_variable = { name = oumma_mv_share_ghazis value = { value = var:oumma_l03_mv_n_ghazis divide = var:oumma_l03_mv_total } }
-	}
-	else = { set_variable = { name = oumma_mv_share_ghazis value = 0 } }
-	if = {
-		limit = { has_variable_list = oumma_mv_members_ghazis }
-		ordered_in_list = {
-			variable = oumma_mv_members_ghazis
-			order_by = oumma_v08_mv_power
-			max = 1
-			scope:oumma_l03_mvf = { set_variable = { name = oumma_leader_ghazis value = prev } }
-		}
-	}
-	else_if = {
-		limit = { exists = var:oumma_leader_ghazis }
-		remove_variable = oumma_leader_ghazis
-	}
-	if = {
-		limit = { var:oumma_l03_mv_total > 0 }
-		set_variable = { name = oumma_mv_share_ulema value = { value = var:oumma_l03_mv_n_ulema divide = var:oumma_l03_mv_total } }
-	}
-	else = { set_variable = { name = oumma_mv_share_ulema value = 0 } }
-	if = {
-		limit = { has_variable_list = oumma_mv_members_ulema }
-		ordered_in_list = {
-			variable = oumma_mv_members_ulema
-			order_by = oumma_v08_mv_power
-			max = 1
-			scope:oumma_l03_mvf = { set_variable = { name = oumma_leader_ulema value = prev } }
-		}
-	}
-	else_if = {
-		limit = { exists = var:oumma_leader_ulema }
-		remove_variable = oumma_leader_ulema
-	}
-	if = {
-		limit = { var:oumma_l03_mv_total > 0 }
-		set_variable = { name = oumma_mv_share_protected value = { value = var:oumma_l03_mv_n_protected divide = var:oumma_l03_mv_total } }
-	}
-	else = { set_variable = { name = oumma_mv_share_protected value = 0 } }
-	if = {
-		limit = { has_variable_list = oumma_mv_members_protected }
-		ordered_in_list = {
-			variable = oumma_mv_members_protected
-			order_by = oumma_v08_mv_power
-			max = 1
-			scope:oumma_l03_mvf = { set_variable = { name = oumma_leader_protected value = prev } }
-		}
-	}
-	else_if = {
-		limit = { exists = var:oumma_leader_protected }
-		remove_variable = oumma_leader_protected
-	}
-}
 
 # Character scope (IA membre ou non) : choix cohérents avec ses accords réels.
 oumma_l03_mv_ai_review_effect = {
@@ -206,13 +37,10 @@ oumma_l03_mv_leave_effect = {
 }
 
 oumma_l03_mv_changed_effect = {
+	set_variable = { name = oumma_l03_mv_cooldown value = yes years = 5 }
 	if = {
-		limit = { oumma_l01_enabled_trigger = yes }
-		set_variable = { name = oumma_l03_mv_cooldown value = yes years = 5 }
-		if = {
-			limit = { has_variable = oumma_l03_mv_service }
-			remove_variable = oumma_l03_mv_service
-		}
+		limit = { has_variable = oumma_l03_mv_service }
+		remove_variable = oumma_l03_mv_service
 	}
 }
 
@@ -220,7 +48,6 @@ oumma_l03_mv_changed_effect = {
 oumma_l03_mv_service_effect = {
 	if = {
 		limit = {
-			oumma_l01_enabled_trigger = yes
 			var:oumma_movement ?= flag:$MV$
 		}
 		set_variable = { name = oumma_l03_mv_service value = flag:$MV$ years = 15 }
@@ -233,24 +60,9 @@ oumma_l03_mv_service_oumma_catalyst_l03_pact_defended_effect = { oumma_l03_mv_se
 oumma_l03_mv_service_oumma_catalyst_l03_pact_broken_effect = { oumma_l03_mv_service_effect = { MV = emirs } }
 oumma_l03_mv_service_oumma_catalyst_trade_flourish_effect = { oumma_l03_mv_service_effect = { MV = protected } }
 
-# Le comté $COUNTY$ marque son front éveillé.
+# Le comté $COUNTY$, s'il est dans une région du cycle, pèse sur la phase.
 oumma_l03_county_catalyst_effect = {
-	if = {
-		limit = {
-			oumma_l01_enabled_trigger = yes
-			exists = situation:oumma_situation
-		}
-		$COUNTY$ = { save_scope_as = oumma_l03_county }
-		situation:oumma_situation = {
-			every_situation_sub_region = {
-				limit = {
-					has_variable = oumma_awake
-					situation_sub_region_has_county = scope:oumma_l03_county
-				}
-				trigger_sub_region_catalyst = $CATALYST$
-			}
-		}
-	}
+	oumma_county_catalyst_effect = { COUNTY = $COUNTY$ CATALYST = $CATALYST$ }
 }
 
 ############################
@@ -258,47 +70,31 @@ oumma_l03_county_catalyst_effect = {
 ############################
 
 # Character scope (acteur). scope:oumma_l03_war et scope:oumma_l03_enemy fixés.
-# $SAME_FRONT$ = yes : souverains du front de l'acteur ; no : des autres fronts.
-# Au plus 3 souverains rejoignent la guerre du côté de l'acteur.
+# Appel à toute l'Oumma : au plus 3 souverains rejoignent la guerre du côté de l'acteur.
 oumma_l03_rally_effect = {
 	save_scope_as = oumma_l03_rally_actor
 	set_variable = { name = oumma_l03_rallied value = 0 }
 	situation:oumma_situation ?= {
-		every_situation_sub_region = {
+		every_situation_participant = {
 			limit = {
-				has_variable = oumma_awake
-				trigger_if = {
-					limit = { always = $SAME_FRONT$ }
-					situation_sub_region_has_county = scope:oumma_l03_rally_actor.capital_county
-				}
-				trigger_else = {
-					NOT = { situation_sub_region_has_county = scope:oumma_l03_rally_actor.capital_county }
-				}
+				oumma_l03_rally_candidate_trigger = { ACTOR = scope:oumma_l03_rally_actor ENEMY = scope:oumma_l03_enemy }
 			}
-			save_scope_as = oumma_l03_rally_front
-			every_situation_sub_region_participant = {
+			if = {
 				limit = {
-					exists = capital_county
-					scope:oumma_l03_rally_front = { situation_sub_region_has_county = prev.capital_county }
-					oumma_l03_rally_candidate_trigger = { ACTOR = scope:oumma_l03_rally_actor ENEMY = scope:oumma_l03_enemy }
+					scope:oumma_l03_rally_actor.var:oumma_l03_rallied < 3
+					is_at_war = no
 				}
-				if = {
-					limit = {
-						scope:oumma_l03_rally_actor.var:oumma_l03_rallied < 3
-						is_at_war = no
-					}
-					random = {
-						chance = 15
-						modifier = { add = 30 var:oumma_movement ?= flag:ghazis }
-						modifier = { add = 20 var:oumma_movement ?= flag:legitimists }
-						modifier = { add = -20 var:oumma_movement ?= flag:emirs }
-						modifier = { add = 20 opinion = { target = scope:oumma_l03_rally_actor value >= 30 } }
-						modifier = { add = -15 opinion = { target = scope:oumma_l03_rally_actor value < 0 } }
-						modifier = { add = 15 has_trait = zealous }
-						modifier = { add = 10 has_trait = brave }
-						modifier = { add = -15 has_trait = craven }
-						oumma_l03_join_war_effect = yes
-					}
+				random = {
+					chance = 15
+					modifier = { add = 30 var:oumma_movement ?= flag:ghazis }
+					modifier = { add = 20 var:oumma_movement ?= flag:legitimists }
+					modifier = { add = -20 var:oumma_movement ?= flag:emirs }
+					modifier = { add = 20 opinion = { target = scope:oumma_l03_rally_actor value >= 30 } }
+					modifier = { add = -15 opinion = { target = scope:oumma_l03_rally_actor value < 0 } }
+					modifier = { add = 15 has_trait = zealous }
+					modifier = { add = 10 has_trait = brave }
+					modifier = { add = -15 has_trait = craven }
+					oumma_l03_join_war_effect = yes
 				}
 			}
 		}
@@ -334,49 +130,41 @@ oumma_l03_join_war_effect = {
 	}
 }
 
-# Character scope (acteur) : trêves d'union avec les souverains musulmans du front.
+# Character scope (acteur) : trêves d'union avec les souverains musulmans de toute l'Oumma, six au plus.
 oumma_l03_union_effect = {
 	save_scope_as = oumma_l03_rally_actor
 	set_variable = { name = oumma_l03_united value = 0 }
 	situation:oumma_situation ?= {
-		every_situation_sub_region = {
+		every_situation_participant = {
 			limit = {
-				has_variable = oumma_awake
-				situation_sub_region_has_county = scope:oumma_l03_rally_actor.capital_county
+				scope:oumma_l03_rally_actor.var:oumma_l03_united < 6
+				is_ai = yes
+				is_independent_ruler = yes
+				oumma_is_muslim_trigger = yes
+				NOT = { this = scope:oumma_l03_rally_actor }
+				NOT = { is_at_war_with = scope:oumma_l03_rally_actor }
+				NOT = { has_truce = scope:oumma_l03_rally_actor }
+				NOT = { var:oumma_movement ?= flag:emirs }
 			}
-			save_scope_as = oumma_l03_rally_front
-			every_situation_sub_region_participant = {
-				limit = {
-					is_ai = yes
-					is_independent_ruler = yes
-					oumma_is_muslim_trigger = yes
-					NOT = { this = scope:oumma_l03_rally_actor }
-					NOT = { is_at_war_with = scope:oumma_l03_rally_actor }
-					NOT = { has_truce = scope:oumma_l03_rally_actor }
-					NOT = { var:oumma_movement ?= flag:emirs }
-					exists = capital_county
-					scope:oumma_l03_rally_front = { situation_sub_region_has_county = prev.capital_county }
+			random = {
+				chance = 25
+				modifier = { add = 25 opinion = { target = scope:oumma_l03_rally_actor value >= 20 } }
+				modifier = { add = -20 opinion = { target = scope:oumma_l03_rally_actor value < 0 } }
+				modifier = { add = 20 var:oumma_movement ?= flag:legitimists }
+				modifier = { add = 10 is_at_war = yes }
+				modifier = { add = -15 has_trait = ambitious }
+				add_truce_both_ways = {
+					character = scope:oumma_l03_rally_actor
+					years = 10
+					name = oumma_l03_union_truce
 				}
-				random = {
-					chance = 25
-					modifier = { add = 25 opinion = { target = scope:oumma_l03_rally_actor value >= 20 } }
-					modifier = { add = -20 opinion = { target = scope:oumma_l03_rally_actor value < 0 } }
-					modifier = { add = 20 var:oumma_movement ?= flag:legitimists }
-					modifier = { add = 10 is_at_war = yes }
-					modifier = { add = -15 has_trait = ambitious }
-					add_truce_both_ways = {
-						character = scope:oumma_l03_rally_actor
-						years = 10
-						name = oumma_l03_union_truce
-					}
-					oumma_l03_mv_service_effect = { MV = legitimists }
-					scope:oumma_l03_rally_actor = {
-						change_variable = { name = oumma_l03_united add = 1 }
-						send_interface_toast = {
-							type = event_toast_effect_good
-							title = oumma_l03_union_joined
-							left_icon = prev
-						}
+				oumma_l03_mv_service_effect = { MV = legitimists }
+				scope:oumma_l03_rally_actor = {
+					change_variable = { name = oumma_l03_united add = 1 }
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = oumma_l03_union_joined
+						left_icon = prev
 					}
 				}
 			}

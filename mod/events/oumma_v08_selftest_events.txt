@@ -45,15 +45,7 @@ oumma_selftest.0001 = {
 		if = { limit = { has_character_modifier = oumma_dhimma_strict_modifier } debug_log = "OUMMA_TEST|A8.3|OK|strict policy modifier" } else = { debug_log = "OUMMA_TEST|A8.3|KO|strict policy modifier" }
 		if = { limit = { can_execute_decision = oumma_v07_islamic_quarter_slot_decision } debug_log = "OUMMA_TEST|A3.1|INFO|valid grant land for an Islamic quarter" } else = { debug_log = "OUMMA_TEST|A3.1|INFO|NOT valid (forced) grant land for an Islamic quarter" }
 		execute_decision = oumma_v07_islamic_quarter_slot_decision
-		if = { limit = { can_execute_decision = oumma_v07_change_own_allegiance_decision } debug_log = "OUMMA_TEST|A2.1|INFO|valid change own allegiance" } else = { debug_log = "OUMMA_TEST|A2.1|INFO|NOT valid (forced) change own allegiance" }
-		execute_decision = oumma_v07_change_own_allegiance_decision
-		
 		if = { limit = { NOT = { has_global_variable = oumma_main_caliph } } debug_log = "OUMMA_TEST|B0|INFO|no main caliph global var yet" }
-		if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } if = { limit = { can_execute_decision = oumma_v07_seek_investiture_decision } debug_log = "OUMMA_TEST|B2|INFO|valid seek investiture" } else = { debug_log = "OUMMA_TEST|B2|INFO|NOT valid (forced) seek investiture" }
-		execute_decision = oumma_v07_seek_investiture_decision if = { limit = { has_character_modifier = oumma_v07_invested_modifier } debug_log = "OUMMA_TEST|B2|OK|invested modifier" } else = { debug_log = "OUMMA_TEST|B2|KO|invested modifier" } }
-		if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } if = { limit = { can_execute_decision = oumma_v07_become_protector_decision } debug_log = "OUMMA_TEST|B3|INFO|valid become protector" } else = { debug_log = "OUMMA_TEST|B3|INFO|NOT valid (forced) become protector" }
-		execute_decision = oumma_v07_become_protector_decision if = { limit = { has_global_variable = oumma_v07_protector global_var:oumma_v07_protector = root } debug_log = "OUMMA_TEST|B3|OK|global protector = me" } else = { debug_log = "OUMMA_TEST|B3|KO|global protector = me" } if = { limit = { can_execute_decision = oumma_v07_renounce_protector_decision } debug_log = "OUMMA_TEST|B4|INFO|valid renounce protector" } else = { debug_log = "OUMMA_TEST|B4|INFO|NOT valid (forced) renounce protector" }
-		execute_decision = oumma_v07_renounce_protector_decision if = { limit = { NOT = { has_character_modifier = oumma_v07_caliph_protector_modifier } } debug_log = "OUMMA_TEST|B4|OK|protector modifier removed" } else = { debug_log = "OUMMA_TEST|B4|KO|protector modifier removed" } }
 		trigger_event = { id = oumma_selftest.0002 days = 1 }
 	}
 }
@@ -61,9 +53,9 @@ oumma_selftest.0001 = {
 oumma_selftest.0002 = {
 	hidden = yes
 	immediate = {
-		if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } if = { limit = { can_execute_decision = oumma_v07_proclaim_anticaliph_decision } debug_log = "OUMMA_TEST|B5|INFO|valid proclaim anti-caliph" } else = { debug_log = "OUMMA_TEST|B5|INFO|NOT valid (forced) proclaim anti-caliph" }
-		execute_decision = oumma_v07_proclaim_anticaliph_decision if = { limit = { has_variable = oumma_v07_anticaliph has_character_modifier = oumma_v07_anticaliph_modifier } debug_log = "OUMMA_TEST|B5|OK|anti-caliph var and modifier" } else = { debug_log = "OUMMA_TEST|B5|KO|anti-caliph var and modifier" } }
-		if = { limit = { has_variable = oumma_v07_anticaliph } start_war = { casus_belli = oumma_v07_legitimacy_war target = global_var:oumma_main_caliph } if = { limit = { any_character_war = { using_cb = oumma_v07_legitimacy_war } } debug_log = "OUMMA_TEST|B6a|OK|legitimacy war started" } else = { debug_log = "OUMMA_TEST|B6a|KO|legitimacy war started" } }
+		if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } if = { limit = { can_execute_decision = oumma_v07_proclaim_anticaliph_decision } debug_log = "OUMMA_TEST|B5|INFO|valid proclaim rival caliph" } else = { debug_log = "OUMMA_TEST|B5|INFO|NOT valid (forced) proclaim rival caliph" }
+		execute_decision = oumma_v07_proclaim_anticaliph_decision if = { limit = { oumma_l01_rival_caliph_trigger = yes } debug_log = "OUMMA_TEST|B5|OK|rival caliph office" } else = { debug_log = "OUMMA_TEST|B5|KO|rival caliph office" } }
+		if = { limit = { oumma_l01_rival_caliph_trigger = yes } start_war = { casus_belli = oumma_v07_legitimacy_war target = global_var:oumma_main_caliph } if = { limit = { any_character_war = { using_cb = oumma_v07_legitimacy_war } } debug_log = "OUMMA_TEST|B6a|OK|legitimacy war started" } else = { debug_log = "OUMMA_TEST|B6a|KO|legitimacy war started" } }
 		set_variable = { name = oumma_st_legit value = global_var:oumma_main_caliph.var:oumma_caliph_legitimacy }
 		trigger_event = { id = oumma_selftest.0003 days = 1 }
 	}

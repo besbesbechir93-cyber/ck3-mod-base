@@ -1,0 +1,88 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_great_emir.py : ne pas modifier à la main.
+
+oumma_great_emirate = {
+	start = { always = yes }
+
+	end = {
+		liege = {
+			OR = {
+				oumma_is_caliph_trigger = no
+				is_independent_ruler = no
+			}
+		}
+	}
+
+	mandate = swell_armies
+	mandate = fill_coffers
+	mandate = promote_authority
+	aptitude_score = {
+		add = mandate_type_qualification:swell_armies
+		add = mandate_type_qualification:fill_coffers
+		add = mandate_type_qualification:promote_authority
+	}
+
+	power_level = {
+		swing = 0
+		parameter = unlock_shift_privileges_interaction
+		parameter = lieges_swing_more_against_diarchs
+		hidden_parameter = diarchy_is_oumma_great_emirate
+		hidden_parameter = mandate_tempo_slow
+	}
+	power_level = {
+		swing = 20
+		parameter = unlock_diarch_imprison_interaction
+	}
+	power_level = {
+		swing = 40
+		parameter = diarch_gets_a_free_change_on_vassal_contract
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_mild
+		parameter = oumma_great_emir_in_the_khutba
+	}
+	power_level = {
+		swing = 60
+		parameter = unlock_syphon_treasury_interaction
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_medium
+		parameter = oumma_great_emir_cannot_be_dismissed
+	}
+	power_level = {
+		swing = 80
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_major
+	}
+	power_level = {
+		swing = 90
+		parameter = liege_pays_currency_surcharge_for_mundane_interactions_massive
+		parameter = oumma_great_emir_can_replace_caliph
+	}
+
+	# La balance suit le vrai rapport de force : une armée et une légitimité, pas un âge.
+	swing_balance = { add = oumma_great_emir_balance_value }
+
+	succession = yes
+	candidate_score = { add = oumma_great_emir_candidate_score_value }
+	loyalty_score = { add = diarch_loyalty_score_type_vizierate_value }
+
+	end_interaction = oumma_dismiss_great_emir_interaction
+
+	# Le calife garde la dignité, le grand émir l'épée.
+	liege_modifier = {
+		name = oumma_from_great_emir_caliph
+		monthly_piety_gain_mult = 0.25
+		levy_reinforcement_rate = 0.25
+	}
+	diarch_modifier = {
+		name = oumma_to_great_emir
+		monthly_prestige = 0.5
+		men_at_arms_maintenance = -0.02
+		scale = {
+			value = 1
+			if = {
+				limit = { liege ?= { has_active_diarchy = yes } }
+				add = {
+					value = liege.diarchy_swing
+					divide = 20
+					round = yes
+				}
+			}
+		}
+	}
+}

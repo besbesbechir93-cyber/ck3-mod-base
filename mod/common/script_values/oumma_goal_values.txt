@@ -1,0 +1,10 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_lords_goals.py : ne pas modifier à la main.
+
+oumma_goal_quarter_of_liege = {
+	value = 0
+	if = {
+		limit = { exists = liege }
+		add = liege.max_military_strength
+	}
+	multiply = 0.25
+}

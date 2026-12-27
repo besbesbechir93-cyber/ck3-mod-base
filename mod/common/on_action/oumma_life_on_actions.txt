@@ -1,0 +1,37 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_lords_life.py : ne pas modifier à la main.
+
+yearly_playable_pulse = { on_actions = { oumma_life_yearly } }
+
+oumma_life_yearly = {
+	trigger = {
+		is_ai = no
+		oumma_goal_lord_trigger = yes
+		is_available_adult = yes
+		oumma_story_room_trigger = yes
+	}
+	effect = {
+		random = {
+			chance = 60
+			trigger_event = { on_action = oumma_life_events }
+		}
+	}
+}
+
+oumma_life_events = {
+	random_events = {
+		100 = oumma_life.0001
+		100 = oumma_life.0010
+		100 = oumma_life.0020
+		100 = oumma_life.0030
+		100 = oumma_life.0040
+		100 = oumma_life.0050
+		100 = oumma_life.0060
+		100 = oumma_life.0070
+		100 = oumma_life.0080
+		300 = oumma_life.0082
+		100 = oumma_life.0084
+		100 = oumma_life.0090
+		100 = oumma_life.0091
+		60 = oumma_life.0092
+	}
+}

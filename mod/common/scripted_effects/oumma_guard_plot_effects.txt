@@ -1,0 +1,52 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_guard_story.py : ne pas modifier à la main.
+
+# scope = calife, scope:story = récit. Un enfant khazar du dernier convoi.
+oumma_guard_create_boy_effect = {
+	create_character = {
+		name = Takin
+		age = 11
+		gender_female_chance = 0
+		employer = root
+		faith = root.faith
+		culture = culture:khazar
+		dynasty = none
+		random_traits = no
+		save_scope_as = boy
+	}
+	scope:boy = {
+		add_martial_skill = 3
+		add_prowess_skill = 4
+	}
+	scope:story = {
+		set_variable = { name = boy value = scope:boy }
+		oumma_guard_figures_effect = yes
+	}
+	set_global_variable = { name = oumma_guard_takin value = scope:boy }
+}
+
+# scope = calife. Le combat avance : un enfant de la maison est pris, ou l'on arrive au chef.
+oumma_guard_fight_next_effect = {
+	if = {
+		limit = {
+			scope:story = { NOT = { has_variable = hostage_seen } }
+			any_child = {
+				is_alive = yes
+				is_adult = no
+				is_courtier_of = root
+			}
+		}
+		scope:story = { set_variable = { name = hostage_seen value = yes days = 30 } }
+		trigger_event = oumma_guard.1202
+	}
+	else = { trigger_event = oumma_guard.1203 }
+}
+
+# scope = calife. Le complot éclate : il ne reste plus rien à cacher.
+oumma_guard_begin_fight_effect = {
+	scope:story = {
+		remove_variable = plot_open
+		set_variable = { name = struck_first value = yes }
+		set_variable = { name = quiet value = yes months = 18 }
+		set_variable = { name = fight value = oumma_guard_fight_attack }
+	}
+}

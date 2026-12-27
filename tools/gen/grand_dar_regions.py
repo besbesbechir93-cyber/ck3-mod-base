@@ -11,7 +11,7 @@ EMPIRES = {
     "e_spain": "hispania",
 }
 TOKEN = re.compile(r'#[^\r\n]*|"(?:\\.|[^"\\])*"|[A-Za-z0-9_.-]+|[{}=]')
-TITLE = re.compile(r"[hekdcb]_[A-Za-z0-9_]+")
+TITLE = re.compile(r"[hekdcb]_[A-Za-z0-9_-]+")
 
 
 def core_counties(landed_titles):

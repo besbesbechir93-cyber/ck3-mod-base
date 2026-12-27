@@ -1,0 +1,17 @@
+﻿# Califats rivaux (E-089).
+yearly_global_pulse = { on_actions = { oumma_rival_yearly } }
+
+oumma_rival_yearly = {
+	effect = {
+		oumma_rival_history_yearly_effect = yes
+		every_independent_ruler = {
+			limit = {
+				is_ai = yes
+				oumma_l01_caliph_trigger = yes
+				oumma_l01_signing_trigger = yes
+				gold >= 200
+			}
+			oumma_rival_seek_recognition_effect = yes
+		}
+	}
+}

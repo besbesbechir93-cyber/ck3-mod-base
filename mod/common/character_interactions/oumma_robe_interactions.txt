@@ -1,0 +1,172 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_robes.py : ne pas modifier à la main.
+
+# La khila : une étoffe, un nom brodé, et la question de savoir qui la porte.
+oumma_robe_interaction = {
+	category = interaction_category_friendly
+	icon = icon_gold
+	interface_priority = 45
+	desc = oumma_robe_interaction_desc
+	greeting = positive
+	is_shown = {
+		scope:actor = {
+			oumma_is_muslim_trigger = yes
+			is_landed = yes
+			highest_held_title_tier >= tier_duchy
+		}
+		scope:recipient != scope:actor
+		scope:recipient = {
+			OR = {
+				target_is_liege_or_above = scope:actor
+				employer ?= scope:actor
+				AND = {
+					is_ruler = yes
+					highest_held_title_tier >= tier_county
+					NOT = { target_is_vassal_or_below = scope:actor }
+					top_liege = this
+					in_diplomatic_range = scope:actor
+				}
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			is_adult = yes
+			is_imprisoned = no
+			NOT = { is_at_war_with = scope:actor }
+			custom_tooltip = {
+				text = oumma_robe_recent_tt
+				NOT = { has_variable = oumma_robe_recent }
+			}
+		}
+		custom_tooltip = {
+			text = oumma_robe_choose_tt
+			OR = {
+				scope:robe_plain = yes
+				scope:robe_brocade = yes
+				scope:robe_black = yes
+			}
+		}
+	}
+	send_options_exclusive = yes
+	send_option = {
+		flag = robe_plain
+		localization = oumma_robe_option_plain
+		starts_enabled = { always = yes }
+	}
+	send_option = {
+		flag = robe_brocade
+		localization = oumma_robe_option_brocade
+	}
+	send_option = {
+		flag = robe_black
+		localization = oumma_robe_option_black
+		is_shown = {
+			scope:actor = { oumma_is_caliph_trigger = yes }
+			scope:recipient = {
+				oumma_is_muslim_trigger = yes
+				is_ruler = yes
+			}
+		}
+	}
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = { scope:robe_plain = yes }
+				add = {
+					value = scope:actor.minor_gold_value
+					desc = oumma_robe_option_plain
+				}
+			}
+			if = {
+				limit = { scope:robe_brocade = yes }
+				add = {
+					value = scope:actor.medium_gold_value
+					desc = oumma_robe_option_brocade
+				}
+			}
+			if = {
+				limit = { scope:robe_black = yes }
+				add = {
+					value = scope:actor.major_gold_value
+					desc = oumma_robe_option_black
+				}
+			}
+		}
+	}
+	auto_accept = yes
+	on_accept = {
+		if = {
+			limit = { scope:robe_plain = yes }
+			scope:actor = { oumma_robe_give_effect = { GRADE = plain OPINION = 15 GIVES = minor_prestige_gain GETS = minor_prestige_gain } }
+		}
+		else_if = {
+			limit = { scope:robe_brocade = yes }
+			scope:actor = { oumma_robe_give_effect = { GRADE = brocade OPINION = 30 GIVES = medium_prestige_gain GETS = medium_prestige_gain } }
+		}
+		else_if = {
+			limit = { scope:robe_black = yes }
+			scope:actor = { oumma_robe_give_effect = { GRADE = black OPINION = 45 GIVES = medium_prestige_gain GETS = major_prestige_gain } }
+		}
+	}
+	ai_targets = {
+		ai_recipients = vassals
+		max = 5
+	}
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		max = 3
+	}
+	ai_target_quick_trigger = { adult = yes }
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 144
+		kingdom = 96
+		empire = 72
+		hegemony = 72
+	}
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			oumma_is_muslim_trigger = yes
+			short_term_gold >= major_gold_value
+			is_available_at_peace_ai_adult = yes
+		}
+	}
+	ai_will_do = {
+		base = -20
+		modifier = {
+			add = 25
+			scope:recipient = {
+				is_powerful_vassal_of = scope:actor
+				opinion = {
+					target = scope:actor
+					value < 20
+				}
+			}
+		}
+		modifier = {
+			add = 15
+			scope:actor = {
+				has_trait = generous
+			}
+		}
+		modifier = {
+			add = 25
+			scope:recipient = {
+				is_independent_ruler = yes
+				OR = {
+					is_allied_to = scope:actor
+					has_relation_friend = scope:actor
+				}
+			}
+		}
+		modifier = {
+			add = -100
+			scope:actor = {
+				has_trait = greedy
+			}
+		}
+	}
+}

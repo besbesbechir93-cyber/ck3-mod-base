@@ -1,0 +1,303 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+# Avant le soulèvement : le souverain de Kairouan et le prêcheur des Kutama.
+oumma_story_dawa = {
+	visible = yes
+	icon = { reference = "gfx/interface/icons/story_cycles/story_icon_despoiler.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/mountains.dds" }
+	visualization = {
+		custom_string_key = oumma_dawa_story_info
+		character = { variable_name = "preacher" label = "oumma_dawa_preacher_label" }
+		character = { variable_name = "brother" label = "oumma_dawa_brother_label" }
+		basic_counter = {
+			variable_name = "dawa"
+			min = 0
+			max = 100
+			label = "oumma_dawa_dawa_label"
+			tooltip = "oumma_dawa_dawa_label_tt"
+		}
+		basic_counter = {
+			variable_name = "will"
+			min = 0
+			max = 100
+			label = "oumma_dawa_will_label"
+			tooltip = "oumma_dawa_will_label_tt"
+		}
+	}
+
+	on_setup = {
+		set_variable = { name = dawa value = 40 }
+		set_variable = { name = will value = 50 }
+		set_global_variable = { name = oumma_dawa value = 40 }
+	}
+	on_end = {}
+
+	on_owner_death = {
+		save_scope_as = story
+		title:c_kairwan = { trigger_event = { id = oumma_dawa.9980 delayed = yes } }
+	}
+
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { oumma_dawa_upkeep_effect = yes }
+		}
+	}
+
+	# La guerre du soulèvement, vue du palais.
+	effect_group = {
+		days = { 60 100 }
+		trigger = {
+			has_variable = war
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:will <= 25
+					NOT = { has_variable = merchants_came }
+				}
+				effect = {
+					set_variable = { name = merchants_came value = yes days = 400 }
+					story_owner = { trigger_event = oumma_dawa.0108 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:will >= 70
+					NOT = { has_variable = seen_111 }
+				}
+				effect = { story_owner = { trigger_event = oumma_dawa.0111 } }
+			}
+			triggered_effect = {
+				trigger = { always = yes }
+				effect = { story_owner = { trigger_event = { on_action = oumma_dawa_war_events } } }
+			}
+		}
+	}
+
+	effect_group = {
+		days = { 260 460 }
+		trigger = {
+			NOT = { has_variable = war }
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { story_owner = { trigger_event = { on_action = oumma_dawa_kairouan_events } } }
+		}
+		# Pendant ce temps, à Bagdad.
+		triggered_effect = {
+			trigger = {
+				title:d_sunni.holder ?= {
+					is_alive = yes
+					is_landed = yes
+					is_imprisoned = no
+				}
+			}
+			effect = { title:d_sunni.holder = { trigger_event = { on_action = oumma_dawa_baghdad_events } } }
+		}
+	}
+}
+
+# Après la victoire : le Mahdi, puis ses héritiers.
+oumma_story_mahdi = {
+	visible = yes
+	icon = { reference = "gfx/interface/icons/story_cycles/story_icon_conqueror.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/mosque.dds" }
+	visualization = {
+		custom_string_key = oumma_mahdi_story_info
+		character_list = { variable_name = "figures" label = "oumma_mahdi_figures_label" }
+		basic_counter = {
+			variable_name = "fervor"
+			min = 0
+			max = 100
+			label = "oumma_mahdi_fervor_label"
+			tooltip = "oumma_mahdi_fervor_label_tt"
+		}
+		basic_counter = {
+			variable_name = "order"
+			min = 0
+			max = 100
+			label = "oumma_mahdi_order_label"
+			tooltip = "oumma_mahdi_order_label_tt"
+		}
+		basic_counter = {
+			variable_name = "nile"
+			min = 0
+			max = 100
+			label = "oumma_mahdi_nile_label"
+			tooltip = "oumma_mahdi_nile_label_tt"
+		}
+	}
+
+	on_setup = {
+		set_variable = { name = fervor value = 65 }
+		set_variable = { name = order value = 30 }
+		set_variable = { name = phase value = 1 }
+		set_variable = { name = beats value = 0 }
+		set_variable = { name = mahdia value = 0 }
+		set_variable = { name = donkey value = 0 }
+		set_variable = { name = nile value = 0 }
+		set_variable = { name = seat value = title:k_africa }
+	}
+	on_end = {}
+
+	on_owner_death = {
+		save_scope_as = story
+		var:seat = { trigger_event = { id = oumma_mahdi.9980 delayed = yes } }
+	}
+
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { oumma_mahdi_upkeep_effect = yes }
+		}
+	}
+
+	# Pendant la révolte de l'Homme à l'âne, tout va plus vite.
+	effect_group = {
+		days = { 70 120 }
+		trigger = {
+			has_variable = donkey_war
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { story_owner = { trigger_event = { on_action = oumma_mahdi_war_events } } }
+		}
+	}
+
+	# L'armée de Jawhar est en route.
+	effect_group = {
+		days = { 70 120 }
+		trigger = {
+			has_variable = nile_war
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { story_owner = { trigger_event = { on_action = oumma_mahdi_nile_war_events } } }
+		}
+	}
+
+	effect_group = {
+		days = { 190 320 }
+		trigger = {
+			NOT = { has_variable = donkey_war }
+			NOT = { has_variable = nile_war }
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:beats = 2
+					var:missionary ?= { is_alive = yes is_imprisoned = no }
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = oumma_mahdi.0103 }
+				}
+			}
+			# Le Caire : deux issues, selon ce que l'on a gardé des deux promesses.
+			triggered_effect = {
+				trigger = { var:phase = 4 var:beats >= 14 }
+				effect = {
+					if = {
+						limit = { oumma_mahdi_final_value >= 110 }
+						story_owner = { trigger_event = oumma_mahdi.0530 }
+					}
+					else = { story_owner = { trigger_event = oumma_mahdi.0531 } }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 4 }
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_mahdi_cairo_events } }
+				}
+			}
+			# L'Égypte est déjà à lui, par une autre guerre ou un héritage.
+			triggered_effect = {
+				trigger = {
+					var:phase >= 2
+					title:c_cairo.holder ?= story_owner
+				}
+				effect = { oumma_mahdi_enter_egypt_effect = yes }
+			}
+			# L'Homme à l'âne : une rumeur, une prison, une armée.
+			triggered_effect = {
+				trigger = { oumma_mahdi_donkey_due_trigger = yes var:donkey = 0 }
+				effect = {
+					set_variable = { name = donkey value = 1 }
+					story_owner = { trigger_event = oumma_mahdi.0300 }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:donkey = 1 var:phase <= 2 }
+				effect = {
+					story_owner = { trigger_event = oumma_mahdi.0301 }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 3 var:beats >= 26 }
+				effect = { story_owner = { trigger_event = oumma_mahdi.0532 } }
+			}
+			triggered_effect = {
+				trigger = { var:phase = 3 }
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_mahdi_nile_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 1 var:beats >= 6 }
+				effect = {
+					change_variable = { name = beats add = 1 }
+					set_variable = { name = phase value = 2 }
+					story_owner = { trigger_event = oumma_mahdi.0200 }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 1 }
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_mahdi_promise_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = { always = yes }
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_mahdi_city_events } }
+				}
+			}
+		}
+	}
+
+	# Les missionnaires partent chez les autres souverains.
+	effect_group = {
+		days = { 700 1200 }
+		triggered_effect = {
+			trigger = { story_owner = { is_alive = yes } }
+			effect = { oumma_mahdi_send_missionaries_effect = yes }
+		}
+	}
+}

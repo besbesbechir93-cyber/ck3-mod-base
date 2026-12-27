@@ -1,16 +1,16 @@
 ﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_a.py : ne pas modifier à la main.
 
 # root = situation, au démarrage, juste après oumma_init_fronts_effect.
-# Règle « Luttes du jeu de base » : les fronts Al-Andalus et Iran restent aux luttes vanilla.
+# Règle « Luttes du jeu de base » : les régions d'Hispanie et de Perse restent aux luttes vanilla.
 oumma_v06_struggle_rule_effect = {
 	if = {
 		limit = { has_game_rule = oumma_struggles_kept }
-		situation_sub_region:oumma_front_iberia ?= {
+		situation_sub_region:oumma_front_spain ?= {
 			set_variable = { name = oumma_vanilla_struggle value = yes }
 			if = { limit = { has_variable = oumma_awake } remove_variable = oumma_awake }
 			if = { limit = { has_variable = oumma_core } remove_variable = oumma_core }
 		}
-		situation_sub_region:oumma_front_iran ?= {
+		situation_sub_region:oumma_front_persia ?= {
 			set_variable = { name = oumma_vanilla_struggle value = yes }
 			if = { limit = { has_variable = oumma_awake } remove_variable = oumma_awake }
 			if = { limit = { has_variable = oumma_core } remove_variable = oumma_core }
@@ -18,56 +18,47 @@ oumma_v06_struggle_rule_effect = {
 	}
 }
 
-# scope = personnage. Alignement sur le calife, repris de la lutte perse (on_join), pour tout souverain
-# musulman d'un front éveillé. Les traits sont ceux du jeu de base, sans DLC.
+# scope = souverain musulman. Une seule relation avec le calife (0.10) : on le reconnaît ou non.
+# Le trait de partisan ou de détracteur du jeu de base la montre ; il suit la reconnaissance
+# (accord, Dar, vassal du calife) et n'est jamais choisi à part.
 oumma_v06_alignment_effect = {
 	if = {
 		limit = {
-			NOR = {
-				has_trait = fp3_struggle_supporter
-				has_trait = fp3_struggle_detractor
-			}
-			trigger_if = {
-				limit = {
-					NOR = { has_trait = zealous has_trait = humble has_trait = loyal ai_zeal >= 75 }
-				}
-				NOR = { has_trait = cynical has_trait = arrogant has_trait = vengeful has_trait = ambitious }
-			}
 			OR = {
-				oumma_is_caliph_trigger = yes
-				AND = {
-					exists = liege
-					liege = { oumma_is_caliph_trigger = yes }
-				}
-				AND = {
-					exists = title:d_sunni.holder
-					rite = { rite_has_doctrine = muhammad_succession_sunni_doctrine }
-					opinion = { target = title:d_sunni.holder value >= medium_negative_opinion }
-				}
+				oumma_l03_caliphal_ruler_trigger = yes
+				top_liege = { oumma_l03_caliphal_ruler_trigger = yes }
 			}
 		}
-		add_trait = fp3_struggle_supporter
 		if = {
-			limit = { is_ai = no }
-			send_interface_toast = { title = oumma_v06_alignment_supporter_toast left_icon = this }
+			limit = { has_trait = fp3_struggle_detractor }
+			remove_trait = fp3_struggle_detractor
+		}
+		if = {
+			limit = { NOT = { has_trait = fp3_struggle_supporter } }
+			add_trait = fp3_struggle_supporter
+			if = {
+				limit = { is_ai = no NOT = { faith.religious_head ?= this } }
+				send_interface_toast = { title = oumma_v06_alignment_supporter_toast left_icon = this }
+			}
 		}
 	}
-	else_if = {
-		limit = {
-			NOR = {
-				has_trait = fp3_struggle_supporter
-				has_trait = fp3_struggle_detractor
-			}
-		}
-		add_trait = fp3_struggle_detractor
+	else = {
 		if = {
-			limit = { is_ai = no }
-			send_interface_toast = { title = oumma_v06_alignment_detractor_toast left_icon = this }
+			limit = { has_trait = fp3_struggle_supporter }
+			remove_trait = fp3_struggle_supporter
+		}
+		if = {
+			limit = { NOT = { has_trait = fp3_struggle_detractor } }
+			add_trait = fp3_struggle_detractor
+			if = {
+				limit = { is_ai = no }
+				send_interface_toast = { title = oumma_v06_alignment_detractor_toast left_icon = this }
+			}
 		}
 	}
 }
 
-# Chaque année : les souverains musulmans des fronts éveillés prennent parti.
+# Chaque année : les souverains musulmans suivent leur reconnaissance du calife.
 oumma_v06_yearly_effect = {
 	if = {
 		limit = {
@@ -78,52 +69,8 @@ oumma_v06_yearly_effect = {
 			limit = {
 				highest_held_title_tier >= tier_county
 				oumma_is_muslim_trigger = yes
-				oumma_character_in_awake_front_trigger = yes
-				NOR = {
-					has_trait = fp3_struggle_supporter
-					has_trait = fp3_struggle_detractor
-				}
 			}
 			oumma_v06_alignment_effect = yes
 		}
 	}
-}
-
-# Guerre entre musulmans : un partisan qui bat un détracteur renforce l'autorité du front du vaincu,
-# un détracteur qui bat un partisan y fait monter la pression.
-oumma_v06_alignment_war_effect = {
-	if = {
-		limit = {
-			$WINNER$ = { has_trait = fp3_struggle_supporter }
-			$LOSER$ = { has_trait = fp3_struggle_detractor }
-		}
-		$LOSER$ = { oumma_front_bonus_effect = { IND = authority VALUE = 8 } }
-	}
-	else_if = {
-		limit = {
-			$WINNER$ = { has_trait = fp3_struggle_detractor }
-			$LOSER$ = { has_trait = fp3_struggle_supporter }
-		}
-		$LOSER$ = { oumma_front_bonus_effect = { IND = pressure VALUE = 8 } }
-	}
-}
-
-# scope = personnage. Le front de sa capitale change de phase (fin de lutte devenue fin de front).
-oumma_v06_front_ending_effect = {
-	save_scope_as = oumma_ending_actor
-	situation:oumma_situation ?= {
-		every_situation_sub_region = {
-			limit = {
-				has_variable = oumma_awake
-				situation_sub_region_has_county = scope:oumma_ending_actor.capital_county
-			}
-			change_phase = $PHASE$
-			set_variable = { name = oumma_v06_ending_done value = yes years = 50 }
-		}
-	}
-}
-
-# 0.7.0 : passe par l'effet 0.7, qui change aussi la variable du calife (celle que lit l'effet annuel).
-oumma_v06_change_legitimacy_effect = {
-	oumma_v07_change_legitimacy_effect = { VALUE = $VALUE$ }
 }

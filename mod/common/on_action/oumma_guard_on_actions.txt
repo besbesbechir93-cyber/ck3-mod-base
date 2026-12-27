@@ -1,0 +1,98 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_guard_story.py : ne pas modifier à la main.
+
+on_game_start_after_lobby = { on_actions = { oumma_guard_game_start } }
+yearly_global_pulse = { on_actions = { oumma_guard_yearly } }
+
+# 867 : l'anarchie de Samarra est en cours.
+oumma_guard_game_start = {
+	effect = {
+		if = {
+			limit = {
+				current_date < 870.1.1
+				title:d_sunni.holder ?= {
+					oumma_guard_host_trigger = yes
+					oumma_guard_in_story_trigger = no
+				}
+			}
+			title:d_sunni.holder = { oumma_guard_start_effect = yes }
+		}
+	}
+}
+
+# Plus tard : tout calife qui s'entoure de mamelouks, ou dont la légitimité s'effondre.
+oumma_guard_yearly = {
+	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = oumma_guard_recent } }
+			random_independent_ruler = {
+				limit = {
+					oumma_guard_host_trigger = yes
+					oumma_guard_in_story_trigger = no
+					is_capable_adult = yes
+					OR = {
+						oumma_v07_mamluk_count >= 4
+						AND = {
+							has_legitimacy = yes
+							legitimacy_level <= 1
+						}
+					}
+				}
+				random = {
+					chance = 20
+					oumma_guard_start_effect = yes
+				}
+			}
+		}
+	}
+}
+
+oumma_guard_wages_events = {
+	random_events = {
+		100 = oumma_guard.0100
+		100 = oumma_guard.0101
+		100 = oumma_guard.0102
+		100 = oumma_guard.0103
+		100 = oumma_guard.0104
+		200 = oumma_guard.0105
+		100 = oumma_guard.0106
+		150 = oumma_guard.1300
+		120 = oumma_guard.1301
+	}
+}
+
+oumma_guard_commanders_events = {
+	random_events = {
+		1000 = oumma_guard.0201
+		100 = oumma_guard.0203
+		100 = oumma_guard.0204
+		150 = oumma_guard.1300
+		120 = oumma_guard.1301
+		50 = oumma_guard.0100
+	}
+	effect = { oumma_guard_ask_vassal_effect = yes }
+}
+
+oumma_guard_army_events = {
+	random_events = {
+		150 = oumma_guard.0301
+		300 = oumma_guard.0302
+		300 = oumma_guard.0303
+		300 = oumma_guard.0304
+		100 = oumma_guard.0305
+		150 = oumma_guard.1300
+		120 = oumma_guard.1301
+		50 = oumma_guard.0100
+	}
+	effect = { oumma_guard_ask_vassal_effect = yes }
+}
+
+oumma_guard_cage_events = {
+	random_events = {
+		100 = oumma_guard.0910
+		100 = oumma_guard.0911
+		80 = oumma_guard.1300
+		80 = oumma_guard.1402
+		80 = oumma_guard.1403
+		60 = oumma_guard.1404
+	}
+}

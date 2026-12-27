@@ -1,0 +1,517 @@
+﻿# Califats rivaux (E-089). Un calife rival tient l'office natif de prétendant au siège de sa foi
+# (pam_establish_antipope_effect) : titre, héritage, fenêtre de la foi et guerre viennent du jeu.
+
+# Racine : souverain musulman indépendant. Si le siège de sa foi est vacant, il le prend.
+oumma_rival_proclaim_effect = {
+	save_scope_as = oumma_rival_new_caliph
+	primary_title = { save_scope_as = oumma_rival_primary }
+	oumma_l01_end_recognition_effect = { TITLE = scope:oumma_rival_primary SUSPEND = no }
+	if = {
+		limit = { exists = faith.religious_head }
+		faith.religious_head = {
+			save_scope_as = oumma_rival_old_caliph
+			add_opinion = { target = scope:oumma_rival_new_caliph modifier = angry_opinion opinion = -50 }
+		}
+		pam_establish_antipope_effect = {
+			ANTIPOPE = scope:oumma_rival_new_caliph
+			SPONSOR = scope:oumma_rival_new_caliph
+		}
+		# L'effet natif met l'office en titre principal ; un roi ou un empereur garde le sien.
+		if = {
+			limit = { primary_title != scope:oumma_rival_primary }
+			set_primary_title_to = scope:oumma_rival_primary
+		}
+		scope:oumma_rival_old_caliph = { trigger_event = oumma_cal.0002 }
+	}
+	else_if = {
+		limit = { exists = faith.religious_head_title }
+		faith.religious_head_title = { save_scope_as = oumma_rival_seat }
+		get_title = scope:oumma_rival_seat
+	}
+	oumma_v07_change_legitimacy_effect = { VALUE = -15 }
+	if = {
+		limit = { has_global_variable = oumma_unity }
+		change_global_variable = { name = oumma_unity add = -15 }
+		clamp_global_variable = { name = oumma_unity min = 0 max = 100 }
+	}
+	if = {
+		limit = { has_global_variable = oumma_united_years }
+		set_global_variable = { name = oumma_united_years value = 0 }
+	}
+	every_player = {
+		limit = {
+			oumma_is_muslim_trigger = yes
+			this != scope:oumma_rival_new_caliph
+			NOT = { this = faith.religious_head }
+		}
+		trigger_event = oumma_rival.0002
+	}
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=rival_caliph|who=[THIS.Char.GetLogName]"
+		oumma_log_date_effect = yes
+	}
+}
+
+# Portée nulle, une fois par an. Chaque califat historique n'a lieu qu'une fois.
+oumma_rival_history_yearly_effect = {
+	if = {
+		limit = {
+			current_date >= 929.1.1
+			current_date < 960.1.1
+			NOT = { has_global_variable = oumma_rival_umayyad_done }
+		}
+		ordered_independent_ruler = {
+			limit = { oumma_rival_umayyad_trigger = yes }
+			order_by = sub_realm_size
+			max = 1
+			set_global_variable = { name = oumma_rival_umayyad_done value = yes }
+			trigger_event = oumma_rival.0001
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = oumma_rival_umayyad_done }
+				oumma_test_log_on_trigger = yes
+				exists = title:c_cordoba.holder
+			}
+			title:c_cordoba.holder.top_liege = {
+				if = {
+					limit = { NOT = { dynasty ?= dynasty:597 } }
+					error_log = "OUMMA|v=0.10.0|event=umayyad_refused|reason=other_dynasty|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]"
+				}
+				else_if = {
+					limit = { oumma_is_caliph_trigger = yes }
+					error_log = "OUMMA|v=0.10.0|event=umayyad_refused|reason=already_caliph|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]"
+				}
+				else_if = {
+					limit = { highest_held_title_tier < tier_kingdom }
+					error_log = "OUMMA|v=0.10.0|event=umayyad_refused|reason=below_king|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]"
+				}
+				else = {
+					error_log = "OUMMA|v=0.10.0|event=umayyad_refused|reason=faith_or_capacity|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]"
+				}
+			}
+			oumma_log_date_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			current_date >= 908.1.1
+			current_date < 930.1.1
+			NOT = { has_global_variable = oumma_rival_mahdi_done }
+			exists = title:c_kairwan.holder
+			# Le prêcheur a échoué chez les Kutama : le Mahdi attend une année de plus (récit oumma_story_dawa).
+			trigger_if = {
+				limit = { has_global_variable = oumma_dawa }
+				global_var:oumma_dawa >= 10
+			}
+		}
+		oumma_rival_mahdi_rise_effect = yes
+	}
+	else = { oumma_rival_mahdi_wave_effect = yes }
+	oumma_rival_mahdi_state_yearly_effect = yes
+}
+
+# Portée : le Mahdi. À la tête de sa maison, il n'a pas de raison de fonder une branche cadette : en jeu,
+# les califes de Tunis portaient le nom « Tuniside » au lieu de « Fatimide » (E-124).
+# Un joueur ou un souverain de rang royal garde la tête de la maison.
+oumma_rival_mahdi_house_head_effect = {
+	if = {
+		limit = {
+			exists = house
+			is_house_head = no
+			trigger_if = {
+				limit = { exists = house.house_head }
+				house.house_head = {
+					is_ai = yes
+					highest_held_title_tier < tier_kingdom
+				}
+			}
+		}
+		house = { set_house_head = prev }
+	}
+}
+
+# Racine : le Mahdi vainqueur. Son royaume était tombé en quatorze ans (E-115) : les Kutama le
+# défendent pendant une génération et ses voisins le laissent d'abord s'installer.
+oumma_rival_mahdi_found_state_effect = {
+	if = {
+		limit = { has_title = title:k_africa }
+		set_global_variable = { name = oumma_rival_mahdi_state value = this years = 25 }
+		oumma_rival_mahdi_house_head_effect = yes
+		add_gold = 300
+		add_character_modifier = { modifier = oumma_rival_kutama_state_modifier years = 25 }
+		every_neighboring_top_liege_realm_owner = {
+			limit = {
+				NOT = { this = scope:defender }
+				NOT = { is_at_war_with = scope:attacker }
+			}
+			add_truce_both_ways = {
+				character = scope:attacker
+				days = 3650
+				name = oumma_rival_mahdi_truce
+			}
+		}
+		oumma_mahdi_start_effect = yes
+	}
+}
+
+# Portée nulle, une fois par an : l'héritier garde les Kutama de son père ; la perte du royaume est tracée.
+oumma_rival_mahdi_state_yearly_effect = {
+	if = {
+		limit = { exists = global_var:oumma_rival_mahdi_state }
+		if = {
+			limit = { title:k_africa.holder ?= { house ?= global_var:oumma_rival_mahdi_state.house } }
+			title:k_africa.holder = {
+				if = {
+					limit = {
+						NOT = { has_character_modifier = oumma_rival_kutama_state_modifier }
+						NOT = { has_global_variable = oumma_rival_kutama_gone }
+					}
+					add_character_modifier = { modifier = oumma_rival_kutama_state_modifier years = 15 }
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				if = {
+					limit = { exists = title:k_africa.holder }
+					title:k_africa.holder = { error_log = "OUMMA|v=0.12.0|event=mahdi_state_lost|reason=other_holder|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]" }
+				}
+				else = { error_log = "OUMMA|v=0.12.0|event=mahdi_state_lost|reason=title_destroyed" }
+				oumma_log_date_effect = yes
+			}
+			remove_global_variable = oumma_rival_mahdi_state
+		}
+	}
+}
+
+# Racine : le Mahdi en guerre. scope:war et scope:defender sont posés. Abu Abdallah commande, comme
+# le chef seldjoukide du jeu : sans ordre, le jeu mettait le Mahdi lui-même à la tête de l'armée.
+oumma_rival_mahdi_army_effect = {
+	spawn_army = {
+		name = oumma_rival_mahdi_army
+		levies = $LEVIES$
+		men_at_arms = { type = mubarizun stacks = $COMPANIES$ }
+		men_at_arms = { type = light_horsemen stacks = $COMPANIES$ }
+		men_at_arms = { type = bowmen stacks = $COMPANIES$ }
+		men_at_arms = { type = onager stacks = 3 }
+		location = title:c_constantine.title_province
+		uses_supply = no
+		war = scope:war
+		inheritable = yes
+		save_scope_as = oumma_rival_army
+	}
+	if = {
+		limit = {
+			var:oumma_rival_missionary ?= {
+				is_alive = yes
+				is_imprisoned = no
+				is_courtier_of = prev
+				can_be_commander_now_trigger = { ARMY_OWNER = prev }
+			}
+		}
+		scope:oumma_rival_army ?= { assign_commander = prev.var:oumma_rival_missionary }
+	}
+	# Encore en chemin vers la cour, le missionnaire laisse l'armée au meilleur de ses compagnons (E-124).
+	else = {
+		save_scope_as = oumma_rival_army_owner
+		ordered_courtier = {
+			limit = { can_be_commander_now_trigger = { ARMY_OWNER = scope:oumma_rival_army_owner } }
+			order_by = martial
+			save_scope_as = oumma_rival_captain
+		}
+		if = {
+			limit = {
+				exists = scope:oumma_rival_army
+				exists = scope:oumma_rival_captain
+			}
+			scope:oumma_rival_army = { assign_commander = scope:oumma_rival_captain }
+		}
+	}
+}
+
+# Portée nulle, une fois par an : les Kutama reviennent tant que la guerre dure, trois fois au plus,
+# si le Mahdi n'a plus une armée à la mesure de son adversaire.
+oumma_rival_mahdi_wave_effect = {
+	title:d_shiite.holder ?= {
+		random_character_war = {
+			limit = {
+				using_cb = oumma_rival_mahdi_war
+				primary_attacker = prev
+				trigger_if = {
+					limit = { has_variable = oumma_rival_waves }
+					var:oumma_rival_waves < 3
+				}
+			}
+			save_scope_as = war
+			primary_defender = { save_scope_as = defender }
+			if = {
+				limit = { primary_attacker.current_military_strength < scope:defender.oumma_rival_opposition_value }
+				if = {
+					limit = { has_variable = oumma_rival_waves }
+					change_variable = { name = oumma_rival_waves add = 1 }
+				}
+				else = { set_variable = { name = oumma_rival_waves value = 1 } }
+				primary_attacker = {
+					oumma_rival_mahdi_army_effect = {
+						LEVIES = oumma_rival_mahdi_wave_levies
+						COMPANIES = oumma_rival_mahdi_wave_companies
+					}
+					if = {
+						limit = { oumma_test_log_on_trigger = yes }
+						error_log = "OUMMA|v=0.10.0|event=mahdi_wave|who=[THIS.Char.GetLogName]"
+						oumma_log_date_effect = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+# Portée nulle. Le Mahdi fatimide se soulève chez les Kutama et attaque le souverain de Kairouan.
+# Un refus est tracé et réessayé l'année suivante, jusqu'en 930.
+oumma_rival_mahdi_rise_effect = {
+	title:c_kairwan.holder.top_liege = { save_scope_as = oumma_rival_target }
+	if = {
+		limit = {
+			oumma_rival_shia_seat_open_trigger = yes
+			scope:oumma_rival_target = { NOT = { rite = rite:ismaili } }
+		}
+		set_global_variable = { name = oumma_rival_mahdi_done value = yes }
+		title:d_shiite.holder ?= {
+			if = {
+				limit = { oumma_rival_mahdi_trigger = yes }
+				save_scope_as = oumma_rival_mahdi
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:oumma_rival_mahdi } }
+			dynasty:589 ?= {
+				random_dynasty_member = {
+					limit = { oumma_rival_mahdi_trigger = yes }
+					save_scope_as = oumma_rival_mahdi
+				}
+			}
+		}
+		# L'imam caché : aucun descendant connu ne peut porter la cause.
+		if = {
+			limit = { NOT = { exists = scope:oumma_rival_mahdi } }
+			create_character = {
+				name = Abdullah
+				age = 38
+				gender_female_chance = 0
+				location = title:c_constantine.title_province
+				faith = faith:shia
+				rite = rite:ismaili
+				culture = title:c_kairwan.culture
+				dynasty = none
+				trait = sayyid
+				trait = education_diplomacy_3
+				trait = zealous
+				trait = ambitious
+				random_traits = yes
+				save_scope_as = oumma_rival_mahdi
+			}
+			# create_character ignorait « dynasty = dynasty:589 » en jeu et tirait une dynastie au hasard.
+			# Comme dans l'histoire du jeu, il est le fils de Hussayn, dixième imam ismaélien.
+			if = {
+				limit = { exists = character:33920.house }
+				scope:oumma_rival_mahdi = {
+					set_father = character:33920
+					set_house = character:33920.house
+				}
+			}
+			else_if = {
+				limit = { exists = dynasty:589.dynast.house }
+				scope:oumma_rival_mahdi = { set_house = dynasty:589.dynast.house }
+			}
+			# Muhammad, le futur al-Qaim, né en 893 : sans héritier, le califat fatimide s'éteindrait avec le Mahdi.
+			create_character = {
+				name = Muhammad
+				age = 15
+				gender_female_chance = 0
+				faith = scope:oumma_rival_mahdi.faith
+				rite = scope:oumma_rival_mahdi.rite
+				culture = scope:oumma_rival_mahdi.culture
+				dynasty = none
+				trait = sayyid
+				random_traits = yes
+				location = title:c_constantine.title_province
+				save_scope_as = oumma_rival_heir
+			}
+			scope:oumma_rival_heir = {
+				set_father = scope:oumma_rival_mahdi
+				if = {
+					limit = { exists = scope:oumma_rival_mahdi.house }
+					set_house = scope:oumma_rival_mahdi.house
+				}
+			}
+		}
+		title:d_shiite = {
+			set_landless_title = yes
+			set_capital_county = title:c_constantine
+		}
+		if = {
+			limit = { NOT = { title:d_shiite.holder ?= scope:oumma_rival_mahdi } }
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			title:d_shiite = {
+				change_title_holder = { holder = scope:oumma_rival_mahdi change = scope:change }
+			}
+			resolve_title_and_vassal_change = scope:change
+		}
+		scope:oumma_rival_mahdi = {
+			if = {
+				limit = { NOT = { this = top_liege } }
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = oumma_rival_independence
+					add_claim_on_loss = no
+				}
+				becomes_independent = { change = scope:oumma_rival_independence }
+				resolve_title_and_vassal_change = scope:oumma_rival_independence
+			}
+			oumma_rival_mahdi_house_head_effect = yes
+			add_gold = 300
+			if = {
+				limit = {
+					scope:oumma_rival_heir ?= {
+						NOT = { is_courtier_of = scope:oumma_rival_mahdi }
+					}
+				}
+				add_courtier = scope:oumma_rival_heir
+			}
+			# Abu Abdallah al-Shi'i, le missionnaire qui mène les Kutama, et ses compagnons.
+			# Sans cour, le Mahdi n'aurait ni commandant ni chevalier. S'il a prêché dans le récit, c'est le même homme.
+			if = {
+				limit = {
+					global_var:oumma_dawa_preacher ?= {
+						is_alive = yes
+						is_imprisoned = no
+						is_ruler = no
+					}
+				}
+				global_var:oumma_dawa_preacher = { save_scope_as = oumma_rival_missionary }
+				add_courtier = scope:oumma_rival_missionary
+			}
+			else = {
+				create_character = {
+					template = new_commander_character
+					name = Abu_Abdallah
+					gender_female_chance = 0
+					faith = scope:oumma_rival_mahdi.faith
+					rite = scope:oumma_rival_mahdi.rite
+					culture = title:c_constantine.culture
+					employer = scope:oumma_rival_mahdi
+					save_scope_as = oumma_rival_missionary
+				}
+			}
+			scope:oumma_rival_missionary = { add_martial_skill = 8 }
+			set_variable = { name = oumma_rival_missionary value = scope:oumma_rival_missionary }
+			while = {
+				count = 5
+				create_character = {
+					template = new_warrior_character
+					gender_female_chance = 0
+					faith = scope:oumma_rival_mahdi.faith
+					rite = scope:oumma_rival_mahdi.rite
+					culture = title:c_constantine.culture
+					employer = scope:oumma_rival_mahdi
+					save_scope_as = oumma_rival_companion
+				}
+				scope:oumma_rival_companion = { add_prowess_skill = 6 }
+			}
+			start_war = {
+				cb = oumma_rival_mahdi_war
+				target = scope:oumma_rival_target
+				target_title = title:k_africa
+			}
+		}
+		every_player = {
+			limit = {
+				OR = {
+					oumma_is_muslim_trigger = yes
+					top_liege = scope:oumma_rival_target
+				}
+			}
+			trigger_event = oumma_rival.0003
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			scope:oumma_rival_mahdi = { error_log = "OUMMA|v=0.10.0|event=mahdi_rises|who=[THIS.Char.GetLogName]|dynasty=[THIS.Char.GetDynasty.GetName]" }
+			scope:oumma_rival_target = { error_log = "OUMMA|v=0.10.0|event=mahdi_target|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]|opposition=[THIS.Char.MakeScope.ScriptValue('oumma_rival_opposition_value')|0]" }
+			oumma_log_date_effect = yes
+		}
+	}
+	else_if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		if = {
+			limit = { oumma_rival_shia_seat_open_trigger = no }
+			title:d_shiite.holder = { error_log = "OUMMA|v=0.10.0|event=mahdi_refused|reason=shia_seat_held|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]" }
+		}
+		else = {
+			scope:oumma_rival_target = { error_log = "OUMMA|v=0.10.0|event=mahdi_refused|reason=target_is_ismaili|who=[THIS.Char.GetLogName]|title=[THIS.Char.GetPrimaryTitle.GetNameNoTier]" }
+		}
+		oumma_log_date_effect = yes
+	}
+}
+
+# Racine : calife IA. Il démarche les souverains de sa foi, au-delà de ses seuls voisins.
+oumma_rival_seek_recognition_effect = {
+	save_scope_as = oumma_rival_seeker
+	ordered_independent_ruler = {
+		limit = {
+			this != scope:oumma_rival_seeker
+			oumma_l01_sovereign_trigger = yes
+			oumma_l01_signing_trigger = yes
+			faith = scope:oumma_rival_seeker.faith
+			in_diplomatic_range = scope:oumma_rival_seeker
+			NOT = { is_at_war_with = scope:oumma_rival_seeker }
+			# is_character_interaction_valid ne lit pas can_send : mêmes conditions ici.
+			OR = {
+				oumma_l01_caliph_trigger = no
+				AND = {
+					oumma_l01_rival_caliph_trigger = yes
+					scope:oumma_rival_seeker = { oumma_l02_hegemon_trigger = yes }
+				}
+			}
+			primary_title = { oumma_l01_free_to_recognize_trigger = yes }
+			NAND = {
+				primary_title = { oumma_l01_recognition_active_trigger = yes }
+				primary_title.var:oumma_l01_recognition_signer ?= scope:oumma_rival_seeker
+			}
+		}
+		order_by = {
+			value = "opinion(scope:oumma_rival_seeker)"
+			if = {
+				limit = { highest_held_title_tier >= tier_kingdom }
+				add = 50
+			}
+		}
+		max = 3
+		check_range_bounds = no
+		save_scope_as = oumma_rival_asked
+		if = {
+			limit = {
+				scope:oumma_rival_seeker = {
+					gold >= oumma_l01_recognition_gift
+					is_character_interaction_valid = {
+						recipient = scope:oumma_rival_asked
+						interaction = oumma_l01_seek_recognition_interaction
+					}
+				}
+			}
+			run_interaction = {
+				interaction = oumma_l01_seek_recognition_interaction
+				actor = scope:oumma_rival_seeker
+				recipient = scope:oumma_rival_asked
+				send_threshold = maybe
+			}
+		}
+	}
+}

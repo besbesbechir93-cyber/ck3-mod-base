@@ -1,0 +1,224 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_veil_story.py : ne pas modifier à la main.
+
+# scope = récit. Les visages montrés dans la fenêtre.
+oumma_veil_figures_effect = {
+	clear_variable_list = figures
+	if = {
+		limit = { var:dai ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:dai }
+	}
+	if = {
+		limit = { var:convert ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:convert }
+	}
+	if = {
+		limit = { var:officer ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:officer }
+	}
+}
+
+# scope = récit. Une figure du récit rejoint la cour. $FEMALE$ : chance sur cent d'une femme.
+oumma_veil_companion_effect = {
+	story_owner = { save_scope_as = host }
+	create_character = {
+		employer = scope:host
+		gender_female_chance = $FEMALE$
+		age = $AGE$
+		faith = $FAITH$
+		rite = $RITE$
+		culture = scope:host.culture
+		dynasty = none
+		trait = $EDUCATION$
+		random_traits = yes
+		save_scope_as = companion
+	}
+	set_variable = { name = $ROLE$ value = scope:companion }
+	oumma_veil_figures_effect = yes
+}
+
+# scope = personnage. $PATH$ : la voie choisie.
+oumma_veil_start_effect = {
+	custom_tooltip = oumma_veil_start_tt
+	# Le récit n'existe pas encore quand le jeu affiche l'infobulle.
+	hidden_effect = {
+		create_story = {
+			type = oumma_story_veil
+			save_scope_as = story
+		}
+		scope:story ?= { set_variable = { name = path_$PATH$ value = yes } }
+		set_global_variable = { name = oumma_veil_recent value = yes years = 12 }
+		# Celui que l'on chasse est déjà bien installé.
+		if = {
+			limit = { scope:story = { NOT = { has_variable = path_listen } } }
+			scope:story = { set_variable = { name = web value = 50 } }
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=oumma_veil_start |path= $PATH$ |who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# scope = récit, chaque mois. Les deux jauges décident des tournants.
+oumma_veil_upkeep_effect = {
+	save_scope_as = story
+	oumma_veil_figures_effect = yes
+	# La toile s'étend d'elle-même tant que le missionnaire est libre.
+	if = {
+		limit = {
+			var:dai ?= {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		change_variable = { name = web add = 0.4 }
+		clamp_variable = { name = web min = 0 max = 100 }
+	}
+	if = {
+		limit = {
+			story_owner = {
+				OR = {
+					oumma_is_muslim_trigger = no
+					is_landed = no
+				}
+			}
+		}
+		end_story = yes
+	}
+	# Le souverain a rejoint l'imam par un autre chemin.
+	else_if = {
+		limit = { story_owner = { rite = rite:ismaili } }
+		story_owner = { trigger_event = oumma_veil.0211 }
+		end_story = yes
+	}
+	else_if = {
+		limit = {
+			has_variable = path_listen
+			has_variable = sworn
+			var:secret <= 25
+			NOT = { has_variable = banquet }
+		}
+		set_variable = { name = banquet value = yes }
+		# Le complot a besoin d'un meneur et de quelqu'un pour le trahir.
+		if = {
+			limit = { NOT = { var:officer ?= { is_alive = yes } } }
+			oumma_veil_companion_effect = { ROLE = officer AGE = 39 EDUCATION = education_martial_3 FEMALE = 0 FAITH = scope:host.faith RITE = scope:host.rite }
+		}
+		if = {
+			limit = { NOT = { var:convert ?= { is_alive = yes } } }
+			oumma_veil_companion_effect = { ROLE = convert AGE = 31 EDUCATION = education_intrigue_3 FEMALE = 0 FAITH = scope:host.faith RITE = scope:host.rite }
+		}
+		story_owner = { trigger_event = oumma_veil.0200 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = path_listen }
+			var:web >= 75
+			NOT = { has_variable = valley }
+		}
+		set_variable = { name = valley value = yes }
+		story_owner = { trigger_event = oumma_veil.0150 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = path_listen }
+			var:beats >= 4
+			var:web <= 5
+		}
+		story_owner = { trigger_event = oumma_veil.0170 }
+		end_story = yes
+	}
+}
+
+# scope = souverain. Un comté du domaine passe au missionnaire, qui devient indépendant. Le souverain garde son droit.
+oumma_veil_lose_valley_effect = {
+	save_scope_as = victim
+	random_held_title = {
+		limit = {
+			tier = tier_county
+			NOT = { this = scope:victim.capital_county }
+		}
+		weight = {
+			base = 1
+			modifier = {
+				add = 20
+				title_province = {
+					OR = {
+						terrain = mountains
+						terrain = desert_mountains
+						terrain = hills
+					}
+				}
+			}
+		}
+		save_scope_as = valley
+	}
+	if = {
+		limit = {
+			exists = scope:valley
+			scope:dai ?= { is_alive = yes }
+		}
+		scope:dai = {
+			if = {
+				limit = { is_imprisoned = yes }
+				release_from_prison = yes
+			}
+			if = {
+				limit = { is_lowborn = yes }
+				create_dynasty = { spread_to_descendants = yes }
+			}
+			set_character_faith = faith:shia
+			set_character_rite = rite:ismaili
+		}
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+		scope:valley = {
+			change_title_holder = {
+				holder = scope:dai
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+		resolve_title_and_vassal_change = scope:change
+		if = {
+			limit = { scope:dai = { is_independent_ruler = no } }
+			create_title_and_vassal_change = {
+				type = independency
+				save_scope_as = change
+				add_claim_on_loss = no
+			}
+			scope:dai = { becomes_independent = { change = scope:change } }
+			resolve_title_and_vassal_change = scope:change
+		}
+		scope:valley = { set_county_rite = rite:ismaili }
+		scope:dai = {
+			add_gold = 150
+			add_character_modifier = {
+				modifier = oumma_veil_rock_modifier
+				years = 30
+			}
+		}
+	}
+}
+
+# scope = souverain. Il se déclare pour l'imam.
+oumma_veil_proclaim_effect = {
+	set_character_faith = faith:shia
+	set_character_rite = rite:ismaili
+	capital_county ?= { set_county_rite = rite:ismaili }
+	every_vassal = {
+		limit = {
+			oumma_is_muslim_trigger = yes
+			NOT = { faith = faith:shia }
+		}
+		add_opinion = {
+			target = root
+			modifier = angry_opinion
+			opinion = -30
+		}
+	}
+}

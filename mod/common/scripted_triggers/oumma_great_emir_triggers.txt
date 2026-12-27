@@ -1,0 +1,53 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_great_emir.py : ne pas modifier à la main.
+
+# scope = personnage : un émir assez grand pour tenir l'épée du calife, son suzerain direct
+oumma_great_emir_candidate_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_ruler = yes
+	is_landed = yes
+	highest_held_title_tier >= tier_duchy
+	oumma_is_muslim_trigger = yes
+	is_imprisoned = no
+	is_incapable = no
+	exists = liege
+	liege != this
+	liege = { oumma_great_emir_caliph_trigger = yes }
+	NOT = { is_at_war_with = liege }
+}
+
+# scope = calife souverain
+oumma_great_emir_caliph_trigger = {
+	is_alive = yes
+	is_landed = yes
+	is_independent_ruler = yes
+	oumma_is_caliph_trigger = yes
+}
+
+# is_diarch_valid_trigger refuse tout émir au-dessus du baron quand le calife a un vizir :
+# mêmes conditions, sans cette règle, puisque le grand émir remplace le vizir.
+oumma_great_emir_can_serve_trigger = {
+	regency_for_personal_reasons_trigger = no
+	diarch_matches_liege_faith_gender_preference_trigger = yes
+}
+
+oumma_has_great_emir_trigger = {
+	has_active_diarchy = yes
+	has_diarchy_type = oumma_great_emirate
+	exists = diarch
+}
+
+# scope = calife. Une faiblesse qu'un émir ambitieux peut exploiter.
+oumma_great_emir_weak_caliph_trigger = {
+	OR = {
+		AND = {
+			has_legitimacy = yes
+			legitimacy_level <= 1
+		}
+		is_adult = no
+		is_incapable = yes
+		is_at_war = yes
+		gold < 0
+		$EMIR$.max_military_strength > max_military_strength
+	}
+}

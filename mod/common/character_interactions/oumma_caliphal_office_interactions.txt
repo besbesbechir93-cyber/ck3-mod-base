@@ -1,0 +1,74 @@
+﻿# "Grant Appointment" for the offices of the Dar. The engine hard-codes the vanilla
+# window to refuse a landless title to someone without a county, so a vacant office
+# goes through the standard title picker, like the clerical titles.
+oumma_grant_office_interaction = {
+	icon = grant_governorship
+	category = interaction_category_vassal
+	common_interaction = yes
+	interface_priority = 60
+
+	desc = oumma_grant_office_interaction_desc
+	notification_text = oumma_grant_office_interaction_notification
+
+	target_type = title
+	target_source = actor
+	target_filter = domain_titles
+	show_all_targets = no
+
+	use_diplomatic_range = no
+	auto_accept = yes
+
+	is_shown = {
+		scope:actor != scope:recipient
+		scope:actor = {
+			has_title = title:h_dar_al_islam
+			oumma_caliphal_separation_active_trigger = yes
+		}
+		scope:recipient = {
+			is_adult = yes
+			NOT = { any_held_title = { is_landless_type_title = no } }
+			OR = {
+				top_liege = scope:actor
+				is_courtier_of = scope:actor
+				is_pool_guest_of = scope:actor
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			custom_tooltip = {
+				text = oumma_grant_office_no_vacancy
+				any_held_title = { has_variable = oumma_caliphal_territory }
+			}
+		}
+		custom_tooltip = {
+			text = oumma_office_grant_not_eligible
+			scope:actor = {
+				any_held_title = {
+					has_variable = oumma_caliphal_territory
+					save_temporary_scope_as = oumma_vacant_office
+					scope:recipient = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_vacant_office } }
+				}
+			}
+		}
+	}
+
+	can_be_picked_title = {
+		scope:target = {
+			has_variable = oumma_caliphal_territory
+			custom_tooltip = {
+				text = oumma_office_grant_not_eligible
+				scope:recipient = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:target } }
+			}
+		}
+	}
+
+	on_accept = {
+		scope:recipient = { save_scope_as = oumma_office_grantee }
+		scope:target = { oumma_caliphal_grant_office_title_effect = yes }
+	}
+
+	# The yearly review fills the vacancies of an AI hegemon.
+	ai_will_do = { base = 0 }
+}

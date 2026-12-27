@@ -1,0 +1,231 @@
+﻿oumma_caliphal_map_available = {
+	scope = character
+	is_shown = { oumma_caliphal_separation_active_trigger = yes }
+}
+
+oumma_caliphal_map_index_counties = {
+	scope = character
+	is_valid = { oumma_caliphal_map_picker_available_trigger = yes }
+	effect = { oumma_caliphal_map_refresh_realm_index_effect = { TIER = tier_county LIST = oumma_caliphal_map_counties } }
+}
+
+oumma_caliphal_map_index_duchies = {
+	scope = character
+	is_valid = { oumma_caliphal_map_picker_available_trigger = yes }
+	effect = { oumma_caliphal_map_refresh_realm_index_effect = { TIER = tier_duchy LIST = oumma_caliphal_map_duchies } }
+}
+
+oumma_caliphal_map_index_kingdoms = {
+	scope = character
+	is_valid = { oumma_caliphal_map_picker_available_trigger = yes }
+	effect = { oumma_caliphal_map_refresh_realm_index_effect = { TIER = tier_kingdom LIST = oumma_caliphal_map_kingdoms } }
+}
+
+oumma_caliphal_map_index_empires = {
+	scope = character
+	is_valid = { oumma_caliphal_map_picker_available_trigger = yes }
+	effect = { oumma_caliphal_map_refresh_realm_index_effect = { TIER = tier_empire LIST = oumma_caliphal_map_empires } }
+}
+
+oumma_caliphal_picker_has_counties = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		has_variable_list = oumma_caliphal_map_counties
+		is_target_in_variable_list = { name = oumma_caliphal_map_counties target = scope:oumma_map_area }
+	}
+}
+
+oumma_caliphal_picker_has_duchies = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		has_variable_list = oumma_caliphal_map_duchies
+		is_target_in_variable_list = { name = oumma_caliphal_map_duchies target = scope:oumma_map_area }
+	}
+}
+
+oumma_caliphal_picker_has_kingdoms = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		has_variable_list = oumma_caliphal_map_kingdoms
+		is_target_in_variable_list = { name = oumma_caliphal_map_kingdoms target = scope:oumma_map_area }
+	}
+}
+
+oumma_caliphal_picker_has_empires = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		has_variable_list = oumma_caliphal_map_empires
+		is_target_in_variable_list = { name = oumma_caliphal_map_empires target = scope:oumma_map_area }
+	}
+}
+
+oumma_caliphal_map_civil = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		oumma_caliphal_separation_active_trigger = yes
+		scope:oumma_map_area ?= {
+			tier >= tier_county
+			is_landless_type_title = no
+			holder = root
+			holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
+		}
+	}
+}
+
+oumma_caliphal_map_command_portrait = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		scope:oumma_map_area.var:oumma_caliphal_command_title ?= {
+			exists = holder
+			oumma_caliphal_map_command_portrait_value = 1
+		}
+	}
+}
+
+oumma_caliphal_map_command_jurisdiction = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		oumma_caliphal_separation_active_trigger = yes
+		scope:oumma_map_area ?= { oumma_caliphal_office_jurisdiction_trigger = yes }
+	}
+}
+
+oumma_caliphal_map_command_is_open = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = { scope:oumma_map_area ?= { oumma_caliphal_office_is_open_trigger = { OFFICE = command } } }
+}
+
+oumma_caliphal_map_command_manage = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = { oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger } }
+}
+
+oumma_caliphal_map_command_open = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger }
+		NOT = { scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = command } } }
+	}
+	effect = {
+		scope:oumma_map_area = {
+			oumma_caliphal_open_vacant_office_effect = { OFFICE = command }
+		}
+	}
+}
+
+oumma_caliphal_map_command_close = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_separation_active_trigger }
+		# The ministries are council seats: they stay open.
+		scope:oumma_map_area != title:h_dar_al_islam
+		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = command } }
+	}
+	effect = {
+		scope:oumma_map_area = { oumma_caliphal_close_office_effect = { OFFICE = command AUTHORITY = root } }
+	}
+}
+
+oumma_caliphal_map_justice_available = {
+	scope = character
+	is_shown = { oumma_caliphal_justice_active_trigger = yes }
+}
+
+oumma_caliphal_map_justice_jurisdiction = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		oumma_caliphal_justice_active_trigger = yes
+		scope:oumma_map_area ?= { oumma_caliphal_office_jurisdiction_trigger = yes }
+	}
+}
+
+oumma_caliphal_map_justice_is_open = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = { scope:oumma_map_area ?= { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } } }
+}
+
+oumma_caliphal_map_justice_manage = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = { oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger } }
+}
+
+oumma_caliphal_map_justice_open = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger }
+		NOT = { scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } } }
+	}
+	effect = {
+		scope:oumma_map_area = {
+			oumma_caliphal_open_vacant_office_effect = { OFFICE = justice }
+		}
+	}
+}
+
+oumma_caliphal_map_justice_close = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_valid = {
+		oumma_caliphal_map_authority_trigger = { AREA = scope:oumma_map_area REFORM = oumma_caliphal_justice_active_trigger }
+		# The ministries are council seats: they stay open.
+		scope:oumma_map_area != title:h_dar_al_islam
+		scope:oumma_map_area = { oumma_caliphal_office_is_open_trigger = { OFFICE = justice } }
+	}
+	effect = {
+		scope:oumma_map_area = { oumma_caliphal_close_office_effect = { OFFICE = justice AUTHORITY = root } }
+	}
+}
+
+# Ministry window: imperial seats share the rank of the ministry and need their own row.
+
+oumma_caliphal_map_command_has_imperial_seats = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		title:h_dar_al_islam = {
+			any_in_list = {
+				variable = oumma_caliphal_constituted_offices
+				tier = tier_empire
+				var:oumma_caliphal_office_career = flag:command
+				var:oumma_caliphal_territory != title:h_dar_al_islam
+			}
+		}
+	}
+}
+
+oumma_caliphal_map_justice_has_imperial_seats = {
+	scope = character
+	saved_scopes = { oumma_map_area }
+	is_shown = {
+		title:h_dar_al_islam = {
+			any_in_list = {
+				variable = oumma_caliphal_constituted_offices
+				tier = tier_empire
+				var:oumma_caliphal_office_career = flag:justice
+				var:oumma_caliphal_territory != title:h_dar_al_islam
+			}
+		}
+	}
+}
+
+# Council window: the caliph's council follows the nine ministries.
+oumma_caliphal_ministries_gui = {
+	is_valid = {
+		scope:owner ?= { oumma_caliphal_has_ministries_trigger = yes }
+	}
+}

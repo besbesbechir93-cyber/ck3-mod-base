@@ -1,0 +1,28 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_guard_story.py : ne pas modifier à la main.
+
+# scope:story = récit. Où en est le combat quand le calife frappe le premier.
+oumma_guard_fight_attack = {
+	value = scope:story.var:plot
+	multiply = 0.45
+	add = {
+		value = scope:story.var:palace
+		multiply = 0.2
+	}
+	min = 15
+	max = 65
+	round = yes
+}
+
+# scope:story = récit. Le même combat, quand c'est la garde qui est entrée.
+oumma_guard_fight_defend = {
+	value = scope:story.var:palace
+	multiply = 0.4
+	add = {
+		value = scope:story.story_owner.martial
+		add = scope:story.story_owner.prowess
+		divide = 2
+	}
+	min = 10
+	max = 55
+	round = yes
+}

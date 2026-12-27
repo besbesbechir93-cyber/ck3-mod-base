@@ -1,0 +1,3029 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_steppe_story.py : ne pas modifier à la main.
+namespace = oumma_steppe
+
+oumma_steppe.0001 = {
+	type = character_event
+	title = oumma_steppe.0001.t
+	desc = oumma_steppe.0001.desc
+	theme = realm
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:khan
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0001.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_steppe_wall_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 15 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0001.b
+		custom_tooltip = oumma_steppe_wall_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 5 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_intrigue_lifestyle_xp = 500
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0001.c
+		add_gold = minor_gold_value
+		custom_tooltip = oumma_steppe_wall_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = -10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			callous = minor_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_steppe.0002 = {
+	type = character_event
+	title = oumma_steppe.0002.t
+	desc = oumma_steppe.0002.desc
+	theme = realm
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	option = {
+		name = oumma_steppe.0002.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0002.b
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_steppe.0002.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0002.b_win
+					left_icon = root
+					add_prestige = medium_prestige_gain
+					add_character_modifier = { modifier = oumma_steppe_victory_modifier years = 5 }
+				}
+			}
+			50 = {
+				desc = oumma_steppe.0002.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0002.b_lose
+					left_icon = root
+					add_prestige = minor_prestige_loss
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0002.c
+		add_piety = minor_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_steppe.0090 = {
+	type = character_event
+	title = oumma_steppe.0090.t
+	desc = oumma_steppe.0090.desc
+	theme = crown
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0090.a
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+			craven = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_steppe.0090.b
+		custom_tooltip = oumma_steppe_hunger_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -10 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			gregarious = minor_stress_impact_loss
+			shy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_steppe.0010 = {
+	type = character_event
+	title = oumma_steppe.0010.t
+	desc = oumma_steppe.0010.desc
+	theme = disaster
+	override_background = { reference = bp3_steppe_winter }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_10 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_10 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+		hidden_effect = { scope:story = { change_variable = { name = hunger add = 10 } } }
+	}
+	option = {
+		name = oumma_steppe.0010.a
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_steppe_hunger_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -15 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0010.b
+		custom_tooltip = oumma_steppe_hunger_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = 15 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_steppe.0010.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_steppe_hunger_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = 5 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_steppe_light_modifier years = 5 }
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			generous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+}
+
+oumma_steppe.0011 = {
+	type = character_event
+	title = oumma_steppe.0011.t
+	desc = oumma_steppe.0011.desc
+	theme = diplomacy
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = settled } }
+
+		scope:story = { NOT = { has_variable = seen_11 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_11 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0011.a
+		custom_tooltip = oumma_steppe_hunger_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -25 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_steppe_wall_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 5 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_steppe_guards_modifier years = 15 }
+		hidden_effect = { scope:story = { set_variable = { name = settled value = yes } } }
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_compassion = 0.3 ai_boldness = -0.2 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0011.b
+		custom_tooltip = oumma_steppe_hunger_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -15 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_steppe_guards_modifier years = 15 }
+		hidden_effect = { scope:story = { set_variable = { name = settled value = yes } } }
+		hidden_effect = { scope:story = { set_variable = { name = hostages value = yes } } }
+		stress_and_fulfillment_impact = {
+			trusting = minor_stress_impact_gain
+			paranoid = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_steppe.0011.c
+		custom_tooltip = oumma_steppe_hunger_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = 20 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		custom_tooltip = oumma_steppe_wall_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 5 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+			humble = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+}
+
+oumma_steppe.0012 = {
+	type = character_event
+	title = oumma_steppe.0012.t
+	desc = oumma_steppe.0012.desc
+	theme = feast_activity
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:brother
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = settled } }
+
+		scope:story = { NOT = { has_variable = seen_12 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_12 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:brother ?= { is_alive = yes } } }
+					oumma_steppe_stranger_effect = { ROLE = brother AGE = 62 FAITH = scope:khan.faith RITE = scope:khan.rite CULTURE = culture:turkish EDUCATION = education_diplomacy_3 TRAIT = patient }
+				}
+			}
+		}
+		scope:story.var:brother ?= { save_scope_as = brother }
+	}
+	option = {
+		name = oumma_steppe.0012.a
+		custom_tooltip = oumma_steppe_hunger_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -10 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		hidden_effect = { scope:khan ?= { add_opinion = { target = root modifier = hate_opinion opinion = -60 } } }
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_honor = -0.4 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0012.b
+		custom_tooltip = oumma_steppe_hunger_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -10 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_steppe_kept_promise_modifier years = 15 }
+		add_prestige = medium_prestige_gain
+		hidden_effect = { scope:story = { set_variable = { name = salt value = yes } } }
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+			paranoid = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_honor = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0012.c
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_steppe.0012.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0012.c_win
+					left_icon = root
+					custom_tooltip = oumma_steppe_wall_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = 15 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_steppe.0012.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0012.c_lose
+					left_icon = root
+					custom_tooltip = oumma_steppe_hunger_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = hunger add = 10 }
+							clamp_variable = { name = hunger min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_steppe.0013 = {
+	type = character_event
+	title = oumma_steppe.0013.t
+	desc = oumma_steppe.0013.desc
+	theme = faith
+	override_background = { reference = wilderness_steppe }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_13 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_13 value = yes } }
+	}
+	option = {
+		name = oumma_steppe.0013.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_steppe_wall_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 20 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0013.b
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_piety = minor_piety_gain
+		stress_and_fulfillment_impact = {
+			lazy = medium_stress_impact_gain
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_steppe.0013.c
+		custom_tooltip = oumma_steppe_wall_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = -10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 750
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_steppe.0014 = {
+	type = character_event
+	title = oumma_steppe.0014.t
+	desc = oumma_steppe.0014.desc
+	theme = martial
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_14 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_14 value = yes } }
+	}
+	option = {
+		name = oumma_steppe.0014.a
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			sadistic = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_compassion = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0014.b
+		custom_tooltip = oumma_steppe_wall_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 20 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_steppe_hunger_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = 15 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		add_tyranny = 10
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+			sadistic = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0014.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_steppe_light_modifier years = 8 }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+}
+
+oumma_steppe.0015 = {
+	type = character_event
+	title = oumma_steppe.0015.t
+	desc = oumma_steppe.0015.desc
+	theme = stewardship
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_15 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_15 value = yes } }
+	}
+	option = {
+		name = oumma_steppe.0015.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_steppe_hunger_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -5 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_steppe_sons_modifier years = 25 }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0015.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_steppe_hunger_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -20 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_compassion = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0015.c
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_steppe_hunger_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = 5 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_steppe.0016 = {
+	type = character_event
+	title = oumma_steppe.0016.t
+	desc = oumma_steppe.0016.desc
+	theme = diplomacy
+	override_background = { reference = mpo_tent_interior_mongol }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	right_portrait = {
+		character = scope:khan
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:khan ?= {
+			oumma_is_muslim_trigger = no
+		}
+		scope:story = { NOT = { has_variable = khan_muslim } }
+
+		scope:story = { NOT = { has_variable = seen_16 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_16 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0016.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_steppe_hunger_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -10 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		hidden_effect = { scope:story = { set_variable = { name = khan_muslim value = yes } } }
+		hidden_effect = { scope:story = { set_variable = { name = salt value = yes } } }
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0016.b
+		add_prestige = medium_prestige_gain
+		custom_tooltip = oumma_steppe_hunger_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = 5 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 500
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_steppe.0016.c
+		custom_tooltip = oumma_steppe_wall_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 15 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = wells value = yes } } }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_steppe.0017 = {
+	type = character_event
+	title = oumma_steppe.0017.t
+	desc = oumma_steppe.0017.desc
+	theme = corruption
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_greedy
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_17 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_17 value = yes } }
+		scope:story.var:gate ?= { save_scope_as = gate }
+	}
+	option = {
+		name = oumma_steppe.0017.a
+		custom_tooltip = oumma_steppe_wall_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 20 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_dread = minor_dread_gain
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_honor = 0.4 ai_greed = -0.3 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0017.b
+		add_gold = major_gold_value
+		custom_tooltip = oumma_steppe_wall_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = -25 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		scope:gate ?= { add_county_modifier = { modifier = oumma_steppe_taxed_modifier years = 10 } }
+		hidden_effect = { scope:story = { set_variable = { name = bitter value = yes } } }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+			greedy = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_greed = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0017.c
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_steppe_wall_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = -5 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_steppe.0018 = {
+	type = character_event
+	title = oumma_steppe.0018.t
+	desc = oumma_steppe.0018.desc
+	theme = martial
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = wells } }
+
+		scope:story = { NOT = { has_variable = seen_18 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_18 value = yes } }
+	}
+	option = {
+		name = oumma_steppe.0018.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_steppe_wall_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 20 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = wells value = yes } } }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0018.b
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_steppe.0018.c
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_prestige = minor_prestige_gain
+		hidden_effect = { scope:story = { set_variable = { name = widow value = yes } } }
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_steppe.0019 = {
+	type = character_event
+	title = oumma_steppe.0019.t
+	desc = oumma_steppe.0019.desc
+	theme = intrigue
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:guest
+		animation = anger
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		NOT = { scope:story.var:hunger >= 85 }
+
+		scope:story = { NOT = { has_variable = seen_19 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_19 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:guest ?= { is_alive = yes } } }
+					oumma_steppe_stranger_effect = { ROLE = guest AGE = 30 FAITH = scope:khan.faith RITE = scope:khan.rite CULTURE = culture:turkish EDUCATION = education_martial_3 TRAIT = wrathful }
+				}
+			}
+		}
+		scope:story.var:guest ?= { save_scope_as = guest }
+	}
+	option = {
+		name = oumma_steppe.0019.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_steppe_hunger_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -10 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = split value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0019.b
+		custom_tooltip = oumma_steppe_hunger_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -10 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = salt value = yes } } }
+		scope:khan ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_honor = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0019.c
+		custom_tooltip = oumma_steppe_wall_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 15 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_steppe_guards_modifier years = 10 }
+		hidden_effect = { scope:story = { set_variable = { name = settled value = yes } } }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_steppe.0020 = {
+	type = character_event
+	title = oumma_steppe.0020.t
+	desc = oumma_steppe.0020.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = page_flipping
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_steppe.0020.a
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_steppe_wall_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 25 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_steppe_ribat_modifier years = 25 }
+		hidden_effect = { scope:story = { set_variable = { name = ribats value = yes } } }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0020.b
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_steppe_wall_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 15 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = ribats value = yes } } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0020.c
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_steppe_wall_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 15 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		add_piety = minor_piety_gain
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_gain
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_steppe.0021 = {
+	type = character_event
+	title = oumma_steppe.0021.t
+	desc = oumma_steppe.0021.desc
+	theme = diplomacy
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0021.a
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_steppe_hunger_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -25 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_steppe_shame_modifier years = 5 }
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_steppe.0021.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_steppe_past_choice_tt
+				scope:story = { NOT = { has_variable = split } }
+			}
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_steppe_hunger_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -10 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = split value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_steppe.0021.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_steppe_past_choice_tt
+				scope:story = { NOT = { has_variable = salt } }
+			}
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_steppe_hunger_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -20 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = salt value = yes } } }
+		scope:khan ?= { add_opinion = { target = root modifier = respect_opinion opinion = 40 } }
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_steppe.0022 = {
+	type = character_event
+	title = oumma_steppe.0022.t
+	desc = oumma_steppe.0022.desc
+	theme = battle
+	override_background = { reference = bp3_steppe_winter }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:khan
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0022.a
+		remove_short_term_gold = medium_gold_value
+		duel = {
+			skill = martial
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_steppe.0022.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0022.a_win
+					left_icon = root
+					custom_tooltip = oumma_steppe_hunger_m25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = hunger add = -25 }
+							clamp_variable = { name = hunger min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_steppe_wall_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = 10 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					add_gold = medium_gold_value
+					hidden_effect = { scope:story = { set_variable = { name = split value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_steppe.0022.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0022.a_lose
+					left_icon = root
+					custom_tooltip = oumma_steppe_hunger_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = hunger add = 15 }
+							clamp_variable = { name = hunger min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_steppe_wall_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = -15 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0022.b
+		remove_short_term_gold = medium_gold_value
+		duel = {
+			skill = martial
+			target = scope:khan
+			45 = {
+				desc = oumma_steppe.0022.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -44 }
+				send_interface_toast = {
+					title = oumma_steppe.0022.b_win
+					left_icon = root
+					custom_tooltip = oumma_steppe_hunger_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = hunger add = -15 }
+							clamp_variable = { name = hunger min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					hidden_effect = { scope:khan = { increase_wounds_effect = { REASON = battle } } }
+					hidden_effect = { scope:story = { set_variable = { name = split value = yes } } }
+				}
+			}
+			55 = {
+				desc = oumma_steppe.0022.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -54 }
+				send_interface_toast = {
+					title = oumma_steppe.0022.b_lose
+					left_icon = root
+					custom_tooltip = oumma_steppe_hunger_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = hunger add = 20 }
+							clamp_variable = { name = hunger min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_steppe_wall_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = -20 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					increase_wounds_effect = { REASON = battle }
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0022.c
+		add_stress = major_stress_loss
+		add_prestige = minor_prestige_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			wrathful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_compassion = 0.4 }
+		}
+	}
+}
+
+oumma_steppe.0100 = {
+	type = character_event
+	title = oumma_steppe.0100.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:story = { has_variable = salt }
+				}
+				desc = oumma_steppe.0100.desc_1
+			}
+			desc = oumma_steppe.0100.desc
+		}
+	}
+	theme = war
+	override_background = { reference = wilderness_steppe }
+	left_portrait = {
+		character = root
+		animation = war_defender
+	}
+	right_portrait = {
+		character = scope:khan
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = war } }
+	}
+	immediate = {
+		scope:story.var:khan ?= { save_scope_as = khan }
+		scope:story.var:gate ?= { save_scope_as = gate }
+	}
+	option = {
+		name = oumma_steppe.0100.a
+		oumma_steppe_war_effect = yes
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_steppe.0100.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_steppe_past_choice_tt
+				scope:story = { has_variable = ribats }
+			}
+		}
+		oumma_steppe_war_effect = yes
+		custom_tooltip = oumma_steppe_ghazis_join_tt
+		hidden_effect = {
+			oumma_steppe_allies_army_effect = { NAME = oumma_steppe_ghazi_army TYPE = light_horsemen COMPANIES = 4 }
+		}
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_steppe.0100.c
+		oumma_steppe_war_effect = yes
+		scope:gate ?= { add_county_modifier = { modifier = oumma_steppe_devastation_modifier years = 5 } }
+		hidden_effect = { scope:khan ?= { add_character_modifier = { modifier = oumma_steppe_thirst_modifier years = 2 } } }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_steppe.0110 = {
+	type = character_event
+	title = oumma_steppe.0110.t
+	desc = oumma_steppe.0110.desc
+	theme = war
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:khan
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_110 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_110 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0110.a
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		custom_tooltip = oumma_steppe_wall_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = -10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_loss
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			arrogant = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0110.b
+		random_list = {
+			45 = {
+				desc = oumma_steppe.0110.b_1
+				modifier = { add = 25 scope:story.var:wall >= 50 }
+				modifier = { add = -25 scope:story = { has_variable = bitter } }
+				send_interface_toast = {
+					title = oumma_steppe.0110.b_1
+					left_icon = root
+					custom_tooltip = oumma_steppe_wall_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = 15 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+					hidden_effect = { scope:khan ?= { add_character_modifier = { modifier = oumma_steppe_thirst_modifier years = 1 } } }
+				}
+			}
+			55 = {
+				desc = oumma_steppe.0110.b_2
+				send_interface_toast = {
+					title = oumma_steppe.0110.b_2
+					left_icon = root
+					custom_tooltip = oumma_steppe_wall_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = -15 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_loss
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_steppe.0110.c
+		duel = {
+			skill = prowess
+			value = decent_skill_rating
+			45 = {
+				desc = oumma_steppe.0110.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -44 }
+				send_interface_toast = {
+					title = oumma_steppe.0110.c_win
+					left_icon = root
+					custom_tooltip = oumma_steppe_wall_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = 20 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_gain
+					}
+				}
+			}
+			55 = {
+				desc = oumma_steppe.0110.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -54 }
+				send_interface_toast = {
+					title = oumma_steppe.0110.c_lose
+					left_icon = root
+					increase_wounds_effect = { REASON = battle }
+					custom_tooltip = oumma_steppe_wall_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = -10 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = major_stress_impact_gain
+			brave = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_steppe.0111 = {
+	type = character_event
+	title = oumma_steppe.0111.t
+	desc = oumma_steppe.0111.desc
+	theme = war
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_111 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_111 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0111.a
+		custom_tooltip = oumma_steppe_wall_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 5 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		add_prestige = minor_prestige_loss
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_loss
+			impatient = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0111.b
+		duel = {
+			skill = martial
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_steppe.0111.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0111.b_win
+					left_icon = root
+					custom_tooltip = oumma_steppe_wall_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = 15 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					hidden_effect = { scope:khan ?= { add_character_modifier = { modifier = oumma_steppe_thirst_modifier years = 1 } } }
+				}
+			}
+			50 = {
+				desc = oumma_steppe.0111.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0111.b_lose
+					left_icon = root
+					custom_tooltip = oumma_steppe_wall_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = -20 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_steppe_thirst_modifier years = 1 }
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_steppe.0111.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_steppe_past_choice_tt
+				scope:story = { has_variable = wells }
+			}
+		}
+		custom_tooltip = oumma_steppe_wall_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 15 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		hidden_effect = { scope:khan ?= { add_character_modifier = { modifier = oumma_steppe_thirst_modifier years = 2 } } }
+		ai_chance = {
+			base = 90
+		}
+	}
+	option = {
+		name = oumma_steppe.0111.d
+		trigger = {
+			custom_tooltip = {
+				text = oumma_steppe_past_choice_tt
+				scope:story = { has_variable = widow }
+			}
+		}
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 90
+		}
+	}
+}
+
+oumma_steppe.0112 = {
+	type = character_event
+	title = oumma_steppe.0112.t
+	desc = oumma_steppe.0112.desc
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+		is_independent_ruler = yes
+
+		scope:story = { NOT = { has_variable = seen_112 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_112 value = yes } }
+	}
+	option = {
+		name = oumma_steppe.0112.a
+		add_character_modifier = { modifier = oumma_steppe_light_modifier years = 3 }
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			lazy = medium_stress_impact_gain
+			humble = minor_stress_impact_loss
+			temperate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_steppe.0112.b
+		add_prestige = medium_prestige_gain
+		custom_tooltip = oumma_steppe_wall_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = -10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_steppe.0112.c
+		add_stress = medium_stress_loss
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_steppe.0113 = {
+	type = character_event
+	title = oumma_steppe.0113.t
+	desc = oumma_steppe.0113.desc
+	theme = battle
+	override_background = { reference = battlefield }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:khan
+		animation = schadenfreude
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_113 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_113 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0113.a
+		custom_tooltip = oumma_steppe_wall_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 15 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_steppe_feigned_modifier years = 10 }
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_loss
+			impatient = medium_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_rationality = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0113.b
+		duel = {
+			skill = martial
+			target = scope:khan
+			40 = {
+				desc = oumma_steppe.0113.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -39 }
+				send_interface_toast = {
+					title = oumma_steppe.0113.b_win
+					left_icon = root
+					add_prestige = major_prestige_gain
+					custom_tooltip = oumma_steppe_wall_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = 10 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:khan ?= { add_character_modifier = { modifier = oumma_steppe_thirst_modifier years = 1 } } }
+				}
+			}
+			60 = {
+				desc = oumma_steppe.0113.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -59 }
+				send_interface_toast = {
+					title = oumma_steppe.0113.b_lose
+					left_icon = root
+					custom_tooltip = oumma_steppe_wall_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = -15 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+					increase_wounds_effect = { REASON = battle }
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0113.c
+		duel = {
+			skill = intrigue
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_steppe.0113.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0113.c_win
+					left_icon = root
+					add_prestige = massive_prestige_gain
+					add_character_modifier = { modifier = oumma_steppe_feigned_modifier years = 20 }
+				}
+			}
+			50 = {
+				desc = oumma_steppe.0113.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0113.c_lose
+					left_icon = root
+					custom_tooltip = oumma_steppe_wall_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = -20 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_steppe_thirst_modifier years = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_steppe.0114 = {
+	type = character_event
+	title = oumma_steppe.0114.t
+	desc = oumma_steppe.0114.desc
+	theme = diplomacy
+	override_background = { reference = mpo_tent_interior_mongol }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:khan
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+		scope:story.var:khan ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_114 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_114 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0114.a
+		oumma_steppe_pasture_peace_effect = yes
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_gain
+			content = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			modifier = { add = 40 is_at_war = yes gold < 0 }
+			ai_value_modifier = { ai_boldness = -0.4 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0114.b
+		add_prestige = medium_prestige_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_steppe.0114.c
+		duel = {
+			skill = intrigue
+			target = scope:khan
+			30 = {
+				desc = oumma_steppe.0114.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -29 }
+				send_interface_toast = {
+					title = oumma_steppe.0114.c_win
+					left_icon = root
+					add_dread = major_dread_gain
+					add_prestige = major_prestige_loss
+					custom_tooltip = oumma_steppe_khan_taken_tt
+					hidden_effect = {
+						random_character_war = {
+							limit = {
+								using_cb = oumma_steppe_kingdom_war
+								primary_defender = prev
+							}
+							end_war = defender
+						}
+						random_character_war = {
+							limit = {
+								using_cb = oumma_steppe_duchy_war
+								primary_defender = prev
+							}
+							end_war = defender
+						}
+					}
+				}
+			}
+			70 = {
+				desc = oumma_steppe.0114.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -69 }
+				send_interface_toast = {
+					title = oumma_steppe.0114.c_lose
+					left_icon = root
+					add_prestige = major_prestige_loss
+					custom_tooltip = oumma_steppe_wall_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = -10 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			just = major_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+			ai_value_modifier = { ai_honor = -0.4 }
+		}
+	}
+}
+
+oumma_steppe.0115 = {
+	type = character_event
+	title = oumma_steppe.0115.t
+	desc = oumma_steppe.0115.desc
+	theme = friendly
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+		scope:story = { has_variable = settled }
+
+		scope:story = { NOT = { has_variable = seen_115 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_115 value = yes } }
+	}
+	option = {
+		name = oumma_steppe.0115.a
+		trigger = {
+			custom_tooltip = {
+				text = oumma_steppe_past_choice_tt
+				scope:story = { NOT = { has_variable = hostages } }
+			}
+		}
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_steppe_clan_joins_tt
+		hidden_effect = {
+			oumma_steppe_allies_army_effect = { NAME = oumma_steppe_clan_army TYPE = horse_archers COMPANIES = 8 }
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 90
+		}
+	}
+	option = {
+		name = oumma_steppe.0115.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_steppe_past_choice_tt
+				scope:story = { has_variable = hostages }
+			}
+		}
+		custom_tooltip = oumma_steppe_wall_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 5 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		custom_tooltip = oumma_steppe_clan_joins_tt
+		hidden_effect = {
+			oumma_steppe_allies_army_effect = { NAME = oumma_steppe_clan_army TYPE = horse_archers COMPANIES = 5 }
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_steppe.0115.c
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_steppe_clan_joins_tt
+		hidden_effect = {
+			oumma_steppe_allies_army_effect = { NAME = oumma_steppe_clan_army TYPE = horse_archers COMPANIES = 8 }
+		}
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0115.d
+		random_list = {
+			50 = {
+				desc = oumma_steppe.0115.d_1
+				modifier = { add = 25 scope:story.var:wall >= 50 }
+				send_interface_toast = {
+					title = oumma_steppe.0115.d_1
+					left_icon = root
+					custom_tooltip = oumma_steppe_wall_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = 10 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_steppe.0115.d_2
+				send_interface_toast = {
+					title = oumma_steppe.0115.d_2
+					left_icon = root
+					custom_tooltip = oumma_steppe_wall_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wall add = -20 }
+							clamp_variable = { name = wall min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { root = { remove_character_modifier = oumma_steppe_guards_modifier } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_steppe.0116 = {
+	type = character_event
+	title = oumma_steppe.0116.t
+	desc = oumma_steppe.0116.desc
+	theme = realm
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_116 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_116 value = yes } }
+	}
+	option = {
+		name = oumma_steppe.0116.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0116.b
+		custom_tooltip = oumma_steppe_wall_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 15 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0116.c
+		add_dread = medium_dread_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+}
+
+oumma_steppe.0117 = {
+	type = character_event
+	title = oumma_steppe.0117.t
+	desc = oumma_steppe.0117.desc
+	theme = prison
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_117 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_117 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0117.a
+		add_prestige = medium_prestige_gain
+		add_stress = medium_stress_loss
+		hidden_effect = { scope:story = { set_variable = { name = salt value = yes } } }
+		custom_tooltip = oumma_steppe_hunger_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = -10 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		scope:khan ?= { add_opinion = { target = root modifier = respect_opinion opinion = 30 } }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			wrathful = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_compassion = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0117.b
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_gold = medium_gold_value
+		hidden_effect = { scope:story = { set_variable = { name = hostages value = yes } } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0117.c
+		add_dread = major_dread_gain
+		custom_tooltip = oumma_steppe_hunger_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = hunger add = 10 }
+				clamp_variable = { name = hunger min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_steppe_wall_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 5 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		scope:khan ?= { add_opinion = { target = root modifier = hate_opinion opinion = -80 } }
+		stress_and_fulfillment_impact = {
+			compassionate = massive_stress_impact_gain
+			just = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 12
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+}
+
+oumma_steppe.0118 = {
+	type = character_event
+	title = oumma_steppe.0118.t
+	desc = oumma_steppe.0118.desc
+	theme = martial
+	override_background = { reference = bp3_plains_winter }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_118 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_118 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0118.a
+		custom_tooltip = oumma_steppe_wall_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 15 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		hidden_effect = { scope:khan ?= { add_character_modifier = { modifier = oumma_steppe_thirst_modifier years = 1 } } }
+		stress_and_fulfillment_impact = {
+			patient = medium_stress_impact_loss
+			impatient = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_rationality = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0118.b
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		add_character_modifier = { modifier = oumma_steppe_light_modifier years = 1 }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_steppe.0118.c
+		custom_tooltip = oumma_steppe_wall_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 10 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		add_martial_lifestyle_xp = 500
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_steppe.0119 = {
+	type = character_event
+	title = oumma_steppe.0119.t
+	desc = oumma_steppe.0119.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:khan
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_119 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_119 value = yes } }
+		scope:story.var:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0119.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_steppe.0119.b
+		trigger = {
+			oumma_is_caliph_trigger = no
+		}
+		add_piety = medium_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		custom_tooltip = oumma_steppe_wall_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wall add = 5 }
+				clamp_variable = { name = wall min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_steppe.0119.c
+		add_stress = medium_stress_gain
+		add_dread = minor_dread_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_steppe.0200 = {
+	type = character_event
+	title = oumma_steppe.0200.t
+	desc = oumma_steppe.0200.desc
+	theme = realm
+	override_background = { reference = wilderness_steppe }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:khan ?= { save_scope_as = khan }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=steppe_story_end|how=passed"
+			oumma_log_date_effect = yes
+		}
+	}
+	option = {
+		name = oumma_steppe.0200.a
+		add_prestige = major_prestige_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_character_modifier = { modifier = oumma_steppe_ribat_modifier years = 30 }
+		add_stress = medium_stress_loss
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_steppe.0200.b
+		add_gold = medium_gold_value
+		add_prestige = medium_prestige_gain
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_steppe.0200.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_steppe_past_choice_tt
+				scope:story = { has_variable = salt }
+			}
+		}
+		add_character_modifier = { modifier = oumma_steppe_kept_promise_modifier years = 30 }
+		add_prestige = medium_prestige_gain
+		add_stress = medium_stress_loss
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_steppe.0210 = {
+	type = character_event
+	title = oumma_steppe.0210.t
+	desc = oumma_steppe.0210.desc
+	theme = war
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = throne_room_ruler
+	}
+	right_portrait = {
+		character = scope:khan
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:khan ?= { save_scope_as = khan }
+	}
+	option = {
+		name = oumma_steppe.0210.a
+		add_character_modifier = { modifier = oumma_steppe_sons_modifier years = 40 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_prestige = major_prestige_gain
+		hidden_effect = { trigger_event = { id = oumma_steppe.0240 days = { 2500 3600 } } }
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_steppe.0210.b
+		custom_tooltip = oumma_steppe_khan_freed_tt
+		hidden_effect = {
+			scope:khan ?= {
+				if = {
+					limit = { is_imprisoned = yes }
+					release_from_prison = yes
+				}
+				add_opinion = { target = root modifier = grateful_opinion opinion = 100 }
+			}
+			add_courtier = scope:khan
+		}
+		add_character_modifier = { modifier = oumma_steppe_guards_modifier years = 30 }
+		add_character_modifier = { modifier = oumma_steppe_kept_promise_modifier years = 30 }
+		add_prestige = major_prestige_gain
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			vengeful = medium_stress_impact_gain
+			forgiving = medium_stress_impact_loss
+		}
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_compassion = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_steppe.0210.c
+		add_dread = massive_dread_gain
+		add_character_modifier = { modifier = oumma_steppe_victory_modifier years = 20 }
+		custom_tooltip = oumma_steppe_khan_dies_tt
+		hidden_effect = {
+			scope:khan ?= {
+				death = {
+					death_reason = death_execution
+					killer = root
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = massive_stress_impact_gain
+			callous = minor_stress_impact_loss
+			sadistic = medium_stress_impact_loss
+		}
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+}
+
+oumma_steppe.0220 = {
+	type = character_event
+	title = oumma_steppe.0220.t
+	desc = oumma_steppe.0220.desc
+	theme = war
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:khan
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_steppe.0220.a
+		add_character_modifier = { modifier = oumma_claim_hunted_modifier years = 5 }
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_loss
+			content = medium_stress_impact_gain
+		}
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_steppe.0220.b
+		add_stress = medium_stress_loss
+		scope:khan ?= { add_opinion = { target = root modifier = respect_opinion opinion = 30 } }
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_steppe.0220.c
+		trigger = {
+			is_ai = no
+			scope:khan ?= {
+				is_alive = yes
+				is_ai = yes
+				is_landed = yes
+			}
+		}
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		custom_tooltip = oumma_steppe_become_tt
+		set_player_character = scope:khan
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+oumma_steppe.0230 = {
+	type = character_event
+	title = oumma_steppe.0230.t
+	desc = oumma_steppe.0230.desc
+	theme = realm
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=steppe_war_end|won_by=nobody"
+			oumma_log_date_effect = yes
+		}
+	}
+	option = {
+		name = oumma_steppe.0230.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		add_character_modifier = { modifier = oumma_steppe_guards_modifier years = 25 }
+		add_character_modifier = { modifier = oumma_steppe_kept_promise_modifier years = 15 }
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_steppe.0230.b
+		add_character_modifier = { modifier = oumma_steppe_ribat_modifier years = 25 }
+		add_prestige = minor_prestige_loss
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_steppe.0230.c
+		add_character_modifier = { modifier = oumma_steppe_guards_modifier years = 15 }
+		add_stress = minor_stress_loss
+		hidden_effect = { scope:story ?= { end_story = yes } }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_steppe.0240 = {
+	type = character_event
+	title = oumma_steppe.0240.t
+	desc = oumma_steppe.0240.desc
+	theme = martial
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	trigger = {
+		has_character_modifier = oumma_steppe_sons_modifier
+	}
+	option = {
+		name = oumma_steppe.0240.a
+		add_character_modifier = { modifier = oumma_steppe_feigned_modifier years = 25 }
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_steppe.0240.b
+		add_stress = major_stress_loss
+		add_learning_lifestyle_xp = 500
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_steppe.0300 = {
+	type = character_event
+	title = oumma_steppe.0300.t
+	desc = oumma_steppe.0300.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		is_landed = yes
+		is_alive = yes
+	}
+	option = {
+		name = oumma_steppe.0300.a
+		add_character_modifier = { modifier = oumma_steppe_vizier_modifier years = 40 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_steppe.0300.b
+		add_character_modifier = { modifier = oumma_steppe_vizier_modifier years = 20 }
+		add_stress = medium_stress_loss
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_steppe.0300.c
+		add_character_modifier = { modifier = oumma_steppe_clans_modifier years = 30 }
+		add_dread = medium_dread_gain
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_steppe.0301 = {
+	type = character_event
+	title = oumma_steppe.0301.t
+	desc = oumma_steppe.0301.desc
+	theme = family
+	override_background = { reference = mpo_tent_interior_mongol }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	trigger = {
+		is_landed = yes
+		is_alive = yes
+	}
+	option = {
+		name = oumma_steppe.0301.a
+		add_character_modifier = { modifier = oumma_steppe_clans_modifier years = 30 }
+		add_prestige = major_prestige_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			generous = minor_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0301.b
+		duel = {
+			skill = martial
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_steppe.0301.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0301.b_win
+					left_icon = root
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+					add_dread = medium_dread_gain
+				}
+			}
+			50 = {
+				desc = oumma_steppe.0301.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_steppe.0301.b_lose
+					left_icon = root
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_loss
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0301.c
+		add_character_modifier = { modifier = oumma_steppe_light_modifier years = 10 }
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_steppe.0302 = {
+	type = character_event
+	title = oumma_steppe.0302.t
+	desc = oumma_steppe.0302.desc
+	theme = family
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		is_landed = yes
+		is_alive = yes
+	}
+	option = {
+		name = oumma_steppe.0302.a
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_stress = medium_stress_gain
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0302.b
+		add_stress = major_stress_loss
+		add_martial_lifestyle_xp = 750
+		add_character_modifier = { modifier = oumma_steppe_feigned_modifier years = 20 }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_steppe.0310 = {
+	type = character_event
+	title = oumma_steppe.0310.t
+	desc = oumma_steppe.0310.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:khan
+		animation = obsequious_bow
+	}
+	trigger = {
+		scope:khan ?= {
+			is_alive = yes
+			is_landed = yes
+		}
+	}
+	option = {
+		name = oumma_steppe.0310.a
+		add_gold = major_gold_value
+		scope:khan ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 80 } }
+		hidden_effect = {
+			scope:khan ?= {
+				add_prestige = massive_prestige_gain
+				if = {
+					limit = { has_legitimacy = yes }
+					add_legitimacy = major_legitimacy_gain
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_steppe.0310.b
+		add_gold = medium_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		scope:khan ?= { add_opinion = { target = root modifier = respect_opinion opinion = 30 } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_steppe.0310.c
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_piety = medium_piety_gain
+		scope:khan ?= { add_opinion = { target = root modifier = insult_opinion opinion = -50 } }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_honor = 0.4 }
+		}
+	}
+}
+
+oumma_steppe.9980 = {
+	scope = landed_title
+	hidden = yes
+	trigger = {
+		exists = scope:story
+	}
+	immediate = {
+		scope:story = { oumma_steppe_transfer_effect = yes }
+	}
+}

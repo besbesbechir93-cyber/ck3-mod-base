@@ -1,0 +1,2895 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_cordoba_story.py : ne pas modifier à la main.
+namespace = oumma_cordoba
+
+oumma_cordoba.0001 = {
+	type = character_event
+	title = oumma_cordoba.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					oumma_is_caliph_trigger = yes
+				}
+				desc = oumma_cordoba.0001.desc_1
+			}
+			desc = oumma_cordoba.0001.desc
+		}
+	}
+	theme = family
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_cordoba.0001.a
+		custom_tooltip = oumma_cordoba_splendor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_cordoba.0001.b
+		custom_tooltip = oumma_cordoba_fuqaha_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 5 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_cordoba.0090 = {
+	type = character_event
+	title = oumma_cordoba.0090.t
+	desc = oumma_cordoba.0090.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_cordoba.0090.a
+		custom_tooltip = oumma_cordoba_fuqaha_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 15 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_cordoba.0090.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 15 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0090.c
+		add_dread = medium_dread_gain
+		add_intrigue_lifestyle_xp = 500
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_cordoba.0010 = {
+	type = character_event
+	title = oumma_cordoba.0010.t
+	desc = oumma_cordoba.0010.desc
+	theme = war
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:rebel
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:rebel ?= { is_alive = yes } } }
+					oumma_cordoba_person_effect = { ROLE = rebel NAME = Umar AGE = 30 FAITH = scope:host.faith RITE = scope:host.rite CULTURE = scope:host.culture EDUCATION = education_martial_3 TRAIT = brave }
+				}
+			}
+		}
+		scope:story.var:rebel ?= { save_scope_as = rebel }
+		hidden_effect = {
+			scope:rebel ?= {
+				if = {
+					limit = { is_courtier_of = root }
+					move_to_pool_at = title:c_malaga.title_province
+				}
+			}
+		}
+	}
+	option = {
+		name = oumma_cordoba.0010.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		duel = {
+			skill = martial
+			target = scope:rebel
+			50 = {
+				desc = oumma_cordoba.0010.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0010.a_win
+					left_icon = root
+					custom_tooltip = oumma_cordoba_splendor_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = 15 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					hard_imprison_character_effect = {
+						TARGET = scope:rebel
+						IMPRISONER = root
+					}
+				}
+			}
+			50 = {
+				desc = oumma_cordoba.0010.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0010.a_lose
+					left_icon = root
+					custom_tooltip = oumma_cordoba_splendor_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = -10 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_cordoba_bobastro_modifier years = 15 }
+					hidden_effect = { scope:story = { set_variable = { name = bobastro value = yes } } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0010.b
+		duel = {
+			skill = diplomacy
+			target = scope:rebel
+			50 = {
+				desc = oumma_cordoba.0010.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0010.b_win
+					left_icon = root
+					custom_tooltip = oumma_cordoba_splendor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = 10 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+					add_courtier = scope:rebel
+					scope:rebel ?= { add_opinion = { target = root modifier = respect_opinion opinion = 40 } }
+					hidden_effect = { scope:story = { set_variable = { name = rebel_served value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_cordoba.0010.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0010.b_lose
+					left_icon = root
+					custom_tooltip = oumma_cordoba_splendor_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = -5 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_cordoba_bobastro_modifier years = 15 }
+					hidden_effect = { scope:story = { set_variable = { name = bobastro value = yes } } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_cordoba.0010.c
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_cordoba_fuqaha_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 15 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_cordoba.0011 = {
+	type = character_event
+	title = oumma_cordoba.0011.t
+	desc = oumma_cordoba.0011.desc
+	theme = debate
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = page_flipping
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		current_date < 889.1.1
+		scope:story = { NOT = { has_variable = seen_11 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_11 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0011.a
+		custom_tooltip = oumma_cordoba_splendor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 20 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -20 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_cordoba_open_modifier years = 20 }
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_rationality = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0011.b
+		custom_tooltip = oumma_cordoba_fuqaha_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 25 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -15 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_cordoba_school_modifier years = 20 }
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_zeal = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0011.c
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_cordoba.0011.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0011.c_win
+					left_icon = root
+					custom_tooltip = oumma_cordoba_fuqaha_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = 10 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_cordoba_splendor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = 10 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_cordoba.0011.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0011.c_lose
+					left_icon = root
+					custom_tooltip = oumma_cordoba_fuqaha_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = -10 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_cordoba.0012 = {
+	type = character_event
+	title = oumma_cordoba.0012.t
+	desc = oumma_cordoba.0012.desc
+	theme = learning
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		current_date >= 870.1.1
+		current_date < 888.1.1
+		scope:story = { NOT = { has_variable = seen_12 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_12 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0012.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 20 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -5 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_cordoba.0012.b
+		custom_tooltip = oumma_cordoba_fuqaha_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 10 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_cordoba.0012.c
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_loss
+		add_learning_lifestyle_xp = 750
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_cordoba.0013 = {
+	type = character_event
+	title = oumma_cordoba.0013.t
+	desc = oumma_cordoba.0013.desc
+	theme = family
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_13 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_13 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0013.a
+		custom_tooltip = oumma_cordoba_fuqaha_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 10 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_character_modifier = { modifier = oumma_claim_hunted_modifier years = 5 }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			paranoid = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_cordoba.0013.b
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_cordoba.0013.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0013.b_win
+					left_icon = root
+					add_dread = medium_dread_gain
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_cordoba.0013.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0013.b_lose
+					left_icon = root
+					add_stress = major_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_cordoba.0014 = {
+	type = character_event
+	title = oumma_cordoba.0014.t
+	desc = oumma_cordoba.0014.desc
+	theme = realm
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_14 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_14 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0014.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 15 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0014.b
+		custom_tooltip = oumma_cordoba_splendor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0014.c
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_cordoba.0015 = {
+	type = character_event
+	title = oumma_cordoba.0015.t
+	desc = oumma_cordoba.0015.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_15 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_15 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0015.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_cordoba_fuqaha_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 25 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_cordoba.0015.b
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 20 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 5 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		title:c_cordoba = { add_county_modifier = { modifier = oumma_cordoba_water_modifier years = 50 } }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0015.c
+		custom_tooltip = oumma_cordoba_fuqaha_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -20 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_cordoba.0016 = {
+	type = character_event
+	title = oumma_cordoba.0016.t
+	desc = oumma_cordoba.0016.desc
+	theme = war
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:rebel
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:rebel ?= { is_alive = yes }
+		scope:story = { has_variable = bobastro }
+		scope:story = { NOT = { has_variable = seen_16 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_16 value = yes } }
+		scope:story.var:rebel ?= { save_scope_as = rebel }
+	}
+	option = {
+		name = oumma_cordoba.0016.a
+		duel = {
+			skill = martial
+			target = scope:rebel
+			60 = {
+				desc = oumma_cordoba.0016.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -59 }
+				send_interface_toast = {
+					title = oumma_cordoba.0016.a_win
+					left_icon = root
+					custom_tooltip = oumma_cordoba_splendor_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = 25 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_cordoba_fuqaha_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = 10 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+					add_prestige = massive_prestige_gain
+					remove_character_modifier = oumma_cordoba_bobastro_modifier
+				}
+			}
+			40 = {
+				desc = oumma_cordoba.0016.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -39 }
+				send_interface_toast = {
+					title = oumma_cordoba.0016.a_lose
+					left_icon = root
+					custom_tooltip = oumma_cordoba_splendor_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = -5 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_cordoba.0016.b
+		custom_tooltip = oumma_cordoba_fuqaha_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 5 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_cordoba.0020 = {
+	type = character_event
+	title = oumma_cordoba.0020.t
+	desc = oumma_cordoba.0020.desc
+	theme = faith
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = obsequious_bow
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_cordoba.0020.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_cordoba_fuqaha_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 15 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+			generous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_cordoba.0020.b
+		custom_tooltip = oumma_cordoba_fuqaha_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 20 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -15 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_cordoba_school_modifier years = 10 }
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_cordoba.0020.c
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_cordoba.0020.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0020.c_win
+					left_icon = root
+					custom_tooltip = oumma_cordoba_fuqaha_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = 20 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_loss
+				}
+			}
+			50 = {
+				desc = oumma_cordoba.0020.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0020.c_lose
+					left_icon = root
+					custom_tooltip = oumma_cordoba_fuqaha_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = -10 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_cordoba.0030 = {
+	type = character_event
+	title = oumma_cordoba.0030.t
+	desc = oumma_cordoba.0030.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_cordoba.0030.a
+		trigger = {
+			custom_tooltip = {
+				text = oumma_cordoba_past_choice_tt
+				scope:story = { NOT = { has_variable = library } }
+			}
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 20 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -5 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		title:c_cordoba = { add_county_modifier = { modifier = oumma_cordoba_library_modifier years = 150 } }
+		hidden_effect = { scope:story = { set_variable = { name = library value = yes } } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_cordoba.0030.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_cordoba_past_choice_tt
+				scope:story = { NOT = { has_variable = mosque } }
+			}
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_cordoba_fuqaha_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 20 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		title:c_cordoba = { add_county_modifier = { modifier = oumma_cordoba_mosque_modifier years = 150 } }
+		hidden_effect = { scope:story = { set_variable = { name = mosque value = yes } } }
+		add_piety = major_piety_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_cordoba.0030.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_cordoba_past_choice_tt
+				scope:story = { NOT = { has_variable = water } }
+			}
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 10 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		title:c_cordoba = { add_county_modifier = { modifier = oumma_cordoba_water_modifier years = 100 } }
+		hidden_effect = { scope:story = { set_variable = { name = water value = yes } } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_cordoba.0030.d
+		trigger = {
+			custom_tooltip = {
+				text = oumma_cordoba_past_choice_tt
+				scope:story = { NOT = { has_variable = slavs } }
+			}
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_cordoba_slavs_modifier years = 30 }
+		hidden_effect = { scope:story = { set_variable = { name = slavs value = yes } } }
+		create_maa_regiment = {
+			type = armored_footmen
+			check_can_recruit = no
+			size = 3
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_cordoba.0030.e
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_cordoba.0040 = {
+	type = character_event
+	title = oumma_cordoba.0040.t
+	desc = oumma_cordoba.0040.desc
+	theme = crown
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_is_caliph_trigger = no
+		exists = faith.religious_head_title
+	}
+	option = {
+		name = oumma_cordoba.0040.a
+		custom_tooltip = oumma_cordoba_proclaimed_tt
+		hidden_effect = {
+			set_global_variable = { name = oumma_rival_umayyad_done value = yes }
+			oumma_rival_proclaim_effect = yes
+		}
+		custom_tooltip = oumma_cordoba_splendor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 15 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 5 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_cordoba.0040.b
+		custom_tooltip = oumma_cordoba_fuqaha_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -10 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_loss
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_cordoba.0100 = {
+	type = character_event
+	title = oumma_cordoba.0100.t
+	desc = oumma_cordoba.0100.desc
+	theme = crown
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_cordoba.0100.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 30 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -10 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_cordoba_zahra_modifier years = 60 }
+		hidden_effect = { scope:story = { set_variable = { name = zahra value = yes } } }
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0100.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0100.c
+		custom_tooltip = oumma_cordoba_fuqaha_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 20 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_cordoba.0101 = {
+	type = character_event
+	title = oumma_cordoba.0101.t
+	desc = oumma_cordoba.0101.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:cadi
+		animation = preaching
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = zahra }
+		scope:story = { NOT = { has_variable = seen_101 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_101 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:cadi ?= { is_alive = yes } } }
+					oumma_cordoba_person_effect = { ROLE = cadi NAME = Mundhir AGE = 48 FAITH = scope:host.faith RITE = scope:host.rite CULTURE = scope:host.culture EDUCATION = education_learning_4 TRAIT = just }
+				}
+			}
+		}
+		scope:story.var:cadi ?= { save_scope_as = cadi }
+	}
+	option = {
+		name = oumma_cordoba.0101.a
+		custom_tooltip = oumma_cordoba_fuqaha_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 30 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		scope:cadi ?= { add_opinion = { target = root modifier = respect_opinion opinion = 40 } }
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			humble = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0101.b
+		custom_tooltip = oumma_cordoba_fuqaha_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 10 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		scope:cadi ?= { add_opinion = { target = root modifier = respect_opinion opinion = 20 } }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+			stubborn = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0101.c
+		custom_tooltip = oumma_cordoba_fuqaha_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -30 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		scope:cadi = { move_to_pool = yes }
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_vengefulness = 0.4 }
+		}
+	}
+}
+
+oumma_cordoba.0102 = {
+	type = character_event
+	title = oumma_cordoba.0102.t
+	desc = oumma_cordoba.0102.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_102 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_102 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0102.a
+		custom_tooltip = oumma_cordoba_splendor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 20 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_cordoba.0102.b
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		add_diplomacy_lifestyle_xp = 1000
+		stress_and_fulfillment_impact = {
+			gregarious = medium_stress_impact_loss
+			shy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_cordoba.0103 = {
+	type = character_event
+	title = oumma_cordoba.0103.t
+	desc = oumma_cordoba.0103.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = page_flipping
+	}
+	right_portrait = {
+		character = scope:physician
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_103 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_103 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:physician ?= { is_alive = yes } } }
+					oumma_cordoba_person_effect = { ROLE = physician NAME = Hasdai AGE = 32 FAITH = faith:rabbinic_faith RITE = rite:rabbinism CULTURE = scope:host.culture EDUCATION = education_diplomacy_4 TRAIT = gregarious }
+				}
+			}
+		}
+		scope:story.var:physician ?= { save_scope_as = physician }
+	}
+	option = {
+		name = oumma_cordoba.0103.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 20 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -5 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		scope:physician ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		custom_tooltip = oumma_cordoba_book_tt
+		hidden_effect = {
+			create_artifact = {
+				name = oumma_cordoba_dioscorides
+				description = oumma_cordoba_dioscorides_desc
+				type = miscellaneous
+				visuals = book
+				modifier = oumma_cordoba_dioscorides_modifier
+				wealth = 70
+				quality = 70
+				decaying = no
+				generate_history = no
+				save_scope_as = newly_created_artifact
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_cordoba.0103.b
+		custom_tooltip = oumma_cordoba_splendor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 15 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		scope:physician ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 60 } }
+		custom_tooltip = oumma_cordoba_fuqaha_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -10 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = jewish_vizier value = yes } } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_cordoba.0103.c
+		custom_tooltip = oumma_cordoba_fuqaha_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 15 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_zeal = 0.5 }
+		}
+	}
+}
+
+oumma_cordoba.0104 = {
+	type = character_event
+	title = oumma_cordoba.0104.t
+	desc = oumma_cordoba.0104.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:physician
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_104 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_104 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:physician ?= { is_alive = yes } } }
+					oumma_cordoba_person_effect = { ROLE = physician NAME = Hasdai AGE = 32 FAITH = faith:rabbinic_faith RITE = rite:rabbinism CULTURE = scope:host.culture EDUCATION = education_diplomacy_4 TRAIT = gregarious }
+				}
+			}
+		}
+		scope:story.var:physician ?= { save_scope_as = physician }
+	}
+	option = {
+		name = oumma_cordoba.0104.a
+		custom_tooltip = oumma_cordoba_splendor_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 25 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_gold = major_gold_value
+		add_prestige = major_prestige_gain
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_cordoba.0104.b
+		custom_tooltip = oumma_cordoba_splendor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 15 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 5 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_cordoba.0104.c
+		custom_tooltip = oumma_cordoba_splendor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_dread = minor_dread_gain
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_cordoba.0105 = {
+	type = character_event
+	title = oumma_cordoba.0105.t
+	desc = oumma_cordoba.0105.desc
+	theme = faith
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_105 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_105 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0105.a
+		custom_tooltip = oumma_cordoba_fuqaha_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 25 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -15 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_cordoba_school_modifier years = 25 }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+			zealous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_zeal = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0105.b
+		custom_tooltip = oumma_cordoba_fuqaha_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 10 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_cordoba.0105.c
+		custom_tooltip = oumma_cordoba_fuqaha_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -20 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_loss
+		add_learning_lifestyle_xp = 1500
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+			cynical = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_cordoba.0106 = {
+	type = character_event
+	title = oumma_cordoba.0106.t
+	desc = oumma_cordoba.0106.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_106 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_106 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0106.a
+		custom_tooltip = oumma_cordoba_splendor_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 25 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 2000
+		add_prestige = medium_prestige_loss
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0106.b
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 20 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 15 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		title:c_cordoba = { add_county_modifier = { modifier = oumma_cordoba_library_modifier years = 80 } }
+		hidden_effect = { scope:story = { set_variable = { name = library value = yes } } }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0106.c
+		custom_tooltip = oumma_cordoba_splendor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_martial_lifestyle_xp = 750
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_cordoba.0107 = {
+	type = character_event
+	title = oumma_cordoba.0107.t
+	desc = oumma_cordoba.0107.desc
+	theme = faith
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = drink_goblet
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_107 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_107 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0107.a
+		custom_tooltip = oumma_cordoba_fuqaha_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 20 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			drunkard = major_stress_impact_gain
+			temperate = medium_stress_impact_loss
+			gluttonous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0107.b
+		custom_tooltip = oumma_cordoba_splendor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -5 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_gold = medium_gold_value
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0107.c
+		random_list = {
+			30 = {
+				desc = oumma_cordoba.0107.c_1
+				send_interface_toast = {
+					title = oumma_cordoba.0107.c_1
+					left_icon = root
+					custom_tooltip = oumma_cordoba_fuqaha_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = 20 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_loss
+				}
+			}
+			70 = {
+				desc = oumma_cordoba.0107.c_2
+				send_interface_toast = {
+					title = oumma_cordoba.0107.c_2
+					left_icon = root
+					custom_tooltip = oumma_cordoba_fuqaha_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = -20 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_cordoba.0108 = {
+	type = character_event
+	title = oumma_cordoba.0108.t
+	desc = oumma_cordoba.0108.desc
+	theme = court
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_108 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_108 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0108.a
+		add_character_modifier = { modifier = oumma_cordoba_slavs_modifier years = 25 }
+		custom_tooltip = oumma_cordoba_splendor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			trusting = minor_stress_impact_loss
+			paranoid = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0108.b
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 5 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0108.c
+		custom_tooltip = oumma_cordoba_splendor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 15 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_cordoba.0109 = {
+	type = character_event
+	title = oumma_cordoba.0109.t
+	desc = oumma_cordoba.0109.desc
+	theme = diplomacy
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		title:d_shiite.holder ?= { is_landed = yes }
+		scope:story = { NOT = { has_variable = seen_109 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_109 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0109.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 10 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0109.b
+		custom_tooltip = oumma_cordoba_fuqaha_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 20 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0109.c
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_cordoba.0200 = {
+	type = character_event
+	title = oumma_cordoba.0200.t
+	desc = oumma_cordoba.0200.desc
+	theme = court
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:clerk
+		animation = obsequious_bow
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:clerk ?= { is_alive = yes } } }
+					oumma_cordoba_person_effect = { ROLE = clerk NAME = Muhammad AGE = 28 FAITH = scope:host.faith RITE = scope:host.rite CULTURE = scope:host.culture EDUCATION = education_intrigue_4 TRAIT = ambitious }
+				}
+			}
+		}
+		scope:story.var:clerk ?= { save_scope_as = clerk }
+	}
+	option = {
+		name = oumma_cordoba.0200.a
+		add_character_modifier = { modifier = oumma_cordoba_clerk_modifier years = 20 }
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		scope:clerk ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		hidden_effect = { scope:story = { set_variable = { name = clerk_trusted value = yes } } }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_cordoba.0200.b
+		custom_tooltip = oumma_cordoba_splendor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 5 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		scope:clerk ?= { add_opinion = { target = root modifier = annoyed_opinion opinion = -20 } }
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_cordoba.0200.c
+		duel = {
+			skill = stewardship
+			target = scope:clerk
+			50 = {
+				desc = oumma_cordoba.0200.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0200.c_win
+					left_icon = root
+					custom_tooltip = oumma_cordoba_splendor_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = 5 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+					add_gold = medium_gold_value
+					scope:clerk ?= { add_opinion = { target = root modifier = scared_opinion opinion = 10 } }
+					hidden_effect = { scope:story = { set_variable = { name = clerk_checked value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_cordoba.0200.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0200.c_lose
+					left_icon = root
+					scope:clerk ?= { add_opinion = { target = root modifier = insult_opinion opinion = -20 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_cordoba.0201 = {
+	type = character_event
+	title = oumma_cordoba.0201.t
+	desc = oumma_cordoba.0201.desc
+	theme = learning
+	override_background = { reference = burning_building }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:clerk
+		animation = personality_callous
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:clerk ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_201 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_201 value = yes } }
+		scope:story.var:clerk ?= { save_scope_as = clerk }
+	}
+	option = {
+		name = oumma_cordoba.0201.a
+		custom_tooltip = oumma_cordoba_fuqaha_p35
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 35 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -30 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_cordoba_school_modifier years = 30 }
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_cordoba.0201.b
+		custom_tooltip = oumma_cordoba_fuqaha_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -20 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 20 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		scope:clerk ?= { add_opinion = { target = root modifier = annoyed_opinion opinion = -20 } }
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_cordoba.0201.c
+		duel = {
+			skill = intrigue
+			target = scope:clerk
+			50 = {
+				desc = oumma_cordoba.0201.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0201.c_win
+					left_icon = root
+					custom_tooltip = oumma_cordoba_fuqaha_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = 15 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_cordoba_splendor_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = 5 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_cordoba.0201.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0201.c_lose
+					left_icon = root
+					custom_tooltip = oumma_cordoba_fuqaha_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = -15 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_cordoba_splendor_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = -10 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_cordoba.0202 = {
+	type = character_event
+	title = oumma_cordoba.0202.t
+	desc = oumma_cordoba.0202.desc
+	theme = war
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:clerk
+		animation = war_over_win
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:clerk ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_202 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_202 value = yes } }
+		scope:story.var:clerk ?= { save_scope_as = clerk }
+	}
+	option = {
+		name = oumma_cordoba.0202.a
+		custom_tooltip = oumma_cordoba_fuqaha_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 20 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		hidden_effect = { scope:story = { set_variable = { name = clerk_victor value = yes } } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_cordoba.0202.b
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_cordoba.0202.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0202.b_win
+					left_icon = root
+					add_prestige = massive_prestige_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_gain
+					}
+					hidden_effect = { scope:story = { set_variable = { name = clerk_checked value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_cordoba.0202.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0202.b_lose
+					left_icon = root
+					add_stress = medium_stress_gain
+					custom_tooltip = oumma_cordoba_splendor_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = -5 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0202.c
+		custom_tooltip = oumma_cordoba_fuqaha_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -20 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_cordoba.0203 = {
+	type = character_event
+	title = oumma_cordoba.0203.t
+	desc = oumma_cordoba.0203.desc
+	theme = realm
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:clerk
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:clerk ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_203 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_203 value = yes } }
+		scope:story.var:clerk ?= { save_scope_as = clerk }
+	}
+	option = {
+		name = oumma_cordoba.0203.a
+		scope:clerk ?= { add_opinion = { target = root modifier = trust_opinion opinion = 40 } }
+		add_stress = medium_stress_loss
+		custom_tooltip = oumma_cordoba_splendor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = clerk_friend value = yes } } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0203.b
+		custom_tooltip = oumma_cordoba_fuqaha_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 10 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_stewardship_lifestyle_xp = 1500
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0203.c
+		add_gold = medium_gold_value
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_cordoba.0204 = {
+	type = character_event
+	title = oumma_cordoba.0204.t
+	desc = oumma_cordoba.0204.desc
+	theme = martial
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:clerk
+		animation = marshal
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:clerk ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_204 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_204 value = yes } }
+		scope:story.var:clerk ?= { save_scope_as = clerk }
+	}
+	option = {
+		name = oumma_cordoba.0204.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_cordoba_splendor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_guard_new_army_modifier years = 20 }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0204.b
+		custom_tooltip = oumma_cordoba_fuqaha_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 15 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		scope:clerk ?= { add_opinion = { target = root modifier = annoyed_opinion opinion = -30 } }
+		hidden_effect = { scope:story = { set_variable = { name = clerk_checked value = yes } } }
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_cordoba.0204.c
+		custom_tooltip = oumma_cordoba_splendor_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -15 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_fuqaha_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -10 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_guard_new_army_modifier years = 20 }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_cordoba.0205 = {
+	type = character_event
+	title = oumma_cordoba.0205.t
+	desc = oumma_cordoba.0205.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = boredom
+	}
+	right_portrait = {
+		character = scope:clerk
+		animation = obsequious_bow
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:clerk ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_205 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_205 value = yes } }
+		scope:story.var:clerk ?= { save_scope_as = clerk }
+	}
+	option = {
+		name = oumma_cordoba.0205.a
+		add_character_modifier = { modifier = oumma_cordoba_clerk_modifier years = 30 }
+		custom_tooltip = oumma_cordoba_splendor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 15 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_loss
+		}
+		hidden_effect = { scope:story = { set_variable = { name = clerk_king value = yes } } }
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			ambitious = major_stress_impact_gain
+			content = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_cordoba.0205.b
+		custom_tooltip = oumma_cordoba_splendor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = 5 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_cordoba.0205.c
+		duel = {
+			skill = diplomacy
+			target = scope:clerk
+			50 = {
+				desc = oumma_cordoba.0205.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0205.c_win
+					left_icon = root
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+					custom_tooltip = oumma_cordoba_fuqaha_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = 15 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_cordoba_splendor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = 10 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = clerk_checked value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_cordoba.0205.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0205.c_lose
+					left_icon = root
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_loss
+					}
+					hidden_effect = { scope:story = { set_variable = { name = clerk_king value = yes } } }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = major_stress_impact_gain
+			brave = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_cordoba.0206 = {
+	type = character_event
+	title = oumma_cordoba.0206.t
+	desc = oumma_cordoba.0206.desc
+	theme = crown
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			OR = {
+				has_variable = clerk_king
+				has_variable = clerk_trusted
+			}
+		}
+		scope:story = { NOT = { has_variable = seen_206 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_206 value = yes } }
+	}
+	option = {
+		name = oumma_cordoba.0206.a
+		custom_tooltip = oumma_cordoba_fuqaha_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = 15 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_character_modifier = { modifier = oumma_claim_hunted_modifier years = 5 }
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_cordoba.0206.b
+		custom_tooltip = oumma_cordoba_fuqaha_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fuqaha add = -30 }
+				clamp_variable = { name = fuqaha min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_cordoba_splendor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = splendor add = -10 }
+				clamp_variable = { name = splendor min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_loss
+		}
+		add_gold = major_gold_value
+		hidden_effect = { scope:story = { set_variable = { name = clerk_king value = yes } } }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = oumma_cordoba.0206.c
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_cordoba.0206.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0206.c_win
+					left_icon = root
+					custom_tooltip = oumma_cordoba_fuqaha_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = 20 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_cordoba_splendor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = splendor add = 10 }
+							clamp_variable = { name = splendor min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = clerk_checked value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_cordoba.0206.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_cordoba.0206.c_lose
+					left_icon = root
+					custom_tooltip = oumma_cordoba_fuqaha_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fuqaha add = -10 }
+							clamp_variable = { name = fuqaha min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_cordoba.0900 = {
+	type = character_event
+	title = oumma_cordoba.0900.t
+	desc = oumma_cordoba.0900.desc
+	theme = crown
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_cordoba.0900.a
+		add_character_modifier = { modifier = oumma_cordoba_golden_modifier years = 100 }
+		house ?= { add_house_modifier = { modifier = oumma_cordoba_golden_modifier years = 100 } }
+		add_prestige = massive_prestige_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		add_stress = major_stress_loss
+		hidden_effect = {
+			set_global_variable = { name = oumma_cordoba_done value = yes }
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_cordoba.0900.b
+		house ?= { add_house_modifier = { modifier = oumma_cordoba_golden_modifier years = 200 } }
+		add_piety = massive_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			patient = medium_stress_impact_loss
+		}
+		hidden_effect = {
+			set_global_variable = { name = oumma_cordoba_done value = yes }
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_cordoba.0901 = {
+	type = character_event
+	title = oumma_cordoba.0901.t
+	desc = oumma_cordoba.0901.desc
+	theme = war
+	override_background = { reference = burning_building }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_cordoba.0901.a
+		custom_tooltip = oumma_cordoba_taifas_tt
+		hidden_effect = {
+			oumma_cordoba_taifas_effect = yes
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		add_stress = medium_stress_gain
+		hidden_effect = {
+			set_global_variable = { name = oumma_cordoba_done value = yes }
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_cordoba.0901.b
+		duel = {
+			skill = martial
+			value = high_skill_rating
+			45 = {
+				desc = oumma_cordoba.0901.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -44 }
+				send_interface_toast = {
+					title = oumma_cordoba.0901.b_win
+					left_icon = root
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+					add_prestige = massive_prestige_gain
+					add_dread = major_dread_gain
+				}
+			}
+			55 = {
+				desc = oumma_cordoba.0901.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -54 }
+				send_interface_toast = {
+					title = oumma_cordoba.0901.b_lose
+					left_icon = root
+					oumma_cordoba_taifas_effect = yes
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_loss
+					}
+					add_prestige = major_prestige_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = major_stress_impact_gain
+			brave = medium_stress_impact_loss
+		}
+		hidden_effect = {
+			set_global_variable = { name = oumma_cordoba_done value = yes }
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_cordoba.0901.c
+		trigger = {
+			short_term_gold >= massive_gold_value
+		}
+		remove_short_term_gold = massive_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		add_prestige = major_prestige_loss
+		hidden_effect = {
+			set_global_variable = { name = oumma_cordoba_done value = yes }
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_cordoba.9980 = {
+	scope = landed_title
+	hidden = yes
+	trigger = {
+		exists = scope:story
+	}
+	immediate = {
+		scope:story = { oumma_cordoba_transfer_effect = yes }
+	}
+}

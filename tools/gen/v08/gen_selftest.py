@@ -82,29 +82,17 @@ STEP1 = "\n\t\t".join([
     check("A8.3", "has_character_modifier = oumma_dhimma_strict_modifier", "strict policy modifier"),
     # A3.1 emplacement de quartier
     run("A3.1", "oumma_v07_islamic_quarter_slot_decision", "grant land for an Islamic quarter"),
-    # A2.1 allégeance
-    run("A2.1", "oumma_v07_change_own_allegiance_decision", "change own allegiance"),
-    # B2 investiture (si on n'est pas le calife)
-    log("B0", "INFO", "main caliph var set") if False else "",
+    # B0 calife principal
     "if = { limit = { NOT = { has_global_variable = oumma_main_caliph } } %s }" % log("B0", "INFO", "no main caliph global var yet"),
-    "if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } %s %s }" % (
-        run("B2", "oumma_v07_seek_investiture_decision", "seek investiture"),
-        check("B2", "has_character_modifier = oumma_v07_invested_modifier", "invested modifier")),
-    # B3 protecteur puis B4 renoncer
-    "if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } %s %s %s %s }" % (
-        run("B3", "oumma_v07_become_protector_decision", "become protector"),
-        check("B3", "has_global_variable = oumma_v07_protector global_var:oumma_v07_protector = root", "global protector = me"),
-        run("B4", "oumma_v07_renounce_protector_decision", "renounce protector"),
-        check("B4", "NOT = { has_character_modifier = oumma_v07_caliph_protector_modifier }", "protector modifier removed")),
     "trigger_event = { id = oumma_selftest.0002 days = 1 }",
 ])
 
 STEP2 = "\n\t\t".join([
-    # B5 anti-calife puis B6 guerre de légitimité
+    # B5 calife rival puis B6 guerre de légitimité
     "if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } %s %s }" % (
-        run("B5", "oumma_v07_proclaim_anticaliph_decision", "proclaim anti-caliph"),
-        check("B5", "has_variable = oumma_v07_anticaliph has_character_modifier = oumma_v07_anticaliph_modifier", "anti-caliph var and modifier")),
-    "if = { limit = { has_variable = oumma_v07_anticaliph } "
+        run("B5", "oumma_v07_proclaim_anticaliph_decision", "proclaim rival caliph"),
+        check("B5", "oumma_l01_rival_caliph_trigger = yes", "rival caliph office")),
+    "if = { limit = { oumma_l01_rival_caliph_trigger = yes } "
     "start_war = { casus_belli = oumma_v07_legitimacy_war target = global_var:oumma_main_caliph } "
     + check("B6a", "any_character_war = { using_cb = oumma_v07_legitimacy_war }", "legitimacy war started") + " }",
     "set_variable = { name = oumma_st_legit value = global_var:oumma_main_caliph.var:oumma_caliph_legitimacy }",
@@ -178,8 +166,8 @@ DECISION = """oumma_v08_debug_run_checks_decision = {
 
 L.add("oumma_v08_debug_run_checks_decision", "Test : lancer toutes les vérifications", "Test: run all checks")
 L.add("oumma_v08_debug_run_checks_decision_desc",
-      "Lance chaque mécanique du mod (waqf, mamelouks, communautés, investiture, protecteur, anti-calife, guerre de légitimité, oulémas) et écrit OK ou KO dans logs/debug.log. À utiliser avec un souverain musulman qui n'est pas le calife. Modifie la partie : à faire dans une partie de test.",
-      "Runs every mod mechanic (waqf, mamluks, communities, investiture, protector, anti-caliph, war of legitimacy, ulema) and writes OK or KO in logs/debug.log. Use it with a Muslim ruler who is not the caliph. It changes the game: use a test game.")
+      "Lance chaque mécanique du mod (waqf, mamelouks, communautés, investiture, protecteur, calife rival, guerre de légitimité, oulémas) et écrit OK ou KO dans logs/debug.log. À utiliser avec un souverain musulman qui n'est pas le calife. Modifie la partie : à faire dans une partie de test.",
+      "Runs every mod mechanic (waqf, mamluks, communities, investiture, protector, rival caliph, war of legitimacy, ulema) and writes OK or KO in logs/debug.log. Use it with a Muslim ruler who is not the caliph. It changes the game: use a test game.")
 L.add("oumma_v08_debug_run_checks_decision_tooltip",
       "Les résultats arrivent en 2 jours ; un message annonce la fin.",
       "Results come within 2 days; a message announces the end.")

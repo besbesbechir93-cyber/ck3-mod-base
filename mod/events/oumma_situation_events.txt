@@ -17,6 +17,56 @@ oumma_sit.0010 = {
 	}
 }
 
+# L'âge d'or s'use : le souverain est en dessous de ce que l'on attend de lui (E-093)
+oumma_sit.0012 = {
+	type = character_event
+	title = oumma_sit.0012.t
+	desc = oumma_sit.0012.desc
+	theme = realm
+	left_portrait = { character = root animation = worry }
+	trigger = { is_landed = yes }
+	# Tenir une grande audience de justice
+	option = {
+		name = oumma_sit.0012.a
+		trigger = { prestige >= medium_prestige_value }
+		show_as_unavailable = { prestige < medium_prestige_value }
+		add_prestige = medium_prestige_loss
+		add_legitimacy = medium_legitimacy_gain
+		stress_impact = { shy = medium_stress_impact_gain }
+		ai_chance = {
+			base = 40
+			modifier = { add = 30 has_trait = just }
+			modifier = { factor = 0 has_trait = shy }
+		}
+	}
+	# Doter les mosquées et les écoles
+	option = {
+		name = oumma_sit.0012.b
+		remove_short_term_gold = medium_gold_value
+		add_legitimacy = minor_legitimacy_gain
+		add_piety = medium_piety_gain
+		stress_impact = { greedy = medium_stress_impact_gain }
+		trigger = { gold >= medium_gold_value }
+		show_as_unavailable = { gold < medium_gold_value }
+		ai_chance = {
+			base = 30
+			modifier = { add = 30 has_trait = generous }
+			modifier = { factor = 0 has_trait = greedy }
+		}
+	}
+	# La gloire passée suffit
+	option = {
+		name = oumma_sit.0012.c
+		add_stress = medium_stress_loss
+		stress_impact = { diligent = medium_stress_impact_gain }
+		ai_chance = {
+			base = 40
+			modifier = { add = 40 has_trait = lazy }
+			modifier = { add = 20 has_trait = arrogant }
+		}
+	}
+}
+
 # L'Oumma se divise
 oumma_sit.0011 = {
 	type = character_event

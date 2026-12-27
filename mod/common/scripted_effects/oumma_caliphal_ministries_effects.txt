@@ -1,0 +1,178 @@
+﻿# A ministry is an office title of the Dar and a council seat, like the celestial
+# ministries. Whichever changes hands first, the other follows.
+
+# Character scope: the caliph. The seats are always open. The current councillor keeps
+# the seat if eligible. The rules pick the first minister; afterwards only an AI caliph
+# has a vacancy filled here, a player grants the title or picks a councillor.
+oumma_caliphal_fill_ministry_effect = {
+	title:h_dar_al_islam = {
+		if = {
+			limit = { NOT = { oumma_caliphal_office_is_open_trigger = { OFFICE = $OFFICE$ } } }
+			oumma_caliphal_open_office_effect = { OFFICE = $OFFICE$ }
+		}
+		oumma_caliphal_found_office_title_effect = { OFFICE = $OFFICE$ }
+		var:oumma_caliphal_$OFFICE$_title = {
+			# Ministries founded before they had arms of their own bear the old name.
+			if = {
+				limit = { NOT = { has_variable = oumma_caliphal_ministry_arms } }
+				set_coa = oumma_ministry_$OFFICE$
+				oumma_caliphal_name_office_title_effect = { OFFICE = $OFFICE$ }
+				set_variable = { name = oumma_caliphal_ministry_arms value = yes }
+			}
+			if = {
+				limit = {
+					exists = holder
+					oumma_caliphal_titled_officer_is_eligible_trigger = no
+				}
+				oumma_caliphal_remove_invalid_officer_effect = yes
+			}
+		}
+		var:oumma_caliphal_$OFFICE$_title = {
+			save_scope_as = oumma_ministry
+			if = {
+				limit = {
+					trigger_if = {
+						limit = { exists = holder }
+						holder = { has_title = title:h_dar_al_islam }
+					}
+				}
+				oumma_caliphal_choose_minister_effect = { OFFICE = $OFFICE$ POSITION = $POSITION$ SCORE = $SCORE$ }
+			}
+			set_variable = { name = oumma_caliphal_ministry_founded value = yes }
+		}
+		oumma_caliphal_keep_vacant_office_effect = { OFFICE = $OFFICE$ }
+		var:oumma_caliphal_$OFFICE$_title = {
+			oumma_caliphal_seat_minister_effect = { POSITION = $POSITION$ }
+		}
+	}
+}
+
+# Ministry title scope, without a minister. Expects scope:oumma_ministry.
+oumma_caliphal_choose_minister_effect = {
+	if = {
+		limit = {
+			title:h_dar_al_islam.holder.cp:$POSITION$ ?= { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_ministry } }
+		}
+		title:h_dar_al_islam.holder.cp:$POSITION$ = {
+			oumma_caliphal_grant_ministry_effect = { OFFICE = $OFFICE$ REASON = flag:legacy_incumbent AUTHORITY = flag:oumma_history_authority_rules }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				title:h_dar_al_islam.holder = { is_ai = yes }
+				NOT = { has_variable = oumma_caliphal_ministry_founded }
+			}
+		}
+		if = {
+			limit = { current_heir ?= { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_ministry } } }
+			current_heir = {
+				oumma_caliphal_grant_ministry_effect = { OFFICE = $OFFICE$ REASON = flag:appointment_succession AUTHORITY = flag:oumma_history_authority_succession }
+			}
+		}
+		else_if = {
+			limit = {
+				title:h_dar_al_islam.holder = {
+					any_courtier = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_ministry } }
+				}
+			}
+			title:h_dar_al_islam.holder = {
+				ordered_courtier = {
+					limit = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_ministry } }
+					order_by = $SCORE$
+					max = 1
+					oumma_caliphal_grant_ministry_effect = { OFFICE = $OFFICE$ REASON = flag:ranked_court AUTHORITY = title:h_dar_al_islam.holder }
+				}
+			}
+		}
+		else = {
+			title:h_dar_al_islam.holder = {
+				ordered_vassal = {
+					limit = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_ministry } }
+					order_by = $SCORE$
+					max = 1
+					oumma_caliphal_grant_ministry_effect = { OFFICE = $OFFICE$ REASON = flag:ranked_realm AUTHORITY = title:h_dar_al_islam.holder }
+				}
+			}
+		}
+	}
+}
+
+# Character scope: the new minister.
+oumma_caliphal_grant_ministry_effect = {
+	save_scope_as = oumma_new_minister
+	title:h_dar_al_islam = {
+		oumma_caliphal_grant_office_effect = {
+			OFFICE = $OFFICE$
+			NOMINEE = scope:oumma_new_minister
+			TRACE = caliphal_minister_appointed
+			REASON = $REASON$
+			AUTHORITY = $AUTHORITY$
+		}
+	}
+}
+
+# Ministry title scope: the council seat follows the title.
+oumma_caliphal_seat_minister_effect = {
+	holder ?= { save_scope_as = oumma_seat_holder }
+	title:h_dar_al_islam.holder ?= {
+		if = {
+			limit = {
+				oumma_caliphal_has_ministries_trigger = yes
+				exists = scope:oumma_seat_holder
+			}
+			if = {
+				limit = { this = scope:oumma_seat_holder }
+				if = {
+					limit = { exists = cp:$POSITION$ }
+					always_fire_councillor = cp:$POSITION$
+				}
+			}
+			else_if = {
+				limit = { NOT = { cp:$POSITION$ ?= scope:oumma_seat_holder } }
+				assign_councillor_type = {
+					type = $POSITION$
+					target = scope:oumma_seat_holder
+					remove_existing_councillor = yes
+				}
+			}
+		}
+	}
+	clear_saved_scope = oumma_seat_holder
+}
+
+# on_get_position, character scope: the title follows the council seat.
+oumma_caliphal_seated_minister_effect = {
+	if = {
+		limit = {
+			scope:councillor_liege ?= { oumma_caliphal_has_ministries_trigger = yes }
+			title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title ?= { save_temporary_scope_as = oumma_seated_ministry }
+			NOT = { has_title = scope:oumma_seated_ministry }
+			oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_seated_ministry }
+		}
+		oumma_caliphal_grant_ministry_effect = { OFFICE = $OFFICE$ REASON = flag:direct_choice AUTHORITY = scope:councillor_liege }
+	}
+}
+
+# on_fired_from_position, character scope. As for a celestial minister, the heir of the
+# title takes over; without an eligible one the seat stays vacant.
+oumma_caliphal_unseated_minister_effect = {
+	if = {
+		limit = {
+			is_alive = yes
+			scope:councillor_liege ?= { oumma_caliphal_has_ministries_trigger = yes }
+			NOT = { exists = scope:new_councillor }
+			title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title ?= { save_temporary_scope_as = oumma_seated_ministry }
+			has_title = scope:oumma_seated_ministry
+		}
+		scope:oumma_seated_ministry = {
+			if = {
+				limit = { oumma_caliphal_office_has_eligible_successor_trigger = yes }
+				current_heir = {
+					oumma_caliphal_grant_ministry_effect = { OFFICE = $OFFICE$ REASON = flag:appointment_succession AUTHORITY = flag:oumma_history_authority_succession }
+				}
+			}
+			else = { oumma_caliphal_return_office_effect = { REASON = flag:revoked } }
+		}
+	}
+}

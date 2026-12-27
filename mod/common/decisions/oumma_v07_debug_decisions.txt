@@ -103,7 +103,6 @@ oumma_v08_debug_prepare_all_decision = {
 		add_gold = 5000
 		add_piety = 2000
 		add_prestige = 2000
-		oumma_change_rayonnement_effect = { VALUE = 60 }
 		set_variable = { name = oumma_mamluk_market value = yes }
 		add_oumma_din_lifestyle_perk_points = 9
 		culture = { join_era = culture_era_early_medieval join_era = culture_era_high_medieval }
@@ -124,7 +123,6 @@ oumma_v08_debug_yearly_now_decision = {
 	effect = {
 		oumma_v07_ulema_yearly_effect = yes
 		oumma_v07_mamluk_training_effect = yes
-		oumma_v07_caliphate_yearly_effect = yes
 		every_county = {
 			limit = { has_variable = oumma_dhimmi_share }
 			oumma_v07_dhimmi_yearly_effect = yes

@@ -1,0 +1,149 @@
+﻿macro = {
+	definition = "OummaMapAtlasOpen"
+	replace_with = "And3(GetVariableSystem.Exists('oumma_dar_atlas'), GetTitleByKey('h_dar_al_islam').HasHolder, Or5(IsMapMode('dejure_counties'), IsMapMode('dejure_duchies'), IsMapMode('dejure_kingdoms'), IsMapMode('dejure_empires'), IsMapMode('dejure_hegemonies')))"
+}
+
+macro = {
+	definition = "OummaMapTrack(Branch)"
+	replace_with = "GetVariableSystem.HasValue('oumma_dar_atlas_track', Branch)"
+}
+
+macro = {
+	definition = "OummaMapCrown"
+	replace_with = "GetTitleByKey('h_dar_al_islam')"
+}
+
+macro = {
+	definition = "OummaMapCountyDuchy(CountyTitle)"
+	replace_with = "CountyTitle.GetDeJureLiege"
+}
+
+macro = {
+	definition = "OummaMapOfficeVar(KeyForCommand, KeyForJustice)"
+	replace_with = "Select_CString(OummaMapTrack('command'), KeyForCommand, KeyForJustice)"
+}
+
+macro = {
+	definition = "OummaMapOfficeTitle(Area, TitleVariable)"
+	replace_with = "Area.MakeScope.GetVariable(TitleVariable).GetLandedTitle"
+}
+
+# Un widget ne peut pas lire Title et le remplacer : il pose d'abord ce Scope,
+# puis un widget enfant lit [Scope.Title].
+macro = {
+	definition = "OummaMapOfficeScope(Area, TitleVariable)"
+	replace_with = "Area.MakeScope.GetVariable(TitleVariable)"
+}
+
+macro = {
+	definition = "OummaMapCurrentOffice(Area)"
+	replace_with = "OummaMapOfficeTitle(Area, OummaMapOfficeVar('oumma_caliphal_command_title', 'oumma_caliphal_justice_title'))"
+}
+
+macro = {
+	definition = "OummaMapOfficeGui(CommandGui, JusticeGui)"
+	replace_with = "GetScriptedGui(OummaMapOfficeVar(CommandGui, JusticeGui))"
+}
+
+macro = {
+	definition = "OummaMapRead(Area)"
+	replace_with = "GuiScope.SetRoot(Area.GetHolder.MakeScope).AddScope('oumma_map_area', Area.MakeScope).End"
+}
+
+macro = {
+	definition = "OummaMapPlayer(Area)"
+	replace_with = "GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('oumma_map_area', Area.MakeScope).End"
+}
+
+macro = {
+	definition = "OummaMapActive"
+	replace_with = "GetScriptedGui('oumma_caliphal_map_available').IsShown(GuiScope.SetRoot(OummaMapCrown.GetHolder.MakeScope).End)"
+}
+
+macro = {
+	definition = "OummaMapJusticeActive"
+	replace_with = "GetScriptedGui('oumma_caliphal_map_justice_available').IsShown(GuiScope.SetRoot(OummaMapCrown.GetHolder.MakeScope).End)"
+}
+
+macro = {
+	definition = "OummaMapCivilArea(Area)"
+	replace_with = "GetScriptedGui('oumma_caliphal_map_civil').IsShown(OummaMapRead(Area))"
+}
+
+macro = {
+	definition = "OummaMapOfficeOpen(Area)"
+	replace_with = "OummaMapOfficeGui('oumma_caliphal_map_command_is_open', 'oumma_caliphal_map_justice_is_open').IsShown(OummaMapRead(Area))"
+}
+
+macro = {
+	definition = "OummaMapOfficeArea(Area)"
+	replace_with = "OummaMapOfficeGui('oumma_caliphal_map_command_jurisdiction', 'oumma_caliphal_map_justice_jurisdiction').IsShown(OummaMapRead(Area))"
+}
+
+macro = {
+	definition = "OummaMapHasIncumbent(Area)"
+	replace_with = "And(OummaMapCurrentOffice(Area).IsValid, OummaOfficeFilled(OummaMapCurrentOffice(Area)))"
+}
+
+macro = {
+	definition = "OummaMapShowCommandPortrait(Area)"
+	replace_with = "GetScriptedGui('oumma_caliphal_map_command_portrait').IsShown(OummaMapRead(Area))"
+}
+
+macro = {
+	definition = "OummaMapHistoryOpen(Area)"
+	replace_with = "GetVariableSystem.HasValue('oumma_dar_history_area', Area.GetKey)"
+}
+
+macro = {
+	definition = "OummaMapHistoryField(Area, Slot, Field)"
+	replace_with = "Area.MakeScope.GetVariable(Concatenate(Concatenate('oumma_history_', GetVariableSystem.Get('oumma_dar_history_branch')), Concatenate(Concatenate('_', Slot), Concatenate('_', Field))))"
+}
+
+# Charges de la fenêtre du titre. Branch vaut 'command' ou 'justice'.
+macro = {
+	definition = "OummaChargeGui(Branch, Action)"
+	replace_with = "GetScriptedGui(Concatenate(Concatenate('oumma_caliphal_map_', Branch), Action))"
+}
+
+macro = {
+	definition = "OummaChargeOpen(Area, Branch)"
+	replace_with = "OummaChargeGui(Branch, '_is_open').IsShown(OummaMapRead(Area))"
+}
+
+macro = {
+	definition = "OummaChargeManaged(Area, Branch)"
+	replace_with = "OummaChargeGui(Branch, '_manage').IsValid(OummaMapPlayer(Area))"
+}
+
+# Une charge vacante revient au calife, qui l'accorde : son titre a un détenteur, mais pas d'officier.
+macro = {
+	definition = "OummaOfficeFilled(Office)"
+	replace_with = "And(Office.HasHolder, Not(ObjectsEqual(Office.GetHolder.Self, GetTitleByKey('h_dar_al_islam').GetHolder.Self)))"
+}
+
+macro = {
+	definition = "OummaChargeHeld(Area, Branch)"
+	replace_with = "And(OummaChargeOpen(Area, Branch), OummaOfficeFilled(OummaMapOfficeTitle(Area, Concatenate(Concatenate('oumma_caliphal_', Branch), '_title'))))"
+}
+
+macro = {
+	definition = "OummaChargePanelOpen(Area)"
+	replace_with = "Or3(OummaMapHistoryOpen(Area), GetVariableSystem.HasValue('oumma_dar_close_command', Area.GetKey), GetVariableSystem.HasValue('oumma_dar_close_justice', Area.GetKey))"
+}
+
+# Vrai titre d'une charge, par opposition au titre civil de son ressort.
+macro = {
+	definition = "OummaIsOffice(Area)"
+	replace_with = "Area.MakeScope.GetVariable('oumma_caliphal_territory').IsSet"
+}
+
+macro = {
+	definition = "OummaOfficeBranch(Area, Branch)"
+	replace_with = "EqualTo_string(Area.MakeScope.GetVariable('oumma_caliphal_office_career').GetFlagKey, Branch)"
+}
+
+macro = {
+	definition = "OummaIsMinistry(Area)"
+	replace_with = "EqualTo_string(Area.MakeScope.GetVariable('oumma_caliphal_territory').GetLandedTitle.GetKey, 'h_dar_al_islam')"
+}

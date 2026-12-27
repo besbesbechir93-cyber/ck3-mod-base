@@ -1,4 +1,4 @@
-﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_b.py : ne pas modifier à la main.
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
 
 # scope = personnage
 oumma_v06_has_ijaza_trigger = {
@@ -9,22 +9,148 @@ oumma_v06_exam_base_candidate_trigger = {
 	is_alive = yes
 	age >= 14
 	is_imprisoned = no
-	is_ruler = no
+	# Courtisans, officiers et gouverneurs du Dar (leur rang de mérite en dépend) et joueurs.
+	# Comtes et ducs qui ont déjà le deuxième degré visent le troisième : en 947, 27 des
+	# 36 muallim étaient souverains et ne pouvaient plus se présenter nulle part (E-114).
+	OR = {
+		is_ruler = no
+		is_ai = no
+		oumma_caliphal_in_service_trigger = yes
+		AND = {
+			highest_held_title_tier <= tier_duchy
+			OR = { has_trait = oumma_faqih has_trait = oumma_muallim }
+		}
+	}
 	oumma_is_muslim_trigger = yes
 	NOT = { has_character_flag = oumma_exam_recent }
+	NAND = {
+		has_trait = oumma_mujtahid
+		has_trait = oumma_ustadh
+	}
 }
 
-# Candidat au majlis : pas encore Mujtahid
-oumma_v06_ilm_candidate_trigger = {
-	oumma_v06_exam_base_candidate_trigger = yes
-	NOT = { has_trait = oumma_mujtahid }
+# scope = hôte IA : il tient le grand examen sans bâtiment (E-108)
+oumma_exam_ai_grand_host_trigger = {
+	is_ai = yes
+	OR = {
+		oumma_is_caliph_trigger = yes
+		highest_held_title_tier >= tier_empire
+	}
 }
 
-# Candidat à la furusiyya : peut combattre, pas encore Muʿallim. $OWNER$ = l'organisateur
-oumma_v06_furu_candidate_trigger = {
+# scope = activité
+oumma_exam_is_grand_trigger = {
+	OR = {
+		AND = {
+			has_activity_type = activity_oumma_majlis
+			has_activity_option = { category = oumma_majlis_scale option = oumma_majlis_grand }
+		}
+		AND = {
+			has_activity_type = activity_oumma_furusiyya
+			has_activity_option = { category = oumma_furusiyya_scale option = oumma_furusiyya_grand }
+		}
+	}
+}
+oumma_exam_is_severe_trigger = {
+	has_activity_option = { category = oumma_exam_severity option = oumma_exam_severe }
+}
+oumma_exam_is_lenient_trigger = {
+	has_activity_option = { category = oumma_exam_severity option = oumma_exam_lenient }
+}
+
+# scope = personnage présent. Un examen ordinaire mène aux deux premiers degrés, le troisième se gagne au grand.
+oumma_exam_can_stand_trigger = {
 	oumma_v06_exam_base_candidate_trigger = yes
-	can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = $OWNER$ }
-	NOT = { has_trait = oumma_muallim }
+	this != scope:host
+	oumma_exam_serious_candidate_trigger = yes
+	trigger_if = {
+		limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		NOT = { has_trait = oumma_mujtahid }
+		trigger_if = {
+			limit = { scope:activity = { oumma_exam_is_grand_trigger = no } }
+			NOT = { has_trait = oumma_faqih }
+		}
+	}
+	trigger_else = {
+		can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:host }
+		NOT = { has_trait = oumma_ustadh }
+		trigger_if = {
+			limit = { scope:activity = { oumma_exam_is_grand_trigger = no } }
+			NOT = { has_trait = oumma_muallim }
+		}
+	}
+}
+
+# scope = personnage présent. Un joueur se présente s'il le veut ; les autres doivent avoir une chance réelle,
+# et la famille du souverain ne remplit pas les rangs : les conjoints de souverains assistent, sans concourir.
+oumma_exam_serious_candidate_trigger = {
+	trigger_if = {
+		limit = { is_ai = yes }
+		trigger_if = {
+			limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			learning >= mediocre_skill_rating
+		}
+		trigger_else = {
+			OR = {
+				martial >= mediocre_skill_rating
+				prowess >= decent_skill_rating
+			}
+		}
+		trigger_if = {
+			limit = { is_ruler = no }
+			NOT = { any_consort = { is_ruler = yes } }
+		}
+	}
+}
+
+# scope = personnage présent : digne de siéger parmi les maîtres
+oumma_exam_can_examine_trigger = {
+	is_adult = yes
+	oumma_is_muslim_trigger = yes
+	this != scope:host
+	# Un diplômé qui n'a plus rien à passer ici juge, même s'il était venu en candidat.
+	NAND = {
+		has_activity_intent = oumma_exam_candidate_intent
+		oumma_exam_can_stand_trigger = yes
+	}
+	trigger_if = {
+		limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		OR = {
+			has_trait = oumma_faqih
+			has_trait = oumma_mujtahid
+			learning >= very_high_skill_rating
+		}
+	}
+	trigger_else = {
+		OR = {
+			has_trait = oumma_muallim
+			has_trait = oumma_ustadh
+			martial >= very_high_skill_rating
+		}
+	}
+}
+
+# scope = candidat
+oumma_exam_passed_trigger = {
+	NOT = { has_variable = been_caught_cheating_longterm }
+	has_variable = imperial_examination_score
+	var:imperial_examination_score >= oumma_exam_required_score
+	trigger_if = {
+		limit = { oumma_exam_degree_sought >= 3 }
+		has_variable = oumma_exam_finalist
+	}
+}
+
+oumma_exam_same_madhhab_trigger = {
+	has_variable = oumma_madhhab
+	scope:host = { has_variable = oumma_madhhab }
+	OR = {
+		AND = { var:oumma_madhhab = flag:hanafi scope:host.var:oumma_madhhab = flag:hanafi }
+		AND = { var:oumma_madhhab = flag:maliki scope:host.var:oumma_madhhab = flag:maliki }
+		AND = { var:oumma_madhhab = flag:shafii scope:host.var:oumma_madhhab = flag:shafii }
+		AND = { var:oumma_madhhab = flag:hanbali scope:host.var:oumma_madhhab = flag:hanbali }
+		AND = { var:oumma_madhhab = flag:jafari scope:host.var:oumma_madhhab = flag:jafari }
+	}
 }
 
 # L'organisateur tient le quartier demandé dans son domaine

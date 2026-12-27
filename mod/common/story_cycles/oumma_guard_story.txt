@@ -1,0 +1,259 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_guard_story.py : ne pas modifier à la main.
+
+oumma_story_guard = {
+	visible = yes
+	icon = { reference = "gfx/interface/icons/regimenttypes/palace_guards.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/armory.dds" }
+
+	visualization = {
+		custom_string_key = oumma_guard_story_info
+		character = { variable_name = "chief" label = "oumma_guard_chief_label" }
+		character_list = { variable_name = "figures" label = "oumma_guard_figures_label" }
+		basic_counter = {
+			variable_name = "wrath"
+			min = 0
+			max = 100
+			label = "oumma_guard_wrath_label"
+			tooltip = "oumma_guard_wrath_label_tt"
+		}
+		basic_counter = {
+			variable_name = "palace"
+			min = 0
+			max = 100
+			label = "oumma_guard_palace_label"
+			tooltip = "oumma_guard_palace_label_tt"
+		}
+		basic_counter = {
+			variable_name = "plot"
+			min = 0
+			max = 100
+			label = "oumma_guard_plot_label"
+			tooltip = "oumma_guard_plot_label_tt"
+		}
+	}
+
+	on_setup = {
+		set_variable = { name = wrath value = 45 }
+		set_variable = { name = palace value = 25 }
+		set_variable = { name = phase value = 1 }
+		set_variable = { name = beats value = 0 }
+		set_variable = { name = depositions value = 0 }
+		set_variable = { name = plot value = 0 }
+		set_variable = { name = fight value = 0 }
+		set_variable = { name = boy_step value = 0 }
+		set_variable = { name = boy_bond value = 0 }
+	}
+
+	on_end = {
+		story_owner = {
+			if = {
+				limit = { is_alive = yes has_character_modifier = oumma_guard_cage_modifier }
+				remove_character_modifier = oumma_guard_cage_modifier
+			}
+		}
+	}
+
+	# Le récit suit le siège du calife, comme l'eunuque suit le titre de l'empereur.
+	on_owner_death = {
+		save_scope_as = story
+		if = {
+			limit = { exists = var:seat }
+			var:seat = { trigger_event = { id = oumma_guard.9980 delayed = yes } }
+		}
+		else = { end_story = yes }
+	}
+
+	# Entretien : calife déposé, chef disparu, colère qui monte seule.
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { oumma_guard_upkeep_effect = yes }
+		}
+	}
+
+	# La nuit du palais passe avant tout le reste.
+	effect_group = {
+		days = { 25 45 }
+		trigger = {
+			var:phase < 5
+			story_owner = {
+				is_alive = yes
+				oumma_guard_host_trigger = yes
+				is_imprisoned = no
+			}
+			NOR = {
+				has_variable = quiet
+				has_variable = revolt
+				has_variable = just_deposed
+			}
+			var:chief ?= { is_alive = yes }
+			var:wrath >= 80
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				set_variable = { name = quiet value = yes months = 18 }
+				story_owner = { trigger_event = oumma_guard.0500 }
+			}
+		}
+	}
+
+	# Le complot du calife contre sa garde.
+	effect_group = {
+		days = { 60 110 }
+		trigger = {
+			has_variable = plot_open
+			var:phase < 5
+			story_owner = {
+				is_alive = yes
+				oumma_guard_host_trigger = yes
+				is_imprisoned = no
+			}
+			NOR = {
+				has_variable = revolt
+				has_variable = just_deposed
+			}
+			var:chief ?= { is_alive = yes }
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { story_owner = { trigger_event = { on_action = oumma_guard_plot_events } } }
+		}
+	}
+
+	# Un enfant du palais grandit.
+	effect_group = {
+		days = { 300 420 }
+		trigger = {
+			story_owner = {
+				is_alive = yes
+				oumma_guard_host_trigger = yes
+				is_imprisoned = no
+			}
+			NOR = {
+				has_variable = revolt
+				has_variable = just_deposed
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = { var:boy_step = 0 var:phase < 5 }
+				effect = {
+					set_variable = { name = boy_step value = 1 }
+					story_owner = { trigger_event = oumma_guard.1000 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:boy_step = 1
+					var:boy ?= { is_alive = yes }
+				}
+				effect = {
+					set_variable = { name = boy_step value = 2 }
+					story_owner = { trigger_event = oumma_guard.1001 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:boy_step = 2
+					var:boy ?= { is_alive = yes }
+					var:chief ?= { is_alive = yes }
+				}
+				effect = {
+					set_variable = { name = boy_step value = 3 }
+					story_owner = { trigger_event = oumma_guard.1002 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:boy_step = 3
+					var:boy ?= {
+						is_alive = yes
+						is_adult = yes
+					}
+				}
+				effect = {
+					set_variable = { name = boy_step value = 4 }
+					story_owner = { trigger_event = oumma_guard.1003 }
+				}
+			}
+		}
+	}
+
+	# Le fil du récit.
+	effect_group = {
+		days = { 130 240 }
+		trigger = {
+			story_owner = {
+				is_alive = yes
+				oumma_guard_host_trigger = yes
+				is_imprisoned = no
+			}
+			NOR = {
+				has_variable = revolt
+				has_variable = just_deposed
+			}
+			var:chief ?= { is_alive = yes }
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = { var:phase = 1 var:beats >= 4 }
+				effect = {
+					set_variable = { name = phase value = 2 }
+					set_variable = { name = beats value = 0 }
+					story_owner = { trigger_event = oumma_guard.0200 }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 2 var:beats >= 3 }
+				effect = {
+					set_variable = { name = phase value = 3 }
+					set_variable = { name = beats value = 0 }
+					oumma_guard_find_prince_effect = yes
+					if = {
+						limit = { exists = var:prince }
+						story_owner = { trigger_event = oumma_guard.0300 }
+					}
+					else = { story_owner = { trigger_event = oumma_guard.0301 } }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 3 var:beats >= 5 }
+				effect = {
+					set_variable = { name = phase value = 4 }
+					story_owner = { trigger_event = oumma_guard.0400 }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 4 }
+				effect = { story_owner = { trigger_event = oumma_guard.0400 } }
+			}
+			triggered_effect = {
+				trigger = { var:phase = 1 }
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_guard_wages_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 2 }
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_guard_commanders_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 3 }
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_guard_army_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = { var:phase = 5 }
+				effect = { story_owner = { trigger_event = { on_action = oumma_guard_cage_events } } }
+			}
+		}
+	}
+}

@@ -1,116 +1,592 @@
-﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_b.py : ne pas modifier à la main.
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
 
-# Une épreuve pour tous les candidats de la liste (scope = organisateur).
-# Note = compétence principale / 3 (+ compétence secondaire / 6) + dé 0 à 6 + bonus de l'organisateur.
-oumma_v06_exam_test_effect = {
-	every_in_list = {
-		variable = oumma_exam_cands
-		limit = { is_alive = yes }
-		save_temporary_scope_as = oumma_exam_c
-		set_variable = {
-			name = oumma_exam_t$N$
-			value = {
-				value = $SKILL$
-				divide = 3
-				add = { value = $SKILL2$ divide = 6 }
-				add = { integer_range = { min = 0 max = 6 } }
-				add = root.var:oumma_exam_bonus
-				add = $EXTRA$
-				round = yes
+# Répartition des présents au début de la réunion (scope = hôte), d'après local_examination_phase_assembly.
+oumma_exam_gather_effect = {
+	scope:activity = {
+		set_variable = { name = num_initial_entrants value = 0 }
+		set_variable = { name = num_final_failees value = 0 }
+		set_variable = { name = oumma_exam_graduates value = 0 }
+		every_attending_character = {
+			limit = {
+				oumma_exam_can_stand_trigger = yes
+				oumma_exam_can_examine_trigger = no
+				OR = {
+					has_activity_intent = oumma_exam_candidate_intent
+					AND = { is_ai = yes is_ruler = no }
+				}
+			}
+			oumma_exam_add_entrant_effect = yes
+		}
+		# Trop peu de monde : des élèves pauvres de la ville se présentent.
+		while = {
+			count = 4
+			limit = { oumma_exam_candidates_missing >= 1 }
+			scope:host = { oumma_exam_create_entrant_effect = yes }
+		}
+		every_attending_character = {
+			limit = {
+				NOT = { is_in_guest_subset = { name = entrants } }
+				oumma_exam_can_examine_trigger = yes
+			}
+			oumma_exam_add_examiner_effect = yes
+		}
+		while = {
+			count = 3
+			limit = {
+				NOT = {
+					any_guest_subset = { name = imperial_examiners is_ai = yes count >= 3 }
+				}
+			}
+			scope:host = { oumma_exam_create_examiner_effect = yes }
+		}
+		every_attending_character = {
+			limit = {
+				this != scope:host
+				NOR = {
+					is_in_guest_subset = { name = entrants }
+					is_in_guest_subset = { name = imperial_examiners }
+				}
+			}
+			save_temporary_scope_as = temp_character
+			scope:activity = { add_to_guest_subset = { name = guests target = scope:temp_character } }
+		}
+		# Tableau des scores : le joueur qui concourt y figure toujours, puis les dix plus aptes
+		every_guest_subset = {
+			name = entrants
+			limit = { is_ai = no }
+			save_temporary_scope_as = temp_character
+			scope:activity = { add_to_guest_subset = { name = oumma_scoreboard target = scope:temp_character } }
+		}
+		ordered_guest_subset = {
+			name = entrants
+			limit = { is_ai = yes }
+			order_by = oumma_exam_aptitude
+			max = 10
+			check_range_bounds = no
+			save_temporary_scope_as = temp_character
+			scope:activity = { add_to_guest_subset = { name = oumma_scoreboard target = scope:temp_character } }
+		}
+	}
+}
+
+# scope = candidat
+oumma_exam_add_entrant_effect = {
+	imperial_examination_clean_up_variables_effect = yes
+	oumma_exam_clean_character_effect = yes
+	save_temporary_scope_as = temp_character
+	scope:activity = {
+		add_to_guest_subset = { name = entrants target = scope:temp_character }
+		change_variable = { name = num_initial_entrants add = 1 }
+	}
+}
+
+oumma_exam_add_examiner_effect = {
+	save_temporary_scope_as = temp_character
+	scope:activity = { add_to_guest_subset = { name = imperial_examiners target = scope:temp_character } }
+}
+
+# L'activité peut être complète : un simple spectateur cède sa place à l'élève ou au maître qui manque.
+oumma_exam_free_seat_effect = {
+	scope:activity = {
+		random_attending_character = {
+			limit = {
+				is_ai = yes
+				this != scope:host
+				NOR = {
+					is_in_guest_subset = { name = entrants }
+					is_in_guest_subset = { name = imperial_examiners }
+					is_in_guest_subset = { name = failees }
+					is_close_family_of = scope:host
+				}
+				oumma_exam_can_examine_trigger = no
+			}
+			save_scope_as = freed_guest
+			remove_from_activity = scope:activity
+		}
+	}
+}
+
+# scope = hôte
+oumma_exam_create_entrant_effect = {
+	oumma_exam_free_seat_effect = yes
+	scope:activity.activity_location = { save_temporary_scope_as = exam_location }
+	if = {
+		limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		create_character = {
+			template = oumma_exam_poor_student_template
+			location = scope:exam_location
+			save_scope_as = new_entrant
+		}
+	}
+	else = {
+		create_character = {
+			template = oumma_exam_young_rider_template
+			location = scope:exam_location
+			save_scope_as = new_entrant
+		}
+	}
+	scope:new_entrant ?= {
+		add_to_activity = scope:activity
+		if = {
+			limit = { involved_activity ?= scope:activity }
+			oumma_exam_add_entrant_effect = yes
+		}
+		else = { silent_disappearance_effect = yes }
+	}
+}
+
+oumma_exam_create_examiner_effect = {
+	clear_saved_scope = freed_guest
+	oumma_exam_free_seat_effect = yes
+	# Un maître n'arrive que si une place s'est libérée, ou s'il n'y en a aucun.
+	if = {
+		limit = {
+			OR = {
+				exists = scope:freed_guest
+				scope:activity = {
+					NOT = { any_guest_subset = { name = imperial_examiners } }
+				}
 			}
 		}
-		change_variable = { name = oumma_exam_score add = var:oumma_exam_t$N$ }
-	}
-	ordered_in_list = {
-		variable = oumma_exam_cands
-		limit = { is_alive = yes }
-		order_by = var:oumma_exam_score
-		save_scope_as = oumma_exam_star
+		scope:activity.activity_location = { save_temporary_scope_as = exam_location }
+		if = {
+			limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			create_character = {
+				template = oumma_exam_master_of_law_template
+				location = scope:exam_location
+				save_scope_as = new_examiner
+			}
+		}
+		else = {
+			create_character = {
+				template = oumma_exam_master_of_arms_template
+				location = scope:exam_location
+				save_scope_as = new_examiner
+			}
+		}
+		scope:new_examiner ?= {
+			add_to_activity = scope:activity
+			if = {
+				limit = { involved_activity ?= scope:activity }
+				oumma_exam_add_examiner_effect = yes
+			}
+			else = { silent_disappearance_effect = yes }
+		}
 	}
 }
 
-# Mention d'un candidat (scope = candidat) : 0 échec, 1 passable, 2 bien, 3 excellent
-oumma_v06_exam_grade_effect = {
-	set_variable = { name = oumma_exam_grade value = 0 }
-	if = { limit = { var:oumma_exam_score >= 15 } set_variable = { name = oumma_exam_grade value = 1 } }
-	if = { limit = { var:oumma_exam_score >= 21 } set_variable = { name = oumma_exam_grade value = 2 } }
-	if = { limit = { var:oumma_exam_score >= 27 } set_variable = { name = oumma_exam_grade value = 3 } }
-	if = { limit = { has_variable = oumma_exam_cheat var:oumma_exam_grade < 2 } set_variable = { name = oumma_exam_grade value = 2 } }
+# scope = candidat : exclu, il quitte la liste (comme les failees du jeu de base). Un joueur reste présent.
+oumma_exam_expel_effect = {
+	custom_tooltip = oumma_exam_expelled_tt
+	hidden_effect = {
+		set_variable = { name = oumma_exam_result value = 3 }
+		save_temporary_scope_as = temp_character
+		scope:activity = {
+			remove_from_guest_subset = { name = entrants target = scope:temp_character }
+			if = {
+				limit = { scope:temp_character = { is_in_guest_subset = { name = oumma_scoreboard } } }
+				remove_from_guest_subset = { name = oumma_scoreboard target = scope:temp_character }
+			}
+			add_to_guest_subset = { name = failees target = scope:temp_character }
+		}
+	}
 }
 
-# Récompenses du majlis (scope = candidat ; scope:oumma_exam_host = organisateur)
-oumma_v06_ilm_reward_effect = {
-	oumma_v06_exam_grade_effect = yes
+# scope = hôte. Trace d'essai : échelle choisie, et droit au grand examen quand l'IA ne l'a pas pris.
+# scope = souverain IA qui tient le grand examen, une fois par an (E-137). Le jeu de base pousse de même son
+# empereur : ai_attempt_to_host_activity dans yearly_on_actions.txt et tgp_dynastic_cycle.txt.
+oumma_exam_ai_host_grand_effect = {
 	if = {
-		limit = { var:oumma_exam_grade >= 1 NOT = { oumma_v06_has_ijaza_trigger = yes } }
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.16.0|event=exam_grand_attempt|host=[THIS.Char.GetLogName]"
+	}
+	if = {
+		limit = { is_activity_type_on_cooldown = activity_oumma_majlis }
+		ai_attempt_to_host_activity = activity_oumma_furusiyya
+	}
+	else_if = {
+		limit = { is_activity_type_on_cooldown = activity_oumma_furusiyya }
+		ai_attempt_to_host_activity = activity_oumma_majlis
+	}
+	else = {
+		random_list = {
+			50 = { ai_attempt_to_host_activity = activity_oumma_majlis }
+			50 = { ai_attempt_to_host_activity = activity_oumma_furusiyya }
+		}
+	}
+}
+
+oumma_exam_log_scale_effect = {
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		if = {
+			limit = { scope:activity = { oumma_exam_is_grand_trigger = yes } }
+			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=grand|host=[THIS.Char.GetLogName]"
+		}
+		else_if = {
+			limit = { oumma_exam_ai_grand_host_trigger = yes }
+			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_could_grand|host=[THIS.Char.GetLogName]"
+		}
+		else = { error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_no_right" }
+	}
+}
+
+# Phase finale (scope = hôte) : les meilleurs seulement, comme palace_examination_scoreboard_setup_effect.
+oumma_exam_pick_finalists_effect = {
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.11.0|event=exam_grand_final|host=[THIS.Char.GetLogName]"
+	}
+	scope:activity = {
+		every_guest_subset = {
+			name = oumma_scoreboard
+			save_temporary_scope_as = temp_character
+			scope:activity = { remove_from_guest_subset = { name = oumma_scoreboard target = scope:temp_character } }
+		}
+		ordered_guest_subset = {
+			name = entrants
+			limit = {
+				is_alive = yes
+				NOT = { has_variable = been_caught_cheating_longterm }
+			}
+			order_by = oumma_exam_finalist_order
+			max = oumma_exam_finalists_max
+			check_range_bounds = no
+			set_variable = oumma_exam_finalist
+			save_temporary_scope_as = temp_character
+			scope:activity = { add_to_guest_subset = { name = oumma_scoreboard target = scope:temp_character } }
+		}
+	}
+}
+
+# Fin des épreuves, une seule fois (scope = hôte)
+oumma_exam_conclude_effect = {
+	# La liste garde encore les invités déjà repartis (note du jeu de base sur on_end) : d'où involved_activity
+	# Traces nommées : lues par les résultats et par le tableau
+	scope:activity = {
+		every_guest_subset = {
+			name = entrants
+			limit = {
+				is_alive = yes
+				involved_activity ?= scope:activity
+			}
+			set_variable = { name = oumma_exam_degree value = oumma_exam_degree_sought }
+			if = {
+				limit = { oumma_exam_passed_trigger = yes }
+				set_variable = { name = oumma_exam_result value = 1 }
+				if = {
+					limit = { var:imperial_examination_score >= oumma_exam_distinction_score }
+					set_variable = { name = oumma_exam_result value = 2 }
+				}
+				scope:activity = { change_variable = { name = oumma_exam_graduates add = 1 } }
+			}
+			else = {
+				set_variable = { name = oumma_exam_result value = 0 }
+				scope:activity = { change_variable = { name = num_final_failees add = 1 } }
+			}
+		}
+		every_guest_subset = {
+			name = failees
+			scope:activity = { change_variable = { name = num_final_failees add = 1 } }
+		}
+		ordered_guest_subset = {
+			name = entrants
+			limit = {
+				is_alive = yes
+				has_variable = oumma_exam_result
+				var:oumma_exam_result >= 1
+			}
+			order_by = oumma_exam_score_value
+			position = 0
+			check_range_bounds = no
+			save_scope_as = first_place_entrant
+		}
+		ordered_guest_subset = {
+			name = imperial_examiners
+			limit = {
+				is_alive = yes
+				involved_activity ?= scope:activity
+			}
+			order_by = oumma_exam_master_order
+			position = 0
+			check_range_bounds = no
+			save_scope_as = signing_master
+		}
+		if = {
+			limit = { exists = scope:first_place_entrant }
+			set_variable = { name = first_place_entrant value = scope:first_place_entrant }
+		}
+	}
+	set_variable = { name = oumma_exam_region_points value = scope:activity.var:oumma_exam_graduates }
+	if = {
+		limit = { var:oumma_exam_region_points > 8 }
+		set_variable = { name = oumma_exam_region_points value = 8 }
+	}
+	if = {
+		limit = { scope:activity = { oumma_exam_is_grand_trigger = yes } }
+		change_variable = { name = oumma_exam_region_points multiply = 2 }
+	}
+	hidden_effect = {
+		if = {
+			limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			oumma_front_bonus_effect = { D = kno VALUE = oumma_exam_region_points_value }
+		}
+		else = { oumma_front_bonus_effect = { D = mil VALUE = oumma_exam_region_points_value } }
+	}
+	remove_variable = oumma_exam_region_points
+	oumma_exam_host_rewards_effect = yes
+	scope:activity = {
+		every_guest_subset = {
+			name = entrants
+			limit = {
+				is_alive = yes
+				involved_activity ?= scope:activity
+			}
+			oumma_exam_candidate_rewards_effect = yes
+		}
+		every_guest_subset = {
+			name = failees
+			limit = {
+				is_alive = yes
+				involved_activity ?= scope:activity
+			}
+			oumma_exam_candidate_rewards_effect = yes
+		}
+		every_guest_subset = {
+			name = imperial_examiners
+			limit = {
+				is_alive = yes
+				involved_activity ?= scope:activity
+			}
+			oumma_exam_examiner_rewards_effect = yes
+		}
+		every_guest_subset = {
+			name = guests
+			limit = {
+				is_alive = yes
+				involved_activity ?= scope:activity
+			}
+			oumma_exam_audience_rewards_effect = yes
+		}
+		# Les résultats, à l'intérieur de la fenêtre de l'activité
+		every_attending_character = {
+			limit = {
+				is_alive = yes
+				involved_activity ?= scope:activity
+			}
+			trigger_event = oumma_exam.0300
+		}
+	}
+}
+
+oumma_exam_host_rewards_effect = {
+	scope:activity = {
+		add_activity_log_entry = {
+			key = oumma_exam_host_rewards_log
+			score = 100
+			tags = { completed }
+			show_in_conclusion = yes
+			character = scope:host
+			location = scope:host.location
+			scope:host = {
+				add_prestige = oumma_exam_host_prestige
+				if = {
+					limit = { has_legitimacy = yes }
+					add_legitimacy = oumma_exam_host_legitimacy
+				}
+			}
+		}
+	}
+}
+
+oumma_exam_examiner_rewards_effect = {
+	if = {
+		limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		add_piety = minor_piety_gain
+	}
+	else = { add_prestige = minor_prestige_gain }
+	add_opinion = { modifier = respect_opinion target = scope:host opinion = 10 }
+}
+
+oumma_exam_audience_rewards_effect = {
+	if = {
+		limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		add_piety = 25
+		add_learning_lifestyle_xp = 100
+		add_opinion = { target = scope:host modifier = oumma_v08_attended_majlis_opinion }
+		oumma_l05_majlis_guest_effect = yes # L05 : auditeur venu d'un autre front
+	}
+	else = {
+		add_prestige = 25
+		add_martial_lifestyle_xp = 100
+		add_opinion = { target = scope:host modifier = oumma_v08_attended_furusiyya_opinion }
+	}
+}
+
+# scope = candidat ou exclu. Un joueur garde la trace dans la conclusion, comme les examens du jeu de base.
+oumma_exam_candidate_rewards_effect = {
+	save_scope_as = entrant
+	if = {
+		limit = { is_ai = no }
+		scope:activity = {
+			add_activity_log_entry = {
+				key = oumma_exam_entrant_rewards_log
+				score = 80
+				tags = { completed }
+				show_in_conclusion = yes
+				character = scope:entrant
+				location = scope:entrant.location
+				scope:entrant = { oumma_exam_candidate_result_effect = yes }
+			}
+		}
+	}
+	else = { oumma_exam_candidate_result_effect = yes }
+	add_character_flag = { flag = oumma_exam_recent years = 3 }
+}
+
+oumma_exam_candidate_result_effect = {
+	if = {
+		limit = { var:oumma_exam_result >= 3 }
+		add_prestige = medium_prestige_loss
+		hidden_effect = { create_character_memory = { type = oumma_exam_failed_memory } }
+	}
+	else_if = {
+		limit = { var:oumma_exam_result >= 1 }
+		if = {
+			limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+			oumma_exam_grant_ilm_effect = yes
+		}
+		else = { oumma_exam_grant_furu_effect = yes }
+		# La chaîne des maîtres : qui a signé le diplôme
+		if = {
+			limit = { exists = scope:signing_master }
+			set_variable = { name = oumma_exam_master value = scope:signing_master }
+			add_opinion = { target = scope:signing_master modifier = grateful_opinion opinion = 25 }
+			reverse_add_opinion = { target = scope:signing_master modifier = pleased_opinion opinion = 15 }
+		}
+		if = {
+			limit = { has_character_flag = oumma_exam_cheated }
+			oumma_v06_false_ijaza_effect = yes
+		}
+		oumma_ijaza_merit_effect = yes
+		if = {
+			limit = { government_allows = merit }
+			change_merit = oumma_exam_merit_reward
+		}
+		if = {
+			limit = { has_character_flag = oumma_exam_wager }
+			add_prestige = major_prestige_gain
+		}
+		hidden_effect = {
+			create_character_memory = { type = oumma_exam_passed_memory }
+			every_close_family_member = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = event_msg_merit_effect_good
+					title = oumma_exam_family_passed_title
+					right_icon = scope:entrant
+					desc = oumma_exam_family_passed_desc
+				}
+			}
+		}
+	}
+	else = {
+		add_stress = minor_stress_gain
+		if = {
+			limit = { has_character_flag = oumma_exam_wager }
+			add_prestige = major_prestige_loss
+		}
+		hidden_effect = {
+			create_character_memory = { type = oumma_exam_failed_memory }
+			every_close_family_member = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = event_msg_merit_effect_bad
+					title = oumma_exam_family_failed_title
+					right_icon = scope:entrant
+					desc = oumma_exam_family_failed_desc
+				}
+			}
+		}
+	}
+	if = {
+		limit = { scope:activity = { has_activity_type = activity_oumma_majlis } }
+		add_learning_lifestyle_xp = 250
+	}
+	else = { add_martial_lifestyle_xp = 250 }
+}
+
+oumma_exam_grant_ilm_effect = {
+	if = {
+		limit = { var:oumma_exam_degree = 1 }
 		add_trait = oumma_talib
 	}
 	else_if = {
-		limit = { var:oumma_exam_grade >= 2 has_trait = oumma_talib }
-		remove_trait = oumma_talib
+		limit = { var:oumma_exam_degree = 2 }
+		if = { limit = { has_trait = oumma_talib } remove_trait = oumma_talib }
 		add_trait = oumma_faqih
 	}
 	else_if = {
-		limit = { var:oumma_exam_grade >= 3 has_trait = oumma_faqih }
-		remove_trait = oumma_faqih
+		limit = { var:oumma_exam_degree = 3 }
+		if = { limit = { has_trait = oumma_talib } remove_trait = oumma_talib }
+		if = { limit = { has_trait = oumma_faqih } remove_trait = oumma_faqih }
 		add_trait = oumma_mujtahid
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.11.0|event=exam_third_degree|who=[THIS.Char.GetLogName]"
+		}
 	}
 	if = {
-		limit = { var:oumma_exam_t1 >= 10 NOT = { has_trait = oumma_hafiz } }
+		limit = {
+			has_variable = oumma_exam_recitation_perfect
+			NOT = { has_trait = oumma_hafiz }
+		}
 		add_trait = oumma_hafiz
 	}
 	if = {
-		limit = { has_variable = oumma_exam_cheat }
-		oumma_v06_false_ijaza_effect = yes
+		limit = { var:oumma_exam_result = 2 }
+		add_piety = medium_piety_gain
 	}
-	if = {
-		limit = { var:oumma_exam_grade >= 2 }
-		hidden_effect = {
-			scope:oumma_exam_host = { oumma_front_bonus_effect = { IND = authority VALUE = oumma_v06_exam_front_points } }
-		}
-	}
-	oumma_v06_exam_host_reward_effect = yes
 }
 
-# Récompenses de la furusiyya (scope = candidat)
-oumma_v06_furu_reward_effect = {
-	oumma_v06_exam_grade_effect = yes
+oumma_exam_grant_furu_effect = {
 	if = {
-		limit = { var:oumma_exam_grade >= 1 NOR = { has_trait = oumma_faris has_trait = oumma_muallim } }
+		limit = { var:oumma_exam_degree = 1 }
 		add_trait = oumma_faris
 	}
 	else_if = {
-		limit = { var:oumma_exam_grade >= 3 has_trait = oumma_faris }
-		remove_trait = oumma_faris
+		limit = { var:oumma_exam_degree = 2 }
+		if = { limit = { has_trait = oumma_faris } remove_trait = oumma_faris }
 		add_trait = oumma_muallim
 	}
-	if = {
-		limit = { var:oumma_exam_grade >= 2 }
-		oumma_v06_commander_trait_effect = yes
-		hidden_effect = {
-			scope:oumma_exam_host = { oumma_front_bonus_effect = { IND = pressure VALUE = oumma_v06_exam_front_points_negative } }
+	else_if = {
+		limit = { var:oumma_exam_degree = 3 }
+		if = { limit = { has_trait = oumma_faris } remove_trait = oumma_faris }
+		if = { limit = { has_trait = oumma_muallim } remove_trait = oumma_muallim }
+		add_trait = oumma_ustadh
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.11.0|event=exam_third_degree|who=[THIS.Char.GetLogName]"
 		}
 	}
 	if = {
-		limit = { has_variable = oumma_exam_cheat }
-		oumma_v06_false_ijaza_effect = yes
+		limit = { var:oumma_exam_result = 2 }
+		add_prestige = medium_prestige_gain
+		oumma_exam_commander_trait_effect = yes
 	}
-	oumma_v06_exam_host_reward_effect = yes
 }
 
-# Trait de commandant de la meilleure épreuve ; s'il l'a déjà, +1 martial
-oumma_v06_commander_trait_effect = {
+# Avec mention, la meilleure épreuve donne son trait de commandant ; s'il l'a déjà, +1 martial
+oumma_exam_commander_trait_effect = {
 	if = {
-		limit = { var:oumma_exam_t1 >= var:oumma_exam_t2 var:oumma_exam_t1 >= var:oumma_exam_t3 }
-		oumma_v06_give_commander_effect = { TRAIT = open_terrain_expert }
-	}
-	else_if = {
-		limit = { var:oumma_exam_t2 >= var:oumma_exam_t3 }
+		limit = { var:oumma_exam_best_test ?= flag:archery }
 		oumma_v06_give_commander_effect = { TRAIT = aggressive_attacker }
 	}
-	else = {
+	else_if = {
+		limit = { var:oumma_exam_best_test ?= flag:command }
 		oumma_v06_give_commander_effect = { TRAIT = organizer }
 	}
+	else = { oumma_v06_give_commander_effect = { TRAIT = open_terrain_expert } }
 }
 
 oumma_v06_give_commander_effect = {
@@ -118,45 +594,44 @@ oumma_v06_give_commander_effect = {
 		limit = { has_trait = $TRAIT$ }
 		add_martial_skill = 1
 	}
-	else = {
-		add_trait = $TRAIT$
-	}
+	else = { add_trait = $TRAIT$ }
 }
 
-# L'organisateur gagne du prestige pour chaque diplômé
-oumma_v06_exam_host_reward_effect = {
-	if = {
-		limit = { var:oumma_exam_grade >= 1 }
-		scope:oumma_exam_host = { add_prestige = oumma_v06_exam_host_prestige }
-	}
-}
-
-# Fausse ijâza : un vrai secret du jeu (oumma_secret_false_ijaza). Le diplômé en est le propriétaire,
-# l'organisateur qui a soudoyé les examinateurs en est la cible et le connaît dès le départ. Les maîtres
-# espions peuvent le découvrir, s'en servir comme moyen de pression ou le révéler.
+# Fausse ijâza : un vrai secret du jeu, connu de l'hôte s'il a lui-même couvert la fraude.
 oumma_v06_false_ijaza_effect = {
-	add_secret = { type = oumma_secret_false_ijaza target = scope:oumma_exam_host }
-	random_secret = {
-		limit = { secret_type = oumma_secret_false_ijaza }
-		reveal_to = scope:oumma_exam_host
-	}
-	remove_variable = oumma_exam_cheat
+	add_secret = { type = oumma_secret_false_ijaza target = scope:host }
 }
 
-# Nettoyage après les résultats (scope = organisateur)
-oumma_v06_exam_cleanup_effect = {
-	every_in_list = {
-		variable = oumma_exam_cands
-		add_character_flag = { flag = oumma_exam_recent years = 3 }
-		remove_variable = oumma_exam_score
-		remove_variable = oumma_exam_t1
-		remove_variable = oumma_exam_t2
-		remove_variable = oumma_exam_t3
-		remove_variable = oumma_exam_grade
-		if = { limit = { has_variable = oumma_exam_cheat } remove_variable = oumma_exam_cheat }
-	}
-	clear_variable_list = oumma_exam_cands
-	remove_variable = oumma_exam_bonus
-	if = { limit = { has_variable = oumma_exam_grand } remove_variable = oumma_exam_grand }
+oumma_exam_clean_character_effect = {
+	remove_variable ?= oumma_exam_degree
+	remove_variable ?= oumma_exam_result
+	remove_variable ?= oumma_exam_finalist
+	remove_variable ?= oumma_exam_recitation_perfect
+	remove_variable ?= oumma_exam_best_test
+	remove_variable ?= oumma_exam_best_points
+	remove_variable ?= oumma_exam_final_done
+	remove_character_flag ?= oumma_exam_wager
+	remove_character_flag ?= oumma_exam_cheated
+	remove_character_flag ?= oumma_exam_met
+	remove_character_flag ?= oumma_exam_for_sale
+	remove_variable ?= oumma_exam_had_recitation
+	remove_variable ?= oumma_exam_had_law
+	remove_variable ?= oumma_exam_had_munazara
+	remove_variable ?= oumma_exam_had_riding
+	remove_variable ?= oumma_exam_had_archery
+	remove_variable ?= oumma_exam_had_command
 }
 
+# Nettoyage après les résultats : l'évènement 0301 le fait pour chacun, ceci pour une activité annulée (scope = activité)
+oumma_exam_clean_activity_effect = {
+	every_attending_character = {
+		limit = {
+			OR = {
+				is_in_guest_subset = { name = entrants }
+				is_in_guest_subset = { name = failees }
+			}
+		}
+		imperial_examination_clean_up_variables_effect = yes
+		oumma_exam_clean_character_effect = yes
+	}
+}

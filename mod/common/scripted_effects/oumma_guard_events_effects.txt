@@ -1,0 +1,68 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_guard_story.py : ne pas modifier à la main.
+
+# scope = calife. Le rival tue le chef et prend sa place ; un souverain délègue un officier.
+oumma_guard_swap_chief_effect = {
+	scope:chief = {
+		death = {
+			death_reason = death_decapitated
+			killer = scope:rival
+		}
+	}
+	scope:story = {
+		if = {
+			limit = {
+				scope:rival = {
+					is_ruler = no
+					employer ?= scope:story.story_owner
+				}
+			}
+			set_variable = { name = chief value = scope:rival }
+			oumma_guard_new_commander_effect = { ROLE = rival }
+		}
+		else = { oumma_guard_new_commander_effect = { ROLE = chief } }
+		oumma_guard_figures_effect = yes
+	}
+}
+
+# scope = calife. Samarra est abandonnée pour Bagdad.
+oumma_guard_move_capital_effect = {
+	set_realm_capital = title:c_baghdad
+	title:c_baghdad = {
+		add_county_modifier = {
+			modifier = oumma_guard_city_modifier
+			years = 20
+		}
+	}
+}
+
+# scope = calife. Une fois par récit, la garde sonde un grand vassal : un joueur s'il y en a un.
+oumma_guard_ask_vassal_effect = {
+	if = {
+		limit = { scope:story ?= { NOT = { has_variable = vassal_asked } } }
+		if = {
+			limit = {
+				any_vassal = {
+					is_ai = no
+					is_capable_adult = yes
+				}
+			}
+			random_vassal = {
+				limit = {
+					is_ai = no
+					is_capable_adult = yes
+				}
+				trigger_event = { id = oumma_guard.0600 days = { 10 40 } }
+			}
+		}
+		else = {
+			random_powerful_vassal = {
+				limit = {
+					is_capable_adult = yes
+					oumma_is_muslim_trigger = yes
+				}
+				trigger_event = { id = oumma_guard.0600 days = { 10 40 } }
+			}
+		}
+		scope:story = { set_variable = { name = vassal_asked value = yes } }
+	}
+}

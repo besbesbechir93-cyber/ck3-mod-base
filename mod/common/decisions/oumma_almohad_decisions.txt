@@ -1,0 +1,133 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_almohad_story.py : ne pas modifier à la main.
+
+oumma_almohad_council_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 93
+	ai_check_interval = 24
+	cooldown = { years = 3 }
+	is_shown = {
+		oumma_almohad_story_trigger = yes
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { prestige = 150 }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_almohad }
+			save_scope_as = story
+		}
+		trigger_event = oumma_almohad.0020
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 50
+	}
+}
+oumma_almohad_tinmal_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" }
+	decision_group_type = oumma
+	sort_order = 92
+	ai_check_interval = 24
+	cooldown = { years = 4 }
+	is_shown = {
+		oumma_almohad_story_trigger = yes
+		any_owned_story = {
+			story_type = oumma_story_almohad
+			var:phase >= 2
+		}
+	}
+	is_valid = {
+		short_term_gold >= medium_gold_value
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { piety = 100 }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_almohad }
+			save_scope_as = story
+		}
+		trigger_event = oumma_almohad.0030
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 50
+	}
+}
+oumma_almohad_strait_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_siege_warfare.dds" }
+	decision_group_type = oumma
+	sort_order = 95
+	ai_check_interval = 24
+	cooldown = { years = 20 }
+	is_shown = {
+		oumma_almohad_story_trigger = yes
+		NOT = { has_title = title:k_andalusia }
+		any_owned_story = {
+			story_type = oumma_story_almohad
+			var:phase >= 2
+		}
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_almohad_town_tt
+			oumma_almohad_town_trigger = yes
+		}
+		short_term_gold >= major_gold_value
+		is_at_war = no
+		is_independent_ruler = yes
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_almohad }
+			save_scope_as = story
+		}
+		trigger_event = oumma_almohad.0040
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 70
+	}
+}
+oumma_almohad_renounce_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
+	decision_group_type = oumma
+	sort_order = 60
+	ai_check_interval = 24
+	cooldown = { years = 5 }
+	is_shown = {
+		oumma_almohad_story_trigger = yes
+		faith = faith:masmudi
+		any_owned_story = {
+			story_type = oumma_story_almohad
+			var:phase = 3
+		}
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_almohad_town_tt
+			oumma_almohad_town_trigger = yes
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { prestige = 1000 }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_almohad }
+			save_scope_as = story
+		}
+		trigger_event = oumma_almohad.0050
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 0
+	}
+}

@@ -1,0 +1,101 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_fall_story.py : ne pas modifier à la main.
+
+on_game_start_after_lobby = { on_actions = { oumma_fall_game_start } }
+yearly_global_pulse = { on_actions = { oumma_fall_yearly } }
+
+# 867 : les Tahirides de Nichapour, dont la guerre contre Yaqub est commencée.
+oumma_fall_game_start = {
+	effect = {
+		if = {
+			limit = {
+				current_date < 870.1.1
+				title:c_nishapur.holder ?= character:163100
+				character:163100 = { is_independent_ruler = yes }
+			}
+			character:163100 = { oumma_fall_start_effect = yes }
+		}
+	}
+}
+
+# Un tirage par an. Une maison menée par un joueur est regardée d'abord ; celles de l'IA, tous les 25 ans au plus.
+oumma_fall_yearly = {
+	effect = {
+		random_player = {
+			limit = {
+				NOT = { has_character_flag = oumma_fall_lived }
+				oumma_fall_host_trigger = yes
+			}
+			random = {
+				chance = 12
+				modifier = {
+					add = 15
+					has_legitimacy = yes
+					legitimacy_level <= 2
+				}
+				add_character_flag = oumma_fall_lived
+				oumma_fall_start_effect = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_variable = oumma_fall_recent } }
+			random = {
+				chance = 25
+				random_independent_ruler = {
+					limit = {
+						is_ai = yes
+						highest_held_title_tier >= tier_duchy
+						has_legitimacy = yes
+						legitimacy_level <= 2
+						oumma_fall_host_trigger = yes
+					}
+					oumma_fall_start_effect = yes
+				}
+			}
+		}
+	}
+}
+
+oumma_fall_garden_events = {
+	random_events = {
+		100 = oumma_fall.0100
+		100 = oumma_fall.0101
+		100 = oumma_fall.0102
+		100 = oumma_fall.0103
+		100 = oumma_fall.0104
+		100 = oumma_fall.0105
+		100 = oumma_fall.0106
+	}
+}
+
+oumma_fall_silence_events = {
+	random_events = {
+		100 = oumma_fall.0210
+		100 = oumma_fall.0211
+		100 = oumma_fall.0212
+		100 = oumma_fall.0213
+		100 = oumma_fall.0214
+		100 = oumma_fall.0215
+		100 = oumma_fall.0216
+	}
+}
+
+oumma_fall_war_events = {
+	random_events = {
+		100 = oumma_fall.0320
+		100 = oumma_fall.0321
+		100 = oumma_fall.0322
+		100 = oumma_fall.0323
+		300 = oumma_fall.0330
+		300 = oumma_fall.0331
+	}
+}
+
+oumma_fall_exile_events = {
+	random_events = {
+		100 = oumma_fall.0510
+		100 = oumma_fall.0511
+		100 = oumma_fall.0512
+		100 = oumma_fall.0513
+		100 = oumma_fall.0514
+	}
+}

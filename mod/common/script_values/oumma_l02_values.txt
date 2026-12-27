@@ -1,7 +1,7 @@
 ﻿# L02 — Fondation et maintien politique de Dar al-Islam.
 # Paramètres de prototype, à régler après les campagnes d'essai.
 oumma_l02_supporters_needed = 3
-oumma_l02_coverage_needed = 0.5
+oumma_l02_coverage_needed = 0.4 # 0.10 : deux régions sur cinq : les régions sont plus grandes que les anciens fronts
 oumma_l02_found_prestige_cost = 2000
 oumma_l02_found_piety_cost = 500
 oumma_l02_found_prestige_reward = 1000
@@ -17,10 +17,7 @@ oumma_l02_leave_prestige = 200
 oumma_l02_eligible_front_count = {
 	value = 0
 	every_situation_sub_region = {
-		limit = {
-			has_variable = oumma_awake
-			oumma_front_muslim_share >= 0.5
-		}
+		limit = { oumma_l02_eligible_front_trigger = yes }
 		add = 1
 	}
 }
@@ -31,17 +28,16 @@ oumma_l02_eligible_front_count = {
 oumma_l02_covered_front_count = {
 	value = 0
 	every_situation_sub_region = {
-		limit = {
-			has_variable = oumma_awake
-			oumma_front_muslim_share >= 0.5
-			any_situation_sub_region_county = {
-				percent >= 0.33
-				exists = holder
-				holder.top_liege = { oumma_l02_coalition_trigger = yes }
-			}
-		}
+		limit = { oumma_l02_covered_front_trigger = yes }
 		add = 1
 	}
+}
+
+# Fronts à couvrir pour fonder : la part requise, arrondie au-dessus.
+oumma_l02_coverage_fronts_needed = {
+	value = oumma_l02_eligible_front_count
+	multiply = oumma_l02_coverage_needed
+	ceiling = yes
 }
 
 oumma_l02_coverage_ratio = {

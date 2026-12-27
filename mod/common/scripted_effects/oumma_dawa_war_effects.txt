@@ -1,0 +1,42 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+# scope = souverain de Kairouan, scope:story = son récit. Abu al-Abbas, frère aîné du prêcheur.
+oumma_dawa_create_brother_effect = {
+	if = {
+		limit = { NOT = { scope:story.var:brother ?= { is_alive = yes } } }
+		create_character = {
+			name = Muhammad
+			age = { 42 50 }
+			gender_female_chance = 0
+			faith = faith:shia
+			rite = rite:ismaili
+			culture = culture:yemeni
+			dynasty = none
+			employer = root
+			trait = education_learning_4
+			trait = gregarious
+			trait = arrogant
+			trait = impatient
+			random_traits = no
+			save_scope_as = brother
+		}
+		scope:story = { set_variable = { name = brother value = scope:brother } }
+		set_global_variable = { name = oumma_dawa_brother value = scope:brother }
+	}
+}
+
+# scope = souverain de Kairouan en guerre. Il abandonne son royaume dans la nuit : le Mahdi a gagné.
+oumma_dawa_flight_effect = {
+	custom_tooltip = oumma_dawa_flight_tt
+	hidden_effect = {
+		scope:story = { set_variable = { name = fled value = yes } }
+		add_character_flag = { flag = oumma_dawa_fled days = 30 }
+		random_character_war = {
+			limit = {
+				using_cb = oumma_rival_mahdi_war
+				primary_defender = root
+			}
+			end_war = attacker
+		}
+	}
+}

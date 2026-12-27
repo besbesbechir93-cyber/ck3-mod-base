@@ -103,6 +103,40 @@ def kaaba(d):
     d.rectangle([u(32), u(62), u(42), u(80)], fill=GOLD_DARK)
 
 
+def gate(d):
+    # porte en arc brisé, ouverte
+    d.rectangle([u(14), u(20), u(86), u(90)], fill=PAPER_DARK, outline=WOOD_DARK, width=S)
+    d.rectangle([u(20), u(26), u(80), u(90)], fill=PAPER, outline=GOLD_DARK, width=S)
+    d.polygon([(u(30), u(90)), (u(30), u(54)), (u(38), u(42)), (u(50), u(33)), (u(62), u(42)), (u(70), u(54)), (u(70), u(90))], fill=INK, outline=GOLD_DARK)
+    d.polygon([(u(30), u(54)), (u(40), u(60)), (u(40), u(90)), (u(30), u(90))], fill=GREEN, outline=GREEN_DARK)
+    d.polygon([(u(70), u(54)), (u(60), u(60)), (u(60), u(90)), (u(70), u(90))], fill=GREEN, outline=GREEN_DARK)
+    for x in range(14, 86, 12):
+        d.polygon([(u(x), u(20)), (u(x + 6), u(10)), (u(x + 12), u(20))], fill=PAPER_DARK, outline=WOOD_DARK)
+
+
+def lamp(d):
+    # lampe à huile allumée
+    d.polygon([(u(50), u(8)), (u(60), u(28)), (u(50), u(42)), (u(40), u(28))], fill=(240, 140, 40, 255), outline=(170, 70, 20, 255))
+    d.polygon([(u(50), u(20)), (u(55), u(31)), (u(50), u(39)), (u(45), u(31))], fill=(255, 232, 150, 255))
+    d.polygon([(u(36), u(44)), (u(64), u(44)), (u(80), u(60)), (u(68), u(78)), (u(32), u(78)), (u(20), u(60))], fill=GOLD, outline=GOLD_DARK)
+    d.arc([u(68), u(46), u(94), u(74)], 250, 110, fill=GOLD_DARK, width=u(4))
+    d.polygon([(u(38), u(78)), (u(62), u(78)), (u(70), u(90)), (u(30), u(90))], fill=GOLD_DARK)
+    d.line([(u(28), u(60)), (u(72), u(60))], fill=GREEN, width=u(4))
+
+
+def laurel(d):
+    # médaille à étoile sur ruban vert
+    d.polygon([(u(32), u(54)), (u(50), u(62)), (u(40), u(94)), (u(32), u(84)), (u(20), u(88))], fill=GREEN, outline=GREEN_DARK)
+    d.polygon([(u(68), u(54)), (u(50), u(62)), (u(60), u(94)), (u(68), u(84)), (u(80), u(88))], fill=GREEN, outline=GREEN_DARK)
+    d.ellipse([u(20), u(6), u(80), u(66)], fill=GOLD, outline=GOLD_DARK, width=u(3))
+    pts = []
+    for i in range(16):
+        r = 23 if i % 2 == 0 else 15
+        a = math.radians(i * 22.5)
+        pts.append((u(50 + r * math.sin(a)), u(36 - r * math.cos(a))))
+    d.polygon(pts, fill=PAPER, outline=GOLD_DARK)
+
+
 def disc(im):
     """Fond rond vert sombre à liseré d'or, comme une médaille."""
     base = Image.new("RGBA", (B, B), (0, 0, 0, 0))
@@ -148,6 +182,11 @@ ACTIVITIES = [
 ]
 
 
+# Examens refaits (0.11.0) : réunion, préparation et finale en plus des épreuves
+EXAMS = ("oumma_majlis", "oumma_furusiyya")
+EXAM_PHASES = (("assembly", gate), ("preparation", lamp), ("final", laurel))
+
+
 def main():
     sheet = Image.new("RGBA", (5 * 128, 128), (40, 40, 40, 255))
     for i, (key, fn, phase, cat) in enumerate(ACTIVITIES):
@@ -157,7 +196,11 @@ def main():
         save(medal, "activities/activity_%s_header.dds" % key, 128)
         save(g, "activity_phases/%s.dds" % phase, 100)
         save(g, "activity_option_categories/%s.dds" % cat, 64)
+        if key in EXAMS:
+            for name, extra in EXAM_PHASES:
+                save(glyph(extra), "activity_phases/%s_phase_%s.dds" % (key, name), 100)
         sheet.alpha_composite(medal.resize((128, 128), Image.LANCZOS), (i * 128, 0))
+    save(glyph(scales), "activity_option_categories/oumma_exam_severity.dds", 64)
     sheet.save("/tmp/oumma_activity_icons.png")
 
 

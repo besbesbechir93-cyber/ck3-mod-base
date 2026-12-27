@@ -1,5 +1,4 @@
-﻿# L03-2 — Actions concrètes qui remplacent les six décisions de phase sous la règle
-# « Accords négociés ». Aucun bonus d'indicateur : chaque action produit un fait
+﻿# L03-2 — Actions concrètes des phases, ouvertes à toute l'Oumma. Aucun bonus d'indicateur : chaque action produit un fait
 # observable (allié entré en guerre, trêve signée, communauté accrue) ou rien, sans coût.
 # Califat et Renouveau passent par les voies réelles : reconnaissance L01 et madrasa bâtie.
 
@@ -10,12 +9,11 @@ oumma_l03_call_jihad_decision = {
 	ai_check_interval = 36
 	cooldown = { years = 5 }
 	is_shown = {
-		oumma_l01_enabled_trigger = yes
 		oumma_muslim_ruler_trigger = yes
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_sultans }
 	}
 	is_valid = {
-		piety >= oumma_l04_jihad_piety_cost # L04-2 : selon le domaine militaire du front
+		piety >= oumma_l04_jihad_piety_cost # L04-2 : selon le domaine militaire de la région
 		custom_tooltip = {
 			text = oumma_l03_call_jihad_war_tt
 			any_character_war = { oumma_l03_holy_front_war_trigger = { ACTOR = root } }
@@ -44,11 +42,10 @@ oumma_l03_call_jihad_decision = {
 					primary_attacker = { save_scope_as = oumma_l03_enemy }
 				}
 			}
-			oumma_l03_rally_effect = { SAME_FRONT = yes }
+			oumma_l03_rally_effect = yes
 			if = {
 				limit = { var:oumma_l03_rallied > 0 }
 				add_piety = { value = oumma_l04_jihad_piety_cost multiply = -1 }
-				oumma_change_rayonnement_effect = { VALUE = 3 }
 				send_interface_toast = {
 					type = event_toast_effect_good
 					title = oumma_l03_call_jihad_decision_success
@@ -80,7 +77,6 @@ oumma_l03_call_for_help_decision = {
 	ai_check_interval = 36
 	cooldown = { years = 5 }
 	is_shown = {
-		oumma_l01_enabled_trigger = yes
 		oumma_muslim_ruler_trigger = yes
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_crisis }
 	}
@@ -114,11 +110,10 @@ oumma_l03_call_for_help_decision = {
 					primary_attacker = { save_scope_as = oumma_l03_enemy }
 				}
 			}
-			oumma_l03_rally_effect = { SAME_FRONT = no }
+			oumma_l03_rally_effect = yes
 			if = {
 				limit = { var:oumma_l03_rallied > 0 }
 				add_prestige = -100
-				oumma_change_rayonnement_effect = { VALUE = 3 }
 				send_interface_toast = {
 					type = event_toast_effect_good
 					title = oumma_l03_call_for_help_decision_success
@@ -149,12 +144,11 @@ oumma_l03_union_truce_decision = {
 	ai_check_interval = 36
 	cooldown = { years = 5 }
 	is_shown = {
-		oumma_l01_enabled_trigger = yes
 		oumma_muslim_ruler_trigger = yes
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_fragmentation }
 	}
 	is_valid = {
-		prestige >= oumma_l04_union_prestige_cost # L04-2 : selon la cohésion sociale du front
+		prestige >= oumma_l04_union_prestige_cost # L04-2 : selon la cohésion sociale de la région
 		custom_tooltip = {
 			text = oumma_l03_union_independent_tt
 			is_independent_ruler = yes
@@ -171,7 +165,6 @@ oumma_l03_union_truce_decision = {
 			if = {
 				limit = { var:oumma_l03_united > 0 }
 				add_prestige = { value = oumma_l04_union_prestige_cost multiply = -1 }
-				oumma_change_rayonnement_effect = { VALUE = 3 }
 				oumma_l03_mv_service_effect = { MV = legitimists }
 				oumma_l03_front_catalyst_effect = { CHAR = root CATALYST = oumma_catalyst_l03_pact_sealed }
 				send_interface_toast = {
@@ -205,12 +198,11 @@ oumma_l03_hold_fair_decision = {
 	ai_check_interval = 36
 	cooldown = { years = 5 }
 	is_shown = {
-		oumma_l01_enabled_trigger = yes
 		oumma_muslim_ruler_trigger = yes
 		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence }
 	}
 	is_valid = {
-		gold >= oumma_l04_fair_gold_cost # L04-2 : selon le domaine économique du front
+		gold >= oumma_l04_fair_gold_cost # L04-2 : selon le domaine économique de la région
 		custom_tooltip = {
 			text = oumma_l03_fair_community_tt
 			capital_county ?= { has_variable = oumma_dhimmi_share }
@@ -232,24 +224,12 @@ oumma_l03_hold_fair_decision = {
 				save_scope_as = oumma_l03_county
 			}
 			situation:oumma_situation ?= {
-				every_situation_sub_region = {
-					limit = {
-						has_variable = oumma_awake
-						situation_sub_region_has_county = scope:oumma_l03_county
-					}
-					save_scope_as = oumma_l03_rally_front
-					every_situation_sub_region_participant = {
-						limit = {
-							var:oumma_movement ?= flag:protected
-							exists = capital_county
-							scope:oumma_l03_rally_front = { situation_sub_region_has_county = prev.capital_county }
-						}
-						oumma_l03_mv_service_effect = { MV = protected }
-					}
+				every_situation_participant = {
+					limit = { var:oumma_movement ?= flag:protected }
+					oumma_l03_mv_service_effect = { MV = protected }
 				}
 			}
 			oumma_l03_front_catalyst_effect = { CHAR = root CATALYST = oumma_catalyst_trade_flourish }
-			oumma_change_rayonnement_effect = { VALUE = 3 }
 		}
 	}
 	ai_potential = { highest_held_title_tier >= tier_duchy }

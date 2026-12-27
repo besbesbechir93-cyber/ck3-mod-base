@@ -1,0 +1,149 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_siyasa.py : ne pas modifier à la main.
+
+oumma_siyasa_mazalim_reaction_effect = {
+	every_vassal = {
+		limit = { oumma_siyasa_scholars_trigger = yes }
+		custom = oumma_siyasa_scholars_list
+		add_opinion = {
+			target = root
+			modifier = pleased_opinion
+			opinion = 20
+		}
+	}
+	every_vassal = {
+		limit = { oumma_siyasa_army_trigger = yes }
+		custom = oumma_siyasa_army_list
+		add_opinion = {
+			target = root
+			modifier = angry_opinion
+			opinion = -20
+		}
+	}
+	oumma_v07_change_ulema_effect = { VALUE = 10 }
+	oumma_siyasa_announce_effect = yes
+}
+
+oumma_siyasa_ghazw_reaction_effect = {
+	every_vassal = {
+		limit = { oumma_siyasa_army_trigger = yes }
+		custom = oumma_siyasa_army_list
+		add_opinion = {
+			target = root
+			modifier = pleased_opinion
+			opinion = 20
+		}
+	}
+	every_vassal = {
+		limit = { oumma_siyasa_governors_trigger = yes }
+		custom = oumma_siyasa_governors_list
+		add_opinion = {
+			target = root
+			modifier = angry_opinion
+			opinion = -20
+		}
+	}
+	oumma_siyasa_announce_effect = yes
+}
+
+oumma_siyasa_tafwid_reaction_effect = {
+	every_vassal = {
+		limit = { oumma_siyasa_governors_trigger = yes }
+		custom = oumma_siyasa_governors_list
+		add_opinion = {
+			target = root
+			modifier = pleased_opinion
+			opinion = 20
+		}
+	}
+	every_vassal = {
+		limit = { oumma_siyasa_scholars_trigger = yes }
+		custom = oumma_siyasa_scholars_list
+		add_opinion = {
+			target = root
+			modifier = angry_opinion
+			opinion = -20
+		}
+	}
+	oumma_v07_change_ulema_effect = { VALUE = -10 }
+	oumma_siyasa_announce_effect = yes
+}
+
+oumma_siyasa_kharaj_reaction_effect = {
+	every_vassal = {
+		limit = { oumma_siyasa_governors_trigger = yes }
+		custom = oumma_siyasa_governors_list
+		add_opinion = {
+			target = root
+			modifier = angry_opinion
+			opinion = -20
+		}
+	}
+	oumma_siyasa_announce_effect = yes
+}
+
+oumma_siyasa_barid_reaction_effect = {
+	every_vassal = {
+		limit = { oumma_siyasa_army_trigger = yes }
+		custom = oumma_siyasa_army_list
+		add_opinion = {
+			target = root
+			modifier = angry_opinion
+			opinion = -20
+		}
+	}
+	oumma_siyasa_announce_effect = yes
+}
+
+# Le nouveau cap est annoncé aux joueurs du royaume (d'après tgp_imperial_policy_event_effect).
+oumma_siyasa_announce_effect = {
+	hidden_effect = {
+		save_scope_as = siyasa_ruler
+		every_player = {
+			limit = {
+				top_liege = scope:siyasa_ruler
+				this != scope:siyasa_ruler
+			}
+			trigger_event = {
+				id = oumma_siyasa.0001
+				days = 1
+			}
+		}
+	}
+}
+
+# scope = détenteur du comté
+oumma_grant_iqta_effect = {
+	$COUNTY$ = {
+		set_variable = {
+			name = oumma_iqta_holder
+			value = $SOLDIER$
+		}
+		set_variable = {
+			name = oumma_iqta_since
+			value = current_year
+		}
+		add_county_modifier = oumma_iqta_county_modifier
+	}
+	$SOLDIER$ = {
+		set_variable = {
+			name = oumma_iqta_county
+			value = $COUNTY$
+		}
+		add_character_modifier = oumma_iqta_soldier_modifier
+	}
+}
+
+# scope = titre de comté
+oumma_end_iqta_effect = {
+	var:oumma_iqta_holder ?= {
+		# Un mort n'a plus de variables
+		if = {
+			limit = { is_alive = yes }
+			remove_variable = oumma_iqta_county
+			remove_character_modifier = oumma_iqta_soldier_modifier
+		}
+	}
+	remove_variable = oumma_iqta_holder
+	remove_variable = oumma_iqta_since
+	remove_county_modifier = oumma_iqta_county_modifier
+}

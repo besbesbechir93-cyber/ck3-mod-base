@@ -1,0 +1,609 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_robes.py : ne pas modifier à la main.
+namespace = oumma_robe
+
+oumma_robe.0001 = {
+	type = character_event
+	title = oumma_robe.0001.t
+	desc = oumma_robe.0001.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:giver
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:giver
+	}
+	option = {
+		name = oumma_robe.0001.a
+		scope:giver ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_robe.0001.b
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_robe.0001.c
+		add_gold = minor_gold_value
+		if = {
+			limit = { has_character_modifier = oumma_robe_plain_modifier }
+			remove_character_modifier = oumma_robe_plain_modifier
+		}
+		if = {
+			limit = { has_character_modifier = oumma_robe_brocade_modifier }
+			remove_character_modifier = oumma_robe_brocade_modifier
+		}
+		scope:giver ?= { add_opinion = { target = root modifier = insult_opinion opinion = -30 } }
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_robe.0002 = {
+	type = character_event
+	title = oumma_robe.0002.t
+	desc = oumma_robe.0002.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = throne_room_kneel_1
+	}
+	right_portrait = {
+		character = scope:giver
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:giver
+	}
+	option = {
+		name = oumma_robe.0002.a
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		scope:giver ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 30 } }
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_robe.0002.b
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_loss
+			humble = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_robe.0002.c
+		if = {
+			limit = { has_character_modifier = oumma_robe_black_modifier }
+			remove_character_modifier = oumma_robe_black_modifier
+		}
+		add_prestige = major_prestige_gain
+		add_dread = minor_dread_gain
+		scope:giver ?= { add_opinion = { target = root modifier = insult_opinion opinion = -50 } }
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_robe.0003 = {
+	type = character_event
+	title = oumma_robe.0003.t
+	desc = oumma_robe.0003.desc
+	theme = intrigue
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		character = scope:giver
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:giver
+	}
+	option = {
+		name = oumma_robe.0003.a
+		add_prestige = medium_prestige_gain
+		scope:giver ?= { add_opinion = { target = root modifier = impressed_opinion opinion = 40 } }
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			brave = major_stress_impact_loss
+			paranoid = major_stress_impact_gain
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_robe.0003.b
+		scope:giver ?= { add_opinion = { target = root modifier = suspicion_opinion opinion = -10 } }
+		stress_and_fulfillment_impact = {
+			paranoid = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_robe.0003.c
+		scope:giver ?= { add_opinion = { target = root modifier = insult_opinion opinion = -15 } }
+		add_intrigue_lifestyle_xp = 1000
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_robe.0010 = {
+	type = character_event
+	title = oumma_robe.0010.t
+	desc = oumma_robe.0010.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:wearer
+		animation = personality_dishonorable
+	}
+	trigger = {
+		scope:wearer ?= { is_alive = yes }
+		scope:wearer = { is_independent_ruler = yes }
+	}
+	option = {
+		name = oumma_robe.0010.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		duel = {
+			skill = diplomacy
+			target = scope:wearer
+			50 = {
+				desc = oumma_robe.0010.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_robe.0010.a_win
+					left_icon = root
+					scope:wearer ?= { add_opinion = { target = root modifier = impressed_opinion opinion = 40 } }
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_robe.0010.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_robe.0010.a_lose
+					left_icon = root
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_robe.0010.b
+		add_stress = minor_stress_loss
+		add_prestige = minor_prestige_gain
+		scope:wearer ?= { add_opinion = { target = root modifier = humiliated_opinion opinion = -10 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_robe.0010.c
+		scope:wearer ?= { add_opinion = { target = root modifier = angry_opinion opinion = -20 } }
+		add_dread = minor_dread_gain
+		add_opinion = { target = scope:wearer modifier = insult_opinion opinion = -40 }
+		stress_and_fulfillment_impact = {
+			vengeful = minor_stress_impact_loss
+			forgiving = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_robe.0011 = {
+	type = character_event
+	title = oumma_robe.0011.t
+	desc = oumma_robe.0011.desc
+	theme = stewardship
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		scope:wearer ?= { is_alive = yes }
+		scope:wearer = { is_male = yes }
+	}
+	option = {
+		name = oumma_robe.0011.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		scope:wearer ?= { add_opinion = { target = root modifier = humiliated_opinion opinion = -5 } }
+		scope:wearer ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_robe.0011.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_stress = major_stress_loss
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_robe.0011.c
+		duel = {
+			skill = intrigue
+			value = average_skill_rating
+			50 = {
+				desc = oumma_robe.0011.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_robe.0011.c_win
+					left_icon = root
+					add_hook = { type = favor_hook target = scope:wearer }
+				}
+			}
+			50 = {
+				desc = oumma_robe.0011.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_robe.0011.c_lose
+					left_icon = root
+					add_stress = minor_stress_gain
+					scope:wearer ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -10 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_robe.0012 = {
+	type = character_event
+	title = oumma_robe.0012.t
+	desc = oumma_robe.0012.desc
+	theme = vassal
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	right_portrait = {
+		character = scope:jealous
+		animation = disappointed
+	}
+	lower_right_portrait = {
+		character = scope:wearer
+		animation = personality_content
+	}
+	trigger = {
+		scope:wearer ?= { is_alive = yes }
+		any_vassal = {
+			NOT = { this = scope:wearer }
+			highest_held_title_tier >= tier_county
+			is_adult = yes
+		}
+	}
+	immediate = {
+		random_vassal = {
+			limit = {
+				NOT = { this = scope:wearer }
+				highest_held_title_tier >= tier_county
+				is_adult = yes
+			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 10
+					is_powerful_vassal_of = root
+				}
+			}
+			save_scope_as = jealous
+		}
+	}
+	option = {
+		name = oumma_robe.0012.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		scope:jealous ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 30 } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_robe.0012.b
+		scope:wearer ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 20 } }
+		scope:jealous ?= { add_opinion = { target = root modifier = humiliated_opinion opinion = -20 } }
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_robe.0012.c
+		add_stress = medium_stress_loss
+		scope:jealous ?= { add_opinion = { target = root modifier = insult_opinion opinion = -20 } }
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_robe.0013 = {
+	type = character_event
+	title = oumma_robe.0013.t
+	desc = oumma_robe.0013.desc
+	theme = friendly
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		scope:wearer ?= { is_alive = yes }
+	}
+	option = {
+		name = oumma_robe.0013.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_stress = major_stress_loss
+		scope:wearer ?= { add_opinion = { target = root modifier = trust_opinion opinion = 40 } }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_robe.0013.b
+		scope:wearer ?= { add_opinion = { target = root modifier = humiliated_opinion opinion = -10 } }
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_robe.0014 = {
+	type = character_event
+	title = oumma_robe.0014.t
+	desc = oumma_robe.0014.desc
+	theme = court
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:wearer
+		animation = schadenfreude
+	}
+	trigger = {
+		scope:wearer ?= { is_alive = yes }
+	}
+	option = {
+		name = oumma_robe.0014.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			callous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_robe.0014.b
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_loss
+			arrogant = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_robe.0014.c
+		add_dread = medium_dread_gain
+		scope:wearer ?= { add_opinion = { target = root modifier = scared_opinion opinion = -10 } }
+		stress_and_fulfillment_impact = {
+			wrathful = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_robe.0015 = {
+	type = character_event
+	title = oumma_robe.0015.t
+	desc = oumma_robe.0015.desc
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:wearer
+		animation = nervous
+	}
+	trigger = {
+		scope:wearer ?= { is_alive = yes }
+		scope:wearer = { is_landed = yes }
+	}
+	option = {
+		name = oumma_robe.0015.a
+		duel = {
+			skill = intrigue
+			target = scope:wearer
+			50 = {
+				desc = oumma_robe.0015.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_robe.0015.a_win
+					left_icon = root
+					add_hook = { type = favor_hook target = scope:wearer }
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_robe.0015.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_robe.0015.a_lose
+					left_icon = root
+					add_stress = minor_stress_gain
+					scope:wearer ?= { add_opinion = { target = root modifier = suspicion_opinion opinion = -10 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_robe.0015.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_prestige = minor_prestige_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_robe.0015.c
+		add_intrigue_lifestyle_xp = 1000
+		stress_and_fulfillment_impact = {
+			cynical = minor_stress_impact_loss
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_robe.0016 = {
+	type = character_event
+	title = oumma_robe.0016.t
+	desc = oumma_robe.0016.desc
+	theme = friendly
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:wearer
+		animation = personality_honorable
+	}
+	trigger = {
+		scope:wearer ?= { is_alive = yes }
+		scope:wearer = { age >= 45 }
+	}
+	option = {
+		name = oumma_robe.0016.a
+		scope:wearer ?= { add_opinion = { target = root modifier = trust_opinion opinion = 60 } }
+		add_stress = medium_stress_loss
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_robe.0016.b
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}

@@ -1,0 +1,51 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
+oumma_examiner_intent = {
+	icon = intent_knowledge
+	auto_complete = yes
+	ai_will_do = { value = 60 }
+	scripted_animation = { animation = personality_rational }
+}
+
+oumma_exam_recruit_intent = {
+	icon = scout_talent_intent
+	auto_complete = yes
+	ai_will_do = {
+		value = 40
+		if = { limit = { is_landed = yes } add = 20 }
+	}
+	scripted_animation = { animation = scheme }
+}
+
+oumma_exam_candidate_intent = {
+	icon = intent_study_hard
+	auto_complete = yes
+	on_invalidated = { trigger_event = activity_system.0090 }
+	# Le résultat rend le candidat inéligible pour trois ans : l'intention reste valable jusqu'au départ.
+	is_valid = {
+		OR = {
+			has_variable = oumma_exam_result
+			oumma_v06_exam_base_candidate_trigger = yes
+		}
+	}
+	ai_will_do = { value = 1000 }
+	scripted_animation = { animation = thinking }
+}
+
+oumma_exam_support_intent = {
+	icon = intent_influence
+	auto_complete = yes
+	is_shown = { is_ruler = yes }
+	ai_will_do = {
+		value = 20
+		if = { limit = { any_courtier = { oumma_v06_exam_base_candidate_trigger = yes } } add = 40 }
+	}
+	scripted_animation = { animation = admiration }
+}
+
+oumma_exam_audience_intent = {
+	icon = intent_curiosity
+	auto_complete = yes
+	ai_will_do = { value = 30 }
+	scripted_animation = { animation = admiration }
+}
+

@@ -1,0 +1,201 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_siyasa.py : ne pas modifier à la main.
+
+@cooldown_duration = 10
+
+oumma_house_of_the_sword = {
+	is_shown = {
+		house_head ?= {
+			government_has_flag = government_uses_administrative_house_aspirations
+			oumma_is_muslim_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { influence = 250 }
+		powerful_family_top_liege_modifier = {
+			army_damage_mult = 0.02
+		}
+		powerful_family_member_modifier = {
+			knight_effectiveness_mult = 0.1
+			monthly_martial_lifestyle_xp_gain_mult = 0.1
+		}
+		parameters = { oumma_house_of_the_sword = yes }
+		ai_score = {
+			value = 5
+			root ?= {
+				if = {
+					limit = { ai_boldness > 0 }
+					add = {
+						value = ai_boldness
+						multiply = 0.2
+					}
+				}
+			}
+		}
+	}
+
+	level = {
+		cost = { influence = 1000 }
+		powerful_family_top_liege_modifier = {
+			army_damage_mult = 0.04
+		}
+		powerful_family_member_modifier = {
+			knight_effectiveness_mult = 0.2
+			monthly_martial_lifestyle_xp_gain_mult = 0.2
+		}
+		parameters = { oumma_house_of_the_sword = yes }
+		ai_score = {
+			value = 400
+		}
+	}
+
+	level = {
+		cost = { influence = 2500 }
+		powerful_family_top_liege_modifier = {
+			army_damage_mult = 0.06
+		}
+		powerful_family_member_modifier = {
+			knight_effectiveness_mult = 0.3
+			monthly_martial_lifestyle_xp_gain_mult = 0.3
+		}
+		parameters = { oumma_house_of_the_sword = yes }
+		ai_score = {
+			value = 500
+		}
+	}
+
+	cooldown = { years = @cooldown_duration }
+	illustration = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
+}
+
+oumma_house_of_the_pen = {
+	is_shown = {
+		house_head ?= {
+			government_has_flag = government_uses_administrative_house_aspirations
+			oumma_is_muslim_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { influence = 250 }
+		powerful_family_top_liege_modifier = {
+			vassal_tax_contribution_mult = 0.01
+		}
+		powerful_family_member_modifier = {
+			monthly_merit_mult = 0.05
+			monthly_influence_mult = 0.05
+		}
+		parameters = { oumma_house_of_the_pen = yes }
+		ai_score = {
+			value = 5
+			root ?= {
+				if = {
+					limit = { ai_rationality > 0 }
+					add = {
+						value = ai_rationality
+						multiply = 0.2
+					}
+				}
+			}
+		}
+	}
+
+	level = {
+		cost = { influence = 1000 }
+		powerful_family_top_liege_modifier = {
+			vassal_tax_contribution_mult = 0.02
+		}
+		powerful_family_member_modifier = {
+			monthly_merit_mult = 0.1
+			monthly_influence_mult = 0.1
+		}
+		parameters = { oumma_house_of_the_pen = yes }
+		ai_score = {
+			value = 400
+		}
+	}
+
+	level = {
+		cost = { influence = 2500 }
+		powerful_family_top_liege_modifier = {
+			vassal_tax_contribution_mult = 0.04
+		}
+		powerful_family_member_modifier = {
+			monthly_merit_mult = 0.2
+			monthly_influence_mult = 0.2
+		}
+		parameters = { oumma_house_of_the_pen = yes }
+		ai_score = {
+			value = 500
+		}
+	}
+
+	cooldown = { years = @cooldown_duration }
+	illustration = "gfx/interface/illustrations/decisions/decision_erudition.dds"
+}
+
+oumma_house_of_knowledge = {
+	is_shown = {
+		house_head ?= {
+			government_has_flag = government_uses_administrative_house_aspirations
+			oumma_is_muslim_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { influence = 250 }
+		powerful_family_top_liege_modifier = {
+			clergy_opinion = 3
+		}
+		powerful_family_member_modifier = {
+			monthly_piety_gain_mult = 0.1
+			monthly_learning_lifestyle_xp_gain_mult = 0.1
+		}
+		parameters = { oumma_house_of_knowledge = yes }
+		ai_score = {
+			value = 5
+			root ?= {
+				if = {
+					limit = { ai_zeal > 0 }
+					add = {
+						value = ai_zeal
+						multiply = 0.2
+					}
+				}
+			}
+		}
+	}
+
+	level = {
+		cost = { influence = 1000 }
+		powerful_family_top_liege_modifier = {
+			clergy_opinion = 6
+		}
+		powerful_family_member_modifier = {
+			monthly_piety_gain_mult = 0.2
+			monthly_learning_lifestyle_xp_gain_mult = 0.2
+		}
+		parameters = { oumma_house_of_knowledge = yes }
+		ai_score = {
+			value = 400
+		}
+	}
+
+	level = {
+		cost = { influence = 2500 }
+		powerful_family_top_liege_modifier = {
+			clergy_opinion = 10
+		}
+		powerful_family_member_modifier = {
+			monthly_piety_gain_mult = 0.3
+			monthly_learning_lifestyle_xp_gain_mult = 0.3
+		}
+		parameters = { oumma_house_of_knowledge = yes }
+		ai_score = {
+			value = 500
+		}
+	}
+
+	cooldown = { years = @cooldown_duration }
+	illustration = "gfx/interface/illustrations/decisions/decision_personal_religious.dds"
+}

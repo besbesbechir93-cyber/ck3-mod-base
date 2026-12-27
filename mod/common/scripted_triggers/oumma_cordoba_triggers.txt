@@ -1,0 +1,16 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_cordoba_story.py : ne pas modifier à la main.
+
+# scope = personnage : l'Omeyyade qui tient al-Andalus.
+oumma_cordoba_host_trigger = {
+	is_alive = yes
+	is_landed = yes
+	is_independent_ruler = yes
+	oumma_is_muslim_trigger = yes
+	dynasty ?= dynasty:597
+	highest_held_title_tier >= tier_kingdom
+	NOT = { any_owned_story = { story_type = oumma_story_cordoba } }
+}
+
+oumma_cordoba_story_trigger = {
+	any_owned_story = { story_type = oumma_story_cordoba }
+}

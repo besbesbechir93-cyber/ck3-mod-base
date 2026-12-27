@@ -1,0 +1,142 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_lords_goals.py : ne pas modifier à la main.
+
+oumma_story_goal = {
+	visible = yes
+	icon = { reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/bp1_courtyard_mena.dds" }
+	visualization = {
+		custom_string_key = oumma_goal_story_info
+		character_list = { variable_name = "figures" label = "oumma_goal_figures_label" }
+		basic_counter = {
+			variable_name = "work"
+			min = 0
+			max = 100
+			label = "oumma_goal_work_label"
+			tooltip = "oumma_goal_work_label_tt"
+		}
+		basic_counter = {
+			variable_name = "envy"
+			min = 0
+			max = 100
+			label = "oumma_goal_envy_label"
+			tooltip = "oumma_goal_envy_label_tt"
+		}
+	}
+	on_setup = {
+		set_variable = { name = work value = 10 }
+		set_variable = { name = envy value = 10 }
+		set_variable = { name = phase value = 1 }
+		set_variable = { name = beats value = 0 }
+	}
+	on_end = {}
+	on_owner_death = {
+		save_scope_as = story
+		if = {
+			limit = {
+				var:phase < 4
+				story_owner.player_heir ?= {
+					is_alive = yes
+					oumma_goal_lord_trigger = yes
+					NOT = { any_owned_story = { story_type = oumma_story_goal } }
+				}
+			}
+			make_story_owner = story_owner.player_heir
+			change_variable = { name = work add = -10 }
+			clamp_variable = { name = work min = 5 max = 100 }
+			set_variable = { name = envy value = 10 }
+			story_owner = { trigger_event = { id = oumma_goal.0070 days = 25 } }
+		}
+		else = { end_story = yes }
+	}
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				oumma_goal_upkeep_effect = yes
+			}
+		}
+	}
+	effect_group = {
+		days = { 150 270 }
+		trigger = {
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:phase >= 4
+				}
+				effect = {
+					oumma_goal_war_watch_effect = yes
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:envy >= 70
+					NOT = { has_variable = envy_quiet }
+				}
+				effect = {
+					set_variable = { name = envy_quiet value = yes years = 4 }
+					story_owner = { trigger_event = { on_action = oumma_goal_envy_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:beats >= 34
+				}
+				effect = {
+					story_owner = { trigger_event = oumma_goal.0072 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					has_variable = goal_governor
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_goal_governor_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					has_variable = goal_city
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_goal_city_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					has_variable = goal_justice
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_goal_justice_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					has_variable = goal_house
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_goal_house_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					has_variable = goal_road
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_goal_road_events } }
+				}
+			}
+		}
+	}
+}

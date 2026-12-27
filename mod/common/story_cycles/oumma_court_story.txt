@@ -1,0 +1,137 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_court_story.py : ne pas modifier à la main.
+
+oumma_story_court = {
+	visible = yes
+	icon = { reference = "gfx/interface/icons/story_cycles/oumma_story_court.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/study.dds" }
+	visualization = {
+		custom_string_key = oumma_court_story_info
+		character_list = { variable_name = "figures" label = "oumma_court_figures_label" }
+		basic_counter = {
+			variable_name = "books"
+			min = 0
+			max = 100
+			label = "oumma_court_books_label"
+			tooltip = "oumma_court_books_label_tt"
+		}
+		basic_counter = {
+			variable_name = "shine"
+			min = 0
+			max = 100
+			label = "oumma_court_shine_label"
+			tooltip = "oumma_court_shine_label_tt"
+		}
+	}
+	on_setup = {
+		set_variable = { name = books value = 20 }
+		set_variable = { name = shine value = 20 }
+		set_variable = { name = phase value = 1 }
+		set_variable = { name = beats value = 0 }
+	}
+	on_end = {}
+	on_owner_death = {
+		save_scope_as = story
+		if = {
+			limit = { story_owner.player_heir ?= { is_alive = yes is_landed = yes oumma_is_muslim_trigger = yes NOT = { any_owned_story = { story_type = oumma_story_court } } } }
+			make_story_owner = story_owner.player_heir
+			story_owner = { trigger_event = { id = oumma_court.0090 days = 25 } }
+		}
+		else = { end_story = yes }
+	}
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				oumma_court_upkeep_effect = yes
+			}
+		}
+	}
+	effect_group = {
+		days = { 150 260 }
+		trigger = {
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:beats = 0
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = oumma_court.0010 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:beats = 1
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = oumma_court.0011 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:beats = 2
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = oumma_court.0012 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:beats >= 14
+				}
+				effect = {
+					story_owner = { trigger_event = oumma_court.0310 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:beats >= 5
+					var:books >= 50
+					NOT = { has_variable = threat }
+				}
+				effect = {
+					set_variable = { name = threat value = yes years = 6 }
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_court_threat_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					has_variable = path_evenings
+					var:beats < 11
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_court_evening_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					has_variable = path_relics
+					var:beats < 9
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_court_relic_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					always = yes
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_court_book_events } }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,251 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_thughur_story.py : ne pas modifier à la main.
+
+# Modèle : oumma_mahdi_egypt_war (conquête d'un titre de droit par un souverain).
+
+oumma_thughur_rum_war = {
+	icon = invasion
+	group = event
+	ai = no
+
+	combine_into_one = yes
+	target_titles = all
+	target_title_tier = duchy
+	target_de_jure_regions_above = yes
+	ignore_effect = change_title_holder
+	use_de_jure_wargoal_only = yes
+
+	allowed_for_character = { always = yes }
+	allowed_against_character = { always = yes }
+	valid_to_start = { always = no }
+
+	max_attacker_score_from_battles = 75
+	max_defender_score_from_battles = 75
+	max_attacker_score_from_occupation = 150
+	max_defender_score_from_occupation = 150
+	defender_ticking_warscore_delay = { months = 24 }
+
+	should_invalidate = {
+		scope:defender = { is_landed = no }
+	}
+	on_invalidated_desc = oumma_thughur_rum_war_invalidated
+
+	on_declaration = { on_declared_war = yes }
+
+	on_victory_desc = oumma_thughur_rum_war_victory_desc
+	on_victory = {
+		on_victory_effect = yes
+		custom_tooltip = oumma_thughur_rum_war_victory_tt
+		hidden_effect = {
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = change
+				add_claim_on_loss = yes
+			}
+			setup_invasion_cb = {
+				titles = target_titles
+				attacker = scope:attacker
+				defender = scope:defender
+				change = scope:change
+				take_occupied = no
+			}
+			resolve_title_and_vassal_change = scope:change
+			if = {
+				limit = {
+					NOT = { scope:attacker.var:oumma_thughur_city.holder.top_liege ?= scope:attacker }
+					scope:attacker.var:oumma_thughur_city.holder ?= { target_is_same_character_or_above = scope:defender }
+				}
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = spoils
+					add_claim_on_loss = yes
+				}
+				scope:attacker.var:oumma_thughur_city = {
+					change_title_holder = { holder = scope:attacker change = scope:spoils take_baronies = yes }
+				}
+				resolve_title_and_vassal_change = scope:spoils
+			}
+			scope:attacker = { save_scope_as = victor }
+			global_var:oumma_thughur_emir ?= {
+				random_owned_story = {
+					limit = { story_type = oumma_story_thughur }
+					save_scope_as = story
+					remove_variable = war
+					set_variable = { name = closing value = yes days = 60 }
+				}
+				trigger_event = { id = oumma_thughur.0211 days = 2 }
+			}
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.16.0|event=thughur_rum_war_end|won_by=rum"
+				oumma_log_date_effect = yes
+			}
+		}
+	}
+
+	on_white_peace_desc = oumma_thughur_rum_war_white_peace_desc
+	on_white_peace = {
+		hidden_effect = {
+			scope:attacker = { add_prestige = 0 }
+		}
+	}
+
+	on_defeat_desc = oumma_thughur_rum_war_defeat_desc
+	on_defeat = {
+		on_defeat_effect = yes
+		scope:attacker = { add_prestige = major_prestige_loss }
+		scope:defender = { add_prestige = major_prestige_gain }
+		hidden_effect = {
+			scope:attacker = { save_scope_as = victor }
+			global_var:oumma_thughur_emir ?= {
+				random_owned_story = {
+					limit = { story_type = oumma_story_thughur }
+					save_scope_as = story
+					remove_variable = war
+					set_variable = { name = closing value = yes days = 60 }
+				}
+				trigger_event = { id = oumma_thughur.0210 days = 2 }
+			}
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.16.0|event=thughur_rum_war_end|won_by=emir"
+				oumma_log_date_effect = yes
+			}
+		}
+	}
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "OUMMA_THUGHUR_RUM_WAR_NAME"
+	war_name_base = "OUMMA_THUGHUR_RUM_WAR_NAME"
+	cb_name = "OUMMA_THUGHUR_RUM_WAR_NAME"
+	interface_priority = 80
+	attacker_wargoal_percentage = 0.8
+}
+
+oumma_thughur_push_war = {
+	icon = major_religious_war
+	group = event
+	ai = no
+
+	combine_into_one = yes
+	target_titles = all
+	target_title_tier = duchy
+	target_de_jure_regions_above = yes
+	ignore_effect = change_title_holder
+	use_de_jure_wargoal_only = yes
+
+	allowed_for_character = { always = yes }
+	allowed_against_character = { always = yes }
+	valid_to_start = { always = no }
+
+	max_attacker_score_from_battles = 75
+	max_defender_score_from_battles = 75
+	max_attacker_score_from_occupation = 150
+	max_defender_score_from_occupation = 150
+	defender_ticking_warscore_delay = { months = 24 }
+
+	should_invalidate = {
+		scope:defender = { is_landed = no }
+	}
+	on_invalidated_desc = oumma_thughur_push_war_invalidated
+
+	on_declaration = { on_declared_war = yes }
+
+	on_victory_desc = oumma_thughur_push_war_victory_desc
+	on_victory = {
+		on_victory_effect = yes
+		custom_tooltip = oumma_thughur_push_war_victory_tt
+		hidden_effect = {
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = change
+				add_claim_on_loss = yes
+			}
+			setup_invasion_cb = {
+				titles = target_titles
+				attacker = scope:attacker
+				defender = scope:defender
+				change = scope:change
+				take_occupied = no
+			}
+			resolve_title_and_vassal_change = scope:change
+			if = {
+				limit = {
+					NOT = { scope:attacker.var:oumma_thughur_city.holder.top_liege ?= scope:attacker }
+					scope:attacker.var:oumma_thughur_city.holder ?= { target_is_same_character_or_above = scope:defender }
+				}
+				create_title_and_vassal_change = {
+					type = conquest
+					save_scope_as = spoils
+					add_claim_on_loss = yes
+				}
+				scope:attacker.var:oumma_thughur_city = {
+					change_title_holder = { holder = scope:attacker change = scope:spoils take_baronies = yes }
+				}
+				resolve_title_and_vassal_change = scope:spoils
+			}
+			scope:attacker = { save_scope_as = victor }
+			global_var:oumma_thughur_emir ?= {
+				random_owned_story = {
+					limit = { story_type = oumma_story_thughur }
+					save_scope_as = story
+					remove_variable = war
+					set_variable = { name = closing value = yes days = 60 }
+				}
+				trigger_event = { id = oumma_thughur.0212 days = 2 }
+			}
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.16.0|event=thughur_push_war_end|won_by=emir"
+				oumma_log_date_effect = yes
+			}
+		}
+	}
+
+	on_white_peace_desc = oumma_thughur_push_war_white_peace_desc
+	on_white_peace = {
+		hidden_effect = {
+			scope:attacker = { add_prestige = 0 }
+		}
+	}
+
+	on_defeat_desc = oumma_thughur_push_war_defeat_desc
+	on_defeat = {
+		on_defeat_effect = yes
+		scope:attacker = { add_prestige = major_prestige_loss }
+		scope:defender = { add_prestige = major_prestige_gain }
+		hidden_effect = {
+			scope:attacker = { save_scope_as = victor }
+			global_var:oumma_thughur_emir ?= {
+				random_owned_story = {
+					limit = { story_type = oumma_story_thughur }
+					save_scope_as = story
+					remove_variable = war
+					set_variable = { name = closing value = yes days = 60 }
+				}
+				trigger_event = { id = oumma_thughur.0220 days = 2 }
+			}
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.16.0|event=thughur_push_war_end|won_by=rum"
+				oumma_log_date_effect = yes
+			}
+		}
+	}
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "OUMMA_THUGHUR_PUSH_WAR_NAME"
+	war_name_base = "OUMMA_THUGHUR_PUSH_WAR_NAME"
+	cb_name = "OUMMA_THUGHUR_PUSH_WAR_NAME"
+	interface_priority = 80
+	attacker_wargoal_percentage = 0.8
+}

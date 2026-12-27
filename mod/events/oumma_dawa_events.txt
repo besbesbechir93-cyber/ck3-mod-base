@@ -1,0 +1,3506 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+namespace = oumma_dawa
+
+oumma_dawa.0001 = {
+	type = character_event
+	title = oumma_dawa.0001.t
+	desc = oumma_dawa.0001.desc
+	theme = faith
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	right_portrait = {
+		character = scope:preacher
+		animation = preaching_no_book
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:preacher ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:preacher ?= { save_scope_as = preacher }
+	}
+	option = {
+		name = oumma_dawa.0001.a
+		trigger_event = { id = oumma_dawa.0002 days = { 60 120 } }
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_rationality = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0001.b
+		duel = {
+			skill = martial
+			target = scope:preacher
+			50 = {
+				desc = oumma_dawa.0001.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0001.b_win
+					left_icon = root
+					add_gold = medium_gold_value
+					custom_tooltip = oumma_dawa_dawa_m15
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -15 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -15 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0001.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0001.b_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p15
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 15 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 15 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0001.c
+		custom_tooltip = oumma_dawa_dawa_p10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_dawa.0002 = {
+	type = character_event
+	title = oumma_dawa.0002.t
+	desc = oumma_dawa.0002.desc
+	theme = debate
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:preacher
+		animation = debating
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:preacher ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:preacher ?= { save_scope_as = preacher }
+	}
+	option = {
+		name = oumma_dawa.0002.a
+		duel = {
+			skill = learning
+			target = scope:preacher
+			50 = {
+				desc = oumma_dawa.0002.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0002.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m20
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -20 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -20 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					add_piety = medium_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0002.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0002.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p15
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 15 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 15 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_dawa.0002.b
+		custom_tooltip = oumma_dawa_dawa_p5
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 5 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 5 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			paranoid = minor_stress_impact_loss
+		}
+		add_intrigue_lifestyle_xp = 500
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_dawa.0002.c
+		custom_tooltip = oumma_dawa_dawa_p10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_dawa.0010 = {
+	type = character_event
+	title = oumma_dawa.0010.t
+	desc = oumma_dawa.0010.desc
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:preacher ?= { is_alive = yes is_imprisoned = no }
+
+		scope:story = { NOT = { has_variable = seen_10 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_10 value = yes } }
+		scope:story.var:preacher ?= { save_scope_as = preacher }
+	}
+	option = {
+		name = oumma_dawa.0010.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		duel = {
+			skill = intrigue
+			target = scope:preacher
+			45 = {
+				desc = oumma_dawa.0010.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -44 }
+				send_interface_toast = {
+					title = oumma_dawa.0010.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m30
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -30 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -30 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					scope:preacher = { increase_wounds_no_death_effect = { REASON = fight } }
+				}
+			}
+			55 = {
+				desc = oumma_dawa.0010.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -54 }
+				send_interface_toast = {
+					title = oumma_dawa.0010.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p20
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 20 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 20 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0010.b
+		custom_tooltip = oumma_dawa_dawa_m10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0010.c
+		custom_tooltip = oumma_dawa_dawa_p5
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 5 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 5 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_loss
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+}
+
+oumma_dawa.0011 = {
+	type = character_event
+	title = oumma_dawa.0011.t
+	desc = oumma_dawa.0011.desc
+	theme = faith
+	override_background = { reference = relaxing_room }
+	left_portrait = {
+		character = root
+		animation = drink_goblet
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_11 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_11 value = yes } }
+	}
+	option = {
+		name = oumma_dawa.0011.a
+		custom_tooltip = oumma_dawa_dawa_m20
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -20 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -20 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_dawa_will_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 15 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		add_character_modifier = { modifier = oumma_dawa_penitent_modifier years = 10 }
+		stress_and_fulfillment_impact = {
+			drunkard = major_stress_impact_gain
+			temperate = major_stress_impact_loss
+			zealous = medium_stress_impact_loss
+			arrogant = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0011.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_dawa_dawa_m15
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -15 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -15 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_dawa_will_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 10 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+			generous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0011.c
+		custom_tooltip = oumma_dawa_dawa_p20
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 20 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 20 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_dawa_will_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = -15 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_loss
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_dawa.0012 = {
+	type = character_event
+	title = oumma_dawa.0012.t
+	desc = oumma_dawa.0012.desc
+	theme = war
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:preacher
+		animation = marshal
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:preacher ?= { is_alive = yes is_imprisoned = no }
+
+		scope:story = { NOT = { has_variable = seen_12 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_12 value = yes } }
+		scope:story.var:preacher ?= { save_scope_as = preacher }
+	}
+	option = {
+		name = oumma_dawa.0012.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		duel = {
+			skill = martial
+			target = scope:preacher
+			50 = {
+				desc = oumma_dawa.0012.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0012.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m25
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -25 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -25 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0012.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0012.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p15
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 15 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 15 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+			ai_value_modifier = { ai_boldness = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0012.b
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_dawa_dawa_m10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_dawa_watchtowers_modifier years = 15 }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0012.c
+		custom_tooltip = oumma_dawa_dawa_p20
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 20 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 20 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_prestige = medium_prestige_loss
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_dawa.0013 = {
+	type = character_event
+	title = oumma_dawa.0013.t
+	desc = oumma_dawa.0013.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		character = scope:convert
+		animation = prayer
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		any_courtier = {
+			is_adult = yes
+			is_imprisoned = no
+			oumma_is_muslim_trigger = yes
+			NOT = { this = root.primary_spouse }
+		}
+		scope:story = { NOT = { has_variable = seen_13 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_13 value = yes } }
+		random_courtier = {
+			limit = {
+				is_adult = yes
+				is_imprisoned = no
+				oumma_is_muslim_trigger = yes
+				NOT = { this = root.primary_spouse }
+			}
+			weight = {
+				base = 1
+				modifier = { add = 20 house ?= root.house }
+			}
+			save_scope_as = convert
+		}
+	}
+	option = {
+		name = oumma_dawa.0013.a
+		duel = {
+			skill = diplomacy
+			target = scope:convert
+			50 = {
+				desc = oumma_dawa.0013.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0013.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m15
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -15 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -15 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					scope:convert ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0013.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0013.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p10
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 10 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 10 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					scope:convert = { move_to_pool = yes }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_dawa.0013.b
+		custom_tooltip = oumma_dawa_dawa_m20
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -20 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -20 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		rightfully_imprison_character_effect = {
+			TARGET = scope:convert
+			IMPRISONER = root
+		}
+		add_dread = medium_dread_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			trusting = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_vengefulness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0013.c
+		custom_tooltip = oumma_dawa_dawa_p10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_dawa.0014 = {
+	type = character_event
+	title = oumma_dawa.0014.t
+	desc = oumma_dawa.0014.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		current_date >= 904.1.1
+		scope:story = { NOT = { has_variable = seen_14 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_14 value = yes } }
+	}
+	option = {
+		name = oumma_dawa.0014.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_dawa_dawa_m15
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -15 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -15 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_dawa_will_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 15 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_dawa_watchtowers_modifier years = 10 }
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0014.b
+		custom_tooltip = oumma_dawa_dawa_m5
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -5 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -5 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		stress_and_fulfillment_impact = {
+			trusting = minor_stress_impact_gain
+			paranoid = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0014.c
+		custom_tooltip = oumma_dawa_dawa_p15
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 15 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 15 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_dawa_will_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = -15 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = camels value = yes } } }
+		add_gold = medium_gold_value
+		add_prestige = major_prestige_loss
+		stress_and_fulfillment_impact = {
+			brave = major_stress_impact_gain
+			craven = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_boldness = -0.5 }
+		}
+	}
+}
+
+oumma_dawa.0015 = {
+	type = character_event
+	title = oumma_dawa.0015.t
+	desc = oumma_dawa.0015.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		NOT = { has_character_flag = oumma_dawa_collector }
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_dawa_collector years = 4 }
+	}
+	option = {
+		name = oumma_dawa.0015.a
+		custom_tooltip = oumma_dawa_dawa_m10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		remove_short_term_gold = minor_gold_value
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0015.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_dawa_dawa_m10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_dawa_will_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 10 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = miniscule_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+			arbitrary = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0015.c
+		custom_tooltip = oumma_dawa_dawa_p10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_dawa.0020 = {
+	type = character_event
+	title = oumma_dawa.0020.t
+	desc = oumma_dawa.0020.desc
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		has_title = title:d_sunni
+		is_landed = yes
+		NOT = { has_global_variable = oumma_dawa_hunt }
+	}
+	option = {
+		name = oumma_dawa.0020.a
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_dawa.0020.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0020.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m20
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -20 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -20 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { set_global_variable = { name = oumma_dawa_hunt value = 1 } }
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0020.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0020.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p5
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 5 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 5 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { set_global_variable = { name = oumma_dawa_hunt value = 1 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_dawa.0020.b
+		custom_tooltip = oumma_dawa_dawa_m10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { set_global_variable = { name = oumma_dawa_hunt value = 1 } }
+		add_intrigue_lifestyle_xp = 1000
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_loss
+			impatient = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0020.c
+		custom_tooltip = oumma_dawa_dawa_p10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { set_global_variable = { name = oumma_dawa_hunt value = 9 } }
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_dawa.0021 = {
+	type = character_event
+	title = oumma_dawa.0021.t
+	desc = oumma_dawa.0021.desc
+	theme = travel
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		has_title = title:d_sunni
+		is_landed = yes
+		global_var:oumma_dawa_hunt ?= 1
+	}
+	option = {
+		name = oumma_dawa.0021.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_dawa_dawa_m15
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -15 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -15 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { set_global_variable = { name = oumma_dawa_hunt value = 2 } }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0021.b
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_dawa_dawa_p5
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 5 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 5 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { set_global_variable = { name = oumma_dawa_hunt value = 2 } }
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_dawa.0021.c
+		custom_tooltip = oumma_dawa_dawa_p10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { set_global_variable = { name = oumma_dawa_hunt value = 2 } }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_dawa.0022 = {
+	type = character_event
+	title = oumma_dawa.0022.t
+	desc = oumma_dawa.0022.desc
+	theme = prison
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		has_title = title:d_sunni
+		is_landed = yes
+		global_var:oumma_dawa_hunt ?= 2
+	}
+	option = {
+		name = oumma_dawa.0022.a
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_dawa.0022.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0022.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m25
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -25 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -25 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { set_global_variable = { name = oumma_dawa_hunt value = 9 } }
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0022.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0022.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p5
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 5 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 5 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { set_global_variable = { name = oumma_dawa_hunt value = 9 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_dawa.0022.b
+		custom_tooltip = oumma_dawa_dawa_m10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { set_global_variable = { name = oumma_dawa_hunt value = 9 } }
+		add_piety = minor_piety_loss
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_dawa.0022.c
+		custom_tooltip = oumma_dawa_dawa_p10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = 10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = 10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		hidden_effect = { set_global_variable = { name = oumma_dawa_hunt value = 9 } }
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_dawa.9980 = {
+	scope = landed_title
+	hidden = yes
+	trigger = {
+		exists = scope:story
+	}
+	immediate = {
+		scope:story = { oumma_dawa_transfer_effect = yes }
+	}
+}
+
+oumma_dawa.0030 = {
+	type = character_event
+	title = oumma_dawa.0030.t
+	desc = oumma_dawa.0030.desc
+	theme = prison
+	override_background = { reference = dungeon }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	right_portrait = {
+		character = scope:brother
+		animation = prisondungeon
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:preacher ?= { is_alive = yes is_imprisoned = no }
+		current_date >= 897.1.1
+		scope:story = { NOT = { has_variable = seen_30 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_30 value = yes } }
+		scope:story.var:preacher ?= { save_scope_as = preacher }
+		oumma_dawa_create_brother_effect = yes
+		hard_imprison_character_effect = {
+			TARGET = scope:brother
+			IMPRISONER = root
+		}
+	}
+	option = {
+		name = oumma_dawa.0030.a
+		duel = {
+			skill = intrigue
+			target = scope:brother
+			50 = {
+				desc = oumma_dawa.0030.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0030.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m15
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -15 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -15 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_dawa_will_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 5 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0030.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0030.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p5
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 5 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 5 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		add_dread = medium_dread_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_compassion = -0.4 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0030.b
+		custom_tooltip = oumma_dawa_dawa_m5
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -5 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -5 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = brother_books value = yes } } }
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_loss
+			impatient = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_dawa.0030.c
+		duel = {
+			skill = diplomacy
+			target = scope:preacher
+			50 = {
+				desc = oumma_dawa.0030.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0030.c_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m25
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -25 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -25 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0030.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0030.c_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p10
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 10 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 10 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_dawa.0031 = {
+	type = character_event
+	title = oumma_dawa.0031.t
+	desc = oumma_dawa.0031.desc
+	theme = prison
+	override_background = { reference = dungeon }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:brother
+		animation = debating
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:brother ?= {
+			is_alive = yes
+			is_imprisoned_by = root
+		}
+
+		scope:story = { NOT = { has_variable = seen_31 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_31 value = yes } }
+		scope:story.var:brother ?= { save_scope_as = brother }
+	}
+	option = {
+		name = oumma_dawa.0031.a
+		duel = {
+			skill = learning
+			target = scope:brother
+			50 = {
+				desc = oumma_dawa.0031.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0031.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m20
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -20 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -20 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = brother_turned value = yes } } }
+					scope:brother = { add_opinion = { target = root modifier = respect_opinion opinion = 40 } }
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0031.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0031.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p10
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 10 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 10 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_dawa_will_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -5 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					add_piety = medium_piety_loss
+					add_learning_lifestyle_xp = 1000
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_rationality = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0031.b
+		custom_tooltip = oumma_dawa_dawa_m5
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -5 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -5 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		add_dread = minor_dread_gain
+		hidden_effect = { scope:story = { set_variable = { name = brother_walled value = yes } } }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_dawa.0031.c
+		duel = {
+			skill = diplomacy
+			target = scope:brother
+			50 = {
+				desc = oumma_dawa.0031.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0031.c_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 20 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_dawa_dawa_m5
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -5 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -5 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					add_piety = medium_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0031.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0031.c_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -15 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_dawa_dawa_p10
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 10 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 10 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_dawa.0032 = {
+	type = character_event
+	title = oumma_dawa.0032.t
+	desc = oumma_dawa.0032.desc
+	theme = prison
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:brother
+		animation = scheme
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:brother ?= {
+			is_alive = yes
+			is_imprisoned_by = root
+		}
+		scope:story = {
+			NOT = { has_variable = brother_turned }
+			NOT = { has_variable = brother_walled }
+		}
+		current_date >= 904.1.1
+		scope:story = { NOT = { has_variable = seen_32 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_32 value = yes } }
+		scope:story.var:brother ?= { save_scope_as = brother }
+	}
+	option = {
+		name = oumma_dawa.0032.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		duel = {
+			skill = martial
+			target = scope:brother
+			50 = {
+				desc = oumma_dawa.0032.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0032.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 10 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_dawa_dawa_m5
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -5 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -5 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0032.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0032.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p10
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 10 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 10 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					scope:brother = {
+						if = {
+							limit = { is_imprisoned = yes }
+							release_from_prison = yes
+						}
+						move_to_pool = yes
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_dawa.0032.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_dawa_will_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 15 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		scope:brother = {
+			if = {
+				limit = { is_imprisoned = yes }
+				release_from_prison = yes
+			}
+			move_to_pool = yes
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0032.c
+		custom_tooltip = oumma_dawa_will_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = -20 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		scope:brother = {
+			if = {
+				limit = { is_imprisoned = yes }
+				release_from_prison = yes
+			}
+			move_to_pool = yes
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			vengeful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_vengefulness = 0.4 }
+		}
+	}
+}
+
+oumma_dawa.0040 = {
+	type = character_event
+	title = oumma_dawa.0040.t
+	desc = oumma_dawa.0040.desc
+	theme = debate
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_dawa.0040.a
+		trigger = {
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = c_friday } }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = c_friday value = yes } } }
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_dawa.0040.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0040.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m15
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -15 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -15 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_dawa_will_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 5 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					add_piety = medium_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0040.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0040.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p10
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 10 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 10 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_dawa.0040.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = c_rent } }
+			}
+			short_term_gold >= medium_gold_value
+		}
+		hidden_effect = { scope:story = { set_variable = { name = c_rent value = yes } } }
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_dawa_dawa_m15
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -15 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -15 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_dawa_will_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 5 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+			generous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0040.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = c_spies } }
+			}
+			short_term_gold >= minor_gold_value
+		}
+		hidden_effect = { scope:story = { set_variable = { name = c_spies value = yes } } }
+		remove_short_term_gold = minor_gold_value
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_dawa.0040.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0040.c_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m15
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -15 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -15 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					add_intrigue_lifestyle_xp = 750
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0040.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0040.c_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p5
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 5 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 5 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_dawa_will_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -5 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0040.d
+		trigger = {
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = c_clans } }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = c_clans value = yes } } }
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_dawa.0040.d_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0040.d_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_m20
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -20 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -20 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0040.d_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0040.d_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p5
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 5 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 5 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0040.e
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_dawa.0041 = {
+	type = character_event
+	title = oumma_dawa.0041.t
+	desc = oumma_dawa.0041.desc
+	theme = stewardship
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_dawa.0041.a
+		trigger = {
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = w_wall } }
+			}
+			short_term_gold >= medium_gold_value
+		}
+		hidden_effect = { scope:story = { set_variable = { name = w_wall value = yes } } }
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_dawa_will_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 15 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_dawa_wall_modifier years = 20 }
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0041.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = w_basins } }
+			}
+			short_term_gold >= medium_gold_value
+		}
+		hidden_effect = { scope:story = { set_variable = { name = w_basins value = yes } } }
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_dawa_will_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 15 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_dawa_basins_tt
+		hidden_effect = {
+			title:c_kairwan = { add_county_modifier = { modifier = oumma_dawa_basin_modifier } }
+		}
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0041.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = w_ribats } }
+			}
+			short_term_gold >= minor_gold_value
+		}
+		hidden_effect = { scope:story = { set_variable = { name = w_ribats value = yes } } }
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_dawa_will_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 10 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_dawa_dawa_m5
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -5 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -5 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_dawa_ribat_modifier years = 20 }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_dawa.0041.d
+		trigger = {
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = camels } }
+			}
+			short_term_gold >= minor_gold_value
+		}
+		hidden_effect = { scope:story = { set_variable = { name = camels value = yes } } }
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_dawa_will_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = -15 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		custom_tooltip = oumma_dawa_camels_tt
+		hidden_effect = {
+
+		}
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_gain
+			craven = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+			ai_value_modifier = { ai_boldness = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0041.e
+		custom_tooltip = oumma_dawa_will_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = -5 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_dawa.0100 = {
+	type = character_event
+	title = oumma_dawa.0100.t
+	desc = oumma_dawa.0100.desc
+	theme = war
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:mahdi
+		animation = personality_zealous
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+	}
+	immediate = {
+		random_character_war = {
+			limit = { using_cb = oumma_rival_mahdi_war }
+			primary_attacker = { save_scope_as = mahdi }
+		}
+	}
+	option = {
+		name = oumma_dawa.0100.a
+		custom_tooltip = oumma_dawa_will_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 15 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_boldness = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0100.b
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_dawa.0100.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0100.b_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 20 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0100.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0100.b_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -10 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		custom_tooltip = oumma_dawa_write_baghdad_tt
+		hidden_effect = {
+			title:d_sunni.holder ?= { trigger_event = { id = oumma_dawa.0023 days = 60 } }
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_dawa.0100.c
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_dawa_riders_tt
+		hidden_effect = {
+			spawn_army = {
+				name = oumma_dawa_host_army
+				levies = {
+					value = 800
+					if = {
+						limit = { root = { is_ai = yes } }
+						multiply = 0.4
+					}
+				}
+				men_at_arms = { type = light_horsemen stacks = 5 }
+				location = root.capital_province
+				uses_supply = no
+				inheritable = yes
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+}
+
+oumma_dawa.0101 = {
+	type = character_event
+	title = oumma_dawa.0101.t
+	desc = oumma_dawa.0101.desc
+	theme = war
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = throne_room_ruler
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_101 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_101 value = yes } }
+	}
+	option = {
+		name = oumma_dawa.0101.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		random_list = {
+			60 = {
+				desc = oumma_dawa.0101.a_1
+				modifier = {
+					add = 25
+					scope:story.var:will >= 55
+				}
+				send_interface_toast = {
+					title = oumma_dawa.0101.a_1
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 10 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					spawn_army = {
+						name = oumma_dawa_city_army
+						levies = {
+							value = 2500
+							if = {
+								limit = { root = { is_ai = yes } }
+								multiply = 0.4
+							}
+						}
+						men_at_arms = { type = bowmen stacks = 4 }
+						location = root.capital_province
+						uses_supply = no
+						inheritable = yes
+					}
+				}
+			}
+			40 = {
+				desc = oumma_dawa.0101.a_2
+				send_interface_toast = {
+					title = oumma_dawa.0101.a_2
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -10 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					spawn_army = {
+						name = oumma_dawa_city_army
+						levies = {
+							value = 700
+							if = {
+								limit = { root = { is_ai = yes } }
+								multiply = 0.4
+							}
+						}
+						men_at_arms = { type = bowmen stacks = 1 }
+						location = root.capital_province
+						uses_supply = no
+						inheritable = yes
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0101.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_dawa_will_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = -5 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_dawa_half_pay_tt
+		hidden_effect = {
+			spawn_army = {
+				name = oumma_dawa_city_army
+				levies = {
+					value = 1200
+					if = {
+						limit = { root = { is_ai = yes } }
+						multiply = 0.4
+					}
+				}
+				men_at_arms = { type = bowmen stacks = 2 }
+				location = root.capital_province
+				uses_supply = no
+				inheritable = yes
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0101.c
+		custom_tooltip = oumma_dawa_will_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = -10 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			generous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_dawa.0102 = {
+	type = character_event
+	title = oumma_dawa.0102.t
+	desc = oumma_dawa.0102.desc
+	theme = war
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_102 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_102 value = yes } }
+	}
+	option = {
+		name = oumma_dawa.0102.a
+		custom_tooltip = oumma_dawa_dawa_m10
+		hidden_effect = {
+			change_global_variable = { name = oumma_dawa add = -10 }
+			clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+			scope:story ?= {
+				change_variable = { name = dawa add = -10 }
+				clamp_variable = { name = dawa min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_dawa_will_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = -10 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			vengeful = minor_stress_impact_loss
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_vengefulness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0102.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_dawa.0102.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0102.b_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 15 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_dawa_dawa_m5
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -5 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -5 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0102.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0102.b_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_dawa_p5
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 5 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 5 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_dawa_will_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -5 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_dawa.0102.c
+		custom_tooltip = oumma_dawa_will_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 10 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_dawa.0103 = {
+	type = character_event
+	title = oumma_dawa.0103.t
+	desc = oumma_dawa.0103.desc
+	theme = dread
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = personality_dishonorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_103 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_103 value = yes } }
+	}
+	option = {
+		name = oumma_dawa.0103.a
+		custom_tooltip = oumma_dawa_will_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 20 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_dawa_false_victory_modifier years = 1 }
+		add_dread = medium_dread_gain
+		add_piety = major_piety_loss
+		hidden_effect = { scope:story = { set_variable = { name = false_victory value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			just = major_stress_impact_gain
+			compassionate = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_honor = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0103.b
+		custom_tooltip = oumma_dawa_will_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 5 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0103.c
+		duel = {
+			skill = diplomacy
+			value = high_skill_rating
+			50 = {
+				desc = oumma_dawa.0103.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0103.c_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 30 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_gain
+					}
+					spawn_army = {
+						name = oumma_dawa_city_army
+						levies = {
+							value = 1500
+							if = {
+								limit = { root = { is_ai = yes } }
+								multiply = 0.4
+							}
+						}
+						men_at_arms = { type = bowmen stacks = 2 }
+						location = root.capital_province
+						uses_supply = no
+						inheritable = yes
+					}
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0103.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0103.c_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -20 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_honor = 0.4 }
+		}
+	}
+}
+
+oumma_dawa.0104 = {
+	type = character_event
+	title = oumma_dawa.0104.t
+	desc = oumma_dawa.0104.desc
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:prince
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+		any_close_or_extended_family_member = {
+			is_adult = yes
+			is_male = yes
+			is_alive = yes
+			is_imprisoned = no
+			is_courtier_of = root
+		}
+		scope:story = { NOT = { has_variable = seen_104 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_104 value = yes } }
+		random_close_or_extended_family_member = {
+			limit = {
+				is_adult = yes
+				is_male = yes
+				is_alive = yes
+				is_imprisoned = no
+				is_courtier_of = root
+			}
+			weight = {
+				base = 1
+				modifier = { add = 10 martial >= 12 }
+			}
+			save_scope_as = prince
+		}
+	}
+	option = {
+		name = oumma_dawa.0104.a
+		custom_tooltip = oumma_dawa_will_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 10 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_dawa_prince_modifier years = 3 }
+		scope:prince ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		stress_and_fulfillment_impact = {
+			trusting = minor_stress_impact_loss
+			paranoid = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_dawa.0104.b
+		custom_tooltip = oumma_dawa_will_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 5 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_dawa_prince_modifier years = 1 }
+		scope:prince ?= { add_opinion = { target = root modifier = insult_opinion opinion = -25 } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_dawa.0104.c
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_dawa.0104.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0104.c_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 20 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_dawa_prince_modifier years = 2 }
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0104.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0104.c_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -15 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_dawa.0105 = {
+	type = character_event
+	title = oumma_dawa.0105.t
+	desc = oumma_dawa.0105.desc
+	theme = diplomacy
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:preacher
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+		scope:story.var:preacher ?= { is_alive = yes is_imprisoned = no }
+
+		scope:story = { NOT = { has_variable = seen_105 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_105 value = yes } }
+		scope:story.var:preacher ?= { save_scope_as = preacher }
+	}
+	option = {
+		name = oumma_dawa.0105.a
+		custom_tooltip = oumma_dawa_will_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 15 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_dawa.0105.b
+		duel = {
+			skill = diplomacy
+			target = scope:preacher
+			50 = {
+				desc = oumma_dawa.0105.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0105.b_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 5 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					spawn_army = {
+						name = oumma_dawa_host_army
+						levies = {
+							value = 1200
+							if = {
+								limit = { root = { is_ai = yes } }
+								multiply = 0.4
+							}
+						}
+						men_at_arms = { type = light_horsemen stacks = 3 }
+						location = root.capital_province
+						uses_supply = no
+						inheritable = yes
+					}
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0105.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0105.b_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -15 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_dawa.0105.c
+		add_stress = major_stress_loss
+		add_prestige = major_prestige_loss
+		custom_tooltip = oumma_dawa_will_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = -30 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		trigger_event = { id = oumma_dawa.0109 days = { 5 10 } }
+		ai_chance = {
+			base = 3
+			modifier = { factor = 3 has_trait = craven }
+		}
+	}
+}
+
+oumma_dawa.0106 = {
+	type = character_event
+	title = oumma_dawa.0106.t
+	desc = oumma_dawa.0106.desc
+	theme = battle
+	override_background = { reference = terrain }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+		scope:story.var:preacher ?= { is_alive = yes is_imprisoned = no }
+
+		scope:story = { NOT = { has_variable = seen_106 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_106 value = yes } }
+		scope:story.var:preacher ?= { save_scope_as = preacher }
+	}
+	option = {
+		name = oumma_dawa.0106.a
+		duel = {
+			skill = martial
+			target = scope:preacher
+			50 = {
+				desc = oumma_dawa.0106.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0106.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 20 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_dawa_dawa_m10
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = -10 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = -10 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_dawa_prince_modifier years = 2 }
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0106.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0106.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -15 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_dawa_broken_modifier years = 1 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_dawa.0106.b
+		random_list = {
+			45 = {
+				desc = oumma_dawa.0106.b_1
+				modifier = {
+					add = 20
+					has_character_modifier = oumma_dawa_prince_modifier
+				}
+				send_interface_toast = {
+					title = oumma_dawa.0106.b_1
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 25 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					add_prestige = massive_prestige_gain
+				}
+			}
+			55 = {
+				desc = oumma_dawa.0106.b_2
+				send_interface_toast = {
+					title = oumma_dawa.0106.b_2
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_m25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -25 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_dawa_broken_modifier years = 2 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0106.c
+		custom_tooltip = oumma_dawa_will_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = -10 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_loss
+			brave = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_dawa.0107 = {
+	type = character_event
+	title = oumma_dawa.0107.t
+	desc = oumma_dawa.0107.desc
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_107 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_107 value = yes } }
+	}
+	option = {
+		name = oumma_dawa.0107.a
+		custom_tooltip = oumma_dawa_will_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 15 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_dread = minor_dread_gain
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_dawa.0107.b
+		random_list = {
+			50 = {
+				desc = oumma_dawa.0107.b_1
+				send_interface_toast = {
+					title = oumma_dawa.0107.b_1
+					left_icon = root
+					add_stress = medium_stress_loss
+					hidden_effect = { scope:story = { set_variable = { name = camels value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0107.b_2
+				send_interface_toast = {
+					title = oumma_dawa.0107.b_2
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = -20 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = camels value = yes } } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_dawa.0107.c
+		custom_tooltip = oumma_dawa_will_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = -20 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		trigger_event = { id = oumma_dawa.0109 days = 2 }
+		stress_and_fulfillment_impact = {
+			craven = major_stress_impact_loss
+			brave = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 2
+			modifier = { factor = 5 scope:story.var:will <= 25 }
+		}
+	}
+}
+
+oumma_dawa.0108 = {
+	type = character_event
+	title = oumma_dawa.0108.t
+	desc = oumma_dawa.0108.desc
+	theme = realm
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+	}
+	option = {
+		name = oumma_dawa.0108.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_dawa.0108.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0108.a_win
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 30 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_dawa.0108.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_dawa.0108.a_lose
+					left_icon = root
+					custom_tooltip = oumma_dawa_will_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = will add = 5 }
+							clamp_variable = { name = will min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_dawa_dawa_p10
+					hidden_effect = {
+						change_global_variable = { name = oumma_dawa add = 10 }
+						clamp_global_variable = { name = oumma_dawa min = 0 max = 100 }
+						scope:story ?= {
+							change_variable = { name = dawa add = 10 }
+							clamp_variable = { name = dawa min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0108.b
+		custom_tooltip = oumma_dawa_will_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 10 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		add_character_modifier = { modifier = oumma_dawa_broken_modifier years = 1 }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_compassion = -0.4 }
+		}
+	}
+	option = {
+		name = oumma_dawa.0108.c
+		custom_tooltip = oumma_dawa_aman_tt
+		hidden_effect = {
+			scope:story = { set_variable = { name = aman value = yes } }
+		}
+		oumma_dawa_flight_effect = yes
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			arrogant = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 8
+		}
+	}
+}
+
+oumma_dawa.0109 = {
+	type = character_event
+	title = oumma_dawa.0109.t
+	desc = oumma_dawa.0109.desc
+	theme = disaster
+	override_background = { reference = burning_building }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+	}
+	option = {
+		name = oumma_dawa.0109.a
+		trigger = {
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { NOT = { has_variable = camels } }
+			}
+		}
+		add_gold = medium_gold_value
+		oumma_dawa_flight_effect = yes
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0109.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_dawa_past_choice_tt
+				scope:story = { has_variable = camels }
+			}
+		}
+		random_list = {
+			70 = {
+				desc = oumma_dawa.0109.b_1
+				send_interface_toast = {
+					title = oumma_dawa.0109.b_1
+					left_icon = root
+					add_gold = massive_gold_value
+				}
+			}
+			30 = {
+				desc = oumma_dawa.0109.b_2
+				send_interface_toast = {
+					title = oumma_dawa.0109.b_2
+					left_icon = root
+					add_gold = medium_gold_value
+				}
+			}
+		}
+		oumma_dawa_flight_effect = yes
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_dawa.0109.c
+		custom_tooltip = oumma_dawa_will_p35
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 35 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_stress = medium_stress_gain
+		spawn_army = {
+			name = oumma_dawa_city_army
+			levies = {
+				value = 1000
+				if = {
+					limit = { root = { is_ai = yes } }
+					multiply = 0.4
+				}
+			}
+			men_at_arms = { type = bowmen stacks = 2 }
+			location = root.capital_province
+			uses_supply = no
+			inheritable = yes
+		}
+		stress_and_fulfillment_impact = {
+			brave = major_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_dawa.0110 = {
+	type = character_event
+	title = oumma_dawa.0110.t
+	desc = oumma_dawa.0110.desc
+	theme = war
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_110 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_110 value = yes } }
+	}
+	option = {
+		name = oumma_dawa.0110.a
+		custom_tooltip = oumma_dawa_will_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 10 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_dawa.0110.b
+		custom_tooltip = oumma_dawa_will_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = will add = 5 }
+				clamp_variable = { name = will min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_dawa.0111 = {
+	type = character_event
+	title = oumma_dawa.0111.t
+	desc = oumma_dawa.0111.desc
+	theme = war
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = war }
+
+		scope:story = { NOT = { has_variable = seen_111 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_111 value = yes } }
+	}
+	option = {
+		name = oumma_dawa.0111.a
+		add_character_modifier = { modifier = oumma_dawa_defiant_modifier years = 3 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_stress = major_stress_loss
+		spawn_army = {
+			name = oumma_dawa_city_army
+			levies = {
+				value = 1800
+				if = {
+					limit = { root = { is_ai = yes } }
+					multiply = 0.4
+				}
+			}
+			men_at_arms = { type = bowmen stacks = 3 }
+			location = root.capital_province
+			uses_supply = no
+			inheritable = yes
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+oumma_dawa.0120 = {
+	type = character_event
+	title = oumma_dawa.0120.t
+	desc = oumma_dawa.0120.desc
+	theme = travel
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		is_alive = yes
+		highest_held_title_tier < tier_kingdom
+	}
+	option = {
+		name = oumma_dawa.0120.a
+		add_pressed_claim = title:k_africa
+		add_character_modifier = { modifier = oumma_dawa_exile_modifier years = 5 }
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_loss
+			stubborn = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_dawa.0120.b
+		add_piety = massive_piety_gain
+		add_stress = major_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0120.c
+		add_stress = massive_stress_loss
+		add_prestige = medium_prestige_loss
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_loss
+			arrogant = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_dawa.0121 = {
+	type = character_event
+	title = oumma_dawa.0121.t
+	desc = oumma_dawa.0121.desc
+	theme = crown
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:attacker
+		animation = prisonhouse
+	}
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+	}
+	immediate = {
+		add_character_modifier = { modifier = oumma_dawa_victor_modifier years = 40 }
+	}
+	option = {
+		name = oumma_dawa.0121.a
+		trigger = {
+			scope:attacker ?= {
+				is_alive = yes
+				is_imprisoned_by = root
+			}
+		}
+		scope:attacker = { death = { death_reason = death_execution killer = root } }
+		add_dread = medium_dread_gain
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_dawa.0121.b
+		trigger = {
+			scope:attacker ?= {
+				is_alive = yes
+				is_imprisoned_by = root
+			}
+			title:d_sunni.holder ?= {
+				is_alive = yes
+				this != root
+			}
+		}
+		custom_tooltip = oumma_dawa_to_baghdad_tt
+		hidden_effect = {
+			scope:attacker = { release_from_prison = yes }
+			title:d_sunni.holder = {
+				imprison = { target = scope:attacker type = dungeon }
+				add_opinion = { target = root modifier = grateful_opinion opinion = 60 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		add_prestige = major_prestige_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_dawa.0121.c
+		trigger = {
+			scope:attacker ?= {
+				is_alive = yes
+				is_imprisoned_by = root
+			}
+		}
+		add_learning_lifestyle_xp = 2000
+		add_stress = medium_stress_loss
+		add_piety = minor_piety_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_dawa.0121.d
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_dawa.0023 = {
+	type = character_event
+	title = oumma_dawa.0023.t
+	desc = oumma_dawa.0023.desc
+	theme = diplomacy
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		has_title = title:d_sunni
+		is_landed = yes
+	}
+	option = {
+		name = oumma_dawa.0023.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		custom_tooltip = oumma_dawa_gold_west_tt
+		hidden_effect = {
+			title:c_kairwan.holder.top_liege ?= {
+				add_gold = medium_gold_value
+				add_opinion = { target = root modifier = grateful_opinion opinion = 40 }
+				random_owned_story = {
+					limit = { story_type = oumma_story_dawa }
+					change_variable = { name = will add = 15 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_dawa.0023.b
+		add_piety = medium_piety_gain
+		custom_tooltip = oumma_dawa_letter_west_tt
+		hidden_effect = {
+			title:c_kairwan.holder.top_liege ?= {
+				random_owned_story = {
+					limit = { story_type = oumma_story_dawa }
+					change_variable = { name = will add = 8 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_dawa.0023.c
+		add_stress = minor_stress_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}

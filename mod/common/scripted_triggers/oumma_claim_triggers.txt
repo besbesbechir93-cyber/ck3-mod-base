@@ -1,0 +1,36 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_claimant_story.py : ne pas modifier à la main.
+
+# scope = personnage. Peut-il rêver du califat ? Un non-musulman le peut s'il vit en terre d'islam.
+oumma_claim_dreamer_trigger = {
+	is_adult = yes
+	is_ruler = yes
+	oumma_is_caliph_trigger = no
+	NOT = {
+		any_owned_story = {
+			OR = {
+				story_type = oumma_story_claimant
+				story_type = oumma_story_cordoba
+				story_type = oumma_story_almohad
+				story_type = oumma_story_mahdi
+			}
+		}
+	}
+	OR = {
+		oumma_is_muslim_trigger = yes
+		location.county ?= { religion = religion:islam_religion }
+	}
+}
+
+oumma_claim_story_trigger = {
+	any_owned_story = {
+		story_type = oumma_story_claimant
+		var:phase < 3
+	}
+}
+
+# scope = prétendant qui tient une terre à lui.
+oumma_claim_ready_land_trigger = {
+	is_landed = yes
+	is_independent_ruler = yes
+	highest_held_title_tier >= tier_duchy
+}

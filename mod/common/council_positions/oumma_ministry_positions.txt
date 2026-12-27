@@ -1,0 +1,261 @@
+﻿# Écrit par tools/gen/v09/gen_ministries.py.
+
+oumma_minister_amir = {
+	skill = martial
+
+	name = oumma_minister_amir
+
+	tooltip = oumma_minister_amir_desc
+
+	valid_position = {
+		oumma_caliphal_has_ministries_trigger = yes
+		oumma_caliphal_separation_active_trigger = yes
+	}
+
+	modifier = {
+		name = oumma_minister_amir_modifier
+		monthly_martial_lifestyle_xp_gain_mult = 0.05
+		scale = council_scaled_by_liege_tier
+	}
+
+	modifier = {
+		name = oumma_minister_amir_modifier
+		monthly_prestige = 1
+		scale = council_scaled_monthly_income
+	}
+
+	modifier = {
+		name = oumma_minister_amir_modifier
+		monthly_influence = 1
+		scale = council_scaled_admin_value
+	}
+
+	council_owner_modifier = {
+		name = learn_on_the_job_modifier
+		martial = 1
+		scale = marshal_learn_on_the_job_scale
+	}
+
+	council_owner_modifier = {
+		name = reliable_house_modifier
+		martial = 1
+		scale = marshal_reliable_house_scale
+	}
+
+	valid_character = {
+		exists = root.liege_or_court_owner
+		oumma_caliphal_council_seat_trigger = { OFFICE = amir }
+	}
+
+	on_get_position = {
+		got_council_position_effect = yes
+		oumma_caliphal_seated_minister_effect = { OFFICE = amir }
+	}
+
+	on_fired_from_position = {
+		oumma_caliphal_unseated_minister_effect = { OFFICE = amir }
+		fired_from_council_position_effect = yes
+	}
+
+	portrait_animation = marshal
+
+	barbershop_data = {
+		position = { 918.0 172.0 }
+		click_to_front = no
+	}
+}
+
+oumma_minister_provinces = {
+	skill = diplomacy
+
+	name = oumma_minister_provinces
+
+	tooltip = oumma_minister_provinces_desc
+
+	valid_position = {
+		oumma_caliphal_has_ministries_trigger = yes
+		oumma_caliphal_separation_active_trigger = yes
+	}
+
+	modifier = {
+		name = oumma_minister_provinces_modifier
+		monthly_diplomacy_lifestyle_xp_gain_mult = 0.05
+		scale = council_scaled_by_liege_tier
+	}
+
+	modifier = {
+		name = oumma_minister_provinces_modifier
+		monthly_prestige = 1
+		scale = council_scaled_monthly_income
+	}
+
+	modifier = {
+		name = oumma_minister_provinces_modifier
+		monthly_influence = 1
+		scale = council_scaled_admin_value
+	}
+
+	council_owner_modifier = {
+		name = learn_on_the_job_modifier
+		diplomacy = 1
+		scale = chancellor_learn_on_the_job_scale
+	}
+
+	council_owner_modifier = {
+		name = reliable_house_modifier
+		diplomacy = 1
+		scale = chancellor_reliable_house_scale
+	}
+
+	valid_character = {
+		exists = root.liege_or_court_owner
+		oumma_caliphal_council_seat_trigger = { OFFICE = provinces }
+	}
+
+	on_get_position = {
+		got_council_position_effect = yes
+		oumma_caliphal_seated_minister_effect = { OFFICE = provinces }
+	}
+
+	on_fired_from_position = {
+		oumma_caliphal_unseated_minister_effect = { OFFICE = provinces }
+		fired_from_council_position_effect = yes
+	}
+
+	portrait_animation = chancellor
+
+	barbershop_data = {
+		position = { 918.0 172.0 }
+		click_to_front = no
+	}
+}
+
+oumma_minister_justice = {
+	skill = learning
+
+	name = oumma_minister_justice
+
+	tooltip = oumma_minister_justice_desc
+
+	valid_position = {
+		oumma_caliphal_has_ministries_trigger = yes
+		oumma_caliphal_justice_active_trigger = yes
+	}
+
+	modifier = {
+		name = oumma_minister_justice_modifier
+		monthly_learning_lifestyle_xp_gain_mult = 0.05
+		scale = council_scaled_by_liege_tier
+	}
+
+	modifier = {
+		name = oumma_minister_justice_modifier
+		monthly_prestige = 1
+		scale = council_scaled_monthly_income
+	}
+
+	modifier = {
+		name = oumma_minister_justice_modifier
+		monthly_influence = 1
+		scale = council_scaled_admin_value
+	}
+
+	council_owner_modifier = {
+		name = learn_on_the_job_modifier
+		learning = 1
+		scale = court_chaplain_learn_on_the_job_scale
+	}
+
+	council_owner_modifier = {
+		name = reliable_house_modifier
+		learning = 1
+		scale = court_chaplain_reliable_house_scale
+	}
+
+	valid_character = {
+		exists = root.liege_or_court_owner
+		oumma_caliphal_council_seat_trigger = { OFFICE = justice }
+	}
+
+	on_get_position = {
+		got_council_position_effect = yes
+		oumma_caliphal_seated_minister_effect = { OFFICE = justice }
+	}
+
+	on_fired_from_position = {
+		oumma_caliphal_unseated_minister_effect = { OFFICE = justice }
+		fired_from_council_position_effect = yes
+	}
+
+	portrait_animation = page_flipping
+
+	barbershop_data = {
+		position = { 918.0 172.0 }
+		click_to_front = no
+	}
+}
+
+oumma_minister_works = {
+	skill = stewardship
+
+	name = oumma_minister_works
+
+	tooltip = oumma_minister_works_desc
+
+	valid_position = {
+		oumma_caliphal_has_ministries_trigger = yes
+		oumma_caliphal_separation_active_trigger = yes
+	}
+
+	modifier = {
+		name = oumma_minister_works_modifier
+		monthly_stewardship_lifestyle_xp_gain_mult = 0.05
+		scale = council_scaled_by_liege_tier
+	}
+
+	modifier = {
+		name = oumma_minister_works_modifier
+		monthly_prestige = 1
+		scale = council_scaled_monthly_income
+	}
+
+	modifier = {
+		name = oumma_minister_works_modifier
+		monthly_influence = 1
+		scale = council_scaled_admin_value
+	}
+
+	council_owner_modifier = {
+		name = learn_on_the_job_modifier
+		stewardship = 1
+		scale = steward_learn_on_the_job_scale
+	}
+
+	council_owner_modifier = {
+		name = reliable_house_modifier
+		stewardship = 1
+		scale = steward_reliable_house_scale
+	}
+
+	valid_character = {
+		exists = root.liege_or_court_owner
+		oumma_caliphal_council_seat_trigger = { OFFICE = works }
+	}
+
+	on_get_position = {
+		got_council_position_effect = yes
+		oumma_caliphal_seated_minister_effect = { OFFICE = works }
+	}
+
+	on_fired_from_position = {
+		oumma_caliphal_unseated_minister_effect = { OFFICE = works }
+		fired_from_council_position_effect = yes
+	}
+
+	portrait_animation = steward
+
+	barbershop_data = {
+		position = { 918.0 172.0 }
+		click_to_front = no
+	}
+}

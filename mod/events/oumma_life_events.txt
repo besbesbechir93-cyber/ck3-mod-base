@@ -1,0 +1,1469 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_lords_life.py : ne pas modifier à la main.
+namespace = oumma_life
+
+oumma_life.0001 = {
+	type = character_event
+	title = oumma_life.0001.t
+	desc = oumma_life.0001.desc
+	theme = stewardship
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_1 }
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_1 years = 40 }
+	}
+	option = {
+		name = oumma_life.0001.a
+		capital_county = { change_county_control = 5 }
+		hidden_effect = { trigger_event = { id = oumma_life.0002 days = { 500 900 } } }
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0001.b
+		capital_county = { add_popular_opinion = 5 }
+		hidden_effect = { trigger_event = { id = oumma_life.0003 days = { 400 800 } } }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_life.0001.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		capital_county = { change_prosperity_progress_with_overflow = 20 }
+		capital_county = { add_popular_opinion = 10 }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_life.0002 = {
+	type = character_event
+	title = oumma_life.0002.t
+	desc = oumma_life.0002.desc
+	theme = stewardship
+	override_background = { reference = bp1_courtyard_mena }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+	}
+	option = {
+		name = oumma_life.0002.a
+		capital_county = { add_popular_opinion = 5 }
+		capital_county = { change_county_control = -5 }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_life.0002.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		capital_county = { change_prosperity_progress_with_overflow = 25 }
+		capital_county = { add_popular_opinion = 10 }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_life.0002.c
+		capital_county = { change_county_control = 10 }
+		capital_county = { add_popular_opinion = -10 }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_life.0003 = {
+	type = character_event
+	title = oumma_life.0003.t
+	desc = oumma_life.0003.desc
+	theme = stewardship
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+	}
+	option = {
+		name = oumma_life.0003.a
+		add_stress = medium_stress_loss
+		capital_county = { change_county_control = 5 }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_life.0003.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		capital_county = { add_county_modifier = { modifier = oumma_life_school_modifier years = 30 } }
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0003.c
+		add_gold = minor_gold_value
+		capital_county = { add_popular_opinion = -10 }
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_life.0010 = {
+	type = character_event
+	title = oumma_life.0010.t
+	desc = oumma_life.0010.desc
+	theme = martial
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:bandit
+		animation = personality_cynical
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_10 }
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_10 years = 40 }
+		hidden_effect = {
+			save_scope_as = lord
+			create_character = {
+				employer = root
+				gender_female_chance = 0
+				age = 44
+				faith = root.faith
+				rite = root.rite
+				culture = root.capital_county.culture
+				dynasty = none
+				trait = education_martial_3
+				random_traits = yes
+				save_scope_as = bandit
+			}
+		}
+	}
+	option = {
+		name = oumma_life.0010.a
+		add_character_modifier = { modifier = oumma_life_captain_modifier years = 10 }
+		capital_county = { change_county_control = 10 }
+		hidden_effect = { trigger_event = { id = oumma_life.0011 days = { 700 1300 } } }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+			trusting = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0010.b
+		add_dread = medium_dread_gain
+		capital_county = { change_county_control = 5 }
+		capital_county = { add_popular_opinion = -10 }
+		scope:bandit = { death = { death_reason = death_execution killer = root } }
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_life.0010.c
+		capital_county = { add_popular_opinion = 5 }
+		scope:bandit = { move_to_pool = yes }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_life.0011 = {
+	type = character_event
+	title = oumma_life.0011.t
+	desc = oumma_life.0011.desc
+	theme = family
+	override_background = { reference = bp1_courtyard_mena }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	right_portrait = {
+		character = scope:bandit
+		animation = shame
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		scope:bandit ?= { is_alive = yes }
+		has_character_modifier = oumma_life_captain_modifier
+	}
+	option = {
+		name = oumma_life.0011.a
+		add_character_modifier = { modifier = oumma_life_captain_modifier years = 25 }
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_life.0011.b
+		capital_county = { change_county_control = 10 }
+		remove_character_modifier = oumma_life_captain_modifier
+		scope:bandit = { move_to_pool = yes }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_life.0011.c
+		capital_county = { add_popular_opinion = 5 }
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_life.0020 = {
+	type = character_event
+	title = oumma_life.0020.t
+	desc = oumma_life.0020.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_20 }
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_20 years = 40 }
+	}
+	option = {
+		name = oumma_life.0020.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		add_character_modifier = { modifier = oumma_life_qibla_modifier years = 30 }
+		capital_county = { add_popular_opinion = -10 }
+		add_piety = medium_piety_gain
+		hidden_effect = { trigger_event = { id = oumma_life.0021 days = { 400 700 } } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_life.0020.b
+		add_piety = minor_piety_gain
+		capital_county = { add_popular_opinion = 5 }
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0020.c
+		capital_county = { add_county_modifier = { modifier = oumma_life_crooked_modifier years = 30 } }
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+			cynical = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_life.0021 = {
+	type = character_event
+	title = oumma_life.0021.t
+	desc = oumma_life.0021.desc
+	theme = learning
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+	}
+	option = {
+		name = oumma_life.0021.a
+		add_prestige = medium_prestige_gain
+		capital_county = { add_popular_opinion = 15 }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_life.0021.b
+		add_stress = medium_stress_loss
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_life.0030 = {
+	type = character_event
+	title = oumma_life.0030.t
+	desc = oumma_life.0030.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_30 }
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_30 years = 40 }
+	}
+	option = {
+		name = oumma_life.0030.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		add_prestige = medium_prestige_gain
+		hidden_effect = { trigger_event = { id = oumma_life.0031 days = { 900 1600 } } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_life.0030.b
+		remove_short_term_gold = minor_gold_value
+		hidden_effect = { trigger_event = { id = oumma_life.0031 days = { 1100 1800 } } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_life.0030.c
+		add_prestige = medium_prestige_loss
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_life.0031 = {
+	type = character_event
+	title = oumma_life.0031.t
+	desc = oumma_life.0031.desc
+	theme = friendly
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = eating
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+	}
+	option = {
+		name = oumma_life.0031.a
+		add_gold = major_gold_value
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_loss
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_life.0031.b
+		capital_county = { add_popular_opinion = 20 }
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_life.0040 = {
+	type = character_event
+	title = oumma_life.0040.t
+	desc = oumma_life.0040.desc
+	theme = disaster
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_40 }
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_40 years = 40 }
+	}
+	option = {
+		name = oumma_life.0040.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		capital_county = { add_popular_opinion = 25 }
+		capital_county = { add_county_modifier = { modifier = oumma_life_locust_modifier years = 3 } }
+		hidden_effect = { trigger_event = { id = oumma_life.0041 days = { 700 1000 } } }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_life.0040.b
+		remove_short_term_gold = minor_gold_value
+		capital_county = { add_popular_opinion = 10 }
+		capital_county = { add_county_modifier = { modifier = oumma_life_locust_modifier years = 2 } }
+		hidden_effect = { trigger_event = { id = oumma_life.0041 days = { 700 1000 } } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0040.c
+		add_piety = minor_piety_gain
+		capital_county = { add_popular_opinion = -10 }
+		capital_county = { add_county_modifier = { modifier = oumma_life_locust_modifier years = 5 } }
+		capital_county = { change_county_control = -5 }
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_life.0041 = {
+	type = character_event
+	title = oumma_life.0041.t
+	desc = oumma_life.0041.desc
+	theme = friendly
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+	}
+	option = {
+		name = oumma_life.0041.a
+		add_stress = major_stress_loss
+		capital_county = { add_popular_opinion = 10 }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_life.0041.b
+		remove_short_term_gold = minor_gold_value
+		add_stress = medium_stress_loss
+		capital_county = { add_popular_opinion = 10 }
+		stress_and_fulfillment_impact = {
+			generous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_life.0050 = {
+	type = character_event
+	title = oumma_life.0050.t
+	desc = oumma_life.0050.desc
+	theme = hunting
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_50 }
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_50 years = 40 }
+	}
+	option = {
+		name = oumma_life.0050.a
+		hidden_effect = { trigger_event = { id = oumma_life.0051 days = { 40 90 } } }
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_life.0050.b
+		duel = {
+			skill = prowess
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_life.0050.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0050.b_win
+					left_icon = root
+					add_stress = major_stress_loss
+					hidden_effect = { trigger_event = { id = oumma_life.0051 days = { 40 90 } } }
+				}
+			}
+			50 = {
+				desc = oumma_life.0050.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0050.b_lose
+					left_icon = root
+					add_stress = minor_stress_gain
+					hidden_effect = { trigger_event = { id = oumma_life.0051 days = { 40 90 } } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_life.0050.c
+		add_character_modifier = { modifier = oumma_life_mare_modifier years = 12 }
+		hidden_effect = { trigger_event = { id = oumma_life.0052 days = { 60 150 } } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			greedy = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_life.0051 = {
+	type = character_event
+	title = oumma_life.0051.t
+	desc = oumma_life.0051.desc
+	theme = friendly
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+	}
+	option = {
+		name = oumma_life.0051.a
+		add_piety = minor_piety_gain
+		add_prestige = medium_prestige_gain
+		hidden_effect = { trigger_event = { id = oumma_life.0053 days = { 1500 2600 } } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_life.0051.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_life.0051.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0051.b_win
+					left_icon = root
+					hidden_effect = { trigger_event = { id = oumma_life.0053 days = { 1500 2600 } } }
+				}
+			}
+			50 = {
+				desc = oumma_life.0051.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0051.b_lose
+					left_icon = root
+					add_stress = minor_stress_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_life.0052 = {
+	type = character_event
+	title = oumma_life.0052.t
+	desc = oumma_life.0052.desc
+	theme = martial
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		has_character_modifier = oumma_life_mare_modifier
+	}
+	option = {
+		name = oumma_life.0052.a
+		remove_character_modifier = oumma_life_mare_modifier
+		add_prestige = medium_prestige_loss
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_life.0052.b
+		capital_county = { change_county_control = -15 }
+		capital_county = { add_popular_opinion = -10 }
+		add_prestige = medium_prestige_loss
+		stress_and_fulfillment_impact = {
+			stubborn = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+	option = {
+		name = oumma_life.0052.c
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		capital_county = { change_county_control = -5 }
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_life.0053 = {
+	type = character_event
+	title = oumma_life.0053.t
+	desc = oumma_life.0053.desc
+	theme = friendly
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+	}
+	option = {
+		name = oumma_life.0053.a
+		add_character_modifier = { modifier = oumma_life_mare_modifier years = 25 }
+		add_stress = major_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+}
+
+oumma_life.0060 = {
+	type = character_event
+	title = oumma_life.0060.t
+	desc = oumma_life.0060.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_60 }
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_60 years = 40 }
+	}
+	option = {
+		name = oumma_life.0060.a
+		capital_county = { add_popular_opinion = 5 }
+		add_prestige = minor_prestige_gain
+		hidden_effect = { trigger_event = { id = oumma_life.0061 days = { 500 1100 } } }
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_life.0060.b
+		add_piety = minor_piety_gain
+		hidden_effect = { trigger_event = { id = oumma_life.0061 days = { 500 1100 } } }
+		stress_and_fulfillment_impact = {
+			cynical = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_life.0060.c
+		add_piety = medium_piety_gain
+		capital_county = { add_popular_opinion = -10 }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			zealous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_zeal = 0.4 }
+		}
+	}
+}
+
+oumma_life.0061 = {
+	type = character_event
+	title = oumma_life.0061.t
+	desc = oumma_life.0061.desc
+	theme = faith
+	override_background = { reference = temple_generic }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+	}
+	option = {
+		name = oumma_life.0061.a
+		add_prestige = minor_prestige_gain
+		capital_county = { add_popular_opinion = 10 }
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0061.b
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			forgiving = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_life.0061.c
+		remove_short_term_gold = minor_gold_value
+		capital_county = { add_popular_opinion = 20 }
+		stress_and_fulfillment_impact = {
+			generous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_life.0070 = {
+	type = character_event
+	title = oumma_life.0070.t
+	desc = oumma_life.0070.desc
+	theme = family
+	override_background = { reference = bp1_courtyard_mena }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_70 }
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_70 years = 40 }
+	}
+	option = {
+		name = oumma_life.0070.a
+		remove_short_term_gold = minor_gold_value
+		add_piety = medium_piety_gain
+		hidden_effect = { trigger_event = { id = oumma_life.0071 days = { 2600 3300 } } }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			callous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_life.0070.b
+		remove_short_term_gold = minor_gold_value
+		capital_county = { add_popular_opinion = 10 }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0070.c
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_life.0070.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0070.c_win
+					left_icon = root
+					capital_county = { add_popular_opinion = 15 }
+					add_piety = medium_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_life.0070.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0070.c_lose
+					left_icon = root
+					hidden_effect = { trigger_event = { id = oumma_life.0071 days = { 2600 3300 } } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_life.0071 = {
+	type = character_event
+	title = oumma_life.0071.t
+	desc = oumma_life.0071.desc
+	theme = family
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+	}
+	option = {
+		name = oumma_life.0071.a
+		add_character_modifier = { modifier = oumma_life_office_modifier years = 25 }
+		add_stress = medium_stress_loss
+		hidden_effect = {
+			save_scope_as = lord
+			create_character = {
+				employer = root
+				gender_female_chance = 100
+				age = 8
+				faith = root.faith
+				rite = root.rite
+				culture = root.capital_county.culture
+				dynasty = none
+				trait = intellect_good_2
+				random_traits = yes
+				save_scope_as = foundling
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_life.0071.b
+		remove_short_term_gold = minor_gold_value
+		add_piety = medium_piety_gain
+		capital_county = { add_popular_opinion = 5 }
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_life.0080 = {
+	type = character_event
+	title = oumma_life.0080.t
+	desc = oumma_life.0080.desc
+	theme = stewardship
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_80 }
+		oumma_goal_has_liege_trigger = yes
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_80 years = 40 }
+		liege = { save_scope_as = liege }
+	}
+	option = {
+		name = oumma_life.0080.a
+		liege ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		capital_county = { add_popular_opinion = -15 }
+		capital_county = { change_prosperity_progress_with_overflow = -20 }
+		hidden_effect = { trigger_event = { id = oumma_life.0081 days = { 300 500 } } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_life.0080.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		liege ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 15 } }
+		capital_county = { add_popular_opinion = -5 }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0080.c
+		liege ?= { add_opinion = { target = root modifier = annoyed_opinion opinion = -15 } }
+		capital_county = { add_popular_opinion = 10 }
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_life.0081 = {
+	type = character_event
+	title = oumma_life.0081.t
+	desc = oumma_life.0081.desc
+	theme = war
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+	}
+	option = {
+		name = oumma_life.0081.a
+		capital_county = { add_popular_opinion = 15 }
+		remove_short_term_gold = minor_gold_value
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_life.0081.b
+		liege ?= { add_opinion = { target = root modifier = annoyed_opinion opinion = -10 } }
+		capital_county = { add_popular_opinion = 10 }
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_life.0081.c
+		add_stress = minor_stress_gain
+		capital_county = { add_popular_opinion = 5 }
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_life.0082 = {
+	type = character_event
+	title = oumma_life.0082.t
+	desc = oumma_life.0082.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	right_portrait = {
+		character = scope:inspector
+		animation = writing
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_82 }
+		top_liege = { has_title = title:h_dar_al_islam }
+		is_independent_ruler = no
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_82 years = 40 }
+		liege = { save_scope_as = liege }
+		hidden_effect = {
+			save_scope_as = lord
+			create_character = {
+				employer = root
+				gender_female_chance = 0
+				age = 25
+				faith = root.faith
+				rite = root.rite
+				culture = root.capital_county.culture
+				dynasty = none
+				trait = education_learning_3
+				random_traits = yes
+				save_scope_as = inspector
+			}
+		}
+	}
+	option = {
+		name = oumma_life.0082.a
+		liege ?= { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }
+		capital_county = { change_county_control = 5 }
+		hidden_effect = { trigger_event = { id = oumma_life.0083 days = { 900 1700 } } }
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_life.0082.b
+		duel = {
+			skill = stewardship
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_life.0082.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0082.b_win
+					left_icon = root
+					liege ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+				}
+			}
+			50 = {
+				desc = oumma_life.0082.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0082.b_lose
+					left_icon = root
+					liege ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -15 } }
+					capital_county = { change_county_control = -5 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_life.0082.c
+		add_stress = minor_stress_gain
+		hidden_effect = { trigger_event = { id = oumma_life.0083 days = { 900 1700 } } }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			impatient = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_life.0083 = {
+	type = character_event
+	title = oumma_life.0083.t
+	desc = oumma_life.0083.desc
+	theme = diplomacy
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:inspector
+		animation = personality_honorable
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		scope:inspector ?= { is_alive = yes }
+	}
+	option = {
+		name = oumma_life.0083.a
+		capital_county = { change_prosperity_level = 1 }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0083.b
+		capital_county = { add_popular_opinion = 25 }
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_life.0083.c
+		add_character_modifier = { modifier = oumma_life_office_modifier years = 25 }
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_life.0084 = {
+	type = character_event
+	title = oumma_life.0084.t
+	desc = oumma_life.0084.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_84 }
+		oumma_goal_has_liege_trigger = yes
+		current_date >= 909.6.1
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_84 years = 40 }
+		liege = { save_scope_as = liege }
+	}
+	option = {
+		name = oumma_life.0084.a
+		duel = {
+			skill = learning
+			value = medium_skill_rating
+			50 = {
+				desc = oumma_life.0084.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0084.a_win
+					left_icon = root
+					add_piety = medium_piety_gain
+					capital_county = { add_popular_opinion = 5 }
+				}
+			}
+			50 = {
+				desc = oumma_life.0084.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0084.a_lose
+					left_icon = root
+					capital_county = { change_county_control = -10 }
+					add_piety = minor_piety_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0084.b
+		capital_county = { change_county_control = 5 }
+		liege ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0084.c
+		add_stress = minor_stress_gain
+		add_piety = minor_piety_gain
+		add_gold = minor_gold_value
+		liege ?= { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_gain
+			cynical = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_life.0090 = {
+	type = character_event
+	title = oumma_life.0090.t
+	desc = oumma_life.0090.desc
+	theme = stewardship
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_90 }
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_90 years = 40 }
+	}
+	option = {
+		name = oumma_life.0090.a
+		capital_county = { add_popular_opinion = 15 }
+		capital_county = { change_prosperity_progress_with_overflow = 15 }
+		add_piety = minor_piety_gain
+		every_vassal = { limit = { highest_held_title_tier = tier_barony } add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_life.0090.b
+		capital_county = { add_popular_opinion = 10 }
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_life.0090.c
+		capital_county = { change_county_control = 5 }
+		capital_county = { add_popular_opinion = -10 }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_life.0091 = {
+	type = character_event
+	title = oumma_life.0091.t
+	desc = oumma_life.0091.desc
+	theme = friendly
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_91 }
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_91 years = 40 }
+	}
+	option = {
+		name = oumma_life.0091.a
+		add_prestige = medium_prestige_gain
+		add_stress = minor_stress_loss
+		capital_county = { add_popular_opinion = 10 }
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_life.0091.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_life.0091.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0091.b_win
+					left_icon = root
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_life.0091.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_life.0091.b_lose
+					left_icon = root
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_life.0091.c
+		capital_county = { change_county_control = 5 }
+		add_dread = minor_dread_gain
+		capital_county = { add_popular_opinion = -10 }
+		stress_and_fulfillment_impact = {
+			paranoid = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_life.0092 = {
+	type = character_event
+	title = oumma_life.0092.t
+	desc = oumma_life.0092.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		is_available_adult = yes
+		oumma_goal_lord_trigger = yes
+		NOT = { has_character_flag = oumma_life_seen_92 }
+		is_at_war = no
+		gold >= minor_gold_value
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_life_seen_92 years = 40 }
+	}
+	option = {
+		name = oumma_life.0092.a
+		add_stress = major_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_life.0092.b
+		add_gold = minor_gold_value
+		add_stress = minor_stress_gain
+		stress_and_fulfillment_impact = {
+			diligent = medium_stress_impact_loss
+			lazy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_life.0092.c
+		capital_county = { change_county_control = 10 }
+		stress_and_fulfillment_impact = {
+			paranoid = minor_stress_impact_loss
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}

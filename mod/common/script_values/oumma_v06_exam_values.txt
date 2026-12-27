@@ -1,39 +1,143 @@
-﻿# FICHIER GÉNÉRÉ par tools/gen/v06/gen_v06_b.py : ne pas modifier à la main.
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
 
-# Points d'indicateur gagnés par diplômé (mention bien ou mieux), doublés au grand majlis du calife
-oumma_v06_exam_front_points = {
+# scope = candidat. Degré visé : 1, 2 ou 3.
+oumma_exam_degree_sought = {
 	value = 1
-	if = { limit = { scope:oumma_exam_c.var:oumma_exam_grade >= 3 } add = 1 }
-	if = { limit = { scope:oumma_exam_host = { has_variable = oumma_exam_grand } } multiply = 2 }
-}
-oumma_v06_exam_front_points_negative = {
-	value = oumma_v06_exam_front_points
-	multiply = -1
-}
-# Récitation : un hafiz gagne 3 points (scope = candidat)
-oumma_v06_exam_hafiz_bonus = {
-	value = 0
-	if = { limit = { has_trait = oumma_hafiz } add = 3 }
-}
-# Droit : -2 si le candidat n'a pas la foi de l'organisateur, -1 s'il suit un autre madhhab (scope = candidat)
-oumma_v06_exam_law_malus = {
-	value = 0
-	if = { limit = { NOT = { faith = scope:oumma_exam_host.faith } } add = -2 }
+	if = {
+		limit = { involved_activity ?= { has_activity_type = activity_oumma_majlis } }
+		if = { limit = { has_trait = oumma_talib } value = 2 }
+		else_if = { limit = { OR = { has_trait = oumma_faqih has_trait = oumma_mujtahid } } value = 3 }
+	}
 	else_if = {
-		limit = {
-			has_variable = oumma_madhhab
-			scope:oumma_exam_host = { has_variable = oumma_madhhab }
-			NOR = { AND = { var:oumma_madhhab = flag:hanafi scope:oumma_exam_host.var:oumma_madhhab = flag:hanafi } AND = { var:oumma_madhhab = flag:maliki scope:oumma_exam_host.var:oumma_madhhab = flag:maliki } AND = { var:oumma_madhhab = flag:shafii scope:oumma_exam_host.var:oumma_madhhab = flag:shafii } AND = { var:oumma_madhhab = flag:hanbali scope:oumma_exam_host.var:oumma_madhhab = flag:hanbali } AND = { var:oumma_madhhab = flag:jafari scope:oumma_exam_host.var:oumma_madhhab = flag:jafari } }
-		}
-		add = -1
+		limit = { involved_activity ?= { has_activity_type = activity_oumma_furusiyya } }
+		if = { limit = { has_trait = oumma_faris } value = 2 }
+		else_if = { limit = { OR = { has_trait = oumma_muallim has_trait = oumma_ustadh } } value = 3 }
 	}
 }
-# Tactique : +1 par trait de commandant déjà acquis, au plus 3 (scope = candidat)
-oumma_v06_exam_tactics_bonus = {
-	value = number_of_commander_traits
-	max = 3
+
+# scope = candidat. Points à atteindre pour le degré visé.
+oumma_exam_required_score = {
+	value = 50
+	if = { limit = { oumma_exam_degree_sought = 2 } value = 60 }
+	else_if = { limit = { oumma_exam_degree_sought = 3 } value = 80 }
+	if = {
+		limit = { involved_activity ?= { oumma_exam_is_severe_trigger = yes } }
+		add = 15
+	}
+	else_if = {
+		limit = { involved_activity ?= { oumma_exam_is_lenient_trigger = yes } }
+		add = -10
+	}
 }
-oumma_v06_exam_host_prestige = {
-	value = 15
-	if = { limit = { scope:oumma_exam_host = { has_variable = oumma_exam_grand } } multiply = 2 }
+
+# Affiché à côté des avantages : seulement pour un candidat.
+oumma_exam_required_score_shown = {
+	value = 0
+	if = {
+		limit = {
+			involved_activity ?= {
+				OR = {
+					has_activity_type = activity_oumma_majlis
+					has_activity_type = activity_oumma_furusiyya
+				}
+			}
+			is_in_guest_subset = { name = entrants }
+		}
+		add = oumma_exam_required_score
+	}
+}
+
+# Une mention : vingt points de plus que demandé, comme une grande réussite de plus.
+oumma_exam_distinction_score = {
+	value = oumma_exam_required_score
+	add = imperial_examination_great_success_value
+}
+
+# Compétence à dominer dans une épreuve : elle monte avec le degré visé.
+oumma_exam_duel_difficulty = {
+	value = decent_skill_rating
+	add = { value = oumma_exam_degree_sought subtract = 1 multiply = 2 }
+}
+
+oumma_exam_advantage_mult = {
+	value = 1
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		add = { value = var:has_exam_advantage multiply = 0.5 max = 1 }
+	}
+}
+
+# Aptitude avant la première épreuve, comme imperial_examination_entry_value.
+oumma_exam_aptitude = {
+	value = 0
+	if = {
+		limit = { involved_activity ?= { has_activity_type = activity_oumma_majlis } }
+		add = learning
+		add = { value = diplomacy divide = 3 }
+		if = { limit = { has_trait = oumma_hafiz } add = 5 }
+	}
+	else = {
+		add = martial
+		add = { value = prowess divide = 2 }
+		add = number_of_commander_traits
+	}
+	add = { value = oumma_exam_degree_sought multiply = 2 }
+	round = yes
+}
+
+oumma_exam_score_value = {
+	value = 0
+	if = {
+		limit = { has_variable = imperial_examination_score }
+		add = var:imperial_examination_score
+	}
+	else = { add = oumma_exam_aptitude }
+}
+
+# Domination pour choisir l'examinateur qui signe l'ijâza
+oumma_exam_master_order = {
+	value = learning
+	if = { limit = { scope:activity = { has_activity_type = activity_oumma_furusiyya } } value = martial }
+	if = { limit = { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } } add = 20 }
+	else_if = { limit = { OR = { has_trait = oumma_faqih has_trait = oumma_muallim } } add = 10 }
+}
+
+# Points pour la région, lus sur l'hôte
+oumma_exam_region_points_value = { value = scope:host.var:oumma_exam_region_points }
+
+# scope = hôte. Sévérité : comme les notes de passation du jeu de base (x0,5 / x1 / x2).
+oumma_exam_severity_mult = {
+	value = 1
+	if = { limit = { scope:activity = { oumma_exam_is_severe_trigger = yes } } value = 2 }
+	else_if = { limit = { scope:activity = { oumma_exam_is_lenient_trigger = yes } } value = 0.5 }
+	if = { limit = { scope:activity = { oumma_exam_is_grand_trigger = yes } } multiply = 2 }
+}
+oumma_exam_host_prestige = {
+	value = scope:activity.var:oumma_exam_graduates
+	multiply = 20
+	add = 40
+	multiply = oumma_exam_severity_mult
+	max = 1000
+}
+oumma_exam_host_legitimacy = {
+	value = minor_legitimacy_gain
+	multiply = oumma_exam_severity_mult
+}
+
+# scope = candidat. Mérite du service, comme local_examination_merit_base_reward_value.
+oumma_exam_merit_reward = {
+	value = var:imperial_examination_score
+	multiply = 3
+}
+
+oumma_exam_candidates_missing = {
+	value = 4
+	subtract = scope:activity.var:num_initial_entrants
+	min = 0
+}
+oumma_exam_finalists_max = 5
+# Seule la finale donne le troisième degré : à points égaux, qui vise plus haut a passé des épreuves plus dures.
+oumma_exam_finalist_order = {
+	value = oumma_exam_score_value
+	add = { value = oumma_exam_degree_sought subtract = 1 multiply = 15 }
 }

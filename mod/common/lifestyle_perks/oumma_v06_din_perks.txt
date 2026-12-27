@@ -104,7 +104,7 @@ oumma_din_faqih_perk = {
 			limit = { NOT = { has_trait = oumma_mujtahid } }
 			add_trait_force_tooltip = oumma_faqih
 		}
-		hidden_effect = { oumma_front_bonus_effect = { IND = authority VALUE = 5 } }
+		hidden_effect = { oumma_front_bonus_effect = { D = rel VALUE = 5 } }
 		custom_tooltip = oumma_din_faqih_perk_front_tt
 	}
 }
@@ -212,7 +212,7 @@ oumma_din_sufi_perk = {
 	trait = oumma_sufi
 	effect = {
 		add_trait_force_tooltip = oumma_sufi
-		hidden_effect = { oumma_front_bonus_effect = { IND = cohesion VALUE = 5 } }
+		hidden_effect = { oumma_front_bonus_effect = { D = soc VALUE = 5 } }
 		custom_tooltip = oumma_din_sufi_perk_front_tt
 	}
 }
@@ -318,7 +318,7 @@ oumma_din_murabit_perk = {
 	trait = oumma_murabit
 	effect = {
 		add_trait_force_tooltip = oumma_murabit
-		hidden_effect = { oumma_front_bonus_effect = { IND = pressure VALUE = -5 } }
+		hidden_effect = { oumma_front_bonus_effect = { D = mil VALUE = 5 } }
 		custom_tooltip = oumma_din_murabit_perk_front_tt
 	}
 }

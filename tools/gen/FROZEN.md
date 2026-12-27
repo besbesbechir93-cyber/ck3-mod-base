@@ -1,11 +1,5 @@
-# Générateurs gelés depuis la 0.5.4
+# Générateurs hors service
 
-La 0.5.4 a été produite hors de ce dépôt (script `gen_oumma_society.py` absent) puis importée telle quelle dans `mod/`.
-Ne relancez PAS gen_fronts.py, gen_situation.py, gen_movements.py, gen_loc.py ni gen_tests.py :
-ils écraseraient les fichiers de la 0.5.4.
+`gen_movements.py` et `gen_loc.py` ne doivent plus être lancés : ils écraseraient des fichiers écrits depuis. La fenêtre de l'Oumma vient de `tools/gen/v10/gen_cycle_window.py`.
 
-Le contenu 0.6 vit dans des fichiers à part, produits par les nouveaux générateurs `tools/gen/v06/` :
-fichiers `oumma_v06_*` et textes `oumma_v06_l_*.yml`.
-
-Le contenu 0.7 et 0.8 suit la même règle : `tools/gen/v07/gen_v07.py` (fichiers `oumma_v07_*`), `tools/gen/v07/gen_holdings.py`
-(copie de `common/holdings/00_holdings.txt`) et `tools/gen/v08/gen_v08.py` (activités, fichiers `oumma_v08_*`).
+`gen_fronts.py`, `gen_situation.py` et `gen_tests.py` étaient gelés depuis la 0.5.4. Ils sont de nouveau actifs depuis la 0.10.0 et contrôlés par `tools/check/check_regen.py`, comme tous les autres générateurs de `tools/gen/`.

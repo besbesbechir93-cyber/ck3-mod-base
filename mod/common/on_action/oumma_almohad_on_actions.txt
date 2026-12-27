@@ -1,0 +1,82 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_almohad_story.py : ne pas modifier à la main.
+
+on_game_start_after_lobby = { on_actions = { oumma_almohad_begin } }
+yearly_global_pulse = { on_actions = { oumma_almohad_begin oumma_almohad_traveler } }
+on_title_gain = { on_actions = { oumma_almohad_seat_born } }
+
+oumma_almohad_begin = {
+	effect = { oumma_almohad_start_effect = yes }
+}
+
+# Le jeu de base donne le siège à Ibn Tumart le jour de sa révolte : le récit commence aussitôt.
+oumma_almohad_seat_born = {
+	trigger = { scope:title = title:d_masmudi }
+	events = { delay = { days = 1 } oumma_almohad.9981 }
+}
+
+# Avant la révolte, un voyageur traverse la capitale du Maghreb.
+oumma_almohad_traveler = {
+	trigger = {
+		current_date >= 1100.1.1
+		current_date <= 1145.1.1
+		NOT = { has_global_variable = spawned_almohads }
+		NOT = { has_global_variable = oumma_almohad_traveler_seen }
+	}
+	effect = {
+		random = {
+			chance = 25
+			title:c_marrakesh.holder.top_liege ?= {
+				if = {
+					limit = {
+						oumma_is_muslim_trigger = yes
+						highest_held_title_tier >= tier_duchy
+					}
+					trigger_event = oumma_almohad.0010
+				}
+			}
+		}
+	}
+}
+
+oumma_almohad_mountain_events = {
+	random_events = {
+		40 = 0
+		100 = oumma_almohad.0011
+		100 = oumma_almohad.0012
+		100 = oumma_almohad.0013
+		100 = oumma_almohad.0014
+		100 = oumma_almohad.0015
+	}
+}
+
+oumma_almohad_founder_events = {
+	random_events = {
+		120 = 0
+		100 = oumma_almohad.0102
+		100 = oumma_almohad.0103
+		100 = oumma_almohad.0104
+		100 = oumma_almohad.0105
+		100 = oumma_almohad.0106
+		100 = oumma_almohad.0107
+		100 = oumma_almohad.0108
+		100 = oumma_almohad.0109
+		100 = oumma_almohad.0110
+		100 = oumma_almohad.0111
+	}
+}
+
+oumma_almohad_heir_events = {
+	random_events = {
+		60 = 0
+		100 = oumma_almohad.0201
+		100 = oumma_almohad.0202
+		100 = oumma_almohad.0203
+		100 = oumma_almohad.0204
+		100 = oumma_almohad.0205
+		100 = oumma_almohad.0206
+		100 = oumma_almohad.0207
+		100 = oumma_almohad.0208
+		100 = oumma_almohad.0209
+		100 = oumma_almohad.0210
+	}
+}

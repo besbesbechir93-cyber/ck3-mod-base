@@ -1,0 +1,6445 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_guard_story.py : ne pas modifier à la main.
+namespace = oumma_guard
+
+oumma_guard.0001 = {
+	type = character_event
+	title = oumma_guard.0001.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:story = { has_variable = samarra }
+					this = character:34014
+				}
+				desc = oumma_guard.0001.desc_1
+			}
+			desc = oumma_guard.0001.desc
+		}
+	}
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0001.a
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+			lazy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.0001.b
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		scope:chief ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+		stress_and_fulfillment_impact = {
+			gregarious = minor_stress_impact_loss
+			shy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.0001.c
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		scope:chief ?= { add_opinion = { target = root modifier = insult_opinion opinion = -20 } }
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_guard.0100 = {
+	type = character_event
+	title = oumma_guard.0100.t
+	desc = oumma_guard.0100.desc
+	theme = war
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0100.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_guard_wrath_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -25 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0100.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0100.c
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_guard.0100.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0100.c_win
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -20 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 15 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_guard.0100.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0100.c_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 15 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -5 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			shy = medium_stress_impact_gain
+			craven = medium_stress_impact_gain
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0100.d
+		custom_tooltip = oumma_guard_wrath_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+			generous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_guard.0101 = {
+	type = character_event
+	title = oumma_guard.0101.t
+	desc = oumma_guard.0101.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_101 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_101 value = yes } }
+	}
+	option = {
+		name = oumma_guard.0101.a
+		duel = {
+			skill = stewardship
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_guard.0101.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0101.a_win
+					left_icon = root
+					add_gold = major_gold_value
+					custom_tooltip = oumma_guard_wrath_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -10 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_guard_accounts_modifier years = 10 }
+				}
+			}
+			50 = {
+				desc = oumma_guard.0101.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0101.a_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 10 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+			lazy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.0101.b
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -15 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			just = medium_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0101.c
+		custom_tooltip = oumma_guard_palace_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 15 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_piety = minor_piety_loss
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_honor = -0.5 }
+		}
+	}
+}
+
+oumma_guard.0102 = {
+	type = character_event
+	title = oumma_guard.0102.t
+	desc = oumma_guard.0102.desc
+	theme = family
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:mother
+		animation = anger
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		mother ?= { is_alive = yes }
+		scope:story = { NOT = { has_variable = seen_102 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_102 value = yes } }
+		mother = { save_scope_as = mother }
+	}
+	option = {
+		name = oumma_guard.0102.a
+		add_gold = major_gold_value
+		custom_tooltip = oumma_guard_wrath_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		scope:mother ?= { add_opinion = { target = root modifier = hate_opinion opinion = -40 } }
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.0102.b
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.0102.c
+		custom_tooltip = oumma_guard_wrath_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		scope:mother ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		random = {
+			chance = 40
+			custom_tooltip = oumma_guard_wrath_p15
+			hidden_effect = {
+				scope:story ?= {
+					change_variable = { name = wrath add = 15 }
+					clamp_variable = { name = wrath min = 0 max = 100 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_guard.0103 = {
+	type = character_event
+	title = oumma_guard.0103.t
+	desc = oumma_guard.0103.desc
+	theme = crown
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_103 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_103 value = yes } }
+	}
+	option = {
+		name = oumma_guard.0103.a
+		custom_tooltip = oumma_guard_wrath_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+			arbitrary = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0103.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_guard_wrath_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < medium_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0103.c
+		custom_tooltip = oumma_guard_wrath_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -15 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		capital_county = { add_county_modifier = { modifier = oumma_guard_streets_modifier years = 10 } }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			just = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_guard.0104 = {
+	type = character_event
+	title = oumma_guard.0104.t
+	desc = oumma_guard.0104.desc
+	theme = martial
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = personality_callous
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+
+		scope:story = { NOT = { has_variable = seen_104 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_104 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0104.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 20 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0104.b
+		duel = {
+			skill = martial
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.0104.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0104.b_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 25 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 5 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.0104.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0104.b_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 20 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0104.c
+		custom_tooltip = oumma_guard_wrath_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_guard.0105 = {
+	type = character_event
+	title = oumma_guard.0105.t
+	desc = oumma_guard.0105.desc
+	theme = war
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = boredom
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		is_at_war = yes
+		scope:story = { NOT = { has_variable = seen_105 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_105 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0105.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_guard_wrath_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_guard_new_army_modifier years = 2 }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0105.b
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_guard.0105.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0105.b_win
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -10 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 20 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_guard.0105.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0105.b_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -15 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = major_stress_impact_gain
+			brave = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0105.c
+		custom_tooltip = oumma_guard_wrath_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			vengeful = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_guard.0106 = {
+	type = character_event
+	title = oumma_guard.0106.t
+	desc = oumma_guard.0106.desc
+	theme = learning
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+
+		scope:story = { NOT = { has_variable = seen_106 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_106 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0106.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_palace_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 15 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		oumma_v07_buy_mamluk_boy_effect = yes
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0106.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		scope:chief ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0106.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_piety = major_piety_gain
+		custom_tooltip = oumma_guard_wrath_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			callous = minor_stress_impact_gain
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_compassion = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0106.d
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_guard.0200 = {
+	type = character_event
+	title = oumma_guard.0200.t
+	desc = oumma_guard.0200.desc
+	theme = intrigue
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = rage
+	}
+	lower_right_portrait = {
+		character = scope:rival
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_guard.0200.a
+		duel = {
+			skill = diplomacy
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.0200.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0200.a_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 20 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.0200.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0200.a_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -20 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = medium_stress_impact_gain
+			brave = minor_stress_impact_loss
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0200.b
+		trigger = {
+			exists = scope:rival
+		}
+		custom_tooltip = oumma_guard_wrath_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = called_rival value = yes } } }
+		scope:rival ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.0200.c
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -15 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+			just = medium_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_guard.0201 = {
+	type = character_event
+	title = oumma_guard.0201.t
+	desc = oumma_guard.0201.desc
+	theme = war
+	override_background = { reference = terrain }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		character = scope:rival
+		animation = marshal
+	}
+	lower_right_portrait = {
+		character = scope:chief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:rival ?= { is_alive = yes is_imprisoned = no }
+
+		scope:story = { NOT = { has_variable = seen_201 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_201 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_guard.0201.a
+		custom_tooltip = oumma_guard_wrath_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = sided_rival value = yes } } }
+		trigger_event = { id = oumma_guard.0202 days = { 20 40 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.0201.b
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		scope:chief ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		scope:rival ?= { add_opinion = { target = root modifier = betrayed_me_opinion opinion = -40 } }
+		hidden_effect = { scope:story = { set_variable = { name = sided_chief value = yes } } }
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_guard.0201.c
+		random_list = {
+			45 = {
+				desc = oumma_guard.0201.c_1
+				send_interface_toast = {
+					title = oumma_guard.0201.c_1
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -20 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 15 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					capital_county = { change_prosperity_level = -1 }
+				}
+			}
+			55 = {
+				desc = oumma_guard.0201.c_2
+				send_interface_toast = {
+					title = oumma_guard.0201.c_2
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 20 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			deceitful = minor_stress_impact_loss
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_guard.0202 = {
+	type = character_event
+	title = oumma_guard.0202.t
+	desc = oumma_guard.0202.desc
+	theme = intrigue
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:rival
+		animation = personality_callous
+	}
+	lower_right_portrait = {
+		character = scope:chief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:rival ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:chief ?= { is_ruler = no }
+
+		scope:story = { NOT = { has_variable = seen_202 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_202 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+		scope:story.var:rival ?= { save_scope_as = rival }
+	}
+	option = {
+		name = oumma_guard.0202.a
+		custom_tooltip = oumma_guard_chief_killed_tt
+		hidden_effect = {
+			oumma_guard_swap_chief_effect = yes
+		}
+		custom_tooltip = oumma_guard_wrath_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -25 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			honest = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_guard.0202.b
+		duel = {
+			skill = intrigue
+			target = scope:rival
+			50 = {
+				desc = oumma_guard.0202.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0202.b_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 20 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					scope:chief ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 60 } }
+					add_hook = { type = favor_hook target = scope:chief }
+				}
+			}
+			50 = {
+				desc = oumma_guard.0202.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0202.b_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 25 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					scope:rival ?= { add_opinion = { target = root modifier = betrayed_me_opinion opinion = -40 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0202.c
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_guard.0202.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0202.c_win
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -10 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 20 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_piety = medium_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_guard.0202.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0202.c_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 20 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_piety = medium_piety_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+			zealous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_guard.0203 = {
+	type = character_event
+	title = oumma_guard.0203.t
+	desc = oumma_guard.0203.desc
+	theme = murder_scheme
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = idle
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:chief ?= { is_ruler = no }
+
+		scope:story = { NOT = { has_variable = seen_203 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_203 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0203.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		duel = {
+			skill = intrigue
+			target = scope:chief
+			40 = {
+				desc = oumma_guard.0203.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -39 }
+				send_interface_toast = {
+					title = oumma_guard.0203.a_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 25 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 10 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					scope:chief = { death = { death_reason = death_murder } }
+					add_dread = medium_dread_gain
+				}
+			}
+			60 = {
+				desc = oumma_guard.0203.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -59 }
+				send_interface_toast = {
+					title = oumma_guard.0203.a_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p35
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 35 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -15 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					scope:chief ?= { add_opinion = { target = root modifier = hate_opinion opinion = -80 } }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			compassionate = medium_stress_impact_gain
+			just = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_honor = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0203.b
+		custom_tooltip = oumma_guard_wrath_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		scope:chief ?= { add_opinion = { target = root modifier = trust_opinion opinion = 30 } }
+		custom_tooltip = oumma_guard_palace_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0203.c
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_guard.0204 = {
+	type = character_event
+	title = oumma_guard.0204.t
+	desc = oumma_guard.0204.desc
+	theme = crown
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+
+		scope:story = { NOT = { has_variable = seen_204 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_204 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0204.a
+		duel = {
+			skill = diplomacy
+			value = average_skill_rating
+			50 = {
+				desc = oumma_guard.0204.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0204.a_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 15 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_guard.0204.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0204.a_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.0204.b
+		custom_tooltip = oumma_guard_wrath_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 15 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+			sadistic = medium_stress_impact_loss
+			vengeful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_vengefulness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0204.c
+		custom_tooltip = oumma_guard_wrath_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_guard.0300 = {
+	type = character_event
+	title = oumma_guard.0300.t
+	desc = oumma_guard.0300.desc
+	theme = martial
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:prince
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:prince ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:prince ?= { save_scope_as = prince }
+	}
+	option = {
+		name = oumma_guard.0300.a
+		custom_tooltip = oumma_guard_palace_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 25 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_guard_prince_modifier years = 10 }
+		scope:prince ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		hidden_effect = { scope:story = { set_variable = { name = prince_army value = yes } } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.0300.b
+		custom_tooltip = oumma_guard_palace_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 15 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_guard_prince_modifier years = 5 }
+		scope:prince ?= { add_opinion = { target = root modifier = annoyed_opinion opinion = -15 } }
+		hidden_effect = { scope:story = { set_variable = { name = prince_army value = yes } } }
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_greed = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0300.c
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_martial_lifestyle_xp = 1000
+		scope:prince ?= { add_opinion = { target = root modifier = insult_opinion opinion = -25 } }
+		hidden_effect = { scope:story = { set_variable = { name = prince_scorned value = yes } } }
+		stress_and_fulfillment_impact = {
+			lazy = medium_stress_impact_gain
+			ambitious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_guard.0301 = {
+	type = character_event
+	title = oumma_guard.0301.t
+	desc = oumma_guard.0301.desc
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_301 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_301 value = yes } }
+	}
+	option = {
+		name = oumma_guard.0301.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_guard_palace_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 25 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 15 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_guard_new_army_modifier years = 15 }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0301.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_palace_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 15 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_guard_new_army_modifier years = 8 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0301.c
+		random_list = {
+			55 = {
+				desc = oumma_guard.0301.c_1
+				send_interface_toast = {
+					title = oumma_guard.0301.c_1
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 20 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					capital_county = { change_county_control = 10 }
+				}
+			}
+			45 = {
+				desc = oumma_guard.0301.c_2
+				send_interface_toast = {
+					title = oumma_guard.0301.c_2
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 5 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 15 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					capital_county = { change_prosperity_level = -1 change_county_control = -20 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_guard.0301.d
+		custom_tooltip = oumma_guard_wrath_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_guard.0302 = {
+	type = character_event
+	title = oumma_guard.0302.t
+	desc = oumma_guard.0302.desc
+	theme = family
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:prince
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:prince ?= { is_alive = yes is_imprisoned = no }
+		scope:story = { has_variable = prince_army }
+
+		scope:story = { NOT = { has_variable = seen_302 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_302 value = yes } }
+		scope:story.var:prince ?= { save_scope_as = prince }
+	}
+	option = {
+		name = oumma_guard.0302.a
+		custom_tooltip = oumma_guard_palace_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 20 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		scope:prince ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		hidden_effect = { scope:story = { set_variable = { name = prince_named value = yes } } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.0302.b
+		scope:prince ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -20 } }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			trusting = minor_stress_impact_gain
+			paranoid = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_guard.0302.c
+		custom_tooltip = oumma_guard_palace_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -15 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 15 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		scope:prince ?= { add_opinion = { target = root modifier = betrayed_me_opinion opinion = -40 } }
+		remove_character_modifier = oumma_guard_prince_modifier
+		hidden_effect = { scope:story = { set_variable = { name = prince_scorned value = yes } } }
+		ai_chance = {
+			base = 15
+			modifier = { add = 25 has_trait = paranoid }
+		}
+	}
+}
+
+oumma_guard.0303 = {
+	type = character_event
+	title = oumma_guard.0303.t
+	desc = oumma_guard.0303.desc
+	theme = prison
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		character = scope:prince
+		animation = personality_compassionate
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:prince ?= { is_alive = yes is_imprisoned = no }
+		scope:story = { has_variable = prince_named }
+
+		scope:story = { NOT = { has_variable = seen_303 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_303 value = yes } }
+		scope:story.var:prince ?= { save_scope_as = prince }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0303.a
+		custom_tooltip = oumma_guard_palace_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 20 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -15 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_loss
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			patient = medium_stress_impact_loss
+			impatient = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.0303.b
+		duel = {
+			skill = intrigue
+			target = scope:prince
+			50 = {
+				desc = oumma_guard.0303.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0303.b_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 15 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_gain
+					}
+					scope:prince ?= { add_opinion = { target = root modifier = scared_opinion opinion = 10 } }
+					remove_character_modifier = oumma_guard_prince_modifier
+				}
+			}
+			50 = {
+				desc = oumma_guard.0303.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0303.b_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_stress = major_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0303.c
+		trigger = {
+			exists = scope:chief
+		}
+		custom_tooltip = oumma_guard_wrath_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -20 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		scope:prince ?= { add_opinion = { target = root modifier = betrayed_me_opinion opinion = -60 } }
+		scope:chief ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 30 } }
+		hidden_effect = { scope:story = { set_variable = { name = prince_scorned value = yes } } }
+		remove_character_modifier = oumma_guard_prince_modifier
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_vengefulness = 0.5 }
+		}
+	}
+}
+
+oumma_guard.0304 = {
+	type = character_event
+	title = oumma_guard.0304.t
+	desc = oumma_guard.0304.desc
+	theme = travel
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = spymaster
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		capital_county ?= title:c_samarra
+		has_title = title:c_baghdad
+		scope:story = { NOT = { has_variable = seen_304 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_304 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0304.a
+		duel = {
+			skill = intrigue
+			target = scope:chief
+			60 = {
+				desc = oumma_guard.0304.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -59 }
+				send_interface_toast = {
+					title = oumma_guard.0304.a_win
+					left_icon = root
+					oumma_guard_move_capital_effect = yes
+					custom_tooltip = oumma_guard_palace_p30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 30 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 15 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			40 = {
+				desc = oumma_guard.0304.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -39 }
+				send_interface_toast = {
+					title = oumma_guard.0304.a_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 25 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.0304.b
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		oumma_guard_move_capital_effect = yes
+		custom_tooltip = oumma_guard_palace_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 20 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0304.c
+		custom_tooltip = oumma_guard_palace_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+			stubborn = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_guard.0305 = {
+	type = character_event
+	title = oumma_guard.0305.t
+	desc = oumma_guard.0305.desc
+	theme = court
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = idle
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+
+		scope:story = { NOT = { has_variable = seen_305 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_305 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0305.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_palace_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 25 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		scope:chief ?= { add_opinion = { target = root modifier = angry_opinion opinion = -30 } }
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0305.b
+		custom_tooltip = oumma_guard_palace_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 15 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_intrigue_lifestyle_xp = 500
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.0305.c
+		custom_tooltip = oumma_guard_wrath_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -25 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		scope:chief ?= { add_opinion = { target = root modifier = trust_opinion opinion = 30 } }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_guard.0400 = {
+	type = character_event
+	title = oumma_guard.0400.t
+	desc = oumma_guard.0400.desc
+	theme = battle
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = war_defender
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:chief ?= { is_ruler = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0400.a
+		oumma_guard_revolt_effect = yes
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+			vengeful = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			modifier = { add = 60 scope:story.var:palace >= 50 }
+			modifier = { factor = 0.2 scope:story.var:palace < 25 }
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0400.b
+		trigger = {
+			short_term_gold >= major_gold_value
+			custom_tooltip = {
+				text = oumma_guard_wrath_low_tt
+				scope:story.var:wrath <= 50
+			}
+		}
+		remove_short_term_gold = major_gold_value
+		oumma_guard_end_tamed_effect = yes
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.0400.c
+		oumma_guard_end_cage_effect = yes
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			ambitious = major_stress_impact_gain
+			craven = medium_stress_impact_loss
+			content = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_boldness = -0.5 }
+		}
+	}
+}
+
+oumma_guard.0500 = {
+	type = character_event
+	title = oumma_guard.0500.t
+	desc = oumma_guard.0500.desc
+	theme = crown
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = threatening
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0500.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_guard_wrath_m45
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -45 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 90
+		}
+	}
+	option = {
+		name = oumma_guard.0500.b
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_guard.0500.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0500.b_win
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_m40
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -40 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 20 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_piety = major_piety_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.0500.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.0500.b_lose
+					left_icon = root
+					oumma_guard_depose_effect = yes
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.0500.c
+		custom_tooltip = oumma_guard_night_fight_tt
+		hidden_effect = {
+			scope:story = { set_variable = { name = fight value = oumma_guard_fight_defend } }
+			trigger_event = oumma_guard.1201
+		}
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			modifier = { add = 50 scope:story.var:palace >= 50 }
+		}
+	}
+	option = {
+		name = oumma_guard.0500.d
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = {
+					has_variable = boy_captain
+					var:boy ?= { is_alive = yes is_adult = yes }
+				}
+			}
+		}
+		custom_tooltip = oumma_guard_night_boy_tt
+		hidden_effect = {
+			scope:story = {
+				set_variable = { name = fight value = oumma_guard_fight_defend }
+				change_variable = { name = fight add = 25 }
+			}
+			trigger_event = oumma_guard.1201
+		}
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_guard.0500.e
+		oumma_guard_depose_effect = yes
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			ambitious = major_stress_impact_gain
+			content = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 5
+			modifier = { add = 25 has_trait = craven }
+		}
+	}
+}
+
+oumma_guard.0510 = {
+	type = character_event
+	title = oumma_guard.0510.t
+	desc = oumma_guard.0510.desc
+	theme = crown
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = throne_room_bow_1
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0510.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -25 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.0510.b
+		custom_tooltip = oumma_guard_wrath_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 20 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		scope:fallen ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_compassion = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0510.c
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_guard.0520 = {
+	type = character_event
+	title = oumma_guard.0520.t
+	desc = oumma_guard.0520.desc
+	theme = death
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = obsequious_bow
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0520.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.0520.b
+		custom_tooltip = oumma_guard_wrath_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.0520.c
+		custom_tooltip = oumma_guard_wrath_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 30 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 20 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_guard.0600 = {
+	type = character_event
+	title = oumma_guard.0600.t
+	desc = oumma_guard.0600.desc
+	theme = intrigue
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		liege ?= { this = scope:story.story_owner }
+		is_capable_adult = yes
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		liege = { save_scope_as = caliph }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0600.a
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		scope:chief ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 30 } }
+		stress_and_fulfillment_impact = {
+			loyal = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+			ambitious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_honor = -0.5 ai_greed = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0600.b
+		custom_tooltip = oumma_guard_palace_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 15 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		scope:caliph ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		scope:chief ?= { add_opinion = { target = root modifier = angry_opinion opinion = -40 } }
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0600.c
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_guard.0601 = {
+	type = character_event
+	title = oumma_guard.0601.t
+	desc = oumma_guard.0601.desc
+	theme = war
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:caliph
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		liege ?= { this = scope:story.story_owner }
+		is_capable_adult = yes
+		liege ?= { any_character_war = { using_cb = oumma_guard_revolt_war } }
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		liege = { save_scope_as = caliph }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0601.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_guard_vassal_help_tt
+		hidden_effect = {
+			scope:caliph = {
+				spawn_army = {
+					name = oumma_guard_loyal_army
+					levies = 800
+					men_at_arms = { type = light_horsemen stacks = 3 }
+					location = root.capital_province
+					uses_supply = no
+					inheritable = yes
+				}
+			}
+		}
+		scope:caliph ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 60 } }
+		add_prestige = major_prestige_gain
+		stress_and_fulfillment_impact = {
+			loyal = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0601.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_rebel_help_tt
+		hidden_effect = {
+			scope:chief = {
+				spawn_army = {
+					name = oumma_guard_revolt_army
+					levies = 600
+					men_at_arms = { type = light_horsemen stacks = 3 }
+					location = scope:caliph.capital_province
+					uses_supply = no
+					inheritable = yes
+				}
+			}
+		}
+		scope:chief ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 50 } }
+		add_piety = medium_piety_loss
+		stress_and_fulfillment_impact = {
+			loyal = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_honor = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0601.c
+		scope:caliph ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -20 } }
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_guard.0700 = {
+	type = character_event
+	title = oumma_guard.0700.t
+	desc = oumma_guard.0700.desc
+	theme = crown
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		exists = scope:fallen
+	}
+	option = {
+		name = oumma_guard.0700.a
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.0700.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_character_modifier = { modifier = oumma_guard_oath_modifier years = 3 }
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_guard.0700.c
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_guard.0900 = {
+	type = character_event
+	title = oumma_guard.0900.t
+	desc = oumma_guard.0900.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+	}
+	option = {
+		name = oumma_guard.0900.a
+		add_character_modifier = { modifier = oumma_guard_master_modifier years = 30 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		add_prestige = massive_prestige_gain
+		add_stress = major_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.0900.b
+		add_character_modifier = { modifier = oumma_guard_master_modifier years = 20 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_piety = massive_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			callous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_compassion = 0.5 }
+		}
+	}
+}
+
+oumma_guard.0901 = {
+	type = character_event
+	title = oumma_guard.0901.t
+	desc = oumma_guard.0901.desc
+	theme = crown
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		is_alive = yes
+		is_landed = yes
+	}
+	option = {
+		name = oumma_guard.0901.a
+		add_character_modifier = { modifier = oumma_guard_oath_modifier years = 30 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_prestige = major_prestige_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.0901.b
+		add_character_modifier = { modifier = oumma_guard_oath_modifier years = 20 }
+		add_dread = major_dread_gain
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_guard.0902 = {
+	type = character_event
+	title = oumma_guard.0902.t
+	desc = oumma_guard.0902.desc
+	theme = prison
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_guard.0902.a
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_intrigue_lifestyle_xp = 1500
+		stress_and_fulfillment_impact = {
+			patient = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.0902.b
+		add_piety = major_piety_gain
+		add_learning_lifestyle_xp = 1500
+		stress_and_fulfillment_impact = {
+			content = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_guard.0903 = {
+	type = character_event
+	title = oumma_guard.0903.t
+	desc = oumma_guard.0903.desc
+	theme = crown
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_guard.0903.a
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_prestige = major_prestige_gain
+		add_character_modifier = { modifier = oumma_guard_master_modifier years = 10 }
+		custom_tooltip = oumma_guard_cage_open_tt
+		hidden_effect = {
+			remove_character_modifier = oumma_guard_cage_modifier
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = oumma_guard.0903.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		add_character_modifier = { modifier = oumma_guard_oath_modifier years = 20 }
+		custom_tooltip = oumma_guard_cage_open_tt
+		hidden_effect = {
+			remove_character_modifier = oumma_guard_cage_modifier
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_guard.0910 = {
+	type = character_event
+	title = oumma_guard.0910.t
+	desc = oumma_guard.0910.desc
+	theme = crown
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = personality_callous
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0910.a
+		custom_tooltip = oumma_guard_palace_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 20 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.0910.b
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.0910.c
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_loss
+		add_stress = major_stress_gain
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_guard.0911 = {
+	type = character_event
+	title = oumma_guard.0911.t
+	desc = oumma_guard.0911.desc
+	theme = hunting
+	override_background = { reference = wilderness }
+	left_portrait = {
+		character = root
+		animation = hunting_falcon
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = marshal
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:chief ?= { is_ruler = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.0911.a
+		random_list = {
+			0 = {
+				desc = oumma_guard.0911.a_1
+				modifier = { add = oumma_guard_night_loyal }
+				send_interface_toast = {
+					title = oumma_guard.0911.a_1
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 25 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					remove_character_modifier = oumma_guard_cage_modifier
+					custom_tooltip = oumma_guard_cage_flight_tt
+					hidden_effect = {
+						scope:story = { set_variable = { name = phase value = 4 } }
+					}
+					oumma_guard_revolt_effect = yes
+				}
+			}
+			0 = {
+				desc = oumma_guard.0911.a_2
+				modifier = { add = oumma_guard_night_lost }
+				send_interface_toast = {
+					title = oumma_guard.0911.a_2
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -15 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 10 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					add_stress = major_stress_gain
+					increase_wounds_no_death_effect = { REASON = fight }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_boldness = 0.5 }
+			modifier = { factor = 0.3 scope:story.var:palace < 30 }
+		}
+	}
+	option = {
+		name = oumma_guard.0911.b
+		custom_tooltip = oumma_guard_palace_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 20 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_loss
+			impatient = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.2 scope:story.var:palace >= 60 }
+		}
+	}
+	option = {
+		name = oumma_guard.0911.c
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_guard.9980 = {
+	scope = landed_title
+	hidden = yes
+	trigger = {
+		exists = scope:story
+	}
+	immediate = {
+		scope:story = { oumma_guard_transfer_effect = yes }
+	}
+}
+
+oumma_guard.1000 = {
+	type = character_event
+	title = oumma_guard.1000.t
+	desc = oumma_guard.1000.desc
+	theme = court
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:boy
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		oumma_guard_create_boy_effect = yes
+	}
+	option = {
+		name = oumma_guard.1000.a
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = 2 } } }
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			callous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_guard.1000.b
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = 1 } } }
+		custom_tooltip = oumma_guard_wrath_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.1000.c
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = -1 } } }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_guard.1001 = {
+	type = character_event
+	title = oumma_guard.1001.t
+	desc = oumma_guard.1001.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:boy
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:boy ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:boy ?= { save_scope_as = boy }
+	}
+	option = {
+		name = oumma_guard.1001.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = 2 } } }
+		scope:boy = {
+			add_learning_skill = 4
+			add_stewardship_skill = 3
+		}
+		custom_tooltip = oumma_guard_wrath_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.1001.b
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = 1 } } }
+		scope:boy = {
+			add_martial_skill = 4
+			add_prowess_skill = 5
+		}
+		custom_tooltip = oumma_guard_wrath_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1001.c
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = 2 } } }
+		scope:boy = { add_diplomacy_skill = 3 }
+		add_stress = medium_stress_loss
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_guard.1002 = {
+	type = character_event
+	title = oumma_guard.1002.t
+	desc = oumma_guard.1002.desc
+	theme = intrigue
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:boy
+		animation = fear
+	}
+	lower_right_portrait = {
+		character = scope:chief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:boy ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:boy ?= { save_scope_as = boy }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1002.a
+		custom_tooltip = oumma_guard_palace_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 15 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = 1 } } }
+		hidden_effect = { scope:story = { set_variable = { name = boy_listens value = yes } } }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1002.b
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = 3 } } }
+		custom_tooltip = oumma_guard_wrath_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_compassion = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_guard.1002.c
+		duel = {
+			skill = intrigue
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.1002.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1002.c_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 15 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -5 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.1002.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1002.c_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 15 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { change_variable = { name = boy_bond add = -3 } } }
+					scope:boy = { increase_wounds_no_death_effect = { REASON = fight } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+}
+
+oumma_guard.1003 = {
+	type = character_event
+	title = oumma_guard.1003.t
+	desc = oumma_guard.1003.desc
+	theme = court
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:boy
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:boy ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:boy ?= { save_scope_as = boy }
+		scope:story.var:chief ?= { save_scope_as = chief }
+		scope:boy = {
+			if = {
+				limit = { NOT = { has_trait = oumma_mamluk_origin } }
+				add_trait = oumma_mamluk_origin
+			}
+		}
+	}
+	option = {
+		name = oumma_guard.1003.a
+		random_list = {
+			30 = {
+				desc = oumma_guard.1003.a_1
+				modifier = {
+					add = 40
+					scope:story.var:boy_bond >= 3
+				}
+				modifier = {
+					add = 40
+					scope:story.var:boy_bond >= 5
+				}
+				send_interface_toast = {
+					title = oumma_guard.1003.a_1
+					left_icon = root
+					hidden_effect = { scope:story = { set_variable = { name = boy_captain value = yes } } }
+					custom_tooltip = oumma_guard_palace_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 20 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_guard_takin_modifier years = 25 }
+					scope:boy = { add_opinion = { target = root modifier = grateful_opinion opinion = 80 } }
+				}
+			}
+			30 = {
+				desc = oumma_guard.1003.a_2
+				send_interface_toast = {
+					title = oumma_guard.1003.a_2
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.1003.b
+		hidden_effect = { scope:story = { set_variable = { name = boy_frontier value = yes } } }
+		scope:boy = {
+			add_martial_skill = 4
+			add_stewardship_skill = 3
+			add_opinion = { target = root modifier = grateful_opinion opinion = 60 }
+		}
+		set_global_variable = { name = oumma_guard_takin_egypt value = yes }
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1003.c
+		add_piety = major_piety_gain
+		add_stress = medium_stress_loss
+		scope:boy = {
+			add_opinion = { target = root modifier = grateful_opinion opinion = 100 }
+			add_gold = 100
+		}
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = 2 } } }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_compassion = 0.4 }
+		}
+	}
+}
+
+oumma_guard.1010 = {
+	type = character_event
+	title = oumma_guard.1010.t
+	desc = oumma_guard.1010.desc
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = marshal
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1010.a
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_guard.1010.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1010.a_win
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -15 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 15 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_guard_petition_modifier years = 8 }
+				}
+			}
+			50 = {
+				desc = oumma_guard.1010.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1010.a_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 5 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.1010.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		scope:chief ?= { add_opinion = { target = root modifier = angry_opinion opinion = -25 } }
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.1010.c
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = medium_stress_impact_loss
+			gregarious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1010.d
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_open }
+			}
+		}
+		add_intrigue_lifestyle_xp = 750
+		custom_tooltip = oumma_guard_plot_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = 10 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.1010.e
+		custom_tooltip = oumma_guard_wrath_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_guard.1100 = {
+	type = character_event
+	title = oumma_guard.1100.t
+	desc = oumma_guard.1100.desc
+	theme = intrigue
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1100.a
+		hidden_effect = { scope:story = { set_variable = { name = plot_open value = yes } } }
+		hidden_effect = { scope:story = { set_variable = { name = plot_people value = yes } } }
+		custom_tooltip = oumma_guard_plot_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = 20 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1100.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		hidden_effect = { scope:story = { set_variable = { name = plot_open value = yes } } }
+		hidden_effect = { scope:story = { set_variable = { name = plot_officers value = yes } } }
+		custom_tooltip = oumma_guard_plot_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = 25 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.1100.c
+		hidden_effect = { scope:story = { set_variable = { name = plot_open value = yes } } }
+		hidden_effect = { scope:story = { set_variable = { name = plot_servants value = yes } } }
+		custom_tooltip = oumma_guard_plot_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = 15 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		add_intrigue_lifestyle_xp = 500
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1100.d
+		add_stress = minor_stress_gain
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_loss
+			brave = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_guard.1101 = {
+	type = character_event
+	title = oumma_guard.1101.t
+	desc = oumma_guard.1101.desc
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = writing
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story = { has_variable = plot_open }
+
+		scope:story = { NOT = { has_variable = seen_1101 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_1101 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1101.a
+		duel = {
+			skill = intrigue
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.1101.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1101.a_win
+					left_icon = root
+					custom_tooltip = oumma_guard_plot_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = 20 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 5 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.1101.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1101.a_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_plot_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = -15 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 15 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.1101.b
+		custom_tooltip = oumma_guard_plot_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = 10 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_loss
+			deceitful = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1101.c
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_guard.1102 = {
+	type = character_event
+	title = oumma_guard.1102.t
+	desc = oumma_guard.1102.desc
+	theme = murder_scheme
+	override_background = { reference = physicians_study }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = drink
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story = { has_variable = plot_open }
+
+		scope:story = { NOT = { has_variable = seen_1102 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_1102 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1102.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_guard_plot_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = 15 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = plot_powder value = yes } } }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_guard.1102.b
+		duel = {
+			skill = intrigue
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.1102.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1102.b_win
+					left_icon = root
+					scope:chief ?= {
+						if = {
+							limit = { is_alive = yes }
+							death = { death_reason = death_mysterious killer = root }
+						}
+					}
+					custom_tooltip = oumma_guard_plot_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = 15 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 10 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.1102.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1102.b_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 30 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_plot_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = -10 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		add_piety = major_piety_loss
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			just = medium_stress_impact_gain
+			compassionate = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_honor = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.1102.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_guard.1103 = {
+	type = character_event
+	title = oumma_guard.1103.t
+	desc = oumma_guard.1103.desc
+	theme = intrigue
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = plot_open }
+
+		scope:story = { NOT = { has_variable = seen_1103 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_1103 value = yes } }
+	}
+	option = {
+		name = oumma_guard.1103.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_plot_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = 20 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = plot_people value = yes } } }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.1103.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_guard.1103.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1103.b_win
+					left_icon = root
+					custom_tooltip = oumma_guard_plot_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = 20 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = plot_people value = yes } } }
+					custom_tooltip = oumma_guard_palace_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 5 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					stress_and_fulfillment_impact = {
+						compassionate = minor_stress_impact_loss
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.1103.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1103.b_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_plot_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = -5 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 10 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_guard.1103.c
+		custom_tooltip = oumma_guard_plot_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = -10 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			callous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_guard.1104 = {
+	type = character_event
+	title = oumma_guard.1104.t
+	desc = oumma_guard.1104.desc
+	theme = prison
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story = { has_variable = plot_open }
+
+		scope:story = { NOT = { has_variable = seen_1104 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_1104 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1104.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		random_list = {
+			65 = {
+				desc = oumma_guard.1104.a_1
+				modifier = { add = 20 has_trait = deceitful }
+				send_interface_toast = {
+					title = oumma_guard.1104.a_1
+					left_icon = root
+					custom_tooltip = oumma_guard_plot_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = 10 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			35 = {
+				desc = oumma_guard.1104.a_2
+				send_interface_toast = {
+					title = oumma_guard.1104.a_2
+					left_icon = root
+					custom_tooltip = oumma_guard_plot_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = -15 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 15 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.1104.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_servants }
+			}
+		}
+		custom_tooltip = oumma_guard_plot_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = 10 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_guard.1104.c
+		custom_tooltip = oumma_guard_plot_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = 5 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_gain
+		add_piety = major_piety_loss
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.1104.d
+		random_list = {
+			50 = {
+				desc = oumma_guard.1104.d_1
+				send_interface_toast = {
+					title = oumma_guard.1104.d_1
+					left_icon = root
+					custom_tooltip = oumma_guard_plot_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = 15 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+					stress_and_fulfillment_impact = {
+						honest = minor_stress_impact_loss
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.1104.d_2
+				send_interface_toast = {
+					title = oumma_guard.1104.d_2
+					left_icon = root
+					custom_tooltip = oumma_guard_plot_m25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = -25 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 20 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_guard.1105 = {
+	type = character_event
+	title = oumma_guard.1105.t
+	desc = oumma_guard.1105.desc
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:boy
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:boy ?= { is_alive = yes is_imprisoned = no }
+		scope:story = { has_variable = plot_open }
+		scope:story.var:boy_bond >= 2
+
+		scope:story = { NOT = { has_variable = seen_1105 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_1105 value = yes } }
+		scope:story.var:boy ?= { save_scope_as = boy }
+	}
+	option = {
+		name = oumma_guard.1105.a
+		custom_tooltip = oumma_guard_plot_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = 20 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = plot_boy value = yes } } }
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = 2 } } }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_guard.1105.b
+		custom_tooltip = oumma_guard_plot_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = 30 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = plot_boy value = yes } } }
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = -2 } } }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_guard.1105.c
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = 3 } } }
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_guard.1106 = {
+	type = character_event
+	title = oumma_guard.1106.t
+	desc = oumma_guard.1106.desc
+	theme = dread
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = eating
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story = { has_variable = plot_open }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1106.a
+		custom_tooltip = oumma_guard_plot_m40
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = -40 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_loss
+		add_stress = major_stress_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.1106.b
+		duel = {
+			skill = diplomacy
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.1106.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1106.b_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 25 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_plot_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = -10 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -10 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_guard.1106.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1106.b_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_plot_m30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = plot add = -30 }
+							clamp_variable = { name = plot min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 30 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.1106.c
+		trigger_event = { id = oumma_guard.1200 }
+		ai_chance = {
+			base = 40
+			modifier = {
+				add = 50
+				scope:story.var:plot >= 50
+			}
+		}
+	}
+	option = {
+		name = oumma_guard.1106.d
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_guard_wrath_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -25 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_plot_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = -15 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+}
+
+oumma_guard.1200 = {
+	type = character_event
+	title = oumma_guard.1200.t
+	desc = oumma_guard.1200.desc
+	theme = murder_scheme
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story = { has_variable = plot_open }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1200.a
+		oumma_guard_begin_fight_effect = yes
+		duel = {
+			skill = intrigue
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.1200.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1200.a_win
+					left_icon = root
+					custom_tooltip = oumma_guard_fight_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fight add = 20 }
+							clamp_variable = { name = fight min = 0 max = 100 }
+						}
+					}
+					oumma_guard_fight_next_effect = yes
+				}
+			}
+			50 = {
+				desc = oumma_guard.1200.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1200.a_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_fight_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fight add = -10 }
+							clamp_variable = { name = fight min = 0 max = 100 }
+						}
+					}
+					trigger_event = oumma_guard.1201
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1200.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_powder }
+			}
+		}
+		oumma_guard_begin_fight_effect = yes
+		custom_tooltip = oumma_guard_fight_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fight add = 30 }
+				clamp_variable = { name = fight min = 0 max = 100 }
+			}
+		}
+		trigger_event = oumma_guard.1201
+		ai_chance = {
+			base = 90
+		}
+	}
+	option = {
+		name = oumma_guard.1200.c
+		oumma_guard_begin_fight_effect = yes
+		custom_tooltip = oumma_guard_fight_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fight add = 10 }
+				clamp_variable = { name = fight min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		trigger_event = oumma_guard.1201
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_guard.1200.d
+		custom_tooltip = oumma_guard_plot_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = plot add = -15 }
+				clamp_variable = { name = plot min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_guard.1201 = {
+	type = character_event
+	title = oumma_guard.1201.t
+	desc = oumma_guard.1201.desc
+	theme = battle
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = war_defender
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = aggressive_sword
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+		scope:story.var:prince ?= { save_scope_as = prince }
+	}
+	option = {
+		name = oumma_guard.1201.a
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_people }
+			}
+		}
+		custom_tooltip = oumma_guard_fight_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fight add = 25 }
+				clamp_variable = { name = fight min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		oumma_guard_fight_next_effect = yes
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_guard.1201.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_servants }
+			}
+		}
+		custom_tooltip = oumma_guard_fight_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fight add = 20 }
+				clamp_variable = { name = fight min = 0 max = 100 }
+			}
+		}
+		oumma_guard_fight_next_effect = yes
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_guard.1201.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story = { has_variable = plot_officers }
+			}
+		}
+		custom_tooltip = oumma_guard_fight_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fight add = 20 }
+				clamp_variable = { name = fight min = 0 max = 100 }
+			}
+		}
+		oumma_guard_fight_next_effect = yes
+		ai_chance = {
+			base = 80
+		}
+	}
+	option = {
+		name = oumma_guard.1201.d
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:prince ?= { is_alive = yes is_imprisoned = no }
+			}
+		}
+		random_list = {
+			65 = {
+				desc = oumma_guard.1201.d_1
+				send_interface_toast = {
+					title = oumma_guard.1201.d_1
+					left_icon = root
+					custom_tooltip = oumma_guard_fight_p30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fight add = 30 }
+							clamp_variable = { name = fight min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			35 = {
+				desc = oumma_guard.1201.d_2
+				send_interface_toast = {
+					title = oumma_guard.1201.d_2
+					left_icon = root
+					custom_tooltip = oumma_guard_fight_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fight add = -5 }
+							clamp_variable = { name = fight min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		oumma_guard_fight_next_effect = yes
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.1201.e
+		duel = {
+			skill = prowess
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.1201.e_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1201.e_win
+					left_icon = root
+					custom_tooltip = oumma_guard_fight_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fight add = 25 }
+							clamp_variable = { name = fight min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_guard.1201.e_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1201.e_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_fight_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fight add = -10 }
+							clamp_variable = { name = fight min = 0 max = 100 }
+						}
+					}
+					increase_wounds_no_death_effect = { REASON = fight }
+				}
+			}
+		}
+		oumma_guard_fight_next_effect = yes
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.1201.f
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_guard.1201.f_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1201.f_win
+					left_icon = root
+					custom_tooltip = oumma_guard_fight_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fight add = 15 }
+							clamp_variable = { name = fight min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.1201.f_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1201.f_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_fight_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fight add = -10 }
+							clamp_variable = { name = fight min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		oumma_guard_fight_next_effect = yes
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_guard.1202 = {
+	type = character_event
+	title = oumma_guard.1202.t
+	desc = oumma_guard.1202.desc
+	theme = family
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = personality_cynical
+	}
+	lower_right_portrait = {
+		character = scope:child
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		any_child = {
+			is_alive = yes
+			is_adult = no
+			is_courtier_of = root
+		}
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+		scope:story.var:boy ?= { save_scope_as = boy }
+		random_child = {
+			limit = {
+				is_alive = yes
+				is_adult = no
+				is_courtier_of = root
+			}
+			save_scope_as = child
+		}
+	}
+	option = {
+		name = oumma_guard.1202.a
+		custom_tooltip = oumma_guard_fight_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fight add = -20 }
+				clamp_variable = { name = fight min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		scope:child ?= { add_opinion = { target = root modifier = love_opinion opinion = 30 } }
+		trigger_event = oumma_guard.1203
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			callous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.1202.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:boy ?= { is_alive = yes is_imprisoned = no }
+				scope:story.var:boy_bond >= 3
+			}
+		}
+		custom_tooltip = oumma_guard_fight_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fight add = 15 }
+				clamp_variable = { name = fight min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { change_variable = { name = boy_bond add = 2 } } }
+		add_stress = medium_stress_gain
+		trigger_event = oumma_guard.1203
+		ai_chance = {
+			base = 90
+		}
+	}
+	option = {
+		name = oumma_guard.1202.c
+		duel = {
+			skill = diplomacy
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.1202.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1202.c_win
+					left_icon = root
+					custom_tooltip = oumma_guard_fight_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fight add = 10 }
+							clamp_variable = { name = fight min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_guard.1202.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1202.c_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_fight_m30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fight add = -30 }
+							clamp_variable = { name = fight min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		trigger_event = oumma_guard.1203
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_guard.1202.d
+		custom_tooltip = oumma_guard_fight_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fight add = 10 }
+				clamp_variable = { name = fight min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		add_stress = massive_stress_gain
+		scope:child ?= { add_opinion = { target = root modifier = hate_opinion opinion = -60 } }
+		trigger_event = oumma_guard.1203
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+}
+
+oumma_guard.1203 = {
+	type = character_event
+	title = oumma_guard.1203.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:story.var:fight >= 55
+				}
+				desc = oumma_guard.1203.desc_1
+			}
+			triggered_desc = {
+				trigger = {
+					scope:story.var:fight >= 30
+					scope:story.var:fight < 55
+				}
+				desc = oumma_guard.1203.desc_2
+			}
+			desc = oumma_guard.1203.desc
+		}
+	}
+	theme = battle
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = threatening
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1203.a
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight >= 55
+			}
+		}
+		scope:chief ?= {
+			if = {
+				limit = { is_alive = yes }
+				death = { death_reason = death_execution killer = root }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 20 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		add_prestige = major_prestige_gain
+		oumma_guard_end_broken_effect = yes
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.1203.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight >= 55
+			}
+		}
+		custom_tooltip = oumma_guard_wrath_m40
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -40 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		oumma_guard_end_tamed_effect = yes
+		stress_and_fulfillment_impact = {
+			forgiving = medium_stress_impact_loss
+			vengeful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_compassion = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_guard.1203.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight >= 30
+				scope:story.var:fight < 55
+			}
+		}
+		duel = {
+			skill = prowess
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.1203.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1203.c_win
+					left_icon = root
+					scope:chief ?= {
+						if = {
+							limit = { is_alive = yes }
+							death = { death_reason = death_execution killer = root }
+						}
+					}
+					add_prestige = massive_prestige_gain
+					oumma_guard_end_broken_effect = yes
+				}
+			}
+			50 = {
+				desc = oumma_guard.1203.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1203.c_lose
+					left_icon = root
+					oumma_guard_depose_effect = yes
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			brave = major_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_guard.1203.d
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight >= 30
+				scope:story.var:fight < 55
+			}
+		}
+		duel = {
+			skill = diplomacy
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.1203.d_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1203.d_win
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_m35
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -35 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.1203.d_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1203.d_lose
+					left_icon = root
+					oumma_guard_end_cage_effect = yes
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.1203.e
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight >= 30
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		oumma_guard_revolt_effect = yes
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.1203.f
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight < 30
+			}
+		}
+		random_list = {
+			55 = {
+				desc = oumma_guard.1203.f_1
+				modifier = {
+					add = 25
+					scope:story = { has_variable = boy_captain }
+				}
+				send_interface_toast = {
+					title = oumma_guard.1203.f_1
+					left_icon = root
+					add_prestige = minor_prestige_loss
+					oumma_guard_revolt_effect = yes
+				}
+			}
+			45 = {
+				desc = oumma_guard.1203.f_2
+				send_interface_toast = {
+					title = oumma_guard.1203.f_2
+					left_icon = root
+					oumma_guard_depose_effect = yes
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.1203.g
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:fight < 30
+			}
+		}
+		duel = {
+			skill = learning
+			value = high_skill_rating
+			50 = {
+				desc = oumma_guard.1203.g_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1203.g_win
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_m30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -30 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 20 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_piety = massive_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_guard.1203.g_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1203.g_lose
+					left_icon = root
+					oumma_guard_depose_effect = yes
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_guard.1300 = {
+	type = character_event
+	title = oumma_guard.1300.t
+	desc = oumma_guard.1300.desc
+	theme = court
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:fallen
+		animation = chess_cocky
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:fallen ?= {
+			is_alive = yes
+			is_ruler = no
+			is_imprisoned = no
+			this != root
+		}
+
+		scope:story = { NOT = { has_variable = seen_1300 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_1300 value = yes } }
+		scope:story.var:fallen ?= { save_scope_as = fallen }
+	}
+	option = {
+		name = oumma_guard.1300.a
+		duel = {
+			skill = learning
+			target = scope:fallen
+			50 = {
+				desc = oumma_guard.1300.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1300.a_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 20 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					scope:fallen ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+					add_intrigue_lifestyle_xp = 750
+				}
+			}
+			50 = {
+				desc = oumma_guard.1300.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1300.a_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					scope:fallen ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_guard.1300.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		scope:fallen = { move_to_pool = yes }
+		add_piety = medium_piety_gain
+		custom_tooltip = oumma_guard_wrath_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 5 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.1300.c
+		trigger = {
+			scope:fallen = { NOT = { has_trait = blind } }
+		}
+		scope:fallen = {
+			add_trait = blind
+			add_opinion = { target = root modifier = hate_opinion opinion = -100 }
+		}
+		add_dread = major_dread_gain
+		add_piety = massive_piety_loss
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = -10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+			just = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 8
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+}
+
+oumma_guard.1301 = {
+	type = character_event
+	title = oumma_guard.1301.t
+	desc = oumma_guard.1301.desc
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = personality_cynical
+	}
+	lower_right_portrait = {
+		character = scope:fallen
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:fallen ?= {
+			is_alive = yes
+			is_ruler = no
+			is_imprisoned = no
+			this != root
+		}
+		scope:story = { has_variable = seen_1300 }
+		scope:story.var:fallen ?= {
+			is_courtier_of = root
+			NOT = { has_trait = blind }
+		}
+
+		scope:story = { NOT = { has_variable = seen_1301 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_1301 value = yes } }
+		scope:story.var:fallen ?= { save_scope_as = fallen }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1301.a
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_guard.1301.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1301.a_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 25 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -5 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.1301.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1301.a_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_loss
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			trusting = minor_stress_impact_loss
+			paranoid = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1301.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -25 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_guard.1301.c
+		scope:fallen = { move_to_pool = yes }
+		custom_tooltip = oumma_guard_wrath_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_guard.1400 = {
+	type = character_event
+	title = oumma_guard.1400.t
+	desc = oumma_guard.1400.desc
+	theme = secret
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = writing
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:phase = 5
+	}
+	immediate = {
+		scope:story.var:boy ?= { save_scope_as = boy }
+		if = {
+			limit = { any_vassal = { oumma_great_emir_candidate_trigger = yes } }
+			ordered_vassal = {
+				limit = { oumma_great_emir_candidate_trigger = yes }
+				order_by = max_military_strength
+				check_range_bounds = no
+				save_scope_as = emir
+			}
+		}
+	}
+	option = {
+		name = oumma_guard.1400.a
+		trigger = {
+			exists = scope:emir
+		}
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_letter_emir_tt
+		hidden_effect = {
+			trigger_event = { id = oumma_guard.1401 days = { 90 200 } }
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.1400.b
+		trigger = {
+			custom_tooltip = {
+				text = oumma_guard_past_choice_tt
+				scope:story.var:boy ?= { is_alive = yes is_imprisoned = no }
+				scope:story.var:boy_bond >= 2
+				scope:story.var:boy ?= { is_adult = yes }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 25 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = oumma_guard.1400.c
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_guard.1400.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1400.c_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 15 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.1400.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1400.c_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 10 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1400.d
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_guard.1401 = {
+	type = character_event
+	title = oumma_guard.1401.t
+	desc = oumma_guard.1401.desc
+	theme = war
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:emir
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:phase = 5
+		scope:emir ?= {
+			is_alive = yes
+			is_imprisoned = no
+		}
+	}
+	immediate = {
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1401.a
+		trigger = {
+			scope:emir = { oumma_great_emir_candidate_trigger = yes }
+		}
+		custom_tooltip = oumma_guard_emir_frees_tt
+		hidden_effect = {
+			remove_character_modifier = oumma_guard_cage_modifier
+			scope:chief ?= {
+				if = {
+					limit = { is_alive = yes }
+					death = { death_reason = death_execution killer = root }
+				}
+			}
+			oumma_install_great_emir_effect = { EMIR = scope:emir SWING = 40 }
+			scope:story = { end_story = yes }
+		}
+		add_prestige = medium_prestige_gain
+		add_stress = major_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.1401.b
+		duel = {
+			skill = diplomacy
+			target = scope:emir
+			50 = {
+				desc = oumma_guard.1401.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1401.b_win
+					left_icon = root
+					remove_character_modifier = oumma_guard_cage_modifier
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+					custom_tooltip = oumma_guard_crowd_frees_tt
+					hidden_effect = {
+						scope:chief ?= {
+							if = {
+								limit = { is_alive = yes }
+								death = { death_reason = death_execution killer = root }
+							}
+						}
+						scope:emir = { add_opinion = { target = root modifier = disappointed_opinion opinion = -40 } }
+						add_character_modifier = { modifier = oumma_guard_master_modifier years = 10 }
+						scope:story = { end_story = yes }
+					}
+				}
+			}
+			50 = {
+				desc = oumma_guard.1401.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1401.b_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_wrath_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = -10 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					add_stress = major_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_guard.1401.c
+		custom_tooltip = oumma_guard_wrath_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -20 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 15 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		scope:emir = { add_opinion = { target = root modifier = angry_opinion opinion = -60 } }
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_guard.1402 = {
+	type = character_event
+	title = oumma_guard.1402.t
+	desc = oumma_guard.1402.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:chief
+		animation = throne_room_ruler
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:phase = 5
+
+		scope:story = { NOT = { has_variable = seen_1402 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_1402 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1402.a
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_guard_cell_modifier years = 15 }
+		stress_and_fulfillment_impact = {
+			patient = medium_stress_impact_loss
+			vengeful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.1402.b
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_guard.1402.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1402.b_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 20 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_gain
+					}
+					add_piety = major_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_guard.1402.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1402.b_lose
+					left_icon = root
+					custom_tooltip = oumma_guard_wrath_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = wrath add = 15 }
+							clamp_variable = { name = wrath min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_guard_palace_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -5 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_guard.1402.c
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_guard_wrath_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_guard.1403 = {
+	type = character_event
+	title = oumma_guard.1403.t
+	desc = oumma_guard.1403.desc
+	theme = murder_scheme
+	override_background = { reference = physicians_study }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:chief ?= { is_alive = yes is_imprisoned = no }
+		scope:story.var:phase = 5
+
+		scope:story = { NOT = { has_variable = seen_1403 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_1403 value = yes } }
+		scope:story.var:chief ?= { save_scope_as = chief }
+	}
+	option = {
+		name = oumma_guard.1403.a
+		duel = {
+			skill = intrigue
+			target = scope:chief
+			50 = {
+				desc = oumma_guard.1403.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1403.a_win
+					left_icon = root
+					custom_tooltip = oumma_guard_palace_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = 25 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+					add_dread = medium_dread_gain
+				}
+			}
+			50 = {
+				desc = oumma_guard.1403.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_guard.1403.a_lose
+					left_icon = root
+					add_stress = major_stress_gain
+					increase_wounds_no_death_effect = { REASON = fight }
+					custom_tooltip = oumma_guard_palace_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = palace add = -10 }
+							clamp_variable = { name = palace min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_guard.1403.b
+		custom_tooltip = oumma_guard_palace_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 10 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.1403.c
+		custom_tooltip = oumma_guard_wrath_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = 10 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 15 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_guard.1404 = {
+	type = character_event
+	title = oumma_guard.1404.t
+	desc = oumma_guard.1404.desc
+	theme = secret
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:phase = 5
+
+		scope:story = { NOT = { has_variable = seen_1404 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_1404 value = yes } }
+	}
+	option = {
+		name = oumma_guard.1404.a
+		custom_tooltip = oumma_guard_palace_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 20 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		add_intrigue_lifestyle_xp = 1000
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_guard.1404.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_guard_wrath_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = wrath add = -15 }
+				clamp_variable = { name = wrath min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_guard_palace_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = palace add = 5 }
+				clamp_variable = { name = palace min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.1404.c
+		add_stress = major_stress_loss
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_guard.1500 = {
+	type = character_event
+	title = oumma_guard.1500.t
+	desc = oumma_guard.1500.desc
+	theme = court
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:boy
+		animation = personality_honorable
+	}
+	trigger = {
+		is_landed = yes
+		has_global_variable = oumma_guard_takin_egypt
+		global_var:oumma_guard_takin ?= {
+			is_alive = yes
+			is_adult = yes
+			is_ruler = no
+			is_imprisoned = no
+		}
+	}
+	immediate = {
+		global_var:oumma_guard_takin = { save_scope_as = boy }
+	}
+	option = {
+		name = oumma_guard.1500.a
+		add_stress = massive_stress_loss
+		add_piety = medium_piety_gain
+		scope:boy = { add_opinion = { target = root modifier = love_opinion opinion = 50 } }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.1500.b
+		trigger = {
+			scope:boy = { NOT = { is_courtier_of = root } }
+		}
+		add_courtier = scope:boy
+		scope:boy = { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		add_character_modifier = { modifier = oumma_guard_takin_modifier years = 20 }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_guard.1500.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_prestige = major_prestige_gain
+		scope:boy = {
+			add_prestige = major_prestige_gain
+			add_gold = 100
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_guard.1501 = {
+	type = character_event
+	title = oumma_guard.1501.t
+	desc = oumma_guard.1501.desc
+	theme = court
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		is_landed = yes
+		oumma_guard_in_story_trigger = no
+	}
+	option = {
+		name = oumma_guard.1501.a
+		add_character_modifier = { modifier = oumma_guard_sons_modifier years = 30 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_guard.1501.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		add_character_modifier = { modifier = oumma_guard_new_army_modifier years = 20 }
+		remove_global_variable = oumma_guard_recent
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_guard.1502 = {
+	type = character_event
+	title = oumma_guard.1502.t
+	desc = oumma_guard.1502.desc
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		is_landed = yes
+		oumma_guard_in_story_trigger = no
+	}
+	option = {
+		name = oumma_guard.1502.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		add_character_modifier = { modifier = oumma_guard_new_army_modifier years = 20 }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1502.b
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_character_modifier = { modifier = oumma_guard_petition_modifier years = 20 }
+		add_prestige = minor_prestige_loss
+		stress_and_fulfillment_impact = {
+			patient = medium_stress_impact_loss
+			impatient = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_guard.1502.c
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		add_character_modifier = { modifier = oumma_guard_oath_modifier years = 15 }
+		remove_global_variable = oumma_guard_recent
+		add_piety = medium_piety_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}

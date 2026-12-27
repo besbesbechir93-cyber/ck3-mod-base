@@ -1,0 +1,7 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+# scope = souverain fatimide. L'Égypte appartient à un autre.
+oumma_mahdi_egypt_foreign_trigger = {
+	exists = title:c_cairo.holder
+	title:c_cairo.holder.top_liege != root.top_liege
+}

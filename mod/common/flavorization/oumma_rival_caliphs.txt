@@ -1,0 +1,29 @@
+﻿# Un prétendant musulman au siège de sa foi porte le titre de calife, non celui d'« anti-calife ».
+
+oumma_rival_caliph_male = {
+	type = character
+	gender = male
+	special = holder
+	priority = 303
+	flag = antipope_flag
+	religions = { islam_religion }
+	flavourization_rules = {
+		target_character = yes
+		top_liege = no
+		spouse_takes_title = no
+	}
+}
+
+oumma_rival_caliph_female = {
+	type = character
+	gender = female
+	special = holder
+	priority = 303
+	flag = antipope_flag
+	religions = { islam_religion }
+	flavourization_rules = {
+		target_character = yes
+		top_liege = no
+		spouse_takes_title = no
+	}
+}

@@ -1,0 +1,212 @@
+﻿# Character scope: the hegemon. This also initializes games installed after
+# the Localities vote, whose approval predates the preparation clock.
+oumma_caliphal_prepare_separation_effect = {
+	title:h_dar_al_islam = {
+		if = {
+			limit = {
+				has_variable = oumma_caliphal_localities_pilot_reform_completed
+				NOT = { has_variable = oumma_caliphal_separation_preparation_started }
+			}
+			if = {
+				limit = { NOT = { has_variable = oumma_dar_charter_era } }
+				set_variable = { name = oumma_dar_charter_era value = 1 }
+			}
+			set_variable = oumma_caliphal_separation_preparation_started
+			set_variable = { name = oumma_caliphal_separation_preparation_term years = 3 }
+		}
+	}
+}
+
+oumma_caliphal_ratify_separation_effect = {
+	title:h_dar_al_islam = { set_variable = oumma_caliphal_separation_ratified }
+	oumma_caliphal_prepare_justice_effect = yes
+	# A clan or feudal court becomes administrative with the vote. The offices open the
+	# next day, once every government has changed.
+	if = {
+		limit = { oumma_caliphal_has_administrative_family_trigger = no }
+		oumma_caliphal_adopt_administration_effect = yes
+		trigger_event = { id = oumma_caliphal_constitution.0002 days = 1 }
+	}
+	else = { oumma_caliphal_open_separated_offices_effect = yes }
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.10.0|event=caliphal_separation_ratified"
+		oumma_log_date_effect = yes
+		debug_log_scopes = yes
+	}
+}
+
+oumma_caliphal_open_separated_offices_effect = {
+	oumma_caliphal_fill_ministries_effect = yes
+	oumma_caliphal_fill_realm_commands_effect = yes
+}
+
+# Character scope: the hegemon. The vanilla conversion, with its own acceptance by
+# faith, opinion and de jure, and the vanilla report on the vassals who refused.
+oumma_caliphal_adopt_administration_effect = {
+	if = {
+		limit = { oumma_caliphal_can_adopt_administration_trigger = yes }
+		convert_to_administrative_from_feudalism_effect = { GOVERNMENT_TO_ADOPT = flag:administrative }
+		save_scope_as = actor
+		trigger_event = ep3_decisions_event.4060
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			if = {
+				limit = { oumma_caliphal_has_administrative_family_trigger = yes }
+				error_log = "OUMMA|v=0.12.0|event=caliphal_court_administrative|status=OK"
+			}
+			else = { error_log = "OUMMA|v=0.12.0|event=caliphal_court_administrative|status=KO" }
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# Character scope: the hegemon, once a year. An heir from a clan or feudal court takes up
+# the administration of the crown in the two years after the succession. After that,
+# leaving it is the ruler's own choice.
+oumma_caliphal_restore_administration_effect = {
+	if = {
+		limit = {
+			title:h_dar_al_islam = {
+				has_variable = oumma_caliphal_separation_ratified
+				has_variable = oumma_dar_succession_grace
+			}
+			oumma_caliphal_has_administrative_family_trigger = no
+		}
+		oumma_caliphal_adopt_administration_effect = yes
+	}
+}
+
+# Character scope: the hegemon, once a year. The reform wins one more vassal court,
+# the largest that now accepts it, with the courts below it.
+oumma_caliphal_spread_administration_effect = {
+	save_scope_as = administrative_liege
+	ordered_vassal = {
+		limit = { oumma_caliphal_ready_for_administration_trigger = yes }
+		order_by = sub_realm_size
+		oumma_caliphal_convert_court_effect = yes
+		every_vassal = {
+			limit = { ep3_vassal_will_become_admin = yes is_ai = yes }
+			oumma_caliphal_convert_court_effect = yes
+			every_vassal = {
+				limit = { ep3_vassal_will_become_admin = yes is_ai = yes }
+				oumma_caliphal_convert_court_effect = yes
+			}
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.12.0|event=caliphal_court_won|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+oumma_caliphal_convert_court_effect = {
+	save_scope_as = recipient
+	change_to_administrative_effect = yes
+}
+
+oumma_caliphal_fill_command_effect = {
+	oumma_caliphal_fill_office_effect = {
+		OFFICE = command
+		VALID = oumma_caliphal_has_valid_command_trigger
+		CANDIDATE = oumma_caliphal_command_candidate_trigger
+		SCORE = oumma_caliphal_command_candidate_score
+		NEED = oumma_caliphal_command_needed_trigger
+		TRACE = caliphal_military_commander_appointed
+	}
+}
+
+oumma_caliphal_fill_domain_commands_effect = {
+	oumma_caliphal_fill_domain_offices_effect = { FILL = oumma_caliphal_fill_command_effect }
+}
+
+oumma_caliphal_fill_realm_commands_effect = {
+	oumma_caliphal_fill_realm_offices_effect = { FILL_DOMAIN = oumma_caliphal_fill_domain_commands_effect }
+}
+
+# County scope. The incumbent's civil work and the duchy's security patrols
+# act once per yearly review. Only duchies own the local military mandate.
+oumma_caliphal_review_county_offices_effect = {
+	if = {
+		limit = {
+			holder = {
+				is_at_war = no
+				stewardship >= 8
+			}
+		}
+		change_prosperity_progress_with_overflow = 2
+		if = {
+			limit = { has_county_modifier = oumma_caliphal_civil_administration_modifier }
+			remove_county_modifier = oumma_caliphal_civil_administration_modifier
+		}
+		add_county_modifier = { modifier = oumma_caliphal_civil_administration_modifier years = 1 }
+		if = {
+			limit = {
+				de_jure_liege = title:d_diyarrabia
+				oumma_test_log_on_trigger = yes
+			}
+			error_log = "OUMMA|v=0.10.0|event=caliphal_civil_county_reviewed"
+			debug_log_scopes = yes
+		}
+	}
+	if = {
+		limit = {
+			county_control < 80
+			de_jure_liege ?= {
+				oumma_caliphal_office_jurisdiction_trigger = yes
+				oumma_caliphal_has_effective_office_trigger = { OFFICE = command }
+			}
+		}
+		if = {
+			limit = { oumma_caliphal_county_has_command_support_trigger = yes }
+			change_county_control = 3
+		}
+		else = { change_county_control = 2 }
+		if = {
+			limit = { has_county_modifier = oumma_caliphal_military_patrols_modifier }
+			remove_county_modifier = oumma_caliphal_military_patrols_modifier
+		}
+		add_county_modifier = { modifier = oumma_caliphal_military_patrols_modifier years = 1 }
+		if = {
+			limit = {
+				de_jure_liege = title:d_diyarrabia
+				oumma_test_log_on_trigger = yes
+			}
+			error_log = "OUMMA|v=0.10.0|event=caliphal_military_patrols"
+			debug_log_scopes = yes
+		}
+	}
+}
+
+# Character scope: the hegemon. Guarded before walking the realm.
+oumma_caliphal_review_separation_effect = {
+	if = {
+		limit = { oumma_caliphal_localities_sponsor_trigger = yes }
+		oumma_caliphal_prepare_separation_effect = yes
+		oumma_caliphal_restore_administration_effect = yes
+		if = {
+			limit = { oumma_caliphal_separation_active_trigger = yes }
+			oumma_caliphal_spread_administration_effect = yes
+			title:h_dar_al_islam = { oumma_caliphal_check_office_titles_effect = yes }
+			oumma_caliphal_link_office_titles_effect = { OFFICE = command }
+			oumma_caliphal_link_office_titles_effect = { OFFICE = justice }
+			oumma_caliphal_fill_ministries_effect = yes
+			oumma_caliphal_fill_realm_commands_effect = yes
+			oumma_caliphal_prepare_justice_effect = yes
+			if = {
+				limit = { oumma_caliphal_justice_active_trigger = yes }
+				oumma_caliphal_fill_realm_justice_effect = yes
+			}
+			oumma_caliphal_review_careers_effect = yes
+			every_sub_realm_county = {
+				limit = { holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes } }
+				oumma_caliphal_review_county_offices_effect = yes
+				if = {
+					limit = { oumma_caliphal_justice_active_trigger = yes }
+					oumma_caliphal_review_county_justice_effect = yes
+				}
+			}
+		}
+	}
+}

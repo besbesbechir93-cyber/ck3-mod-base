@@ -1,0 +1,49 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+# scope:defender = maître de l'Égypte, scope:story = récit de l'attaquant. La préparation fait l'armée de Jawhar.
+oumma_mahdi_nile_levies = {
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.oumma_rival_opposition_value
+	}
+	if = {
+		limit = { exists = scope:story }
+		multiply = {
+			value = scope:story.var:nile
+			divide = 100
+		}
+	}
+	min = 4000
+	max = 14000
+	round = yes
+}
+
+oumma_mahdi_nile_companies = {
+	value = 0
+	if = {
+		limit = { exists = scope:defender }
+		add = scope:defender.oumma_rival_opposition_value
+	}
+	divide = 900
+	min = 4
+	max = 12
+	round = yes
+}
+
+# scope = souverain fatimide. Ses forces et l'armée promise, pour que l'IA ne marche pas à sa perte.
+oumma_mahdi_nile_hope = {
+	value = max_military_strength
+	add = {
+		value = title:c_cairo.holder.top_liege.max_military_strength
+		multiply = 0.7
+		min = 4000
+		max = 14000
+	}
+}
+
+# scope = récit. Ce qu'il reste d'une promesse au bord du Nil.
+oumma_mahdi_final_value = {
+	value = var:fervor
+	add = var:order
+}

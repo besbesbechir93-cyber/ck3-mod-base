@@ -1,0 +1,3523 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_court_story.py : ne pas modifier à la main.
+namespace = oumma_court
+
+oumma_court.0001 = {
+	type = character_event
+	title = oumma_court.0001.t
+	desc = oumma_court.0001.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		oumma_court_host_trigger = yes
+	}
+	option = {
+		name = oumma_court.0001.a
+		oumma_court_start_effect = { PATH = evenings }
+		stress_and_fulfillment_impact = {
+			gregarious = medium_stress_impact_loss
+			shy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+			ai_value_modifier = { ai_sociability = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_court.0001.b
+		oumma_court_start_effect = { PATH = books }
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_loss
+			impatient = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0001.c
+		oumma_court_start_effect = { PATH = relics }
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_loss
+			cynical = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_zeal = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_court.0001.d
+		add_gold = minor_gold_value
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_court.0010 = {
+	type = character_event
+	title = oumma_court.0010.t
+	desc = oumma_court.0010.desc
+	theme = party
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:poet
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		hidden_effect = {
+			scope:story = {
+				oumma_court_companion_effect = { ROLE = poet AGE = 33 EDUCATION = education_diplomacy_4 FEMALE = 0 FAITH = scope:host.faith RITE = scope:host.rite }
+			}
+		}
+		scope:story.var:poet ?= { save_scope_as = poet }
+	}
+	option = {
+		name = oumma_court.0010.a
+		custom_tooltip = oumma_court_shine_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		scope:poet ?= { add_opinion = { target = root modifier = impressed_opinion opinion = 30 } }
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_court.0010.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_shine_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		scope:poet ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 10 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_court.0010.c
+		duel = {
+			skill = diplomacy
+			target = scope:poet
+			50 = {
+				desc = oumma_court.0010.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0010.c_win
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 20 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					scope:poet ?= { add_opinion = { target = root modifier = impressed_opinion opinion = 50 } }
+				}
+			}
+			50 = {
+				desc = oumma_court.0010.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0010.c_lose
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 5 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+					scope:poet ?= { add_opinion = { target = root modifier = insult_opinion opinion = -20 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_court.0011 = {
+	type = character_event
+	title = oumma_court.0011.t
+	desc = oumma_court.0011.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:copyist
+		animation = writing
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		hidden_effect = {
+			scope:story = {
+				oumma_court_companion_effect = { ROLE = copyist AGE = 44 EDUCATION = education_learning_3 FEMALE = 0 FAITH = scope:host.faith RITE = scope:host.rite }
+			}
+		}
+		scope:story.var:copyist ?= { save_scope_as = copyist }
+	}
+	option = {
+		name = oumma_court.0011.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_books_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 15 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		scope:copyist ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_court.0011.b
+		custom_tooltip = oumma_court_books_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 10 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 1000
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_loss
+			impatient = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0011.c
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		add_gold = minor_gold_value
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_court.0012 = {
+	type = character_event
+	title = oumma_court.0012.t
+	desc = oumma_court.0012.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:translator
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		hidden_effect = {
+			scope:story = {
+				oumma_court_companion_effect = { ROLE = translator AGE = 51 EDUCATION = education_learning_4 FEMALE = 0 FAITH = faith:nestorian RITE = rite:nestorian }
+			}
+		}
+		scope:story.var:translator ?= { save_scope_as = translator }
+	}
+	option = {
+		name = oumma_court.0012.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_court_books_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 20 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		scope:translator ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 50 } }
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_court.0012.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_books_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 15 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		scope:translator ?= { add_opinion = { target = root modifier = respect_opinion opinion = 30 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_court.0012.c
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		scope:translator ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -10 } }
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_court.0090 = {
+	type = character_event
+	title = oumma_court.0090.t
+	desc = oumma_court.0090.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		any_owned_story = {
+			story_type = oumma_story_court
+		}
+	}
+	immediate = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_court }
+			save_scope_as = story
+		}
+		scope:story.var:poet ?= { save_scope_as = poet }
+		scope:story.var:copyist ?= { save_scope_as = copyist }
+	}
+	option = {
+		name = oumma_court.0090.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_shine_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_court.0090.b
+		custom_tooltip = oumma_court_shine_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_court.0090.c
+		add_gold = major_gold_value
+		add_prestige = medium_prestige_loss
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_loss
+		}
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 12
+			ai_value_modifier = { ai_greed = 0.3 }
+		}
+	}
+}
+
+oumma_court.0100 = {
+	type = character_event
+	title = oumma_court.0100.t
+	desc = oumma_court.0100.desc
+	theme = party
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:poet
+		animation = pain
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:poet ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_100 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_100 value = yes } }
+		scope:story.var:poet ?= { save_scope_as = poet }
+	}
+	option = {
+		name = oumma_court.0100.a
+		custom_tooltip = oumma_court_shine_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_books_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = -10 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		scope:poet ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0100.b
+		custom_tooltip = oumma_court_books_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 10 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		scope:poet ?= { add_opinion = { target = root modifier = betrayed_me_opinion opinion = -40 } }
+		hidden_effect = { scope:story = { set_variable = { name = poet_hurt value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_court.0100.c
+		duel = {
+			skill = diplomacy
+			value = average_skill_rating
+			50 = {
+				desc = oumma_court.0100.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0100.c_win
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 15 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_court.0100.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0100.c_lose
+					left_icon = root
+					custom_tooltip = oumma_court_shine_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = -10 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					scope:poet ?= { add_opinion = { target = root modifier = humiliated_opinion opinion = -30 } }
+					hidden_effect = { scope:story = { set_variable = { name = poet_hurt value = yes } } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_court.0101 = {
+	type = character_event
+	title = oumma_court.0101.t
+	desc = oumma_court.0101.desc
+	theme = party
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_101 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_101 value = yes } }
+	}
+	option = {
+		name = oumma_court.0101.a
+		custom_tooltip = oumma_court_shine_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_court_elegant_modifier years = 10 }
+		stress_and_fulfillment_impact = {
+			gluttonous = medium_stress_impact_gain
+			temperate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_court.0101.b
+		custom_tooltip = oumma_court_shine_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_court.0101.c
+		custom_tooltip = oumma_court_shine_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_martial_lifestyle_xp = 1000
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_court.0102 = {
+	type = character_event
+	title = oumma_court.0102.t
+	desc = oumma_court.0102.desc
+	theme = party
+	override_background = { reference = relaxing_room }
+	left_portrait = {
+		character = root
+		animation = chess_certain_win
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_102 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_102 value = yes } }
+	}
+	option = {
+		name = oumma_court.0102.a
+		duel = {
+			skill = learning
+			value = high_skill_rating
+			50 = {
+				desc = oumma_court.0102.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0102.a_win
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 20 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_court.0102.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0102.a_lose
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 10 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_martial_lifestyle_xp = 750
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_court.0102.b
+		duel = {
+			skill = intrigue
+			value = high_skill_rating
+			50 = {
+				desc = oumma_court.0102.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0102.b_win
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 15 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					stress_and_fulfillment_impact = {
+						honest = medium_stress_impact_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_court.0102.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0102.b_lose
+					left_icon = root
+					custom_tooltip = oumma_court_shine_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = -10 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+	option = {
+		name = oumma_court.0102.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_shine_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_martial_lifestyle_xp = 2000
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_court.0103 = {
+	type = character_event
+	title = oumma_court.0103.t
+	desc = oumma_court.0103.desc
+	theme = party
+	override_background = { reference = relaxing_room }
+	left_portrait = {
+		character = root
+		animation = love
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_103 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_103 value = yes } }
+	}
+	option = {
+		name = oumma_court.0103.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_shine_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 20 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 1 }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0103.b
+		custom_tooltip = oumma_court_shine_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0103.c
+		custom_tooltip = oumma_court_shine_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_court.0104 = {
+	type = character_event
+	title = oumma_court.0104.t
+	desc = oumma_court.0104.desc
+	theme = party
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:poet
+		animation = throne_room_bow_1
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:poet ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_104 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_104 value = yes } }
+		scope:story.var:poet ?= { save_scope_as = poet }
+	}
+	option = {
+		name = oumma_court.0104.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_court_shine_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 25 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		scope:poet ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 50 } }
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+			greedy = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_court.0104.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_shine_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		scope:poet ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0104.c
+		custom_tooltip = oumma_court_shine_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		scope:poet ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -20 } }
+		hidden_effect = { scope:story = { set_variable = { name = poet_hurt value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_court.0105 = {
+	type = character_event
+	title = oumma_court.0105.t
+	desc = oumma_court.0105.desc
+	theme = unfriendly
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = poet_hurt
+		}
+		scope:story.var:poet ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_105 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_105 value = yes } }
+		scope:story.var:poet ?= { save_scope_as = poet }
+	}
+	option = {
+		name = oumma_court.0105.a
+		random_list = {
+			50 = {
+				desc = oumma_court.0105.a_1
+				send_interface_toast = {
+					title = oumma_court.0105.a_1
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 20 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { remove_variable = poet_hurt } }
+					scope:poet ?= { add_opinion = { target = root modifier = respect_opinion opinion = 40 } }
+				}
+			}
+			50 = {
+				desc = oumma_court.0105.a_2
+				send_interface_toast = {
+					title = oumma_court.0105.a_2
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 5 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					scope:poet ?= { move_to_pool = yes }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0105.b
+		scope:poet ?= { death = { death_reason = death_vanished } }
+		custom_tooltip = oumma_court_shine_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -20 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_court_mocked_modifier years = 10 }
+		add_dread = medium_dread_gain
+		stress_and_fulfillment_impact = {
+			vengeful = medium_stress_impact_loss
+			compassionate = major_stress_impact_gain
+			forgiving = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = oumma_court.0105.c
+		custom_tooltip = oumma_court_shine_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		scope:poet ?= { move_to_pool = yes }
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			humble = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_court.0106 = {
+	type = character_event
+	title = oumma_court.0106.t
+	desc = oumma_court.0106.desc
+	theme = party
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_106 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_106 value = yes } }
+	}
+	option = {
+		name = oumma_court.0106.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_court_shine_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 20 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			generous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_court.0106.b
+		duel = {
+			skill = diplomacy
+			value = high_skill_rating
+			50 = {
+				desc = oumma_court.0106.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0106.b_win
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 25 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_court.0106.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0106.b_lose
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 15 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_court.0106.c
+		custom_tooltip = oumma_court_shine_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_court.0107 = {
+	type = character_event
+	title = oumma_court.0107.t
+	desc = oumma_court.0107.desc
+	theme = faith
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_107 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_107 value = yes } }
+	}
+	option = {
+		name = oumma_court.0107.a
+		custom_tooltip = oumma_court_shine_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_books_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 10 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_m10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -10 } }
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+			cynical = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_court.0107.b
+		custom_tooltip = oumma_court_shine_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_court.0107.c
+		duel = {
+			skill = diplomacy
+			value = average_skill_rating
+			50 = {
+				desc = oumma_court.0107.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0107.c_win
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 15 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_piety = medium_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_court.0107.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0107.c_lose
+					left_icon = root
+					custom_tooltip = oumma_tale_ulema_m5_tt
+					hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+					add_piety = minor_piety_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_court.0108 = {
+	type = character_event
+	title = oumma_court.0108.t
+	desc = oumma_court.0108.desc
+	theme = friendly
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:copyist ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:copyist ?= { save_scope_as = copyist }
+	}
+	option = {
+		name = oumma_court.0108.a
+		add_stress = major_stress_loss
+		custom_tooltip = oumma_court_shine_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_court.0108.b
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_court.0120 = {
+	type = character_event
+	title = oumma_court.0120.t
+	desc = oumma_court.0120.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_120 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_120 value = yes } }
+	}
+	option = {
+		name = oumma_court.0120.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_court_books_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 20 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 20 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_songs_tt
+		hidden_effect = {
+			create_artifact = {
+				name = oumma_court_songs
+				description = oumma_court_songs_desc
+				type = miscellaneous
+				visuals = book
+				modifier = oumma_court_songs_modifier
+				wealth = 80
+				quality = 80
+				decaying = no
+				generate_history = no
+				save_scope_as = newly_created_artifact
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_court.0120.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_books_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 10 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0120.c
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_court_shine_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		random_list = {
+			50 = {
+				desc = oumma_court.0120.c_1
+				send_interface_toast = {
+					title = oumma_court.0120.c_1
+					left_icon = root
+					custom_tooltip = oumma_court_books_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = books add = 15 }
+							clamp_variable = { name = books min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_court.0120.c_2
+				send_interface_toast = {
+					title = oumma_court.0120.c_2
+					left_icon = root
+					add_stress = minor_stress_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_court.0121 = {
+	type = character_event
+	title = oumma_court.0121.t
+	desc = oumma_court.0121.desc
+	theme = medicine
+	override_background = { reference = physicians_study }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:translator
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:translator ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_121 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_121 value = yes } }
+		scope:story.var:translator ?= { save_scope_as = translator }
+	}
+	option = {
+		name = oumma_court.0121.a
+		custom_tooltip = oumma_court_shine_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		scope:translator ?= { add_opinion = { target = root modifier = respect_opinion opinion = 40 } }
+		add_character_modifier = { modifier = oumma_court_healed_modifier years = 10 }
+		stress_and_fulfillment_impact = {
+			paranoid = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_court.0121.b
+		custom_tooltip = oumma_court_books_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = -5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		scope:translator ?= { add_opinion = { target = root modifier = betrayed_me_opinion opinion = -30 } }
+		add_stress = minor_stress_gain
+		add_dread = minor_dread_gain
+		stress_and_fulfillment_impact = {
+			callous = minor_stress_impact_loss
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+	option = {
+		name = oumma_court.0121.c
+		custom_tooltip = oumma_court_books_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = -20 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		scope:translator ?= { move_to_pool = yes }
+		add_intrigue_lifestyle_xp = 2000
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 8
+		}
+	}
+}
+
+oumma_court.0122 = {
+	type = character_event
+	title = oumma_court.0122.t
+	desc = oumma_court.0122.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:copyist
+		animation = stress
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:copyist ?= { is_alive = yes }
+		scope:story.var:books >= 35
+
+		scope:story = { NOT = { has_variable = seen_122 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_122 value = yes } }
+		scope:story.var:copyist ?= { save_scope_as = copyist }
+	}
+	option = {
+		name = oumma_court.0122.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_books_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 15 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		scope:copyist ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 20 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_court.0122.b
+		duel = {
+			skill = learning
+			value = average_skill_rating
+			50 = {
+				desc = oumma_court.0122.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0122.b_win
+					left_icon = root
+					custom_tooltip = oumma_court_books_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = books add = 20 }
+							clamp_variable = { name = books min = 0 max = 100 }
+						}
+					}
+					add_learning_lifestyle_xp = 1500
+				}
+			}
+			50 = {
+				desc = oumma_court.0122.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0122.b_lose
+					left_icon = root
+					custom_tooltip = oumma_court_books_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = books add = 5 }
+							clamp_variable = { name = books min = 0 max = 100 }
+						}
+					}
+					add_learning_lifestyle_xp = 500
+				}
+			}
+		}
+		add_character_modifier = { modifier = oumma_court_scholar_modifier years = 5 }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_court.0122.c
+		custom_tooltip = oumma_court_shine_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_books_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = -5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			generous = minor_stress_impact_loss
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_court.0123 = {
+	type = character_event
+	title = oumma_court.0123.t
+	desc = oumma_court.0123.desc
+	theme = diplomacy
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:books >= 40
+
+		scope:story = { NOT = { has_variable = seen_123 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_123 value = yes } }
+	}
+	option = {
+		name = oumma_court.0123.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_court_shine_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 25 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_court.0123.b
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_court_shine_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_court.0123.c
+		add_stress = minor_stress_loss
+		custom_tooltip = oumma_court_shine_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_court.0124 = {
+	type = character_event
+	title = oumma_court.0124.t
+	desc = oumma_court.0124.desc
+	theme = medicine
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = sick
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:books >= 30
+
+		scope:story = { NOT = { has_variable = seen_124 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_124 value = yes } }
+	}
+	option = {
+		name = oumma_court.0124.a
+		custom_tooltip = oumma_court_books_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 15 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_court_healed_modifier years = 15 }
+		hidden_effect = { scope:story = { set_variable = { name = prodigy value = yes } } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_court.0124.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_books_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 25 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_court_healed_modifier years = 10 }
+		hidden_effect = { scope:story = { set_variable = { name = prodigy value = yes } } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_court.0124.c
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_court_healed_modifier years = 5 }
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_court.0125 = {
+	type = character_event
+	title = oumma_court.0125.t
+	desc = oumma_court.0125.desc
+	theme = learning
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_125 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_125 value = yes } }
+	}
+	option = {
+		name = oumma_court.0125.a
+		custom_tooltip = oumma_court_books_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 20 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 1500
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			patient = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0125.b
+		random_list = {
+			60 = {
+				desc = oumma_court.0125.b_1
+				send_interface_toast = {
+					title = oumma_court.0125.b_1
+					left_icon = root
+					custom_tooltip = oumma_court_books_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = books add = 20 }
+							clamp_variable = { name = books min = 0 max = 100 }
+						}
+					}
+					capital_county ?= { add_county_modifier = { modifier = oumma_court_canal_modifier years = 20 } }
+				}
+			}
+			40 = {
+				desc = oumma_court.0125.b_2
+				send_interface_toast = {
+					title = oumma_court.0125.b_2
+					left_icon = root
+					custom_tooltip = oumma_court_books_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = books add = 5 }
+							clamp_variable = { name = books min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			forgiving = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0125.c
+		custom_tooltip = oumma_court_shine_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_gain
+			vengeful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_court.0126 = {
+	type = character_event
+	title = oumma_court.0126.t
+	desc = oumma_court.0126.desc
+	theme = learning
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_126 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_126 value = yes } }
+	}
+	option = {
+		name = oumma_court.0126.a
+		custom_tooltip = oumma_court_shine_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 20 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0126.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_court_books_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 20 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_devices_tt
+		hidden_effect = {
+			create_artifact = {
+				name = oumma_court_devices
+				description = oumma_court_devices_desc
+				type = miscellaneous
+				visuals = book
+				modifier = oumma_court_devices_modifier
+				wealth = 60
+				quality = 60
+				decaying = no
+				generate_history = no
+				save_scope_as = newly_created_artifact
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_court.0126.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_shine_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 1 }
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_court.0127 = {
+	type = character_event
+	title = oumma_court.0127.t
+	desc = oumma_court.0127.desc
+	theme = learning
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		NOT = { scope:story = { has_variable = cheated } }
+		culture = { has_cultural_pillar = heritage_iranian }
+
+		scope:story = { NOT = { has_variable = seen_127 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_127 value = yes } }
+	}
+	option = {
+		name = oumma_court.0127.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_court_shine_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 30 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_books_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 15 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		add_prestige = massive_prestige_gain
+		custom_tooltip = oumma_court_epic_tt
+		hidden_effect = {
+			create_artifact = {
+				name = oumma_court_epic
+				description = oumma_court_epic_desc
+				type = miscellaneous
+				visuals = book
+				modifier = oumma_court_epic_modifier
+				wealth = 90
+				quality = 90
+				decaying = no
+				generate_history = no
+				save_scope_as = newly_created_artifact
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			greedy = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_court.0127.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_books_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 15 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_silver_tt
+		hidden_effect = {
+
+		}
+		trigger_event = { id = oumma_court.0131 days = { 900 1800 } }
+		hidden_effect = { scope:story = { set_variable = { name = cheated value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0127.c
+		custom_tooltip = oumma_court_shine_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -20 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_court.0131 = {
+	type = character_event
+	title = oumma_court.0131.t
+	desc = oumma_court.0131.desc
+	theme = death
+	override_background = { reference = terrain }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = oumma_court.0131.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		add_piety = major_piety_gain
+		add_prestige = major_prestige_gain
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_court.0131.b
+		add_stress = major_stress_gain
+		add_character_modifier = { modifier = oumma_court_mocked_modifier years = 20 }
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_court.0128 = {
+	type = character_event
+	title = oumma_court.0128.t
+	desc = oumma_court.0128.desc
+	theme = death
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:copyist
+		animation = grief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:copyist ?= { is_alive = yes }
+		scope:story.var:books >= 25
+
+		scope:story = { NOT = { has_variable = seen_128 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_128 value = yes } }
+		scope:story.var:copyist ?= { save_scope_as = copyist }
+	}
+	option = {
+		name = oumma_court.0128.a
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_court.0128.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_books_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 20 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0128.c
+		custom_tooltip = oumma_court_books_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 10 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		add_stewardship_lifestyle_xp = 750
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_court.0129 = {
+	type = character_event
+	title = oumma_court.0129.t
+	desc = oumma_court.0129.desc
+	theme = diplomacy
+	override_background = { reference = terrain }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_129 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_129 value = yes } }
+	}
+	option = {
+		name = oumma_court.0129.a
+		custom_tooltip = oumma_court_books_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 25 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 20 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		trigger_event = { id = oumma_court.0132 days = { 40 90 } }
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0129.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_books_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 20 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0129.c
+		add_gold = major_gold_value
+		custom_tooltip = oumma_court_shine_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -25 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_court.0132 = {
+	type = character_event
+	title = oumma_court.0132.t
+	desc = oumma_court.0132.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_court.0132.a
+		custom_tooltip = oumma_court_shine_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 20 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0132.b
+		custom_tooltip = oumma_court_books_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = -10 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_court.0130 = {
+	type = character_event
+	title = oumma_court.0130.t
+	desc = oumma_court.0130.desc
+	theme = education
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	right_portrait = {
+		character = scope:copyist
+		animation = personality_callous
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:copyist ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:copyist ?= { save_scope_as = copyist }
+	}
+	option = {
+		name = oumma_court.0130.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_books_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 10 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_court.0130.b
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 1250
+		stress_and_fulfillment_impact = {
+			impatient = minor_stress_impact_gain
+			patient = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0130.c
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			callous = minor_stress_impact_loss
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_court.0140 = {
+	type = character_event
+	title = oumma_court.0140.t
+	desc = oumma_court.0140.desc
+	theme = faith
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_140 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_140 value = yes } }
+	}
+	option = {
+		name = oumma_court.0140.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_court_shine_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		custom_tooltip = oumma_court_sandal_tt
+		hidden_effect = {
+			create_artifact = {
+				name = oumma_court_sandal
+				description = oumma_court_sandal_desc
+				type = miscellaneous
+				visuals = small_box
+				modifier = oumma_court_sandal_modifier
+				wealth = 50
+				quality = 50
+				decaying = no
+				generate_history = no
+				save_scope_as = newly_created_artifact
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_court.0140.b
+		duel = {
+			skill = diplomacy
+			value = average_skill_rating
+			50 = {
+				desc = oumma_court.0140.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0140.b_win
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 5 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_loss
+				}
+			}
+			50 = {
+				desc = oumma_court.0140.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0140.b_lose
+					left_icon = root
+					custom_tooltip = oumma_court_shine_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = -10 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_piety = medium_piety_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_court.0140.c
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		custom_tooltip = oumma_court_shine_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_piety = minor_piety_loss
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_loss
+			honest = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_court.0141 = {
+	type = character_event
+	title = oumma_court.0141.t
+	desc = oumma_court.0141.desc
+	theme = faith
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_141 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_141 value = yes } }
+	}
+	option = {
+		name = oumma_court.0141.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_court_shine_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 20 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_books_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 10 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		custom_tooltip = oumma_court_leaf_tt
+		hidden_effect = {
+			create_artifact = {
+				name = oumma_court_leaf
+				description = oumma_court_leaf_desc
+				type = miscellaneous
+				visuals = scroll
+				modifier = oumma_court_leaf_modifier
+				wealth = 90
+				quality = 90
+				decaying = no
+				generate_history = no
+				save_scope_as = newly_created_artifact
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_court.0141.b
+		duel = {
+			skill = learning
+			value = average_skill_rating
+			50 = {
+				desc = oumma_court.0141.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0141.b_win
+					left_icon = root
+					custom_tooltip = oumma_court_books_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = books add = 20 }
+							clamp_variable = { name = books min = 0 max = 100 }
+						}
+					}
+					add_learning_lifestyle_xp = 1500
+				}
+			}
+			50 = {
+				desc = oumma_court.0141.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0141.b_lose
+					left_icon = root
+					add_stress = medium_stress_gain
+					add_piety = medium_piety_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_court.0141.c
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		add_piety = massive_piety_gain
+		custom_tooltip = oumma_tale_ulema_p10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }
+		stress_and_fulfillment_impact = {
+			generous = minor_stress_impact_loss
+			zealous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_court.0142 = {
+	type = character_event
+	title = oumma_court.0142.t
+	desc = oumma_court.0142.desc
+	theme = faith
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_142 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_142 value = yes } }
+	}
+	option = {
+		name = oumma_court.0142.a
+		random_list = {
+			60 = {
+				desc = oumma_court.0142.a_1
+				send_interface_toast = {
+					title = oumma_court.0142.a_1
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 20 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_gain
+					}
+					capital_county ?= { change_prosperity_level = 1 }
+				}
+			}
+			40 = {
+				desc = oumma_court.0142.a_2
+				send_interface_toast = {
+					title = oumma_court.0142.a_2
+					left_icon = root
+					custom_tooltip = oumma_court_shine_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = -5 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_piety = minor_piety_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			cynical = minor_stress_impact_loss
+			zealous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0142.b
+		random_list = {
+			35 = {
+				desc = oumma_court.0142.b_1
+				send_interface_toast = {
+					title = oumma_court.0142.b_1
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 30 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+					capital_county ?= { change_prosperity_level = 1 }
+					add_piety = major_piety_gain
+				}
+			}
+			65 = {
+				desc = oumma_court.0142.b_2
+				send_interface_toast = {
+					title = oumma_court.0142.b_2
+					left_icon = root
+					add_piety = major_piety_gain
+					custom_tooltip = oumma_court_shine_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 5 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_loss
+			cynical = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0142.c
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_court_shine_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 2 }
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_court.0143 = {
+	type = character_event
+	title = oumma_court.0143.t
+	desc = oumma_court.0143.desc
+	theme = secret
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_143 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_143 value = yes } }
+	}
+	option = {
+		name = oumma_court.0143.a
+		duel = {
+			skill = intrigue
+			value = average_skill_rating
+			50 = {
+				desc = oumma_court.0143.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0143.a_win
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 20 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_court.0143.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0143.a_lose
+					left_icon = root
+					custom_tooltip = oumma_court_shine_m25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = -25 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_loss
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0143.b
+		custom_tooltip = oumma_court_shine_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_loss
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			deceitful = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_court.0143.c
+		custom_tooltip = oumma_court_shine_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		random_list = {
+			45 = {
+				desc = oumma_court.0143.c_1
+				send_interface_toast = {
+					title = oumma_court.0143.c_1
+					left_icon = root
+					custom_tooltip = oumma_court_shine_p35
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 35 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_piety = major_piety_gain
+				}
+			}
+			55 = {
+				desc = oumma_court.0143.c_2
+				send_interface_toast = {
+					title = oumma_court.0143.c_2
+					left_icon = root
+					add_piety = medium_piety_gain
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_court.0200 = {
+	type = character_event
+	title = oumma_court.0200.t
+	desc = oumma_court.0200.desc
+	theme = faith
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_200 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_200 value = yes } }
+	}
+	option = {
+		name = oumma_court.0200.a
+		duel = {
+			skill = intrigue
+			value = average_skill_rating
+			50 = {
+				desc = oumma_court.0200.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0200.a_win
+					left_icon = root
+					custom_tooltip = oumma_tale_ulema_p10_tt
+					hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }
+					custom_tooltip = oumma_court_shine_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = -5 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_court.0200.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0200.a_lose
+					left_icon = root
+					custom_tooltip = oumma_tale_ulema_m10_tt
+					hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -10 } }
+					custom_tooltip = oumma_court_shine_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = -10 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0200.b
+		custom_tooltip = oumma_court_books_m35
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = -35 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -15 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_p15_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 15 } }
+		add_piety = major_piety_gain
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_zeal = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_court.0200.c
+		duel = {
+			skill = learning
+			value = high_skill_rating
+			50 = {
+				desc = oumma_court.0200.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0200.c_win
+					left_icon = root
+					custom_tooltip = oumma_court_books_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = books add = 10 }
+							clamp_variable = { name = books min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_court_shine_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 15 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_tale_ulema_p5_tt
+					hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+				}
+			}
+			50 = {
+				desc = oumma_court.0200.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0200.c_lose
+					left_icon = root
+					custom_tooltip = oumma_tale_ulema_m15_tt
+					hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -15 } }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_court.0201 = {
+	type = character_event
+	title = oumma_court.0201.t
+	desc = oumma_court.0201.desc
+	theme = disaster
+	override_background = { reference = burning_building }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:copyist ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_201 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_201 value = yes } }
+		scope:story.var:copyist ?= { save_scope_as = copyist }
+	}
+	option = {
+		name = oumma_court.0201.a
+		duel = {
+			skill = prowess
+			value = average_skill_rating
+			50 = {
+				desc = oumma_court.0201.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0201.a_win
+					left_icon = root
+					custom_tooltip = oumma_court_books_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = books add = -15 }
+							clamp_variable = { name = books min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_court_shine_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 20 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+					scope:copyist ?= { add_opinion = { target = root modifier = trust_opinion opinion = 60 } }
+				}
+			}
+			50 = {
+				desc = oumma_court.0201.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0201.a_lose
+					left_icon = root
+					custom_tooltip = oumma_court_books_m25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = books add = -25 }
+							clamp_variable = { name = books min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_court_shine_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = shine add = 15 }
+							clamp_variable = { name = shine min = 0 max = 100 }
+						}
+					}
+					increase_wounds_no_death_effect = { REASON = fire }
+					scope:copyist ?= { add_opinion = { target = root modifier = trust_opinion opinion = 60 } }
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0201.b
+		custom_tooltip = oumma_court_books_m35
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = -35 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		scope:copyist ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 10 } }
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_court.0201.c
+		duel = {
+			skill = stewardship
+			value = average_skill_rating
+			50 = {
+				desc = oumma_court.0201.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0201.c_win
+					left_icon = root
+					custom_tooltip = oumma_court_books_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = books add = -15 }
+							clamp_variable = { name = books min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_court.0201.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_court.0201.c_lose
+					left_icon = root
+					custom_tooltip = oumma_court_books_m30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = books add = -30 }
+							clamp_variable = { name = books min = 0 max = 100 }
+						}
+					}
+					scope:copyist ?= { death = { death_reason = death_burned } }
+					add_stress = major_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_court.0202 = {
+	type = character_event
+	title = oumma_court.0202.t
+	desc = oumma_court.0202.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:translator
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:translator ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_202 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_202 value = yes } }
+		scope:story.var:translator ?= { save_scope_as = translator }
+	}
+	option = {
+		name = oumma_court.0202.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_court_books_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 20 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			forgiving = medium_stress_impact_loss
+			vengeful = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_court.0202.b
+		custom_tooltip = oumma_court_shine_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_court.0202.c
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_shine_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -10 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			arrogant = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_court.0203 = {
+	type = character_event
+	title = oumma_court.0203.t
+	desc = oumma_court.0203.desc
+	theme = family
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:heir
+		animation = boredom
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		player_heir ?= {
+			is_alive = yes
+			is_child_of = root
+			age >= 8
+		}
+
+		scope:story = { NOT = { has_variable = seen_203 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_203 value = yes } }
+		player_heir ?= { save_scope_as = heir }
+	}
+	option = {
+		name = oumma_court.0203.a
+		scope:heir ?= {
+			add_learning_skill = 1
+			add_opinion = { target = root modifier = grateful_opinion opinion = 30 }
+		}
+		add_stress = medium_stress_loss
+		custom_tooltip = oumma_court_shine_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = -5 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			impatient = medium_stress_impact_gain
+			patient = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_court.0203.b
+		scope:heir ?= {
+			add_martial_skill = 1
+			add_opinion = { target = root modifier = pleased_opinion opinion = 20 }
+		}
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_court.0203.c
+		custom_tooltip = oumma_court_books_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = books add = 5 }
+				clamp_variable = { name = books min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_court_waqf_hint_tt
+		hidden_effect = {
+
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_court.0300 = {
+	type = character_event
+	title = oumma_court.0300.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = scope:poet }
+				}
+				desc = oumma_court.0300.desc_1
+			}
+			desc = oumma_court.0300.desc
+		}
+	}
+	theme = learning
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	option = {
+		name = oumma_court.0300.a
+		add_character_modifier = { modifier = oumma_court_golden_modifier years = 40 }
+		house ?= { add_house_modifier = { modifier = oumma_court_house_modifier years = 100 } }
+		add_prestige = massive_prestige_gain
+		capital_county ?= { add_county_modifier = { modifier = oumma_court_library_modifier years = 60 } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_court.0300.b
+		add_character_modifier = { modifier = oumma_court_golden_modifier years = 40 }
+		house ?= { add_house_modifier = { modifier = oumma_court_house_modifier years = 100 } }
+		add_piety = major_piety_gain
+		add_prestige = major_prestige_gain
+		add_stress = major_stress_loss
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+			humble = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_court.0301 = {
+	type = character_event
+	title = oumma_court.0301.t
+	desc = oumma_court.0301.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = writing
+	}
+	right_portrait = {
+		character = scope:copyist
+		animation = happiness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:copyist ?= { save_scope_as = copyist }
+	}
+	option = {
+		name = oumma_court.0301.a
+		capital_county ?= { add_county_modifier = { modifier = oumma_court_library_modifier } }
+		house ?= { add_house_modifier = { modifier = oumma_court_house_modifier years = 100 } }
+		add_piety = massive_piety_gain
+		custom_tooltip = oumma_tale_ulema_p10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }
+		capital_county ?= { change_prosperity_level = 1 }
+		add_stress = major_stress_loss
+		if = {
+			limit = { has_trait = oumma_waqf_patron }
+			add_prestige = medium_prestige_gain
+		}
+		else = { add_trait = oumma_waqf_patron }
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+oumma_court.0310 = {
+	type = character_event
+	title = oumma_court.0310.t
+	desc = oumma_court.0310.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_court.0310.a
+		house ?= { add_house_modifier = { modifier = oumma_court_house_modifier years = 60 } }
+		add_character_modifier = { modifier = oumma_court_scholar_modifier years = 25 }
+		add_stress = major_stress_loss
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_court.0310.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_court_shine_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = shine add = 20 }
+				clamp_variable = { name = shine min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = beats value = 8 } } }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+}
+
+oumma_court.0320 = {
+	type = character_event
+	title = oumma_court.0320.t
+	desc = oumma_court.0320.desc
+	theme = learning
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	option = {
+		name = oumma_court.0320.a
+		add_piety = major_piety_gain
+		capital_county ?= { change_prosperity_level = 1 }
+		stress_and_fulfillment_impact = {
+			generous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_court.0320.b
+		add_gold = major_gold_value
+		add_prestige = medium_prestige_loss
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}

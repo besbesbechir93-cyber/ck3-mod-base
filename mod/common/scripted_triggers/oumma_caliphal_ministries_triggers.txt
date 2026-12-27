@@ -1,0 +1,88 @@
+﻿# Character scope: the caliph whose council seats the nine ministries of the Dar.
+oumma_caliphal_has_ministries_trigger = {
+	has_title = title:h_dar_al_islam
+	oumma_caliphal_separation_active_trigger = yes
+}
+
+# Character scope. A minister gives up land and any other office, as the celestial
+# ministers do; $TITLE$ is the ministry they may already hold.
+oumma_caliphal_minister_candidate_trigger = {
+	is_alive = yes
+	is_capable_adult = yes
+	is_imprisoned = no
+	NOT = { has_variable = oumma_career_barred }
+	# The engine gives a landless cleric the theocratic government for life and
+	# refuses any other (E-122): only the ministry of worship may take one.
+	trigger_if = {
+		limit = { NOT = { $TITLE$.var:oumma_caliphal_office_career = flag:worship } }
+		is_clergy = no
+	}
+	NOR = {
+		any_held_title = { is_landless_type_title = no }
+		any_held_title = {
+			has_variable = oumma_caliphal_territory
+			NOT = { this = $TITLE$ }
+		}
+	}
+	OR = {
+		is_courtier_of = title:h_dar_al_islam.holder
+		top_liege ?= title:h_dar_al_islam.holder
+		court_owner.top_liege ?= title:h_dar_al_islam.holder
+	}
+}
+
+# Character scope. The vanilla rule of the council seat that goes with the ministry:
+# without it a title was granted to someone whom the council then refused (E-137).
+oumma_caliphal_fits_ministry_seat_trigger = {
+	trigger_if = {
+		limit = { $TITLE$.var:oumma_caliphal_office_career = flag:vizier }
+		can_be_chancellor_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+	}
+	trigger_else_if = {
+		limit = { $TITLE$.var:oumma_caliphal_office_career = flag:kharaj }
+		can_be_steward_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+	}
+	trigger_else_if = {
+		limit = { $TITLE$.var:oumma_caliphal_office_career = flag:barid }
+		can_be_spymaster_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+	}
+	trigger_else_if = {
+		limit = { $TITLE$.var:oumma_caliphal_office_career = flag:command }
+		can_be_marshal_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+	}
+	trigger_else_if = {
+		limit = { $TITLE$.var:oumma_caliphal_office_career = flag:worship }
+		can_be_court_chaplain_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+	}
+	trigger_else = { can_be_councillor_basics_trigger = yes }
+}
+
+# Character scope: the vanilla council rules that every ministry keeps.
+oumma_caliphal_can_sit_as_minister_trigger = {
+	NOT = { has_council_position = councillor_spouse }
+	can_be_councillor_gender_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+}
+
+# In valid_character of the council positions. Elsewhere than in the Dar the vanilla
+# conditions apply alone.
+oumma_caliphal_council_seat_trigger = {
+	trigger_if = {
+		limit = {
+			root.liege_or_court_owner ?= { oumma_caliphal_has_ministries_trigger = yes }
+			exists = title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title
+		}
+		custom_tooltip = {
+			text = oumma_office_grant_not_eligible
+			oumma_caliphal_can_hold_office_title_trigger = { TITLE = title:h_dar_al_islam.var:oumma_caliphal_$OFFICE$_title }
+		}
+	}
+}
+
+# Officer scope: neither administrative yet, nor a cleric the engine keeps in a
+# theocratic government (E-122).
+oumma_caliphal_can_leave_government_trigger = {
+	NOR = {
+		government_has_mechanic = administrative
+		government_has_flag = government_is_theocracy
+	}
+}

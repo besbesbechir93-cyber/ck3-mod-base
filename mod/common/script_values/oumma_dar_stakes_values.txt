@@ -1,0 +1,20 @@
+﻿# Starting points for the balance campaigns.
+oumma_dar_fracture_years_max = 5
+oumma_dar_apostasy_years_max = 2
+oumma_dar_refusals_max = 3
+
+oumma_dar_refusal_count = {
+	value = 0
+	if = { limit = { title:h_dar_al_islam = { has_variable = oumma_dar_refusal_1 } } add = 1 }
+	if = { limit = { title:h_dar_al_islam = { has_variable = oumma_dar_refusal_2 } } add = 1 }
+	if = { limit = { title:h_dar_al_islam = { has_variable = oumma_dar_refusal_3 } } add = 1 }
+}
+
+oumma_dar_fracture_years_left = {
+	value = oumma_dar_fracture_years_max
+	if = {
+		limit = { title:h_dar_al_islam = { has_variable = oumma_dar_fracture_years } }
+		subtract = title:h_dar_al_islam.var:oumma_dar_fracture_years
+	}
+	min = 0
+}

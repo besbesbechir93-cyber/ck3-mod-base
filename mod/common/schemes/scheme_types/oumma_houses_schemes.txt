@@ -1,0 +1,167 @@
+﻿# Lot 4 (0.9.1). Two open personal schemes, on the model of influence_house_ambition.
+
+oumma_win_house = {
+	skill = diplomacy
+	desc = oumma_win_house_desc_general
+	success_desc = "OUMMA_WIN_HOUSE_SUCCESS_DESC"
+	icon = icon_influence_house_ambition
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	target_type = character
+	is_secret = no
+	is_basic = yes
+
+	speed_per_skill_point = -2.5
+	spymaster_speed_per_skill_point = 0
+	uses_resistance = no
+	base_progress_goal = 120
+	base_maximum_success = 90
+	minimum_success = 10
+
+	allow = {
+		age >= 12
+		is_imprisoned = no
+		scope:target = {
+			is_adult = yes
+			is_imprisoned = no
+		}
+		scope:target = { oumma_caliphal_elector_trigger = yes }
+	}
+	valid = {
+		is_incapable = no
+		NOT = { is_at_war_with = scope:target }
+		scope:target = { oumma_caliphal_elector_trigger = yes }
+	}
+
+	odds_prediction = {
+		add = base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_diplomacy_value
+		min = 0
+	}
+
+	base_success_chance = {
+		base = 25
+		modifier = {
+			add = {
+				value = scope:owner.diplomacy
+				multiply = 2
+				floor = yes
+			}
+			desc = oumma_win_house_skill_modifier
+		}
+		modifier = {
+			add = {
+				value = scope:target.oumma_opinion_of_scheme_owner
+				multiply = 0.4
+				floor = yes
+			}
+			desc = oumma_win_house_opinion_modifier
+		}
+		modifier = {
+			add = 15
+			desc = oumma_win_house_same_faith_modifier
+			scope:owner.faith = scope:target.faith
+		}
+		modifier = {
+			add = -15
+			desc = oumma_win_house_committed_modifier
+			scope:target = {
+				OR = {
+					oumma_caliphal_house_on_side_trigger = { SIDE = supporters }
+					oumma_caliphal_house_on_side_trigger = { SIDE = opponents }
+				}
+			}
+		}
+		modifier = {
+			add = -30
+			desc = sway_my_rival
+			scope:owner = { has_relation_rival = scope:target }
+		}
+	}
+
+	on_phase_completed = { oumma_resolve_win_house_scheme_effect = yes }
+	on_invalidated = {
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = { save_scope_as = owner }
+		oumma_scheme_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_win_house_invalidated_title }
+	}
+}
+
+oumma_discredit_officer = {
+	skill = intrigue
+	desc = oumma_discredit_officer_desc_general
+	success_desc = "OUMMA_DISCREDIT_OFFICER_SUCCESS_DESC"
+	icon = icon_scheme_slander
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	target_type = character
+	is_secret = no
+	is_basic = yes
+
+	speed_per_skill_point = -2.5
+	spymaster_speed_per_skill_point = 0
+	uses_resistance = no
+	base_progress_goal = 120
+	base_maximum_success = 90
+	minimum_success = 10
+
+	allow = {
+		age >= 12
+		is_imprisoned = no
+		scope:target = {
+			is_adult = yes
+			is_imprisoned = no
+		}
+		scope:target = { oumma_caliphal_is_officer_trigger = yes }
+	}
+	valid = {
+		is_incapable = no
+		NOT = { is_at_war_with = scope:target }
+		scope:target = { oumma_caliphal_is_officer_trigger = yes }
+	}
+
+	odds_prediction = {
+		add = base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_intrigue_value
+		min = 0
+	}
+
+	base_success_chance = {
+		base = 20
+		modifier = {
+			add = {
+				value = scope:owner.intrigue
+				multiply = 2
+				floor = yes
+			}
+			desc = oumma_discredit_officer_skill_modifier
+		}
+		modifier = {
+			add = 20
+			desc = oumma_discredit_blamed_modifier
+			scope:target = {
+				OR = {
+					has_variable = oumma_career_blame_1
+					has_variable = oumma_career_blame_2
+				}
+			}
+		}
+		modifier = {
+			add = -20
+			desc = oumma_discredit_merit_modifier
+			scope:target = {
+				merit_level >= merit_level_expected_kingdom_value
+			}
+		}
+		modifier = {
+			add = -30
+			desc = sway_my_rival
+			scope:owner = { has_relation_rival = scope:target }
+		}
+	}
+
+	on_phase_completed = { oumma_resolve_discredit_officer_scheme_effect = yes }
+	on_invalidated = {
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = { save_scope_as = owner }
+		oumma_scheme_notice_effect = { TYPE = event_toast_effect_neutral TITLE = oumma_discredit_officer_invalidated_title }
+	}
+}

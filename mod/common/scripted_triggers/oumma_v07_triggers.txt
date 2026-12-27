@@ -15,14 +15,7 @@ oumma_v07_caliph_exists_trigger = {
 }
 
 oumma_v07_is_protector_trigger = {
-	trigger_if = {
-		limit = { oumma_l01_enabled_trigger = yes }
-		oumma_l01_is_protector_trigger = yes
-	}
-	trigger_else = {
-		has_global_variable = oumma_v07_protector
-		global_var:oumma_v07_protector ?= { this = root }
-	}
+	oumma_l01_is_protector_trigger = yes
 }
 
 oumma_v07_coup_candidate_trigger = {

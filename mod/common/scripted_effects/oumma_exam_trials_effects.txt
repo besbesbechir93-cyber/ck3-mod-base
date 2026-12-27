@@ -1,0 +1,2970 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
+# Le maître et le candidat mis en scène
+oumma_exam_fetch_examiner_effect = {
+	scope:activity = {
+		random_guest_subset = {
+			name = imperial_examiners
+			limit = { is_ai = yes this != root is_alive = yes }
+			save_scope_as = examiner
+		}
+	}
+}
+
+oumma_exam_fetch_entrant_effect = {
+	scope:activity = {
+		random_guest_subset = {
+			name = entrants
+			limit = { is_ai = yes this != root is_alive = yes }
+			weight = {
+				base = 1
+				modifier = { add = 5 is_in_guest_subset = { name = oumma_scoreboard } }
+				modifier = { factor = 0.1 has_character_flag = oumma_exam_met }
+			}
+			save_scope_as = entrant
+		}
+	}
+	scope:entrant ?= { add_character_flag = oumma_exam_met }
+}
+
+oumma_exam_fetch_relative_effect = {
+	scope:activity = {
+		random_guest_subset = {
+			name = entrants
+			limit = { oumma_exam_is_mine_trigger = yes }
+			weight = {
+				base = 1
+				modifier = { add = 10 is_close_family_of = root }
+			}
+			save_scope_as = relative
+		}
+	}
+}
+
+# Points : score du tableau vanilla, et meilleure épreuve pour le trait de commandant
+oumma_exam_add_score_effect = {
+	if = {
+		limit = { has_variable = imperial_examination_score }
+		change_variable = { name = imperial_examination_score add = $VALUE$ }
+	}
+	else = { set_variable = { name = imperial_examination_score value = $VALUE$ } }
+	if = {
+		limit = { NOT = { has_variable = oumma_exam_best_points } }
+		set_variable = { name = oumma_exam_best_points value = 0 }
+	}
+	if = {
+		limit = { var:oumma_exam_best_points < $VALUE$ }
+		set_variable = { name = oumma_exam_best_points value = $VALUE$ }
+		set_variable = { name = oumma_exam_best_test value = flag:$TEST$ }
+	}
+}
+
+# Tricher : 85 % de réussite, 60 % devant des maîtres redoutés (90 % dans le jeu de base)
+oumma_exam_cheat_effect = {
+	custom_tooltip = imperial_examination.cheat_spent.tt
+	random_list = {
+		85 = {
+			desc = imperial_examination.cheat.success.desc
+			custom_tooltip = imperial_examination.cheat.success.tt
+			modifier = {
+				scope:activity = { oumma_exam_is_severe_trigger = yes }
+				add = -25
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = $TEST$ VALUE = imperial_examination_cheat_value }
+				add_character_flag = oumma_exam_cheated
+			}
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = imperial_examination.cheat.success.desc
+				left_icon = root
+			}
+		}
+		15 = {
+			desc = imperial_examination.cheat.failure.desc
+			modifier = {
+				scope:activity = { oumma_exam_is_severe_trigger = yes }
+				add = 25
+			}
+			hidden_effect = {
+				set_variable = been_caught_cheating
+				set_variable = been_caught_cheating_longterm
+			}
+			add_prestige = medium_prestige_loss
+			stress_and_fulfillment_impact = { base = major_stress_impact_gain }
+			trigger_event = oumma_exam.0140
+		}
+	}
+}
+
+oumma_exam_duel_recitation_plain_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skill = learning
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = oumma_hafiz
+				add = 25
+			}
+			modifier = {
+				has_trait = lifestyle_poet
+				add = 8
+			}
+			modifier = {
+				has_trait = zealous
+				add = 5
+			}
+			modifier = {
+				has_trait = shy
+				add = -8
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.recitation.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.recitation.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = recitation VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_recitation_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+				set_variable = oumma_exam_recitation_perfect
+			}
+		}
+		20 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = oumma_hafiz
+				add = 25
+			}
+			modifier = {
+				has_trait = lifestyle_poet
+				add = 8
+			}
+			modifier = {
+				has_trait = zealous
+				add = 5
+			}
+			modifier = {
+				has_trait = shy
+				add = -8
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.recitation.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.recitation.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = recitation VALUE = imperial_examination_great_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.recitation.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.recitation.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = recitation VALUE = imperial_examination_success_value }
+			}
+		}
+		40 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.recitation.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.recitation.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = recitation VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_recitation_safe_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skill = learning
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = oumma_hafiz
+				add = 25
+			}
+			modifier = {
+				has_trait = lifestyle_poet
+				add = 8
+			}
+			modifier = {
+				has_trait = zealous
+				add = 5
+			}
+			modifier = {
+				has_trait = shy
+				add = -8
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.recitation.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.recitation.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = recitation VALUE = imperial_examination_great_success_value }
+			}
+		}
+		60 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.recitation.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.recitation.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = recitation VALUE = imperial_examination_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.recitation.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.recitation.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = recitation VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_recitation_bold_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skill = learning
+		value = oumma_exam_duel_difficulty
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = oumma_hafiz
+				add = 25
+			}
+			modifier = {
+				has_trait = lifestyle_poet
+				add = 8
+			}
+			modifier = {
+				has_trait = zealous
+				add = 5
+			}
+			modifier = {
+				has_trait = shy
+				add = -8
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.recitation.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.recitation.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = recitation VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_recitation_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+				set_variable = oumma_exam_recitation_perfect
+			}
+		}
+		15 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = oumma_hafiz
+				add = 25
+			}
+			modifier = {
+				has_trait = lifestyle_poet
+				add = 8
+			}
+			modifier = {
+				has_trait = zealous
+				add = 5
+			}
+			modifier = {
+				has_trait = shy
+				add = -8
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.recitation.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.recitation.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = recitation VALUE = imperial_examination_great_success_value }
+			}
+		}
+		5 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.recitation.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.recitation.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = recitation VALUE = imperial_examination_success_value }
+			}
+		}
+		55 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.recitation.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.recitation.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = recitation VALUE = 0 }
+				add_stress = minor_stress_gain
+			}
+		}
+	}
+}
+
+oumma_exam_duel_law_plain_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { learning stewardship }
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				oumma_exam_same_madhhab_trigger = yes
+				add = 8
+			}
+			modifier = {
+				has_trait = just
+				add = 5
+			}
+			modifier = {
+				has_trait = theologian
+				add = 8
+			}
+			modifier = {
+				NOT = { faith = scope:host.faith }
+				add = -12
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.law.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.law.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = law VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_law_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		20 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				oumma_exam_same_madhhab_trigger = yes
+				add = 8
+			}
+			modifier = {
+				has_trait = just
+				add = 5
+			}
+			modifier = {
+				has_trait = theologian
+				add = 8
+			}
+			modifier = {
+				NOT = { faith = scope:host.faith }
+				add = -12
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.law.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.law.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = law VALUE = imperial_examination_great_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.law.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.law.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = law VALUE = imperial_examination_success_value }
+			}
+		}
+		40 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.law.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.law.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = law VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_law_safe_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { learning stewardship }
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				oumma_exam_same_madhhab_trigger = yes
+				add = 8
+			}
+			modifier = {
+				has_trait = just
+				add = 5
+			}
+			modifier = {
+				has_trait = theologian
+				add = 8
+			}
+			modifier = {
+				NOT = { faith = scope:host.faith }
+				add = -12
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.law.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.law.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = law VALUE = imperial_examination_great_success_value }
+			}
+		}
+		60 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.law.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.law.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = law VALUE = imperial_examination_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.law.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.law.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = law VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_law_bold_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { learning stewardship }
+		value = oumma_exam_duel_difficulty
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				oumma_exam_same_madhhab_trigger = yes
+				add = 8
+			}
+			modifier = {
+				has_trait = just
+				add = 5
+			}
+			modifier = {
+				has_trait = theologian
+				add = 8
+			}
+			modifier = {
+				NOT = { faith = scope:host.faith }
+				add = -12
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.law.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.law.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = law VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_law_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		15 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				oumma_exam_same_madhhab_trigger = yes
+				add = 8
+			}
+			modifier = {
+				has_trait = just
+				add = 5
+			}
+			modifier = {
+				has_trait = theologian
+				add = 8
+			}
+			modifier = {
+				NOT = { faith = scope:host.faith }
+				add = -12
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.law.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.law.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = law VALUE = imperial_examination_great_success_value }
+			}
+		}
+		5 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.law.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.law.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = law VALUE = imperial_examination_success_value }
+			}
+		}
+		55 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.law.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.law.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = law VALUE = 0 }
+				add_stress = minor_stress_gain
+			}
+		}
+	}
+}
+
+oumma_exam_duel_munazara_plain_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { learning diplomacy }
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = gregarious
+				add = 8
+			}
+			modifier = {
+				has_trait = arrogant
+				add = -5
+			}
+			modifier = {
+				has_trait = shy
+				add = -10
+			}
+			modifier = {
+				has_trait = patient
+				add = 5
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.munazara.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.munazara.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = munazara VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_munazara_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		20 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = gregarious
+				add = 8
+			}
+			modifier = {
+				has_trait = arrogant
+				add = -5
+			}
+			modifier = {
+				has_trait = shy
+				add = -10
+			}
+			modifier = {
+				has_trait = patient
+				add = 5
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.munazara.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.munazara.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = munazara VALUE = imperial_examination_great_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.munazara.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.munazara.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = munazara VALUE = imperial_examination_success_value }
+			}
+		}
+		40 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.munazara.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.munazara.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = munazara VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_munazara_safe_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { learning diplomacy }
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = gregarious
+				add = 8
+			}
+			modifier = {
+				has_trait = arrogant
+				add = -5
+			}
+			modifier = {
+				has_trait = shy
+				add = -10
+			}
+			modifier = {
+				has_trait = patient
+				add = 5
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.munazara.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.munazara.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = munazara VALUE = imperial_examination_great_success_value }
+			}
+		}
+		60 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.munazara.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.munazara.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = munazara VALUE = imperial_examination_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.munazara.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.munazara.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = munazara VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_munazara_bold_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { learning diplomacy }
+		value = oumma_exam_duel_difficulty
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = gregarious
+				add = 8
+			}
+			modifier = {
+				has_trait = arrogant
+				add = -5
+			}
+			modifier = {
+				has_trait = shy
+				add = -10
+			}
+			modifier = {
+				has_trait = patient
+				add = 5
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.munazara.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.munazara.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = munazara VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_munazara_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		15 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = gregarious
+				add = 8
+			}
+			modifier = {
+				has_trait = arrogant
+				add = -5
+			}
+			modifier = {
+				has_trait = shy
+				add = -10
+			}
+			modifier = {
+				has_trait = patient
+				add = 5
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.munazara.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.munazara.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = munazara VALUE = imperial_examination_great_success_value }
+			}
+		}
+		5 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.munazara.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.munazara.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = munazara VALUE = imperial_examination_success_value }
+			}
+		}
+		55 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.munazara.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.munazara.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = munazara VALUE = 0 }
+				add_stress = minor_stress_gain
+			}
+		}
+	}
+}
+
+oumma_exam_duel_riding_plain_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { martial prowess }
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = brave
+				add = 5
+			}
+			modifier = {
+				has_trait = athletic
+				add = 8
+			}
+			modifier = {
+				has_trait = craven
+				add = -10
+			}
+			modifier = {
+				has_trait = wounded
+				add = -15
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.riding.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.riding.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = riding VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_riding_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		20 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = brave
+				add = 5
+			}
+			modifier = {
+				has_trait = athletic
+				add = 8
+			}
+			modifier = {
+				has_trait = craven
+				add = -10
+			}
+			modifier = {
+				has_trait = wounded
+				add = -15
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.riding.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.riding.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = riding VALUE = imperial_examination_great_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.riding.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.riding.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = riding VALUE = imperial_examination_success_value }
+			}
+		}
+		40 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.riding.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.riding.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = riding VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_riding_safe_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { martial prowess }
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = brave
+				add = 5
+			}
+			modifier = {
+				has_trait = athletic
+				add = 8
+			}
+			modifier = {
+				has_trait = craven
+				add = -10
+			}
+			modifier = {
+				has_trait = wounded
+				add = -15
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.riding.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.riding.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = riding VALUE = imperial_examination_great_success_value }
+			}
+		}
+		60 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.riding.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.riding.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = riding VALUE = imperial_examination_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.riding.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.riding.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = riding VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_riding_bold_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { martial prowess }
+		value = oumma_exam_duel_difficulty
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = brave
+				add = 5
+			}
+			modifier = {
+				has_trait = athletic
+				add = 8
+			}
+			modifier = {
+				has_trait = craven
+				add = -10
+			}
+			modifier = {
+				has_trait = wounded
+				add = -15
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.riding.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.riding.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = riding VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_riding_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		15 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = brave
+				add = 5
+			}
+			modifier = {
+				has_trait = athletic
+				add = 8
+			}
+			modifier = {
+				has_trait = craven
+				add = -10
+			}
+			modifier = {
+				has_trait = wounded
+				add = -15
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.riding.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.riding.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = riding VALUE = imperial_examination_great_success_value }
+			}
+		}
+		5 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.riding.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.riding.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = riding VALUE = imperial_examination_success_value }
+			}
+		}
+		55 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.riding.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.riding.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = riding VALUE = 0 }
+				add_stress = minor_stress_gain
+				random = {
+					chance = 15
+					increase_wounds_effect = { REASON = fight }
+				}
+			}
+		}
+	}
+}
+
+oumma_exam_duel_archery_plain_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skill = prowess
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = lifestyle_hunter
+				add = 12
+			}
+			modifier = {
+				has_trait = calm
+				add = 5
+			}
+			modifier = {
+				has_trait = impatient
+				add = -5
+			}
+			modifier = {
+				has_trait = wounded
+				add = -15
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.archery.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.archery.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = archery VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_archery_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		20 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = lifestyle_hunter
+				add = 12
+			}
+			modifier = {
+				has_trait = calm
+				add = 5
+			}
+			modifier = {
+				has_trait = impatient
+				add = -5
+			}
+			modifier = {
+				has_trait = wounded
+				add = -15
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.archery.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.archery.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = archery VALUE = imperial_examination_great_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.archery.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.archery.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = archery VALUE = imperial_examination_success_value }
+			}
+		}
+		40 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.archery.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.archery.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = archery VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_archery_safe_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skill = prowess
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = lifestyle_hunter
+				add = 12
+			}
+			modifier = {
+				has_trait = calm
+				add = 5
+			}
+			modifier = {
+				has_trait = impatient
+				add = -5
+			}
+			modifier = {
+				has_trait = wounded
+				add = -15
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.archery.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.archery.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = archery VALUE = imperial_examination_great_success_value }
+			}
+		}
+		60 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.archery.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.archery.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = archery VALUE = imperial_examination_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.archery.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.archery.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = archery VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_archery_bold_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skill = prowess
+		value = oumma_exam_duel_difficulty
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = lifestyle_hunter
+				add = 12
+			}
+			modifier = {
+				has_trait = calm
+				add = 5
+			}
+			modifier = {
+				has_trait = impatient
+				add = -5
+			}
+			modifier = {
+				has_trait = wounded
+				add = -15
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.archery.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.archery.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = archery VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_archery_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		15 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				has_trait = lifestyle_hunter
+				add = 12
+			}
+			modifier = {
+				has_trait = calm
+				add = 5
+			}
+			modifier = {
+				has_trait = impatient
+				add = -5
+			}
+			modifier = {
+				has_trait = wounded
+				add = -15
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.archery.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.archery.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = archery VALUE = imperial_examination_great_success_value }
+			}
+		}
+		5 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.archery.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.archery.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = archery VALUE = imperial_examination_success_value }
+			}
+		}
+		55 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.archery.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.archery.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = archery VALUE = 0 }
+				add_stress = minor_stress_gain
+			}
+		}
+	}
+}
+
+oumma_exam_duel_command_plain_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skill = martial
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				number_of_commander_traits >= 1
+				add = 8
+			}
+			modifier = {
+				number_of_commander_traits >= 2
+				add = 8
+			}
+			modifier = {
+				has_trait = strategist
+				add = 12
+			}
+			modifier = {
+				has_trait = fickle
+				add = -5
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.command.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.command.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = command VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_command_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		20 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				number_of_commander_traits >= 1
+				add = 8
+			}
+			modifier = {
+				number_of_commander_traits >= 2
+				add = 8
+			}
+			modifier = {
+				has_trait = strategist
+				add = 12
+			}
+			modifier = {
+				has_trait = fickle
+				add = -5
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.command.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.command.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = command VALUE = imperial_examination_great_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.command.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.command.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = command VALUE = imperial_examination_success_value }
+			}
+		}
+		40 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.command.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.command.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = command VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_command_safe_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skill = martial
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				number_of_commander_traits >= 1
+				add = 8
+			}
+			modifier = {
+				number_of_commander_traits >= 2
+				add = 8
+			}
+			modifier = {
+				has_trait = strategist
+				add = 12
+			}
+			modifier = {
+				has_trait = fickle
+				add = -5
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.command.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.command.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = command VALUE = imperial_examination_great_success_value }
+			}
+		}
+		60 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.command.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.command.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = command VALUE = imperial_examination_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.command.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.command.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = command VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_command_bold_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skill = martial
+		value = oumma_exam_duel_difficulty
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				number_of_commander_traits >= 1
+				add = 8
+			}
+			modifier = {
+				number_of_commander_traits >= 2
+				add = 8
+			}
+			modifier = {
+				has_trait = strategist
+				add = 12
+			}
+			modifier = {
+				has_trait = fickle
+				add = -5
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.command.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.command.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = command VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_command_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		15 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				number_of_commander_traits >= 1
+				add = 8
+			}
+			modifier = {
+				number_of_commander_traits >= 2
+				add = 8
+			}
+			modifier = {
+				has_trait = strategist
+				add = 12
+			}
+			modifier = {
+				has_trait = fickle
+				add = -5
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.command.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.command.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = command VALUE = imperial_examination_great_success_value }
+			}
+		}
+		5 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.command.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.command.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = command VALUE = imperial_examination_success_value }
+			}
+		}
+		55 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.command.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.command.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = command VALUE = 0 }
+				add_stress = minor_stress_gain
+			}
+		}
+	}
+}
+
+oumma_exam_duel_final_plain_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { learning diplomacy martial }
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.final.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.final.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = final VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_final_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		20 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.final.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.final.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = final VALUE = imperial_examination_great_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.final.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.final.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = final VALUE = imperial_examination_success_value }
+			}
+		}
+		40 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.final.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.final.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = final VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_final_safe_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { learning diplomacy martial }
+		value = oumma_exam_duel_difficulty
+		10 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				scope:activity = { exists = var:oumma_exam_final_kind var:oumma_exam_final_kind = flag:useful }
+				add = 12
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.final.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.final.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = final VALUE = imperial_examination_great_success_value }
+			}
+		}
+		60 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.final.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.final.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = final VALUE = imperial_examination_success_value }
+			}
+		}
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.final.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.final.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = final VALUE = 0 }
+			}
+		}
+	}
+}
+
+oumma_exam_duel_final_bold_effect = {
+	if = {
+		limit = { has_variable = has_exam_advantage }
+		if = {
+			limit = { var:has_exam_advantage >= 2 }
+			custom_tooltip = imperial_examination.has_increased_advantage.tt
+		}
+		else = { custom_tooltip = imperial_examination.has_advantage.tt }
+	}
+	duel = {
+		skills = { learning diplomacy martial }
+		value = oumma_exam_duel_difficulty
+		30 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				scope:activity = { exists = var:oumma_exam_final_kind var:oumma_exam_final_kind = flag:hard }
+				add = 12
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 1
+			desc = oumma_exam.duel.final.critical_success
+			custom_tooltip = imperial_examination.score.critical_success.tt
+			send_interface_toast = {
+				type = event_toast_text_and_effect_good
+				title = imperial_examination.duel.critical_success.t
+				desc = oumma_exam.duel.final.critical_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = final VALUE = imperial_examination_critical_success_value }
+				add_prestige = miniscule_prestige_gain
+				add_stress = minor_stress_impact_loss
+				scope:activity = {
+					add_activity_log_entry = {
+						key = oumma_exam_ace_final_log
+						tags = { good }
+						score = 50
+						character = root
+					}
+				}
+			}
+		}
+		15 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				scope:activity = { exists = var:oumma_exam_final_kind var:oumma_exam_final_kind = flag:hard }
+				add = 12
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 3
+			desc = oumma_exam.duel.final.great_success
+			custom_tooltip = imperial_examination.score.great_success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.great_success.t
+				desc = oumma_exam.duel.final.great_success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = final VALUE = imperial_examination_great_success_value }
+			}
+		}
+		5 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -49
+			}
+			modifier = {
+				var:oumma_exam_master ?= { OR = { has_trait = oumma_mujtahid has_trait = oumma_ustadh } }
+				add = 5
+			}
+			modifier = {
+				has_variable = has_exam_advantage
+				factor = oumma_exam_advantage_mult
+			}
+			min = 5
+			desc = oumma_exam.duel.final.success
+			custom_tooltip = imperial_examination.score.success.tt
+			send_interface_toast = {
+				type = event_toast_text_good
+				title = imperial_examination.duel.success.t
+				desc = oumma_exam.duel.final.success
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = final VALUE = imperial_examination_success_value }
+			}
+		}
+		55 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -49
+			}
+			min = 5
+			desc = oumma_exam.duel.final.failure
+			custom_tooltip = imperial_examination.score.failure.tt
+			send_interface_toast = {
+				type = event_toast_text_bad
+				title = imperial_examination.duel.failure.t
+				desc = oumma_exam.duel.final.failure
+				left_icon = root
+			}
+			hidden_effect = {
+				oumma_exam_add_score_effect = { TEST = final VALUE = 0 }
+				add_stress = minor_stress_gain
+			}
+		}
+	}
+}
+

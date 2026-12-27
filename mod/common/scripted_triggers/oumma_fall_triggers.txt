@@ -1,0 +1,46 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_fall_story.py : ne pas modifier à la main.
+
+# scope = souverain indépendant. Une maison musulmane à son troisième règne au moins, hors du califat et du Dar.
+oumma_fall_host_trigger = {
+	is_independent_ruler = yes
+	highest_held_title_tier >= tier_duchy
+	is_landed = yes
+	oumma_is_muslim_trigger = yes
+	is_available_adult = yes
+	exists = house
+	oumma_is_caliph_trigger = no
+	NOT = {
+		any_owned_story = {
+			OR = {
+				story_type = oumma_story_fall
+				story_type = oumma_story_claimant
+				story_type = oumma_story_cordoba
+				story_type = oumma_story_almohad
+				story_type = oumma_story_mahdi
+				story_type = oumma_story_guard
+				story_type = oumma_story_steppe
+				story_type = oumma_story_franks
+				story_type = oumma_story_thughur
+			}
+		}
+	}
+	oumma_story_room_trigger = yes
+	any_vassal = { count >= 2 }
+	save_temporary_scope_as = fall_host
+	primary_title = {
+		any_past_holder = {
+			count >= 2
+			house ?= scope:fall_host.house
+		}
+	}
+}
+
+# scope:host = souverain menacé.
+oumma_fall_challenger_trigger = {
+	oumma_is_muslim_trigger = yes
+	is_available_adult = yes
+	NOT = { house ?= scope:host.house }
+	oumma_is_caliph_trigger = no
+	NOT = { is_allied_to = scope:host }
+	NOT = { has_truce = scope:host }
+}

@@ -1,0 +1,133 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_great_emir.py : ne pas modifier à la main.
+
+oumma_great_emir_start_swing = 40
+oumma_great_emir_forced_swing = 60
+oumma_great_emir_dismissal_limit = 60
+oumma_great_emir_replacement_swing = 90
+
+# scope = grand émir (ou candidat). Vers quoi tend la balance.
+oumma_great_emir_balance_value = {
+	value = 40
+	if = {
+		limit = { exists = liege }
+		if = {
+			limit = { max_military_strength >= liege.max_military_strength }
+			add = {
+				value = 20
+				desc = oumma_great_emir_balance.stronger
+			}
+		}
+		else_if = {
+			limit = { max_military_strength >= liege.oumma_great_emir_half_strength }
+			add = {
+				value = 10
+				desc = oumma_great_emir_balance.strong
+			}
+		}
+		if = {
+			limit = {
+				liege = {
+					has_legitimacy = yes
+					legitimacy_level <= 1
+				}
+			}
+			add = {
+				value = 15
+				desc = oumma_great_emir_balance.low_legitimacy
+			}
+		}
+		else_if = {
+			limit = {
+				liege = {
+					has_legitimacy = yes
+					legitimacy_level >= 4
+				}
+			}
+			add = {
+				value = -20
+				desc = oumma_great_emir_balance.high_legitimacy
+			}
+		}
+		if = {
+			limit = { liege = { is_adult = no } }
+			add = {
+				value = 15
+				desc = oumma_great_emir_balance.child
+			}
+		}
+		if = {
+			limit = { has_trait = oumma_ustadh }
+			add = {
+				value = 5
+				desc = oumma_great_emir_balance.ustadh
+			}
+		}
+		if = {
+			limit = { liege = { has_trait = oumma_mujtahid } }
+			add = {
+				value = -5
+				desc = oumma_great_emir_balance.mujtahid
+			}
+		}
+	}
+	min = 10
+	max = 95
+}
+
+oumma_great_emir_half_strength = {
+	value = max_military_strength
+	divide = 2
+}
+
+# Seuil pour réclamer la charge
+oumma_great_emir_third_strength = {
+	value = max_military_strength
+	divide = 3
+}
+
+# scope = candidat. Qui succède au grand émir : l'épée d'abord, puis la maison.
+oumma_great_emir_candidate_score_value = {
+	value = 0
+	if = {
+		limit = { oumma_great_emir_candidate_trigger = yes }
+		add = {
+			value = 100
+			desc = oumma_great_emir_score.eligible
+		}
+		add = {
+			value = martial
+			multiply = 3
+			desc = oumma_great_emir_score.martial
+		}
+		if = {
+			limit = {
+				title:h_dar_al_islam.var:oumma_caliphal_amir_title ?= { holder ?= root }
+			}
+			add = {
+				value = 50
+				desc = oumma_great_emir_score.amir
+			}
+		}
+		if = {
+			limit = { max_military_strength >= liege.oumma_great_emir_half_strength }
+			add = {
+				value = 50
+				desc = oumma_great_emir_score.army
+			}
+		}
+		if = {
+			limit = { liege.diarch ?= { house ?= root.house } }
+			add = {
+				value = 60
+				desc = oumma_great_emir_score.house
+			}
+		}
+		if = {
+			limit = { OR = { has_trait = oumma_ustadh has_trait = oumma_muallim } }
+			add = {
+				value = 20
+				desc = oumma_great_emir_score.furusiyya
+			}
+		}
+	}
+}

@@ -1,0 +1,82 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_franks_story.py : ne pas modifier à la main.
+
+on_game_start_after_lobby = { on_actions = { oumma_franks_begin } }
+yearly_global_pulse = { on_actions = { oumma_franks_begin } }
+on_war_started = { on_actions = { oumma_franks_crusade_called } }
+
+oumma_franks_begin = {
+	effect = { oumma_franks_start_effect = yes }
+}
+
+# Mêmes scopes que le jeu : scope:war, scope:attacker, scope:defender.
+oumma_franks_crusade_called = {
+	trigger = {
+		scope:war ?= { oumma_franks_crusade_trigger = yes }
+		scope:attacker ?= { has_religion = religion:christianity_religion }
+		scope:defender ?= { oumma_is_muslim_trigger = yes }
+	}
+	effect = {
+		scope:defender = {
+			trigger_event = { id = oumma_franks.0300 days = 5 }
+			trigger_event = { id = oumma_franks.0302 days = { 160 240 } }
+			trigger_event = { id = oumma_franks.0303 days = { 320 420 } }
+			every_neighboring_top_liege_realm_owner = {
+				limit = {
+					oumma_is_muslim_trigger = yes
+					highest_held_title_tier >= tier_duchy
+				}
+				trigger_event = { id = oumma_franks.0301 days = { 20 40 } }
+			}
+		}
+	}
+}
+
+oumma_franks_years_events = {
+	random_events = {
+		90 = 0
+		100 = oumma_franks.0010
+		100 = oumma_franks.0011
+		100 = oumma_franks.0012
+		100 = oumma_franks.0013
+		100 = oumma_franks.0014
+		100 = oumma_franks.0015
+		100 = oumma_franks.0016
+		100 = oumma_franks.0017
+		100 = oumma_franks.0018
+		100 = oumma_franks.0019
+		100 = oumma_franks.0020
+		100 = oumma_franks.0021
+	}
+}
+
+oumma_franks_war_events = {
+	random_events = {
+		70 = 0
+		100 = oumma_franks.0110
+		100 = oumma_franks.0111
+		100 = oumma_franks.0112
+		100 = oumma_franks.0113
+		100 = oumma_franks.0114
+	}
+}
+
+oumma_franks_city_events = {
+	random_events = {
+		40 = 0
+		100 = oumma_franks.0150
+		100 = oumma_franks.0151
+		100 = oumma_franks.0152
+		100 = oumma_franks.0153
+	}
+}
+
+oumma_franks_sea_events = {
+	random_events = {
+		60 = 0
+		100 = oumma_franks.0171
+		100 = oumma_franks.0172
+		100 = oumma_franks.0173
+		100 = oumma_franks.0174
+		100 = oumma_franks.0175
+	}
+}

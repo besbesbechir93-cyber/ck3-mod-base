@@ -1,0 +1,61 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+# scope = souverain fatimide.
+oumma_mahdi_lose_kutama_effect = {
+	custom_tooltip = oumma_mahdi_lose_kutama_tt
+	hidden_effect = {
+		remove_character_modifier = oumma_rival_kutama_state_modifier
+		# oumma_rival_mahdi_state_yearly_effect ne les rend pas à l'héritier.
+		set_global_variable = { name = oumma_rival_kutama_gone value = yes years = 25 }
+	}
+}
+
+# scope = souverain fatimide. Abu Yazid Makhlad, maître d'école ibadite du Djérid.
+oumma_mahdi_create_donkey_man_effect = {
+	if = {
+		limit = { NOT = { scope:story.var:donkey_man ?= { is_alive = yes } } }
+		create_character = {
+			name = Makhlad
+			age = { 52 60 }
+			gender_female_chance = 0
+			faith = faith:kharijite
+			rite = rite:ibadi
+			culture = culture:butr
+			dynasty = none
+			location = title:c_tabassa.title_province
+			trait = education_martial_3
+			trait = zealous
+			trait = stubborn
+			trait = humble
+			trait = peasant_leader
+			random_traits = no
+			save_scope_as = donkey_man
+		}
+		scope:donkey_man = {
+			give_nickname = nick_oumma_man_on_the_donkey
+			add_martial_skill = 6
+			add_diplomacy_skill = 8
+		}
+		scope:story = { set_variable = { name = donkey_man value = scope:donkey_man } }
+	}
+}
+
+# scope = souverain fatimide. Les Kutama répondent à l'appel, selon leur foi.
+oumma_mahdi_kutama_army_effect = {
+	spawn_army = {
+		name = oumma_mahdi_kutama_army
+		levies = {
+			value = scope:story.var:fervor
+			multiply = 45
+			if = {
+				limit = { scope:story = { has_variable = missionary_loyal } }
+				add = 1500
+			}
+			min = 400
+		}
+		men_at_arms = { type = mubarizun stacks = 3 }
+		location = capital_province
+		uses_supply = no
+		inheritable = yes
+	}
+}

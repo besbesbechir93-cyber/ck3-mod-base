@@ -1,0 +1,58 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_guard_story.py : ne pas modifier à la main.
+
+oumma_guard_cage_modifier = {
+	icon = prestige_negative
+	monthly_prestige_gain_mult = -0.4
+	domain_tax_mult = -0.2
+	vassal_opinion = -10
+	monthly_piety_gain_mult = 0.2
+	men_at_arms_maintenance = 0.15
+}
+
+oumma_guard_master_modifier = {
+	icon = martial_positive
+	monthly_legitimacy_add = 0.5
+	vassal_opinion = 10
+	levy_size = 0.1
+	dread_baseline_add = 10
+	enemy_hostile_scheme_success_chance_max_add = -10
+}
+
+oumma_guard_oath_modifier = {
+	icon = stewardship_positive
+	men_at_arms_maintenance = -0.15
+	knight_effectiveness_mult = 0.15
+	martial = 2
+	domain_tax_mult = -0.05
+}
+
+oumma_guard_new_army_modifier = {
+	icon = martial_positive
+	levy_size = 0.1
+	men_at_arms_recruitment_cost = -0.15
+	men_at_arms_maintenance = 0.05
+}
+
+oumma_guard_prince_modifier = {
+	icon = diplomacy_positive
+	martial = 3
+	levy_reinforcement_rate = 0.2
+	monthly_prestige_gain_mult = -0.1
+}
+
+oumma_guard_streets_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -20
+	all_tax_mult = -0.15
+}
+
+oumma_guard_city_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 15
+	prosperity_growth_factor = 0.15
+}
+
+oumma_guard_accounts_modifier = {
+	icon = stewardship_positive
+	domain_tax_mult = 0.1
+}

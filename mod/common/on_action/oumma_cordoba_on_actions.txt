@@ -1,0 +1,47 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_cordoba_story.py : ne pas modifier à la main.
+
+on_game_start_after_lobby = { on_actions = { oumma_cordoba_begin } }
+yearly_global_pulse = { on_actions = { oumma_cordoba_begin } }
+
+oumma_cordoba_begin = {
+	effect = { oumma_cordoba_start_effect = yes }
+}
+
+oumma_cordoba_emir_events = {
+	random_events = {
+		150 = 0
+		100 = oumma_cordoba.0011
+		100 = oumma_cordoba.0012
+		100 = oumma_cordoba.0013
+		100 = oumma_cordoba.0014
+		100 = oumma_cordoba.0015
+		100 = oumma_cordoba.0016
+	}
+}
+
+oumma_cordoba_caliph_events = {
+	random_events = {
+		150 = 0
+		100 = oumma_cordoba.0101
+		100 = oumma_cordoba.0102
+		100 = oumma_cordoba.0103
+		100 = oumma_cordoba.0104
+		100 = oumma_cordoba.0105
+		100 = oumma_cordoba.0106
+		100 = oumma_cordoba.0107
+		100 = oumma_cordoba.0108
+		100 = oumma_cordoba.0109
+	}
+}
+
+oumma_cordoba_clerk_events = {
+	random_events = {
+		30 = 0
+		100 = oumma_cordoba.0201
+		100 = oumma_cordoba.0202
+		100 = oumma_cordoba.0203
+		100 = oumma_cordoba.0204
+		100 = oumma_cordoba.0205
+		100 = oumma_cordoba.0206
+	}
+}

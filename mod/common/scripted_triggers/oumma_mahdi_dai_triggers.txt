@@ -1,0 +1,12 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_mahdi_story.py : ne pas modifier à la main.
+
+# scope = souverain chez qui un missionnaire ismaélien peut se présenter.
+oumma_mahdi_dai_target_trigger = {
+	oumma_is_muslim_trigger = yes
+	is_landed = yes
+	is_capable_adult = yes
+	is_imprisoned = no
+	highest_held_title_tier >= tier_county
+	NOT = { rite = rite:ismaili }
+	NOT = { has_character_flag = oumma_mahdi_met_dai }
+}

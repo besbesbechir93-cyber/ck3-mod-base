@@ -1,0 +1,1272 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_ways.py : ne pas modifier à la main.
+namespace = oumma_ways
+
+oumma_ways.0001 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0001.t
+	desc = oumma_ways.0001.desc
+	theme = faith
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		any_held_county = {
+			has_variable = oumma_dhimmi_faith
+			OR = {
+				var:oumma_dhimmi_faith = flag:copt
+				var:oumma_dhimmi_faith = flag:christian
+				var:oumma_dhimmi_faith = flag:syriac
+				var:oumma_dhimmi_faith = flag:mozarab
+			}
+		}
+	}
+	immediate = {
+		random_held_county = {
+			limit = {
+				has_variable = oumma_dhimmi_faith
+				OR = {
+					var:oumma_dhimmi_faith = flag:copt
+					var:oumma_dhimmi_faith = flag:christian
+					var:oumma_dhimmi_faith = flag:syriac
+					var:oumma_dhimmi_faith = flag:mozarab
+				}
+			}
+			save_scope_as = place
+		}
+	}
+	option = {
+		name = oumma_ways.0001.a
+		scope:place ?= { change_prosperity_level = 1 }
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+			zealous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_ways.0001.b
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_ways.0001.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_prestige = medium_prestige_gain
+		scope:place ?= { change_prosperity_level = 1 }
+		random_list = {
+			60 = {
+				desc = oumma_ways.0001.c_1
+				send_interface_toast = {
+					title = oumma_ways.0001.c_1
+					left_icon = root
+
+				}
+			}
+			40 = {
+				desc = oumma_ways.0001.c_2
+				send_interface_toast = {
+					title = oumma_ways.0001.c_2
+					left_icon = root
+					custom_tooltip = oumma_tale_ulema_m10_tt
+					hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -10 } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_ways.0001.d
+		scope:place ?= { change_county_control = -10 }
+		scope:place ?= { change_prosperity_level = -1 }
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			zealous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_ways.0002 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0002.t
+	desc = oumma_ways.0002.desc
+	theme = faith
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		any_held_county = {
+			has_variable = oumma_dhimmi_faith
+		}
+	}
+	immediate = {
+		random_held_county = {
+			limit = {
+				has_variable = oumma_dhimmi_faith
+			}
+			save_scope_as = place
+		}
+	}
+	option = {
+		name = oumma_ways.0002.a
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		add_piety = minor_piety_gain
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+			cynical = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_ways.0002.b
+		custom_tooltip = oumma_tale_ulema_p15_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 15 } }
+		add_piety = medium_piety_gain
+		scope:place ?= { change_county_control = -15 }
+		scope:place ?= { change_prosperity_level = -1 }
+		scope:place ?= { add_county_modifier = { modifier = oumma_ways_resentful_modifier years = 10 } }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			zealous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_zeal = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_ways.0002.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_tale_ulema_m10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -10 } }
+		scope:place ?= { change_prosperity_level = 1 }
+		scope:place ?= { add_county_modifier = { modifier = oumma_ways_at_ease_modifier years = 15 } }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+			zealous = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_ways.0003 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0003.t
+	desc = oumma_ways.0003.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		any_held_county = {
+			has_variable = oumma_dhimmi_faith
+			OR = {
+				var:oumma_dhimmi_faith = flag:copt
+				var:oumma_dhimmi_faith = flag:christian
+				var:oumma_dhimmi_faith = flag:syriac
+				var:oumma_dhimmi_faith = flag:mozarab
+			}
+		}
+	}
+	immediate = {
+		random_held_county = {
+			limit = {
+				has_variable = oumma_dhimmi_faith
+				OR = {
+					var:oumma_dhimmi_faith = flag:copt
+					var:oumma_dhimmi_faith = flag:christian
+					var:oumma_dhimmi_faith = flag:syriac
+					var:oumma_dhimmi_faith = flag:mozarab
+				}
+			}
+			save_scope_as = place
+		}
+	}
+	option = {
+		name = oumma_ways.0003.a
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_tale_ulema_m10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -10 } }
+		custom_tooltip = oumma_ways_secretary_tt
+		hidden_effect = {
+			trigger_event = { id = oumma_ways.0004 days = { 200 500 } }
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_ways.0003.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		add_stewardship_lifestyle_xp = 1000
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_ways.0003.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		custom_tooltip = oumma_tale_ulema_p10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }
+		scope:place ?= { change_county_control = -15 }
+		remove_short_term_gold = minor_gold_value
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_ways.0004 = {
+	type = character_event
+	title = oumma_ways.0004.t
+	desc = oumma_ways.0004.desc
+	theme = unfriendly
+	override_background = { reference = burning_building }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = oumma_ways.0004.a
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		scope:place ?= { change_county_control = -5 }
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_ways.0004.b
+		duel = {
+			skill = martial
+			value = average_skill_rating
+			50 = {
+				desc = oumma_ways.0004.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_ways.0004.b_win
+					left_icon = root
+					add_prestige = medium_prestige_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_ways.0004.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_ways.0004.b_lose
+					left_icon = root
+					increase_wounds_no_death_effect = { REASON = fight }
+					scope:place ?= { change_county_control = -15 }
+				}
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_ways.0004.c
+		custom_tooltip = oumma_tale_ulema_p10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }
+		add_piety = medium_piety_gain
+		add_stress = minor_stress_gain
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_loss
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_ways.0004.d
+		scope:place ?= { change_county_control = -10 }
+		scope:place ?= { change_prosperity_level = -1 }
+		add_dread = medium_dread_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			just = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 8
+		}
+	}
+}
+
+oumma_ways.0005 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0005.t
+	desc = oumma_ways.0005.desc
+	theme = diplomacy
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		any_held_county = {
+			has_variable = oumma_dhimmi_faith
+			var:oumma_dhimmi_faith = flag:jewish
+		}
+	}
+	immediate = {
+		random_held_county = {
+			limit = {
+				has_variable = oumma_dhimmi_faith
+				var:oumma_dhimmi_faith = flag:jewish
+			}
+			save_scope_as = place
+		}
+	}
+	option = {
+		name = oumma_ways.0005.a
+		add_gold = medium_gold_value
+		add_prestige = minor_prestige_gain
+		scope:place ?= { change_county_control = -5 }
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_ways.0005.b
+		add_gold = medium_gold_value
+		add_learning_lifestyle_xp = 1000
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_ways.0005.c
+		duel = {
+			skill = diplomacy
+			value = average_skill_rating
+			50 = {
+				desc = oumma_ways.0005.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_ways.0005.c_win
+					left_icon = root
+					scope:place ?= { change_prosperity_level = 1 }
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_ways.0005.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_ways.0005.c_lose
+					left_icon = root
+					scope:place ?= { change_county_control = -10 }
+				}
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_ways.0006 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0006.t
+	desc = oumma_ways.0006.desc
+	theme = party
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		any_held_county = {
+			has_variable = oumma_dhimmi_faith
+			var:oumma_dhimmi_faith = flag:copt
+		}
+	}
+	immediate = {
+		random_held_county = {
+			limit = {
+				has_variable = oumma_dhimmi_faith
+				var:oumma_dhimmi_faith = flag:copt
+			}
+			save_scope_as = place
+		}
+	}
+	option = {
+		name = oumma_ways.0006.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		scope:place ?= { change_county_control = 15 }
+		scope:place ?= { change_prosperity_level = 1 }
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_ways.0006.b
+		add_stress = major_stress_loss
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+			shy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_ways.0006.c
+		custom_tooltip = oumma_tale_ulema_p10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }
+		scope:place ?= { change_county_control = -15 }
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_loss
+			gregarious = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_ways.0007 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0007.t
+	desc = oumma_ways.0007.desc
+	theme = party
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		any_held_county = {
+			has_variable = oumma_dhimmi_faith
+			var:oumma_dhimmi_faith = flag:zoroastrian
+		}
+	}
+	immediate = {
+		random_held_county = {
+			limit = {
+				has_variable = oumma_dhimmi_faith
+				var:oumma_dhimmi_faith = flag:zoroastrian
+			}
+			save_scope_as = place
+		}
+	}
+	option = {
+		name = oumma_ways.0007.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		scope:place ?= { change_prosperity_level = 1 }
+		scope:place ?= { change_county_control = 10 }
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			generous = minor_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_ways.0007.b
+		add_gold = medium_gold_value
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_ways.0007.c
+		add_stress = major_stress_loss
+		add_prestige = minor_prestige_loss
+		scope:place ?= { change_county_control = 5 }
+		stress_and_fulfillment_impact = {
+			gregarious = minor_stress_impact_loss
+			shy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_ways.0020 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0020.t
+	desc = oumma_ways.0020.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		any_held_county = { has_county_modifier = oumma_waqf_modifier }
+	}
+	immediate = {
+		random_held_county = {
+			limit = { has_county_modifier = oumma_waqf_modifier }
+			save_scope_as = place
+		}
+	}
+	option = {
+		name = oumma_ways.0020.a
+		scope:place ?= { change_prosperity_level = 1 }
+		add_piety = medium_piety_gain
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_ways.0020.b
+		add_gold = major_gold_value
+		add_piety = major_piety_loss
+		custom_tooltip = oumma_tale_ulema_m10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -10 } }
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_loss
+			just = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_greed = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_ways.0020.c
+		random_list = {
+			65 = {
+				desc = oumma_ways.0020.c_1
+				send_interface_toast = {
+					title = oumma_ways.0020.c_1
+					left_icon = root
+					scope:place ?= { change_prosperity_level = 2 }
+				}
+			}
+			35 = {
+				desc = oumma_ways.0020.c_2
+				send_interface_toast = {
+					title = oumma_ways.0020.c_2
+					left_icon = root
+					custom_tooltip = oumma_tale_ulema_m5_tt
+					hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+				}
+			}
+		}
+		add_stewardship_lifestyle_xp = 750
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_ways.0021 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0021.t
+	desc = oumma_ways.0021.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		highest_held_title_tier >= tier_county
+	}
+	immediate = {
+		capital_county ?= { save_scope_as = place }
+	}
+	option = {
+		name = oumma_ways.0021.a
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		scope:place ?= { change_county_control = 5 }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_ways.0021.b
+		add_piety = medium_piety_gain
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		scope:place ?= { change_prosperity_level = 1 }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_ways.0021.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_character_modifier = { modifier = oumma_ways_family_waqf_modifier years = 40 }
+		add_piety = minor_piety_loss
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_ways.0022 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0022.t
+	desc = oumma_ways.0022.desc
+	theme = medicine
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = disgust
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		short_term_gold >= medium_gold_value
+		NOT = { capital_county ?= { has_county_modifier = oumma_ways_hospital_modifier } }
+	}
+	immediate = {
+		capital_county ?= { save_scope_as = place }
+	}
+	option = {
+		name = oumma_ways.0022.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		scope:place ?= { add_county_modifier = { modifier = oumma_ways_hospital_modifier years = 60 } }
+		add_piety = major_piety_gain
+		custom_tooltip = oumma_ways_hospital_tt
+		hidden_effect = {
+			trigger_event = { id = oumma_ways.0023 days = { 700 1200 } }
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_ways.0022.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		scope:place ?= { add_county_modifier = { modifier = oumma_ways_poor_hospital_modifier years = 30 } }
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+	option = {
+		name = oumma_ways.0022.c
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_ways.0023 = {
+	type = character_event
+	title = oumma_ways.0023.t
+	desc = oumma_ways.0023.desc
+	theme = medicine
+	override_background = { reference = physicians_study }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = oumma_ways.0023.a
+		add_prestige = medium_prestige_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_ways.0023.b
+		add_piety = medium_piety_gain
+		add_stress = major_stress_loss
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_ways.0023.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_ways_madman_tt
+		hidden_effect = {
+			trigger_event = { id = oumma_ways.0024 days = 2 }
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_ways.0024 = {
+	type = character_event
+	title = oumma_ways.0024.t
+	desc = oumma_ways.0024.desc
+	theme = medicine
+	override_background = { reference = dungeon }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = oumma_ways.0024.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			forgiving = medium_stress_impact_loss
+			vengeful = medium_stress_impact_gain
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_ways.0024.b
+		add_stress = minor_stress_gain
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_ways.0024.c
+		random_list = {
+			50 = {
+				desc = oumma_ways.0024.c_1
+				send_interface_toast = {
+					title = oumma_ways.0024.c_1
+					left_icon = root
+					add_piety = medium_piety_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_ways.0024.c_2
+				send_interface_toast = {
+					title = oumma_ways.0024.c_2
+					left_icon = root
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_ways.0040 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0040.t
+	desc = oumma_ways.0040.desc
+	theme = travel
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		capital_province ?= {
+			OR = {
+				terrain = desert
+				terrain = drylands
+				terrain = oasis
+				terrain = floodplains
+			}
+		}
+	}
+	immediate = {
+		capital_county ?= { save_scope_as = place }
+	}
+	option = {
+		name = oumma_ways.0040.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		random_list = {
+			65 = {
+				desc = oumma_ways.0040.a_1
+				send_interface_toast = {
+					title = oumma_ways.0040.a_1
+					left_icon = root
+					scope:place ?= { change_prosperity_level = 1 }
+					add_gold = medium_gold_value
+					add_prestige = medium_prestige_gain
+				}
+			}
+			35 = {
+				desc = oumma_ways.0040.a_2
+				send_interface_toast = {
+					title = oumma_ways.0040.a_2
+					left_icon = root
+					scope:place ?= { change_prosperity_level = -1 }
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_ways.0040.b
+		duel = {
+			skill = martial
+			value = average_skill_rating
+			50 = {
+				desc = oumma_ways.0040.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_ways.0040.b_win
+					left_icon = root
+					add_prestige = major_prestige_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = minor_legitimacy_gain
+					}
+					scope:place ?= { change_prosperity_level = 1 }
+				}
+			}
+			50 = {
+				desc = oumma_ways.0040.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_ways.0040.b_lose
+					left_icon = root
+					add_prestige = minor_prestige_loss
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_ways.0040.c
+		random_list = {
+			25 = {
+				desc = oumma_ways.0040.c_1
+				send_interface_toast = {
+					title = oumma_ways.0040.c_1
+					left_icon = root
+					add_piety = medium_piety_gain
+				}
+			}
+			75 = {
+				desc = oumma_ways.0040.c_2
+				send_interface_toast = {
+					title = oumma_ways.0040.c_2
+					left_icon = root
+					scope:place ?= { change_prosperity_level = -1 }
+					add_piety = minor_piety_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			patient = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_ways.0041 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0041.t
+	desc = oumma_ways.0041.desc
+	theme = trade
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		short_term_gold >= minor_gold_value
+	}
+	immediate = {
+		capital_county ?= { save_scope_as = place }
+	}
+	option = {
+		name = oumma_ways.0041.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		random_list = {
+			70 = {
+				desc = oumma_ways.0041.a_1
+				send_interface_toast = {
+					title = oumma_ways.0041.a_1
+					left_icon = root
+					add_gold = medium_gold_value
+					scope:place ?= { add_county_modifier = { modifier = oumma_ways_credit_modifier years = 15 } }
+				}
+			}
+			30 = {
+				desc = oumma_ways.0041.a_2
+				send_interface_toast = {
+					title = oumma_ways.0041.a_2
+					left_icon = root
+					remove_short_term_gold = medium_gold_value
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_ways.0041.b
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			zealous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_ways.0041.c
+		add_prestige = minor_prestige_gain
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_ways.0042 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0042.t
+	desc = oumma_ways.0042.desc
+	theme = trade
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+		highest_held_title_tier >= tier_duchy
+	}
+	immediate = {
+		capital_county ?= { save_scope_as = place }
+	}
+	option = {
+		name = oumma_ways.0042.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		scope:place ?= { add_county_modifier = { modifier = oumma_ways_open_road_modifier years = 20 } }
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_ways.0042.b
+		scope:place ?= { change_prosperity_level = 1 }
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_ways.0042.c
+		add_gold = major_gold_value
+		scope:place ?= { add_county_modifier = { modifier = oumma_ways_tolls_modifier years = 10 } }
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_loss
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_ways.0043 = {
+	type = character_event
+	cooldown = { years = 15 }
+	title = oumma_ways.0043.t
+	desc = oumma_ways.0043.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	trigger = {
+		oumma_is_muslim_trigger = yes
+	}
+	immediate = {
+		capital_county ?= { save_scope_as = place }
+	}
+	option = {
+		name = oumma_ways.0043.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		add_learning_lifestyle_xp = 1000
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		custom_tooltip = oumma_ways_student_tt
+		hidden_effect = {
+			trigger_event = { id = oumma_ways.0044 days = { 2500 4000 } }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_ways.0043.b
+		add_dread = medium_dread_gain
+		scope:place ?= { change_county_control = 10 }
+		duel = {
+			skill = martial
+			value = average_skill_rating
+			50 = {
+				desc = oumma_ways.0043.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_ways.0043.b_win
+					left_icon = root
+					scope:place ?= { change_prosperity_level = 1 }
+				}
+			}
+			50 = {
+				desc = oumma_ways.0043.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_ways.0043.b_lose
+					left_icon = root
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_ways.0043.c
+		scope:place ?= { change_county_control = 5 }
+		add_stress = medium_stress_loss
+		custom_tooltip = oumma_tale_ulema_m5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -5 } }
+		stress_and_fulfillment_impact = {
+			eccentric = medium_stress_impact_loss
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_ways.0044 = {
+	type = character_event
+	title = oumma_ways.0044.t
+	desc = oumma_ways.0044.desc
+	theme = learning
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		is_landed = yes
+	}
+	option = {
+		name = oumma_ways.0044.a
+		add_piety = major_piety_gain
+		add_prestige = major_prestige_gain
+		custom_tooltip = oumma_tale_ulema_p10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_ways.0044.b
+		add_learning_lifestyle_xp = 3000
+		add_prestige = medium_prestige_gain
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+}

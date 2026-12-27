@@ -52,29 +52,29 @@ FOCUSES = [
 # Disposition vanilla : racine (1,0), gauche (0,1..3), droite (2,1..3), jonction (1,4), trait (1,5)
 POS = [(1, 0), (0, 1), (0, 2), (0, 3), (2, 1), (2, 2), (2, 3), (1, 4), (1, 5)]
 TREES = {
-    "oumma_fiqh": dict(final_trait="oumma_faqih", ind="authority", val=5, perks=[
+    "oumma_fiqh": dict(final_trait="oumma_faqih", ind="rel", val=5, perks=[
         ("usul", "\t\tdiplomacy = 1\n", "Usûl", "Usul", "Les fondements du droit : le Coran, la Sunna, le consensus et l'analogie.", "The roots of the law: the Quran, the Sunna, consensus and analogy."),
         ("qadi", "\t\tvassal_opinion = 5\n", "Juge des juges", "Judge of Judges", "Vos cadis tranchent vite et bien. Vos vassaux vous en savent gré.", "Your qadis rule swiftly and well. Your vassals are grateful."),
         ("fatwa", "\t\tmonthly_prestige = 0.5\n", "Autorité de la fatwa", "Weight of the Fatwa", "Vos avis de droit font autorité bien au-delà de votre cour.", "Your legal opinions carry weight far beyond your court."),
-        ("ijma", "\t\tgeneral_opinion = 3\n", "Ijmâʿ", "Ijma", "Vous cherchez l'accord des savants avant de trancher, et tous le savent.", "You seek the scholars' agreement before ruling, and everyone knows it."),
+        ("ijma", "\t\tgeneral_opinion = 3\n", "Ijmâ", "Ijma", "Vous cherchez l'accord des savants avant de trancher, et tous le savent.", "You seek the scholars' agreement before ruling, and everyone knows it."),
         ("hisba", "\t\tstewardship = 1\n", "Hisba", "Hisba", "Vos inspecteurs des marchés font respecter les poids, les mesures et les prix.", "Your market inspectors enforce weights, measures and prices."),
         ("kharaj", "\t\tdomain_tax_mult = 0.05\n", "Kharâj équitable", "Fair Kharaj", "L'impôt foncier est levé selon la loi : il rentre mieux.", "The land tax is levied according to the law: it comes in better."),
         ("shura", "\t\tstewardship = 2\n", "Shûrâ", "Shura", "Vous consultez avant de décider, et vos décisions tiennent.", "You consult before deciding, and your decisions hold."),
         ("madhhab", "\t\tlearning = 2\n\t\treligious_vassal_opinion = 10\n", "Maître d'une école", "Master of a School", "Vous connaissez les quatre écoles de droit et savez les concilier.", "You know the four schools of law and how to reconcile them."),
         ("faqih", "", "Faqih", "Faqih", "", ""),
     ]),
-    "oumma_tasawwuf": dict(final_trait="oumma_sufi", ind="cohesion", val=5, perks=[
+    "oumma_tasawwuf": dict(final_trait="oumma_sufi", ind="soc", val=5, perks=[
         ("dhikr", "\t\tstress_loss_mult = 0.1\n", "Dhikr", "Dhikr", "Le souvenir de Dieu, répété sans fin, apaise le cœur.", "The remembrance of God, endlessly repeated, calms the heart."),
         ("zuhd", "\t\tmonthly_piety = 0.5\n", "Zuhd", "Zuhd", "Le dépouillement : vous prenez peu du monde, et le monde vous respecte.", "Detachment: you take little from the world, and the world respects you."),
         ("tariqa", "\t\tlearning = 1\n\t\tmonthly_piety = 0.3\n", "Tarîqa", "Tariqa", "Vous suivez une voie, de maître en disciple, depuis des générations.", "You follow a path, from master to disciple, handed down for generations."),
         ("khanqah", "\t\thealth = 0.25\n", "Khânqâh", "Khanqah", "La loge soufie vous accueille pour la retraite et le jeûne.", "The Sufi lodge welcomes you for retreat and fasting."),
-        ("sama", "\t\tstress_gain_mult = -0.1\n", "Samâʿ", "Sama", "L'écoute spirituelle, la musique et la poésie élèvent l'âme.", "Spiritual listening, music and poetry lift the soul."),
+        ("sama", "\t\tstress_gain_mult = -0.1\n", "Samâ", "Sama", "L'écoute spirituelle, la musique et la poésie élèvent l'âme.", "Spiritual listening, music and poetry lift the soul."),
         ("baraka", "\t\tsame_faith_opinion = 5\n\t\tmonthly_prestige = 0.3\n", "Baraka", "Baraka", "On dit que votre présence porte bonheur. Les croyants recherchent votre bénédiction.", "They say your presence brings blessing. The faithful seek you out."),
         ("karamat", "\t\tdiplomacy = 2\n", "Karâmât", "Karamat", "On vous prête des prodiges. Les plus durs vous écoutent.", "Wonders are attributed to you. Even the hardest listen."),
-        ("marifa", "\t\tlearning = 2\n\t\tstress_loss_mult = 0.1\n", "Maʿrifa", "Ma'rifa", "La connaissance intérieure de Dieu, au-delà des livres.", "Inner knowledge of God, beyond the books."),
+        ("marifa", "\t\tlearning = 2\n\t\tstress_loss_mult = 0.1\n", "Ma'rifa", "Ma'rifa", "La connaissance intérieure de Dieu, au-delà des livres.", "Inner knowledge of God, beyond the books."),
         ("sufi", "", "Soufi", "Sufi", "", ""),
     ]),
-    "oumma_ribat": dict(final_trait="oumma_murabit", ind="pressure", val=-5, perks=[
+    "oumma_ribat": dict(final_trait="oumma_murabit", ind="mil", val=5, perks=[
         ("niyya", "\t\tprowess = 2\n", "Niyya", "Niyya", "L'intention droite : vous combattez pour la foi, pas pour le butin.", "Right intention: you fight for the faith, not for plunder."),
         ("ghaza", "\t\tknight_effectiveness_mult = 0.1\n", "Ghazâ", "Ghaza", "Vos chevaliers ont fait la campagne de frontière et en reviennent aguerris.", "Your knights have campaigned on the frontier and return hardened."),
         ("thughur", "\t\tgarrison_size = 0.1\n", "Thughûr", "Thughur", "Les places frontières sont tenues et ravitaillées.", "The frontier strongholds are manned and supplied."),
@@ -178,10 +178,10 @@ def perks():
                              "\t\tif = {\n\t\t\tlimit = { NOT = { has_trait = oumma_mujtahid } }\n\t\t\tadd_trait_force_tooltip = oumma_faqih\n\t\t}\n")
                 else:
                     o.append(f"\t\tadd_trait_force_tooltip = {tr}\n")
-                o.append(f"\t\thidden_effect = {{ oumma_front_bonus_effect = {{ IND = {t['ind']} VALUE = {t['val']} }} }}\n"
+                o.append(f"\t\thidden_effect = {{ oumma_front_bonus_effect = {{ D = {t['ind']} VALUE = {t['val']} }} }}\n"
                          f"\t\tcustom_tooltip = {key}_front_tt\n\t}}\n}}\n\n")
-                L.add(f"{key}_front_tt", f"Bonus ponctuel pour le front : {IND_FR[t['ind']]} {t['val']:+d}",
-                      f"One-off bonus for the front: {IND_EN[t['ind']]} {t['val']:+d}")
+                L.add(f"{key}_front_tt", f"Bonus ponctuel pour votre région : {IND_FR[t['ind']]} {t['val']:+d}",
+                      f"One-off bonus for your region: {IND_EN[t['ind']]} {t['val']:+d}")
             else:
                 o.append(f"\tcharacter_modifier = {{\n{mods}\t}}\n}}\n\n")
                 L.add(f"{key}_desc", frd, end)
@@ -192,8 +192,8 @@ def perks():
     (MOD / "common" / "lifestyle_perks" / "oumma_v06_din_perks.txt").write_text("\ufeff" + "".join(o), encoding="utf-8")
 
 
-IND_FR = {"authority": "Autorité", "cohesion": "Cohésion", "pressure": "Pression"}
-IND_EN = {"authority": "Authority", "cohesion": "Cohesion", "pressure": "Pressure"}
+IND_FR = {"rel": "Religion et justice", "soc": "Cohésion sociale", "mil": "Militaire"}
+IND_EN = {"rel": "Religion and Justice", "soc": "Social Cohesion", "mil": "Military"}
 
 
 def effects():

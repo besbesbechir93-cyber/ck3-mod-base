@@ -1,16 +1,13 @@
-"""Version 0.8.0 : cinq vraies activités du jeu (sans DLC) pour le monde musulman.
+"""Version 0.8.0 : trois vraies activités du jeu (sans DLC) pour le monde musulman.
 
 Conception : document « Oumma 0.8 — six activités islamiques » (https://claude.ai/artifact/FNgwHjdBCn3w1qVzzM6rY4).
 
-- activity_oumma_majlis      : majlis al-ʿilm ; option « grand majlis du calife » (remplace 3 décisions avec la furusiyya)
-- activity_oumma_furusiyya   : épreuve de furusiyya
 - activity_oumma_sulh        : conseil de réconciliation entre musulmans en guerre (remplace l'arbitrage)
 - activity_oumma_khutba      : khutba du vendredi, le nom prononcé change la légitimité du calife
 - activity_oumma_hajj_caravan: caravane du hajj vers La Mecque, avec invités (remplace la décision)
 
 Modèle : le rituel des sorcières (activity_witch_ritual), seul type vanilla complet sans DLC.
-Les examens réutilisent la chaîne d'événements oumma_exam (tools/gen/v06/gen_v06_b.py) : les candidats
-sont les invités qui ont choisi l'intention « Passer l'examen ».
+Les deux examens (majlis et furusiyya) sont écrits par tools/gen/v11/gen_exams.py, d'après les examens impériaux.
 Les icônes (activité, en-tête, phases, catégories d'options) sont dessinées par tools/gfx/make_activity_icons.py.
 
     python3 tools/gen/v08/gen_v08.py
@@ -41,7 +38,7 @@ def put(rel, text):
 
 
 def log(event):
-    return ('if = { limit = { oumma_test_log_on_trigger = yes } debug_log = "OUMMA|v=%s|event=%s" debug_log_scopes = yes }'
+    return ('if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=%s|event=%s" debug_log_scopes = yes }'
             % (V, event))
 
 
@@ -235,21 +232,6 @@ def modifier(key, body, fr, en):
 ###############################################################################
 
 def shared():
-    rule("activity_invite_rule_oumma_students", """		every_courtier = {
-			limit = {
-				oumma_v06_exam_base_candidate_trigger = yes
-				bannable_serving_diarch_trigger = no
-			}
-			add_to_list = characters
-		}
-		every_vassal = {
-			limit = { highest_held_title_tier >= tier_county }
-			every_courtier = {
-				limit = { oumma_v06_exam_base_candidate_trigger = yes }
-				add_to_list = characters
-			}
-		}
-""", "Étudiants et jeunes cavaliers", "Students and Young Riders")
     rule("activity_invite_rule_oumma_scholars", """		every_courtier_or_guest = {
 			limit = {
 				oumma_is_muslim_trigger = yes
@@ -370,6 +352,7 @@ oumma_v08_sulh_envoy_trigger = {
 
 # Guerre entre deux musulmans dont les deux camps sont représentés au conseil (scope = guerre)
 oumma_v08_war_both_present_trigger = {
+	is_white_peace_possible = yes
 	primary_attacker = {
 		oumma_is_muslim_trigger = yes
 		oumma_v08_sulh_represented_trigger = yes
@@ -402,21 +385,6 @@ oumma_v08_host_district_province_trigger = {
              ("Great Mosque Khutba", "The khutba was given in a great mosque funded by a waqf: the whole city came."))
 
     # Intentions de l'hôte et des invités
-    intent("oumma_examiner_intent", """	ai_will_do = { value = 60 }
-	scripted_animation = { animation = personality_rational }
-""", ("Examiner avec rigueur", "Vous interrogez vous-même les candidats : chaque épreuve leur donne 1 point de plus."),
-        ("Examine Rigorously", "You question the candidates yourself: each trial gives them 1 more point."), "intent_knowledge")
-    intent("oumma_exam_candidate_intent", """	is_valid = {
-		oumma_v06_exam_base_candidate_trigger = yes
-	}
-	ai_will_do = { value = 100 }
-	scripted_animation = { animation = thinking }
-""", ("Passer l'examen", "Se présenter devant les maîtres pour passer les trois épreuves et gagner un diplôme."),
-        ("Sit the Examination", "Stand before the masters, take the three trials and earn a diploma."), "intent_study_hard")
-    intent("oumma_exam_audience_intent", """	ai_will_do = { value = 30 }
-	scripted_animation = { animation = admiration }
-""", ("Écouter les maîtres", "Assister aux épreuves : expérience et piété, et l'estime de l'hôte."),
-        ("Listen to the Masters", "Watch the trials: experience and piety, and the host's esteem."), "intent_curiosity")
     intent("oumma_seek_peace_intent", """	ai_will_do = {
 		value = 50
 		if = { limit = { has_trait = calm } add = 30 }
@@ -440,7 +408,7 @@ oumma_v08_host_district_province_trigger = {
     intent("oumma_preach_intent", """	ai_will_do = { value = 50 }
 	scripted_animation = { animation = personality_zealous }
 """, ("Prêcher soi-même", "Vous montez au minbar : plus de piété et de faveur des oulémas."),
-        ("Preach in Person", "You climb the minbar yourself: more piety and ulema favour."), "spiritual_intent")
+        ("Preach in Person", "You climb the minbar yourself: more piety and ulema favor."), "spiritual_intent")
     intent("oumma_pilgrim_intent", """	ai_will_do = { value = 50 }
 	scripted_animation = { animation = admiration }
 """, ("Accomplir le hajj", "Faire le pèlerinage avec la caravane : le trait de hajji et de la piété."),
@@ -449,338 +417,6 @@ oumma_v08_host_district_province_trigger = {
 	scripted_animation = { animation = personality_honorable }
 """, ("Conduire la caravane", "Protéger et nourrir les pèlerins : prestige et gratitude du maître de La Mecque."),
         ("Lead the Caravan", "Protect and feed the pilgrims: prestige and the gratitude of Mecca's master."), "overseer_intent")
-
-
-###############################################################################
-# Examens : majlis al-ʿilm et furusiyya
-###############################################################################
-
-def exam_activity(key, track, district, first_event, scale_cat, opts, phase, anim, bg, cool, gold, fr, en):
-    cand_rule = "activity_invite_rule_oumma_students"
-    third = "activity_invite_rule_oumma_scholars" if track == "ilm" else "activity_invite_rule_knights"
-    put(ATYPES, """activity_%(key)s = {
-	is_shown = {
-%(shown)s	}
-	can_start_showing_failures_only = {
-		NOT = { is_activity_type_on_cooldown = activity_%(key)s }
-		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
-	}
-%(valid)s%(inval)s	wait_time_before_start = { months = 2 }
-	max_guest_arrival_delay_time = { months = 4 }
-
-	options = {
-		%(cat)s = {
-%(opts)s		}
-	}
-
-	phases = {
-		%(phase)s = {
-			is_predefined = yes
-			on_phase_active = {
-				if = {
-					limit = { this = scope:host }
-					scope:activity = { progress_activity_phase_after = { weeks = 3 } }
-					trigger_event = { id = oumma_exam.%(first)04d days = 1 }
-					%(log)s
-				}
-			}
-		}
-	}
-
-	ai_will_do = {
-		value = 20
-		if = { limit = { any_courtier = { oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
-		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = %(gold)d } } } add = -50 }
-		add = activity_general_ai_will_do_value
-	}
-%(tiers)s
-	ai_will_select_province = {
-		value = 10
-		if = {
-			limit = { province_has_district = %(district)s }
-			add = { value = 40 desc = activity_%(key)s_province_district_desc }
-		}
-	}
-	is_location_valid = {
-		custom_tooltip = {
-			text = oumma_v08_location_capital_or_district_tt
-			OR = {
-				this = scope:host.capital_province
-				oumma_v08_host_district_province_trigger = { DISTRICT = %(district)s }
-			}
-		}
-	}
-	province_description = {
-		first_valid = {
-			triggered_desc = {
-				trigger = { province_has_district = %(district)s }
-				desc = activity_%(key)s_province_district_desc
-			}
-			triggered_desc = {
-				trigger = { this = scope:host.capital_province }
-				desc = activity_%(key)s_province_capital_desc
-			}
-		}
-	}
-	province_filter = domain
-	ai_province_filter = capital
-	max_province_icons = 5
-%(cost)s	cooldown = { years = %(cool)d }
-
-	pulse_actions = {
-		entries = { %(pulses)s }
-		chance_of_no_event = 40
-	}
-
-	max_guests = 25
-	guest_invite_rules = {
-		defaults = {
-			1 = %(cand_rule)s
-			2 = %(third)s
-		}
-		rules = {
-			3 = activity_invite_rule_oumma_muslim_vassals
-			4 = activity_invite_rule_friends
-			5 = activity_invite_rule_close_family
-		}
-	}
-	can_be_activity_guest = {
-		oumma_is_muslim_trigger = yes
-		age >= 14
-		is_available = yes
-		in_diplomatic_range = scope:host
-	}
-
-	host_intents = {
-		intents = { oumma_examiner_intent reduce_stress_intent }
-		default = oumma_examiner_intent
-	}
-	guest_intents = {
-		intents = { oumma_exam_candidate_intent oumma_exam_audience_intent reduce_stress_intent }
-		default = oumma_exam_audience_intent
-	}
-	guest_join_chance = {
-		base = 15
-		base_activity_modifier = yes
-		activity_guest_shared_ai_accept_modifier = yes
-		modifier = { add = 40 is_courtier_of = scope:host }
-	}
-
-	on_complete = {
-		if = {
-			limit = { this = scope:host }
-			add_prestige = 25
-			%(log_done)s
-		}
-		else_if = {
-			limit = { has_activity_intent = oumma_exam_audience_intent }
-			%(audience)s
-			add_opinion = { target = scope:host modifier = %(op)s }%(l05)s
-		}
-	}
-
-%(map)s	header_background = "gfx/interface/illustrations/activity_header_backgrounds/%(header)s.dds"
-%(bg)s%(window)s}
-
-""" % dict(key=key, shown=IS_SHOWN,
-           valid=IS_VALID, inval=INVALIDATED, cat=scale_cat, opts=opts, phase=phase, first=first_event,
-           log=log(key[6:] + "_start"), log_done=log(key[6:] + "_done"), gold=gold, tiers=AI_TIERS % (120, 96, 72, 60, 60),
-           district=district, cost=cost_block("gold", gold), cool=cool,
-           pulses=" ".join(p for p in (fr["pulses"])), cand_rule=cand_rule, third=third,
-           audience=("add_piety = 25\n\t\t\tadd_learning_lifestyle_xp = 100" if track == "ilm"
-                     else "add_prestige = 25\n\t\t\tadd_martial_lifestyle_xp = 100"),
-           op="oumma_v08_attended_majlis_opinion" if track == "ilm" else "oumma_v08_attended_furusiyya_opinion",
-           l05=("\n\t\t\toumma_l05_majlis_guest_effect = yes # L05 : auditeur venu d'un autre front" if track == "ilm" else ""),
-           map=MAP_ENTITY, header=fr["header"], bg=bg,
-           window=WINDOW_CHARACTERS % dict(host_anim=anim[0], guest_anim=anim[1])))
-    a = "activity_" + key
-    L.add(a + "_province_district_desc", fr["prov_district"], en["prov_district"])
-    L.add(a + "_province_capital_desc", "C'est votre [capital|E]", "This is your [capital|E]")
-
-
-def exams():
-    madrasa_opts = """			oumma_majlis_modest = {
-				default = yes
-			}
-			oumma_majlis_grand = {
-				is_shown = { oumma_is_caliph_trigger = yes }
-				is_valid = {
-					custom_tooltip = {
-						text = oumma_majlis_grand_needs_madrasa_tt
-						any_directly_owned_province = {
-							province_has_district = oumma_madrasa_district
-							has_building_or_higher = pb_oumma_madrasa_03
-						}
-					}
-				}
-				cost = {
-					gold = {
-						add = { value = 100 desc = oumma_majlis_grand }
-					}
-				}
-				on_start = {
-					scope:host = { set_variable = { name = oumma_exam_grand value = yes } }
-				}
-				ai_will_do = { value = 50 }
-			}
-"""
-    exam_activity(
-        "oumma_majlis", "ilm", "oumma_madrasa_district", 1, "oumma_majlis_scale", madrasa_opts, "oumma_majlis_phase",
-        ("happy_teacher", "reading"),
-        background("bp2_university_mena", "environment_bp2_university_mena", "event:/SFX/Events/Backgrounds/meetingchamber_western"),
-        3, 50,
-        dict(header="activity_local_examination", pulses=["oumma_apa_recitation", "oumma_apa_dispute"],
-             prov_district="Un quartier des madrasas s'élève ici"),
-        dict(prov_district="A Madrasa Quarter stands here"))
-    act_loc("oumma_majlis",
-            dict(name="Majlis al-ʿilm",
-                 desc="Les maîtres de la madrasa interrogent les étudiants venus de toute la région. Les meilleurs reçoivent une ijâza qui les autorise à enseigner.",
-                 dest="Un majlis se tient dans votre [capital|E] ou dans une province de votre domaine qui a un quartier des madrasas.",
-                 sel="Ouvrir la madrasa aux candidats\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Diplômes (ijâza) pour les candidats : Talib, Faqih, Mujtahid, Hafiz\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] et autorité sur le front",
-                 host="$BULLET_WITH_TAB$Les invités qui choisissent « Passer l'examen » affrontent trois épreuves : récitation, droit, débat\n$BULLET_WITH_TAB$Chaque diplômé vous rapporte du [prestige|E]",
-                 guest="$BULLET_WITH_TAB$Les candidats peuvent gagner une ijâza\n$BULLET_WITH_TAB$Les auditeurs gagnent de la [piety|E] et de l'expérience d'érudition",
-                 cost="Le coût d'un majlis est fixe ; le grand majlis du calife coûte plus cher.",
-                 travel="Voyage vers le majlis"),
-            dict(name="Majlis al-'Ilm",
-                 desc="The masters of the madrasa examine students who come from the whole region. The best receive an ijaza that allows them to teach.",
-                 dest="A majlis is held in your [capital|E] or in a province of your domain with a Madrasa Quarter.",
-                 sel="Open the madrasa to candidates\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$Diplomas (ijaza) for the candidates: Talib, Faqih, Mujtahid, Hafiz\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] and authority on your front",
-                 host="$BULLET_WITH_TAB$Guests who choose \"Sit the Examination\" face three trials: recitation, law, debate\n$BULLET_WITH_TAB$Each graduate earns you [prestige|E]",
-                 guest="$BULLET_WITH_TAB$Candidates may earn an ijaza\n$BULLET_WITH_TAB$Listeners gain [piety|E] and learning experience",
-                 cost="A majlis has a fixed cost; the Caliph's Grand Majlis costs more.",
-                 travel="Travel to the Majlis"))
-    option_loc("oumma_majlis_scale", ("Ampleur du majlis",), ("Scale of the Majlis",))
-    option_loc("oumma_majlis_modest", ("Majlis ordinaire", "$EFFECT_LIST_BULLET$ Jusqu'à 5 candidats"),
-               ("Ordinary Majlis", "$EFFECT_LIST_BULLET$ Up to 5 candidates"))
-    option_loc("oumma_majlis_grand", ("Grand majlis du calife",
-                                      "$EFFECT_LIST_BULLET$ Jusqu'à 10 candidats\n$EFFECT_LIST_BULLET$ [prestige|E] et autorité gagnés doublés\n\n#weak Le calife convoque les savants de tout le monde musulman dans sa grande madrasa.#!"),
-               ("The Caliph's Grand Majlis",
-                "$EFFECT_LIST_BULLET$ Up to 10 candidates\n$EFFECT_LIST_BULLET$ [prestige|E] and authority gained are doubled\n\n#weak The caliph summons the scholars of the whole Muslim world to his great madrasa.#!"))
-    L.add("oumma_majlis_grand_needs_madrasa_tt", "Avoir une madrasa de niveau III dans son domaine", "Have a level III madrasa in your domain")
-    phase_loc("oumma_majlis_phase", ("Les trois épreuves", "Récitation, droit et débat devant les maîtres."),
-              ("The Three Trials", "Recitation, law and debate before the masters."))
-
-    furu_opts = """			oumma_furusiyya_modest = {
-				default = yes
-			}
-			oumma_furusiyya_grand = {
-				cost = {
-					gold = {
-						add = { value = 75 desc = oumma_furusiyya_grand }
-					}
-				}
-				on_start = {
-					scope:host = { set_variable = { name = oumma_exam_grand value = yes } }
-				}
-				ai_will_do = { value = 20 }
-			}
-"""
-    exam_activity(
-        "oumma_furusiyya", "furu", "oumma_ribat_district", 101, "oumma_furusiyya_scale", furu_opts, "oumma_furusiyya_phase",
-        ("marshal", "personality_content"),
-        background("ep2_tournament_mena", "environment_event_bp1_desert", "event:/DLC/EP2/SFX/Events/Backgrounds/evn_background_feast_mena"),
-        3, 50,
-        dict(header="activity_tournament", pulses=["oumma_apa_horse_bolts", "oumma_apa_archery"],
-             prov_district="Un ribat s'élève ici"),
-        dict(prov_district="A Ribat stands here"))
-    act_loc("oumma_furusiyya",
-            dict(name="Épreuve de furusiyya",
-                 desc="Sur le maydân, les jeunes cavaliers montrent ce que leurs maîtres leur ont appris : monter, tirer à l'arc, commander.",
-                 dest="L'épreuve se tient dans votre [capital|E] ou dans une province de votre domaine qui a un ribat.",
-                 sel="Ouvrir le maydân aux cavaliers\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Traits Faris et Muʿallim, traits de commandant\n$BULLET_WITH_TAB$[prestige_i] [prestige|E]",
-                 host="$BULLET_WITH_TAB$Les invités qui choisissent « Passer l'examen » affrontent trois épreuves : équitation, arc, tactique\n$BULLET_WITH_TAB$Chaque diplômé vous rapporte du [prestige|E]",
-                 guest="$BULLET_WITH_TAB$Les candidats peuvent devenir Faris\n$BULLET_WITH_TAB$Les spectateurs gagnent du [prestige|E] et de l'expérience martiale",
-                 cost="Le coût de l'épreuve est fixe ; une grande épreuve coûte plus cher.",
-                 travel="Voyage vers le maydân"),
-            dict(name="Furusiyya Trial",
-                 desc="On the maydan, young horsemen show what their masters taught them: riding, archery, command.",
-                 dest="The trial is held in your [capital|E] or in a province of your domain with a Ribat.",
-                 sel="Open the maydan to riders\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$Faris and Mu'allim traits, commander traits\n$BULLET_WITH_TAB$[prestige_i] [prestige|E]",
-                 host="$BULLET_WITH_TAB$Guests who choose \"Sit the Examination\" face three trials: riding, archery, tactics\n$BULLET_WITH_TAB$Each graduate earns you [prestige|E]",
-                 guest="$BULLET_WITH_TAB$Candidates may become Faris\n$BULLET_WITH_TAB$Spectators gain [prestige|E] and martial experience",
-                 cost="The trial has a fixed cost; a grand trial costs more.",
-                 travel="Travel to the Maydan"))
-    option_loc("oumma_furusiyya_scale", ("Ampleur de l'épreuve",), ("Scale of the Trial",))
-    option_loc("oumma_furusiyya_modest", ("Épreuve ordinaire", "$EFFECT_LIST_BULLET$ Jusqu'à 5 candidats"),
-               ("Ordinary Trial", "$EFFECT_LIST_BULLET$ Up to 5 candidates"))
-    option_loc("oumma_furusiyya_grand", ("Grande épreuve", "$EFFECT_LIST_BULLET$ Jusqu'à 10 candidats\n$EFFECT_LIST_BULLET$ [prestige|E] gagné doublé"),
-               ("Grand Trial", "$EFFECT_LIST_BULLET$ Up to 10 candidates\n$EFFECT_LIST_BULLET$ [prestige|E] gained is doubled"))
-    phase_loc("oumma_furusiyya_phase", ("Le maydân", "Équitation, tir à l'arc et tactique."),
-              ("The Maydan", "Riding, archery and tactics."))
-
-    pulse("oumma_apa_recitation", """		any_attending_character = {
-			location = scope:province
-			has_activity_intent = oumma_exam_candidate_intent
-		}
-""", """		random_attending_character = {
-			limit = {
-				location = scope:province
-				has_activity_intent = oumma_exam_candidate_intent
-			}
-			save_scope_as = first
-		}
-		add_activity_log_entry = {
-			key = oumma_apa_recitation
-			tags = { pulse_action }
-			character = scope:first
-			scope:first = { add_piety = 10 }
-		}
-""", "[first.GetShortUIName|U] récite une sourate sans faute", "[first.GetShortUIName|U] recites a surah flawlessly", "learning")
-    pulse("oumma_apa_dispute", """		any_attending_character = {
-			location = scope:province
-			count >= 2
-			is_adult = yes
-		}
-""", """		random_attending_character = {
-			limit = { location = scope:province is_adult = yes }
-			save_scope_as = first
-		}
-		random_attending_character = {
-			limit = { location = scope:province is_adult = yes this != scope:first }
-			save_scope_as = second
-		}
-		add_activity_log_entry = {
-			key = oumma_apa_dispute
-			tags = { pulse_action }
-			character = scope:first
-			target = scope:second
-			scope:first = { add_learning_lifestyle_xp = 50 }
-			scope:second = { add_learning_lifestyle_xp = 50 }
-		}
-""", "[first.GetShortUIName|U] et [second.GetShortUIName] débattent d'un point de droit", "[first.GetShortUIName|U] and [second.GetShortUIName] debate a point of law", "learning")
-    pulse("oumma_apa_horse_bolts", """		any_attending_character = {
-			location = scope:province
-			has_activity_intent = oumma_exam_candidate_intent
-		}
-""", """		random_attending_character = {
-			limit = {
-				location = scope:province
-				has_activity_intent = oumma_exam_candidate_intent
-			}
-			save_scope_as = first
-		}
-		add_activity_log_entry = {
-			key = oumma_apa_horse_bolts
-			tags = { pulse_action }
-			character = scope:first
-			scope:first = { add_prestige = -10 add_martial_lifestyle_xp = 50 }
-		}
-""", "Le cheval de [first.GetShortUIName] s'emballe devant la foule", "[first.GetShortUIName|U]'s horse bolts in front of the crowd", "martial")
-    pulse("oumma_apa_archery", """		any_attending_character = {
-			location = scope:province
-			is_adult = yes
-		}
-""", """		random_attending_character = {
-			limit = { location = scope:province is_adult = yes }
-			save_scope_as = first
-		}
-		add_activity_log_entry = {
-			key = oumma_apa_archery
-			tags = { pulse_action }
-			character = scope:first
-			scope:first = { add_prestige = 15 }
-		}
-""", "[first.GetShortUIName|U] fend une flèche au galop", "[first.GetShortUIName|U] splits an arrow at full gallop", "martial")
 
 
 ###############################################################################
@@ -797,10 +433,6 @@ def sulh():
 		NOT = { is_activity_type_on_cooldown = activity_oumma_sulh }
 		is_available_adult = yes # 0.8.2 : pas en voyage, comme le Vanilla
 		piety >= 100
-		custom_tooltip = {
-			text = oumma_rayonnement_needed_arbitration_tt
-			oumma_rayonnement >= oumma_arbitration_cost
-		}
 		custom_tooltip = {
 			text = oumma_sulh_needs_war_tt
 			save_temporary_scope_as = oumma_arbiter
@@ -919,7 +551,7 @@ def sulh():
             dict(name="Conseil de réconciliation",
                  desc="Vous invitez les souverains musulmans en guerre à votre cour pour les réconcilier, au nom de la paix entre croyants.",
                  dest="Le conseil se tient dans votre [capital|E].",
-                 sel="Réconcilier les musulmans en guerre\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Paix blanche entre les camps présents\n$BULLET_WITH_TAB$Stabilité du front et rayonnement",
+                 sel="Réconcilier les musulmans en guerre\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Paix blanche entre les camps présents\n$BULLET_WITH_TAB$Cohésion sociale de votre région",
                  host="$BULLET_WITH_TAB$Si les deux camps d'une guerre viennent (le chef ou son envoyé : chancelier, héritier ou conjoint), vous tentez une paix blanche\n$BULLET_WITH_TAB$Chances selon votre [diplomacy|E], votre niveau de [piety|E] et les intentions des invités\n$BULLET_WITH_TAB$Un échec vous coûte du [prestige|E]",
                  guest="$BULLET_WITH_TAB$« Chercher la paix » augmente les chances\n$BULLET_WITH_TAB$« Exiger des conditions » les baisse, mais une paix vous rapporte du [prestige|E]",
                  cost="Le conseil coûte de la [piety|E] ; la version solennelle coûte aussi de l'or.",
@@ -927,7 +559,7 @@ def sulh():
             dict(name="Reconciliation Council",
                  desc="You invite the Muslim rulers at war to your court to reconcile them, in the name of peace between believers.",
                  dest="The council is held in your [capital|E].",
-                 sel="Reconcile the Muslims at war\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$White peace between the sides present\n$BULLET_WITH_TAB$Front stability and influence",
+                 sel="Reconcile the Muslims at war\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$White peace between the sides present\n$BULLET_WITH_TAB$Social Cohesion of your region",
                  host="$BULLET_WITH_TAB$If both sides of a war attend (the leader or their envoy: chancellor, heir or spouse), you attempt a white peace\n$BULLET_WITH_TAB$Chances depend on your [diplomacy|E], your [piety|E] level and the guests' intents\n$BULLET_WITH_TAB$Failure costs you [prestige|E]",
                  guest="$BULLET_WITH_TAB$\"Seek Peace\" raises the chances\n$BULLET_WITH_TAB$\"Demand Terms\" lowers them, but a peace earns you [prestige|E]",
                  cost="The council costs [piety|E]; the solemn version also costs gold.",
@@ -1090,24 +722,11 @@ oumma_v08_sulh_chance = {
 		}
 		add_prestige = 150
 		add_piety = 100
-		oumma_change_rayonnement_effect = { VALUE = oumma_arbitration_cost_neg }
 		add_character_modifier = { modifier = oumma_arbiter_modifier years = 10 }
 		oumma_v07_change_ulema_effect = { VALUE = 5 }
 		hidden_effect = {
-			save_scope_as = oumma_arbiter
-			situation:oumma_situation ?= {
-				every_situation_sub_region = {
-					limit = {
-						OR = {
-							situation_sub_region_has_county = scope:oumma_arbiter.capital_county
-							scope:oumma_arbiter = { oumma_is_patron_of_sub_region_trigger = { SUB_REGION = prev } }
-						}
-					}
-					trigger_sub_region_catalyst = oumma_catalyst_arbitration
-					change_variable = { name = oumma_stability add = 5 }
-					clamp_variable = { name = oumma_stability min = 0 max = 100 }
-				}
-			}
+			oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_arbitration }
+			oumma_front_bonus_effect = { D = soc VALUE = 10 }
 		}
 	}
 	option = { # Échec
@@ -1182,7 +801,7 @@ def khutba():
 				}
 			}
 			oumma_khutba_self = {
-				is_shown = { has_variable = oumma_v07_anticaliph }
+				is_shown = { oumma_l01_rival_caliph_trigger = yes }
 				ai_will_do = { value = 100 }
 			}
 			oumma_khutba_none = {
@@ -1308,25 +927,25 @@ def khutba():
                  desc="À la grande mosquée, vous faites prononcer la khutba devant vos vassaux et la foule. Le nom que l'on cite après celui du Prophète dit à qui vous obéissez.",
                  dest="La khutba se prononce dans votre [capital|E] ou dans une province de votre domaine qui a une grande mosquée (quartier des waqfs).",
                  sel="Faire prononcer la khutba\n\nRécompenses attendues :\n$BULLET_WITH_TAB$[piety_i] [piety|E] et faveur des oulémas\n$BULLET_WITH_TAB$Opinion populaire du comté\n$BULLET_WITH_TAB$Légitimité du calife, selon le nom cité",
-                 host="$BULLET_WITH_TAB$Citer le calife renforce sa légitimité et plaît aux oulémas\n$BULLET_WITH_TAB$Se citer soi-même (anti-calife) rapporte du [prestige|E] mais affaiblit le calife et fâche les oulémas\n$BULLET_WITH_TAB$Le comté gagne de l'opinion populaire pendant un an",
+                 host="$BULLET_WITH_TAB$Citer le calife renforce sa légitimité et plaît aux oulémas\n$BULLET_WITH_TAB$Se citer soi-même (calife rival) rapporte du [prestige|E] mais affaiblit le calife et fâche les oulémas\n$BULLET_WITH_TAB$Le comté gagne de l'opinion populaire pendant un an",
                  guest="$BULLET_WITH_TAB$Les fidèles gagnent de la [piety|E] et perdent du [stress|E]",
                  cost="Une khutba ne coûte presque rien.",
                  travel="Voyage vers la grande mosquée"),
             dict(name="Friday Khutba",
                  desc="At the great mosque, you have the khutba given before your vassals and the crowd. The name spoken after the Prophet's says whom you obey.",
                  dest="The khutba is given in your [capital|E] or in a province of your domain with a great mosque (Waqf Quarter).",
-                 sel="Have the khutba given\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$[piety_i] [piety|E] and ulema favour\n$BULLET_WITH_TAB$County popular opinion\n$BULLET_WITH_TAB$The caliph's legitimacy, depending on the name spoken",
-                 host="$BULLET_WITH_TAB$Naming the caliph strengthens his legitimacy and pleases the ulema\n$BULLET_WITH_TAB$Naming yourself (anti-caliph) earns [prestige|E] but weakens the caliph and angers the ulema\n$BULLET_WITH_TAB$The county gains popular opinion for a year",
+                 sel="Have the khutba given\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$[piety_i] [piety|E] and ulema favor\n$BULLET_WITH_TAB$County popular opinion\n$BULLET_WITH_TAB$The caliph's legitimacy, depending on the name spoken",
+                 host="$BULLET_WITH_TAB$Naming the caliph strengthens his legitimacy and pleases the ulema\n$BULLET_WITH_TAB$Naming yourself (rival caliph) earns [prestige|E] but weakens the caliph and angers the ulema\n$BULLET_WITH_TAB$The county gains popular opinion for a year",
                  guest="$BULLET_WITH_TAB$The faithful gain [piety|E] and lose [stress|E]",
                  cost="A khutba costs almost nothing.",
                  travel="Travel to the Great Mosque"))
     option_loc("oumma_khutba_name", ("Nom cité dans la khutba",), ("Name Spoken in the Khutba",))
-    option_loc("oumma_khutba_caliph", ("Le calife", "$EFFECT_LIST_BULLET$ Légitimité du calife #P +3#!\n$EFFECT_LIST_BULLET$ Approbation des oulémas #P +5#!\n\n#weak On prie pour le Commandeur des croyants, comme le veut l'usage.#!"),
-               ("The Caliph", "$EFFECT_LIST_BULLET$ Caliph's legitimacy #P +3#!\n$EFFECT_LIST_BULLET$ Ulema approval #P +5#!\n\n#weak Prayers for the Commander of the Faithful, as custom demands.#!"))
+    option_loc("oumma_khutba_caliph", ("Le calife", "$EFFECT_LIST_BULLET$ Légitimité du calife #P +2#! (première khutba de l’année)\n$EFFECT_LIST_BULLET$ Approbation des oulémas #P +5#!\n\n#weak On prie pour le Commandeur des croyants, comme le veut l'usage.#!"),
+               ("The Caliph", "$EFFECT_LIST_BULLET$ Caliph's legitimacy #P +2#! (first khutba of the year)\n$EFFECT_LIST_BULLET$ Ulema approval #P +5#!\n\n#weak Prayers for the Commander of the Faithful, as custom demands.#!"))
     option_loc("oumma_khutba_protector", ("Le protecteur du calife", "$EFFECT_LIST_BULLET$ Le protecteur gagne du [prestige|E]\n$EFFECT_LIST_BULLET$ Approbation des oulémas #P +2#!\n\n#weak On cite le sultan qui tient le calife sous sa garde.#!"),
                ("The Caliph's Protector", "$EFFECT_LIST_BULLET$ The protector gains [prestige|E]\n$EFFECT_LIST_BULLET$ Ulema approval #P +2#!\n\n#weak The sultan who keeps the caliph in his care is named.#!"))
-    option_loc("oumma_khutba_self", ("Vous-même", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Légitimité du calife #N -3#!\n$EFFECT_LIST_BULLET$ Approbation des oulémas #N -5#!\n\n#weak Seul un anti-calife ose faire prier pour lui-même.#!"),
-               ("Yourself", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Caliph's legitimacy #N -3#!\n$EFFECT_LIST_BULLET$ Ulema approval #N -5#!\n\n#weak Only an anti-caliph dares to have prayers said for himself.#!"))
+    option_loc("oumma_khutba_self", ("Vous-même", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Légitimité du calife #N -2#! (première khutba de l’année)\n$EFFECT_LIST_BULLET$ Approbation des oulémas #N -5#!\n\n#weak Seul un calife rival ose faire prier pour lui-même.#!"),
+               ("Yourself", "$EFFECT_LIST_BULLET$ [prestige|E] #P +100#!\n$EFFECT_LIST_BULLET$ Caliph's legitimacy #N -2#! (first khutba of the year)\n$EFFECT_LIST_BULLET$ Ulema approval #N -5#!\n\n#weak Only a rival caliph dares to have prayers said for himself.#!"))
     option_loc("oumma_khutba_none", ("Personne", "$EFFECT_LIST_BULLET$ Approbation des oulémas #N -3#!\n\n#weak Une khutba sans nom est un silence que tout le monde entend.#!"),
                ("No One", "$EFFECT_LIST_BULLET$ Ulema approval #N -3#!\n\n#weak A khutba without a name is a silence everyone hears.#!"))
     phase_loc("oumma_khutba_phase", ("La prière du vendredi", "Le prêche, puis la prière en commun."),
@@ -1367,11 +986,11 @@ def khutba():
 		if = {
 			limit = { %(caliph)s }
 			custom_tooltip = %(ns)s.0001.tt_caliph
-			oumma_v07_change_legitimacy_effect = { VALUE = 3 }
+			oumma_khutba_legitimacy_effect = { VALUE = 2 KEY = for }
 			oumma_v07_change_ulema_effect = { VALUE = 5 }
 			global_var:oumma_main_caliph ?= {
 				if = {
-					limit = { this != root }
+					limit = { is_alive = yes this != root }
 					add_opinion = { target = root modifier = oumma_v08_heard_khutba_opinion }
 				}
 			}
@@ -1382,18 +1001,14 @@ def khutba():
 				limit = { oumma_l01_khutba_protector_current_trigger = yes }
 				custom_tooltip = %(ns)s.0001.tt_ulema_2
 				oumma_v07_change_ulema_effect = { VALUE = 2 }
-				if = {
-					limit = { oumma_l01_enabled_trigger = yes }
-					scope:oumma_khutba_protector ?= { add_prestige = 50 }
-				}
-				else = { global_var:oumma_v07_protector ?= { add_prestige = 50 } }
+				scope:oumma_khutba_protector ?= { add_prestige = 50 }
 			}
 		}
 		else_if = {
 			limit = { %(self)s }
 			add_prestige = 100
 			custom_tooltip = %(ns)s.0001.tt_self
-			oumma_v07_change_legitimacy_effect = { VALUE = -3 }
+			oumma_khutba_legitimacy_effect = { VALUE = -2 KEY = against }
 			oumma_v07_change_ulema_effect = { VALUE = -5 }
 		}
 		else = {
@@ -1429,8 +1044,8 @@ def khutba():
     L.add(NS + ".0001.a", "Amîn.", "Amin.")
     # 0.8.2 : ces changements sont des variables, invisibles sans ces lignes d'infobulle
     L.add(NS + ".0001.tt_ulema_2", "Faveur des oulémas : #P +2#!", "Ulema approval: #P +2#!")
-    L.add(NS + ".0001.tt_caliph", "Légitimité du calife : #P +3#!, faveur des oulémas : #P +5#!", "Caliph's legitimacy: #P +3#!, ulema approval: #P +5#!")
-    L.add(NS + ".0001.tt_self", "Légitimité du calife : #N -3#!, faveur des oulémas : #N -5#!", "Caliph's legitimacy: #N -3#!, ulema approval: #N -5#!")
+    L.add(NS + ".0001.tt_caliph", "Légitimité du calife : #P +2#! (première khutba de l’année), faveur des oulémas : #P +5#!", "Caliph's legitimacy: #P +2#! (first khutba of the year), ulema approval: #P +5#!")
+    L.add(NS + ".0001.tt_self", "Légitimité du calife : #N -2#! (première khutba de l’année), faveur des oulémas : #N -5#!", "Caliph's legitimacy: #N -2#! (first khutba of the year), ulema approval: #N -5#!")
     L.add(NS + ".0001.tt_none", "Faveur des oulémas : #N -3#!", "Ulema approval: #N -3#!")
 
     pulse("oumma_apa_tears", """		any_attending_character = {
@@ -1668,7 +1283,7 @@ def hajj_caravan():
             dict(name="Hajj Caravan",
                  desc="You lead a great caravan to Mecca. Your courtiers, your vassals and their people make the pilgrimage under your protection.",
                  dest="The caravan travels to Mecca.",
-                 sel="Lead the hajj caravan\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$[GetTrait('hajjaj').GetName( GetNullCharacter )] trait for every Muslim who reaches Mecca\n$BULLET_WITH_TAB$[prestige_i] [prestige|E], [piety_i] [piety|E] and ulema favour",
+                 sel="Lead the hajj caravan\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$[GetTrait('hajjaj').GetName( GetNullCharacter )] trait for every Muslim who reaches Mecca\n$BULLET_WITH_TAB$[prestige_i] [prestige|E], [piety_i] [piety|E] and ulema favor",
                  host="$BULLET_WITH_TAB$Every Muslim present in Mecca becomes a hajji\n$BULLET_WITH_TAB$You gain [prestige|E] and the hajj patron modifier\n$BULLET_WITH_TAB$The master of Mecca receives gold and is grateful",
                  guest="$BULLET_WITH_TAB$Pilgrims become hajji and gain [piety|E]\n$BULLET_WITH_TAB$Travel companions grow close to the host",
                  cost="The caravan's cost depends on your rank.",
@@ -1678,11 +1293,11 @@ def hajj_caravan():
                ("Simple Caravan", "$EFFECT_LIST_BULLET$ The master of Mecca receives 25 [gold|E]"))
     option_loc("oumma_caravan_lavish", ("Caravane somptueuse", "$EFFECT_LIST_BULLET$ Dons aux Lieux saints : le maître de La Mecque reçoit 100 [gold|E]\n\n#weak Des chameaux chargés d'eau, d'étoffes et d'or pour les pauvres de La Mecque.#!"),
                ("Lavish Caravan", "$EFFECT_LIST_BULLET$ Gifts to the Holy Places: the master of Mecca receives 100 [gold|E]\n\n#weak Camels laden with water, cloth and gold for the poor of Mecca.#!"))
-    phase_loc("oumma_caravan_phase", ("Les rites du hajj", "Le tawâf autour de la Kaaba, la station à ʿArafa, la lapidation à Mina."),
+    phase_loc("oumma_caravan_phase", ("Les rites du hajj", "Le tawâf autour de la Kaaba, la station à Arafa, la lapidation à Mina."),
               ("The Rites of the Hajj", "The tawaf around the Kaaba, the standing at Arafat, the stoning at Mina."))
 
     put(EVENTS, """
-# Caravane du hajj : la station à ʿArafa (scope = hôte ; scope:activity)
+# Caravane du hajj : la station à Arafa (scope = hôte ; scope:activity)
 %(ns)s.0201 = {
 	type = activity_event
 	title = %(ns)s.0201.t
@@ -1718,8 +1333,8 @@ def hajj_caravan():
 	}
 }
 """ % dict(ns=NS, log=log("caravan_arafat")))
-    L.add(NS + ".0201.t", "La station à ʿArafa", "The Standing at Arafat")
-    L.add(NS + ".0201.desc", "Au neuvième jour de dhû l-hijja, toute la caravane se tient sur la plaine d'ʿArafa, vêtue de blanc, parmi des milliers de pèlerins venus de tous les pays de l'Oumma. Le soleil frappe ; les prières montent jusqu'au soir.",
+    L.add(NS + ".0201.t", "La station à Arafa", "The Standing at Arafat")
+    L.add(NS + ".0201.desc", "Au neuvième jour de dhû l-hijja, toute la caravane se tient sur la plaine d'Arafa, vêtue de blanc, parmi des milliers de pèlerins venus de tous les pays de l'Oumma. Le soleil frappe ; les prières montent jusqu'au soir.",
           "On the ninth day of Dhu al-Hijja, the whole caravan stands on the plain of Arafat, dressed in white, among thousands of pilgrims from every land of the Ummah. The sun beats down; prayers rise until evening.")
     L.add(NS + ".0201.a", "Je prie pour l'Oumma tout entière.", "I pray for the whole Ummah.")
     L.add(NS + ".0201.b", "Je distribue des aumônes aux pèlerins pauvres.", "I give alms to the poor pilgrims.")
@@ -1775,7 +1390,6 @@ def write():
 
 if __name__ == "__main__":
     shared()
-    exams()
     sulh()
     khutba()
     hajj_caravan()

@@ -35,6 +35,7 @@ oumma_l04_c_mil_building_trigger = {
 # Comté : un juriste dans la chaîne détenteur, suzerain direct, souverain suprême.
 oumma_l04_c_jurist_trigger = {
 	OR = {
+		oumma_caliphal_county_has_qadi_trigger = yes
 		holder = { oumma_l04_employs_jurist_trigger = yes }
 		holder.liege ?= { oumma_l04_employs_jurist_trigger = yes }
 		holder.top_liege = { oumma_l04_employs_jurist_trigger = yes }

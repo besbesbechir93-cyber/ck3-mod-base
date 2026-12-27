@@ -1,0 +1,150 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_guard_story.py : ne pas modifier à la main.
+
+oumma_guard_barracks_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_guard
+			var:phase < 5
+			NOT = { has_variable = revolt }
+			NOT = { has_variable = just_deposed }
+			var:chief ?= { is_alive = yes }
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_guard }
+			save_scope_as = story
+		}
+		trigger_event = oumma_guard.1010
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 50
+	}
+}
+
+oumma_guard_plot_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	cooldown = { years = 3 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_guard
+			var:phase < 5
+			NOT = { has_variable = revolt }
+			NOT = { has_variable = just_deposed }
+			NOT = { has_variable = plot_open }
+			var:chief ?= { is_alive = yes }
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_guard }
+			save_scope_as = story
+		}
+		trigger_event = oumma_guard.1100
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 35
+		ai_value_modifier = { ai_boldness = 0.4 }
+		modifier = {
+			add = 30
+			any_owned_story = {
+				story_type = oumma_story_guard
+				var:wrath >= 60
+			}
+		}
+	}
+}
+
+oumma_guard_strike_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_siege_warfare.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_guard
+			var:phase < 5
+			NOT = { has_variable = revolt }
+			NOT = { has_variable = just_deposed }
+			has_variable = plot_open
+			var:chief ?= { is_alive = yes is_imprisoned = no is_ruler = no }
+		}
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_guard_strike_ready_tt
+			any_owned_story = {
+				story_type = oumma_story_guard
+				var:plot >= 40
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_guard }
+			save_scope_as = story
+		}
+		trigger_event = oumma_guard.1200
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 60
+		modifier = {
+			factor = 0.2
+			any_owned_story = {
+				story_type = oumma_story_guard
+				var:plot < 65
+			}
+		}
+	}
+}
+
+oumma_guard_letter_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_prison.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	cooldown = { years = 3 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_guard
+			var:phase = 5
+			NOT = { has_variable = revolt }
+			NOT = { has_variable = just_deposed }
+			var:chief ?= { is_alive = yes }
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_guard }
+			save_scope_as = story
+		}
+		trigger_event = oumma_guard.1400
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 60
+	}
+}

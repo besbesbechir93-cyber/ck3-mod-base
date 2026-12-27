@@ -1,0 +1,102 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_veil_story.py : ne pas modifier à la main.
+
+oumma_veil_session_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_erudition.dds" }
+	decision_group_type = oumma
+	sort_order = 91
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_veil
+			has_variable = path_listen
+			var:beats >= 1
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_veil }
+			save_scope_as = story
+		}
+		trigger_event = { on_action = oumma_veil_session_events }
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 30
+	}
+}
+oumma_veil_informer_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma
+	sort_order = 90
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_veil
+			NOT = { has_variable = path_listen }
+			var:beats >= 1
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { gold = minor_gold_value }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_veil }
+			save_scope_as = story
+		}
+		trigger_event = { on_action = oumma_veil_informer_events }
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 45
+	}
+}
+oumma_veil_proclaim_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
+	decision_group_type = oumma
+	sort_order = 92
+	ai_check_interval = 24
+	cooldown = { years = 5 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_veil
+			has_variable = path_listen
+			has_variable = sworn
+		}
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_veil_web_55_tt
+			any_owned_story = {
+				story_type = oumma_story_veil
+				var:web >= 55
+			}
+		}
+		custom_tooltip = {
+			text = oumma_veil_not_sunni_tt
+			oumma_is_caliph_trigger = no
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { prestige = 200 }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_veil }
+			save_scope_as = story
+		}
+		trigger_event = oumma_veil.0210
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 10
+		ai_value_modifier = { ai_zeal = 0.3 }
+	}
+}

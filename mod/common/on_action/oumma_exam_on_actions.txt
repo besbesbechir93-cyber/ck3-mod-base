@@ -1,0 +1,115 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_exams.py : ne pas modifier à la main.
+
+# D'après imperial_examination_on_actions.txt : un évènement au plus par semaine et par présent.
+oumma_exam_opening = {
+	effect = {
+		scope:activity = {
+			every_attending_character = {
+				limit = {
+					location = scope:activity.activity_location
+					OR = {
+						is_ai = no
+						is_in_guest_subset = { name = entrants }
+						is_in_guest_subset = { name = imperial_examiners }
+						this = scope:host
+					}
+				}
+				if = {
+					limit = { this = scope:host }
+					trigger_event = oumma_exam.0002
+				}
+				else_if = {
+					limit = { is_in_guest_subset = { name = entrants } }
+					trigger_event = oumma_exam.0001
+				}
+				else_if = {
+					limit = { is_in_guest_subset = { name = imperial_examiners } }
+					trigger_event = oumma_exam.0003
+				}
+				else = { trigger_event = oumma_exam.0004 }
+			}
+		}
+	}
+}
+
+# Le grand examen des califes et des empereurs IA (E-137)
+yearly_playable_pulse = { on_actions = { oumma_exam_grand_host_yearly } }
+
+oumma_exam_grand_host_yearly = {
+	trigger = {
+		is_ai = yes
+		highest_held_title_tier > tier_barony
+		oumma_exam_ai_grand_host_trigger = yes
+		oumma_is_muslim_trigger = yes
+		NOT = { has_variable = oumma_exam_grand_wait }
+		is_available_quick = {
+			adult = yes
+			alive = yes
+			travel = no
+			imprisoned = no
+			incapable = no
+		}
+		is_in_activity = no
+	}
+	effect = { oumma_exam_ai_host_grand_effect = yes }
+}
+
+oumma_exam_assembly_pulse = {
+	trigger = { involved_activity ?= scope:activity }
+	random_events = {
+		100 = oumma_exam.0010
+		100 = oumma_exam.0011
+		100 = oumma_exam.0020
+		100 = oumma_exam.0021
+		100 = oumma_exam.0022
+		100 = oumma_exam.0030
+		100 = oumma_exam.0031
+		100 = oumma_exam.0040
+		100 = oumma_exam.0041
+	}
+}
+
+oumma_exam_preparation_pulse = {
+	trigger = { involved_activity ?= scope:activity }
+	random_events = {
+		100 = oumma_exam.0050
+		100 = oumma_exam.0051
+		100 = oumma_exam.0060
+		100 = oumma_exam.0061
+		100 = oumma_exam.0062
+		100 = oumma_exam.0063
+		100 = oumma_exam.0064
+		100 = oumma_exam.0065
+		100 = oumma_exam.0066
+		100 = oumma_exam.0067
+		100 = oumma_exam.0070
+		100 = oumma_exam.0071
+		100 = oumma_exam.0080
+		100 = oumma_exam.0081
+	}
+}
+
+oumma_exam_trial_candidate_pulse = {
+	trigger = { involved_activity ?= scope:activity }
+	random_events = {
+		100 = oumma_exam.0100
+		100 = oumma_exam.0101
+		100 = oumma_exam.0102
+		100 = oumma_exam.0110
+		100 = oumma_exam.0111
+		100 = oumma_exam.0112
+	}
+}
+
+oumma_exam_trial_other_pulse = {
+	trigger = { involved_activity ?= scope:activity }
+	random_events = {
+		100 = oumma_exam.0120
+		100 = oumma_exam.0121
+		100 = oumma_exam.0122
+		100 = oumma_exam.0123
+		100 = oumma_exam.0130
+		100 = oumma_exam.0131
+	}
+}
+

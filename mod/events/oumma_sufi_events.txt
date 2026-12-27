@@ -1,0 +1,4431 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_sufi_story.py : ne pas modifier à la main.
+namespace = oumma_sufi
+
+oumma_sufi.0001 = {
+	type = character_event
+	title = oumma_sufi.0001.t
+	desc = oumma_sufi.0001.desc
+	theme = faith
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		oumma_sufi_host_trigger = yes
+	}
+	option = {
+		name = oumma_sufi.0001.a
+		oumma_sufi_start_effect = { PATH = sober }
+		add_learning_lifestyle_xp = 500
+		ai_chance = {
+			base = 40
+			modifier = { add = 20 has_trait = temperate }
+		}
+	}
+	option = {
+		name = oumma_sufi.0001.b
+		oumma_sufi_start_effect = { PATH = drunk }
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_loss
+			shy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			modifier = { add = 20 has_trait = lunatic_1 }
+		}
+	}
+	option = {
+		name = oumma_sufi.0001.c
+		oumma_sufi_start_effect = { PATH = ribat }
+		add_martial_lifestyle_xp = 500
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_sufi.0001.d
+		oumma_sufi_start_effect = { PATH = blame }
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_loss
+			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+	option = {
+		name = oumma_sufi.0001.e
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_sufi.0002 = {
+	type = character_event
+	title = oumma_sufi.0002.t
+	desc = oumma_sufi.0002.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		oumma_sufi_host_trigger = yes
+	}
+	immediate = {
+		add_character_flag = { flag = oumma_sufi_knocked years = 15 }
+	}
+	option = {
+		name = oumma_sufi.0002.a
+		oumma_sufi_start_effect = { PATH = sober }
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0002.b
+		oumma_sufi_start_effect = { PATH = drunk }
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_sufi.0002.c
+		oumma_sufi_start_effect = { PATH = ribat }
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_sufi.0002.d
+		oumma_sufi_start_effect = { PATH = blame }
+		ai_chance = {
+			base = 20
+		}
+	}
+	option = {
+		name = oumma_sufi.0002.e
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0002.f
+		add_dread = minor_dread_gain
+		add_piety = medium_piety_loss
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_sufi.0010 = {
+	type = character_event
+	title = oumma_sufi.0010.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:story = {
+						has_variable = path_ribat
+					}
+				}
+				desc = oumma_sufi.0010.desc_1
+			}
+			triggered_desc = {
+				trigger = {
+					scope:story = {
+						has_variable = path_drunk
+					}
+				}
+				desc = oumma_sufi.0010.desc_2
+			}
+			triggered_desc = {
+				trigger = {
+					scope:story = {
+						has_variable = path_blame
+					}
+				}
+				desc = oumma_sufi.0010.desc_3
+			}
+			desc = oumma_sufi.0010.desc
+		}
+	}
+	theme = learning
+	override_background = { reference = relaxing_room }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:master
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		hidden_effect = {
+			scope:story = {
+				oumma_sufi_companion_effect = { ROLE = master AGE = 51 EDUCATION = education_learning_4 FEMALE = 0 FAITH = scope:host.faith RITE = scope:host.rite }
+			}
+		}
+		scope:story.var:master ?= { save_scope_as = master }
+		hidden_effect = {
+			scope:master ?= {
+				add_trait = lifestyle_mystic
+				add_trait = oumma_sufi
+			}
+		}
+	}
+	option = {
+		name = oumma_sufi.0010.a
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_sufi_circle_modifier years = 15 }
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_sufi.0010.b
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_sufi.0010.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0010.b_win
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_trust_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 5 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					add_learning_lifestyle_xp = 750
+				}
+			}
+			50 = {
+				desc = oumma_sufi.0010.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0010.b_lose
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 5 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0010.c
+		custom_tooltip = oumma_sufi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_sufi.0090 = {
+	type = character_event
+	title = oumma_sufi.0090.t
+	desc = oumma_sufi.0090.desc
+	theme = family
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	trigger = {
+		any_owned_story = {
+			story_type = oumma_story_sufi
+		}
+	}
+	immediate = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_sufi }
+			save_scope_as = story
+		}
+	}
+	option = {
+		name = oumma_sufi.0090.a
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_sufi_circle_modifier years = 15 }
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_sufi.0090.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0090.c
+		add_piety = medium_piety_loss
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_sufi.0100 = {
+	type = character_event
+	title = oumma_sufi.0100.t
+	desc = oumma_sufi.0100.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	right_portrait = {
+		character = scope:master
+		animation = prayer
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_100 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_100 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0100.a
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_loss
+		stress_and_fulfillment_impact = {
+			cynical = medium_stress_impact_gain
+			zealous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0100.b
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0100.c
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			paranoid = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_sufi.0101 = {
+	type = character_event
+	title = oumma_sufi.0101.t
+	desc = oumma_sufi.0101.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:master
+		animation = storyteller
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_101 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_101 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0101.a
+		custom_tooltip = oumma_sufi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_sufi_beggar_modifier years = 10 }
+		add_prestige = major_prestige_loss
+		add_piety = major_piety_gain
+		if = {
+			limit = { NOT = { has_trait = oumma_sufi } }
+			add_trait = oumma_sufi
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			humble = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			modifier = { add = 40 has_trait = humble }
+		}
+	}
+	option = {
+		name = oumma_sufi.0101.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0101.c
+		duel = {
+			skill = diplomacy
+			value = average_skill_rating
+			50 = {
+				desc = oumma_sufi.0101.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0101.c_win
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_sufi.0101.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0101.c_lose
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_sufi.0102 = {
+	type = character_event
+	title = oumma_sufi.0102.t
+	desc = oumma_sufi.0102.desc
+	theme = debate
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:jurist
+		animation = writing
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = jurist } }
+
+		scope:story = { NOT = { has_variable = seen_102 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_102 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				oumma_sufi_companion_effect = { ROLE = jurist AGE = 44 EDUCATION = education_learning_3 FEMALE = 0 FAITH = scope:host.faith RITE = scope:host.rite }
+			}
+		}
+		scope:story.var:jurist ?= { save_scope_as = jurist }
+	}
+	option = {
+		name = oumma_sufi.0102.a
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		scope:jurist ?= { add_opinion = { target = root modifier = respect_opinion opinion = 30 } }
+		hidden_effect = { scope:story = { set_variable = { name = jurist_inside value = yes } } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0102.b
+		duel = {
+			skill = learning
+			target = scope:jurist
+			50 = {
+				desc = oumma_sufi.0102.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0102.b_win
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 20 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					scope:jurist ?= { add_opinion = { target = root modifier = impressed_opinion opinion = 30 } }
+				}
+			}
+			50 = {
+				desc = oumma_sufi.0102.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0102.b_lose
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = -15 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_fervor_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 5 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0102.c
+		custom_tooltip = oumma_sufi_trust_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		scope:jurist ?= { add_opinion = { target = root modifier = angry_opinion opinion = -40 } }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_sufi.0103 = {
+	type = character_event
+	title = oumma_sufi.0103.t
+	desc = oumma_sufi.0103.desc
+	theme = learning
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	right_portrait = {
+		character = scope:disciple
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = disciple } }
+
+		scope:story = { NOT = { has_variable = seen_103 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_103 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				oumma_sufi_companion_effect = { ROLE = disciple AGE = 19 EDUCATION = education_learning_3 FEMALE = 0 FAITH = scope:host.faith RITE = scope:host.rite }
+			}
+		}
+		scope:story.var:disciple ?= { save_scope_as = disciple }
+	}
+	option = {
+		name = oumma_sufi.0103.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		scope:disciple ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 50 } }
+		hidden_effect = { scope:story = { set_variable = { name = disciple_learned value = yes } } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0103.b
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = disciple_humble value = yes } } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0103.c
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 750
+		scope:disciple ?= { add_opinion = { target = root modifier = respect_opinion opinion = 20 } }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_sufi.0104 = {
+	type = character_event
+	title = oumma_sufi.0104.t
+	desc = oumma_sufi.0104.desc
+	theme = crown
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:master
+		animation = storyteller
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_104 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_104 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0104.a
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		add_piety = major_piety_gain
+		hidden_effect = { scope:story = { set_variable = { name = heard_camel value = yes } } }
+		stress_and_fulfillment_impact = {
+			content = minor_stress_impact_loss
+			ambitious = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0104.b
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0104.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+			generous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_sufi.0110 = {
+	type = character_event
+	title = oumma_sufi.0110.t
+	desc = oumma_sufi.0110.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:master
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_sober
+		}
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_110 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_110 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0110.a
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0110.b
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0110.c
+		add_gold = minor_gold_value
+		custom_tooltip = oumma_sufi_trust_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 1 }
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_sufi.0111 = {
+	type = character_event
+	title = oumma_sufi.0111.t
+	desc = oumma_sufi.0111.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:master
+		animation = ecstasy
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_drunk
+		}
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_111 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_111 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0111.a
+		duel = {
+			skill = learning
+			value = high_skill_rating
+			50 = {
+				desc = oumma_sufi.0111.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0111.a_win
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 20 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_trust_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 5 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_sufi.0111.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0111.a_lose
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 15 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_trust_m25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = -25 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0111.b
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_sufi.0111.c
+		custom_tooltip = oumma_sufi_fervor_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 30 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m35
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -35 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_trait = oumma_sufi } }
+			add_trait = oumma_sufi
+		}
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 8
+			modifier = { add = 25 has_trait = lunatic_1 }
+		}
+	}
+	option = {
+		name = oumma_sufi.0111.d
+		custom_tooltip = oumma_sufi_fervor_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_sufi.0112 = {
+	type = character_event
+	title = oumma_sufi.0112.t
+	desc = oumma_sufi.0112.desc
+	theme = war
+	override_background = { reference = wilderness }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:master
+		animation = marshal
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_ribat
+		}
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_112 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_112 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0112.a
+		duel = {
+			skill = martial
+			value = average_skill_rating
+			50 = {
+				desc = oumma_sufi.0112.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0112.a_win
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 25 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_sufi_ribat_modifier years = 15 }
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_sufi.0112.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0112.a_lose
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					increase_wounds_no_death_effect = { REASON = fight }
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0112.b
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 1 }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0112.c
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_loss
+			brave = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_sufi.0113 = {
+	type = character_event
+	title = oumma_sufi.0113.t
+	desc = oumma_sufi.0113.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:master
+		animation = eating
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = path_blame
+		}
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_113 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_113 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0113.a
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_sufi_beggar_modifier years = 5 }
+		add_prestige = medium_prestige_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0113.b
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		scope:master ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -20 } }
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0113.c
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_sufi.0120 = {
+	type = character_event
+	title = oumma_sufi.0120.t
+	desc = oumma_sufi.0120.desc
+	theme = faith
+	override_background = { reference = relaxing_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:master
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0120.a
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			impatient = medium_stress_impact_loss
+			wrathful = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0120.b
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+			arbitrary = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0120.c
+		add_prestige = minor_prestige_gain
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_sufi.0121 = {
+	type = character_event
+	title = oumma_sufi.0121.t
+	desc = oumma_sufi.0121.desc
+	theme = learning
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = writing
+	}
+	right_portrait = {
+		character = scope:master
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0121.a
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 750
+		stress_and_fulfillment_impact = {
+			gluttonous = minor_stress_impact_loss
+			craven = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_sufi.0121.b
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 1250
+		stress_and_fulfillment_impact = {
+			lazy = medium_stress_impact_gain
+			patient = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0121.c
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_gold = minor_gold_value
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_sufi.0122 = {
+	type = character_event
+	title = oumma_sufi.0122.t
+	desc = oumma_sufi.0122.desc
+	theme = stewardship
+	override_background = { reference = alley_day }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:master
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0122.a
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 1 }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0122.b
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+	option = {
+		name = oumma_sufi.0122.c
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_stewardship_lifestyle_xp = 750
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_sufi.0130 = {
+	type = character_event
+	title = oumma_sufi.0130.t
+	desc = oumma_sufi.0130.desc
+	theme = debate
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = debating
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_sufi.0130.a
+		duel = {
+			skill = learning
+			value = average_skill_rating
+			50 = {
+				desc = oumma_sufi.0130.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0130.a_win
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 25 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_tale_ulema_p5_tt
+					hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+				}
+			}
+			50 = {
+				desc = oumma_sufi.0130.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0130.a_lose
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 5 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0130.b
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_sufi.0130.c
+		random_list = {
+			50 = {
+				desc = oumma_sufi.0130.c_1
+				send_interface_toast = {
+					title = oumma_sufi.0130.c_1
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 15 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_fervor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_sufi.0130.c_2
+				send_interface_toast = {
+					title = oumma_sufi.0130.c_2
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = -10 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_fervor_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 5 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_sufi.0200 = {
+	type = character_event
+	title = oumma_sufi.0200.t
+	desc = oumma_sufi.0200.desc
+	theme = stewardship
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:master
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0200.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { add_county_modifier = { modifier = oumma_sufi_lodge_modifier } }
+		hidden_effect = {
+			scope:story = {
+				set_variable = { name = phase value = 2 }
+				set_variable = { name = beats value = 0 }
+			}
+		}
+		add_piety = major_piety_gain
+		ai_chance = {
+			base = 60
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_sufi.0200.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_sufi.0200.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0200.b_win
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_trust_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 5 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					capital_county ?= { add_county_modifier = { modifier = oumma_sufi_lodge_modifier } }
+				}
+			}
+			50 = {
+				desc = oumma_sufi.0200.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0200.b_lose
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 5 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_trust_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = -5 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					remove_short_term_gold = minor_gold_value
+					capital_county ?= { add_county_modifier = { modifier = oumma_sufi_lodge_modifier years = 25 } }
+				}
+			}
+		}
+		hidden_effect = {
+			scope:story = {
+				set_variable = { name = phase value = 2 }
+				set_variable = { name = beats value = 0 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0200.c
+		trigger = {
+			custom_tooltip = {
+				text = oumma_sufi_past_choice_tt
+				scope:story = {
+					has_variable = path_ribat
+				}
+			}
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { add_county_modifier = { modifier = oumma_sufi_lodge_modifier } }
+		add_character_modifier = { modifier = oumma_sufi_ribat_modifier years = 30 }
+		hidden_effect = {
+			scope:story = {
+				set_variable = { name = phase value = 2 }
+				set_variable = { name = beats value = 0 }
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_sufi.0200.d
+		custom_tooltip = oumma_sufi_fervor_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		hidden_effect = {
+			scope:story = {
+				set_variable = { name = phase value = 2 }
+				set_variable = { name = beats value = 0 }
+			}
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_sufi.0201 = {
+	type = character_event
+	title = oumma_sufi.0201.t
+	desc = oumma_sufi.0201.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	right_portrait = {
+		character = scope:master
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		current_date >= 1020.1.1
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_201 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_201 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0201.a
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+			lazy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0201.b
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0201.c
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_sufi.0202 = {
+	type = character_event
+	title = oumma_sufi.0202.t
+	desc = oumma_sufi.0202.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_202 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_202 value = yes } }
+	}
+	option = {
+		name = oumma_sufi.0202.a
+		custom_tooltip = oumma_sufi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_trait = oumma_sufi } }
+			add_trait = oumma_sufi
+		}
+		stress_and_fulfillment_impact = {
+			cynical = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_sufi.0202.b
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0202.c
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 1 }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_sufi.0203 = {
+	type = character_event
+	title = oumma_sufi.0203.t
+	desc = oumma_sufi.0203.desc
+	theme = party
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = drink_goblet
+	}
+	right_portrait = {
+		character = scope:master
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_203 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_203 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0203.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 1 }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0203.b
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			temperate = minor_stress_impact_loss
+			gluttonous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0203.c
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_sufi.0204 = {
+	type = character_event
+	title = oumma_sufi.0204.t
+	desc = oumma_sufi.0204.desc
+	theme = intrigue
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:disciple
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:disciple ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_204 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_204 value = yes } }
+		scope:story.var:disciple ?= { save_scope_as = disciple }
+	}
+	option = {
+		name = oumma_sufi.0204.a
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_sufi.0204.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0204.a_win
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 20 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_fervor_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 5 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_sufi.0204.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0204.a_lose
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 5 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_fervor_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_stress = minor_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0204.b
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0204.c
+		add_gold = minor_gold_value
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_sufi.0205 = {
+	type = character_event
+	title = oumma_sufi.0205.t
+	desc = oumma_sufi.0205.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:master
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_205 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_205 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0205.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_sufi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0205.b
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0205.c
+		custom_tooltip = oumma_sufi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_sufi.0206 = {
+	type = character_event
+	title = oumma_sufi.0206.t
+	desc = oumma_sufi.0206.desc
+	theme = learning
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:jurist
+		animation = fear
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:jurist ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_206 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_206 value = yes } }
+		scope:story.var:jurist ?= { save_scope_as = jurist }
+	}
+	option = {
+		name = oumma_sufi.0206.a
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		scope:jurist ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		hidden_effect = { scope:story = { set_variable = { name = jurist_joined value = yes } } }
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_sufi.0206.b
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		scope:jurist ?= { add_opinion = { target = root modifier = respect_opinion opinion = 30 } }
+		hidden_effect = { scope:story = { set_variable = { name = jurist_joined value = yes } } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0206.c
+		custom_tooltip = oumma_sufi_trust_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		scope:jurist ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -30 } }
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_sufi.0207 = {
+	type = character_event
+	title = oumma_sufi.0207.t
+	desc = oumma_sufi.0207.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	right_portrait = {
+		character = scope:disciple
+		animation = fear
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:disciple ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_207 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_207 value = yes } }
+		scope:story.var:disciple ?= { save_scope_as = disciple }
+	}
+	option = {
+		name = oumma_sufi.0207.a
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		scope:disciple ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0207.b
+		custom_tooltip = oumma_sufi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = disciple_miracle value = yes } } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0207.c
+		random_list = {
+			35 = {
+				desc = oumma_sufi.0207.c_1
+				send_interface_toast = {
+					title = oumma_sufi.0207.c_1
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 15 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_trust_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 10 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = disciple_miracle value = yes } } }
+				}
+			}
+			65 = {
+				desc = oumma_sufi.0207.c_2
+				send_interface_toast = {
+					title = oumma_sufi.0207.c_2
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 5 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					add_piety = medium_piety_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_sufi.0208 = {
+	type = character_event
+	title = oumma_sufi.0208.t
+	desc = oumma_sufi.0208.desc
+	theme = realm
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_208 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_208 value = yes } }
+	}
+	option = {
+		name = oumma_sufi.0208.a
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_sufi_brotherhood_modifier years = 20 }
+		stress_and_fulfillment_impact = {
+			gregarious = minor_stress_impact_loss
+			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0208.b
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_county_control = 15 }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0208.c
+		trigger = {
+			is_at_war = yes
+		}
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_sufi_ribat_modifier years = 10 }
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_sufi.0209 = {
+	type = character_event
+	title = oumma_sufi.0209.t
+	desc = oumma_sufi.0209.desc
+	theme = disaster
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+	right_portrait = {
+		character = scope:master
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_209 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_209 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0209.a
+		random_list = {
+			45 = {
+				desc = oumma_sufi.0209.a_1
+				modifier = { add = 15 has_trait = zealous }
+				send_interface_toast = {
+					title = oumma_sufi.0209.a_1
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 25 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_trust_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 15 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					capital_county ?= { change_prosperity_level = 2 }
+					add_piety = major_piety_gain
+				}
+			}
+			55 = {
+				desc = oumma_sufi.0209.a_2
+				send_interface_toast = {
+					title = oumma_sufi.0209.a_2
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					capital_county ?= { change_prosperity_level = -1 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0209.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 1 }
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_sufi.0209.c
+		custom_tooltip = oumma_sufi_trust_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 750
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_sufi.0210 = {
+	type = character_event
+	title = oumma_sufi.0210.t
+	desc = oumma_sufi.0210.desc
+	theme = murder_scheme
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	right_portrait = {
+		character = scope:master
+		animation = shock
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		current_date >= 1092.11.1
+		scope:story.var:master ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_210 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_210 value = yes } }
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0210.a
+		duel = {
+			skill = prowess
+			value = decent_skill_rating
+			60 = {
+				desc = oumma_sufi.0210.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -59 }
+				send_interface_toast = {
+					title = oumma_sufi.0210.a_win
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 5 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+					add_dread = medium_dread_gain
+				}
+			}
+			40 = {
+				desc = oumma_sufi.0210.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -39 }
+				send_interface_toast = {
+					title = oumma_sufi.0210.a_lose
+					left_icon = root
+					increase_wounds_no_death_effect = { REASON = fight }
+					custom_tooltip = oumma_sufi_fervor_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -5 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_sufi.0210.b
+		random_list = {
+			50 = {
+				desc = oumma_sufi.0210.b_1
+				send_interface_toast = {
+					title = oumma_sufi.0210.b_1
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 10 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_trust_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 5 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					add_piety = medium_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_sufi.0210.b_2
+				send_interface_toast = {
+					title = oumma_sufi.0210.b_2
+					left_icon = root
+					scope:master ?= { increase_wounds_no_death_effect = { REASON = fight } }
+					custom_tooltip = oumma_sufi_fervor_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 20 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_stress = major_stress_gain
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+			paranoid = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_sufi.0210.c
+		custom_tooltip = oumma_sufi_fervor_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			paranoid = minor_stress_impact_loss
+			trusting = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_sufi.0250 = {
+	type = character_event
+	title = oumma_sufi.0250.t
+	desc = oumma_sufi.0250.desc
+	theme = prison
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:master
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0250.a
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		trigger_event = { id = oumma_sufi.0251 days = 12 }
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0250.b
+		custom_tooltip = oumma_sufi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_m15_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -15 } }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		add_dread = medium_dread_gain
+		hidden_effect = { scope:story = { set_variable = { name = trust value = 25 } } }
+		ai_chance = {
+			base = 25
+			modifier = { add = 25 has_trait = oumma_sufi }
+		}
+	}
+	option = {
+		name = oumma_sufi.0250.c
+		custom_tooltip = oumma_sufi_fervor_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -25 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		scope:master ?= { move_to_pool = yes }
+		trigger_event = { id = oumma_sufi.0254 days = { 200 400 } }
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_sufi.0251 = {
+	type = character_event
+	title = oumma_sufi.0251.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { scope:story.var:disciple ?= { is_alive = yes } }
+				}
+				desc = oumma_sufi.0251.desc_1
+			}
+			desc = oumma_sufi.0251.desc
+		}
+	}
+	theme = prison
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:disciple
+		animation = prayer
+	}
+	lower_right_portrait = {
+		character = scope:master
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:master ?= { save_scope_as = master }
+		scope:story.var:disciple ?= { save_scope_as = disciple }
+	}
+	option = {
+		name = oumma_sufi.0251.a
+		duel = {
+			skill = learning
+			value = average_skill_rating
+			55 = {
+				desc = oumma_sufi.0251.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -54 }
+				send_interface_toast = {
+					title = oumma_sufi.0251.a_win
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_p45
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 45 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_fervor_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 20 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_piety = major_piety_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_gain
+					}
+				}
+			}
+			45 = {
+				desc = oumma_sufi.0251.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -44 }
+				send_interface_toast = {
+					title = oumma_sufi.0251.a_lose
+					left_icon = root
+					custom_tooltip = oumma_sufi_trust_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 20 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_fervor_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -5 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_sufi.0251.b
+		custom_tooltip = oumma_sufi_fervor_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 25 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_m10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -10 } }
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0251.c
+		custom_tooltip = oumma_sufi_trust_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 25 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		trigger_event = { id = oumma_sufi.0252 days = 30 }
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_sufi.0252 = {
+	type = character_event
+	title = oumma_sufi.0252.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					current_date < 922.4.1
+				}
+				desc = oumma_sufi.0252.desc_1
+			}
+			desc = oumma_sufi.0252.desc
+		}
+	}
+	theme = death
+	override_background = { reference = gallows }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:master
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0252.a
+		custom_tooltip = oumma_sufi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		scope:master ?= { increase_wounds_no_death_effect = { REASON = fight } }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+			stubborn = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_compassion = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_sufi.0252.b
+		scope:master ?= { death = { death_reason = death_execution } }
+		hidden_effect = { scope:story = { set_variable = { name = martyr value = yes } } }
+		add_character_modifier = { modifier = oumma_sufi_ashes_modifier years = 15 }
+		add_dread = major_dread_gain
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		trigger_event = { id = oumma_sufi.0253 days = 40 }
+		stress_and_fulfillment_impact = {
+			compassionate = massive_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_sufi.0252.c
+		scope:master ?= { death = { death_reason = death_execution } }
+		hidden_effect = { scope:story = { set_variable = { name = martyr value = yes } } }
+		add_character_modifier = { modifier = oumma_sufi_ashes_modifier years = 15 }
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_gain
+		trigger_event = { id = oumma_sufi.0253 days = 40 }
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_sufi.0253 = {
+	type = character_event
+	title = oumma_sufi.0253.t
+	desc = oumma_sufi.0253.desc
+	theme = faith
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = martyr
+		}
+	}
+	option = {
+		name = oumma_sufi.0253.a
+		custom_tooltip = oumma_sufi_fervor_p35
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 35 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_county_control = -15 }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0253.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 1000
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0253.c
+		custom_tooltip = oumma_sufi_fervor_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_county_control = 10 }
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_sufi.0254 = {
+	type = character_event
+	title = oumma_sufi.0254.t
+	desc = oumma_sufi.0254.desc
+	theme = faith
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:master ?= { is_alive = yes }
+	}
+	immediate = {
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0254.a
+		scope:master ?= {
+			if = {
+				limit = { is_alive = yes }
+				root = { add_courtier = scope:master }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 25 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0254.b
+		custom_tooltip = oumma_sufi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_loss
+			arrogant = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_sufi.0254.c
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_sufi.0300 = {
+	type = character_event
+	title = oumma_sufi.0300.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:story = { has_variable = martyr }
+				}
+				desc = oumma_sufi.0300.desc_1
+			}
+			triggered_desc = {
+				trigger = {
+					NOT = { scope:story.var:master ?= { is_alive = yes } }
+				}
+				desc = oumma_sufi.0300.desc_2
+			}
+			desc = oumma_sufi.0300.desc
+		}
+	}
+	theme = death
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:master
+		animation = sick
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0300.a
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_loss
+			arrogant = medium_stress_impact_gain
+		}
+		hidden_effect = { scope:master ?= { if = { limit = { is_alive = yes } death = { death_reason = death_old_age } } } }
+		hidden_effect = {
+			scope:story = {
+				set_variable = { name = phase value = 3 }
+				set_variable = { name = beats value = 0 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0300.b
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = {
+			diligent = medium_stress_impact_loss
+		}
+		hidden_effect = { scope:master ?= { if = { limit = { is_alive = yes } death = { death_reason = death_old_age } } } }
+		hidden_effect = {
+			scope:story = {
+				set_variable = { name = phase value = 3 }
+				set_variable = { name = beats value = 0 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_sufi.0301 = {
+	type = character_event
+	title = oumma_sufi.0301.t
+	desc = oumma_sufi.0301.desc
+	theme = faith
+	override_background = { reference = relaxing_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:disciple
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:disciple ?= { save_scope_as = disciple }
+	}
+	option = {
+		name = oumma_sufi.0301.a
+		trigger = {
+			custom_tooltip = {
+				text = oumma_sufi_past_choice_tt
+				scope:story.var:disciple ?= { is_alive = yes }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 25 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		scope:disciple ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 50 } }
+		hidden_effect = { scope:story = { set_variable = { name = cloak_disciple value = yes } } }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_sufi.0301.b
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = cloak_son value = yes } } }
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_sufi.0301.c
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_trait = oumma_sufi } }
+			add_trait = oumma_sufi
+		}
+		add_prestige = major_prestige_gain
+		hidden_effect = { scope:story = { set_variable = { name = cloak_mine value = yes } } }
+		custom_tooltip = oumma_sufi_cloak_tt
+		hidden_effect = {
+			create_artifact = {
+				name = oumma_sufi_cloak
+				description = oumma_sufi_cloak_desc
+				type = miscellaneous
+				visuals = fabric_roll
+				modifier = oumma_sufi_cloak_modifier
+				wealth = 60
+				quality = 60
+				decaying = no
+				generate_history = no
+				save_scope_as = newly_created_artifact
+			}
+		}
+		stress_and_fulfillment_impact = {
+			humble = major_stress_impact_gain
+			arrogant = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_greed = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_sufi.0301.d
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = cloak_none value = yes } } }
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_sufi.0302 = {
+	type = character_event
+	title = oumma_sufi.0302.t
+	desc = oumma_sufi.0302.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:jurist
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = martyr } }
+		scope:story.var:jurist ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_302 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_302 value = yes } }
+		scope:story.var:jurist ?= { save_scope_as = jurist }
+	}
+	option = {
+		name = oumma_sufi.0302.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_sufi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { add_county_modifier = { modifier = oumma_sufi_shrine_modifier } }
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_sufi.0302.b
+		custom_tooltip = oumma_sufi_trust_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 25 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_sufi.0302.c
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_sufi.0303 = {
+	type = character_event
+	title = oumma_sufi.0303.t
+	desc = oumma_sufi.0303.desc
+	theme = travel
+	override_background = { reference = holy_site_generic }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_303 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_303 value = yes } }
+	}
+	option = {
+		name = oumma_sufi.0303.a
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0303.b
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0303.c
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_loss
+		stress_and_fulfillment_impact = {
+			cynical = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_sufi.0304 = {
+	type = character_event
+	title = oumma_sufi.0304.t
+	desc = oumma_sufi.0304.desc
+	theme = unfriendly
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_304 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_304 value = yes } }
+	}
+	option = {
+		name = oumma_sufi.0304.a
+		duel = {
+			skill = diplomacy
+			value = average_skill_rating
+			50 = {
+				desc = oumma_sufi.0304.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0304.a_win
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = 20 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_sufi_trust_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = trust add = 10 }
+							clamp_variable = { name = trust min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_sufi.0304.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_sufi.0304.a_lose
+					left_icon = root
+					custom_tooltip = oumma_sufi_fervor_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = fervor add = -15 }
+							clamp_variable = { name = fervor min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_sufi.0304.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_sufi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_p5_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 5 } }
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_sufi.0304.c
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_sufi.0304.d
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_sufi.0305 = {
+	type = character_event
+	title = oumma_sufi.0305.t
+	desc = oumma_sufi.0305.desc
+	theme = travel
+	override_background = { reference = wilderness }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_305 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_305 value = yes } }
+	}
+	option = {
+		name = oumma_sufi.0305.a
+		trigger = {
+			any_sub_realm_county = { NOT = { religion = religion:islam_religion } }
+		}
+		custom_tooltip = oumma_sufi_mission_tt
+		hidden_effect = {
+			oumma_sufi_mission_effect = yes
+		}
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_sufi.0305.b
+		custom_tooltip = oumma_sufi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0305.c
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_sufi.0306 = {
+	type = character_event
+	title = oumma_sufi.0306.t
+	desc = oumma_sufi.0306.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_greedy
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_306 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_306 value = yes } }
+	}
+	option = {
+		name = oumma_sufi.0306.a
+		add_gold = major_gold_value
+		custom_tooltip = oumma_sufi_fervor_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_tale_ulema_m10_tt
+		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = -10 } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			greedy = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			modifier = { add = 40 short_term_gold < 0 }
+		}
+	}
+	option = {
+		name = oumma_sufi.0306.b
+		custom_tooltip = oumma_sufi_fervor_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 20 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0306.c
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_fervor_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 5 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		capital_county ?= { change_prosperity_level = 2 }
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_sufi.0307 = {
+	type = character_event
+	title = oumma_sufi.0307.t
+	desc = oumma_sufi.0307.desc
+	theme = realm
+	override_background = { reference = alley_day }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:disciple
+		animation = personality_compassionate
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:disciple ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_307 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_307 value = yes } }
+		scope:story.var:disciple ?= { save_scope_as = disciple }
+	}
+	option = {
+		name = oumma_sufi.0307.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_sufi_fervor_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 15 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 10 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			vengeful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_sufi.0307.b
+		custom_tooltip = oumma_sufi_fervor_m25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -25 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_sufi.0307.c
+		custom_tooltip = oumma_sufi_fervor_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 25 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = -20 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_sufi.0308 = {
+	type = character_event
+	title = oumma_sufi.0308.t
+	desc = oumma_sufi.0308.desc
+	theme = crown
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			has_variable = heard_camel
+		}
+		is_ai = no
+		exists = player_heir
+
+		scope:story = { NOT = { has_variable = seen_308 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_308 value = yes } }
+	}
+	option = {
+		name = oumma_sufi.0308.a
+		if = {
+			limit = { NOT = { has_trait = oumma_sufi } }
+			add_trait = oumma_sufi
+		}
+		custom_tooltip = oumma_sufi_fervor_p40
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 40 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 15 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		house ?= { add_house_modifier = { modifier = oumma_sufi_order_modifier years = 60 } }
+		custom_tooltip = oumma_sufi_leave_tt
+		hidden_effect = {
+			depose = yes
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = massive_stress_impact_gain
+			content = massive_stress_impact_loss
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+	option = {
+		name = oumma_sufi.0308.b
+		custom_tooltip = oumma_sufi_fervor_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = 10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_sufi_trust_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = trust add = 5 }
+				clamp_variable = { name = trust min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_sufi.0308.c
+		custom_tooltip = oumma_sufi_fervor_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = fervor add = -10 }
+				clamp_variable = { name = fervor min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_sufi.0390 = {
+	type = character_event
+	title = oumma_sufi.0390.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:story = {
+						var:fervor >= 60
+						var:trust >= 45
+					}
+				}
+				desc = oumma_sufi.0390.desc_1
+			}
+			desc = oumma_sufi.0390.desc
+		}
+	}
+	theme = faith
+	override_background = { reference = relaxing_room }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		if = {
+			limit = {
+				scope:story = {
+					var:fervor >= 60
+					var:trust >= 45
+				}
+			}
+			house ?= { add_house_modifier = { modifier = oumma_sufi_order_modifier years = 150 } }
+			add_prestige = massive_prestige_gain
+		}
+		scope:story.var:master ?= { save_scope_as = master }
+	}
+	option = {
+		name = oumma_sufi.0390.a
+		add_stress = major_stress_loss
+		add_piety = major_piety_gain
+		house ?= { add_house_modifier = { modifier = oumma_sufi_small_order_modifier years = 80 } }
+		if = {
+			limit = { NOT = { has_trait = oumma_sufi } }
+			add_trait = oumma_sufi
+		}
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0390.b
+		add_piety = massive_piety_gain
+		house ?= { add_house_modifier = { modifier = oumma_sufi_small_order_modifier years = 80 } }
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_loss
+		}
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_sufi.0392 = {
+	type = character_event
+	title = oumma_sufi.0392.t
+	desc = oumma_sufi.0392.desc
+	theme = faith
+	override_background = { reference = relaxing_room }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	option = {
+		name = oumma_sufi.0392.a
+		add_stress = medium_stress_gain
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_sufi.0392.b
+		add_stress = minor_stress_loss
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+}

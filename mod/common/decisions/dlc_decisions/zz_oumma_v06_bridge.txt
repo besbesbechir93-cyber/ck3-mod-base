@@ -327,7 +327,7 @@ secure_iberian_foothold_decision = {
 			limit = { exists = struggle:iberian_struggle }
 			custom_tooltip = {
 				text = fp2_struggle_phase_hostility_or_opportunity_tt
-				OR = { struggle:iberian_struggle = {
+				OR = { struggle:iberian_struggle ?= {
 					has_struggle_phase_parameter = unlocks_secure_iberian_foothold_decision
 				} AND = { oumma_sp_any_unlocks_secure_iberian_foothold_decision = yes } }
 			}

@@ -12,7 +12,6 @@ oumma_dar_title_transferred = {
 
 oumma_dar_native_acquisition = {
 	trigger = {
-		oumma_l01_enabled_trigger = yes
 		oumma_is_muslim_trigger = yes
 		highest_held_title_tier >= tier_kingdom
 		is_independent_ruler = yes
@@ -28,7 +27,7 @@ oumma_dar_native_acquisition = {
 			NOT = { this = title:h_dar_al_islam }
 			OR = {
 				AND = { tier = tier_county oumma_dar_core_county_trigger = yes }
-				capital_county ?= {
+				title_capital_county ?= {
 					oumma_dar_core_county_trigger = yes
 					holder.top_liege = root
 				}
@@ -51,7 +50,7 @@ oumma_dar_native_acquisition = {
 						}
 					}
 				}
-				oumma_dar_note_path_effect = { PATH = dynastic TRACE = "OUMMA|v=0.9.0|event=grand_dar_dynastic" }
+				oumma_dar_note_path_effect = { PATH = dynastic TRACE = grand_dar_dynastic }
 			}
 		}
 		else_if = {
@@ -67,7 +66,18 @@ oumma_dar_native_acquisition = {
 					}
 				}
 			}
-			oumma_dar_note_path_effect = { PATH = military TRACE = "OUMMA|v=0.9.0|event=grand_dar_military" }
+			oumma_dar_note_path_effect = { PATH = military TRACE = grand_dar_military }
 		}
 	}
+}
+
+on_faith_conversion = { on_actions = { oumma_dar_hegemon_converted } }
+
+oumma_dar_hegemon_converted = {
+	trigger = {
+		oumma_l02_hegemon_trigger = yes
+		oumma_is_muslim_trigger = no
+		title:h_dar_al_islam = { NOT = { has_variable = oumma_dar_apostasy_years } }
+	}
+	effect = { oumma_dar_start_apostasy_effect = yes }
 }

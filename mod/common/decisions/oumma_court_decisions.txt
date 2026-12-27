@@ -1,0 +1,128 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13/gen_court_story.py : ne pas modifier à la main.
+
+oumma_court_open_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_erudition.dds" }
+	decision_group_type = oumma
+	sort_order = 89
+	ai_check_interval = 24
+	cooldown = { years = 10 }
+	is_shown = {
+		oumma_court_host_trigger = yes
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { gold = medium_gold_value }
+	effect = {
+		trigger_event = oumma_court.0001
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 12
+			NOT = { has_global_variable = oumma_court_recent }
+			oumma_story_room_trigger = yes
+			highest_held_title_tier >= tier_duchy
+			learning >= high_skill_rating
+		}
+		modifier = {
+			add = 8
+			NOT = { has_global_variable = oumma_court_recent }
+			oumma_story_room_trigger = yes
+			highest_held_title_tier >= tier_kingdom
+		}
+	}
+}
+oumma_court_evening_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_social.dds" }
+	decision_group_type = oumma
+	sort_order = 88
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_court
+			var:beats >= 1
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { gold = minor_gold_value }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_court }
+			save_scope_as = story
+		}
+		trigger_event = { on_action = oumma_court_evening_events }
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 40
+	}
+}
+oumma_court_buyers_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_erudition.dds" }
+	decision_group_type = oumma
+	sort_order = 87
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_court
+			var:beats >= 1
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { gold = medium_gold_value }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_court }
+			save_scope_as = story
+		}
+		trigger_event = { on_action = oumma_court_book_events }
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 30
+	}
+}
+oumma_court_waqf_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" }
+	decision_group_type = oumma
+	sort_order = 86
+	ai_check_interval = 24
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_court
+			var:beats >= 3
+		}
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_court_books_60_tt
+			any_owned_story = {
+				story_type = oumma_story_court
+				var:books >= 60
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { gold = major_gold_value }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_court }
+			save_scope_as = story
+		}
+		trigger_event = oumma_court.0301
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 30
+	}
+}

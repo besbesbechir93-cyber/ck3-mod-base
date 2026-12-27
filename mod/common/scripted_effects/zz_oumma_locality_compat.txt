@@ -1,0 +1,112 @@
+﻿# Généré par tools/gen/v10/gen_locality_holding.py, ne pas modifier à la main.
+# 00_holding_effects.txt
+clan_convert_capital_effect = {
+	capital_province ?= {
+		if = {
+			limit = {
+				NOR = { 
+					has_holding_type = temple_citadel_holding
+					OR = { has_holding_type = castle_holding has_holding_type = oumma_locality_holding }
+				}
+			}
+			custom_tooltip = realm_capital_will_change_to_castle
+			hidden_effect = {
+				if = {
+					limit = { holding_is_tribal = yes }
+					holding_pre_feudalize_effect = yes
+				}
+				set_holding_type = castle_holding
+			}
+		}
+	}
+}
+
+# 00_building_effects.txt
+destroy_or_downgrade_temple_effect = {
+	if = {
+		limit = { has_holding_type = oumma_locality_holding }
+		if = {
+			limit = { has_building = oumma_locality_05 }
+			holding_district = {
+				remove_building = oumma_locality_05
+				hidden_effect = { add_building = oumma_locality_04 }
+			}
+		}
+		else_if = {
+			limit = { has_building = oumma_locality_04 }
+			holding_district = {
+				remove_building = oumma_locality_04
+				hidden_effect = { add_building = oumma_locality_03 }
+			}
+		}
+		else_if = {
+			limit = { has_building = oumma_locality_03 }
+			holding_district = {
+				remove_building = oumma_locality_03
+				hidden_effect = { add_building = oumma_locality_02 }
+			}
+		}
+		else_if = {
+			limit = { has_building = oumma_locality_02 }
+			holding_district = {
+				remove_building = oumma_locality_02
+				hidden_effect = { add_building = oumma_locality_01 }
+			}
+		}
+	}
+	else = {
+		holding_district = {
+			if = {
+				limit = { has_building = temple_04 }
+				remove_building = temple_04
+				hidden_effect = { add_building = temple_03 }
+			}
+			else_if = {
+				limit = { has_building = temple_03 }
+				remove_building = temple_03
+				hidden_effect = { add_building = temple_02 }
+			}
+			else_if = {
+				limit = { has_building = temple_02 }
+				remove_building = temple_02
+				hidden_effect = { add_building = temple_01 }
+			}
+			else = {
+				remove_building = temple_01
+			}
+		}
+	}
+}
+
+# 00_building_effects.txt
+add_next_temple_tier_effect = {
+	if = {
+		limit = { has_holding_type = oumma_locality_holding }
+		if = {
+			limit = { NOT = { has_building_or_higher = oumma_locality_04 } }
+			upgrade_holding_primary_building_effect = yes
+		}
+	}
+	else = {
+		holding_district = {
+			if = {
+				limit = {
+					NOT = { has_building_or_higher = temple_01 }
+				}
+				add_building = temple_01
+			}
+			else_if = {
+				limit = { has_building = temple_01 }
+				add_building = temple_02
+			}
+			else_if = {
+				limit = { has_building = temple_02 }
+				add_building = temple_03
+			}
+			else_if = {
+				limit = { has_building = temple_03 }
+				add_building = temple_04
+			}
+		}
+	}
+}

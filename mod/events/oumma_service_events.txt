@@ -1,0 +1,1038 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v11/gen_service.py : ne pas modifier à la main.
+namespace = oumma_service
+
+oumma_service.0100 = {
+	type = character_event
+	title = oumma_service.0100.t
+	desc = oumma_service.0100.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:emir
+		animation = personality_cynical
+	}
+	cooldown = { years = 10 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		any_held_title = { oumma_service_command_seat_trigger = yes }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0100 }
+		oumma_service_fetch_command_county_effect = yes
+	}
+	option = {
+		name = oumma_service.0100.a
+		scope:county = { change_county_control = 10 }
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_flight_modifier years = 2 } }
+		scope:emir = { add_opinion = { target = root modifier = angry_opinion opinion = -30 } }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_minor }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_service.0100.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_service.0100.success
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+				scope:emir = { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_service.0100.failure
+				add_prestige = minor_prestige_loss
+				scope:emir = { add_opinion = { target = root modifier = annoyed_opinion opinion = -10 } }
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_service.0100.c
+		remove_short_term_gold = minor_gold_value
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+		add_prestige = minor_prestige_gain
+		stress_and_fulfillment_impact = {
+			generous = minor_stress_impact_loss
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 0
+				short_term_gold < medium_gold_value
+			}
+		}
+	}
+}
+
+oumma_service.0101 = {
+	type = character_event
+	title = oumma_service.0101.t
+	desc = oumma_service.0101.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		any_held_title = { oumma_service_command_seat_trigger = yes }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0101 }
+		oumma_service_fetch_command_county_effect = yes
+	}
+	option = {
+		name = oumma_service.0101.a
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_service.0101.success
+				scope:county = { change_county_control = 20 }
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+				add_prestige = medium_prestige_gain
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_service.0101.failure
+				scope:county = { change_county_control = -10 }
+				increase_wounds_effect = { REASON = fight }
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_loss }
+			}
+		}
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_boldness = 1 }
+		}
+	}
+	option = {
+		name = oumma_service.0101.b
+		scope:county = { change_county_control = 10 }
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_relief_modifier years = 1 } }
+		remove_short_term_gold = minor_gold_value
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				short_term_gold < medium_gold_value
+			}
+		}
+	}
+	option = {
+		name = oumma_service.0101.c
+		scope:county = { change_county_control = -10 }
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_gain
+			impatient = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_boldness = -0.5 }
+		}
+	}
+}
+
+oumma_service.0102 = {
+	type = character_event
+	title = oumma_service.0102.t
+	desc = oumma_service.0102.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	cooldown = { years = 10 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		any_held_title = { oumma_service_command_seat_trigger = yes }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0102 }
+		oumma_service_fetch_command_county_effect = yes
+	}
+	option = {
+		name = oumma_service.0102.a
+		remove_short_term_gold = medium_gold_value
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+		add_martial_lifestyle_xp = 200
+		stress_and_fulfillment_impact = { greedy = medium_stress_impact_gain }
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 0
+				short_term_gold < medium_gold_value
+			}
+		}
+	}
+	option = {
+		name = oumma_service.0102.b
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_flight_modifier years = 3 } }
+		scope:emir = { add_opinion = { target = root modifier = angry_opinion opinion = -25 } }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_loss }
+		add_dread = minor_dread_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+	option = {
+		name = oumma_service.0102.c
+		add_stress = medium_stress_gain
+		add_prestige = medium_prestige_gain
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_minor }
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+}
+
+oumma_service.0103 = {
+	type = character_event
+	title = oumma_service.0103.t
+	desc = oumma_service.0103.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	right_portrait = {
+		character = scope:emir
+		animation = personality_greedy
+	}
+	cooldown = { years = 12 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		any_held_title = { oumma_service_command_seat_trigger = yes }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0103 }
+		oumma_service_fetch_command_county_effect = yes
+	}
+	option = {
+		name = oumma_service.0103.a
+		add_gold = minor_gold_value
+		scope:emir = { add_opinion = { target = root modifier = pleased_opinion opinion = 20 } }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_loss }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_greed = 1 }
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+	option = {
+		name = oumma_service.0103.b
+		scope:emir = { add_opinion = { target = root modifier = angry_opinion opinion = -20 } }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_honor = 1 }
+		}
+	}
+	option = {
+		name = oumma_service.0103.c
+		duel = {
+			skill = prowess
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_service.0103.success
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+				add_prestige = minor_prestige_gain
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_service.0103.failure
+				scope:emir = { add_opinion = { target = root modifier = pleased_opinion opinion = 10 } }
+				add_prestige = minor_prestige_loss
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_service.0110 = {
+	type = character_event
+	title = oumma_service.0110.t
+	desc = oumma_service.0110.desc
+	theme = faith
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:emir
+		animation = disapproval
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		any_held_title = { oumma_service_justice_seat_trigger = yes }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0110 }
+		oumma_service_fetch_justice_county_effect = yes
+	}
+	option = {
+		name = oumma_service.0110.a
+		scope:emir = { add_opinion = { target = root modifier = angry_opinion opinion = -35 } }
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_relief_modifier years = 2 } }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = { craven = medium_stress_impact_gain }
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_honor = 1 }
+		}
+	}
+	option = {
+		name = oumma_service.0110.b
+		scope:emir = { add_opinion = { target = root modifier = annoyed_opinion opinion = -5 } }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_minor }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_service.0110.c
+		scope:emir = { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_flight_modifier years = 2 } }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_loss }
+		add_piety = medium_piety_loss
+		stress_and_fulfillment_impact = {
+			just = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+}
+
+oumma_service.0111 = {
+	type = character_event
+	title = oumma_service.0111.t
+	desc = oumma_service.0111.desc
+	theme = faith
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		any_held_title = { oumma_service_justice_seat_trigger = yes }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0111 }
+		oumma_service_fetch_justice_county_effect = yes
+	}
+	option = {
+		name = oumma_service.0111.a
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_service.0111.success
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+				add_piety = minor_piety_gain
+				add_learning_lifestyle_xp = 200
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_service.0111.failure
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_loss }
+				add_stress = medium_stress_gain
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_service.0111.b
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			arbitrary = minor_stress_impact_gain
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_compassion = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_service.0111.c
+		add_dread = minor_dread_gain
+		scope:county = { change_county_control = 5 }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_loss }
+		stress_and_fulfillment_impact = { just = major_stress_impact_gain }
+		ai_chance = {
+			base = 10
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+}
+
+oumma_service.0112 = {
+	type = character_event
+	title = oumma_service.0112.t
+	desc = oumma_service.0112.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	cooldown = { years = 12 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		any_held_title = { oumma_service_justice_seat_trigger = yes }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0112 }
+		oumma_service_fetch_justice_county_effect = yes
+	}
+	option = {
+		name = oumma_service.0112.a
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_relief_modifier years = 1 } }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+		stress_and_fulfillment_impact = { zealous = minor_stress_impact_gain }
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_service.0112.b
+		add_prestige = minor_prestige_gain
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_minor }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_service.0112.c
+		add_piety = medium_piety_gain
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_preacher_modifier years = 1 } }
+		stress_and_fulfillment_impact = { just = minor_stress_impact_gain }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_zeal = 0.5 }
+		}
+	}
+}
+
+oumma_service.0113 = {
+	type = character_event
+	title = oumma_service.0113.t
+	desc = oumma_service.0113.desc
+	theme = learning
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = debating
+	}
+	cooldown = { years = 12 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		any_held_title = { oumma_service_justice_seat_trigger = yes }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0113 }
+		oumma_service_fetch_justice_county_effect = yes
+	}
+	option = {
+		name = oumma_service.0113.a
+		add_learning_lifestyle_xp = 400
+		add_piety = medium_piety_gain
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_zeal = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_service.0113.b
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_relief_modifier years = 2 } }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_service.0113.c
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_service.0120 = {
+	type = character_event
+	title = oumma_service.0120.t
+	desc = oumma_service.0120.desc
+	theme = stewardship
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		oumma_caliphal_is_governor_trigger = yes
+		any_sub_realm_county = { count >= 1 }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0120 }
+		random_sub_realm_county = { save_scope_as = county }
+		top_liege = { save_scope_as = hegemon }
+	}
+	option = {
+		name = oumma_service.0120.a
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_relief_modifier years = 2 } }
+		remove_short_term_gold = miniscule_gold_value
+		stress_and_fulfillment_impact = { honest = minor_stress_impact_loss }
+		ai_chance = {
+			base = 50
+			ai_value_modifier = { ai_honor = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_service.0120.b
+		add_gold = minor_gold_value
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_flight_modifier years = 3 } }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_minor }
+		stress_and_fulfillment_impact = { compassionate = medium_stress_impact_gain }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_greed = 1 }
+		}
+	}
+	option = {
+		name = oumma_service.0120.c
+		remove_short_term_gold = minor_gold_value
+		scope:county = { change_prosperity_level = 5 }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+		stress_and_fulfillment_impact = { greedy = medium_stress_impact_gain }
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 0
+				short_term_gold < medium_gold_value
+			}
+		}
+	}
+}
+
+oumma_service.0121 = {
+	type = character_event
+	title = oumma_service.0121.t
+	desc = oumma_service.0121.desc
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	cooldown = { years = 10 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		oumma_caliphal_is_governor_trigger = yes
+		any_sub_realm_county = { count >= 1 }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0121 }
+		random_sub_realm_county = { save_scope_as = county }
+		top_liege = { save_scope_as = hegemon }
+	}
+	option = {
+		name = oumma_service.0121.a
+		duel = {
+			skill = stewardship
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_service.0121.success
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+				change_influence = minor_influence_gain
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_service.0121.failure
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_loss }
+				change_influence = minor_influence_loss
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_service.0121.b
+		remove_short_term_gold = minor_gold_value
+		change_influence = minor_influence_gain
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 0
+				short_term_gold < medium_gold_value
+			}
+		}
+	}
+	option = {
+		name = oumma_service.0121.c
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_service.0121.bag.success
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_minor }
+				change_influence = medium_influence_gain
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_service.0121.bag.failure
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_loss }
+				scope:hegemon = { add_opinion = { target = root modifier = suspicion_opinion opinion = -25 } }
+			}
+		}
+		stress_and_fulfillment_impact = { honest = medium_stress_impact_gain }
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+}
+
+oumma_service.0122 = {
+	type = character_event
+	title = oumma_service.0122.t
+	desc = oumma_service.0122.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	cooldown = { years = 12 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		oumma_caliphal_is_governor_trigger = yes
+		any_sub_realm_county = { count >= 1 }
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_justice_ratified }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0122 }
+		random_sub_realm_county = { save_scope_as = county }
+		top_liege = { save_scope_as = hegemon }
+	}
+	option = {
+		name = oumma_service.0122.a
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_relief_modifier years = 2 } }
+		scope:county = { change_county_control = -5 }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+		ai_chance = {
+			base = 60
+			ai_value_modifier = { ai_honor = 1 }
+		}
+	}
+	option = {
+		name = oumma_service.0122.b
+		add_gold = minor_gold_value
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_loss }
+		stress_and_fulfillment_impact = { just = minor_stress_impact_gain }
+		ai_chance = {
+			base = 30
+			ai_value_modifier = { ai_greed = 1 }
+		}
+	}
+	option = {
+		name = oumma_service.0122.c
+		scope:county = { change_county_control = 10 }
+		scope:county = { add_county_modifier = { modifier = oumma_siyasa_flight_modifier years = 1 } }
+		stress_and_fulfillment_impact = { honest = medium_stress_impact_gain }
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_honor = -1 }
+		}
+	}
+}
+
+oumma_service.0123 = {
+	type = character_event
+	title = oumma_service.0123.t
+	desc = oumma_service.0123.desc
+	theme = stewardship
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	cooldown = { years = 15 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		oumma_caliphal_is_governor_trigger = yes
+		any_sub_realm_county = { count >= 1 }
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0123 }
+		random_sub_realm_county = { save_scope_as = county }
+		top_liege = { save_scope_as = hegemon }
+	}
+	option = {
+		name = oumma_service.0123.a
+		remove_short_term_gold = medium_gold_value
+		scope:county = { change_prosperity_level = 10 }
+		oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				short_term_gold < medium_gold_value
+			}
+		}
+	}
+	option = {
+		name = oumma_service.0123.b
+		duel = {
+			skill = stewardship
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_service.0123.success
+				scope:county = { change_prosperity_level = 8 }
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium }
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_service.0123.failure
+				scope:county = { add_county_modifier = { modifier = oumma_siyasa_flight_modifier years = 2 } }
+				oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_loss }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_service.0123.c
+		change_influence = miniscule_influence_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_service.0130 = {
+	type = character_event
+	title = oumma_service.0130.t
+	desc = oumma_service.0130.desc
+	theme = realm
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = scope:officer
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:emir
+		animation = disapproval
+	}
+	cooldown = { years = 8 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		has_title = title:h_dar_al_islam
+		any_vassal = {
+			oumma_caliphal_serves_career_trigger = { OFFICE = command }
+			is_available_adult = yes
+		}
+		any_vassal = {
+			oumma_caliphal_is_governor_trigger = yes
+			is_available_adult = yes
+		}
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0130 }
+		random_vassal = {
+			limit = {
+				oumma_caliphal_serves_career_trigger = { OFFICE = command }
+				is_available_adult = yes
+			}
+			save_scope_as = officer
+		}
+		random_vassal = {
+			limit = {
+				oumma_caliphal_is_governor_trigger = yes
+				is_available_adult = yes
+			}
+			save_scope_as = emir
+		}
+	}
+	option = {
+		name = oumma_service.0130.a
+		scope:officer = { add_opinion = { target = root modifier = pleased_opinion opinion = 25 } }
+		scope:emir = { add_opinion = { target = root modifier = angry_opinion opinion = -25 } }
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 40
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+	option = {
+		name = oumma_service.0130.b
+		scope:emir = { add_opinion = { target = root modifier = pleased_opinion opinion = 25 } }
+		scope:officer = { add_opinion = { target = root modifier = angry_opinion opinion = -25 } }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_service.0130.c
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_service.0130.success
+				scope:officer = { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }
+				scope:emir = { add_opinion = { target = root modifier = respect_opinion opinion = 15 } }
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_service.0130.failure
+				scope:officer = { add_opinion = { target = root modifier = annoyed_opinion opinion = -15 } }
+				scope:emir = { add_opinion = { target = root modifier = annoyed_opinion opinion = -15 } }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_service.0131 = {
+	type = character_event
+	title = oumma_service.0131.t
+	desc = oumma_service.0131.desc
+	theme = realm
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:officer
+		animation = personality_greedy
+	}
+	cooldown = { years = 10 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		has_title = title:h_dar_al_islam
+		any_vassal = {
+			oumma_caliphal_serves_career_trigger = { OFFICE = justice }
+			is_available_adult = yes
+		}
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0131 }
+		random_vassal = {
+			limit = {
+				oumma_caliphal_serves_career_trigger = { OFFICE = justice }
+				is_available_adult = yes
+			}
+			save_scope_as = officer
+		}
+	}
+	option = {
+		name = oumma_service.0131.a
+		scope:officer = { oumma_caliphal_add_blame_effect = yes }
+		custom_tooltip = oumma_service.0131.blame
+		scope:officer = { oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_loss } }
+		scope:officer = { add_opinion = { target = root modifier = angry_opinion opinion = -30 } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_service.0131.b
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				desc = oumma_service.0131.success
+				scope:officer = { oumma_caliphal_add_blame_effect = yes }
+				custom_tooltip = oumma_service.0131.blame
+				if = {
+					limit = { has_legitimacy = yes }
+					add_legitimacy = medium_legitimacy_gain
+				}
+			}
+			50 = {
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				desc = oumma_service.0131.failure
+				scope:officer = { add_opinion = { target = root modifier = angry_opinion opinion = -20 } }
+				if = {
+					limit = { has_legitimacy = yes }
+					add_legitimacy = minor_legitimacy_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_service.0131.c
+		scope:officer = { add_opinion = { target = root modifier = grateful_opinion opinion = 25 } }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			paranoid = medium_stress_impact_gain
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_service.0132 = {
+	type = character_event
+	title = oumma_service.0132.t
+	desc = oumma_service.0132.desc
+	theme = realm
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:emir
+		animation = personality_honorable
+	}
+	cooldown = { years = 10 }
+	trigger = {
+		is_available_adult = yes
+		title:h_dar_al_islam = { has_variable = oumma_caliphal_separation_ratified }
+		has_title = title:h_dar_al_islam
+		any_vassal = {
+			oumma_caliphal_is_governor_trigger = yes
+			is_available_adult = yes
+		}
+	}
+	immediate = {
+		oumma_service_log_effect = { EVENT = 0132 }
+		random_vassal = {
+			limit = {
+				oumma_caliphal_is_governor_trigger = yes
+				is_available_adult = yes
+			}
+			save_scope_as = emir
+		}
+	}
+	option = {
+		name = oumma_service.0132.a
+		remove_short_term_gold = minor_gold_value
+		scope:emir = { add_opinion = { target = root modifier = grateful_opinion opinion = 35 } }
+		scope:emir = { oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_medium } }
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				short_term_gold < medium_gold_value
+			}
+		}
+	}
+	option = {
+		name = oumma_service.0132.b
+		scope:emir = { add_opinion = { target = root modifier = pleased_opinion opinion = 15 } }
+		scope:emir = { oumma_caliphal_change_merit_effect = { ADD = oumma_service_merit_minor } }
+		every_vassal = {
+			limit = {
+				oumma_caliphal_is_governor_trigger = yes
+				this != scope:emir
+			}
+			custom = oumma_service_other_governors
+			add_opinion = { target = root modifier = annoyed_opinion opinion = -5 }
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_service.0132.c
+		add_dread = minor_dread_gain
+		scope:emir = { add_opinion = { target = root modifier = annoyed_opinion opinion = -15 } }
+		stress_and_fulfillment_impact = { trusting = minor_stress_impact_gain }
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_honor = -0.5 }
+		}
+	}
+}
+

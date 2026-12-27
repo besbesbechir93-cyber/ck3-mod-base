@@ -1,0 +1,136 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_fall_story.py : ne pas modifier à la main.
+
+oumma_fall_bread_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds" }
+	decision_group_type = oumma
+	sort_order = 96
+	ai_check_interval = 24
+	cooldown = { years = 5 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_fall
+			var:phase <= 3
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_fall }
+			save_scope_as = story
+		}
+		custom_tooltip = oumma_fall_bond_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = bond add = 15 }
+				clamp_variable = { name = bond min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_loss
+		add_character_modifier = { modifier = oumma_fall_sober_modifier years = 5 }
+		stress_and_fulfillment_impact = {
+			gluttonous = major_stress_impact_gain
+			temperate = medium_stress_impact_loss
+			arrogant = minor_stress_impact_gain
+		}
+	}
+	ai_potential = { any_owned_story = { story_type = oumma_story_fall } }
+	ai_will_do = {
+		base = 30
+	}
+}
+
+oumma_fall_tour_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+	decision_group_type = oumma
+	sort_order = 95
+	ai_check_interval = 24
+	cooldown = { years = 5 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_fall
+			var:phase <= 3
+		}
+	}
+	is_valid = {
+		is_at_war = no
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { gold = medium_gold_value }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_fall }
+			save_scope_as = story
+		}
+		custom_tooltip = oumma_fall_grip_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = grip add = 15 }
+				clamp_variable = { name = grip min = 0 max = 100 }
+			}
+		}
+		every_vassal = {
+			limit = { highest_held_title_tier >= tier_county }
+			custom = oumma_fall_vassals_tt
+			add_opinion = { target = root modifier = respect_opinion opinion = 5 }
+		}
+	}
+	ai_potential = { any_owned_story = { story_type = oumma_story_fall } }
+	ai_will_do = {
+		base = 30
+	}
+}
+
+oumma_fall_return_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_siege_warfare.dds" }
+	decision_group_type = oumma
+	sort_order = 97
+	ai_check_interval = 24
+	cooldown = { years = 5 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_fall
+			var:phase = 5
+		}
+	}
+	is_valid = {
+		is_at_war = no
+		is_independent_ruler = yes
+		custom_tooltip = {
+			text = oumma_fall_return_bond_tt
+			any_owned_story = {
+				story_type = oumma_story_fall
+				var:bond >= 50
+			}
+		}
+		custom_tooltip = {
+			text = oumma_fall_return_seat_tt
+			any_owned_story = {
+				story_type = oumma_story_fall
+				var:seat.holder ?= {
+					this != root
+					NOT = { top_liege = { has_truce = root } }
+					NOT = { target_is_liege_or_above = root }
+				}
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { gold = medium_gold_value }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_fall }
+			save_scope_as = story
+		}
+		oumma_fall_return_effect = yes
+	}
+	ai_potential = { any_owned_story = { story_type = oumma_story_fall } }
+	ai_will_do = {
+		base = 80
+	}
+}

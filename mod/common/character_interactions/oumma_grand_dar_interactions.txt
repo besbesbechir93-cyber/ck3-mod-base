@@ -21,36 +21,109 @@
 	}
 	is_valid_showing_failures_only = {
 		custom_tooltip = {
-			text = oumma_dar_entry_requirements
-			oumma_dar_can_offer_entry_trigger = yes
+			text = oumma_dar_muslim_hegemon_tt
+			scope:actor = { oumma_l01_sovereign_trigger = yes }
+		}
+		custom_tooltip = {
+			text = oumma_req_hegemon_able_tt
+			scope:actor = { oumma_l01_signing_trigger = yes }
+		}
+		custom_tooltip = {
+			text = oumma_req_hegemon_peace_tt
+			scope:actor = { is_at_war = no }
+		}
+		custom_tooltip = {
+			text = oumma_req_vassal_room_tt
+			scope:actor = { vassal_limit_available > 0 }
+		}
+		custom_tooltip = {
+			text = oumma_req_recipient_able_tt
+			scope:recipient = { is_playable_character = yes oumma_l01_signing_trigger = yes }
+		}
+		custom_tooltip = {
+			text = oumma_req_recipient_peace_tt
+			scope:recipient = { is_at_war = no }
+		}
+		custom_tooltip = {
+			text = oumma_req_lower_tier_tt
+			scope:recipient = { highest_held_title_tier < scope:actor.highest_held_title_tier }
+		}
+		custom_tooltip = {
+			text = oumma_req_core_land_tt
+			scope:recipient = { oumma_dar_has_core_land_trigger = yes }
+		}
+		custom_tooltip = {
+			text = oumma_req_can_be_vassal_tt
+			scope:actor = {
+				NOR = {
+					government_has_flag = cannot_be_vassal_or_liege
+					government_has_flag = government_is_herder
+					is_confederation_member = yes
+				}
+			}
+			scope:recipient = {
+				NOR = {
+					is_tributary = yes
+					is_confederation_member = yes
+					government_has_flag = cannot_be_vassal_or_liege
+					government_has_flag = government_is_herder
+				}
+			}
+		}
+		custom_tooltip = {
+			text = oumma_req_not_released_tt
+			scope:recipient = {
+				NOT = { has_opinion_modifier = { modifier = granted_independence_opinion target = scope:actor } }
+			}
 		}
 		OR = {
-			oumma_dar_can_offer_diplomatic_entry_trigger = yes
-			oumma_dar_can_offer_religious_entry_trigger = yes
+			custom_tooltip = {
+				text = oumma_dar_diplomatic_entry_requirements
+				oumma_dar_can_offer_diplomatic_entry_trigger = yes
+			}
+			custom_tooltip = {
+				text = oumma_dar_religious_entry_requirements
+				oumma_dar_can_offer_religious_entry_trigger = yes
+			}
 		}
 	}
 	send_options_exclusive = yes
 	send_option = {
 		flag = oumma_dar_diplomatic_offer
 		localization = oumma_dar_diplomatic_offer_option
-		is_valid = { oumma_dar_can_offer_diplomatic_entry_trigger = yes }
+		is_valid = {
+			custom_tooltip = {
+				text = oumma_dar_diplomatic_entry_requirements
+				oumma_dar_can_offer_diplomatic_entry_trigger = yes
+			}
+		}
 		starts_enabled = { oumma_dar_can_offer_diplomatic_entry_trigger = yes }
 	}
 	send_option = {
 		flag = oumma_dar_religious_offer
 		localization = oumma_dar_religious_offer_option
-		is_valid = { oumma_dar_can_offer_religious_entry_trigger = yes }
+		is_valid = {
+			custom_tooltip = {
+				text = oumma_dar_religious_entry_requirements
+				oumma_dar_can_offer_religious_entry_trigger = yes
+			}
+		}
 		starts_enabled = {
 			oumma_dar_can_offer_religious_entry_trigger = yes
 			oumma_dar_can_offer_diplomatic_entry_trigger = no
 		}
 	}
-	can_send = { oumma_dar_entry_offer_current_trigger = yes }
+	can_send = {
+		custom_tooltip = {
+			text = oumma_dar_entry_option_requirements
+			oumma_dar_entry_offer_current_trigger = yes
+		}
+	}
 	on_send = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=sent"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=sent"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		oumma_l01_capture_request_effect = {
@@ -62,16 +135,16 @@
 	on_decline = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=declined"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=declined"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 	}
 	on_accept = {
 		if = {
 			limit = { has_game_rule = oumma_qa_observer_on }
-			debug_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=accepted"
-			debug_log_date = yes
+			error_log = "OUMMA_QA_AI|interaction=oumma_dar_offer_entry_interaction|stage=accepted"
+			oumma_log_date_effect = yes
 			debug_log_scopes = yes
 		}
 		if = {
