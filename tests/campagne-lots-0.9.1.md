@@ -225,3 +225,18 @@ Nouvelle partie en 867.
 | Vassal d'une maison qui tombe | Quatre visiteurs ; prévenir, attendre ou prendre la tête |
 | Yaqub joué, Nichapour prise | Scène de l'épée |
 | Vue d'ensemble 100 ans | Quelques chutes, pas une avalanche ; vitesse du jeu inchangée |
+
+## 14. Les frontières (0.16.0)
+
+| Situation | Attendu |
+| --- | --- |
+| Souverain de l'est pillé par la steppe | Récit « steppe », jauges faim et mur, décisions ribats, présents et frappe ; plus de tirage au sort |
+| Le khan attaque | Vraie guerre, une armée sur la carte menée par le khan, fin propre dans tous les cas, titre temporaire disparu |
+| Khan vainqueur | Gouvernement de clan, islam, choix de continuer avec lui |
+| 867, émir de Tarse ou de Malatya | Récit du Taurus, raids, échanges de captifs, guerre de l'empereur |
+| Des Francs tiennent Jérusalem | Récit du plus fort souverain musulman voisin, sans doublon |
+| Union et appel à 110 | Marche sur Jérusalem ouverte ; contingents et volontaires sur la carte |
+| Jérusalem prise | Choix de la porte, puis chaire si elle a été commandée, puis le roi venu de la mer |
+| Guerre du roi : évènement « Trois ans et huit mois » | La main tendue arrête la guerre par une paix blanche |
+| Croisade du jeu contre un musulman | Trois évènements chez lui, un chez chaque voisin, renforts réels |
+| Vue d'ensemble sur 100 ans, sans joueur | Pas de ralentissement ; l'est n'est pas toujours conquis par la steppe |

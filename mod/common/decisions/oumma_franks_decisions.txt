@@ -1,0 +1,133 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_franks_story.py : ne pas modifier à la main.
+
+oumma_franks_council_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_social.dds" }
+	decision_group_type = oumma
+	sort_order = 95
+	ai_check_interval = 24
+	cooldown = { years = 3 }
+	is_shown = {
+		oumma_franks_waiting_trigger = yes
+	}
+	is_valid = {
+		short_term_gold >= medium_gold_value
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_franks }
+			save_scope_as = story
+		}
+		trigger_event = oumma_franks.0030
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 60
+	}
+}
+oumma_franks_minbar_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
+	decision_group_type = oumma
+	sort_order = 94
+	ai_check_interval = 24
+	cooldown = { years = 1 }
+	is_shown = {
+		oumma_franks_waiting_trigger = yes
+		any_owned_story = {
+			story_type = oumma_story_franks
+			NOT = { has_variable = minbar }
+		}
+	}
+	is_valid = {
+		short_term_gold >= major_gold_value
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_franks }
+			save_scope_as = story
+		}
+		trigger_event = oumma_franks.0032
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 50
+	}
+}
+oumma_franks_truce_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma
+	sort_order = 93
+	ai_check_interval = 24
+	cooldown = { years = 5 }
+	is_shown = {
+		oumma_franks_waiting_trigger = yes
+	}
+	is_valid = {
+		is_at_war = no
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_franks }
+			save_scope_as = story
+		}
+		trigger_event = oumma_franks.0034
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 25
+	}
+}
+oumma_franks_march_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds" }
+	decision_group_type = oumma
+	sort_order = 96
+	ai_check_interval = 24
+	cooldown = { years = 3 }
+	is_shown = {
+		oumma_franks_waiting_trigger = yes
+	}
+	is_valid = {
+		is_at_war = no
+		custom_tooltip = {
+			text = oumma_franks_ready_tt
+			any_owned_story = {
+				story_type = oumma_story_franks
+				oumma_franks_total >= 110
+				NOT = { has_variable = marched }
+			}
+			oumma_franks_hold_quds_trigger = yes
+		}
+		trigger_if = {
+			limit = { exists = title:c_jerusalem.holder }
+			NOT = { has_truce = title:c_jerusalem.holder.top_liege }
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { prestige = 300 }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_franks }
+			save_scope_as = story
+		}
+		trigger_event = oumma_franks.0100
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 90
+		modifier = {
+			factor = 0
+			exists = title:c_jerusalem.holder
+			oumma_franks_hope < title:c_jerusalem.holder.top_liege.max_military_strength
+		}
+	}
+}

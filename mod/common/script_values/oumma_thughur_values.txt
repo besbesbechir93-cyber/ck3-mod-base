@@ -1,0 +1,56 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_thughur_story.py : ne pas modifier à la main.
+
+# scope = empereur. L'armée d'Orient grossit quand la parole du Lamos ne vaut plus rien.
+oumma_thughur_rum_levies = {
+	value = 2500
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = 60
+			subtract = scope:story.var:lamos
+			multiply = 60
+			min = 0
+		}
+	}
+	max = 6500
+	round = yes
+}
+
+oumma_thughur_rum_companies = {
+	value = 4
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = 60
+			subtract = scope:story.var:lamos
+			divide = 15
+			min = 0
+		}
+	}
+	round = yes
+}
+
+# Volontaires venus de tout l'islam, tant que l'ardeur dure.
+oumma_thughur_ghazi_levies = {
+	value = 600
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:zeal
+			multiply = 45
+		}
+	}
+	round = yes
+}
+
+oumma_thughur_ghazi_companies = {
+	value = 2
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:zeal
+			divide = 10
+		}
+	}
+	round = yes
+}

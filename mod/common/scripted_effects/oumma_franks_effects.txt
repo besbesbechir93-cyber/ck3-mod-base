@@ -1,0 +1,375 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_franks_story.py : ne pas modifier à la main.
+
+# scope = récit. Les visages montrés dans la fenêtre.
+oumma_franks_figures_effect = {
+	clear_variable_list = figures
+	if = {
+		limit = { var:preacher ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:preacher }
+	}
+	if = {
+		limit = { var:neighbor ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:neighbor }
+	}
+	if = {
+		limit = { var:castellan ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:castellan }
+	}
+	if = {
+		limit = { var:king ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:king }
+	}
+}
+
+# scope = récit. Un personnage du récit, gardé dans la variable $ROLE$.
+oumma_franks_person_effect = {
+	story_owner = { save_scope_as = host }
+	create_character = {
+		employer = scope:host
+		name = $NAME$
+		gender_female_chance = 0
+		age = $AGE$
+		faith = $FAITH$
+		rite = $RITE$
+		culture = $CULTURE$
+		dynasty = none
+		trait = $EDUCATION$
+		trait = $TRAIT$
+		random_traits = yes
+		save_scope_as = new_person
+	}
+	set_variable = { name = $ROLE$ value = scope:new_person }
+	oumma_franks_figures_effect = yes
+}
+
+# scope = récit. Un personnage du récit, gardé dans la variable $ROLE$.
+oumma_franks_stranger_effect = {
+	story_owner = { save_scope_as = host }
+	create_character = {
+		location = scope:host.capital_province
+		gender_female_chance = 0
+		age = $AGE$
+		faith = $FAITH$
+		rite = $RITE$
+		culture = $CULTURE$
+		dynasty = none
+		trait = $EDUCATION$
+		trait = $TRAIT$
+		random_traits = yes
+		save_scope_as = new_person
+	}
+	set_variable = { name = $ROLE$ value = scope:new_person }
+	oumma_franks_figures_effect = yes
+}
+
+# scope = récit. Le siège a changé de main, ou son titulaire n'est plus sur la frontière.
+oumma_franks_transfer_effect = {
+	save_scope_as = story
+	if = {
+		limit = { var:seat.holder ?= { oumma_franks_host_trigger = yes } }
+		var:seat.holder = { save_scope_as = new_host }
+	}
+	if = {
+		limit = { NOT = { exists = scope:new_host } }
+		oumma_franks_pick_champion_effect = yes
+		if = {
+			limit = { exists = scope:champion }
+			scope:champion = { save_scope_as = new_host }
+			set_variable = { name = seat value = scope:champion.primary_title }
+		}
+	}
+	if = {
+		limit = { exists = scope:new_host }
+		make_story_owner = scope:new_host
+		oumma_franks_figures_effect = yes
+		scope:new_host = { trigger_event = { id = oumma_franks.0090 days = 12 } }
+	}
+	else = { end_story = yes }
+}
+
+# Pose scope:champion : le plus fort souverain musulman autour de Jérusalem.
+oumma_franks_pick_champion_effect = {
+	ordered_independent_ruler = {
+		limit = { oumma_franks_host_trigger = yes }
+		order_by = max_military_strength
+		max = 1
+		save_scope_as = champion
+	}
+}
+
+# Portée nulle, une fois par an.
+oumma_franks_start_effect = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = oumma_franks_quiet }
+			oumma_franks_hold_quds_trigger = yes
+		}
+		oumma_franks_pick_champion_effect = yes
+		if = {
+			limit = { exists = scope:champion }
+			# Relancé seulement si le récit s'éteint : quinze ans après sa fin.
+			set_global_variable = { name = oumma_franks_quiet value = yes years = 15 }
+			scope:champion = {
+				save_scope_as = host
+				create_story = {
+					type = oumma_story_franks
+					save_scope_as = story
+				}
+				scope:story = { set_variable = { name = seat value = scope:champion.primary_title } }
+				trigger_event = { id = oumma_franks.0001 days = 20 }
+				if = {
+					limit = { oumma_test_log_on_trigger = yes }
+					error_log = "OUMMA|v=0.16.0|event=franks_story|who=[THIS.Char.GetLogName]"
+					oumma_log_date_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# scope = récit, chaque mois.
+oumma_franks_upkeep_effect = {
+	save_scope_as = story
+	oumma_franks_figures_effect = yes
+	# Le récit vit plus longtemps que le délai global : un seul à la fois.
+	set_global_variable = { name = oumma_franks_quiet value = yes years = 15 }
+	if = {
+		limit = { has_variable = closing }
+		clamp_variable = { name = unity min = 0 max = 100 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				NOT = { var:seat.holder ?= story_owner }
+				story_owner = { is_independent_ruler = no }
+			}
+		}
+		oumma_franks_transfer_effect = yes
+	}
+	else_if = {
+		limit = {
+			has_variable = war
+			NOT = { has_variable = war_begins }
+			story_owner = { NOT = { any_character_war = { using_cb = oumma_franks_quds_war } } }
+		}
+		remove_variable = war
+		if = {
+			limit = { title:c_jerusalem.holder ?= { oumma_is_muslim_trigger = no } }
+			story_owner = { trigger_event = oumma_franks.0202 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = sea_war
+			NOT = { has_variable = war_begins }
+			story_owner = { NOT = { any_character_war = { using_cb = oumma_franks_sea_war } } }
+		}
+		remove_variable = sea_war
+		story_owner = { trigger_event = oumma_franks.0212 }
+	}
+	# Jérusalem a changé de main sans attendre le récit.
+	else_if = {
+		limit = {
+			var:phase = 1
+			NOT = { has_variable = war }
+			oumma_franks_hold_quds_trigger = no
+		}
+		if = {
+			limit = { title:c_jerusalem.holder.top_liege ?= story_owner }
+			set_variable = { name = phase value = 2 }
+			set_variable = { name = beats value = 0 }
+			story_owner = { trigger_event = oumma_franks.0200 }
+		}
+		else = {
+			set_variable = { name = closing value = yes days = 60 }
+			story_owner = { trigger_event = oumma_franks.0205 }
+		}
+	}
+	else_if = {
+		limit = {
+			var:phase = 2
+			NOT = { has_variable = sea_war }
+			NOT = { title:c_jerusalem.holder.top_liege ?= story_owner }
+		}
+		end_story = yes
+	}
+	else_if = {
+		limit = { var:phase = 1 }
+		change_variable = { name = unity add = -0.25 }
+		clamp_variable = { name = unity min = 0 max = 100 }
+	}
+}
+
+# scope = champion. La marche sur Jérusalem : ses armées, les contingents des émirs et les volontaires.
+oumma_franks_march_effect = {
+	custom_tooltip = oumma_franks_march_tt
+	hidden_effect = {
+		title:c_jerusalem.holder.top_liege = { save_scope_as = defender }
+		scope:story = {
+			set_variable = { name = war value = yes }
+			set_variable = { name = war_begins value = yes days = 40 }
+			set_variable = { name = marched value = yes years = 7 }
+		}
+		start_war = {
+			cb = oumma_franks_quds_war
+			target = scope:defender
+			target_title = title:k_jerusalem
+		}
+		spawn_army = {
+			name = oumma_franks_emirs_army
+			levies = oumma_franks_emirs_levies
+			men_at_arms = { type = light_horsemen stacks = oumma_franks_emirs_companies }
+			men_at_arms = { type = horse_archers stacks = oumma_franks_emirs_companies }
+			men_at_arms = { type = onager stacks = 3 }
+			location = capital_province
+			uses_supply = no
+			inheritable = yes
+		}
+		spawn_army = {
+			name = oumma_franks_volunteers_army
+			levies = oumma_franks_volunteers_levies
+			men_at_arms = { type = bowmen stacks = 4 }
+			location = capital_province
+			uses_supply = no
+			inheritable = yes
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=franks_quds_war|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# scope = champion vainqueur. Un roi d'outre-mer débarque sur la côte avec son armée.
+oumma_franks_sea_king_effect = {
+	custom_tooltip = oumma_franks_sea_king_tt
+	hidden_effect = {
+		save_scope_as = defender
+		title:d_urdunn.title_capital_county = { save_scope_as = shore }
+		if = {
+			limit = {
+				title:c_acre.holder ?= { target_is_same_character_or_above = scope:defender }
+			}
+			title:c_acre = { save_scope_as = shore }
+		}
+		# Acre est à un autre : n'importe quel comté du pays que tient le vainqueur, sauf Jérusalem.
+		else = {
+			title:k_jerusalem = {
+				random_de_jure_county = {
+					limit = {
+						NOT = { this = title:c_jerusalem }
+						holder ?= { target_is_same_character_or_above = scope:defender }
+					}
+					save_scope_as = shore
+				}
+			}
+		}
+		scope:story = {
+			set_variable = { name = sea_war value = yes }
+			set_variable = { name = war_begins value = yes days = 40 }
+			var:king = { save_scope_as = king }
+		}
+		scope:king = { set_variable = { name = oumma_shore value = scope:shore } }
+		scope:king = {
+			if = {
+				limit = { is_imprisoned = yes }
+				release_from_prison = yes
+			}
+		}
+		create_dynamic_title = {
+			tier = duchy
+			name = oumma_franks_horde_title
+			adj = oumma_franks_horde_title_adj
+		}
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		scope:new_title = {
+			set_capital_county = scope:shore
+			set_landless_title = yes
+			set_destroy_on_gain_same_tier = yes
+			set_no_automatic_claims = yes
+			set_can_be_named_after_dynasty = no
+			change_title_holder = { holder = scope:king change = scope:change }
+		}
+		resolve_title_and_vassal_change = scope:change
+		scope:new_title = {
+			generate_coa = yes
+			set_variable = { name = temporary_title value = yes }
+		}
+		scope:king = {
+			start_war = {
+				cb = oumma_franks_sea_war
+				target = scope:defender
+				target_title = title:d_urdunn
+			}
+			spawn_army = {
+				name = oumma_franks_sea_army
+				levies = oumma_franks_sea_levies
+				men_at_arms = { type = armored_horsemen stacks = oumma_franks_sea_companies }
+				men_at_arms = { type = armored_footmen stacks = oumma_franks_sea_companies }
+				men_at_arms = { type = bowmen stacks = oumma_franks_sea_companies }
+				men_at_arms = { type = mangonel stacks = 4 }
+				location = scope:shore.title_province
+				uses_supply = no
+				inheritable = yes
+				save_scope_as = king_army
+			}
+			if = {
+				limit = { exists = scope:king_army }
+				scope:king_army = { assign_commander = scope:king }
+			}
+		}
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.16.0|event=franks_sea_war|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+	}
+}
+
+# scope = récit. Le roi, créé quand sa flotte est annoncée.
+oumma_franks_create_king_effect = {
+	if = {
+		limit = { NOT = { var:king ?= { is_alive = yes } } }
+		create_character = {
+			location = title:c_messina.title_province
+			name = Richard
+			gender_female_chance = 0
+			age = { 30 36 }
+			faith = faith:catholic
+			rite = rite:roman_rite
+			culture = culture:norman
+			dynasty = generate
+			trait = education_martial_5
+			trait = brave
+			trait = wrathful
+			trait = generous
+			random_traits = no
+			save_scope_as = king
+		}
+		scope:king = {
+			add_martial_skill = 6
+			add_prowess_skill = 8
+			add_gold = 300
+		}
+		set_variable = { name = king value = scope:king }
+		oumma_franks_figures_effect = yes
+	}
+}
+
+# scope = souverain musulman attaqué par une croisade du jeu ; scope:war.
+oumma_franks_defense_army_effect = {
+	spawn_army = {
+		name = oumma_franks_volunteers_army
+		levies = $LEVIES$
+		men_at_arms = { type = light_horsemen stacks = $COMPANIES$ }
+		men_at_arms = { type = bowmen stacks = $COMPANIES$ }
+		location = capital_province
+		uses_supply = no
+		inheritable = yes
+	}
+}

@@ -1,0 +1,37 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_thughur_story.py : ne pas modifier à la main.
+
+on_game_start_after_lobby = { on_actions = { oumma_thughur_begin } }
+yearly_global_pulse = { on_actions = { oumma_thughur_begin } }
+
+oumma_thughur_begin = {
+	effect = { oumma_thughur_start_effect = yes }
+}
+
+oumma_thughur_march_events = {
+	random_events = {
+		80 = 0
+		100 = oumma_thughur.0010
+		100 = oumma_thughur.0011
+		100 = oumma_thughur.0012
+		100 = oumma_thughur.0013
+		100 = oumma_thughur.0014
+		100 = oumma_thughur.0015
+		100 = oumma_thughur.0016
+		100 = oumma_thughur.0017
+		100 = oumma_thughur.0018
+		100 = oumma_thughur.0019
+		100 = oumma_thughur.0020
+	}
+}
+
+oumma_thughur_war_events = {
+	random_events = {
+		80 = 0
+		100 = oumma_thughur.0110
+		100 = oumma_thughur.0111
+		100 = oumma_thughur.0112
+		100 = oumma_thughur.0113
+		100 = oumma_thughur.0114
+		100 = oumma_thughur.0115
+	}
+}

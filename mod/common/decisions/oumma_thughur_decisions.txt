@@ -1,0 +1,138 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_thughur_story.py : ne pas modifier à la main.
+
+oumma_thughur_raid_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_siege_warfare.dds" }
+	decision_group_type = oumma
+	sort_order = 95
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		oumma_thughur_story_trigger = yes
+	}
+	is_valid = {
+		is_at_war = no
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_thughur }
+			save_scope_as = story
+		}
+		trigger_event = oumma_thughur.0030
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 45
+		modifier = { factor = 1.5 ai_boldness >= 25 }
+		modifier = { factor = 0.5 ai_compassion >= 50 }
+	}
+}
+oumma_thughur_exchange_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/ep3_decision_hold_triumph.dds" }
+	decision_group_type = oumma
+	sort_order = 94
+	ai_check_interval = 24
+	cooldown = { years = 3 }
+	is_shown = {
+		oumma_thughur_story_trigger = yes
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_thughur_captives_tt
+			any_owned_story = {
+				story_type = oumma_story_thughur
+				var:captives >= 25
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_thughur }
+			save_scope_as = story
+		}
+		trigger_event = oumma_thughur.0035
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 55
+	}
+}
+oumma_thughur_houses_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+	decision_group_type = oumma
+	sort_order = 93
+	ai_check_interval = 24
+	cooldown = { years = 4 }
+	is_shown = {
+		oumma_thughur_story_trigger = yes
+	}
+	is_valid = {
+		short_term_gold >= medium_gold_value
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_thughur }
+			save_scope_as = story
+		}
+		trigger_event = oumma_thughur.0037
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 45
+	}
+}
+oumma_thughur_push_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds" }
+	decision_group_type = oumma
+	sort_order = 96
+	ai_check_interval = 24
+	cooldown = { years = 10 }
+	is_shown = {
+		oumma_thughur_story_trigger = yes
+		is_independent_ruler = yes
+	}
+	is_valid = {
+		is_at_war = no
+		custom_tooltip = {
+			text = oumma_thughur_push_ready_tt
+			any_owned_story = {
+				story_type = oumma_story_thughur
+				var:zeal >= 70
+				NOT = { has_variable = pushed }
+			}
+			oumma_thughur_theme_near_trigger = yes
+		}
+		trigger_if = {
+			limit = { exists = title:e_byzantium.holder }
+			NOT = { has_truce = title:e_byzantium.holder }
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { prestige = 300 }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_thughur }
+			save_scope_as = story
+		}
+		trigger_event = oumma_thughur.0039
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 30
+		modifier = {
+			factor = 0
+			exists = title:e_byzantium.holder
+			max_military_strength < title:e_byzantium.holder.max_military_strength
+		}
+	}
+}

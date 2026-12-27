@@ -254,49 +254,6 @@ oumma_mech.0402 = {
 }
 
 #################################################
-# Invasion des steppes (INV-01)
-#################################################
-oumma_mech.0501 = {
-	type = character_event
-	title = oumma_mech.0501.t
-	desc = oumma_mech.0501.desc
-	theme = war
-	left_portrait = { character = root animation = fear }
-	option = {
-		name = oumma_mech.0501.a
-		trigger = { gold >= 100 }
-		remove_short_term_gold = 100
-		add_character_modifier = { modifier = oumma_steppe_tribute_modifier years = 5 }
-		ai_chance = {
-			base = 50
-			modifier = { add = 30 ai_boldness <= -25 }
-		}
-	}
-	option = {
-		name = oumma_mech.0501.b
-		random_list = {
-			50 = {
-				add_character_modifier = { modifier = oumma_steppe_victory_modifier years = 10 }
-				add_prestige = 200
-			}
-			50 = {
-				add_prestige = -100
-				capital_county = {
-					if = {
-						limit = { NOT = { has_county_modifier = oumma_steppe_devastation_modifier } }
-						add_county_modifier = { modifier = oumma_steppe_devastation_modifier years = 10 }
-					}
-				}
-			}
-		}
-		ai_chance = {
-			base = 50
-			modifier = { add = 30 ai_boldness >= 25 }
-		}
-	}
-}
-
-#################################################
 # Choix de l'école juridique (ECO-01)
 #################################################
 oumma_mech.0601 = {

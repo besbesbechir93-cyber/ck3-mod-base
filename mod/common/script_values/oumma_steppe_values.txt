@@ -1,0 +1,61 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_steppe_story.py : ne pas modifier à la main.
+
+# La faim pousse les tentes, la garde des marches en arrête une partie. 0,75 à 1,9 fois la force du souverain attaqué :
+# max_military_strength compte environ la moitié des hommes réellement levés (voir oumma_rival_mahdi_levies).
+oumma_steppe_horde_factor = {
+	value = 0.9
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:hunger
+			divide = 100
+		}
+		subtract = {
+			value = scope:story.var:wall
+			divide = 140
+		}
+		if = {
+			limit = { scope:story = { has_variable = split } }
+			subtract = 0.25
+		}
+	}
+	min = 0.75
+}
+
+oumma_steppe_horde_levies = {
+	value = 6000
+	if = {
+		limit = { exists = scope:defender }
+		value = scope:defender.oumma_rival_opposition_value
+	}
+	multiply = oumma_steppe_horde_factor
+	min = 5000
+	max = 22000
+	round = yes
+}
+
+oumma_steppe_horde_companies = {
+	value = 6000
+	if = {
+		limit = { exists = scope:defender }
+		value = scope:defender.oumma_rival_opposition_value
+	}
+	divide = 550
+	multiply = oumma_steppe_horde_factor
+	min = 6
+	max = 20
+	round = yes
+}
+
+# Volontaires des ribats et clans fidèles : la garde des marches les a préparés, ou non.
+oumma_steppe_allies_levies = {
+	value = 800
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:wall
+			multiply = 30
+		}
+	}
+	round = yes
+}

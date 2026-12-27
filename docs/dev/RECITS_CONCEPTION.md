@@ -1,4 +1,4 @@
-# Grands récits (0.13.0, 0.14.0, 0.15.0)
+# Grands récits (0.13.0 à 0.16.0)
 
 Deux récits longs sur le modèle des story cycles du jeu (l'eunuque de l'empereur, le Cid). Le joueur les voit dans la fenêtre du personnage : figures, jauges, explication. L'ordinateur les vit aussi, avec ses propres choix. Code produit par `tools/gen/v12/`. État : contrôles statiques seulement.
 
@@ -76,3 +76,19 @@ Vérification des cinq récits. Corrigé : thé remplacé (inconnu en Occident m
 **Sources lues** : al-Nasafi et Nasr II, robes d'honneur, Ibn Attash, Hasan-i Sabbah, Abu Sa'id, hôpitaux (essai de la viande, sortie au poulet). **Anecdotes connues de la tradition, non recontrôlées dans une source** : sandale d'al-Mahdi, clé d'Ibn Khalawayh, quatre cents chameaux d'Ibn Abbad, mille dinars du Livre des chansons, poison de Hunayn, grenade d'Ibn Tulun, Épiphanie du Nil, prix du sang, poignard de Sanjar, élève de Fakhr al-Din Razi. Elles arrivent à des personnages de la partie, jamais à leurs héros d'origine.
 
 Coût : tirages une fois par an, fermés par une variable globale ; un seul souverain IA tiré à la fois ; suites des robes réservées au joueur.
+
+## Les frontières (0.16.0)
+
+Trois récits, 114 évènements, 11 décisions, six casus belli. Générateurs : `tools/gen/v13_frontiers/`, base commune `frontier_common.py`. Chaque récit appartient à un siège (`var:seat`) et passe au nouveau titulaire.
+
+| Récit | Début | Jauges | Guerres | Fins |
+| --- | --- | --- | --- | --- |
+| La steppe (`oumma_story_steppe`) | Raid des steppes de la mécanique INV-01, qui n'est plus un tirage | Faim des clans, mur | Le khan attaque avec une vraie armée, pour le royaume pillé ou un duché | Khan battu, installé, vainqueur converti, paix des pâturages ; on peut continuer avec le khan |
+| Le Taurus (`oumma_story_thughur`) | Un émir tient la Cilicie, la haute Mésopotamie ou Alep face à Constantinople | Zèle, Lamos (échanges), captifs | L'empereur attaque le suzerain ; l'émir peut pousser en Anatolie | Place perdue, tenue, poussée gagnée ou perdue |
+| La réponse aux Francs (`oumma_story_franks`) | Des chrétiens autres que l'empereur de Constantinople tiennent Jérusalem | Union des émirs, appel au jihad | Marche sur Jérusalem à 110 ; puis un roi débarque sur la côte | Six fins, dont la trêve, l'habitude et l'empereur qui parlait arabe |
+
+À part : dès qu'une croisade du jeu (`undirected_great_holy_war`, `directed_great_holy_war`) vise un souverain musulman, ce souverain reçoit trois évènements et de vrais renforts, et chaque voisin musulman de rang duc ou plus choisit d'aider ou non.
+
+Sources des scènes dans l'en-tête de chaque générateur. Restent des hypothèses : les effectifs, et toute suite si le joueur gagne ou perd autrement que l'histoire. Le poignard des Assassins est une histoire célèbre, invérifiable.
+
+Coût : départs testés une fois par an avec la condition la moins chère d'abord ; aucune boucle sur tous les souverains hors de ces départs.

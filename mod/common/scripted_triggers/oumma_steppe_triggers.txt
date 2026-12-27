@@ -1,0 +1,19 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_steppe_story.py : ne pas modifier à la main.
+
+# scope = personnage. Un royaume musulman indépendant : plus petit, il subit des raids, pas une invasion.
+oumma_steppe_host_trigger = {
+	is_alive = yes
+	is_landed = yes
+	is_independent_ruler = yes
+	highest_held_title_tier >= tier_kingdom
+	oumma_is_muslim_trigger = yes
+	NOT = { any_owned_story = { story_type = oumma_story_steppe } }
+}
+
+# scope = personnage. Le récit court et la horde n'a pas encore passé le fleuve.
+oumma_steppe_waiting_trigger = {
+	any_owned_story = {
+		story_type = oumma_story_steppe
+		NOT = { has_variable = war }
+	}
+}

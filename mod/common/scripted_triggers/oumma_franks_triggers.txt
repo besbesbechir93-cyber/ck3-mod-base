@@ -1,0 +1,65 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_franks_story.py : ne pas modifier à la main.
+
+# Aucun scope requis. Des chrétiens venus d'ailleurs tiennent Jérusalem (l'empire de Constantinople n'est pas franc).
+oumma_franks_hold_quds_trigger = {
+	title:c_jerusalem.holder.top_liege ?= {
+		has_religion = religion:christianity_religion
+		NOT = { has_title = title:e_byzantium }
+	}
+}
+
+# scope = souverain. Le pays d'où l'on peut répondre : Syrie, Djézireh, Égypte, Irak et leurs bords.
+oumma_franks_host_trigger = {
+	is_alive = yes
+	is_landed = yes
+	is_independent_ruler = yes
+	# Un héritier enfant garde la guerre de son père.
+	OR = {
+		is_adult = yes
+		any_character_war = {
+			OR = {
+				using_cb = oumma_franks_quds_war
+				using_cb = oumma_franks_sea_war
+			}
+		}
+	}
+	highest_held_title_tier >= tier_duchy
+	oumma_is_muslim_trigger = yes
+	capital_county.kingdom ?= {
+		OR = {
+			this = title:k_syria
+			this = title:k_jazira
+			this = title:k_egypt
+			this = title:k_jerusalem
+			this = title:k_mesopotamia
+			this = title:k_armenia
+			this = title:k_anatolia
+			this = title:k_arabia
+		}
+	}
+	NOT = { any_owned_story = { story_type = oumma_story_franks } }
+}
+
+oumma_franks_waiting_trigger = {
+	any_owned_story = {
+		story_type = oumma_story_franks
+		var:phase = 1
+		NOT = { has_variable = war }
+	}
+}
+
+# scope = guerre. Une croisade du jeu.
+oumma_franks_crusade_trigger = {
+	OR = {
+		using_cb = undirected_great_holy_war
+		using_cb = directed_great_holy_war
+	}
+}
+
+# scope = personnage. Une croisade du jeu vise encore ce souverain.
+oumma_franks_under_crusade_trigger = {
+	any_character_war = {
+		oumma_franks_crusade_trigger = yes
+		primary_defender = prev
+	}
+}

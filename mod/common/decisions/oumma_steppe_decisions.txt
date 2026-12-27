@@ -1,0 +1,86 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v13_frontiers/gen_steppe_story.py : ne pas modifier à la main.
+
+oumma_steppe_ribats_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+	decision_group_type = oumma
+	sort_order = 95
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		oumma_steppe_waiting_trigger = yes
+	}
+	is_valid = {
+		short_term_gold >= medium_gold_value
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_steppe }
+			save_scope_as = story
+		}
+		trigger_event = oumma_steppe.0020
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 60
+	}
+}
+oumma_steppe_gifts_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_spend_money.dds" }
+	decision_group_type = oumma
+	sort_order = 94
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		oumma_steppe_waiting_trigger = yes
+	}
+	is_valid = {
+		short_term_gold >= medium_gold_value
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_steppe }
+			save_scope_as = story
+		}
+		trigger_event = oumma_steppe.0021
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 35
+		modifier = { factor = 0.3 ai_boldness >= 50 }
+	}
+}
+oumma_steppe_strike_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_siege_warfare.dds" }
+	decision_group_type = oumma
+	sort_order = 93
+	ai_check_interval = 24
+	cooldown = { years = 4 }
+	is_shown = {
+		oumma_steppe_waiting_trigger = yes
+	}
+	is_valid = {
+		is_at_war = no
+		short_term_gold >= medium_gold_value
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_steppe }
+			save_scope_as = story
+		}
+		trigger_event = oumma_steppe.0022
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 12
+		modifier = { factor = 3 ai_boldness >= 50 }
+	}
+}

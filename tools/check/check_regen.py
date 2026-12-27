@@ -55,6 +55,9 @@ GENERATORS = [
     "tools/gen/v12/gen_lords_goals.py",
     "tools/gen/v12/gen_lords_life.py",
     "tools/gen/v12/gen_fall_story.py",
+    "tools/gen/v13_frontiers/gen_steppe_story.py",
+    "tools/gen/v13_frontiers/gen_thughur_story.py",
+    "tools/gen/v13_frontiers/gen_franks_story.py",
     "tools/gen/l05/gen_l05.py",
     "tools/gen/l06/gen_l06_observer.py",
 ]
