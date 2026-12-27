@@ -193,6 +193,29 @@ oumma_exam_expel_effect = {
 }
 
 # scope = hôte. Trace d'essai : échelle choisie, et droit au grand examen quand l'IA ne l'a pas pris.
+# scope = souverain IA qui tient le grand examen, une fois par an (E-137). Le jeu de base pousse de même son
+# empereur : ai_attempt_to_host_activity dans yearly_on_actions.txt et tgp_dynastic_cycle.txt.
+oumma_exam_ai_host_grand_effect = {
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.16.0|event=exam_grand_attempt|host=[THIS.Char.GetLogName]"
+	}
+	if = {
+		limit = { is_activity_type_on_cooldown = activity_oumma_majlis }
+		ai_attempt_to_host_activity = activity_oumma_furusiyya
+	}
+	else_if = {
+		limit = { is_activity_type_on_cooldown = activity_oumma_furusiyya }
+		ai_attempt_to_host_activity = activity_oumma_majlis
+	}
+	else = {
+		random_list = {
+			50 = { ai_attempt_to_host_activity = activity_oumma_majlis }
+			50 = { ai_attempt_to_host_activity = activity_oumma_furusiyya }
+		}
+	}
+}
+
 oumma_exam_log_scale_effect = {
 	if = {
 		limit = { oumma_test_log_on_trigger = yes }
@@ -201,12 +224,8 @@ oumma_exam_log_scale_effect = {
 			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=grand|host=[THIS.Char.GetLogName]"
 		}
 		else_if = {
-			limit = { oumma_exam_ai_grand_host_trigger = yes short_term_gold >= 150 }
-			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_could_grand|host=[THIS.Char.GetLogName]"
-		}
-		else_if = {
 			limit = { oumma_exam_ai_grand_host_trigger = yes }
-			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_poor|host=[THIS.Char.GetLogName]"
+			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_could_grand|host=[THIS.Char.GetLogName]"
 		}
 		else = { error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_no_right" }
 	}

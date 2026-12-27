@@ -31,6 +31,32 @@ oumma_caliphal_minister_candidate_trigger = {
 	}
 }
 
+# Character scope. The vanilla rule of the council seat that goes with the ministry:
+# without it a title was granted to someone whom the council then refused (E-137).
+oumma_caliphal_fits_ministry_seat_trigger = {
+	trigger_if = {
+		limit = { $TITLE$.var:oumma_caliphal_office_career = flag:vizier }
+		can_be_chancellor_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+	}
+	trigger_else_if = {
+		limit = { $TITLE$.var:oumma_caliphal_office_career = flag:kharaj }
+		can_be_steward_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+	}
+	trigger_else_if = {
+		limit = { $TITLE$.var:oumma_caliphal_office_career = flag:barid }
+		can_be_spymaster_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+	}
+	trigger_else_if = {
+		limit = { $TITLE$.var:oumma_caliphal_office_career = flag:command }
+		can_be_marshal_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+	}
+	trigger_else_if = {
+		limit = { $TITLE$.var:oumma_caliphal_office_career = flag:worship }
+		can_be_court_chaplain_trigger = { COURT_OWNER = title:h_dar_al_islam.holder }
+	}
+	trigger_else = { can_be_councillor_basics_trigger = yes }
+}
+
 # Character scope: the vanilla council rules that every ministry keeps.
 oumma_caliphal_can_sit_as_minister_trigger = {
 	NOT = { has_council_position = councillor_spouse }

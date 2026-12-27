@@ -6,11 +6,26 @@ activity_oumma_majlis = {
 		highest_held_title_tier > tier_barony
 		is_playable_character = yes
 		oumma_is_muslim_trigger = yes
-		ai_activity_war_check = yes
+		trigger_if = {
+			limit = { oumma_exam_ai_grand_host_trigger = no }
+			ai_activity_war_check = yes
+		}
 	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_majlis }
-		is_available_adult = yes
+		# D'après activity_imperial_examination : un souverain IA qui tient le grand examen le tient même en guerre.
+		trigger_if = {
+			limit = { oumma_exam_ai_grand_host_trigger = yes }
+			is_available_quick = {
+				adult = yes
+				alive = yes
+				travel = no
+				imprisoned = no
+				incapable = no
+			}
+			is_in_activity = no
+		}
+		trigger_else = { is_available_adult = yes }
 	}
 	is_valid = {
 		scope:host = {
@@ -65,13 +80,19 @@ activity_oumma_majlis = {
 				}
 				cost = {
 					gold = {
-						add = { value = 100 desc = oumma_majlis_grand }
+						if = {
+							limit = { oumma_exam_ai_grand_host_trigger = no }
+							add = { value = 100 desc = oumma_majlis_grand }
+						}
 					}
 				}
 				ai_will_do = {
 					value = 1000
 					if = {
-						limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 150 } } }
+						limit = {
+							oumma_exam_ai_grand_host_trigger = no
+							NOT = { can_make_expensive_purchase_trigger = { PRICE = 150 } }
+						}
 						add = -1000
 					}
 				}
@@ -112,6 +133,10 @@ activity_oumma_majlis = {
 					trigger_event = { on_action = oumma_exam_opening }
 					if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.11.0|event=majlis_start" debug_log_scopes = yes }
 					oumma_exam_log_scale_effect = yes
+					if = {
+						limit = { oumma_exam_ai_grand_host_trigger = yes }
+						set_variable = { name = oumma_exam_grand_wait value = yes years = 4 }
+					}
 				}
 			}
 			on_phase_active_activity = {
@@ -209,15 +234,14 @@ activity_oumma_majlis = {
 		if = { limit = { any_vassal = { oumma_caliphal_in_service_trigger = yes oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
 		if = { limit = { has_legitimacy = yes legitimacy_level < 3 } add = 20 }
 		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 50 } } } add = -50 }
-		# E-112 : comme l'empereur du jeu de base, qui part de 100 pour l'examen impérial
+		# E-137 : comme l'empereur du jeu de base, 100 sans les malus généraux (peste, voyages), et un grand
+		# examen tous les quatre ans au plus, qu'il soit demandé par oumma_exam_grand_host_yearly ou non.
 		if = {
-			limit = {
-				oumma_exam_ai_grand_host_trigger = yes
-				can_make_expensive_purchase_trigger = { PRICE = 150 }
-			}
-			add = 60
+			limit = { oumma_exam_ai_grand_host_trigger = yes }
+			value = 100
+			if = { limit = { has_variable = oumma_exam_grand_wait } add = -100 }
 		}
-		add = activity_general_ai_will_do_value
+		else = { add = activity_general_ai_will_do_value }
 	}
 	ai_check_interval_by_tier = {
 		barony = 0
@@ -261,14 +285,22 @@ activity_oumma_majlis = {
 	max_province_icons = 5
 	cost = {
 		gold = {
-			add = {
-				value = 50
-				desc = hunt_base_cost
+			if = {
+				limit = { oumma_exam_ai_grand_host_trigger = no }
+				add = {
+					value = 50
+					desc = hunt_base_cost
+				}
 			}
 		}
 	}
 	ui_predicted_cost = {
-		gold = 50
+		gold = {
+			if = {
+				limit = { oumma_exam_ai_grand_host_trigger = no }
+				add = 50
+			}
+		}
 	}
 	cooldown = { years = 3 }
 
@@ -460,11 +492,26 @@ activity_oumma_furusiyya = {
 		highest_held_title_tier > tier_barony
 		is_playable_character = yes
 		oumma_is_muslim_trigger = yes
-		ai_activity_war_check = yes
+		trigger_if = {
+			limit = { oumma_exam_ai_grand_host_trigger = no }
+			ai_activity_war_check = yes
+		}
 	}
 	can_start_showing_failures_only = {
 		NOT = { is_activity_type_on_cooldown = activity_oumma_furusiyya }
-		is_available_adult = yes
+		# D'après activity_imperial_examination : un souverain IA qui tient le grand examen le tient même en guerre.
+		trigger_if = {
+			limit = { oumma_exam_ai_grand_host_trigger = yes }
+			is_available_quick = {
+				adult = yes
+				alive = yes
+				travel = no
+				imprisoned = no
+				incapable = no
+			}
+			is_in_activity = no
+		}
+		trigger_else = { is_available_adult = yes }
 	}
 	is_valid = {
 		scope:host = {
@@ -519,13 +566,19 @@ activity_oumma_furusiyya = {
 				}
 				cost = {
 					gold = {
-						add = { value = 100 desc = oumma_furusiyya_grand }
+						if = {
+							limit = { oumma_exam_ai_grand_host_trigger = no }
+							add = { value = 100 desc = oumma_furusiyya_grand }
+						}
 					}
 				}
 				ai_will_do = {
 					value = 1000
 					if = {
-						limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 150 } } }
+						limit = {
+							oumma_exam_ai_grand_host_trigger = no
+							NOT = { can_make_expensive_purchase_trigger = { PRICE = 150 } }
+						}
 						add = -1000
 					}
 				}
@@ -566,6 +619,10 @@ activity_oumma_furusiyya = {
 					trigger_event = { on_action = oumma_exam_opening }
 					if = { limit = { oumma_test_log_on_trigger = yes } error_log = "OUMMA|v=0.11.0|event=furusiyya_start" debug_log_scopes = yes }
 					oumma_exam_log_scale_effect = yes
+					if = {
+						limit = { oumma_exam_ai_grand_host_trigger = yes }
+						set_variable = { name = oumma_exam_grand_wait value = yes years = 4 }
+					}
 				}
 			}
 			on_phase_active_activity = {
@@ -663,15 +720,14 @@ activity_oumma_furusiyya = {
 		if = { limit = { any_vassal = { oumma_caliphal_in_service_trigger = yes oumma_v06_exam_base_candidate_trigger = yes } } add = 20 }
 		if = { limit = { has_legitimacy = yes legitimacy_level < 3 } add = 20 }
 		if = { limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 50 } } } add = -50 }
-		# E-112 : comme l'empereur du jeu de base, qui part de 100 pour l'examen impérial
+		# E-137 : comme l'empereur du jeu de base, 100 sans les malus généraux (peste, voyages), et un grand
+		# examen tous les quatre ans au plus, qu'il soit demandé par oumma_exam_grand_host_yearly ou non.
 		if = {
-			limit = {
-				oumma_exam_ai_grand_host_trigger = yes
-				can_make_expensive_purchase_trigger = { PRICE = 150 }
-			}
-			add = 60
+			limit = { oumma_exam_ai_grand_host_trigger = yes }
+			value = 100
+			if = { limit = { has_variable = oumma_exam_grand_wait } add = -100 }
 		}
-		add = activity_general_ai_will_do_value
+		else = { add = activity_general_ai_will_do_value }
 	}
 	ai_check_interval_by_tier = {
 		barony = 0
@@ -715,14 +771,22 @@ activity_oumma_furusiyya = {
 	max_province_icons = 5
 	cost = {
 		gold = {
-			add = {
-				value = 50
-				desc = hunt_base_cost
+			if = {
+				limit = { oumma_exam_ai_grand_host_trigger = no }
+				add = {
+					value = 50
+					desc = hunt_base_cost
+				}
 			}
 		}
 	}
 	ui_predicted_cost = {
-		gold = 50
+		gold = {
+			if = {
+				limit = { oumma_exam_ai_grand_host_trigger = no }
+				add = 50
+			}
+		}
 	}
 	cooldown = { years = 3 }
 

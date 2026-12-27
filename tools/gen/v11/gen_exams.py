@@ -629,6 +629,29 @@ oumma_exam_expel_effect = {{
 }}
 
 # scope = hôte. Trace d'essai : échelle choisie, et droit au grand examen quand l'IA ne l'a pas pris.
+# scope = souverain IA qui tient le grand examen, une fois par an (E-137). Le jeu de base pousse de même son
+# empereur : ai_attempt_to_host_activity dans yearly_on_actions.txt et tgp_dynastic_cycle.txt.
+oumma_exam_ai_host_grand_effect = {{
+	if = {{
+		limit = {{ oumma_test_log_on_trigger = yes }}
+		error_log = "OUMMA|v=0.16.0|event=exam_grand_attempt|host=[THIS.Char.GetLogName]"
+	}}
+	if = {{
+		limit = {{ is_activity_type_on_cooldown = activity_oumma_majlis }}
+		ai_attempt_to_host_activity = activity_oumma_furusiyya
+	}}
+	else_if = {{
+		limit = {{ is_activity_type_on_cooldown = activity_oumma_furusiyya }}
+		ai_attempt_to_host_activity = activity_oumma_majlis
+	}}
+	else = {{
+		random_list = {{
+			50 = {{ ai_attempt_to_host_activity = activity_oumma_majlis }}
+			50 = {{ ai_attempt_to_host_activity = activity_oumma_furusiyya }}
+		}}
+	}}
+}}
+
 oumma_exam_log_scale_effect = {{
 	if = {{
 		limit = {{ oumma_test_log_on_trigger = yes }}
@@ -637,12 +660,8 @@ oumma_exam_log_scale_effect = {{
 			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=grand|host=[THIS.Char.GetLogName]"
 		}}
 		else_if = {{
-			limit = {{ oumma_exam_ai_grand_host_trigger = yes short_term_gold >= 150 }}
-			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_could_grand|host=[THIS.Char.GetLogName]"
-		}}
-		else_if = {{
 			limit = {{ oumma_exam_ai_grand_host_trigger = yes }}
-			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_poor|host=[THIS.Char.GetLogName]"
+			error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_could_grand|host=[THIS.Char.GetLogName]"
 		}}
 		else = {{ error_log = "OUMMA|v=0.11.0|event=exam_scale|scale=modest_no_right" }}
 	}}
@@ -1078,8 +1097,33 @@ def option(key, body):
     return f"\t\t\t{key} = {{\n{body}\t\t\t}}\n"
 
 
+# E-137 : gratuit pour l'IA qui tient le grand examen, comme l'examen impérial du jeu de base (is_ai = no, sinon 0).
+# Le trésor d'une cour administrative est à part : son hégémon avait trop peu d'or à lui pour payer.
 def gold(key, n):
-    return f"\t\t\t\tcost = {{\n\t\t\t\t\tgold = {{\n\t\t\t\t\t\tadd = {{ value = {n} desc = {key} }}\n\t\t\t\t\t}}\n\t\t\t\t}}\n"
+    return (f"\t\t\t\tcost = {{\n\t\t\t\t\tgold = {{\n\t\t\t\t\t\tif = {{\n\t\t\t\t\t\t\tlimit = {{ oumma_exam_ai_grand_host_trigger = no }}\n"
+            f"\t\t\t\t\t\t\tadd = {{ value = {n} desc = {key} }}\n\t\t\t\t\t\t}}\n\t\t\t\t\t}}\n\t\t\t\t}}\n")
+
+
+COST = """	cost = {
+		gold = {
+			if = {
+				limit = { oumma_exam_ai_grand_host_trigger = no }
+				add = {
+					value = 50
+					desc = hunt_base_cost
+				}
+			}
+		}
+	}
+	ui_predicted_cost = {
+		gold = {
+			if = {
+				limit = { oumma_exam_ai_grand_host_trigger = no }
+				add = 50
+			}
+		}
+	}
+"""
 
 
 WINDOW = """	window_characters = {
@@ -1186,14 +1230,29 @@ def activity(key, track, district, scale, scale_opts, header, bg, pulses, anims,
 					if = { limit = { has_legitimacy = yes legitimacy_level < 3 } add = 40 }
 				}
 """))
+    war = "\t\tai_activity_war_check = yes\n"
+    assert war in g8.IS_SHOWN
+    shown = g8.IS_SHOWN.replace(war, "\t\ttrigger_if = {\n\t\t\tlimit = { oumma_exam_ai_grand_host_trigger = no }\n\t\t\tai_activity_war_check = yes\n\t\t}\n")
     body = f"""{a} = {{
 	notify_player_can_join_activity = yes
 
 	is_shown = {{
-{g8.IS_SHOWN}	}}
+{shown}	}}
 	can_start_showing_failures_only = {{
 		NOT = {{ is_activity_type_on_cooldown = {a} }}
-		is_available_adult = yes
+		# D'après activity_imperial_examination : un souverain IA qui tient le grand examen le tient même en guerre.
+		trigger_if = {{
+			limit = {{ oumma_exam_ai_grand_host_trigger = yes }}
+			is_available_quick = {{
+				adult = yes
+				alive = yes
+				travel = no
+				imprisoned = no
+				incapable = no
+			}}
+			is_in_activity = no
+		}}
+		trigger_else = {{ is_available_adult = yes }}
 	}}
 	is_valid = {{
 		scope:host = {{
@@ -1241,6 +1300,10 @@ def activity(key, track, district, scale, scale_opts, header, bg, pulses, anims,
 					trigger_event = {{ on_action = oumma_exam_opening }}
 					{g8.log(key.replace("oumma_", "") + "_start").replace("v=" + g8.V, "v=0.11.0")}
 					oumma_exam_log_scale_effect = yes
+					if = {{
+						limit = {{ oumma_exam_ai_grand_host_trigger = yes }}
+						set_variable = {{ name = oumma_exam_grand_wait value = yes years = 4 }}
+					}}
 				}}
 			}}
 			on_phase_active_activity = {{
@@ -1338,15 +1401,14 @@ def activity(key, track, district, scale, scale_opts, header, bg, pulses, anims,
 		if = {{ limit = {{ any_vassal = {{ oumma_caliphal_in_service_trigger = yes oumma_v06_exam_base_candidate_trigger = yes }} }} add = 20 }}
 		if = {{ limit = {{ has_legitimacy = yes legitimacy_level < 3 }} add = 20 }}
 		if = {{ limit = {{ NOT = {{ can_make_expensive_purchase_trigger = {{ PRICE = 50 }} }} }} add = -50 }}
-		# E-112 : comme l'empereur du jeu de base, qui part de 100 pour l'examen impérial
+		# E-137 : comme l'empereur du jeu de base, 100 sans les malus généraux (peste, voyages), et un grand
+		# examen tous les quatre ans au plus, qu'il soit demandé par oumma_exam_grand_host_yearly ou non.
 		if = {{
-			limit = {{
-				oumma_exam_ai_grand_host_trigger = yes
-				can_make_expensive_purchase_trigger = {{ PRICE = 150 }}
-			}}
-			add = 60
+			limit = {{ oumma_exam_ai_grand_host_trigger = yes }}
+			value = 100
+			if = {{ limit = {{ has_variable = oumma_exam_grand_wait }} add = -100 }}
 		}}
-		add = activity_general_ai_will_do_value
+		else = {{ add = activity_general_ai_will_do_value }}
 	}}
 {g8.AI_TIERS % (120, 96, 72, 60, 60)}
 	ai_will_select_province = {{
@@ -1380,7 +1442,7 @@ def activity(key, track, district, scale, scale_opts, header, bg, pulses, anims,
 	province_filter = domain
 	ai_province_filter = capital
 	max_province_icons = 5
-{g8.cost_block("gold", 50)}	cooldown = {{ years = 3 }}
+{COST}	cooldown = {{ years = 3 }}
 
 	pulse_actions = {{
 		entries = {{ {pulses} }}
@@ -1476,7 +1538,10 @@ def activity(key, track, district, scale, scale_opts, header, bg, pulses, anims,
 AI_GRAND = """				ai_will_do = {
 					value = 1000
 					if = {
-						limit = { NOT = { can_make_expensive_purchase_trigger = { PRICE = 150 } } }
+						limit = {
+							oumma_exam_ai_grand_host_trigger = no
+							NOT = { can_make_expensive_purchase_trigger = { PRICE = 150 } }
+						}
 						add = -1000
 					}
 				}

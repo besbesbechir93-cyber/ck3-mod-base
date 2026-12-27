@@ -1516,6 +1516,28 @@ oumma_exam_opening = {{
 	}}
 }}
 
+# Le grand examen des califes et des empereurs IA (E-137)
+yearly_playable_pulse = {{ on_actions = {{ oumma_exam_grand_host_yearly }} }}
+
+oumma_exam_grand_host_yearly = {{
+	trigger = {{
+		is_ai = yes
+		highest_held_title_tier > tier_barony
+		oumma_exam_ai_grand_host_trigger = yes
+		oumma_is_muslim_trigger = yes
+		NOT = {{ has_variable = oumma_exam_grand_wait }}
+		is_available_quick = {{
+			adult = yes
+			alive = yes
+			travel = no
+			imprisoned = no
+			incapable = no
+		}}
+		is_in_activity = no
+	}}
+	effect = {{ oumma_exam_ai_host_grand_effect = yes }}
+}}
+
 """ + pool("oumma_exam_assembly_pulse", [10, 11, 20, 21, 22, 30, 31, 40, 41])
             + pool("oumma_exam_preparation_pulse", [50, 51, 60, 61, 62, 63, 64, 65, 66, 67, 70, 71, 80, 81])
             + pool("oumma_exam_trial_candidate_pulse", [100, 101, 102, 110, 111, 112])
