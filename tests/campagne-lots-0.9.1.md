@@ -250,3 +250,13 @@ Nouvelle partie. Chargement : aucune ligne `oumma_sufi`, `oumma_veil`, `oumma_co
 | Émir de Kairouan | Le prêcheur du récit du Mahdi, jamais le missionnaire du « Sens caché » |
 | Calife qui a prêté serment en secret | « Dire le nom de l'imam » refuse, avec la raison |
 | Mort d'un joueur avec deux récits | L'héritier reçoit chacun une seule fois |
+
+## 16. Suites de la partie 867-950 (E-138)
+
+| Situation | Attendu |
+| --- | --- |
+| Omeyyade devenu empereur d'Espagne, al-Andalus confié à un vassal | Le récit de Cordoue continue avec lui et passe à son héritier |
+| Étendard levé puis perdu | « Ceux qui reviennent », dix ans d'attente ; au troisième échec, « Le troisième étendard » et fin du récit |
+| Étendard gagné | « Une terre où poser le livre » |
+| Gouverneur d'un État administratif | « Lever l'étendard » refuse, avec la raison |
+| Fatimides sans joueur, 931 à 975 | Au moins une marche sur l'Égypte dans la plupart des parties |

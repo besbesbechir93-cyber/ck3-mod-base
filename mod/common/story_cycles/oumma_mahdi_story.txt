@@ -257,7 +257,7 @@ oumma_story_mahdi = {
 				}
 			}
 			triggered_effect = {
-				trigger = { var:phase = 3 var:beats >= 26 }
+				trigger = { var:phase = 3 var:beats >= 26 current_date >= 975.1.1 }
 				effect = { story_owner = { trigger_event = oumma_mahdi.0532 } }
 			}
 			triggered_effect = {

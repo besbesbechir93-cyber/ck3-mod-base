@@ -43,7 +43,8 @@ def cmod(k, y):
 
 
 def scripts():
-    fig = cycle(S, KEY, "story_icon_palace_politics", "desert", [("renown", 10), ("right", 10)], ("friend", "preacher", "hidden_heir"), "",
+    fig = cycle(S, KEY, "story_icon_palace_politics", "desert", [("renown", 10), ("right", 10)], ("friend", "preacher", "hidden_heir"),
+                "set_variable = { name = banners_lost value = 0 }\n",
                 """if = {
 	limit = { story_owner.player_heir ?= { is_alive = yes oumma_is_muslim_trigger = yes } }
 	make_story_owner = story_owner.player_heir
@@ -98,10 +99,56 @@ oumma_claim_companion_effect = {
 	oumma_claim_figures_effect = yes
 }
 
+# scope = récit, chaque mois. La guerre de l'étendard est-elle finie, et comment ?
+oumma_claim_banner_outcome_effect = {
+	if = {
+		limit = {
+			has_variable = banner_war
+			story_owner = { any_character_war = { primary_attacker = root.story_owner } }
+		}
+		set_variable = { name = banner_fought value = yes }
+	}
+	# Aucune guerre n'a commencé (pas de voisin à attaquer) : ce n'est pas une défaite.
+	else_if = {
+		limit = {
+			has_variable = banner_war
+			NOT = { has_variable = banner_begins }
+			NOT = { has_variable = banner_fought }
+		}
+		remove_variable = banner_war
+	}
+	else_if = {
+		limit = {
+			has_variable = banner_war
+			has_variable = banner_fought
+			story_owner = {
+				is_alive = yes
+			}
+		}
+		remove_variable = banner_war
+		if = {
+			limit = { oumma_claim_banner_won_trigger = yes }
+			story_owner = { trigger_event = oumma_claim.0208 }
+			""" + log("claimant_banner_end", "|how=won").replace("\n", "\n\t\t\t").rstrip("\t") + """
+		}
+		else = {
+			change_variable = { name = banners_lost add = 1 }
+			set_variable = { name = banner_defeat value = yes years = 10 }
+			if = {
+				limit = { var:banners_lost >= 3 }
+				story_owner = { trigger_event = oumma_claim.0209 }
+			}
+			else = { story_owner = { trigger_event = oumma_claim.0207 } }
+			""" + log("claimant_banner_end", "|how=lost").replace("\n", "\n\t\t\t").rstrip("\t") + """
+		}
+	}
+}
+
 # scope = récit, chaque mois.
 oumma_claim_upkeep_effect = {
 	save_scope_as = story
 	oumma_claim_figures_effect = yes
+	oumma_claim_banner_outcome_effect = yes
 	if = {
 		limit = { story_owner = { oumma_is_muslim_trigger = no } }
 		end_story = yes
@@ -169,16 +216,41 @@ oumma_claim_raise_banner_effect = {
 				}
 			}
 		}
-		spawn_army = {
-			name = oumma_claim_army
-			levies = oumma_claim_levies
-			men_at_arms = { type = light_horsemen stacks = 3 }
-			men_at_arms = { type = bowmen stacks = 3 }
-			location = root.location
-			uses_supply = no
-			inheritable = yes
+		if = {
+			limit = {
+				exists = scope:foe
+				OR = {
+					exists = scope:goal
+					is_independent_ruler = no
+				}
+			}
+			spawn_army = {
+				name = oumma_claim_army
+				levies = oumma_claim_levies
+				men_at_arms = { type = light_horsemen stacks = oumma_claim_companies }
+				men_at_arms = { type = bowmen stacks = oumma_claim_companies }
+				location = root.location
+				uses_supply = no
+				inheritable = yes
+			}
 		}
-		scope:story = { set_variable = { name = banner value = yes years = 6 } }
+		scope:story = {
+			set_variable = { name = banner value = yes years = 6 }
+			# L'issue de la guerre est lue chaque mois par oumma_claim_banner_outcome_effect.
+			set_variable = { name = banner_war value = yes }
+			set_variable = { name = banner_begins value = yes days = 40 }
+			remove_variable = banner_fought
+			remove_variable = banner_goal
+			remove_variable = banner_landless
+			if = {
+				limit = { scope:claimant = { is_landless_adventurer = yes } }
+				set_variable = { name = banner_landless value = yes }
+			}
+			if = {
+				limit = { exists = scope:goal }
+				set_variable = { name = banner_goal value = scope:goal }
+			}
+		}
 		""" + log("claimant_banner", "|who=[THIS.Char.GetLogName]").replace("\n", "\n\t\t").rstrip("\t") + """
 	}
 }
@@ -212,7 +284,7 @@ oumma_claim_pick_neighbor_effect = {
 }
 """)
     S.put("common/script_values/oumma_claim_values.txt", """
-# Les fidèles en armes, selon la renommée : 800 à 5 300.
+# Les fidèles en armes, selon la renommée et la force de l'adversaire : 800 à 10 300.
 oumma_claim_levies = {
 	value = 800
 	if = {
@@ -222,7 +294,51 @@ oumma_claim_levies = {
 			multiply = 45
 		}
 	}
+	# Plus le maître est grand, plus il a de mécontents. scope:foe = souverain attaqué.
+	if = {
+		limit = {
+			exists = scope:story
+			exists = scope:foe
+		}
+		add = {
+			value = scope:foe.max_military_strength
+			multiply = {
+				value = scope:story.var:renown
+				divide = 200
+			}
+			max = 5000
+		}
+	}
 	round = yes
+}
+
+oumma_claim_companies = {
+	value = 3
+	if = {
+		limit = { exists = scope:foe }
+		add = {
+			value = scope:foe.max_military_strength
+			divide = 2000
+			max = 5
+		}
+	}
+	round = yes
+}
+
+# scope = prétendant IA : ses forces et les fidèles attendus.
+oumma_claim_hope = {
+	value = max_military_strength
+	add = 5000
+	multiply = 1.25
+}
+
+# scope = souverain visé : déjà en guerre, il ne peut opposer que la moitié de ses forces.
+oumma_claim_foe_weight = {
+	value = max_military_strength
+	if = {
+		limit = { is_at_war = yes }
+		multiply = 0.5
+	}
 }
 """)
     S.put("common/scripted_triggers/oumma_claim_triggers.txt", """
@@ -252,6 +368,35 @@ oumma_claim_story_trigger = {
 		story_type = oumma_story_claimant
 		var:phase < 3
 	}
+}
+
+# scope = récit. La terre visée est tenue ; sans terre visée, l'indépendance est acquise.
+oumma_claim_banner_won_trigger = {
+	trigger_if = {
+		limit = { has_variable = banner_goal }
+		OR = {
+			var:banner_goal.holder ?= story_owner
+			# Un aventurier reçoit les comtés, le titre de duché ne suit pas toujours.
+			AND = {
+				has_variable = banner_landless
+				story_owner = { is_landed = yes }
+			}
+		}
+	}
+	trigger_else = { story_owner = { is_independent_ruler = yes is_landed = yes } }
+}
+
+# scope = prétendant IA. Il attend une chance : un maître faible, ou occupé ailleurs.
+oumma_claim_banner_chance_trigger = {
+	trigger_if = {
+		limit = { is_landless_adventurer = yes }
+		location.county.holder.top_liege ?= { oumma_claim_foe_weight <= root.oumma_claim_hope }
+	}
+	trigger_else_if = {
+		limit = { is_independent_ruler = no }
+		liege ?= { oumma_claim_foe_weight <= root.oumma_claim_hope }
+	}
+	trigger_else = { always = yes }
 }
 
 # scope = prétendant qui tient une terre à lui.
@@ -285,7 +430,10 @@ oumma_claim_ready_land_trigger = {
                     "oumma_claim_story_trigger = yes\nany_owned_story = {\n\tstory_type = oumma_story_claimant\n\tvar:phase = 2\n}\n",
                     ds + "oumma_claim_raise_banner_effect = yes\n",
                     valid="is_at_war = no\ncustom_tooltip = {\n\ttext = oumma_claim_renown_40_tt\n\tany_owned_story = {\n\t\tstory_type = oumma_story_claimant\n\t\tvar:renown >= 40\n\t}\n}\n"
-                          "custom_tooltip = {\n\ttext = oumma_claim_banner_place_tt\n\tOR = {\n\t\tis_landless_adventurer = no\n\t\tlocation.county.holder.top_liege ?= { NOT = { this = root } }\n\t}\n}\n",
+                          "custom_tooltip = {\n\ttext = oumma_claim_banner_place_tt\n\tOR = {\n\t\tis_landless_adventurer = no\n\t\tlocation.county.holder.top_liege ?= { NOT = { this = root } }\n\t}\n}\n"
+                          "custom_tooltip = {\n\ttext = oumma_claim_banner_admin_tt\n\tNAND = {\n\t\tis_independent_ruler = no\n\t\tgovernment_has_mechanic = administrative\n\t}\n}\n"
+                          + "custom_tooltip = {\n\ttext = oumma_claim_banner_defeat_tt\n\tany_owned_story = {\n\t\tstory_type = oumma_story_claimant\n\t\tNOT = { has_variable = banner_defeat }\n\t}\n}\n",
+                    ai_mods="modifier = {\n\tfactor = 0\n\toumma_claim_banner_chance_trigger = no\n}",
                     years=6, ai=60, picture="decision_levy_outcasts", sort=92)
     dec += decision(S, "oumma_claim_proclaim_decision", ("Recevoir le serment", "Receive the Oath"),
                     ("Une main tendue, une autre qui la serre. C'est tout. C'est ainsi qu'on fait un calife depuis le premier jour, et le reste, les palais, les tambours, les poètes, n'est venu qu'après.",
@@ -312,8 +460,10 @@ oumma_claim_ready_land_trigger = {
         (NS + "_right_60_tt", "Votre droit au califat atteint 60", "Your right to the caliphate is at least 60"),
         (NS + "_land_tt", "Vous êtes un souverain indépendant, duc ou plus", "You are an independent ruler of at least ducal rank"),
         (NS + "_banner_place_tt", "Vous vous trouvez sur les terres d'un autre", "You are on another ruler's land"),
-        (NS + "_banner_tt", "Vos fidèles prennent les armes. Aventurier, vous attaquez le duché où vous campez. Vassal, vous réclamez l'indépendance. Souverain, vous revendiquez le duché d'un voisin.",
-         "Your followers take up arms. As an adventurer, you attack the duchy where you are camped. As a vassal, you demand independence. As a sovereign, you claim a neighbor's duchy."),
+        (NS + "_banner_tt", "Vos fidèles prennent les armes. Aventurier, vous attaquez le duché où vous campez. Vassal, vous réclamez l'indépendance. Souverain, vous revendiquez le duché d'un voisin. Après une défaite, il faut attendre dix ans ; à la troisième, le rêve s'éteint.",
+         "Your followers take up arms. As an adventurer, you attack the duchy where you are camped. As a vassal, you demand independence. As a sovereign, you claim a neighbor's duchy. After a defeat you must wait ten years; the third ends the dream."),
+        (NS + "_banner_admin_tt", "Vous n'êtes pas le gouverneur nommé d'un État administratif", "You are not an appointed governor of an administrative realm"),
+        (NS + "_banner_defeat_tt", "Dix ans ont passé depuis votre dernière défaite", "Ten years have passed since your last defeat"),
         (NS + "_army", "Fidèles en armes", "Armed Followers"),
         (NS + "_proclaimed_tt", "Vous devenez calife. Si votre foi a déjà un calife, vous devenez son rival.", "You become caliph. If your faith already has a caliph, you become a rival."),
         (NS + "_imam_tt", "Votre foi ne connaît pas de calife. Vos fidèles vous élisent imam, et votre maison en garde l'honneur.", "Your faith knows no caliph. Your followers elect you imam, and your house keeps the honor."),
@@ -606,6 +756,31 @@ def events():
            opt("Je m'en souviens.", "I remember.", Q(5) + "add_stress = medium_stress_gain\n", 30),
            opt("Qui l'a laissée entrer ?", "Who let her in?", Q(-20) + R(-5) + stress(compassionate="major", callous="-minor"), 10),
        ], left=("root", "shame"), theme="faith", bg="study", trigger=GT + "scope:story = { has_variable = promised_all }", once=True)
+
+    ev(207, ("Ceux qui reviennent", "Those Who Come Back"),
+       ("Ils reviennent par deux ou trois, la nuit, sans leurs lances. On les compte à la porte, et on s'arrête de compter quand le nombre devient trop petit. L'étendard est arrivé enroulé autour d'un blessé, faute de bandages. Une femme cherche son frère dans la cour. Elle demande aux gens, un par un, très poliment.",
+        "They come back in twos and threes, at night, without their spears. We count them at the gate, and stop counting when the number grows too small. The banner arrived wrapped around a wounded man, for want of bandages. A woman is looking for her brother in the courtyard. She asks people, one by one, very politely."),
+       [
+           opt("L'aider à chercher.", "Help her look.", R(-15) + Q(10) + stress(compassionate="-medium", callous="medium"), 45),
+           opt("Laver l'étendard. Il resservira.", "Wash the banner. It will be used again.", R(-20) + "add_prestige = minor_prestige_gain\n" + stress(stubborn="-medium", brave="-minor", craven="medium"), 40),
+           opt("C'est assez. Que chacun rentre chez soi.", "Enough. Let everyone go home.", "add_stress = medium_stress_loss\nadd_piety = medium_piety_gain\nhidden_effect = { scope:story = { end_story = yes } }\n", 15, "ai_value_modifier = { ai_boldness = -0.3 }"),
+       ], left=("root", "grief"), theme="war", bg="courtyard", trigger=GT)
+
+    ev(208, ("Une terre où poser le livre", "A Land to Lay the Book On"),
+       ("On m'a remis des clés. Il y en a trente et une, et personne ne sait ce qu'ouvre la plus grande. Les fidèles ont dormi dans de vrais lits, puis sont redescendus dormir dans la cour, par habitude. Ce matin, un paysan est venu se plaindre d'un impôt. J'ai mis un moment à comprendre que cet impôt, c'était moi.",
+        "They handed me the keys. There are thirty-one of them, and nobody knows what the largest one opens. My followers slept in real beds, then went back down to sleep in the courtyard, out of habit. This morning a peasant came to complain about a tax. It took me a moment to understand that the tax was me."),
+       [
+           opt("Le remettre. Il racontera cela plus loin.", "Waive it. He will tell the story elsewhere.", R(20) + Q(10) + stress(generous="-medium", greedy="medium"), 50),
+           opt("Lui expliquer à quoi il servira.", "Explain what it will be used for.", R(10) + Q(15) + legit("minor_legitimacy_gain") + stress(diligent="-minor", just="-minor"), 50),
+       ], left=("root", "personality_content"), theme="crown", bg="throne_room", trigger=GT)
+
+    ev(209, ("Le troisième étendard", "The Third Banner"),
+       ("Le premier est resté dans un fleuve. Le deuxième a servi de linceul. Du troisième, on m'a rapporté la hampe, et l'homme qui la tenait m'a demandé, sans méchanceté, s'il fallait en couper une autre. J'ai regardé autour de moi. Ils étaient onze. Tous attendaient que je dise non.",
+        "The first one stayed in a river. The second served as a shroud. Of the third they brought me the pole, and the man who held it asked me, without malice, whether another should be cut. I looked around. There were eleven of them. All of them were waiting for me to say no."),
+       [
+           opt("Non.", "No.", "add_stress = major_stress_loss\nadd_piety = major_piety_gain\nhidden_effect = { scope:story = { end_story = yes } }\n", 60),
+           opt("Garder la hampe. Pour un fils, peut-être.", "Keep the pole. For a child, perhaps.", "add_prestige = major_prestige_gain\nhidden_effect = { scope:story = { end_story = yes } }\n" + stress(ambitious="medium"), 40),
+       ], left=("root", "sadness"), theme="war", bg="army_camp", trigger=GT)
 
     ev(290, ("La main tendue", "The Outstretched Hand"),
        ("La mosquée est pleine et personne ne parle. Il faut que quelqu'un commence. C'est toujours comme cela, m'a dit un vieux : un long silence, et puis un homme se lève, et tout le reste du monde devient ce qu'il est devenu parce que cet homme s'est levé. J'ai tendu la main. Elle tremble un peu. J'espère que cela ne se voit pas du dernier rang.",
