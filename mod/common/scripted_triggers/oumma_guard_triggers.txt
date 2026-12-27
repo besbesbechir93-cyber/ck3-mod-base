@@ -8,6 +8,14 @@ oumma_guard_host_trigger = {
 	oumma_l01_caliph_trigger = yes
 	highest_held_title_tier >= tier_kingdom
 	NOT = { capital_province ?= { geographical_region = oumma_grand_dar_hispania } }
+	NOT = {
+		any_owned_story = {
+			OR = {
+				story_type = oumma_story_claimant
+				story_type = oumma_story_almohad
+			}
+		}
+	}
 }
 
 oumma_guard_in_story_trigger = {

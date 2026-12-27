@@ -1,0 +1,171 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_claimant_story.py : ne pas modifier à la main.
+
+# scope = récit. Les visages montrés dans la fenêtre.
+oumma_claim_figures_effect = {
+	clear_variable_list = figures
+	if = {
+		limit = { var:friend ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:friend }
+	}
+	if = {
+		limit = { var:preacher ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:preacher }
+	}
+	if = {
+		limit = { var:hidden_heir ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:hidden_heir }
+	}
+}
+
+# scope = personnage. $PATH$ : blood, learning, awaited, chosen ou hidden.
+oumma_claim_start_effect = {
+	save_scope_as = claimant
+	create_story = {
+		type = oumma_story_claimant
+		save_scope_as = story
+	}
+	scope:story = { set_variable = { name = path_$PATH$ value = yes } }
+	set_global_variable = { name = oumma_claim_recent value = yes years = 25 }
+	if = {
+		limit = { oumma_test_log_on_trigger = yes }
+		error_log = "OUMMA|v=0.13.0|event=claimant_story|path=$PATH$|who=[THIS.Char.GetLogName]"
+		oumma_log_date_effect = yes
+	}
+}
+
+# scope = récit. Un compagnon : $ROLE$ friend, preacher ou hidden_heir.
+oumma_claim_companion_effect = {
+	story_owner = { save_scope_as = claimant }
+	create_character = {
+		employer = scope:claimant
+		gender_female_chance = 0
+		age = $AGE$
+		faith = scope:claimant.faith
+		rite = scope:claimant.rite
+		culture = scope:claimant.culture
+		dynasty = none
+		trait = $EDUCATION$
+		random_traits = yes
+		save_scope_as = companion
+	}
+	set_variable = { name = $ROLE$ value = scope:companion }
+	oumma_claim_figures_effect = yes
+}
+
+# scope = récit, chaque mois.
+oumma_claim_upkeep_effect = {
+	save_scope_as = story
+	oumma_claim_figures_effect = yes
+	if = {
+		limit = { story_owner = { oumma_is_muslim_trigger = no } }
+		end_story = yes
+	}
+	# Devenu calife, par ce récit ou par un autre chemin.
+	else_if = {
+		limit = {
+			var:phase < 3
+			story_owner = { oumma_is_caliph_trigger = yes }
+		}
+		set_variable = { name = phase value = 3 }
+		set_variable = { name = beats value = 0 }
+		story_owner = { trigger_event = { id = oumma_claim.0300 days = 3 } }
+	}
+	else_if = {
+		limit = {
+			var:phase = 3
+			story_owner = { oumma_is_caliph_trigger = no }
+		}
+		story_owner = { trigger_event = oumma_claim.0391 }
+		end_story = yes
+	}
+	else_if = {
+		limit = { var:renown <= 0 }
+		story_owner = { trigger_event = oumma_claim.0392 }
+		end_story = yes
+	}
+}
+
+# scope = prétendant. L'étendard est levé, selon sa condition.
+oumma_claim_raise_banner_effect = {
+	save_scope_as = claimant
+	custom_tooltip = oumma_claim_banner_tt
+	hidden_effect = {
+		if = {
+			limit = { is_landless_adventurer = yes }
+			location.county.duchy = { save_scope_as = goal }
+			location.county.holder.top_liege = { save_scope_as = foe }
+			add_pressed_claim = scope:goal
+			start_war = {
+				cb = ep3_laamp_adventurer_duchy_invasion
+				target = scope:foe
+				claimant = root
+				target_title = scope:goal
+			}
+		}
+		else_if = {
+			limit = { is_independent_ruler = no }
+			liege = { save_scope_as = foe }
+			start_war = {
+				cb = independence_war
+				target = scope:foe
+			}
+		}
+		else = {
+			oumma_claim_pick_neighbor_effect = yes
+			if = {
+				limit = { exists = scope:goal }
+				add_pressed_claim = scope:goal
+				start_war = {
+					cb = claim_cb
+					target = scope:foe
+					claimant = scope:claimant
+					target_title = scope:goal
+				}
+			}
+		}
+		spawn_army = {
+			name = oumma_claim_army
+			levies = oumma_claim_levies
+			men_at_arms = { type = light_horsemen stacks = 3 }
+			men_at_arms = { type = bowmen stacks = 3 }
+			location = root.location
+			uses_supply = no
+			inheritable = yes
+		}
+		scope:story = { set_variable = { name = banner value = yes years = 6 } }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.13.0|event=claimant_banner|who=[THIS.Char.GetLogName]"
+			oumma_log_date_effect = yes
+		}
+
+	}
+}
+
+# scope = souverain indépendant. Le duché d'un voisin musulman, ou à défaut d'un autre voisin.
+oumma_claim_pick_neighbor_effect = {
+	random_neighboring_top_liege_realm_owner = {
+		limit = {
+			NOT = { is_allied_to = root }
+			NOT = { has_truce = root }
+		}
+		weight = {
+			base = 1
+			modifier = { add = 10 oumma_is_muslim_trigger = yes }
+		}
+		save_scope_as = foe
+		random_sub_realm_county = {
+			limit = {
+				duchy.holder ?= { target_is_same_character_or_above = scope:foe }
+			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 20
+					any_neighboring_county = { holder.top_liege = root }
+				}
+			}
+			duchy = { save_scope_as = goal }
+		}
+	}
+}

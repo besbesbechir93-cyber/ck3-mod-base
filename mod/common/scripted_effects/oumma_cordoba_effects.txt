@@ -1,0 +1,157 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_cordoba_story.py : ne pas modifier à la main.
+
+# scope = récit. Les visages montrés dans la fenêtre.
+oumma_cordoba_figures_effect = {
+	clear_variable_list = figures
+	if = {
+		limit = { var:cadi ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:cadi }
+	}
+	if = {
+		limit = { var:physician ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:physician }
+	}
+	if = {
+		limit = { var:clerk ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:clerk }
+	}
+	if = {
+		limit = { var:rebel ?= { is_alive = yes } }
+		add_to_variable_list = { name = figures target = var:rebel }
+	}
+}
+
+# Portée nulle, au lancement puis chaque année.
+oumma_cordoba_start_effect = {
+	if = {
+		limit = {
+			current_date < 1031.1.1
+			NOT = { has_global_variable = oumma_cordoba_done }
+			title:k_andalusia.holder ?= { oumma_cordoba_host_trigger = yes }
+		}
+		title:k_andalusia.holder = {
+			save_scope_as = host
+			create_story = {
+				type = oumma_story_cordoba
+				save_scope_as = story
+			}
+			trigger_event = { id = oumma_cordoba.0001 days = 12 }
+			if = {
+				limit = { oumma_test_log_on_trigger = yes }
+				error_log = "OUMMA|v=0.13.0|event=cordoba_story|who=[THIS.Char.GetLogName]"
+				oumma_log_date_effect = yes
+			}
+
+		}
+	}
+}
+
+# scope = récit. Le trône est passé à un autre Omeyyade, ou à une autre maison.
+oumma_cordoba_transfer_effect = {
+	save_scope_as = story
+	if = {
+		limit = { title:k_andalusia.holder ?= { oumma_cordoba_host_trigger = yes } }
+		title:k_andalusia.holder = { save_scope_as = new_host }
+		make_story_owner = scope:new_host
+		oumma_cordoba_figures_effect = yes
+		scope:new_host = { trigger_event = { id = oumma_cordoba.0090 days = 15 } }
+	}
+	else = { end_story = yes }
+}
+
+# scope = récit, chaque mois.
+oumma_cordoba_upkeep_effect = {
+	save_scope_as = story
+	oumma_cordoba_figures_effect = yes
+	if = {
+		limit = { NOT = { title:k_andalusia.holder ?= story_owner } }
+		oumma_cordoba_transfer_effect = yes
+	}
+	else_if = {
+		limit = {
+			var:phase = 1
+			story_owner = { oumma_is_caliph_trigger = yes }
+		}
+		set_variable = { name = phase value = 2 }
+		set_variable = { name = beats value = 0 }
+	}
+	else_if = {
+		limit = {
+			var:phase = 1
+			current_date >= 1040.1.1
+		}
+		end_story = yes
+	}
+}
+
+# scope = récit. Un personnage de la cour : $ROLE$ cadi, physician, clerk ou rebel.
+oumma_cordoba_person_effect = {
+	story_owner = { save_scope_as = host }
+	create_character = {
+		employer = scope:host
+		name = $NAME$
+		gender_female_chance = 0
+		age = $AGE$
+		faith = $FAITH$
+		rite = $RITE$
+		culture = $CULTURE$
+		dynasty = none
+		trait = $EDUCATION$
+		trait = $TRAIT$
+		random_traits = yes
+		save_scope_as = new_person
+	}
+	set_variable = { name = $ROLE$ value = scope:new_person }
+	oumma_cordoba_figures_effect = yes
+}
+
+# scope = récit. La somme des deux jauges décide : 110 ouvre le siècle d'or.
+oumma_cordoba_ending_effect = {
+	save_scope_as = story
+	set_variable = { name = total value = var:fuqaha }
+	change_variable = { name = total add = var:splendor }
+	if = {
+		limit = { has_variable = clerk_king }
+		change_variable = { name = total add = -30 }
+	}
+	if = {
+		limit = { var:total >= 110 }
+		story_owner = { trigger_event = oumma_cordoba.0900 }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.13.0|event=cordoba_end|how=golden"
+			oumma_log_date_effect = yes
+		}
+
+	}
+	else = {
+		story_owner = { trigger_event = oumma_cordoba.0901 }
+		if = {
+			limit = { oumma_test_log_on_trigger = yes }
+			error_log = "OUMMA|v=0.13.0|event=cordoba_end|how=fitna"
+			oumma_log_date_effect = yes
+		}
+
+	}
+}
+
+# scope = calife. Les royaumes des taïfas : ses trois plus forts vassaux d'Hispanie partent.
+oumma_cordoba_taifas_effect = {
+	save_scope_as = last_caliph
+	ordered_vassal = {
+		limit = {
+			highest_held_title_tier >= tier_duchy
+			capital_province ?= { geographical_region = oumma_grand_dar_hispania }
+		}
+		order_by = max_military_strength
+		max = 3
+		check_range_bounds = no
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		becomes_independent = { change = scope:change }
+		resolve_title_and_vassal_change = scope:change
+	}
+}

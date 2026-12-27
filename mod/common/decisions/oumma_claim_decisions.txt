@@ -1,0 +1,174 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_claimant_story.py : ne pas modifier à la main.
+
+oumma_claim_dream_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds" }
+	decision_group_type = oumma
+	sort_order = 95
+	ai_check_interval = 24
+	cooldown = { years = 5 }
+	is_shown = {
+		oumma_claim_dreamer_trigger = yes
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { prestige = 150 }
+	effect = {
+		trigger_event = oumma_claim.0001
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 6
+			has_trait = ambitious
+			ai_zeal >= 25
+			oumma_is_muslim_trigger = yes
+			highest_held_title_tier >= tier_duchy
+			NOT = { has_global_variable = oumma_claim_recent }
+		}
+	}
+}
+oumma_claim_preach_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" }
+	decision_group_type = oumma
+	sort_order = 94
+	ai_check_interval = 24
+	cooldown = { years = 1 }
+	is_shown = {
+		oumma_claim_story_trigger = yes
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { piety = 75 }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_claimant }
+			save_scope_as = story
+		}
+		trigger_event = { on_action = oumma_claim_preach_events }
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 50
+	}
+}
+oumma_claim_scholars_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_erudition.dds" }
+	decision_group_type = oumma
+	sort_order = 93
+	ai_check_interval = 24
+	cooldown = { years = 2 }
+	is_shown = {
+		oumma_claim_story_trigger = yes
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	cost = { gold = minor_gold_value }
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_claimant }
+			save_scope_as = story
+		}
+		trigger_event = { on_action = oumma_claim_scholar_events }
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 50
+	}
+}
+oumma_claim_banner_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_levy_outcasts.dds" }
+	decision_group_type = oumma
+	sort_order = 92
+	ai_check_interval = 24
+	cooldown = { years = 6 }
+	is_shown = {
+		oumma_claim_story_trigger = yes
+		any_owned_story = {
+			story_type = oumma_story_claimant
+			var:phase = 2
+		}
+	}
+	is_valid = {
+		is_at_war = no
+		custom_tooltip = {
+			text = oumma_claim_renown_40_tt
+			any_owned_story = {
+				story_type = oumma_story_claimant
+				var:renown >= 40
+			}
+		}
+		custom_tooltip = {
+			text = oumma_claim_banner_place_tt
+			OR = {
+				is_landless_adventurer = no
+				location.county.holder.top_liege ?= { NOT = { this = root } }
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_claimant }
+			save_scope_as = story
+		}
+		oumma_claim_raise_banner_effect = yes
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 60
+	}
+}
+oumma_claim_proclaim_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
+	decision_group_type = oumma
+	sort_order = 96
+	ai_check_interval = 24
+	cooldown = { years = 1 }
+	is_shown = {
+		oumma_claim_story_trigger = yes
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = oumma_claim_land_tt
+			oumma_claim_ready_land_trigger = yes
+		}
+		custom_tooltip = {
+			text = oumma_claim_renown_70_tt
+			any_owned_story = {
+				story_type = oumma_story_claimant
+				var:renown >= 70
+			}
+		}
+		custom_tooltip = {
+			text = oumma_claim_right_60_tt
+			any_owned_story = {
+				story_type = oumma_story_claimant
+				var:right >= 60
+			}
+		}
+		custom_tooltip = {
+			text = pam_antipope_clerical_gender_tt
+			rite = { rite_has_allowed_gender_for_clergy = root }
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_claimant }
+			save_scope_as = story
+		}
+		trigger_event = oumma_claim.0290
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 100
+	}
+}

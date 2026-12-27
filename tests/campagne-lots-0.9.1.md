@@ -147,3 +147,23 @@ Même partie que la section 8, à refaire depuis 867. Rien n'a encore été jou�
 - Émir de Kairouan en 893 : même contrôle, la jauge de prédication bouge selon les choix.
 - À la victoire du Mahdi, un joueur musulman reçoit « La vie du Mahdi » et peut le devenir.
 - À la mort du Mahdi, l'héritier reçoit « La fin des temps est remise » et garde le récit.
+
+## 10. La famille des califes (0.14.0)
+
+Nouvelle partie. Rien n'a été vu en jeu.
+
+| À faire | Attendu |
+| --- | --- |
+| 867, aventurier musulman : décision « Rêver du califat » | Choix entre les voies, fenêtre du récit avec Renommée et Droit, évènements dans l'année |
+| Même aventurier : lever l'étendard | Guerre contre le souverain du lieu, armée levée ; la victoire donne une terre |
+| Vassal, puis souverain indépendant : lever l'étendard | Guerre d'indépendance, puis guerre pour un duché voisin |
+| Recevoir le serment | Le personnage devient calife, le récit passe à « Le jeune califat », l'héritier peut le reprendre |
+| Souverain non musulman en terre d'islam | La décision annonce la conversion avant le choix |
+| 867, émir de Cordoue | Récit « Le calife de Cordoue », évènements d'émirat, trois décisions |
+| Se proclamer calife à Cordoue (décision ou évènement de 929) | Passage aux évènements du califat, sans seconde proclamation |
+| Après 970, ou calife enfant | Le secrétaire entre au palais ; fin « siècle d'or » ou « fitna » avec départ réel de trois vassaux |
+| 1100-1145, souverain de Marrakech | Passage de l'homme au bâton, une seule fois |
+| Révolte des Almohades | Le récit commence en quelques jours, passe à Abd al-Mumin à la mort du Mahdi ; offre de le jouer quand il prend Marrakech |
+| 1178, calife almohade | Le récit commence avec les héritiers ; al-Andalus, Averroès, Alarcos |
+| Renoncer au Mahdi | Conversion au sunnisme, siège détruit, vassaux partis, récit clos |
+| Après une fin | Le récit de Cordoue ou des Almohades ne recommence pas |

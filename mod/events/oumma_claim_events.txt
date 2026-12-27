@@ -1,0 +1,3146 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_claimant_story.py : ne pas modifier à la main.
+namespace = oumma_claim
+
+oumma_claim.0001 = {
+	type = character_event
+	title = oumma_claim.0001.t
+	desc = oumma_claim.0001.desc
+	theme = faith
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	option = {
+		name = oumma_claim.0001.a
+		if = {
+			limit = { oumma_is_muslim_trigger = no }
+			set_character_faith_with_conversion = faith:sunni
+		}
+		oumma_claim_start_effect = { PATH = blood }
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			modifier = { add = 100 has_trait = sayyid }
+		}
+	}
+	option = {
+		name = oumma_claim.0001.b
+		if = {
+			limit = { oumma_is_muslim_trigger = no }
+			set_character_faith_with_conversion = faith:sunni
+		}
+		oumma_claim_start_effect = { PATH = learning }
+		ai_chance = {
+			base = 30
+			modifier = { add = 40 learning >= 15 }
+		}
+	}
+	option = {
+		name = oumma_claim.0001.c
+		if = {
+			limit = { oumma_is_muslim_trigger = no }
+			set_character_faith_with_conversion = faith:sunni
+		}
+		oumma_claim_start_effect = { PATH = awaited }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			zealous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_zeal = 0.3 }
+		}
+	}
+	option = {
+		name = oumma_claim.0001.d
+		if = {
+			limit = { oumma_is_muslim_trigger = no }
+			set_character_faith_with_conversion = faith:sunni
+		}
+		oumma_claim_start_effect = { PATH = chosen }
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_loss
+			arrogant = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_claim.0001.e
+		if = {
+			limit = { oumma_is_muslim_trigger = no }
+			set_character_faith_with_conversion = faith:sunni
+		}
+		oumma_claim_start_effect = { PATH = hidden }
+		ai_chance = {
+			base = 10
+		}
+	}
+	option = {
+		name = oumma_claim.0001.f
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_claim.0010 = {
+	type = character_event
+	title = oumma_claim.0010.t
+	desc = oumma_claim.0010.desc
+	theme = friendly
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:friend
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		hidden_effect = { scope:story = { oumma_claim_companion_effect = { ROLE = friend AGE = 34 EDUCATION = education_diplomacy_2 } } }
+		scope:story.var:friend ?= { save_scope_as = friend }
+	}
+	option = {
+		name = oumma_claim.0010.a
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		scope:friend ?= { add_opinion = { target = root modifier = pleased_opinion opinion = 40 } }
+		stress_and_fulfillment_impact = {
+			gregarious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0010.b
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		scope:friend ?= { add_opinion = { target = root modifier = respect_opinion opinion = 40 } }
+		hidden_effect = { scope:story = { set_variable = { name = honest_friend value = yes } } }
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0010.c
+		custom_tooltip = oumma_claim_right_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_claim.0011 = {
+	type = character_event
+	title = oumma_claim.0011.t
+	desc = oumma_claim.0011.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:preacher
+		animation = preaching
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		hidden_effect = { scope:story = { oumma_claim_companion_effect = { ROLE = preacher AGE = 29 EDUCATION = education_diplomacy_4 } } }
+		scope:story.var:preacher ?= { save_scope_as = preacher }
+	}
+	option = {
+		name = oumma_claim.0011.a
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0011.b
+		custom_tooltip = oumma_claim_renown_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = wild_preacher value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_claim.0011.c
+		custom_tooltip = oumma_claim_right_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 15 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_piety = minor_piety_gain
+		scope:preacher = { move_to_pool = yes }
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_honor = 0.3 }
+		}
+	}
+}
+
+oumma_claim.0090 = {
+	type = character_event
+	title = oumma_claim.0090.t
+	desc = oumma_claim.0090.desc
+	theme = family
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	trigger = {
+		any_owned_story = { story_type = oumma_story_claimant }
+	}
+	immediate = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_claimant }
+			save_scope_as = story
+		}
+	}
+	option = {
+		name = oumma_claim.0090.a
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = oumma_claim.0090.b
+		add_stress = medium_stress_loss
+		add_prestige = medium_prestige_loss
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_claim.0100 = {
+	type = character_event
+	title = oumma_claim.0100.t
+	desc = oumma_claim.0100.desc
+	theme = intrigue
+	override_background = { reference = tavern }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	right_portrait = {
+		character = scope:friend
+		animation = laugh
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:friend ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_100 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_100 value = yes } }
+		scope:story.var:friend ?= { save_scope_as = friend }
+	}
+	option = {
+		name = oumma_claim.0100.a
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_claim.0100.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0100.a_win
+					left_icon = root
+					custom_tooltip = oumma_claim_renown_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = 5 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_claim.0100.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0100.a_lose
+					left_icon = root
+					custom_tooltip = oumma_claim_renown_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = -5 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					add_character_modifier = { modifier = oumma_claim_hunted_modifier years = 5 }
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0100.b
+		custom_tooltip = oumma_claim_renown_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_claim.0100.c
+		custom_tooltip = oumma_claim_renown_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 15 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_claim_hunted_modifier years = 5 }
+		stress_and_fulfillment_impact = {
+			brave = medium_stress_impact_loss
+			craven = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_boldness = 0.5 }
+		}
+	}
+}
+
+oumma_claim.0101 = {
+	type = character_event
+	title = oumma_claim.0101.t
+	desc = oumma_claim.0101.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_101 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_101 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0101.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_claim_renown_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 15 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0101.b
+		custom_tooltip = oumma_claim_renown_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 15 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0101.c
+		custom_tooltip = oumma_claim_renown_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = promised_all value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_claim.0102 = {
+	type = character_event
+	title = oumma_claim.0102.t
+	desc = oumma_claim.0102.desc
+	theme = learning
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:friend
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:friend ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_102 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_102 value = yes } }
+		scope:story.var:friend ?= { save_scope_as = friend }
+	}
+	option = {
+		name = oumma_claim.0102.a
+		custom_tooltip = oumma_claim_right_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 15 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 500
+		custom_tooltip = oumma_claim_renown_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0102.b
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0102.c
+		add_stress = medium_stress_gain
+		add_piety = medium_piety_gain
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_loss
+			ambitious = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_claim.0103 = {
+	type = character_event
+	title = oumma_claim.0103.t
+	desc = oumma_claim.0103.desc
+	theme = debate
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:preacher
+		animation = scheme
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:preacher ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_103 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_103 value = yes } }
+		scope:story.var:preacher ?= { save_scope_as = preacher }
+	}
+	option = {
+		name = oumma_claim.0103.a
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_claim.0103.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0103.a_win
+					left_icon = root
+					custom_tooltip = oumma_claim_renown_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = 25 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_claim.0103.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0103.a_lose
+					left_icon = root
+					custom_tooltip = oumma_claim_renown_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = -15 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					add_prestige = minor_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0103.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0103.c
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -20 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			honest = medium_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_honor = -0.5 }
+		}
+	}
+}
+
+oumma_claim.0104 = {
+	type = character_event
+	title = oumma_claim.0104.t
+	desc = oumma_claim.0104.desc
+	theme = stewardship
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:friend
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:friend ?= { is_alive = yes }
+		NOT = { has_character_flag = oumma_claim_alms }
+	}
+	immediate = {
+		scope:story.var:friend ?= { save_scope_as = friend }
+		add_character_flag = { flag = oumma_claim_alms years = 4 }
+	}
+	option = {
+		name = oumma_claim.0104.a
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0104.b
+		custom_tooltip = oumma_claim_renown_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_martial_lifestyle_xp = 500
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0104.c
+		add_gold = minor_gold_value
+		custom_tooltip = oumma_claim_right_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = minor_stress_impact_loss
+			humble = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_claim.0110 = {
+	type = character_event
+	title = oumma_claim.0110.t
+	desc = oumma_claim.0110.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = path_blood }
+
+		scope:story = { NOT = { has_variable = seen_110 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_110 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0110.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+			NOT = { has_trait = sayyid }
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_claim_right_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 30 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { NOT = { has_trait = sayyid } }
+			add_trait = sayyid
+		}
+		hidden_effect = { scope:story = { set_variable = { name = forged value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			deceitful = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0110.b
+		trigger = {
+			has_trait = sayyid
+		}
+		custom_tooltip = oumma_claim_right_p40
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 40 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = oumma_claim.0110.c
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_claim.0111 = {
+	type = character_event
+	title = oumma_claim.0111.t
+	desc = oumma_claim.0111.desc
+	theme = debate
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = debating
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = path_learning }
+
+		scope:story = { NOT = { has_variable = seen_111 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_111 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0111.a
+		duel = {
+			skill = learning
+			value = high_skill_rating
+			55 = {
+				desc = oumma_claim.0111.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -54 }
+				send_interface_toast = {
+					title = oumma_claim.0111.a_win
+					left_icon = root
+					custom_tooltip = oumma_claim_right_p45
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 45 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+					add_piety = major_piety_gain
+				}
+			}
+			45 = {
+				desc = oumma_claim.0111.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -44 }
+				send_interface_toast = {
+					title = oumma_claim.0111.a_lose
+					left_icon = root
+					custom_tooltip = oumma_claim_right_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 5 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_claim_renown_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = -5 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_claim.0111.b
+		custom_tooltip = oumma_claim_right_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 20 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			arrogant = major_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_claim.0112 = {
+	type = character_event
+	title = oumma_claim.0112.t
+	desc = oumma_claim.0112.desc
+	theme = faith
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+	right_portrait = {
+		character = scope:preacher
+		animation = scheme
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = path_awaited }
+		scope:story.var:preacher ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_112 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_112 value = yes } }
+		scope:story.var:preacher ?= { save_scope_as = preacher }
+	}
+	option = {
+		name = oumma_claim.0112.a
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_claim.0112.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0112.a_win
+					left_icon = root
+					custom_tooltip = oumma_claim_renown_p30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = 30 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_claim_right_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 15 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+					hidden_effect = { scope:story = { set_variable = { name = false_miracle value = yes } } }
+				}
+			}
+			50 = {
+				desc = oumma_claim.0112.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0112.a_lose
+					left_icon = root
+					custom_tooltip = oumma_claim_renown_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = -15 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_claim_right_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = -15 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+					add_prestige = medium_prestige_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			deceitful = minor_stress_impact_loss
+			zealous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0112.b
+		custom_tooltip = oumma_claim_renown_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 20 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		stress_and_fulfillment_impact = {
+			diligent = medium_stress_impact_loss
+			lazy = major_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0112.c
+		random_list = {
+			25 = {
+				desc = oumma_claim.0112.c_1
+				send_interface_toast = {
+					title = oumma_claim.0112.c_1
+					left_icon = root
+					custom_tooltip = oumma_claim_renown_p50
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = 50 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_claim_right_p40
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 40 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+					add_piety = massive_piety_gain
+				}
+			}
+			75 = {
+				desc = oumma_claim.0112.c_2
+				send_interface_toast = {
+					title = oumma_claim.0112.c_2
+					left_icon = root
+					custom_tooltip = oumma_claim_renown_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = -10 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_claim_right_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 5 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_loss
+			cynical = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_zeal = 0.5 }
+		}
+	}
+}
+
+oumma_claim.0113 = {
+	type = character_event
+	title = oumma_claim.0113.t
+	desc = oumma_claim.0113.desc
+	theme = faith
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = path_chosen }
+
+		scope:story = { NOT = { has_variable = seen_113 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_113 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0113.a
+		custom_tooltip = oumma_claim_renown_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p35
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 35 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = swore_recall value = yes } } }
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			honest = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0113.b
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_claim_renown_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 20 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0113.c
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		hidden_effect = { scope:story = { set_variable = { name = forged value = yes } } }
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_claim.0114 = {
+	type = character_event
+	title = oumma_claim.0114.t
+	desc = oumma_claim.0114.desc
+	theme = secret
+	override_background = { reference = alley_night }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	right_portrait = {
+		character = scope:hidden_heir
+		animation = fear
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = path_hidden }
+
+		scope:story = { NOT = { has_variable = seen_114 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_114 value = yes } }
+		hidden_effect = { scope:story = { oumma_claim_companion_effect = { ROLE = hidden_heir AGE = 17 EDUCATION = education_diplomacy_1 } } }
+		scope:story.var:hidden_heir ?= { save_scope_as = hidden_heir }
+	}
+	option = {
+		name = oumma_claim.0114.a
+		custom_tooltip = oumma_claim_right_p40
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 40 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		scope:hidden_heir ?= { add_opinion = { target = root modifier = trust_opinion opinion = 20 } }
+		hidden_effect = { scope:story = { set_variable = { name = heir_signed value = yes } } }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0114.b
+		custom_tooltip = oumma_claim_right_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 25 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		scope:hidden_heir ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 60 } }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0114.c
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		scope:hidden_heir = { move_to_pool = yes }
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_claim.0120 = {
+	type = character_event
+	title = oumma_claim.0120.t
+	desc = oumma_claim.0120.desc
+	theme = faith
+	override_background = { reference = farmland }
+	left_portrait = {
+		character = root
+		animation = preaching_no_book
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_claim.0120.a
+		duel = {
+			skill = diplomacy
+			value = average_skill_rating
+			50 = {
+				desc = oumma_claim.0120.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0120.a_win
+					left_icon = root
+					custom_tooltip = oumma_claim_renown_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = 20 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_claim_right_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 5 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_claim.0120.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0120.a_lose
+					left_icon = root
+					custom_tooltip = oumma_claim_renown_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = 5 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_claim.0120.b
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_claim.0121 = {
+	type = character_event
+	title = oumma_claim.0121.t
+	desc = oumma_claim.0121.desc
+	theme = travel
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = storyteller
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_claim.0121.a
+		custom_tooltip = oumma_claim_renown_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 15 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0121.b
+		custom_tooltip = oumma_claim_renown_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_diplomacy_lifestyle_xp = 500
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_claim.0122 = {
+	type = character_event
+	title = oumma_claim.0122.t
+	desc = oumma_claim.0122.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = pain
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_claim.0122.a
+		custom_tooltip = oumma_claim_renown_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		increase_wounds_no_death_effect = { REASON = fight }
+		stress_and_fulfillment_impact = {
+			forgiving = major_stress_impact_loss
+			vengeful = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0122.b
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			stubborn = minor_stress_impact_loss
+			craven = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0122.c
+		custom_tooltip = oumma_claim_renown_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_claim.0130 = {
+	type = character_event
+	title = oumma_claim.0130.t
+	desc = oumma_claim.0130.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_claim.0130.a
+		duel = {
+			skill = learning
+			value = average_skill_rating
+			50 = {
+				desc = oumma_claim.0130.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0130.a_win
+					left_icon = root
+					custom_tooltip = oumma_claim_right_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 20 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_claim.0130.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0130.a_lose
+					left_icon = root
+					custom_tooltip = oumma_claim_right_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 5 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_claim.0130.b
+		custom_tooltip = oumma_claim_right_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 15 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_loss
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_claim.0131 = {
+	type = character_event
+	title = oumma_claim.0131.t
+	desc = oumma_claim.0131.desc
+	theme = debate
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_claim.0131.a
+		custom_tooltip = oumma_claim_right_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 20 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_renown_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			humble = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0131.b
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_claim.0131.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0131.b_win
+					left_icon = root
+					custom_tooltip = oumma_claim_right_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 25 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_claim_renown_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = 5 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_claim.0131.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0131.b_lose
+					left_icon = root
+					custom_tooltip = oumma_claim_right_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = -10 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_claim.0200 = {
+	type = character_event
+	title = oumma_claim.0200.t
+	desc = oumma_claim.0200.desc
+	theme = realm
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:friend
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:friend ?= { save_scope_as = friend }
+	}
+	option = {
+		name = oumma_claim.0200.a
+		custom_tooltip = oumma_claim_banner_open_tt
+		add_martial_lifestyle_xp = 750
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_claim.0200.b
+		custom_tooltip = oumma_claim_banner_open_tt
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_claim_renown_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_claim.0201 = {
+	type = character_event
+	title = oumma_claim.0201.t
+	desc = oumma_claim.0201.desc
+	theme = diplomacy
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		exists = faith.religious_head
+		scope:story = { NOT = { has_variable = seen_201 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_201 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0201.a
+		custom_tooltip = oumma_claim_renown_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_claim_hunted_modifier years = 5 }
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0201.b
+		add_gold = major_gold_value
+		custom_tooltip = oumma_claim_renown_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			deceitful = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0201.c
+		add_gold = major_gold_value
+		add_character_modifier = { modifier = oumma_claim_pension_modifier years = 20 }
+		add_stress = massive_stress_loss
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 8
+			modifier = { add = 30 has_trait = content }
+		}
+	}
+}
+
+oumma_claim.0202 = {
+	type = character_event
+	title = oumma_claim.0202.t
+	desc = oumma_claim.0202.desc
+	theme = murder_scheme
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:friend
+		animation = pain
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:friend ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_202 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_202 value = yes } }
+		scope:story.var:friend ?= { save_scope_as = friend }
+	}
+	option = {
+		name = oumma_claim.0202.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		random_list = {
+			60 = {
+				desc = oumma_claim.0202.a_1
+				send_interface_toast = {
+					title = oumma_claim.0202.a_1
+					left_icon = root
+					scope:friend ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 60 } }
+					scope:friend = { increase_wounds_no_death_effect = { REASON = fight } }
+					add_stress = medium_stress_loss
+				}
+			}
+			40 = {
+				desc = oumma_claim.0202.a_2
+				send_interface_toast = {
+					title = oumma_claim.0202.a_2
+					left_icon = root
+					scope:friend = { death = { death_reason = death_murder } }
+					add_stress = major_stress_gain
+					hidden_effect = { scope:story = { set_variable = { name = friend_dead value = yes } } }
+				}
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_claim.0202.b
+		random_list = {
+			30 = {
+				desc = oumma_claim.0202.b_1
+				send_interface_toast = {
+					title = oumma_claim.0202.b_1
+					left_icon = root
+					scope:friend = { increase_wounds_no_death_effect = { REASON = fight } }
+					add_stress = medium_stress_loss
+				}
+			}
+			70 = {
+				desc = oumma_claim.0202.b_2
+				send_interface_toast = {
+					title = oumma_claim.0202.b_2
+					left_icon = root
+					scope:friend = { death = { death_reason = death_murder } }
+					add_stress = major_stress_gain
+					hidden_effect = { scope:story = { set_variable = { name = friend_dead value = yes } } }
+				}
+			}
+		}
+		custom_tooltip = oumma_claim_right_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_claim.0202.c
+		custom_tooltip = oumma_claim_renown_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 30 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		scope:friend = { death = { death_reason = death_murder } }
+		hidden_effect = { scope:story = { set_variable = { name = friend_dead value = yes } } }
+		custom_tooltip = oumma_claim_cloak_tt
+		hidden_effect = {
+			create_artifact = {
+				name = oumma_claim_cloak
+				description = oumma_claim_cloak_desc
+				type = miscellaneous
+				visuals = fabric_roll
+				modifier = oumma_claim_cloak_modifier
+				wealth = 40
+				quality = 40
+				decaying = no
+				generate_history = no
+				save_scope_as = newly_created_artifact
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_compassion = -0.5 }
+		}
+	}
+}
+
+oumma_claim.0203 = {
+	type = character_event
+	title = oumma_claim.0203.t
+	desc = oumma_claim.0203.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:preacher
+		animation = personality_irrational
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story.var:preacher ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_203 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_203 value = yes } }
+		scope:story.var:preacher ?= { save_scope_as = preacher }
+	}
+	option = {
+		name = oumma_claim.0203.a
+		custom_tooltip = oumma_claim_renown_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -15 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 20 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		scope:preacher ?= { add_opinion = { target = root modifier = betrayed_me_opinion opinion = -40 } }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_honor = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_claim.0203.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_claim_renown_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 30 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -15 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			deceitful = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_claim.0203.c
+		custom_tooltip = oumma_claim_renown_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		scope:preacher = { move_to_pool = yes }
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_claim.0204 = {
+	type = character_event
+	title = oumma_claim.0204.t
+	desc = oumma_claim.0204.desc
+	theme = crown
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_204 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_204 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0204.a
+		custom_tooltip = oumma_claim_right_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 15 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0204.b
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_loss
+			humble = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_claim.0205 = {
+	type = character_event
+	title = oumma_claim.0205.t
+	desc = oumma_claim.0205.desc
+	theme = intrigue
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		exists = faith.religious_head
+		scope:story = { NOT = { has_variable = seen_205 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_205 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0205.a
+		custom_tooltip = oumma_claim_renown_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_claim_hunted_modifier years = 8 }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0205.b
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		faith.religious_head ?= {
+			add_opinion = { target = root modifier = grateful_opinion opinion = 40 }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0205.c
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_claim_right_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_renown_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			greedy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_claim.0206 = {
+	type = character_event
+	title = oumma_claim.0206.t
+	desc = oumma_claim.0206.desc
+	theme = faith
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = promised_all }
+		scope:story = { NOT = { has_variable = seen_206 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_206 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0206.a
+		trigger = {
+			short_term_gold >= minor_gold_value
+		}
+		remove_short_term_gold = minor_gold_value
+		custom_tooltip = oumma_claim_right_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 25 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_renown_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_claim.0206.b
+		custom_tooltip = oumma_claim_right_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_claim.0206.c
+		custom_tooltip = oumma_claim_right_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -20 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_renown_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_claim.0290 = {
+	type = character_event
+	title = oumma_claim.0290.t
+	desc = oumma_claim.0290.desc
+	theme = crown
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:hidden_heir
+		animation = fear
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:hidden_heir ?= { save_scope_as = hidden_heir }
+	}
+	option = {
+		name = oumma_claim.0290.a
+		trigger = {
+			exists = faith.religious_head_title
+		}
+		custom_tooltip = oumma_claim_proclaimed_1_tt
+		hidden_effect = {
+			oumma_rival_proclaim_effect = yes
+		}
+		add_character_modifier = { modifier = oumma_claim_oath_modifier years = 20 }
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0290.b
+		trigger = {
+			exists = faith.religious_head_title
+		}
+		custom_tooltip = oumma_claim_proclaimed_1_tt
+		hidden_effect = {
+			oumma_rival_proclaim_effect = yes
+		}
+		add_prestige = massive_prestige_gain
+		add_dread = major_dread_gain
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_loss
+			humble = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0290.c
+		trigger = {
+			exists = faith.religious_head_title
+			scope:story = { has_variable = path_hidden }
+			exists = scope:hidden_heir
+		}
+		custom_tooltip = oumma_claim_proclaimed_1_tt
+		hidden_effect = {
+			oumma_rival_proclaim_effect = yes
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		scope:hidden_heir ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 40 } }
+		add_character_modifier = { modifier = oumma_claim_oath_modifier years = 30 }
+		ai_chance = {
+			base = 70
+		}
+	}
+	option = {
+		name = oumma_claim.0290.d
+		trigger = {
+			NOT = { exists = faith.religious_head_title }
+		}
+		custom_tooltip = oumma_claim_imam_tt
+		add_character_modifier = { modifier = oumma_claim_imam_modifier years = 40 }
+		add_piety = massive_piety_gain
+		add_prestige = major_prestige_gain
+		house ?= { add_house_modifier = { modifier = oumma_claim_house_modifier years = 100 } }
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0290.e
+		custom_tooltip = oumma_claim_renown_m40
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -40 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_loss
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+oumma_claim.0300 = {
+	type = character_event
+	title = oumma_claim.0300.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { scope:story.var:friend ?= { is_alive = yes } }
+				}
+				desc = oumma_claim.0300.desc_1
+			}
+			desc = oumma_claim.0300.desc
+		}
+	}
+	theme = crown
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	right_portrait = {
+		character = scope:friend
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:friend ?= { save_scope_as = friend }
+	}
+	option = {
+		name = oumma_claim.0300.a
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0300.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_claim_renown_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_claim.0300.c
+		add_stress = major_stress_loss
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_claim.0301 = {
+	type = character_event
+	title = oumma_claim.0301.t
+	desc = oumma_claim.0301.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_301 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_301 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0301.a
+		custom_tooltip = oumma_claim_renown_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 15 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		capital_county = { change_county_control = 15 change_prosperity_level = -1 }
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0301.b
+		custom_tooltip = oumma_claim_right_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 20 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_renown_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		capital_county = { change_prosperity_level = 1 }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0301.c
+		custom_tooltip = oumma_claim_renown_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_loss
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_claim.0302 = {
+	type = character_event
+	title = oumma_claim.0302.t
+	desc = oumma_claim.0302.desc
+	theme = faith
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_302 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_302 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0302.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_claim_renown_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 25 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_right_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 15 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_claim.0302.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_claim_right_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 20 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_renown_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			generous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_claim.0302.c
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_renown_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_claim.0303 = {
+	type = character_event
+	title = oumma_claim.0303.t
+	desc = oumma_claim.0303.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = disbelief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_303 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_303 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0303.a
+		add_dread = major_dread_gain
+		custom_tooltip = oumma_claim_right_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -15 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_renown_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 5 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_claim.0303.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_claim.0303.c
+		custom_tooltip = oumma_claim_right_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 25 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_claim_renown_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = -10 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			humble = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_claim.0304 = {
+	type = character_event
+	title = oumma_claim.0304.t
+	desc = oumma_claim.0304.desc
+	theme = diplomacy
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		faith.religious_head ?= { NOT = { this = root } }
+		scope:story = { NOT = { has_variable = seen_304 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_304 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0304.a
+		custom_tooltip = oumma_claim_right_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = 10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_loss
+		faith.religious_head ?= {
+			add_opinion = { target = root modifier = respect_opinion opinion = 40 }
+		}
+		stress_and_fulfillment_impact = {
+			gregarious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_claim.0304.b
+		custom_tooltip = oumma_claim_renown_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = renown add = 20 }
+				clamp_variable = { name = renown min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		faith.religious_head ?= {
+			add_opinion = { target = root modifier = insult_opinion opinion = -40 }
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_claim.0304.c
+		duel = {
+			skill = diplomacy
+			value = high_skill_rating
+			50 = {
+				desc = oumma_claim.0304.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0304.c_win
+					left_icon = root
+					custom_tooltip = oumma_claim_right_p30
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 30 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_claim.0304.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0304.c_lose
+					left_icon = root
+					custom_tooltip = oumma_claim_right_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = -5 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_claim.0305 = {
+	type = character_event
+	title = oumma_claim.0305.t
+	desc = oumma_claim.0305.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = swore_recall }
+		scope:story = { NOT = { has_variable = seen_305 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_305 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0305.a
+		duel = {
+			skill = diplomacy
+			value = average_skill_rating
+			50 = {
+				desc = oumma_claim.0305.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0305.a_win
+					left_icon = root
+					custom_tooltip = oumma_claim_right_p40
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 40 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_claim_renown_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = 20 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_claim.0305.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0305.a_lose
+					left_icon = root
+					custom_tooltip = oumma_claim_right_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 10 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_claim_renown_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = renown add = -20 }
+							clamp_variable = { name = renown min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_loss
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			honest = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0305.b
+		custom_tooltip = oumma_claim_right_m40
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -40 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_dread = massive_dread_gain
+		add_stress = major_stress_gain
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_claim.0306 = {
+	type = character_event
+	title = oumma_claim.0306.t
+	desc = oumma_claim.0306.desc
+	theme = secret
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = {
+			OR = {
+				has_variable = forged
+				has_variable = false_miracle
+			}
+		}
+		scope:story = { NOT = { has_variable = seen_306 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_306 value = yes } }
+	}
+	option = {
+		name = oumma_claim.0306.a
+		duel = {
+			skill = diplomacy
+			value = high_skill_rating
+			50 = {
+				desc = oumma_claim.0306.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0306.a_win
+					left_icon = root
+					custom_tooltip = oumma_claim_right_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = 20 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = medium_legitimacy_gain
+					}
+					add_stress = major_stress_loss
+				}
+			}
+			50 = {
+				desc = oumma_claim.0306.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_claim.0306.a_lose
+					left_icon = root
+					custom_tooltip = oumma_claim_right_m25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = right add = -25 }
+							clamp_variable = { name = right min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_loss
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_loss
+			deceitful = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_claim.0306.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_claim_right_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -5 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_claim.0306.c
+		custom_tooltip = oumma_claim_right_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = right add = -10 }
+				clamp_variable = { name = right min = 0 max = 100 }
+			}
+		}
+		add_dread = medium_dread_gain
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_claim.0390 = {
+	type = character_event
+	title = oumma_claim.0390.t
+	desc = oumma_claim.0390.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_claim.0390.a
+		add_piety = massive_piety_gain
+		add_stress = major_stress_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		house ?= { add_house_modifier = { modifier = oumma_claim_house_modifier years = 150 } }
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0390.b
+		add_prestige = massive_prestige_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		house ?= { add_house_modifier = { modifier = oumma_claim_house_modifier years = 150 } }
+		hidden_effect = { scope:story = { end_story = yes } }
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_claim.0391 = {
+	type = character_event
+	title = oumma_claim.0391.t
+	desc = oumma_claim.0391.desc
+	theme = crown
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		is_alive = yes
+	}
+	option = {
+		name = oumma_claim.0391.a
+		add_prestige = major_prestige_gain
+		add_stress = medium_stress_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0391.b
+		add_piety = medium_piety_gain
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_claim.0392 = {
+	type = character_event
+	title = oumma_claim.0392.t
+	desc = oumma_claim.0392.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		is_alive = yes
+	}
+	option = {
+		name = oumma_claim.0392.a
+		add_stress = medium_stress_loss
+		add_piety = minor_piety_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_claim.0392.b
+		add_prestige = minor_prestige_loss
+		stress_and_fulfillment_impact = {
+			humble = medium_stress_impact_loss
+			ambitious = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}

@@ -34,3 +34,19 @@ Foi à 15 : les Kutama rentrent chez eux et leur bonus disparaît.
 - Un évènement de récit donne toujours au moins un choix gratuit.
 - Un récit finit toujours : siège perdu, guerre finie, ou date limite.
 - Les textes se corrigent dans les générateurs, puis `check_regen`.
+
+## La famille des califes (0.14.0)
+
+Demande de Malek : des récits propres aux Almohades, aux Omeyyades de Cordoue avec les malikites, et une voie ouverte à tous. Une base commune (`story_lib.py` : fenêtre, jauges, visages, battements, décisions, objets), trois histoires distinctes.
+
+| Récit | Qui | Jauges | Temps | Fins |
+| --- | --- | --- | --- | --- |
+| Le rêve du califat | Tout souverain ou aventurier | Renommée, Droit | Rumeur, étendard, jeune califat | Dynastie de califes, imam sans trône, oubli |
+| Le calife de Cordoue | Omeyyades (dynastie 597), `k_andalusia` | Faveur des malikites, Éclat de Cordoue | Émirat, califat, secrétaire | Siècle d'or, ou fitna et taïfas |
+| Les Almohades | Siège `d_masmudi` | Ferveur du credo, Loyauté des tribus | Montagne, fondateur, héritiers | Unité, provinces perdues, ou renoncement au Mahdi |
+
+Les jauges se contrarient : ce qui plaît aux savants ternit la ville, ce qui instruit le calife éteint le credo. À Cordoue et chez les Almohades, la somme des deux décide de la fin (110).
+
+Le récit almohade ne remplace pas celui du jeu (`story_almohad_invasion`), qui garde les guerres, la mort d'Ibn Tumart et Marrakech. Il s'y ajoute et suit le siège.
+
+Suite prévue : allonger « Le Mahdi » (guerre vue de Kairouan, conquête de l'Égypte et fondation du Caire) et « La garde turque » (décisions, complot, combats du palais).

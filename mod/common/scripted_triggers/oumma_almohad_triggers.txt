@@ -1,0 +1,19 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_almohad_story.py : ne pas modifier à la main.
+
+# scope = personnage : le chef des Almohades, sans récit en cours.
+oumma_almohad_host_trigger = {
+	is_alive = yes
+	is_landed = yes
+	NOT = { any_owned_story = { story_type = oumma_story_almohad } }
+}
+
+oumma_almohad_story_trigger = {
+	any_owned_story = { story_type = oumma_story_almohad }
+}
+
+oumma_almohad_town_trigger = {
+	OR = {
+		has_title = title:k_maghreb
+		any_sub_realm_county = { this = title:c_marrakesh }
+	}
+}

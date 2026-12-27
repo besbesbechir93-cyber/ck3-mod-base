@@ -1,0 +1,3372 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_almohad_story.py : ne pas modifier à la main.
+namespace = oumma_almohad
+
+oumma_almohad.0010 = {
+	type = character_event
+	title = oumma_almohad.0010.t
+	desc = oumma_almohad.0010.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	trigger = {
+		NOT = { has_global_variable = oumma_almohad_traveler_seen }
+	}
+	immediate = {
+		set_global_variable = { name = oumma_almohad_traveler_seen value = yes }
+	}
+	option = {
+		name = oumma_almohad.0010.a
+		duel = {
+			skill = learning
+			value = high_skill_rating
+			50 = {
+				desc = oumma_almohad.0010.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0010.a_win
+					left_icon = root
+					add_piety = major_piety_gain
+					add_prestige = medium_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0010.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0010.a_lose
+					left_icon = root
+					custom_tooltip = oumma_almohad_louder_tt
+					hidden_effect = {
+						set_global_variable = { name = oumma_almohad_scorned value = yes }
+					}
+					add_piety = medium_piety_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_almohad.0010.b
+		custom_tooltip = oumma_almohad_louder_tt
+		hidden_effect = {
+			set_global_variable = { name = oumma_almohad_scorned value = yes }
+		}
+		add_stress = minor_stress_loss
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_almohad.0010.c
+		custom_tooltip = oumma_almohad_chains_tt
+		hidden_effect = {
+			set_global_variable = { name = spawned_almohads value = yes years = 12 }
+		}
+		add_dread = medium_dread_gain
+		add_piety = major_piety_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+			just = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 5
+		}
+	}
+	option = {
+		name = oumma_almohad.0010.d
+		add_piety = major_piety_gain
+		add_prestige = medium_prestige_loss
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			humble = medium_stress_impact_loss
+			zealous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_almohad.0001 = {
+	type = character_event
+	title = oumma_almohad.0001.t
+	desc = oumma_almohad.0001.desc
+	theme = faith
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:pupil
+		animation = prayer
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		scope:story.var:pupil ?= { save_scope_as = pupil }
+		if = {
+			limit = { has_global_variable = oumma_almohad_scorned }
+			spawn_army = {
+				name = oumma_almohad_army
+				levies = { value = 1200 }
+				men_at_arms = { type = light_footmen stacks = 4 }
+				location = root.capital_province
+				uses_supply = no
+				inheritable = yes
+			}
+			remove_global_variable = oumma_almohad_scorned
+		}
+	}
+	option = {
+		name = oumma_almohad.0001.a
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_oath_army_tt
+		hidden_effect = {
+			spawn_army = {
+				name = oumma_almohad_army
+				levies = { value = 800 }
+				men_at_arms = { type = light_footmen stacks = 3 }
+				men_at_arms = { type = bowmen stacks = 2 }
+				location = root.capital_province
+				uses_supply = no
+				inheritable = yes
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_almohad.0001.b
+		custom_tooltip = oumma_almohad_creed_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 20 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_almohad.0011 = {
+	type = character_event
+	title = oumma_almohad.0011.t
+	desc = oumma_almohad.0011.desc
+	theme = learning
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = preaching
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { var:phase = 1 }
+		scope:story = { NOT = { has_variable = seen_11 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_11 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0011.a
+		custom_tooltip = oumma_almohad_creed_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 15 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_roll_modifier years = 15 }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_almohad.0011.b
+		custom_tooltip = oumma_almohad_creed_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 20 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 1000
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_almohad.0012 = {
+	type = character_event
+	title = oumma_almohad.0012.t
+	desc = oumma_almohad.0012.desc
+	theme = faith
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { var:phase = 1 }
+		scope:story = { NOT = { has_variable = seen_12 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_12 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0012.a
+		custom_tooltip = oumma_almohad_creed_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 25 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -20 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_fear_modifier years = 20 }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			callous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_compassion = -0.4 }
+		}
+	}
+	option = {
+		name = oumma_almohad.0012.b
+		custom_tooltip = oumma_almohad_creed_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_almohad.0012.c
+		custom_tooltip = oumma_almohad_creed_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 30 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 15
+		}
+	}
+}
+
+oumma_almohad.0013 = {
+	type = character_event
+	title = oumma_almohad.0013.t
+	desc = oumma_almohad.0013.desc
+	theme = stewardship
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { var:phase = 1 }
+		scope:story = { NOT = { has_variable = seen_13 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_13 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0013.a
+		custom_tooltip = oumma_almohad_clans_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 15 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_creed_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_council_modifier years = 20 }
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_almohad.0013.b
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_martial_lifestyle_xp = 1000
+		custom_tooltip = oumma_almohad_line_army_tt
+		hidden_effect = {
+			spawn_army = {
+				name = oumma_almohad_army
+				levies = { value = 400 }
+				men_at_arms = { type = light_footmen stacks = 2 }
+				men_at_arms = { type = bowmen stacks = 1 }
+				location = root.capital_province
+				uses_supply = no
+				inheritable = yes
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_almohad.0014 = {
+	type = character_event
+	title = oumma_almohad.0014.t
+	desc = oumma_almohad.0014.desc
+	theme = faith
+	override_background = { reference = battlefield }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { var:phase = 1 }
+		scope:story = { NOT = { has_variable = seen_14 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_14 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0014.a
+		duel = {
+			skill = diplomacy
+			value = high_skill_rating
+			50 = {
+				desc = oumma_almohad.0014.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0014.a_win
+					left_icon = root
+					custom_tooltip = oumma_almohad_creed_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = 15 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_clans_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = 20 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0014.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0014.a_lose
+					left_icon = root
+					custom_tooltip = oumma_almohad_clans_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = -15 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_almohad.0014.b
+		custom_tooltip = oumma_almohad_creed_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 20 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_intrigue_lifestyle_xp = 1000
+		add_piety = medium_piety_loss
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_almohad.0014.c
+		custom_tooltip = oumma_almohad_creed_p30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 30 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_piety = massive_piety_loss
+		add_dread = major_dread_gain
+		stress_and_fulfillment_impact = {
+			compassionate = massive_stress_impact_gain
+			honest = major_stress_impact_gain
+			just = major_stress_impact_gain
+			callous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 8
+			ai_value_modifier = { ai_compassion = -0.3 }
+		}
+	}
+}
+
+oumma_almohad.0015 = {
+	type = character_event
+	title = oumma_almohad.0015.t
+	desc = oumma_almohad.0015.desc
+	theme = friendly
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:pupil
+		animation = obsequious_bow
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { var:phase = 1 }
+		scope:story.var:pupil ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_15 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_15 value = yes } }
+		scope:story.var:pupil ?= { save_scope_as = pupil }
+	}
+	option = {
+		name = oumma_almohad.0015.a
+		custom_tooltip = oumma_almohad_clans_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_creed_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		scope:pupil ?= { add_opinion = { target = root modifier = respect_opinion opinion = 60 } }
+		hidden_effect = { scope:story = { set_variable = { name = chosen value = yes } } }
+		scope:pupil ?= { add_character_modifier = { modifier = oumma_almohad_council_modifier years = 20 } }
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_almohad.0015.b
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		scope:pupil ?= { add_opinion = { target = root modifier = respect_opinion opinion = 20 } }
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_almohad.0020 = {
+	type = character_event
+	title = oumma_almohad.0020.t
+	desc = oumma_almohad.0020.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:sheikh
+		animation = anger
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	immediate = {
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:sheikh ?= { is_alive = yes } } }
+					oumma_almohad_person_effect = { ROLE = sheikh NAME = Umar AGE = 55 EDUCATION = education_martial_4 TRAIT = stubborn }
+				}
+			}
+		}
+		scope:story.var:sheikh ?= { save_scope_as = sheikh }
+	}
+	option = {
+		name = oumma_almohad.0020.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_almohad_clans_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 20 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		scope:sheikh ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0020.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_almohad.0020.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0020.b_win
+					left_icon = root
+					custom_tooltip = oumma_almohad_clans_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = 15 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_creed_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = 10 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0020.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0020.b_lose
+					left_icon = root
+					custom_tooltip = oumma_almohad_clans_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = -10 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_almohad.0020.c
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_roll_modifier years = 10 }
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_almohad.0030 = {
+	type = character_event
+	title = oumma_almohad.0030.t
+	desc = oumma_almohad.0030.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_almohad.0030.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_almohad_clans_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 15 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+			generous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0030.b
+		custom_tooltip = oumma_almohad_creed_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 20 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_almohad.0030.c
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_almohad_creed_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 20 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		title:c_tinmallal = { add_county_modifier = { modifier = oumma_cordoba_mosque_modifier years = 80 } }
+		ai_chance = {
+			base = 35
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+}
+
+oumma_almohad.0040 = {
+	type = character_event
+	title = oumma_almohad.0040.t
+	desc = oumma_almohad.0040.desc
+	theme = war
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_almohad.0040.a
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_almohad_strait_tt
+		hidden_effect = {
+			add_pressed_claim = title:k_andalusia
+			spawn_army = {
+				name = oumma_almohad_army
+				levies = { value = 3500 }
+				men_at_arms = { type = light_horsemen stacks = 6 }
+				men_at_arms = { type = bowmen stacks = 6 }
+				men_at_arms = { type = pikemen_unit stacks = 5 }
+				location = root.capital_province
+				uses_supply = no
+				inheritable = yes
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					title:k_andalusia.holder ?= { top_liege != root.top_liege }
+				}
+				start_war = {
+					cb = claim_cb
+					target = title:k_andalusia.holder.top_liege
+					claimant = root
+					target_title = title:k_andalusia
+				}
+			}
+		}
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_almohad.0040.b
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_loss
+		ai_chance = {
+			base = 5
+		}
+	}
+}
+
+oumma_almohad.0050 = {
+	type = character_event
+	title = oumma_almohad.0050.t
+	desc = oumma_almohad.0050.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		has_title = title:d_masmudi
+	}
+	option = {
+		name = oumma_almohad.0050.a
+		custom_tooltip = oumma_almohad_renounced_tt
+		hidden_effect = {
+			destroy_title = title:d_masmudi
+			set_character_faith_with_conversion = faith:sunni
+			oumma_almohad_breakup_effect = yes
+			set_global_variable = { name = oumma_almohad_done value = yes }
+			scope:story = { end_story = yes }
+		}
+		add_piety = major_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		add_stress = major_stress_loss
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_loss
+		}
+		ai_chance = {
+			base = 60
+		}
+	}
+	option = {
+		name = oumma_almohad.0050.b
+		custom_tooltip = oumma_almohad_creed_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_loss
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			craven = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+oumma_almohad.0090 = {
+	type = character_event
+	title = oumma_almohad.0090.t
+	desc = oumma_almohad.0090.desc
+	theme = crown
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_almohad.0090.a
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_almohad.0090.b
+		custom_tooltip = oumma_almohad_clans_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 15 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_almohad.0100 = {
+	type = character_event
+	title = oumma_almohad.0100.t
+	desc = oumma_almohad.0100.desc
+	theme = faith
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_almohad.0100.a
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_almohad.0100.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0100.a_win
+					left_icon = root
+					custom_tooltip = oumma_almohad_creed_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = 20 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_clans_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = 15 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					add_intrigue_lifestyle_xp = 1500
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0100.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0100.a_lose
+					left_icon = root
+					custom_tooltip = oumma_almohad_creed_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = -10 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_clans_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = -15 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_almohad.0100.b
+		custom_tooltip = oumma_almohad_creed_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 20 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_almohad.0100.c
+		custom_tooltip = oumma_almohad_creed_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 25 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_loss
+		stress_and_fulfillment_impact = {
+			honest = major_stress_impact_gain
+			cynical = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+}
+
+oumma_almohad.0101 = {
+	type = character_event
+	title = oumma_almohad.0101.t
+	desc = oumma_almohad.0101.desc
+	theme = realm
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		oumma_almohad_town_trigger = yes
+	}
+	option = {
+		name = oumma_almohad.0101.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_almohad_creed_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 25 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		title:c_marrakesh = { add_county_modifier = { modifier = oumma_cordoba_mosque_modifier years = 100 } }
+		add_piety = massive_piety_gain
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0101.b
+		custom_tooltip = oumma_almohad_creed_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_loss
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_impact_gain
+			lazy = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_almohad.0101.c
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 15 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_almohad.0102 = {
+	type = character_event
+	title = oumma_almohad.0102.t
+	desc = oumma_almohad.0102.desc
+	theme = crown
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_102 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_102 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0102.a
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_almohad.0102.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0102.a_win
+					left_icon = root
+					custom_tooltip = oumma_almohad_creed_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = 15 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_clans_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = 20 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0102.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0102.a_lose
+					left_icon = root
+					custom_tooltip = oumma_almohad_clans_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = -10 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_almohad.0102.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_almohad.0102.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0102.b_win
+					left_icon = root
+					custom_tooltip = oumma_almohad_clans_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = 25 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0102.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0102.b_lose
+					left_icon = root
+					custom_tooltip = oumma_almohad_clans_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = 5 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_creed_m5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = -5 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_almohad.0103 = {
+	type = character_event
+	title = oumma_almohad.0103.t
+	desc = oumma_almohad.0103.desc
+	theme = war
+	override_background = { reference = battlefield }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { NOT = { has_variable = founded } }
+		scope:story = { NOT = { has_variable = seen_103 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_103 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0103.a
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_piety = medium_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_almohad.0103.b
+		custom_tooltip = oumma_almohad_creed_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 15 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_almohad.0103.c
+		custom_tooltip = oumma_almohad_creed_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_prestige = major_prestige_gain
+		custom_tooltip = oumma_almohad_veiled_army_tt
+		hidden_effect = {
+			spawn_army = {
+				name = oumma_almohad_army
+				levies = { value = 600 }
+				men_at_arms = { type = light_footmen stacks = 2 }
+				men_at_arms = { type = bowmen stacks = 0 }
+				location = root.capital_province
+				uses_supply = no
+				inheritable = yes
+			}
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_almohad.0104 = {
+	type = character_event
+	title = oumma_almohad.0104.t
+	desc = oumma_almohad.0104.desc
+	theme = stewardship
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = steward
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = founded }
+		scope:story = { NOT = { has_variable = seen_104 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_104 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0104.a
+		custom_tooltip = oumma_almohad_clans_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 15 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_survey_modifier years = 20 }
+		add_gold = medium_gold_value
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_almohad.0104.b
+		custom_tooltip = oumma_almohad_clans_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -20 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_creed_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_survey_modifier years = 40 }
+		add_gold = major_gold_value
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_almohad.0104.c
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		add_stress = medium_stress_loss
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_almohad.0105 = {
+	type = character_event
+	title = oumma_almohad.0105.t
+	desc = oumma_almohad.0105.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:sheikh
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_105 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_105 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:sheikh ?= { is_alive = yes } } }
+					oumma_almohad_person_effect = { ROLE = sheikh NAME = Umar AGE = 55 EDUCATION = education_martial_4 TRAIT = stubborn }
+				}
+			}
+		}
+		scope:story.var:sheikh ?= { save_scope_as = sheikh }
+	}
+	option = {
+		name = oumma_almohad.0105.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_almohad.0105.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0105.a_win
+					left_icon = root
+					custom_tooltip = oumma_almohad_creed_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = 20 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_clans_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = 10 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0105.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0105.a_lose
+					left_icon = root
+					custom_tooltip = oumma_almohad_clans_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = -15 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					add_stress = medium_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0105.b
+		duel = {
+			skill = learning
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_almohad.0105.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0105.b_win
+					left_icon = root
+					custom_tooltip = oumma_almohad_creed_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = 15 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					add_piety = major_piety_gain
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0105.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0105.b_lose
+					left_icon = root
+					custom_tooltip = oumma_almohad_creed_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = -20 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_almohad.0105.c
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -20 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_fear_modifier years = 20 }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			vengeful = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_vengefulness = 0.4 }
+		}
+	}
+}
+
+oumma_almohad.0106 = {
+	type = character_event
+	title = oumma_almohad.0106.t
+	desc = oumma_almohad.0106.desc
+	theme = war
+	override_background = { reference = battlefield }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_106 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_106 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0106.a
+		custom_tooltip = oumma_almohad_clans_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_arabs_modifier years = 40 }
+		create_maa_regiment = {
+			type = light_horsemen
+			check_can_recruit = no
+			size = 4
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_almohad.0106.b
+		custom_tooltip = oumma_almohad_creed_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		stress_and_fulfillment_impact = {
+			compassionate = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_almohad.0106.c
+		custom_tooltip = oumma_almohad_clans_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 20 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_gold = medium_gold_value
+		ai_chance = {
+			base = 35
+		}
+	}
+}
+
+oumma_almohad.0107 = {
+	type = character_event
+	title = oumma_almohad.0107.t
+	desc = oumma_almohad.0107.desc
+	theme = faith
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = founded }
+		scope:story = { NOT = { has_variable = seen_107 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_107 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0107.a
+		custom_tooltip = oumma_almohad_creed_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 25 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_strict_modifier years = 40 }
+		stress_and_fulfillment_impact = {
+			compassionate = major_stress_impact_gain
+			just = medium_stress_impact_gain
+			zealous = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_zeal = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_almohad.0107.b
+		custom_tooltip = oumma_almohad_creed_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -20 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_gold = medium_gold_value
+		add_piety = medium_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_loss
+			zealous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_almohad.0107.c
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_stress = medium_stress_gain
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_almohad.0108 = {
+	type = character_event
+	title = oumma_almohad.0108.t
+	desc = oumma_almohad.0108.desc
+	theme = learning
+	override_background = { reference = garden }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = founded }
+		scope:story = { NOT = { has_variable = seen_108 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_108 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0108.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_students_modifier years = 40 }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0108.b
+		custom_tooltip = oumma_almohad_clans_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -20 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_creed_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 15 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_students_modifier years = 40 }
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_almohad.0108.c
+		custom_tooltip = oumma_almohad_clans_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 20 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_almohad.0109 = {
+	type = character_event
+	title = oumma_almohad.0109.t
+	desc = oumma_almohad.0109.desc
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = paranoia
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = founded }
+		scope:story = { NOT = { has_variable = seen_109 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_109 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0109.a
+		custom_tooltip = oumma_almohad_creed_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		add_dread = major_dread_gain
+		stress_and_fulfillment_impact = {
+			just = minor_stress_impact_loss
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_almohad.0109.b
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_claim_hunted_modifier years = 5 }
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			paranoid = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_almohad.0109.c
+		duel = {
+			skill = intrigue
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_almohad.0109.c_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0109.c_win
+					left_icon = root
+					custom_tooltip = oumma_almohad_clans_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = 15 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_creed_p10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = 10 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					add_dread = medium_dread_gain
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0109.c_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0109.c_lose
+					left_icon = root
+					add_stress = major_stress_gain
+				}
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_almohad.0110 = {
+	type = character_event
+	title = oumma_almohad.0110.t
+	desc = oumma_almohad.0110.desc
+	theme = faith
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		any_sub_realm_county = { title_province = { geographical_region = oumma_grand_dar_hispania } }
+
+		scope:story = { NOT = { has_variable = seen_110 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_110 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0110.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_almohad_creed_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 15 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_roll_modifier years = 20 }
+		add_prestige = major_prestige_gain
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0110.b
+		custom_tooltip = oumma_almohad_creed_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		add_piety = major_piety_gain
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_almohad.0110.c
+		add_stress = major_stress_loss
+		add_learning_lifestyle_xp = 500
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_almohad.0111 = {
+	type = character_event
+	title = oumma_almohad.0111.t
+	desc = oumma_almohad.0111.desc
+	theme = family
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = writing
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = founded }
+		any_child = { is_alive = yes }
+		scope:story = { NOT = { has_variable = seen_111 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_111 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0111.a
+		custom_tooltip = oumma_almohad_clans_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -15 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		add_character_modifier = { modifier = oumma_almohad_council_modifier years = 10 }
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			ambitious = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_almohad.0111.b
+		custom_tooltip = oumma_almohad_clans_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 25 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+	option = {
+		name = oumma_almohad.0111.c
+		custom_tooltip = oumma_almohad_clans_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_almohad.0200 = {
+	type = character_event
+	title = oumma_almohad.0200.t
+	desc = oumma_almohad.0200.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_almohad.0200.a
+		custom_tooltip = oumma_almohad_clans_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 15 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_creed_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_almohad.0200.b
+		custom_tooltip = oumma_almohad_creed_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_learning_lifestyle_xp = 1500
+		add_prestige = medium_prestige_gain
+		add_character_modifier = { modifier = oumma_cordoba_open_modifier years = 15 }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_almohad.0200.c
+		custom_tooltip = oumma_almohad_creed_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 20 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_gain
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+			humble = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_almohad.0201 = {
+	type = character_event
+	title = oumma_almohad.0201.t
+	desc = oumma_almohad.0201.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:philosopher
+		animation = fear
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_201 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_201 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:philosopher ?= { is_alive = yes } } }
+					oumma_almohad_person_effect = { ROLE = philosopher NAME = Muhammad AGE = 42 EDUCATION = education_learning_4 TRAIT = calm }
+				}
+			}
+		}
+		scope:story.var:philosopher ?= { save_scope_as = philosopher }
+	}
+	option = {
+		name = oumma_almohad.0201.a
+		custom_tooltip = oumma_almohad_creed_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_character_modifier = { modifier = oumma_almohad_philosophy_modifier years = 25 }
+		scope:philosopher ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 60 } }
+		add_prestige = major_prestige_gain
+		hidden_effect = { scope:story = { set_variable = { name = averroes value = yes } } }
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_almohad.0201.b
+		custom_tooltip = oumma_almohad_creed_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		scope:philosopher ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }
+		hidden_effect = { scope:story = { set_variable = { name = averroes value = yes } } }
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_almohad.0201.c
+		custom_tooltip = oumma_almohad_creed_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 15 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		scope:philosopher ?= { add_opinion = { target = root modifier = scared_opinion opinion = 10 } }
+		add_dread = minor_dread_gain
+		ai_chance = {
+			base = 25
+			ai_value_modifier = { ai_zeal = 0.4 }
+		}
+	}
+}
+
+oumma_almohad.0202 = {
+	type = character_event
+	title = oumma_almohad.0202.t
+	desc = oumma_almohad.0202.desc
+	theme = faith
+	override_background = { reference = burning_building }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_202 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_202 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0202.a
+		custom_tooltip = oumma_almohad_creed_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 25 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		add_character_modifier = { modifier = oumma_almohad_strict_modifier years = 20 }
+		ai_chance = {
+			base = 45
+			ai_value_modifier = { ai_zeal = 0.4 }
+		}
+	}
+	option = {
+		name = oumma_almohad.0202.b
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0202.c
+		custom_tooltip = oumma_almohad_creed_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -15 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_almohad.0203 = {
+	type = character_event
+	title = oumma_almohad.0203.t
+	desc = oumma_almohad.0203.desc
+	theme = learning
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = eyeroll
+	}
+	right_portrait = {
+		character = scope:philosopher
+		animation = grief
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { has_variable = averroes }
+		scope:story.var:philosopher ?= { is_alive = yes }
+
+		scope:story = { NOT = { has_variable = seen_203 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_203 value = yes } }
+		scope:story.var:philosopher ?= { save_scope_as = philosopher }
+	}
+	option = {
+		name = oumma_almohad.0203.a
+		custom_tooltip = oumma_almohad_creed_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 25 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		remove_character_modifier = oumma_almohad_philosophy_modifier
+		scope:philosopher = { move_to_pool = yes }
+		stress_and_fulfillment_impact = {
+			just = medium_stress_impact_gain
+			compassionate = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_almohad.0203.b
+		custom_tooltip = oumma_almohad_creed_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -20 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		scope:philosopher ?= { add_opinion = { target = root modifier = grateful_opinion opinion = 80 } }
+		add_learning_lifestyle_xp = 1500
+		stress_and_fulfillment_impact = {
+			brave = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 35
+		}
+	}
+	option = {
+		name = oumma_almohad.0203.c
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		scope:philosopher ?= { add_opinion = { target = root modifier = disappointed_opinion opinion = -20 } }
+		add_intrigue_lifestyle_xp = 750
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_almohad.0204 = {
+	type = character_event
+	title = oumma_almohad.0204.t
+	desc = oumma_almohad.0204.desc
+	theme = stewardship
+	override_background = { reference = courtyard }
+	left_portrait = {
+		character = root
+		animation = survey
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		any_sub_realm_county = { this = title:c_sevilla }
+		scope:story = { NOT = { has_variable = seen_204 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_204 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0204.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_prestige = massive_prestige_gain
+		title:c_sevilla = { add_county_modifier = { modifier = oumma_almohad_giralda_modifier years = 150 } }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0204.b
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_almohad_creed_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 15 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_piety = major_piety_gain
+		title:c_sevilla = { add_county_modifier = { modifier = oumma_almohad_giralda_modifier years = 150 } }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0204.c
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		add_prestige = minor_prestige_gain
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+oumma_almohad.0205 = {
+	type = character_event
+	title = oumma_almohad.0205.t
+	desc = oumma_almohad.0205.desc
+	theme = war
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = writing
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		any_sub_realm_county = { title_province = { geographical_region = oumma_grand_dar_hispania } }
+
+		scope:story = { NOT = { has_variable = seen_205 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_205 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0205.a
+		trigger = {
+			short_term_gold >= medium_gold_value
+		}
+		remove_short_term_gold = medium_gold_value
+		duel = {
+			skill = martial
+			value = decent_skill_rating
+			50 = {
+				desc = oumma_almohad.0205.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0205.a_win
+					left_icon = root
+					custom_tooltip = oumma_almohad_creed_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = 20 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_clans_p15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = 15 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					add_prestige = massive_prestige_gain
+					add_character_modifier = { modifier = oumma_almohad_victory_modifier years = 25 }
+					if = {
+						limit = { NOT = { has_nickname = nick_al_mansur } }
+						give_nickname = nick_al_mansur
+					}
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0205.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0205.a_lose
+					left_icon = root
+					custom_tooltip = oumma_almohad_creed_m10
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = -10 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_clans_m15
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = -15 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_loss
+				}
+			}
+		}
+		ai_chance = {
+			base = 55
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0205.b
+		custom_tooltip = oumma_almohad_clans_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_diplomacy_lifestyle_xp = 1500
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_almohad_truce_tt
+		hidden_effect = {
+			add_character_modifier = { modifier = oumma_almohad_council_modifier years = 10 }
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_almohad.0206 = {
+	type = character_event
+	title = oumma_almohad.0206.t
+	desc = oumma_almohad.0206.desc
+	theme = stewardship
+	override_background = { reference = physicians_study }
+	left_portrait = {
+		character = root
+		animation = personality_compassionate
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		OR = {
+			has_title = title:k_maghreb
+			any_sub_realm_county = { this = title:c_marrakesh }
+		}
+
+		scope:story = { NOT = { has_variable = seen_206 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_206 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0206.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_almohad_clans_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_creed_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 10 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_stress = massive_stress_loss
+		title:c_marrakesh = { add_county_modifier = { modifier = oumma_almohad_hospital_modifier years = 80 } }
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0206.b
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_almohad_clans_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_gain
+		}
+		title:c_marrakesh = { add_county_modifier = { modifier = oumma_almohad_hospital_modifier years = 80 } }
+		ai_chance = {
+			base = 45
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0206.c
+		add_gold = medium_gold_value
+		custom_tooltip = oumma_almohad_clans_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 15
+			ai_value_modifier = { ai_greed = 0.4 }
+		}
+	}
+}
+
+oumma_almohad.0207 = {
+	type = character_event
+	title = oumma_almohad.0207.t
+	desc = oumma_almohad.0207.desc
+	theme = court
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:sheikh
+		animation = boredom
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_207 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_207 value = yes } }
+		hidden_effect = {
+			scope:story = {
+				if = {
+					limit = { NOT = { var:sheikh ?= { is_alive = yes } } }
+					oumma_almohad_person_effect = { ROLE = sheikh NAME = Umar AGE = 55 EDUCATION = education_martial_4 TRAIT = stubborn }
+				}
+			}
+		}
+		scope:story.var:sheikh ?= { save_scope_as = sheikh }
+	}
+	option = {
+		name = oumma_almohad.0207.a
+		custom_tooltip = oumma_almohad_clans_p25
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 25 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		scope:sheikh ?= { add_opinion = { target = root modifier = respect_opinion opinion = 40 } }
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			humble = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_almohad.0207.b
+		custom_tooltip = oumma_almohad_clans_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 20 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_creed_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		add_prestige = minor_prestige_loss
+		add_stress = minor_stress_gain
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_almohad.0207.c
+		custom_tooltip = oumma_almohad_clans_m30
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -30 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_dread = major_dread_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_gain
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = { ai_vengefulness = 0.3 }
+		}
+	}
+}
+
+oumma_almohad.0208 = {
+	type = character_event
+	title = oumma_almohad.0208.t
+	desc = oumma_almohad.0208.desc
+	theme = war
+	override_background = { reference = battlefield }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		any_sub_realm_county = { title_province = { geographical_region = oumma_grand_dar_hispania } }
+		scope:story = { var:beats >= 5 }
+		scope:story = { NOT = { has_variable = seen_208 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_208 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0208.a
+		duel = {
+			skill = martial
+			value = high_skill_rating
+			50 = {
+				desc = oumma_almohad.0208.a_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0208.a_win
+					left_icon = root
+					custom_tooltip = oumma_almohad_creed_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = 20 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_clans_p20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = 20 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					add_prestige = massive_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0208.a_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0208.a_lose
+					left_icon = root
+					custom_tooltip = oumma_almohad_creed_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = -20 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_clans_m20
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = -20 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					add_prestige = massive_prestige_loss
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_loss
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			craven = major_stress_impact_gain
+			brave = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+	option = {
+		name = oumma_almohad.0208.b
+		duel = {
+			skill = diplomacy
+			value = high_skill_rating
+			50 = {
+				desc = oumma_almohad.0208.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0208.b_win
+					left_icon = root
+					custom_tooltip = oumma_almohad_clans_p25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = 25 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					custom_tooltip = oumma_almohad_creed_p5
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = creed add = 5 }
+							clamp_variable = { name = creed min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_gain
+				}
+			}
+			50 = {
+				desc = oumma_almohad.0208.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -49 }
+				send_interface_toast = {
+					title = oumma_almohad.0208.b_lose
+					left_icon = root
+					custom_tooltip = oumma_almohad_clans_m25
+					hidden_effect = {
+						scope:story ?= {
+							change_variable = { name = clans add = -25 }
+							clamp_variable = { name = clans min = 0 max = 100 }
+						}
+					}
+					add_prestige = major_prestige_loss
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = major_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_almohad.0208.c
+		custom_tooltip = oumma_almohad_creed_m15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -15 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_loss
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		ai_chance = {
+			base = 45
+		}
+	}
+}
+
+oumma_almohad.0209 = {
+	type = character_event
+	title = oumma_almohad.0209.t
+	desc = oumma_almohad.0209.desc
+	theme = war
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+		scope:story = { var:beats >= 4 }
+		scope:story = { NOT = { has_variable = seen_209 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_209 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0209.a
+		trigger = {
+			short_term_gold >= major_gold_value
+		}
+		remove_short_term_gold = major_gold_value
+		custom_tooltip = oumma_almohad_clans_p20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 20 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_prestige = medium_prestige_gain
+		ai_chance = {
+			base = 50
+			modifier = { factor = 0.2 short_term_gold < major_gold_value }
+		}
+	}
+	option = {
+		name = oumma_almohad.0209.b
+		custom_tooltip = oumma_almohad_clans_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		create_maa_regiment = {
+			type = light_horsemen
+			check_can_recruit = no
+			size = 3
+		}
+		add_intrigue_lifestyle_xp = 1000
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_almohad.0209.c
+		custom_tooltip = oumma_almohad_creed_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 15 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_m10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = -10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_almohad.0210 = {
+	type = character_event
+	title = oumma_almohad.0210.t
+	desc = oumma_almohad.0210.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+
+		scope:story = { NOT = { has_variable = seen_210 } }
+	}
+	immediate = {
+		scope:story = { set_variable = { name = seen_210 value = yes } }
+	}
+	option = {
+		name = oumma_almohad.0210.a
+		custom_tooltip = oumma_almohad_creed_p15
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = 15 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_gain
+			zealous = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_almohad.0210.b
+		custom_tooltip = oumma_almohad_creed_m20
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -20 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 5 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_stress = major_stress_loss
+		stress_and_fulfillment_impact = {
+			honest = medium_stress_impact_loss
+			zealous = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+	option = {
+		name = oumma_almohad.0210.c
+		custom_tooltip = oumma_almohad_creed_m5
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = creed add = -5 }
+				clamp_variable = { name = creed min = 0 max = 100 }
+			}
+		}
+		custom_tooltip = oumma_almohad_clans_p10
+		hidden_effect = {
+			scope:story ?= {
+				change_variable = { name = clans add = 10 }
+				clamp_variable = { name = clans min = 0 max = 100 }
+			}
+		}
+		add_stress = minor_stress_loss
+		ai_chance = {
+			base = 30
+		}
+	}
+}
+
+oumma_almohad.0410 = {
+	type = character_event
+	title = oumma_almohad.0410.t
+	desc = oumma_almohad.0410.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = scope:victor
+		animation = personality_zealous
+	}
+	trigger = {
+		scope:victor ?= {
+			is_alive = yes
+			is_landed = yes
+		}
+		is_ai = no
+	}
+	option = {
+		name = oumma_almohad.0410.a
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = oumma_almohad.0410.b
+		trigger = {
+			scope:victor ?= {
+				is_alive = yes
+				is_ai = yes
+				is_landed = yes
+			}
+		}
+		custom_tooltip = oumma_almohad_become_tt
+		set_player_character = scope:victor
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+oumma_almohad.0900 = {
+	type = character_event
+	title = oumma_almohad.0900.t
+	desc = oumma_almohad.0900.desc
+	theme = crown
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_almohad.0900.a
+		add_character_modifier = { modifier = oumma_almohad_unity_modifier years = 100 }
+		house ?= { add_house_modifier = { modifier = oumma_almohad_unity_modifier years = 100 } }
+		add_piety = massive_piety_gain
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = major_legitimacy_gain
+		}
+		hidden_effect = {
+			set_global_variable = { name = oumma_almohad_done value = yes }
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = oumma_almohad.0900.b
+		house ?= { add_house_modifier = { modifier = oumma_almohad_unity_modifier years = 200 } }
+		add_prestige = massive_prestige_gain
+		add_stress = major_stress_loss
+		hidden_effect = {
+			set_global_variable = { name = oumma_almohad_done value = yes }
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+oumma_almohad.0901 = {
+	type = character_event
+	title = oumma_almohad.0901.t
+	desc = oumma_almohad.0901.desc
+	theme = realm
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+	trigger = {
+		exists = scope:story
+		scope:story.story_owner = root
+	}
+	option = {
+		name = oumma_almohad.0901.a
+		custom_tooltip = oumma_almohad_breakup_tt
+		hidden_effect = {
+			oumma_almohad_breakup_effect = yes
+		}
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = medium_legitimacy_loss
+		}
+		hidden_effect = {
+			set_global_variable = { name = oumma_almohad_done value = yes }
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 55
+		}
+	}
+	option = {
+		name = oumma_almohad.0901.b
+		duel = {
+			skill = martial
+			value = high_skill_rating
+			45 = {
+				desc = oumma_almohad.0901.b_win
+				compare_modifier = { value = scope:duel_value multiplier = 3.5 min = -44 }
+				send_interface_toast = {
+					title = oumma_almohad.0901.b_win
+					left_icon = root
+					add_prestige = massive_prestige_gain
+					add_piety = major_piety_gain
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_gain
+					}
+				}
+			}
+			55 = {
+				desc = oumma_almohad.0901.b_lose
+				compare_modifier = { value = scope:duel_value multiplier = -3.5 min = -54 }
+				send_interface_toast = {
+					title = oumma_almohad.0901.b_lose
+					left_icon = root
+					oumma_almohad_breakup_effect = yes
+					if = {
+						limit = { has_legitimacy = yes }
+						add_legitimacy = major_legitimacy_loss
+					}
+					add_prestige = major_prestige_loss
+				}
+			}
+		}
+		hidden_effect = {
+			set_global_variable = { name = oumma_almohad_done value = yes }
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+	option = {
+		name = oumma_almohad.0901.c
+		trigger = {
+			short_term_gold >= massive_gold_value
+		}
+		remove_short_term_gold = massive_gold_value
+		if = {
+			limit = { has_legitimacy = yes }
+			add_legitimacy = minor_legitimacy_loss
+		}
+		add_prestige = major_prestige_loss
+		hidden_effect = {
+			set_global_variable = { name = oumma_almohad_done value = yes }
+			scope:story = { end_story = yes }
+		}
+		ai_chance = {
+			base = 40
+		}
+	}
+}
+
+oumma_almohad.9980 = {
+	scope = landed_title
+	hidden = yes
+	trigger = {
+		exists = scope:story
+	}
+	immediate = {
+		scope:story = { oumma_almohad_transfer_effect = yes }
+	}
+}
+
+oumma_almohad.9981 = {
+	hidden = yes
+	immediate = {
+		oumma_almohad_start_effect = yes
+	}
+}

@@ -20,11 +20,12 @@ oumma_l01_caliphate_title_trigger = {
 	}
 }
 
-# Title scope : siège de chef de la foi, sunnite ou chiite.
+# Title scope : siège de chef de la foi, sunnite, chiite ou almohade.
 oumma_l01_head_seat_trigger = {
 	OR = {
 		this = title:d_sunni
 		this = title:d_shiite
+		this = title:d_masmudi
 	}
 }
 
@@ -42,6 +43,7 @@ oumma_l01_caliph_trigger = {
 	OR = {
 		has_title = title:d_sunni
 		has_title = title:d_shiite
+		has_title = title:d_masmudi
 		oumma_l01_rival_caliph_trigger = yes
 	}
 }

@@ -171,3 +171,70 @@ def later(n, ns, days):
 def mods_file(rows):
     """rows : (clé, icône, lignes, FR, EN, desc FR, desc EN)."""
     return "\n".join(block(k, f"icon = {icon}\n{lines}") for k, icon, lines, *_ in rows)
+
+
+def decision(S, key, name, desc, tip, confirm, shown, effect, valid="", cost="", years=3, ai=20, ai_mods="",
+             picture="decision_realm", sort=90):
+    """Une décision de récit : ce que le joueur peut faire entre deux évènements. Textes : (FR, EN)."""
+    for suffix, pair in (("", name), ("_desc", desc), ("_tooltip", tip), ("_confirm", confirm)):
+        S.text(key + suffix, *pair)
+    out = (f'picture = {{ reference = "gfx/interface/illustrations/decisions/{picture}.dds" }}\n'
+           f"decision_group_type = oumma\nsort_order = {sort}\nai_check_interval = 24\n")
+    out += f"cooldown = {{ years = {years} }}\n" if years else ""
+    out += block("is_shown", shown)
+    out += block("is_valid", valid) if valid else ""
+    out += block("is_valid_showing_failures_only", "is_available_adult = yes")
+    out += f"cost = {{ {cost} }}\n" if cost else ""
+    out += block("effect", effect)
+    out += "ai_potential = { always = yes }\n" + block("ai_will_do", f"base = {ai}\n{ai_mods}")
+    return block(key, out)
+
+
+def artifact(S, key, kind, visuals, wealth, name, desc):
+    """Un objet que le personnage garde et transmet. Son modificateur porte la clé <key>_modifier."""
+    S.text(key, *name)
+    S.text(key + "_desc", *desc)
+    return ("create_artifact = {\n"
+            f"\tname = {key}\n\tdescription = {key}_desc\n\ttype = {kind}\n\tvisuals = {visuals}\n"
+            f"\tmodifier = {key}_modifier\n\twealth = {wealth}\n\tquality = {wealth}\n"
+            "\tdecaying = no\n\tgenerate_history = no\n\tsave_scope_as = newly_created_artifact\n}\n")
+
+
+def cycle(S, key, icon, bg, gauges, people, setup, on_death, upkeep, groups):
+    """Fichier de récit de la famille des califes. gauges : [(variable, valeur de départ)].
+    people : variables du récit montrées dans la fenêtre. groups : effect_group déjà écrits."""
+    ns = S.ns
+    counters = "".join(
+        f"basic_counter = {{\n\tvariable_name = \"{g}\"\n\tmin = 0\n\tmax = 100\n\tlabel = \"{ns}_{g}_label\"\n\ttooltip = \"{ns}_{g}_label_tt\"\n}}\n"
+        for g, _ in gauges)
+    vis = f'custom_string_key = {ns}_story_info\ncharacter_list = {{ variable_name = "figures" label = "{ns}_figures_label" }}\n' + counters
+    init = "".join(f"set_variable = {{ name = {g} value = {v} }}\n" for g, v in gauges)
+    init += "set_variable = { name = phase value = 1 }\nset_variable = { name = beats value = 0 }\n" + setup
+    body = (f'visible = yes\nicon = {{ reference = "gfx/interface/icons/story_cycles/{icon}.dds" }}\n'
+            f'background = {{ reference = "gfx/interface/illustrations/event_scenes/{bg}.dds" }}\n'
+            + block("visualization", vis) + block("on_setup", init) + "on_end = {}\n"
+            + block("on_owner_death", "save_scope_as = story\n" + on_death)
+            + block("effect_group", "months = 1\n" + block("triggered_effect", "trigger = { always = yes }\n" + block("effect", upkeep)))
+            + "".join(groups))
+    S.put(f"common/story_cycles/{ns}_story.txt", "\n" + block(key, body))
+    figures = "clear_variable_list = figures\n" + "".join(
+        f"if = {{\n\tlimit = {{ var:{p} ?= {{ is_alive = yes }} }}\n\tadd_to_variable_list = {{ name = figures target = var:{p} }}\n}}\n" for p in people)
+    return f"\n# scope = récit. Les visages montrés dans la fenêtre.\n" + block(f"{ns}_figures_effect", figures)
+
+
+def pulse(days, first_valid, extra=""):
+    """Un battement du récit. first_valid : [(condition, effets)], le premier valable s'applique."""
+    trig = "story_owner = {\n\tis_alive = yes\n\tis_imprisoned = no\n}\n" + extra
+    rows = "".join(block("triggered_effect", block("trigger", t) + block("effect", e)) for t, e in first_valid)
+    return block("effect_group", f"days = {{ {days} }}\n" + block("trigger", trig) + block("first_valid", rows))
+
+
+def beat(target):
+    """Compte un battement et lance un évènement (id) ou une liste (on_action)."""
+    what = target if "." in target else f"{{ on_action = {target} }}"
+    return f"change_variable = {{ name = beats add = 1 }}\nstory_owner = {{ trigger_event = {what} }}\n"
+
+
+def pool(name, *rows):
+    """on_action : (poids, évènement)."""
+    return block(name, block("random_events", "".join(f"{w} = {e}\n" for w, e in rows)))

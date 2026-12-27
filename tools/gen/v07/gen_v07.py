@@ -289,11 +289,15 @@ oumma_v07_legitimacy_war_end_effect = {
 		# Un rival de la même foi prend le siège du chef de la foi.
 		limit = {
 			$WINNER$ = { oumma_l01_rival_caliph_trigger = yes faith = $LOSER$.faith }
-			$LOSER$ = { OR = { has_title = title:d_sunni has_title = title:d_shiite } }
+			$LOSER$ = { OR = { has_title = title:d_sunni has_title = title:d_shiite has_title = title:d_masmudi } }
 		}
 		if = {
 			limit = { $LOSER$ = { has_title = title:d_sunni } }
 			title:d_sunni = { save_scope_as = oumma_v07_caliph_title }
+		}
+		else_if = {
+			limit = { $LOSER$ = { has_title = title:d_masmudi } }
+			title:d_masmudi = { save_scope_as = oumma_v07_caliph_title }
 		}
 		else = {
 			title:d_shiite = { save_scope_as = oumma_v07_caliph_title }
