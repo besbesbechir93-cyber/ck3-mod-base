@@ -615,7 +615,7 @@ oumma_exam_expel_effect = {{
 	}}
 }}
 
-# Phase finale (scope = hôte) : les meilleurs seulement, comme palace_examination_scoreboard_setup_effect.
+# scope = hôte. Trace d'essai : échelle choisie, et droit au grand examen quand l'IA ne l'a pas pris.
 oumma_exam_log_scale_effect = {{
 	if = {{
 		limit = {{ oumma_test_log_on_trigger = yes }}
@@ -635,6 +635,7 @@ oumma_exam_log_scale_effect = {{
 	}}
 }}
 
+# Phase finale (scope = hôte) : les meilleurs seulement, comme palace_examination_scoreboard_setup_effect.
 oumma_exam_pick_finalists_effect = {{
 	if = {{
 		limit = {{ oumma_test_log_on_trigger = yes }}
