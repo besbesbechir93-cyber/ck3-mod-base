@@ -1,0 +1,160 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_fall_story.py : ne pas modifier à la main.
+
+oumma_story_fall = {
+	visible = yes
+	icon = { reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/bp1_garden_mena_day.dds" }
+	visualization = {
+		custom_string_key = oumma_fall_story_info
+		character_list = { variable_name = "figures" label = "oumma_fall_figures_label" }
+		basic_counter = {
+			variable_name = "bond"
+			min = 0
+			max = 100
+			label = "oumma_fall_bond_label"
+			tooltip = "oumma_fall_bond_label_tt"
+		}
+		basic_counter = {
+			variable_name = "grip"
+			min = 0
+			max = 100
+			label = "oumma_fall_grip_label"
+			tooltip = "oumma_fall_grip_label_tt"
+		}
+	}
+	on_setup = {
+		set_variable = { name = bond value = 45 }
+		set_variable = { name = grip value = 45 }
+		set_variable = { name = phase value = 1 }
+		set_variable = { name = beats value = 0 }
+	}
+	on_end = {}
+	on_owner_death = {
+		save_scope_as = story
+		if = {
+			limit = {
+				story_owner.primary_heir ?= {
+					is_alive = yes
+					oumma_is_muslim_trigger = yes
+					NOT = { any_owned_story = { story_type = oumma_story_fall } }
+				}
+			}
+			make_story_owner = story_owner.primary_heir
+			change_variable = { name = bond add = -5 }
+			clamp_variable = { name = bond min = 0 max = 100 }
+			story_owner = { trigger_event = { id = oumma_fall.0090 days = 20 } }
+		}
+		else = { end_story = yes }
+	}
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				oumma_fall_upkeep_effect = yes
+			}
+		}
+	}
+	effect_group = {
+		days = { 120 220 }
+		trigger = {
+			story_owner = {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:phase = 5
+					var:beats >= 4
+					story_owner = { is_at_war = no }
+				}
+				effect = {
+					story_owner = { trigger_event = oumma_fall.0590 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:phase = 5
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_fall_exile_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:phase = 3
+					has_variable = war_started
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_fall_war_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:phase = 3
+					var:beats >= 2
+				}
+				effect = {
+					if = {
+						limit = { var:challenger ?= { is_ai = no } }
+						remove_variable = challenger
+					}
+					story_owner = { oumma_fall_challenge_effect = yes }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:phase = 3
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = oumma_fall.0301 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:phase = 2
+					var:beats >= 5
+				}
+				effect = {
+					set_variable = { name = phase value = 3 }
+					set_variable = { name = beats value = 0 }
+					oumma_fall_find_challenger_effect = yes
+					story_owner = { trigger_event = oumma_fall.0300 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:phase = 2
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_fall_silence_events } }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:beats >= 5
+				}
+				effect = {
+					set_variable = { name = phase value = 2 }
+					set_variable = { name = beats value = 0 }
+					story_owner = { trigger_event = oumma_fall.0200 }
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					always = yes
+				}
+				effect = {
+					change_variable = { name = beats add = 1 }
+					story_owner = { trigger_event = { on_action = oumma_fall_garden_events } }
+				}
+			}
+		}
+	}
+}

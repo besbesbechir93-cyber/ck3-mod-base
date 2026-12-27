@@ -1,0 +1,56 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_fall_story.py : ne pas modifier à la main.
+
+oumma_fall_half_strength = {
+	value = max_military_strength
+	multiply = 0.5
+}
+
+# scope = récit.
+oumma_fall_total = {
+	value = var:bond
+	add = var:grip
+}
+
+# Les hommes qui suivent le challenger : plus la maison est creuse, plus ils sont nombreux.
+oumma_fall_army_levies = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:host
+			exists = scope:story
+		}
+		add = {
+			value = 130
+			subtract = scope:story.oumma_fall_total
+			divide = 200
+			multiply = scope:host.max_military_strength
+		}
+	}
+	min = 600
+	max = 8000
+	round = yes
+}
+
+oumma_fall_loyal_levies = {
+	value = 400
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:bond
+			multiply = 30
+		}
+	}
+	round = yes
+}
+
+oumma_fall_return_levies = {
+	value = 800
+	if = {
+		limit = { exists = scope:story }
+		add = {
+			value = scope:story.var:bond
+			multiply = 60
+		}
+	}
+	round = yes
+}

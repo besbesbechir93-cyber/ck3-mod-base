@@ -1,0 +1,338 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_lords_goals.py : ne pas modifier à la main.
+
+oumma_goal_choose_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_destiny_goal.dds" }
+	decision_group_type = oumma
+	sort_order = 97
+	ai_check_interval = 0
+	cooldown = { years = 3 }
+	is_shown = {
+		oumma_goal_lord_trigger = yes
+		is_ai = no
+		NOT = { any_owned_story = { story_type = oumma_story_goal } }
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "OUMMA_GOAL_CHOOSE"
+		show_from_start = yes
+		item = {
+			value = oumma_goal_governor
+			is_valid = { oumma_goal_has_liege_trigger = yes }
+			current_description = oumma_goal_governor_choice_desc
+			localization = oumma_goal_governor
+			icon = "gfx/interface/icons/icon_skill_stewardship.dds"
+			ai_chance = { value = 10 }
+		}
+		item = {
+			value = oumma_goal_city
+			current_description = oumma_goal_city_choice_desc
+			localization = oumma_goal_city
+			icon = "gfx/interface/icons/icon_culture.dds"
+			is_default = yes
+			ai_chance = { value = 20 }
+		}
+		item = {
+			value = oumma_goal_justice
+			current_description = oumma_goal_justice_choice_desc
+			localization = oumma_goal_justice
+			icon = "gfx/interface/icons/icon_skill_learning.dds"
+			ai_chance = { value = 10 }
+		}
+		item = {
+			value = oumma_goal_house
+			is_valid = {
+				custom_tooltip = {
+					text = oumma_goal_no_rival_tt
+					oumma_goal_has_rival_trigger = yes
+				}
+			}
+			current_description = oumma_goal_house_choice_desc
+			localization = oumma_goal_house
+			icon = "gfx/interface/icons/icon_skill_intrigue.dds"
+			ai_chance = { value = 10 }
+		}
+		item = {
+			value = oumma_goal_road
+			current_description = oumma_goal_road_choice_desc
+			localization = oumma_goal_road
+			icon = "gfx/interface/icons/icon_gold.dds"
+			ai_chance = { value = 10 }
+		}
+	}
+	effect = {
+		oumma_goal_choose_effect = yes
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 0
+	}
+}
+
+oumma_goal_step_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
+	decision_group_type = oumma
+	sort_order = 98
+	ai_check_interval = 24
+	cooldown = { years = 1 }
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_goal
+			var:phase <= 3
+		}
+	}
+	is_valid = {
+		trigger_if = {
+			limit = { any_owned_story = { story_type = oumma_story_goal var:phase = 1 } }
+			custom_tooltip = {
+				text = oumma_goal_work_1_tt
+				any_owned_story = {
+					story_type = oumma_story_goal
+					var:work >= 35
+				}
+			}
+		}
+		trigger_if = {
+			limit = { any_owned_story = { story_type = oumma_story_goal var:phase = 2 } }
+			custom_tooltip = {
+				text = oumma_goal_work_2_tt
+				any_owned_story = {
+					story_type = oumma_story_goal
+					var:work >= 70
+				}
+			}
+		}
+		trigger_if = {
+			limit = { any_owned_story = { story_type = oumma_story_goal var:phase = 3 } }
+			custom_tooltip = {
+				text = oumma_goal_work_3_tt
+				any_owned_story = {
+					story_type = oumma_story_goal
+					var:work >= 100
+				}
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = governor PHASE = 1 } }
+			custom_tooltip = {
+				text = oumma_goal_governor_1_tt
+				gold >= medium_gold_value
+				liege ?= {
+					opinion = {
+						target = root
+						value >= 0
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = governor PHASE = 2 } }
+			custom_tooltip = {
+				text = oumma_goal_governor_2_tt
+				OR = {
+					highest_held_title_tier >= tier_duchy
+					any_held_title = {
+						count >= 3
+						title_tier = county
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = governor PHASE = 3 } }
+			custom_tooltip = {
+				text = oumma_goal_governor_3_tt
+				is_at_war = no
+				max_military_strength >= oumma_goal_quarter_of_liege
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = city PHASE = 1 } }
+			custom_tooltip = {
+				text = oumma_goal_city_1_tt
+				gold >= medium_gold_value
+				any_owned_story = {
+					story_type = oumma_story_goal
+					var:target_level <= story_owner.capital_county.prosperity_level
+				}
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = city PHASE = 2 } }
+			custom_tooltip = {
+				text = oumma_goal_city_2_tt
+				any_owned_story = {
+					story_type = oumma_story_goal
+					var:target_level <= story_owner.capital_county.prosperity_level
+				}
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = city PHASE = 3 } }
+			custom_tooltip = {
+				text = oumma_goal_city_3_tt
+				capital_county.county_control >= 80
+				any_owned_story = {
+					story_type = oumma_story_goal
+					var:target_level <= story_owner.capital_county.prosperity_level
+				}
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = justice PHASE = 1 } }
+			custom_tooltip = {
+				text = oumma_goal_justice_1_tt
+				NOT = {
+					any_held_title = {
+						title_tier = county
+						county_control < 60
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = justice PHASE = 2 } }
+			custom_tooltip = {
+				text = oumma_goal_justice_2_tt
+				tyranny <= 0
+				capital_county.popular_opinion >= 10
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = justice PHASE = 3 } }
+			custom_tooltip = {
+				text = oumma_goal_justice_3_tt
+				tyranny <= 0
+				capital_county.popular_opinion >= 30
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = house PHASE = 1 } }
+			custom_tooltip = {
+				text = oumma_goal_house_1_tt
+				OR = {
+					any_ally = { count >= 1 }
+					number_of_knights >= 5
+				}
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = house PHASE = 2 } }
+			custom_tooltip = {
+				text = oumma_goal_house_2_tt
+				any_owned_story = {
+					story_type = oumma_story_goal
+					save_temporary_scope_as = goal_story
+					var:rival ?= { save_temporary_scope_as = goal_rival }
+					story_owner = {
+						OR = {
+							max_military_strength >= scope:goal_rival.max_military_strength
+							has_hook = scope:goal_rival
+						}
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = house PHASE = 3 } }
+			custom_tooltip = {
+				text = oumma_goal_house_3_tt
+				is_at_war = no
+				any_owned_story = {
+					story_type = oumma_story_goal
+					var:rival ?= { is_alive = yes is_landed = yes }
+				}
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = road PHASE = 1 } }
+			custom_tooltip = {
+				text = oumma_goal_road_1_tt
+				gold >= medium_gold_value
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = road PHASE = 2 } }
+			custom_tooltip = {
+				text = oumma_goal_road_2_tt
+				number_of_maa_regiments >= 2
+				capital_county.county_control >= 70
+			}
+		}
+		trigger_if = {
+			limit = { oumma_goal_at_trigger = { GOAL = road PHASE = 3 } }
+			custom_tooltip = {
+				text = oumma_goal_road_3_tt
+				gold >= major_gold_value
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_goal }
+			save_scope_as = story
+		}
+		custom_tooltip = oumma_goal_step_tt
+		hidden_effect = {
+			if = {
+				limit = { scope:story = { has_variable = goal_governor } }
+				oumma_goal_governor_step_effect = yes
+			}
+			else_if = {
+				limit = { scope:story = { has_variable = goal_city } }
+				oumma_goal_city_step_effect = yes
+			}
+			else_if = {
+				limit = { scope:story = { has_variable = goal_justice } }
+				oumma_goal_justice_step_effect = yes
+			}
+			else_if = {
+				limit = { scope:story = { has_variable = goal_house } }
+				oumma_goal_house_step_effect = yes
+			}
+			else_if = {
+				limit = { scope:story = { has_variable = goal_road } }
+				oumma_goal_road_step_effect = yes
+			}
+		}
+	}
+	ai_potential = { any_owned_story = { story_type = oumma_story_goal } }
+	ai_will_do = {
+		base = 100
+	}
+}
+
+oumma_goal_leave_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_misc.dds" }
+	decision_group_type = oumma
+	sort_order = 70
+	ai_check_interval = 0
+	is_shown = {
+		any_owned_story = {
+			story_type = oumma_story_goal
+			var:phase <= 3
+		}
+	}
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+	effect = {
+		random_owned_story = {
+			limit = { story_type = oumma_story_goal }
+			save_scope_as = story
+		}
+		add_prestige = medium_prestige_loss
+		add_stress = minor_stress_gain
+		oumma_goal_end_effect = { HOW = given_up }
+	}
+	ai_potential = { always = yes }
+	ai_will_do = {
+		base = 0
+	}
+}

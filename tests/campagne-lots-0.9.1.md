@@ -205,3 +205,23 @@ Nouvelle partie. Chargement : aucune ligne `oumma_sufi`, `oumma_veil`, `oumma_co
 | Fenêtre de la cour | Trois postes nouveaux, icônes et personnages animés |
 | Hôpital (`event oumma_ways.0022`) | « Un poulet entier », puis la grenade |
 | Vue d'ensemble sur 50 ans, sans joueur | Pas de ralentissement ; quelques récits IA, qui finissent |
+
+## 12. Comtes et ducs, chute d'une maison (E-130)
+
+Nouvelle partie en 867.
+
+| Essai | Attendu |
+| --- | --- |
+| Chargement | Aucune ligne `oumma_goal`, `oumma_life` ou `oumma_fall` dans error.log |
+| Comte musulman vassal, décision de choix d'un dessein | Cinq buts en liste, comme les décisions du jeu ; un but impossible dit pourquoi |
+| Chaque but, étapes à 35, 70 et 100 | La décision demande un état réel, puis fait avancer ; une fin différente selon les choix |
+| Méfiance à 70 | Le suzerain ou les voisins réagissent |
+| Mourir en cours de dessein | L'héritier le reprend, jauges gardées |
+| Maison d'en face, choisir la guerre | Guerre dans le même royaume, paix propre |
+| Émir libre | Indépendant hors du Dar ; option absente dans le Dar |
+| Dix ans de comte sans dessein | Des évènements de province, puis leurs suites |
+| Tahirides en 867 | Texte propre, Yaqub nommé, dîner la veille, verdict ou exil |
+| Exil, puis 50 d'esprit de corps | Le retour est possible, « La clef ouvre toujours » |
+| Vassal d'une maison qui tombe | Quatre visiteurs ; prévenir, attendre ou prendre la tête |
+| Yaqub joué, Nichapour prise | Scène de l'épée |
+| Vue d'ensemble 100 ans | Quelques chutes, pas une avalanche ; vitesse du jeu inchangée |

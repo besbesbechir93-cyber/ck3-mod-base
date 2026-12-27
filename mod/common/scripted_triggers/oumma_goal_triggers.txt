@@ -1,0 +1,57 @@
+﻿# FICHIER GÉNÉRÉ par tools/gen/v12/gen_lords_goals.py : ne pas modifier à la main.
+
+# scope = personnage. Comte ou duc musulman, vassal ou indépendant.
+oumma_goal_lord_trigger = {
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+	highest_held_title_tier <= tier_duchy
+	is_adult = yes
+	oumma_is_muslim_trigger = yes
+	exists = capital_county
+}
+
+oumma_goal_has_liege_trigger = {
+	is_independent_ruler = no
+	exists = liege
+}
+
+# scope = récit d'un seigneur. Où en est-il ?
+oumma_goal_at_trigger = {
+	any_owned_story = {
+		story_type = oumma_story_goal
+		has_variable = goal_$GOAL$
+		var:phase = $PHASE$
+	}
+}
+
+# scope = seigneur, scope:lord = celui qui cherche querelle.
+oumma_goal_rival_trigger = {
+	this != scope:lord
+	oumma_is_muslim_trigger = yes
+	is_landed = yes
+	highest_held_title_tier <= tier_duchy
+	NOT = { house ?= scope:lord.house }
+	NOT = { target_is_liege_or_above = scope:lord }
+	NOT = { scope:lord = { target_is_liege_or_above = prev } }
+	OR = {
+		is_independent_ruler = yes
+		top_liege = scope:lord.top_liege
+	}
+}
+
+oumma_goal_has_rival_trigger = {
+	save_temporary_scope_as = lord
+	capital_county = {
+		any_neighboring_county = {
+			holder = { oumma_goal_rival_trigger = yes }
+		}
+	}
+}
+
+# scope = seigneur. Une séparation à l'amiable n'existe ni dans le Dar ni dans une administration.
+oumma_goal_may_leave_trigger = {
+	oumma_goal_has_liege_trigger = yes
+	NOT = { government_has_flag = government_is_administrative }
+	NOT = { top_liege = { has_title = title:h_dar_al_islam } }
+	liege = { is_independent_ruler = yes }
+}
