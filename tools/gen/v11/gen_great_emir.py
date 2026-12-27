@@ -132,7 +132,7 @@ oumma_great_emirate = {
         ("oumma_to_great_emir", "Armées du grand émir", "Armies of the Great Emir"),
         ("oumma_great_emir_in_the_khutba", "Le [diarch|E] peut faire dire son nom au prêche du vendredi", "The [diarch|E] can have their name spoken in the Friday sermon"),
         ("oumma_great_emir_cannot_be_dismissed", "Le calife ne peut plus renvoyer son [diarch|E]", "The caliph can no longer dismiss their [diarch|E]"),
-        ("oumma_great_emir_can_replace_caliph", "Le [diarch|E] peut déposer le calife au profit de son héritier", "The [diarch|E] can depose the caliph in favour of the heir"),
+        ("oumma_great_emir_can_replace_caliph", "Le [diarch|E] peut déposer le calife au profit de son héritier", "The [diarch|E] can depose the caliph in favor of the heir"),
     ):
         L.add(k, fr, en)
 
@@ -1175,7 +1175,7 @@ def events():
        ], right=("scope:great_emir", "personality_bold"), theme="crown", trigger=IS_CAL, immediate=EMIR)
     ev(21, ("L'épée du calife", "The Sword of the Caliph"),
        ("Le calife me tend une robe d'honneur, un sabre et une bannière noire. Il est le commandeur des croyants ; moi, je commande les hommes. Tant que je paierai les soldats, personne n'oubliera la différence.",
-        "The caliph hands me a robe of honour, a sabre and a black banner. Theirs is the command of the faithful; mine is the command of men. As long as I pay the soldiers, nobody will forget the difference."),
+        "The caliph hands me a robe of honor, a sabre and a black banner. Theirs is the command of the faithful; mine is the command of men. As long as I pay the soldiers, nobody will forget the difference."),
        ("root", "personality_bold"), [
            (("Je servirai le califat.", "I will serve the caliphate."), op_("caliph", "pleased", 25) + "add_piety = minor_piety_gain\n", 60, "ai_value_modifier = { ai_honor = 1 }"),
            (("Le califat me servira.", "The caliphate will serve me."), "scope:caliph = { " + UP.format("minor").strip() + " }\nadd_prestige = medium_prestige_gain\n" + op_("caliph", "suspicion", -15), 50, "ai_value_modifier = { ai_honor = -1 }"),
@@ -1237,7 +1237,7 @@ def events():
     L.add("oumma_great_emir.0102.failure", "La réponse tombe entre ses mains", "The answer falls into the wrong hands")
     ev(103, ("Un surnom pour l'émir", "A Byname for the Emir"),
        ("[great_emir.GetFirstName] demande un titre d'honneur, un de ces noms en « ad-Dawla » que l'on frappe sur les monnaies. Un nom ne coûte rien. Mais on l'entendra de Cordoue à Samarcande.",
-        "[great_emir.GetFirstName] asks for a title of honour, one of those names in \"ad-Dawla\" that are struck on coins. A name costs nothing. But it will be heard from Cordoba to Samarkand."),
+        "[great_emir.GetFirstName] asks for a title of honor, one of those names in \"ad-Dawla\" that are struck on coins. A name costs nothing. But it will be heard from Cordoba to Samarkand."),
        ("root", "thinking"), [
            (("'Adud ad-Dawla, le bras de l'État.", "'Adud al-Dawla, the Arm of the State."), "scope:great_emir = { give_nickname = nick_oumma_adud_ad_dawla }\n" + UP.format("minor") + op_("great_emir", "grateful", 40), 40),
            (("Sayf ad-Dawla, le sabre de l'État.", "Sayf al-Dawla, the Sword of the State."), "scope:great_emir = { give_nickname = nick_oumma_sayf_ad_dawla }\n" + UP.format("minor") + op_("great_emir", "grateful", 40), 40),

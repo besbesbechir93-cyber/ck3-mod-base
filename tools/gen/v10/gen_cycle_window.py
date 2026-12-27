@@ -1086,7 +1086,7 @@ def loc():
             rows[f"oumma_sit.0100.{f['key']}"] = f"Aider la région : {name}" if i == 0 else f"Aid the region: {name}"
         for mv, (_, _, pushes) in MOVEMENTS.items():
             for d, val in pushes:
-                rows[f"OUMMA_C_PUSH_{mv}_{d}"] = f"#{'P' if val[0] == '+' else 'N'} {val.replace('-', '−')}#!"
+                rows[f"OUMMA_C_PUSH_{mv}_{d}"] = f"#{'P' if val[0] == '+' else 'N'} {val}#!"
         body = "".join(f' {k}:0 "{v}"\n' for k, v in sorted(rows.items()))
         (ROOT / f"mod/localization/{lang}/oumma_cycle_l_{lang}.yml").write_text(
             f"\ufeffl_{lang}:\n # Généré par tools/gen/v10/gen_cycle_window.py (textes : tools/gen/v10/cycle_texts.py)\n{body}",

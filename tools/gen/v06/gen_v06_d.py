@@ -192,8 +192,8 @@ def perks():
     (MOD / "common" / "lifestyle_perks" / "oumma_v06_din_perks.txt").write_text("\ufeff" + "".join(o), encoding="utf-8")
 
 
-IND_FR = {"rel": "Religion et justice", "soc": "Cohésion", "mil": "Défense"}
-IND_EN = {"rel": "Faith and justice", "soc": "Cohesion", "mil": "Defence"}
+IND_FR = {"rel": "Religion et justice", "soc": "Cohésion sociale", "mil": "Militaire"}
+IND_EN = {"rel": "Religion and Justice", "soc": "Social Cohesion", "mil": "Military"}
 
 
 def effects():

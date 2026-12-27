@@ -102,8 +102,8 @@ oumma_v06_yearly_global = {
 def main():
     (MOD / "common/scripted_effects/oumma_v06_struggle_effects.txt").write_text("\ufeff" + effects(), encoding="utf-8")
     (MOD / "common/on_action/oumma_v06_on_actions.txt").write_text("\ufeff" + on_actions(), encoding="utf-8")
-    L.add("oumma_v06_alignment_supporter_toast", "Vous reconnaissez le calife", "You recognise the Caliph")
-    L.add("oumma_v06_alignment_detractor_toast", "Vous ne reconnaissez pas le calife", "You do not recognise the Caliph")
+    L.add("oumma_v06_alignment_supporter_toast", "Vous reconnaissez le calife", "You recognize the Caliph")
+    L.add("oumma_v06_alignment_detractor_toast", "Vous ne reconnaissez pas le calife", "You do not recognize the Caliph")
     write_loc(L, "oumma_v06_a")
 
 

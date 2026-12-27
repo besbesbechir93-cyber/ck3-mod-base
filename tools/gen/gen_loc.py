@@ -108,15 +108,15 @@ CATS = {
     "holy_war_won": ("Victoire sur les infidèles", "Victory over the infidels", "Un souverain musulman gagne une guerre contre un non-musulman.", "A Muslim ruler wins a war against a non-Muslim."),
     "holy_war_lost": ("Défaite face aux infidèles", "Defeat by the infidels", "Un souverain musulman perd une guerre contre un non-musulman.", "A Muslim ruler loses a war against a non-Muslim."),
     "conquest_by_outsider": ("Conquête étrangère", "Foreign conquest", "Un souverain chrétien venu d'ailleurs l'emporte sur le front.", "A Christian ruler from abroad prevails on the front."),
-    "caliph_strong": ("Calife révéré", "Revered caliph", "La légitimité du calife est de 70 ou plus.", "The caliph's legitimacy is 70 or more."),
-    "caliph_weak": ("Calife contesté", "Contested caliph", "La légitimité du calife est de 30 ou moins.", "The caliph's legitimacy is 30 or less."),
+    "caliph_strong": ("Calife révéré", "Revered Caliph", "La légitimité du calife est de 70 ou plus.", "The caliph's legitimacy is 70 or more."),
+    "caliph_weak": ("Calife contesté", "Contested Caliph", "La légitimité du calife est de 30 ou moins.", "The caliph's legitimacy is 30 or less."),
     "caliph_died": ("Mort du calife", "Death of the caliph", "Le calife meurt.", "The caliph dies."),
     "dar_al_islam_founded": ("Fondation de Dar al-Islam", "Founding of Dar al-Islam", "L'hégémonie de Dar al-Islam est fondée.", "The hegemony of Dar al-Islam is founded."),
     "hegemon_lost": ("Chute de l'hégémon", "Fall of the hegemon", "Dar al-Islam n'a plus de détenteur musulman.", "Dar al-Islam no longer has a Muslim holder."),
     "waqf_founded": ("Waqf fondé", "Waqf founded", "Un souverain fonde une fondation pieuse.", "A ruler founds a pious endowment."),
     "scholar_patronage": ("Savant accueilli", "Scholar welcomed", "Un souverain accueille un savant à sa cour.", "A ruler welcomes a scholar to his court."),
-    "dhimmi_unrest": ("Agitation des dhimmis", "Dhimmi unrest", "Une communauté protégée se soulève.", "A protected community rises up."),
-    "dhimmi_charter": ("Charte de la dhimma", "Dhimma charter", "Un souverain garantit les droits des communautés protégées.", "A ruler guarantees the rights of protected communities."),
+    "dhimmi_unrest": ("Agitation des dhimmis", "Dhimmi Unrest", "Une communauté protégée se soulève.", "A protected community rises up."),
+    "dhimmi_charter": ("Charte de la dhimma", "Dhimma Charter", "Un souverain garantit les droits des communautés protégées.", "A ruler guarantees the rights of protected communities."),
     "steppe_invasion": ("Invasion des steppes", "Steppe invasion", "Des cavaliers des steppes ravagent le front.", "Steppe riders ravage the front."),
     "mamluk_revolt": ("Révolte des mamelouks", "Mamluk revolt", "Les mamelouks d'un souverain se mutinent.", "A ruler's mamluks mutiny."),
     "hajj_caravan": ("Caravane du hajj", "Hajj caravan", "Un souverain finance la caravane des pèlerins.", "A ruler funds the pilgrims' caravan."),
@@ -286,30 +286,30 @@ M = {
     "protector": ("Protecteur d'un front", "Protector of a front"),
     "united_oumma": ("Oumma unie", "United Ummah"),
     "arbiter": ("Arbitre de l'Oumma", "Arbiter of the Ummah"),
-    "caliph_revered": ("Calife révéré", "Revered caliph"),
-    "caliph_contested": ("Calife contesté", "Contested caliph"),
-    "recognized_caliph": ("A reconnu le calife", "Recognized the caliph"),
+    "caliph_revered": ("Calife révéré", "Revered Caliph"),
+    "caliph_contested": ("Calife contesté", "Contested Caliph"),
+    "recognized_caliph": ("A reconnu le calife", "Recognized the Caliph"),
     "waqf": ("Waqf", "Waqf"),
-    "mamluk_mutiny": ("Mamelouks mutinés", "Mutinous mamluks"),
-    "mamluk_loyal": ("Mamelouks fidèles", "Loyal mamluks"),
-    "hajj_patron": ("Bienfaiteur des pèlerins", "Benefactor of pilgrims"),
-    "scholar_patron": ("Mécène des savants", "Patron of scholars"),
-    "dhimma_charter": ("Charte de la dhimma", "Dhimma charter"),
-    "dhimma_strict": ("Dhimma stricte", "Strict dhimma"),
-    "dhimmi_unrest": ("Agitation des dhimmis", "Dhimmi unrest"),
-    "madhhab_hanafi": ("École hanafite", "Hanafi school"),
-    "madhhab_maliki": ("École malikite", "Maliki school"),
-    "madhhab_shafii": ("École chaféite", "Shafi'i school"),
-    "madhhab_hanbali": ("École hanbalite", "Hanbali school"),
-    "madhhab_jafari": ("École jaafarite", "Ja'fari school"),
-    "steppe_devastation": ("Ravagé par les steppes", "Ravaged by the steppes"),
-    "steppe_tribute": ("Tribut aux nomades", "Tribute to the nomads"),
-    "steppe_victory": ("Vainqueur des nomades", "Victor over the nomads"),
-    "caravan_protection": ("Caravanes protégées", "Protected caravans"),
-    "trade_boom": ("Essor du commerce", "Trade boom"),
-    "fatwa_jihad": ("Fatwa de jihad", "Fatwa of jihad"),
-    "fatwa_legitimacy": ("Fatwa de légitimité", "Fatwa of legitimacy"),
-    "fatwa_orthodoxy": ("Fatwa d'orthodoxie", "Fatwa of orthodoxy"),
+    "mamluk_mutiny": ("Mamelouks mutinés", "Mutinous Mamluks"),
+    "mamluk_loyal": ("Mamelouks fidèles", "Loyal Mamluks"),
+    "hajj_patron": ("Bienfaiteur des pèlerins", "Benefactor of Pilgrims"),
+    "scholar_patron": ("Mécène des savants", "Patron of Scholars"),
+    "dhimma_charter": ("Charte de la dhimma", "Dhimma Charter"),
+    "dhimma_strict": ("Dhimma stricte", "Strict Dhimma"),
+    "dhimmi_unrest": ("Agitation des dhimmis", "Dhimmi Unrest"),
+    "madhhab_hanafi": ("École hanafite", "Hanafi School"),
+    "madhhab_maliki": ("École malikite", "Maliki School"),
+    "madhhab_shafii": ("École chaféite", "Shafi'i School"),
+    "madhhab_hanbali": ("École hanbalite", "Hanbali School"),
+    "madhhab_jafari": ("École jaafarite", "Ja'fari School"),
+    "steppe_devastation": ("Ravagé par les steppes", "Ravaged by the Steppes"),
+    "steppe_tribute": ("Tribut aux nomades", "Tribute to the Nomads"),
+    "steppe_victory": ("Vainqueur des nomades", "Victor Over the Nomads"),
+    "caravan_protection": ("Caravanes protégées", "Protected Caravans"),
+    "trade_boom": ("Essor du commerce", "Trade Boom"),
+    "fatwa_jihad": ("Fatwa de jihad", "Fatwa of Jihad"),
+    "fatwa_legitimacy": ("Fatwa de légitimité", "Fatwa of Legitimacy"),
+    "fatwa_orthodoxy": ("Fatwa d'orthodoxie", "Fatwa of Orthodoxy"),
 }
 for k, (fr, en) in M.items():
     t(f"oumma_{k}_modifier", fr, en)
@@ -342,9 +342,9 @@ def push_txt(push, lang):
     for k, v in push.items():
         n = IND_NAME[k][0 if lang == "fr" else 1]
         if lang == "fr":
-            parts.append(f"{n} {'+' if v > 0 else '−'}{abs(v)} × part")
+            parts.append(f"{n} {'+' if v > 0 else '-'}{abs(v)} × part")
         else:
-            parts.append(f"{n} {'+' if v > 0 else '−'}{abs(v)} × share")
+            parts.append(f"{n} {'+' if v > 0 else '-'}{abs(v)} × share")
     return ", ".join(parts)
 
 
@@ -383,8 +383,8 @@ for a in ACTIONS:
       a["den"] + f" Offered during your front's {PH[a['phase']][1]} phase.")
     t(k + "_tooltip", a["dfr"], a["den"])
     t(k + "_confirm", a["cfr"], a["cen"])
-    eff_fr = ", ".join(f"{IND_NAME[i][0]} {'+' if v > 0 else '−'}{abs(v)}" for i, v in a["bonus"].items())
-    eff_en = ", ".join(f"{IND_NAME[i][1]} {'+' if v > 0 else '−'}{abs(v)}" for i, v in a["bonus"].items())
+    eff_fr = ", ".join(f"{IND_NAME[i][0]} {'+' if v > 0 else '-'}{abs(v)}" for i, v in a["bonus"].items())
+    eff_en = ", ".join(f"{IND_NAME[i][1]} {'+' if v > 0 else '-'}{abs(v)}" for i, v in a["bonus"].items())
     t(k + "_effect_tt", f"Cible des indicateurs de votre front : #P {eff_fr}#! (s'estompe de 3 par an). Rayonnement #P +3#!.",
       f"Target of your front's indicators: #P {eff_en}#! (fades by 3 per year). Radiance #P +3#!.")
 

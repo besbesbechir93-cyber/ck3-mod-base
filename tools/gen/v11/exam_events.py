@@ -346,7 +346,7 @@ def opening(e):
           {"ilm": ("La cour est pleine d'étudiants venus de partout. Certains récitent tout bas, d'autres comptent leurs dernières pièces. Au fond, les maîtres préparent leurs questions. J'ai travaillé des années pour ce moment.",
                    "The courtyard is full of students from everywhere. Some recite under their breath, others count their last coins. At the back, the masters prepare their questions. I have worked years for this moment."),
            "furu": ("Les chevaux piaffent, les arcs sont tendus. Autour du maydân, on parie déjà sur les favoris. Les maîtres d'armes nous regardent passer sans un mot. J'ai travaillé des années pour ce moment.",
-                    "Horses paw the ground, bows are strung. Around the maydan, people already bet on the favourites. The masters-at-arms watch us pass without a word. I have worked years for this moment.")},
+                    "Horses paw the ground, bows are strung. Around the maydan, people already bet on the favorites. The masters-at-arms watch us pass without a word. I have worked years for this moment.")},
           ("root", ("holding_scrolls", "inspect_weapon")), [
               (("Je ne devrai ma réussite qu'à moi-même.", "I shall owe my success to nobody but myself."),
                "add_piety = minor_piety_gain\nadd_character_flag = exam_perform_intent\n", 100, "ai_value_modifier = { ai_honor = 1 }"),
@@ -390,9 +390,9 @@ def opening(e):
     e.L.add("oumma_exam.0003.b.tt", "On viendra plus souvent vous offrir de l'or", "You will be offered gold more often")
     e.add(4, ("Parmi la foule", "Among the Crowd"),
           {"ilm": ("Marchands, juristes et curieux se pressent sous les arcades. On se montre les favoris du doigt, on discute déjà des questions.",
-                   "Merchants, jurists and onlookers press under the arches. People point out the favourites and already argue about the questions."),
+                   "Merchants, jurists and onlookers press under the arches. People point out the favorites and already argue about the questions."),
            "furu": ("Marchands, soldats et curieux se pressent autour du maydân. On se montre les favoris du doigt, l'argent des paris change déjà de mains.",
-                    "Merchants, soldiers and onlookers press around the maydan. People point out the favourites, and betting money already changes hands.")},
+                    "Merchants, soldiers and onlookers press around the maydan. People point out the favorites, and betting money already changes hands.")},
           ("root", "admiration"), [
               (("Bonne chance, [relative.GetFirstName]. Je suis là.", "Good luck, [relative.GetFirstName]. I am here."),
                "custom_tooltip = oumma_exam.0004.a.tt\nscope:relative = {\n\timperial_examination_adjust_advantage_variable_effect = yes\n\tadd_opinion = { target = root modifier = grateful_opinion opinion = 10 }\n}\n",
@@ -410,7 +410,7 @@ def assembly(e):
           {"ilm": ("[entrant.GetFirstName] dort dans la cour, un manuscrit pour oreiller. Les maîtres me disent n'avoir jamais entendu une telle mémoire ; mais sans repas ni lampe, elle ne servira à rien.",
                    "[entrant.GetFirstName] sleeps in the courtyard with a manuscript for a pillow. The masters tell me they have never heard such a memory; but without food or lamp, it will be of no use."),
            "furu": ("[entrant.GetFirstName] monte une bête de labour et tire mieux que les fils d'émirs. Les maîtres d'armes en parlent à voix basse. Avec un vrai cheval, qui sait ?",
-                    "[entrant.GetFirstName] rides a plough beast and shoots better than the sons of emirs. The masters-at-arms speak of it in low voices. With a real horse, who knows?")},
+                    "[entrant.GetFirstName] rides a plow horse and shoots better than the sons of emirs. The masters-at-arms speak of it in low voices. With a real horse, who knows?")},
           ("root", "interested"), [
               (("Qu'on lui donne tout ce qui lui manque.", "Give them everything they lack."),
                "remove_short_term_gold = minor_gold_value\ncustom_tooltip = oumma_exam.0010.a.tt\nscope:entrant = {\n\timperial_examination_adjust_advantage_variable_effect = yes\n\tadd_opinion = { target = root modifier = grateful_opinion opinion = 40 }\n}\nstress_and_fulfillment_impact = {\n\tcompassionate = minor_stress_impact_loss\n\tgreedy = minor_stress_impact_gain\n}\n",
@@ -432,9 +432,9 @@ def assembly(e):
 """)
     e.add(11, ("Une inscription contestée", "A Disputed Enrolment"),
           {"ilm": ("[examiner.GetFirstName] refuse d'inscrire [entrant.GetFirstName] : « Qui est son maître ? De qui tient-il ce qu'il sait ? Un savoir sans chaîne n'est que du bruit. » Le candidat réclame mon arbitrage.",
-                   "[examiner.GetFirstName] refuses to enrol [entrant.GetFirstName]: \"Who was the master? From whom comes this knowledge? Learning without a chain is mere noise.\" The candidate asks for my ruling."),
+                   "[examiner.GetFirstName] refuses to enroll [entrant.GetFirstName]: \"Who was the master? From whom comes this knowledge? Learning without a chain is mere noise.\" The candidate asks for my ruling."),
            "furu": ("[examiner.GetFirstName] refuse d'inscrire [entrant.GetFirstName] : « Qui l'a formé ? Je n'enverrai pas sur le maydân un inconnu qui blessera les autres. » Le candidat réclame mon arbitrage.",
-                    "[examiner.GetFirstName] refuses to enrol [entrant.GetFirstName]: \"Who trained this one? I will not send onto the maydan a stranger who will injure others.\" The candidate asks for my ruling.")},
+                    "[examiner.GetFirstName] refuses to enroll [entrant.GetFirstName]: \"Who trained this one? I will not send onto the maydan a stranger who will injure others.\" The candidate asks for my ruling.")},
           ("root", "personality_rational"), [
               (("La porte est ouverte à tous. Inscrivez-le.", "The door is open to all. Enrol them."),
                "scope:entrant = { add_opinion = { target = root modifier = grateful_opinion opinion = 30 } }\nscope:examiner = { add_opinion = { target = root modifier = annoyed_opinion opinion = -20 } }\nstress_and_fulfillment_impact = { compassionate = minor_stress_impact_loss }\n",
@@ -730,7 +730,7 @@ def preparation(e):
 	}
 }
 """)
-    e.L.add("oumma_exam.0050.a.success", "Personne ne vous reconnaît, et les langues se délient", "Nobody recognises you, and tongues loosen")
+    e.L.add("oumma_exam.0050.a.success", "Personne ne vous reconnaît, et les langues se délient", "Nobody recognizes you, and tongues loosen")
     e.L.add("oumma_exam.0050.a.failure", "Un marchand de soupe vous salue par votre nom", "A soup seller greets you by name")
     e.add(51, ("Un maître à vendre", "A Master for Sale"),
           ("On vient me dire que [examiner.GetFirstName] reçoit la nuit, l'un après l'autre, les candidats les plus riches. Personne ne l'accusera en public, mais tout le monde le sait.",
@@ -991,8 +991,8 @@ progress_towards_rival_effect = {
     e.L.add("oumma_exam.0080.b.tt", "[relative.GetShortUIName|U] gagne un avantage", "[relative.GetShortUIName|U] gains an advantage")
     e.L.add("oumma_exam.0080.c.tt", "[relative.GetShortUIName|U] pourra tricher à une épreuve", "[relative.GetShortUIName|U] will be able to cheat in one trial")
     e.add(81, ("Paris autour du feu", "Bets around the Fire"),
-          ("Autour du feu, les noms des candidats passent de bouche en bouche avec des chiffres. « [entrant.GetFirstName], à cinq contre un ! » Les gens pieux font semblant de ne rien entendre.",
-           "Around the fire, the candidates' names go from mouth to mouth with figures attached. \"[entrant.GetFirstName], five to one!\" The pious pretend not to hear."),
+          ("Autour du feu, les noms des candidats passent de bouche en bouche avec leur cote. « [entrant.GetFirstName], à cinq contre un ! » Les gens pieux font semblant de ne rien entendre.",
+           "Around the fire, the candidates' names go from mouth to mouth with odds attached. \"[entrant.GetFirstName], five to one!\" The pious pretend not to hear."),
           ("root", "betting"), [
               (("Je mets une bourse sur [entrant.GetFirstName].", "I put a purse on [entrant.GetFirstName]."),
                """remove_short_term_gold = minor_gold_value
@@ -1008,7 +1008,7 @@ random_list = {
 """, 30, "ai_value_modifier = { ai_zeal = -0.5 }\nmodifier = { factor = 0 short_term_gold < medium_gold_value }", "short_term_gold >= minor_gold_value"),
               (("Le jeu est interdit, et ces jeunes gens méritent mieux.", "Gambling is forbidden, and these young people deserve better."), "add_piety = minor_piety_gain\n", 60),
           ], trigger=f"{GUEST}\n{ANY_ENTRANT}", immediate=FETCH_EN, bg="army_camp")
-    e.L.add("oumma_exam.0081.a.success", "Votre favori ne vous déçoit pas", "Your favourite does not let you down")
+    e.L.add("oumma_exam.0081.a.success", "Votre favori ne vous déçoit pas", "Your favorite does not let you down")
     e.L.add("oumma_exam.0081.a.failure", "Votre bourse change de main", "Your purse changes hands")
 
 
@@ -1117,7 +1117,7 @@ def trials(e):
 	}
 }
 """)
-    e.add(121, ("L'honneur de la maison", "The Honour of the House"),
+    e.add(121, ("L'honneur de la maison", "The Honor of the House"),
           ("[relative.GetFirstName] a tout raté. Je vois les maîtres se pencher sur leurs feuilles et les invités se pencher vers moi. Il suffirait d'un mot de ma part.",
            "[relative.GetFirstName] has failed everything. I see the masters lean over their sheets and the guests lean towards me. One word from me would be enough."),
           ("root", "worry"), [
@@ -1148,7 +1148,7 @@ def trials(e):
     e.add(122, {"ilm": ("Le maître s'est endormi", "The Master Has Fallen Asleep"), "furu": ("Le soleil au zénith", "The Sun at Its Zenith")},
           {"ilm": ("Au milieu d'une réponse, un ronflement. [examiner.GetFirstName] dort, le menton sur la poitrine. Le candidat ne sait plus s'il doit continuer. Les rires commencent.",
                    "In the middle of an answer, a snore. [examiner.GetFirstName] sleeps, chin on chest. The candidate no longer knows whether to go on. Laughter begins."),
-           "furu": ("Le sable brûle à travers les bottes. [examiner.GetFirstName] vacille sur son siège, deux chevaux ont déjà tombé. On me demande s'il faut continuer.",
+           "furu": ("Le sable brûle à travers les bottes. [examiner.GetFirstName] vacille sur son siège, deux chevaux sont déjà tombés. On me demande s'il faut continuer.",
                     "The sand burns through boots. [examiner.GetFirstName] sways in the seat, two horses have already fallen. They ask me whether to go on.")},
           ("root", "laugh"), [
               (("Une pause. De l'eau et des dattes pour tous !", "A pause. Water and dates for all!"),
@@ -1184,7 +1184,7 @@ def trials(e):
               (("On continue. La guerre ne fait pas de pause.", "We go on. War takes no pause."),
                "add_dread = minor_dread_gain\nscope:examiner = { add_opinion = { target = root modifier = annoyed_opinion opinion = -20 } }\n", 30),
           ], right=("scope:examiner", ("boredom", "sick")), trigger=f"{HOST}\n{ANY_EXAMINER}", immediate=FETCH_EX)
-    e.L.add("oumma_exam.0122.b.success", "Vos jugements valent ceux des maîtres", "Your judgements are worth the masters'")
+    e.L.add("oumma_exam.0122.b.success", "Vos jugements valent ceux des maîtres", "Your judgments are worth the masters'")
     e.L.add("oumma_exam.0122.b.failure", "Un candidat corrige votre erreur", "A candidate corrects your mistake")
     e.add(123, ("Ma propre question", "My Own Question"),
           ("[entrant.GetFirstName] vient de répondre avec une aisance rare. L'assemblée se tourne vers moi : l'hôte a le droit de poser la dernière question.",
@@ -1274,7 +1274,7 @@ def trials(e):
           {"ilm": ("Un candidat vient de défendre une idée que je n'avais jamais entendue. Autour de moi, on proteste, on applaudit, on prend des notes sur ses genoux.",
                    "A candidate has just defended an idea I had never heard. Around me, people protest, applaud, take notes on their knees."),
            "furu": ("Un cavalier vient de feindre la fuite avant de se retourner d'un bloc. Autour de moi, d'anciens soldats refont la manœuvre avec leurs mains.",
-                    "A rider has just feigned flight before wheeling round. Around me, old soldiers replay the manoeuvre with their hands.")},
+                    "A rider has just feigned flight before wheeling round. Around me, old soldiers replay the maneuver with their hands.")},
           ("root", "admiration"), [
               (("Il faut que je retienne cela.", "I must remember this."),
                "if = {\n\tlimit = { " + IS_ILM + " }\n\tadd_learning_lifestyle_xp = 200\n}\nelse = { add_martial_lifestyle_xp = 200 }\n", 70),

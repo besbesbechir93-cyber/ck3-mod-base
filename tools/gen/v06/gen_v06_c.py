@@ -27,7 +27,7 @@ DISTRICTS = [
          fr=("Quartier des madrasas", "Madrasa", "Les étudiants viennent de loin écouter les maîtres : leurs ijâzas portent le nom de la ville dans toute l'Oumma.",
              "le #V Savoir#!"),
          en=("Madrasa Quarter", "Madrasa", "Students travel from afar to hear the masters: their ijazas carry the city's name across the Ummah.",
-             "#V Learning#!"),
+             "#V Knowledge#!"),
          buildings=[
              dict(key="oumma_madrasa_hall", icon="special_buildings/al_qarawiyyin_university.dds",
                   mods=[("character", "monthly_piety", 0.1), ("province", "control_baseline_add", 1)],
@@ -74,7 +74,7 @@ DISTRICTS = [
          fr=("Quartier de la mosquée et des waqfs", "Mosquée du vendredi", "Autour de la grande mosquée, les fondations pieuses nourrissent, soignent et instruisent les croyants.",
              "la #V Religion et la justice#!"),
          en=("Mosque and Waqf Quarter", "Friday Mosque", "Around the great mosque, pious foundations feed, heal and teach the faithful.",
-             "#V Faith and Justice#!"),
+             "#V Religion and Justice#!"),
          buildings=[
              dict(key="oumma_bimaristan", icon="resource_buildings/local_hospital.dds",
                   mods=[("county", "epidemic_resistance", 2.5)],
@@ -95,9 +95,9 @@ DISTRICTS = [
          ai="ai_general_building_modifier",
          pb=[("province", "levy_size", 0.05), ("province", "garrison_size", 0.05)],
          fr=("Quartier du ribat et des casernes", "Ribat", "Mi-couvent, mi-forteresse, le ribat accueille les volontaires qui gardent la frontière de l'Islam.",
-             "la #V Défense#!"),
+             "le domaine #V Militaire#!"),
          en=("Ribat and Barracks Quarter", "Ribat", "Half convent, half fortress, the ribat houses the volunteers who guard the frontier of Islam.",
-             "#V Defence#!"),
+             "#V Military#!"),
          buildings=[
              dict(key="oumma_barracks", icon="regular_buildings/barracks.dds",
                   mods=[("province", "levy_size", 0.05)],
@@ -106,7 +106,7 @@ DISTRICTS = [
              dict(key="oumma_maydan", icon="regular_buildings/cavalry_stables.dds",
                   mods=[("character", "knight_effectiveness_mult", 0.05)],
                   fr=("Maydân", "Sur ce grand terrain, cavaliers et archers montés s'exercent à la furusiyya sous l'œil des maîtres."),
-                  en=("Maydan", "On this great field, horsemen and mounted archers practise furusiyya under the masters' eye.")),
+                  en=("Maydan", "On this great field, horsemen and mounted archers practice furusiyya under the masters' eye.")),
              dict(key="oumma_manar", icon="regular_buildings/watchtowers.dds",
                   mods=[("province", "hostile_raid_time", 0.25), ("province", "defender_holding_advantage", 2)],
                   fr=("Tours de guet", "Des feux allumés de tour en tour annoncent l'ennemi en une nuit sur toute la côte."),

@@ -450,11 +450,6 @@ oumma_siyasa_faction = {
 	county_allow_create = no
 }
 """)
-    for a in ("", "_small"):
-        pass
-    d = g.MOD / "gfx/interface/icons/faction_type"
-    d.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(BASE / "gfx/interface/icons/faction_type/imperial_policy_faction.dds", d / "oumma_siyasa_faction.dds")
 
     truce = """				add_truce_both_ways = {
 					character = scope:defender
@@ -779,7 +774,7 @@ ai_chance = {
        ("root", "stress"), [
            (("Effacez leurs dettes. Qu'ils reviennent.", "Wipe out their debts. Let them return."), "remove_short_term_gold = minor_gold_value\n" + cmod("scope:county", "oumma_siyasa_relief_modifier", 5), 50, "ai_value_modifier = { ai_compassion = 1 }"),
            (("Ramenez-les, enchaînés s'il le faut.", "Bring them back, in chains if need be."), "add_gold = minor_gold_value\nadd_dread = medium_dread_gain\n" + cmod("scope:county", "oumma_siyasa_flight_modifier", 10) + "stress_and_fulfillment_impact = { compassionate = medium_stress_impact_gain }\n", 30, "ai_value_modifier = { ai_compassion = -1 }"),
-           (("Que leurs voisins paient pour eux.", "Let their neighbours pay for them."), "add_gold = medium_gold_value\n" + cmod("scope:county", "oumma_siyasa_flight_modifier", 5) + ULEMA.format(-5), 30, "ai_value_modifier = { ai_greed = 1 }"),
+           (("Que leurs voisins paient pour eux.", "Let their neighbors pay for them."), "add_gold = medium_gold_value\n" + cmod("scope:county", "oumma_siyasa_flight_modifier", 5) + ULEMA.format(-5), 30, "ai_value_modifier = { ai_greed = 1 }"),
        ], theme="stewardship", bg="study", cooldown=8, trigger=RUL + law("oumma_kharaj_law") + HASC, immediate=CTY)
     ev(104, ("Un pigeon, à l'aube", "A Pigeon at Dawn"),
        ("Le maître du barid déplie un papier pas plus grand qu'un ongle. [emir.GetTitledFirstName|U] a parlé de moi, au dîner, devant de mauvais témoins. Mot pour mot.",
@@ -1116,11 +1111,7 @@ HOUSES = (
 
 def houses():
     out = ["\n@cooldown_duration = 10\n"]
-    d = g.MOD / "gfx/interface/icons/powerful_family_bonus"
-    d.mkdir(parents=True, exist_ok=True)
     for k, icon, ill, (lm, lv), (fm, fv), ai, name in HOUSES:
-        for s in ("", "_small"):
-            shutil.copyfile(BASE / f"gfx/interface/icons/powerful_family_bonus/{icon}{s}.dds", d / f"{k}{s}.dds")
         lvls = ""
         for i, cost in enumerate((250, 1000, 2500)):
             score = f"\t\t\tvalue = 5\n\t\t\troot ?= {{\n\t\t\t\tif = {{\n\t\t\t\t\tlimit = {{ {ai} > 0 }}\n\t\t\t\t\tadd = {{\n\t\t\t\t\t\tvalue = {ai}\n\t\t\t\t\t\tmultiply = 0.2\n\t\t\t\t\t}}\n\t\t\t\t}}\n\t\t\t}}\n" if i == 0 else f"\t\t\tvalue = {300 + 100 * i}\n"

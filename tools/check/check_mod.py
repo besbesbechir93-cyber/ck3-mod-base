@@ -88,6 +88,11 @@ def main():
         raw = open(p, "rb").read()
         if not raw.startswith(b"\xef\xbb\xbf"):
             errors.append(f"BOM manquant : {os.path.relpath(p, ROOT)}")
+    # Les textures vanilla du dépôt sont des fiches JSON : une copie ne donne pas d'image (E-109).
+    for p in glob.glob(os.path.join(MOD, "gfx", "**", "*.dds"), recursive=True):
+        with open(p, "rb") as fh:
+            if fh.read(4) != b"DDS ":
+                errors.append(f"texture sans image : {os.path.relpath(p, ROOT)}")
     for p in txt:
         t = strip_comments(read(p))
         d = 0

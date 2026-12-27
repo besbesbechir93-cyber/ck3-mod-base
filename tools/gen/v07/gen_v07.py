@@ -1505,9 +1505,9 @@ DHIMMI_TABLE = [
     ("world_africa_north_west", 15, "christian"),
     ("world_middle_east_arabia", 5, "jewish"),
 ]
-TIERS = [("large", 40, "\tall_tax_mult = 0.15\n\tprosperity_growth_factor = 0.1\n", "Grande communauté %s", "Large %s community", "40 %% et plus"),
-         ("medium", 20, "\tall_tax_mult = 0.1\n\tprosperity_growth_factor = 0.05\n", "Communauté %s", "%s community", "20 à 39 %%"),
-         ("small", 5, "\tall_tax_mult = 0.05\n", "Petite communauté %s", "Small %s community", "5 à 19 %%")]
+TIERS = [("large", 40, "\tall_tax_mult = 0.15\n\tprosperity_growth_factor = 0.1\n", "Grande communauté %s", "Large %s Community", "40 %% et plus"),
+         ("medium", 20, "\tall_tax_mult = 0.1\n\tprosperity_growth_factor = 0.05\n", "Communauté %s", "%s Community", "20 à 39 %%"),
+         ("small", 5, "\tall_tax_mult = 0.05\n", "Petite communauté %s", "Small %s Community", "5 à 19 %%")]
 
 
 def dhimmis():
@@ -1604,7 +1604,7 @@ oumma_v07_dhimmi_yearly_effect = {
             modifier("oumma_v07_dhimmi_%s_%s_modifier" % (t[0], c[0]),
                      "\ticon = county_modifier_prosperity_positive\n" + t[2],
                      (t[3] % c[1], "Une communauté %s protégée vit ici (%s de la population). Elle paie la jizya et fait vivre artisans et marchés. Elle recule chaque année, plus vite sous une politique stricte." % (c[1], t[5].replace("%%", "%"))),
-                     (t[4] % c[2], "A protected %s community lives here (%s of the population). It pays the jizya and keeps craftsmen and markets alive. It shrinks every year, faster under a strict policy." % (c[2], t[5].replace("%%", "%").replace("à", "to").replace("et plus", "or more"))))
+                     (t[4] % c[2], "A protected %s community lives here (%s of the population). It pays the jizya and keeps craftsmen and markets alive. It shrinks every year, faster under a strict policy." % (c[2], t[5].replace(" %%", "%").replace("à", "to").replace("et plus", "or more"))))
     modifier("oumma_v07_dhimmi_strict_modifier", "\ticon = county_modifier_opinion_negative\n\tpopular_opinion_add = -5\n",
              ("Communauté inquiète", "Les règles strictes de la dhimma pèsent sur une communauté nombreuse."),
              ("Anxious Community", "The strict rules of the dhimma weigh on a large community."))

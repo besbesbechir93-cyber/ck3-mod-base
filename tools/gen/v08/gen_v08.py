@@ -407,7 +407,7 @@ oumma_v08_host_district_province_trigger = {
     intent("oumma_preach_intent", """	ai_will_do = { value = 50 }
 	scripted_animation = { animation = personality_zealous }
 """, ("Prêcher soi-même", "Vous montez au minbar : plus de piété et de faveur des oulémas."),
-        ("Preach in Person", "You climb the minbar yourself: more piety and ulema favour."), "spiritual_intent")
+        ("Preach in Person", "You climb the minbar yourself: more piety and ulema favor."), "spiritual_intent")
     intent("oumma_pilgrim_intent", """	ai_will_do = { value = 50 }
 	scripted_animation = { animation = admiration }
 """, ("Accomplir le hajj", "Faire le pèlerinage avec la caravane : le trait de hajji et de la piété."),
@@ -550,7 +550,7 @@ def sulh():
             dict(name="Conseil de réconciliation",
                  desc="Vous invitez les souverains musulmans en guerre à votre cour pour les réconcilier, au nom de la paix entre croyants.",
                  dest="Le conseil se tient dans votre [capital|E].",
-                 sel="Réconcilier les musulmans en guerre\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Paix blanche entre les camps présents\n$BULLET_WITH_TAB$Cohésion de votre région",
+                 sel="Réconcilier les musulmans en guerre\n\nRécompenses attendues :\n$BULLET_WITH_TAB$Paix blanche entre les camps présents\n$BULLET_WITH_TAB$Cohésion sociale de votre région",
                  host="$BULLET_WITH_TAB$Si les deux camps d'une guerre viennent (le chef ou son envoyé : chancelier, héritier ou conjoint), vous tentez une paix blanche\n$BULLET_WITH_TAB$Chances selon votre [diplomacy|E], votre niveau de [piety|E] et les intentions des invités\n$BULLET_WITH_TAB$Un échec vous coûte du [prestige|E]",
                  guest="$BULLET_WITH_TAB$« Chercher la paix » augmente les chances\n$BULLET_WITH_TAB$« Exiger des conditions » les baisse, mais une paix vous rapporte du [prestige|E]",
                  cost="Le conseil coûte de la [piety|E] ; la version solennelle coûte aussi de l'or.",
@@ -558,7 +558,7 @@ def sulh():
             dict(name="Reconciliation Council",
                  desc="You invite the Muslim rulers at war to your court to reconcile them, in the name of peace between believers.",
                  dest="The council is held in your [capital|E].",
-                 sel="Reconcile the Muslims at war\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$White peace between the sides present\n$BULLET_WITH_TAB$Region stability and influence",
+                 sel="Reconcile the Muslims at war\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$White peace between the sides present\n$BULLET_WITH_TAB$Social Cohesion of your region",
                  host="$BULLET_WITH_TAB$If both sides of a war attend (the leader or their envoy: chancellor, heir or spouse), you attempt a white peace\n$BULLET_WITH_TAB$Chances depend on your [diplomacy|E], your [piety|E] level and the guests' intents\n$BULLET_WITH_TAB$Failure costs you [prestige|E]",
                  guest="$BULLET_WITH_TAB$\"Seek Peace\" raises the chances\n$BULLET_WITH_TAB$\"Demand Terms\" lowers them, but a peace earns you [prestige|E]",
                  cost="The council costs [piety|E]; the solemn version also costs gold.",
@@ -933,7 +933,7 @@ def khutba():
             dict(name="Friday Khutba",
                  desc="At the great mosque, you have the khutba given before your vassals and the crowd. The name spoken after the Prophet's says whom you obey.",
                  dest="The khutba is given in your [capital|E] or in a province of your domain with a great mosque (Waqf Quarter).",
-                 sel="Have the khutba given\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$[piety_i] [piety|E] and ulema favour\n$BULLET_WITH_TAB$County popular opinion\n$BULLET_WITH_TAB$The caliph's legitimacy, depending on the name spoken",
+                 sel="Have the khutba given\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$[piety_i] [piety|E] and ulema favor\n$BULLET_WITH_TAB$County popular opinion\n$BULLET_WITH_TAB$The caliph's legitimacy, depending on the name spoken",
                  host="$BULLET_WITH_TAB$Naming the caliph strengthens his legitimacy and pleases the ulema\n$BULLET_WITH_TAB$Naming yourself (rival caliph) earns [prestige|E] but weakens the caliph and angers the ulema\n$BULLET_WITH_TAB$The county gains popular opinion for a year",
                  guest="$BULLET_WITH_TAB$The faithful gain [piety|E] and lose [stress|E]",
                  cost="A khutba costs almost nothing.",
@@ -1282,7 +1282,7 @@ def hajj_caravan():
             dict(name="Hajj Caravan",
                  desc="You lead a great caravan to Mecca. Your courtiers, your vassals and their people make the pilgrimage under your protection.",
                  dest="The caravan travels to Mecca.",
-                 sel="Lead the hajj caravan\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$[GetTrait('hajjaj').GetName( GetNullCharacter )] trait for every Muslim who reaches Mecca\n$BULLET_WITH_TAB$[prestige_i] [prestige|E], [piety_i] [piety|E] and ulema favour",
+                 sel="Lead the hajj caravan\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$[GetTrait('hajjaj').GetName( GetNullCharacter )] trait for every Muslim who reaches Mecca\n$BULLET_WITH_TAB$[prestige_i] [prestige|E], [piety_i] [piety|E] and ulema favor",
                  host="$BULLET_WITH_TAB$Every Muslim present in Mecca becomes a hajji\n$BULLET_WITH_TAB$You gain [prestige|E] and the hajj patron modifier\n$BULLET_WITH_TAB$The master of Mecca receives gold and is grateful",
                  guest="$BULLET_WITH_TAB$Pilgrims become hajji and gain [piety|E]\n$BULLET_WITH_TAB$Travel companions grow close to the host",
                  cost="The caravan's cost depends on your rank.",

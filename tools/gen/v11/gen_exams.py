@@ -1493,7 +1493,7 @@ def activities():
                     cost="Le coût d'un majlis est fixe ; un grand majlis coûte plus cher.",
                     travel="Voyage vers le majlis"),
                dict(name="Majlis al-'Ilm",
-                    desc="The masters of the madrasa examine students who come from the whole region: recitation, law, debate. The best receive an ijaza, the licence to teach in their turn.",
+                    desc="The masters of the madrasa examine students who come from the whole region: recitation, law, debate. The best receive an ijaza, the license to teach in their turn.",
                     dest="A majlis is held in your [capital|E] or in a province of your domain with a Madrasa Quarter.",
                     sel="Open the madrasa to candidates\n\nAnticipated Rewards:\n$BULLET_WITH_TAB$[legitimacy_i] [legitimacy|E]\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] for each graduate\n$BULLET_WITH_TAB$Trained scholars, one of whom you may take into your service",
                     host="$BULLET_WITH_TAB$[legitimacy_i] [legitimacy|E]\n$BULLET_WITH_TAB$[prestige_i] [prestige|E] for each graduate\n$BULLET_WITH_TAB$You may take the best graduate into your service",
@@ -1522,13 +1522,13 @@ def activities():
     o("oumma_majlis_scale", ("Ampleur du majlis",), ("Scale of the Majlis",))
     o("oumma_majlis_modest", ("Majlis ordinaire", B + "Mène aux degrés de Talib et de Faqih"), ("Ordinary Majlis", B + "Leads to the degrees of Talib and Faqih"))
     o("oumma_majlis_grand", ("Grand majlis", B + "Deux fois plus d'invités, et des maîtres venus des royaumes voisins\n" + B + "Une dispute finale entre les cinq meilleurs : elle seule fait un Mujtahid\n" + B + "Récompenses de l'hôte doublées\n\n#weak Les savants de tout le monde musulman se mettent en route.#!"),
-      ("Grand Majlis", B + "Twice as many guests, and masters from neighbouring realms\n" + B + "A final disputation among the best five: it alone makes a Mujtahid\n" + B + "Host rewards are doubled\n\n#weak The scholars of the whole Muslim world take to the road.#!"))
+      ("Grand Majlis", B + "Twice as many guests, and masters from neighboring realms\n" + B + "A final disputation among the best five: it alone makes a Mujtahid\n" + B + "Host rewards are doubled\n\n#weak The scholars of the whole Muslim world take to the road.#!"))
     L.add("oumma_majlis_grand_needs_madrasa_tt", "Être calife ou empereur, ou avoir une madrasa de niveau III dans son domaine",
           "Be a caliph or an emperor, or have a level III madrasa in your domain")
     o("oumma_furusiyya_scale", ("Ampleur de l'épreuve",), ("Scale of the Trial",))
     o("oumma_furusiyya_modest", ("Épreuve ordinaire", B + "Mène aux degrés de Faris et de Mu'allim"), ("Ordinary Trial", B + "Leads to the degrees of Faris and Mu'allim"))
     o("oumma_furusiyya_grand", ("Grande épreuve", B + "Deux fois plus d'invités, et des maîtres venus des royaumes voisins\n" + B + "Une bataille finale entre les cinq meilleurs : elle seule fait un Ustadh\n" + B + "Récompenses de l'hôte doublées"),
-      ("Grand Trial", B + "Twice as many guests, and masters from neighbouring realms\n" + B + "A final battle among the best five: it alone makes an Ustadh\n" + B + "Host rewards are doubled"))
+      ("Grand Trial", B + "Twice as many guests, and masters from neighboring realms\n" + B + "A final battle among the best five: it alone makes an Ustadh\n" + B + "Host rewards are doubled"))
     L.add("oumma_furusiyya_grand_needs_ribat_tt", "Être calife ou empereur, ou avoir un ribat dans son domaine", "Be a caliph or an emperor, or have a ribat in your domain")
     o("oumma_exam_severity", ("Sévérité des maîtres",), ("Severity of the Masters",))
     pts = lambda d: " / ".join(str(REQUIRED[i] + d) for i in (1, 2, 3))
@@ -1661,7 +1661,7 @@ activity_invite_rule_oumma_foreign_masters = {
 }
 """)
     L.add("activity_invite_rule_oumma_students", "Étudiants et jeunes cavaliers", "Students and Young Riders")
-    L.add("activity_invite_rule_oumma_foreign_masters", "Maîtres des royaumes voisins", "Masters from Neighbouring Realms")
+    L.add("activity_invite_rule_oumma_foreign_masters", "Maîtres des royaumes voisins", "Masters from Neighboring Realms")
 
 
 def pulse_actions():
