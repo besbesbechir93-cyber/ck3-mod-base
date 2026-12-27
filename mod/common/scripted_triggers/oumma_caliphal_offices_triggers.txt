@@ -80,10 +80,16 @@ oumma_caliphal_officer_candidate_trigger = {
 # keeps the title while a reform is only suspended by lost regions. Seats of a kingdom
 # and above are kept for the officers who earned them, see the careers.
 oumma_caliphal_can_hold_office_title_trigger = {
+	NOT = { var:oumma_caliphal_rejected_office ?= $TITLE$ }
 	trigger_if = {
 		limit = { $TITLE$.var:oumma_caliphal_territory = title:h_dar_al_islam }
 		oumma_caliphal_can_sit_as_minister_trigger = yes
 		oumma_caliphal_fits_ministry_seat_trigger = { TITLE = $TITLE$ }
+	}
+	trigger_if = {
+		limit = { NOT = { $TITLE$.var:oumma_caliphal_office_career = flag:worship } }
+		is_clergy = no
+		NOT = { government_has_flag = government_is_theocracy }
 	}
 	OR = {
 		AND = {
@@ -135,6 +141,18 @@ oumma_caliphal_has_valid_office_trigger = {
 		holder ?= {
 			top_liege = title:h_dar_al_islam.holder
 			$CANDIDATE$ = { AREA = prev.var:oumma_caliphal_territory }
+		}
+	}
+}
+
+# Worship is the one ministry allowed to keep a theocratic holder. CK3
+# disallows the administrative appointment law for that government.
+oumma_caliphal_office_law_settled_trigger = {
+	OR = {
+		has_title_law = oumma_caliphal_office_succession_law
+		AND = {
+			var:oumma_caliphal_office_career = flag:worship
+			holder ?= { government_has_flag = government_is_theocracy }
 		}
 	}
 }

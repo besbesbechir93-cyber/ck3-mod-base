@@ -260,3 +260,15 @@ Nouvelle partie. Chargement : aucune ligne `oumma_sufi`, `oumma_veil`, `oumma_co
 | Étendard gagné | « Une terre où poser le livre » |
 | Gouverneur d'un État administratif | « Lever l'étendard » refuse, avec la raison |
 | Fatimides sans joueur, 931 à 975 | Au moins une marche sur l'Égypte dans la plupart des parties |
+
+## 17. Dons, waqfs et nominations après l’audit de la 0.16.0
+
+| Essai | Résultat à vérifier |
+| --- | --- |
+| Accorder un titre civil et un gouvernorat pendant une phase donnant un effet de lutte. | Les dons ordinaires sont disponibles et l’effet de phase s’applique. Une charge du Dar est bloquée dans les deux sélecteurs avec le motif prévu et reste accessible par « Accorder une charge ». |
+| Fonder un waqf, puis transférer le comté par héritage ou conquête. | Le modificateur reste dans le comté. La piété annuelle va au détenteur admissible. Le fondateur conserve son mérite personnel. Au rechargement, le registre donne le même résultat. |
+| Confisquer le dernier waqf du comté et rejouer le bilan annuel. | Le bonus de piété lié au comté et les 0,2 points locaux disparaissent. L’avantage dû à un bâtiment distinct reste appliqué. |
+| Doter une bibliothèque, une maison soufie ou un hôpital. | Le comté possédé reçoit au plus un waqf actif. Le récit et ses effets propres s’appliquent quand le comté était déjà doté. |
+| Nommer un ministre à un siège libre, puis à un siège occupé. | Le titre, la loi et le siège correspondent au même titulaire. Un candidat que le siège refuse ne reçoit pas la trace de nomination réussie. La charge revient au calife comme vacance et la tentative ne boucle pas. |
+| Donner une charge militaire à un clerc, puis essayer un clerc éligible aux Cultes. | Le premier est exclu avant transfert. Le second peut occuper les Cultes en théocratie sans tentative de loi administrative. |
+| Retrouver Fars, Yazd et Koufa, puis recharger après une nomination et une succession. | La décision du moteur sur le gouvernement est conservée. Sans passage au service, aucune prime initiale ni trace « mérite actif ». Une conversion refusée n’est pas relancée à chaque appel. |

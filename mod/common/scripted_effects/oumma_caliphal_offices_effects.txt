@@ -139,6 +139,7 @@ oumma_caliphal_keep_office_effect = {
 oumma_caliphal_set_office_law_effect = {
 	if = {
 		limit = {
+			has_variable = oumma_caliphal_territory
 			holder ?= { government_has_mechanic = administrative }
 			NOT = { has_title_law = oumma_caliphal_office_succession_law }
 		}
@@ -164,9 +165,22 @@ oumma_caliphal_settle_officer_effect = {
 			limit = { oumma_caliphal_can_leave_government_trigger = yes }
 			change_government = administrative_government
 		}
-		oumma_caliphal_join_service_effect = yes
 	}
 	oumma_caliphal_set_office_law_effect = yes
+	if = {
+		limit = { oumma_caliphal_office_law_settled_trigger = yes }
+		holder ?= { oumma_caliphal_join_service_effect = yes }
+	}
+	else = { oumma_caliphal_reject_office_holder_effect = { REASON = flag:law_invalid } }
+}
+
+# Repeated yearly checks must not regrant the same invalid office immediately.
+oumma_caliphal_reject_office_holder_effect = {
+	save_temporary_scope_as = oumma_rejected_office
+	holder ?= {
+		set_variable = { name = oumma_caliphal_rejected_office value = scope:oumma_rejected_office years = 1 }
+	}
+	oumma_caliphal_return_office_effect = { REASON = $REASON$ }
 }
 
 # Civil jurisdiction scope; the first appointment provisions the real title.
@@ -342,7 +356,13 @@ oumma_caliphal_grant_office_effect = {
 	save_scope_as = oumma_office_area
 	var:oumma_caliphal_$OFFICE$_title ?= {
 		if = {
-			limit = { NOT = { holder ?= { this = scope:oumma_office_nominee } } }
+			limit = {
+				NOT = { holder ?= { this = scope:oumma_office_nominee } }
+				save_temporary_scope_as = oumma_office_to_grant
+				scope:oumma_office_nominee ?= {
+					oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_office_to_grant }
+				}
+			}
 			save_temporary_scope_value_as = { name = oumma_history_previous_officer value = flag:none }
 			save_temporary_scope_value_as = { name = oumma_history_appointment_kind value = flag:oumma_history_kind_appointed }
 			if = {
@@ -378,45 +398,66 @@ oumma_caliphal_grant_office_effect = {
 			resolve_title_and_vassal_change = scope:oumma_office_transaction
 			if = {
 				limit = { holder ?= { this = scope:oumma_office_nominee } }
-				# The jurisdiction window keeps the history of these two branches.
-				if = {
-					limit = {
-						OR = {
-							var:oumma_caliphal_office_career = flag:command
-							var:oumma_caliphal_office_career = flag:justice
-						}
-					}
-					scope:oumma_office_area = {
-						oumma_caliphal_record_history_effect = {
-							BRANCH = $OFFICE$
-							KIND = scope:oumma_history_appointment_kind
-							REASON = $REASON$
-							AUTHORITY = $AUTHORITY$
-							OUTGOING = scope:oumma_history_previous_officer
-							INCOMING = scope:oumma_office_nominee
-						}
-					}
-				}
-				# Only the hegemon may hold the caliphal government, so government_base
-				# fails once it is adopted. The office law needs an administrative holder.
+				# Only the hegemon may hold the caliphal government. Settle the
+				# nominee's government and law before committing the appointment.
 				scope:oumma_office_nominee = {
 					if = {
 						limit = { oumma_caliphal_can_leave_government_trigger = yes }
 						change_government = administrative_government
 					}
-					oumma_caliphal_join_service_effect = yes
 				}
 				oumma_caliphal_set_office_law_effect = yes
 				if = {
-					limit = { scope:oumma_history_appointment_kind = flag:oumma_history_kind_replaced }
-					scope:oumma_history_previous_officer = { oumma_caliphal_after_office_effect = yes }
+					limit = { oumma_caliphal_office_law_settled_trigger = no }
+					oumma_caliphal_reject_office_holder_effect = { REASON = flag:law_invalid }
 				}
-				scope:oumma_office_nominee = { oumma_caliphal_leave_lower_seats_effect = yes }
+				else_if = {
+					limit = { var:oumma_caliphal_territory ?= title:h_dar_al_islam }
+					oumma_caliphal_seat_title_holder_effect = yes
+				}
 				if = {
-					limit = { oumma_test_log_on_trigger = yes }
-					oumma_trace_$TRACE$_effect = yes
-					oumma_log_date_effect = yes
-					debug_log_scopes = yes
+					limit = {
+						holder ?= {
+							this = scope:oumma_office_nominee
+							NOT = { var:oumma_caliphal_rejected_office ?= scope:oumma_office_to_grant }
+						}
+						oumma_caliphal_office_law_settled_trigger = yes
+					}
+					scope:oumma_office_nominee = { oumma_caliphal_join_service_effect = yes }
+					# The jurisdiction window keeps the history of these two branches.
+					if = {
+						limit = {
+							OR = {
+								var:oumma_caliphal_office_career = flag:command
+								var:oumma_caliphal_office_career = flag:justice
+							}
+						}
+						scope:oumma_office_area = {
+							oumma_caliphal_record_history_effect = {
+								BRANCH = $OFFICE$
+								KIND = scope:oumma_history_appointment_kind
+								REASON = $REASON$
+								AUTHORITY = $AUTHORITY$
+								OUTGOING = scope:oumma_history_previous_officer
+								INCOMING = scope:oumma_office_nominee
+							}
+						}
+					}
+					scope:oumma_office_nominee = { oumma_caliphal_leave_lower_seats_effect = yes }
+					if = {
+						limit = { oumma_test_log_on_trigger = yes }
+						oumma_trace_$TRACE$_effect = yes
+						oumma_log_date_effect = yes
+						debug_log_scopes = yes
+					}
+				}
+				# The old holder must be cleaned up even if the office went vacant.
+				if = {
+					limit = {
+						scope:oumma_history_appointment_kind = flag:oumma_history_kind_replaced
+						NOT = { holder ?= { this = scope:oumma_history_previous_officer } }
+					}
+					scope:oumma_history_previous_officer = { oumma_caliphal_after_office_effect = yes }
 				}
 			}
 			else_if = {

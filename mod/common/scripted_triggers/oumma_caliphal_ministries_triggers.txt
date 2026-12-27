@@ -81,6 +81,7 @@ oumma_caliphal_council_seat_trigger = {
 # Officer scope: neither administrative yet, nor a cleric the engine keeps in a
 # theocratic government (E-122).
 oumma_caliphal_can_leave_government_trigger = {
+	is_clergy = no
 	NOR = {
 		government_has_mechanic = administrative
 		government_has_flag = government_is_theocracy

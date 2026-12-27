@@ -11,9 +11,8 @@ oumma_ijaza_merit_effect = {
 	}
 }
 
-# Officer scope after a grant, and everyone in service once a year. The engine
-# refuses the government to a few rulers: after a second attempt they are left
-# alone for five years, and the test log says who they are.
+# Officer scope after a grant, and on the yearly service review. A native
+# refusal leaves the existing government in place and suppresses repeated calls.
 oumma_caliphal_join_service_effect = {
 	oumma_service_style_effect = yes
 	if = {
@@ -25,21 +24,32 @@ oumma_caliphal_join_service_effect = {
 				highest_held_title_tier >= tier_duchy
 				oumma_caliphal_is_officer_trigger = yes
 			}
+			OR = {
+				is_landed = no
+				capital_province ?= {
+					OR = {
+						has_holding_type = castle_holding
+						has_holding_type = oumma_locality_holding
+						has_holding_type = city_holding
+						has_holding_type = temple_citadel_holding
+					}
+				}
+			}
 			NOR = {
 				has_government = oumma_caliphal_service_government
 				government_has_flag = government_is_theocracy
 				has_variable = oumma_caliphal_service_refused
 			}
 		}
+		change_government = oumma_caliphal_service_government
 		if = {
-			limit = { has_variable = oumma_caliphal_service_tried }
+			limit = { NOT = { has_government = oumma_caliphal_service_government } }
 			set_variable = { name = oumma_caliphal_service_refused value = yes years = 5 }
 			oumma_caliphal_log_service_refused_effect = yes
 		}
-		else = { set_variable = { name = oumma_caliphal_service_tried value = yes years = 3 } }
-		change_government = oumma_caliphal_service_government
 		if = {
 			limit = {
+				has_government = oumma_caliphal_service_government
 				government_allows = merit
 				merit < oumma_merit_service_start
 			}
@@ -55,6 +65,7 @@ oumma_caliphal_join_service_effect = {
 		}
 		if = {
 			limit = {
+				has_government = oumma_caliphal_service_government
 				merit_level >= 1
 				oumma_test_log_on_trigger = yes
 				OR = {
@@ -92,7 +103,10 @@ oumma_caliphal_leave_service_effect = {
 			oumma_caliphal_in_service_trigger = no
 		}
 		change_government = administrative_government
-		remove_variable = oumma_caliphal_service_tried
+		if = {
+			limit = { has_variable = oumma_caliphal_service_refused }
+			remove_variable = oumma_caliphal_service_refused
+		}
 	}
 }
 
