@@ -258,9 +258,8 @@ oumma_caliphal_resolve_mission_effect = {
 			debug_log_scopes = yes
 		}
 	}
-	# A county that left the Dar is nobody's failure.
-	else_if = {
-		limit = { var:oumma_mission_county.holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes } }
+	# The caller has already revalidated this officer's current jurisdiction.
+	else = {
 		oumma_caliphal_change_merit_effect = { ADD = oumma_merit_mission_failure }
 		oumma_caliphal_add_blame_effect = yes
 		if = {

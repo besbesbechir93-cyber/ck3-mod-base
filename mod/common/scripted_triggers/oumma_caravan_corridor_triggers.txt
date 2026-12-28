@@ -95,3 +95,20 @@ oumma_caravan_corridor_is_patrolled_trigger = {
 		oumma_caravan_corridor_operable_trigger = { SPONSOR = $SPONSOR$ }
 	}
 }
+# Character scope. Revalidate the selected charter when the fair option is taken.
+oumma_seasonal_market_can_open_trigger = {
+	gold >= 60
+	NOT = { has_character_flag = oumma_seasonal_market_charter_cooldown }
+	scope:oumma_market_start ?= {
+		var:oumma_caravan_corridor_destination.county ?= scope:oumma_market_end
+		NOT = { has_county_modifier = oumma_seasonal_market_charter_modifier }
+	}
+	oumma_caravan_corridor_has_active_patrol_trigger = yes
+	trigger_if = {
+		limit = { exists = cp:oumma_minister_amir }
+		cp:oumma_minister_amir.councillor_task_target.county ?= scope:oumma_market_start
+	}
+	trigger_else = {
+		cp:councillor_marshal.councillor_task_target.county ?= scope:oumma_market_start
+	}
+}

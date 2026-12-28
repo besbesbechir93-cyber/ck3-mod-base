@@ -53,35 +53,33 @@ oumma_caravan_corridor.0002 = {
 }
 
 oumma_caravan_corridor.0003 = {
- type = character_event
- title = oumma_caravan_corridor.0003.t
- desc = oumma_caravan_corridor.0003.desc
- theme = realm
- left_portrait = { character = scope:oumma_market_start.holder }
- right_portrait = { character = scope:oumma_market_end.holder }
+	type = character_event
+	title = oumma_caravan_corridor.0003.t
+	desc = oumma_caravan_corridor.0003.desc
+	theme = realm
+	left_portrait = { character = scope:oumma_market_start.holder }
+	right_portrait = { character = scope:oumma_market_end.holder }
 
- option = {
-  name = oumma_caravan_corridor.0003.a
-  trigger = { gold >= 60 scope:oumma_market_start ?= { oumma_caravan_corridor_operable_trigger = { SPONSOR = root } } }
-  remove_short_term_gold = 60
-  scope:oumma_market_start = { oumma_seasonal_market_host_effect = yes }
-  ai_chance = { base = 50 }
- }
- option = {
-  name = oumma_caravan_corridor.0003.b
-  trigger = {
-   gold >= 60
-   scope:oumma_market_start ?= {
-    oumma_caravan_corridor_operable_trigger = { SPONSOR = root }
-    var:oumma_caravan_corridor_destination.county ?= scope:oumma_market_end
-   }
-  }
-  remove_short_term_gold = 60
-  scope:oumma_market_end = { oumma_seasonal_market_host_effect = yes }
-  ai_chance = { base = 50 }
- }
- option = {
-  name = oumma_caravan_corridor.0003.c
-  ai_chance = { base = 0 }
- }
+	option = {
+		name = oumma_caravan_corridor.0003.a
+		trigger = { oumma_seasonal_market_can_open_trigger = yes }
+		remove_character_flag = oumma_seasonal_market_pending
+		oumma_seasonal_market_open_effect = { HOST = scope:oumma_market_start }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_caravan_corridor.0003.b
+		trigger = { oumma_seasonal_market_can_open_trigger = yes }
+		remove_character_flag = oumma_seasonal_market_pending
+		oumma_seasonal_market_open_effect = { HOST = scope:oumma_market_end }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = oumma_caravan_corridor.0003.c
+		remove_character_flag = oumma_seasonal_market_pending
+		ai_chance = {
+			base = 100
+			modifier = { factor = 0 oumma_seasonal_market_can_open_trigger = yes }
+		}
+	}
 }

@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Audit d’intégration.** Correctifs du marché saisonnier, des régimes par défaut et du bilan des mandats civils. [Résultats et scénarios](docs/dev/AUDIT_INTEGRATION_016.md).
+
 - **Noms historiques.** Personnages identifiés des récits fatimide, cordouan et almohade, rattachement ziride de Buluggin et corrections de Kairouan et de la Djézireh. Essais et installation en attente d’accord. [Sources et vérification](docs/dev/NOMS_CK3.md).
 
 - **Noms et terminologie historique.** Inventaire bilingue du corpus et harmonisation des libellés des projets, lois, gardes et charges récents. [Conventions de noms](docs/dev/NOMS_CK3.md).

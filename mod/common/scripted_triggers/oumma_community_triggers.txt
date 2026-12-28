@@ -10,12 +10,22 @@ oumma_community_laws_can_change_trigger = {
 	NOT = { has_character_flag = oumma_$GROUP$_law_changed }
 }
 
-# Keep the previous policy effective until its first annual migration pass.
+oumma_dhimma_has_special_law_trigger = {
+	OR = {
+		has_realm_law = oumma_dhimma_charter
+		has_realm_law = oumma_dhimma_strict
+	}
+}
+
+# Keep a legacy policy only while the ruler has no enacted special law.
 oumma_dhimma_policy_trigger = {
 	oumma_muslim_ruler_trigger = yes
 	OR = {
 		has_realm_law = oumma_dhimma_$POLICY$
-		var:oumma_dhimma_policy ?= flag:$POLICY$
+		AND = {
+			NOT = { oumma_dhimma_has_special_law_trigger = yes }
+			var:oumma_dhimma_policy ?= flag:$POLICY$
+		}
 	}
 }
 

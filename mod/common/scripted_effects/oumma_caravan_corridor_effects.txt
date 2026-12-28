@@ -148,3 +148,12 @@ oumma_seasonal_market_host_effect = {
   }
  }
 }
+
+oumma_seasonal_market_open_effect = {
+	if = {
+		limit = { oumma_seasonal_market_can_open_trigger = yes }
+		remove_short_term_gold = 60
+		add_character_flag = { flag = oumma_seasonal_market_charter_cooldown years = 5 }
+		$HOST$ = { oumma_seasonal_market_host_effect = yes }
+	}
+}

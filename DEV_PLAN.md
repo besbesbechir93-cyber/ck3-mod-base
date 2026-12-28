@@ -1,5 +1,7 @@
 # Le Destin de l'Oumma — Développement détaillé des scripts
 
+- Appliquer dans le prochain lot les scénarios de régression des lois, du marché et des mandats. L’abandon des chartes routières et la propriété des régiments de titre sont les deux chantiers d’intégration suivants. [Audit](docs/dev/AUDIT_INTEGRATION_016.md).
+
 - Lois des communautés : développement terminé après les routes et le marché. Passage en jeu des deux lois, de la migration et des audiences en attente d’accord. [Parcours](docs/dev/LOIS_DES_COMMUNAUTES.md).
 
 - Grand Dar : tester l’intégration diplomatique et califale, puis les acquisitions CK3 par conquête et héritage dans une même partie. Vérifier vassalage, garantie, proclamation, succession, sécession et réunification. Les graphismes restent hors lot.

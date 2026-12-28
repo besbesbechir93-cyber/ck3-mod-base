@@ -4,21 +4,44 @@
 	remove_character_modifier = oumma_dhimma_strict_modifier
 }
 
-oumma_migrate_legacy_dhimma_effect = {
+# Old saves may lack both law groups. Preserve any law already enacted.
+oumma_initialize_community_laws_effect = {
 	if = {
-		limit = {
-			oumma_community_laws_ruler_trigger = yes
-			has_variable = oumma_dhimma_policy
-		}
+		limit = { has_variable = oumma_dhimma_policy }
 		if = {
-			limit = { var:oumma_dhimma_policy ?= flag:charter }
+			limit = {
+				NOT = { oumma_dhimma_has_special_law_trigger = yes }
+				var:oumma_dhimma_policy ?= flag:charter
+			}
 			add_realm_law_skip_effects = oumma_dhimma_charter
 		}
 		else_if = {
-			limit = { var:oumma_dhimma_policy ?= flag:strict }
+			limit = {
+				NOT = { oumma_dhimma_has_special_law_trigger = yes }
+				var:oumma_dhimma_policy ?= flag:strict
+			}
 			add_realm_law_skip_effects = oumma_dhimma_strict
 		}
 		oumma_clear_legacy_dhimma_effect = yes
+	}
+	if = {
+		limit = {
+			NOR = {
+				has_realm_law = oumma_dhimma_local_custom
+				oumma_dhimma_has_special_law_trigger = yes
+			}
+		}
+		add_realm_law_skip_effects = oumma_dhimma_local_custom
+	}
+	if = {
+		limit = {
+			NOR = {
+				has_realm_law = oumma_realm_cultures_local_custom
+				has_realm_law = oumma_realm_cultures_accommodation
+				has_realm_law = oumma_realm_cultures_court_custom
+			}
+		}
+		add_realm_law_skip_effects = oumma_realm_cultures_local_custom
 	}
 }
 
