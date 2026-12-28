@@ -63,4 +63,8 @@ oumma_mamluk_house_guard_patron_trigger = {
 oumma_mamluk_regular_recruitment_trigger = {
 	oumma_mamluk_guard_authorized_trigger = yes
 	NOT = { has_realm_law = oumma_mamluk_guard_household }
+	NAND = {
+		has_realm_law = oumma_mamluk_guard_permanent
+		government_has_flag = government_is_administrative
+	}
 }

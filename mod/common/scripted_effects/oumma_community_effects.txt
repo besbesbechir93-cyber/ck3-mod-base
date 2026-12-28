@@ -59,3 +59,17 @@ oumma_apply_culture_law_effect = {
 		}
 	}
 }
+
+oumma_community_apply_cadi_judgement_effect = {
+	if = {
+		limit = {
+			gold >= 35
+			scope:oumma_unrest_county ?= { holder = root oumma_community_petition_county_trigger = yes }
+		}
+		remove_short_term_gold = 35
+		scope:oumma_unrest_county = {
+			remove_county_modifier = oumma_dhimmi_unrest_modifier
+			change_county_control = 5
+		}
+	}
+}

@@ -154,3 +154,23 @@ oumma_caliphal_rank_fit_score = {
 		}
 	}
 }
+
+# Eligible candidates only. Rank, diploma and legal requirements still apply.
+oumma_caliphal_culture_law_candidate_score = {
+	value = 0
+	if = {
+		limit = {
+			title:h_dar_al_islam.holder ?= { has_realm_law = oumma_realm_cultures_accommodation }
+			scope:title.var:oumma_caliphal_territory ?= { this != title:h_dar_al_islam }
+			culture ?= scope:title.var:oumma_caliphal_territory.title_capital_county.culture
+		}
+		add = { value = 8 desc = oumma_local_customs_candidate_score }
+	}
+	else_if = {
+		limit = {
+			title:h_dar_al_islam.holder ?= { has_realm_law = oumma_realm_cultures_court_custom }
+			culture ?= title:h_dar_al_islam.holder.culture
+		}
+		add = { value = 8 desc = oumma_court_customs_candidate_score }
+	}
+}

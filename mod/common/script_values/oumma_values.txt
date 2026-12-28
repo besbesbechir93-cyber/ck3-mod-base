@@ -387,3 +387,10 @@ oumma_display_caliph_legitimacy = {
 	}
 }
 
+
+# Character scope, at muster. Alumni strengthen the house's mobilized contingent.
+oumma_house_mamluk_guard_stacks = {
+	value = 1
+	if = { limit = { house ?= { has_variable = oumma_house_mamluk_alumni var:oumma_house_mamluk_alumni >= 3 } } add = 1 }
+	if = { limit = { house ?= { has_variable = oumma_house_mamluk_alumni var:oumma_house_mamluk_alumni >= 6 } } add = 1 }
+}

@@ -32,8 +32,19 @@ oumma_mamluks = {
 	}
 
 	can_recruit = {
-		has_variable = oumma_mamluk_market
-		oumma_mamluk_regular_recruitment_trigger = yes
+		trigger_if = {
+			limit = { exists = scope:title }
+			has_realm_law = oumma_mamluk_guard_permanent
+			government_has_flag = government_is_administrative
+			scope:title = {
+				this = root.primary_title
+				holder = root
+			}
+		}
+		trigger_else = {
+			has_variable = oumma_mamluk_market
+			oumma_mamluk_regular_recruitment_trigger = yes
+		}
 	}
 
 	should_show_when_unavailable = {

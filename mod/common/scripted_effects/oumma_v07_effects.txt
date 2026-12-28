@@ -175,6 +175,16 @@ oumma_v07_create_mamluk_boy_effect = {
 	scope:oumma_v07_new_mamluk = {
 		add_character_flag = oumma_v07_mamluk_trainee
 	}
+	if = {
+		limit = {
+			oumma_mamluk_house_guard_patron_trigger = yes
+			has_realm_law = oumma_mamluk_guard_household
+			house ?= { has_variable = oumma_house_mamluk_guard }
+		}
+		scope:oumma_v07_new_mamluk = {
+			set_variable = { name = oumma_mamluk_training_house value = root.house }
+		}
+	}
 	add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_v07_new_mamluk }
 }
 
@@ -223,6 +233,18 @@ oumma_v07_mamluk_training_effect = {
 						add_trait = oumma_mamluk_origin
 					}
 					remove_character_flag = oumma_v07_mamluk_trainee
+					if = {
+						limit = { has_variable = oumma_mamluk_training_house }
+						var:oumma_mamluk_training_house ?= {
+							if = {
+								limit = { has_variable = oumma_house_mamluk_alumni }
+								change_variable = { name = oumma_house_mamluk_alumni add = 1 }
+								clamp_variable = { name = oumma_house_mamluk_alumni min = 0 max = 6 }
+							}
+							else = { set_variable = { name = oumma_house_mamluk_alumni value = 1 } }
+						}
+						remove_variable = oumma_mamluk_training_house
+					}
 					add_opinion = { target = root modifier = oumma_v07_mamluk_bond_opinion }
 					if = {
 						limit = { exists = scope:oumma_mamluk_current_instructor }

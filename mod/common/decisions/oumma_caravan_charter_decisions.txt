@@ -1,0 +1,19 @@
+﻿oumma_revoke_caravan_charter_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/tgp_silk_road.dds" }
+	decision_group_type = oumma
+	ai_check_interval = 120
+
+	is_shown = {
+		is_landed = yes
+		primary_title ?= { has_variable = oumma_caravan_corridor_origin }
+	}
+	is_valid = { is_available_adult = yes }
+	effect = {
+		custom_tooltip = oumma_revoke_caravan_charter_effect_tt
+		hidden_effect = { primary_title = { oumma_close_caravan_charter_effect = yes } }
+	}
+	ai_will_do = {
+		base = 0
+		modifier = { add = 30 oumma_caravan_corridor_exists_for_ruler_trigger = no }
+	}
+}

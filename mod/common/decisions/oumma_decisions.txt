@@ -126,6 +126,10 @@ oumma_open_mamluk_market_decision = {
 		NOR = {
 			has_variable = oumma_mamluk_market
 			has_realm_law = oumma_mamluk_guard_household
+			AND = {
+				has_realm_law = oumma_mamluk_guard_permanent
+				government_has_flag = government_is_administrative
+			}
 		}
 	}
 	is_valid = {
@@ -343,14 +347,13 @@ oumma_hear_community_petition_decision = {
 
 	is_shown = { oumma_muslim_ruler_trigger = yes }
 	is_valid = {
-		oumma_can_hear_community_petition_trigger = yes
-		any_held_title = { oumma_community_petition_county_trigger = yes }
+		any_held_title = { oumma_county_has_available_petition_trigger = yes }
 	}
 	effect = {
 		custom_tooltip = oumma_community_petition_effect_tt
 		hidden_effect = {
 			random_held_title = {
-				limit = { oumma_community_petition_county_trigger = yes }
+				limit = { oumma_county_has_available_petition_trigger = yes }
 				save_scope_as = oumma_unrest_county
 			}
 			trigger_event = oumma_mech.0402
