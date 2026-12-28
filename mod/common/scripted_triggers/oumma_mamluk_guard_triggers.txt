@@ -54,3 +54,13 @@ oumma_mamluk_guard_instructor_trigger = {
 		cp:councillor_marshal ?= { is_performing_council_task_or_clone = oumma_train_mamluk_guard_task }
 	}
 }
+# The charter and the mobilization interval belong to the house.
+oumma_mamluk_house_guard_patron_trigger = {
+	oumma_muslim_ruler_trigger = yes
+	house.house_head ?= this
+}
+
+oumma_mamluk_regular_recruitment_trigger = {
+	oumma_mamluk_guard_authorized_trigger = yes
+	NOT = { has_realm_law = oumma_mamluk_guard_household }
+}

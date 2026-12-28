@@ -19,3 +19,11 @@ Le contrat de la tâche repose sur `common/council_tasks/_council_tasks.info` et
 Contrôles ciblés dans le moteur. Vérifier le blocage du marché, l’achat d’une cohorte, les capacités distinctes, l’attribution de chaque tâche et le gain de deux points, puis l’absence de nouveau recrutement après suspension sans perte du régiment. Le rendu graphique et les carrières des capitaines relèvent des étapes suivantes.
 
 Le profil isolé 1066 a validé ces douze assertions. La suspension a interrompu la tâche chez le Maréchal et rétabli la tâche par défaut chez l’Amir. Les recrues des deux instructeurs ont reçu le gain prévu et conservé l’identité de l’instructeur. L’autotest V08 a confirmé l’achat de la cohorte, le nombre de points attendu et la régression des waqfs ordinaires.
+
+## Garde rattachée à la maison
+
+Le chef de maison possessionné peut fonder la garde sous la loi Garde de la maison. La charte et le délai entre les levées sont enregistrés sur la maison. Le trône, le titre principal et la réserve de régiments ordinaires ne détiennent pas cette charte.
+
+Un chef de maison musulman possessionné conserve le droit de lever la garde après la perte du trône, s’il dirige encore une guerre. La levée coûte 75 pièces d’or et crée une unité de mamelouks affectée à une de ses guerres via le paramètre natif de rattachement à une guerre. La maison doit attendre trois ans entre les levées et ne peut engager sa garde qu’une fois dans la même guerre. Les régiments existants et leur propriété ne sont pas convertis.
+
+À vérifier en jeu : fondation, cession du trône à une autre maison, nouveau chef de maison possessionné, impossibilité de mobiliser pour le nouveau roi, fin de la guerre, reprise après rechargement, coexistence avec des régiments ordinaires et contrôle du délai.

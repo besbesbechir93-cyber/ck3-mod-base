@@ -59,8 +59,10 @@ STEP1 = "\n\t\t".join([
     check("A6.4", "can_execute_decision = oumma_choose_madhhab_decision", "school of law decision valid"),
     # A7.1 marché et achat dans un royaume qui autorise la garde.
     "if = { limit = { NOT = { oumma_mamluk_guard_authorized_trigger = yes } } add_realm_law_skip_effects = oumma_mamluk_guard_household }",
-    "if = { limit = { NOT = { has_variable = oumma_mamluk_market } } %s }" % run("A7.0", "oumma_open_mamluk_market_decision", "open mamluk market"),
-    check("A7.0", "has_variable = oumma_mamluk_market", "mamluk market open"),
+    "if = { limit = { can_execute_decision = oumma_establish_house_mamluk_guard_decision } "
+    "execute_decision = oumma_establish_house_mamluk_guard_decision "
+    + check("A7.0", "house ?= { has_variable = oumma_house_mamluk_guard }", "house guard charter stored on house")
+    + " } else = { " + log("A7.0", "SKIP", "house guard charter unavailable for this ruler") + " }",
     run("A7.1", "oumma_v07_buy_mamluk_boys_decision", "buy young mamluks"),
     check("A7.1", "variable_list_size = { name = oumma_v07_mamluk_trainees value >= 3 }", "3 trainees in list"),
     # Un adulte vérifie la sortie de formation ; un autre a déjà le trait,

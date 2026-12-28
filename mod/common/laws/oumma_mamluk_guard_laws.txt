@@ -55,7 +55,10 @@ oumma_mamluk_guard_permanent = {
 			limit = {
 				gold >= 600
 				has_realm_law = oumma_mamluk_guard_household
-				number_maa_regiments_of_type = { target = oumma_mamluks value > 0 }
+				OR = {
+					number_maa_regiments_of_type = { target = oumma_mamluks value > 0 }
+					house ?= { has_variable = oumma_house_mamluk_guard }
+				}
 			}
 			add = 15
 		}

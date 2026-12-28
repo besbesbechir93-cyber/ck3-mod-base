@@ -26,3 +26,7 @@ Les deux anciennes politiques ont été observées après chargement. Au bilan a
 La décision native a déclenché les deux audiences dans l’essai instrumenté. Le mufti a retiré 40 points de piété, dissipé les troubles et appliqué son accord. Le cadi a retiré 35 pièces d’or, dissipé les troubles et ajouté 5 points de contrôle. La pondération d’IA a été fixée par le test pour exercer chaque réponse.
 
 Le bonus d’acceptation culturelle invalide a été remplacé par un effet à la promulgation. Les icônes et l’infobulle ont été corrigées après la visite du menu et leur rendu final n’a pas été revérifié graphiquement. Le moteur signale encore l’ancienne variable comme lue sans être créée par le nouveau code. Contrôle statique : 0 erreur et 512 avertissements.
+
+## Sélecteur des lois
+
+Les deux groupes utilisent la catégorie native affichée en cartes dans l’onglet Succession. L’onglet ouvre le sélecteur natif de lois du royaume. La dhimma et les cultures gardent des groupes séparés. Les six emblèmes prennent pour référence l’échelle et les motifs des piliers culturels. Les niveaux actuels sont provisoires et les règles n’ont pas été changées par cette passe d’interface.

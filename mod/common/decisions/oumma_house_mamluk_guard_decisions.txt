@@ -1,0 +1,71 @@
+﻿oumma_establish_house_mamluk_guard_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+	decision_group_type = oumma
+	ai_check_interval = 120
+
+	is_shown = {
+		oumma_mamluk_house_guard_patron_trigger = yes
+		has_realm_law = oumma_mamluk_guard_household
+		house ?= { NOT = { has_variable = oumma_house_mamluk_guard } }
+	}
+	is_valid = { is_at_war = no is_available_adult = yes }
+	cost = { gold = oumma_mamluk_regiment_cost }
+	effect = {
+		custom_tooltip = oumma_house_mamluk_guard_charter_tt
+		hidden_effect = { house = { set_variable = oumma_house_mamluk_guard } }
+	}
+	ai_will_do = {
+		base = 20
+		modifier = { factor = 0 gold < 400 }
+	}
+}
+
+oumma_muster_house_mamluk_guard_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+	decision_group_type = oumma
+	ai_check_interval = 30
+
+	is_shown = {
+		oumma_mamluk_house_guard_patron_trigger = yes
+		house ?= { has_variable = oumma_house_mamluk_guard }
+	}
+	is_valid = {
+		is_available_adult = yes
+		exists = capital_province
+		any_character_war = {
+			is_war_leader = root
+			NOT = { is_target_in_variable_list = { name = oumma_house_guards_in_war target = root.house } }
+		}
+		custom_tooltip = {
+			text = oumma_house_mamluk_guard_recovering_tt
+			house ?= { NOT = { has_variable = oumma_house_mamluk_guard_mustered } }
+		}
+	}
+	cost = { gold = 75 }
+	effect = {
+		random_character_war = {
+			limit = {
+				is_war_leader = root
+				NOT = { is_target_in_variable_list = { name = oumma_house_guards_in_war target = root.house } }
+			}
+			save_temporary_scope_as = oumma_house_mamluk_guard_war
+			add_to_variable_list = { name = oumma_house_guards_in_war target = root.house }
+		}
+		if = {
+			limit = { exists = scope:oumma_house_mamluk_guard_war }
+			house = { set_variable = { name = oumma_house_mamluk_guard_mustered value = yes years = 3 } }
+			spawn_army = {
+				name = oumma_house_mamluk_guard_army
+				location = root.capital_province
+				war = scope:oumma_house_mamluk_guard_war
+				men_at_arms = { type = oumma_mamluks stacks = 1 }
+				uses_supply = yes
+				inheritable = no
+			}
+		}
+	}
+	ai_will_do = {
+		base = 30
+		modifier = { factor = 0 gold < 150 }
+	}
+}

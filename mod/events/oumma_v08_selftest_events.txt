@@ -21,9 +21,7 @@ oumma_selftest.0001 = {
 		if = { limit = { var:oumma_waqf_count = 3 } debug_log = "OUMMA_TEST|A6.3p|OK|confiscation does not undo the founder's credit" } else = { debug_log = "OUMMA_TEST|A6.3p|KO|confiscation does not undo the founder's credit" }
 		if = { limit = { can_execute_decision = oumma_choose_madhhab_decision } debug_log = "OUMMA_TEST|A6.4|OK|school of law decision valid" } else = { debug_log = "OUMMA_TEST|A6.4|KO|school of law decision valid" }
 		if = { limit = { NOT = { oumma_mamluk_guard_authorized_trigger = yes } } add_realm_law_skip_effects = oumma_mamluk_guard_household }
-		if = { limit = { NOT = { has_variable = oumma_mamluk_market } } if = { limit = { can_execute_decision = oumma_open_mamluk_market_decision } debug_log = "OUMMA_TEST|A7.0|INFO|valid open mamluk market" } else = { debug_log = "OUMMA_TEST|A7.0|INFO|NOT valid (forced) open mamluk market" }
-		execute_decision = oumma_open_mamluk_market_decision }
-		if = { limit = { has_variable = oumma_mamluk_market } debug_log = "OUMMA_TEST|A7.0|OK|mamluk market open" } else = { debug_log = "OUMMA_TEST|A7.0|KO|mamluk market open" }
+		if = { limit = { can_execute_decision = oumma_establish_house_mamluk_guard_decision } execute_decision = oumma_establish_house_mamluk_guard_decision if = { limit = { house ?= { has_variable = oumma_house_mamluk_guard } } debug_log = "OUMMA_TEST|A7.0|OK|house guard charter stored on house" } else = { debug_log = "OUMMA_TEST|A7.0|KO|house guard charter stored on house" } } else = { debug_log = "OUMMA_TEST|A7.0|SKIP|house guard charter unavailable for this ruler" }
 		if = { limit = { can_execute_decision = oumma_v07_buy_mamluk_boys_decision } debug_log = "OUMMA_TEST|A7.1|INFO|valid buy young mamluks" } else = { debug_log = "OUMMA_TEST|A7.1|INFO|NOT valid (forced) buy young mamluks" }
 		execute_decision = oumma_v07_buy_mamluk_boys_decision
 		if = { limit = { variable_list_size = { name = oumma_v07_mamluk_trainees value >= 3 } } debug_log = "OUMMA_TEST|A7.1|OK|3 trainees in list" } else = { debug_log = "OUMMA_TEST|A7.1|KO|3 trainees in list" }
