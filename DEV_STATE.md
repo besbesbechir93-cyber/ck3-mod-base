@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Noms et terminologie historique.** Inventaire bilingue du corpus et harmonisation des libellés des projets, lois, gardes et charges récents. [Conventions de noms](docs/dev/NOMS_CK3.md).
+
 - **Missions des trois carrières califales.** Objectifs affichés, travaux propres à chaque filière et financement facultatif. Essai et installation en attente d’accord. [Contrat et scénarios](docs/dev/MISSIONS_CALIPHALES.md).
 
 - **Carrières califales.** Les missions vérifient encore le ressort du titulaire avant le travail et le bilan. Un mandat devenu caduc est clos sans blâme, y compris après le départ du Dar. Contrôle en jeu restant.
