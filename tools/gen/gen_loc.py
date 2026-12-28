@@ -235,8 +235,8 @@ D = {
                          "Escort merchants on your roads for ten years. Trade yields more in Coexistence and Caliphate.",
                          "Sécuriser les routes", "Secure the roads"),
     "request_fatwa": ("Demander une fatwa", "Request a Fatwa",
-                      "Votre grand mufti peut rendre un avis juridique qui renforcera votre guerre, votre légitimité ou l'orthodoxie.",
-                      "Your grand mufti can issue a legal opinion that strengthens your war, your legitimacy or orthodoxy.",
+                      "Votre mufti de cour peut rendre un avis juridique qui renforcera votre guerre, votre légitimité ou l'orthodoxie.",
+                      "Your mufti de cour can issue a legal opinion that strengthens your war, your legitimacy or orthodoxy.",
                       "Consulter les oulémas", "Consult the ulema"),
     # débogage
     "debug_force_phase": ("Test : forcer une phase", "Test: force a phase", "Change la phase de votre front, ou de tous les fronts.", "Changes the phase of your front, or of every front.", "Tester", "Test"),
@@ -278,8 +278,8 @@ t("oumma_dhimma_needs_minorities_tt", "Votre royaume compte des comtés non musu
 t("oumma_choose_madhhab_decision_effect_tt", "Vous choisirez l'école juridique de votre cour.", "You will choose the school of law of your court.")
 t("oumma_protect_caravans_yearly_tt", "Chaque année : de l'or selon votre rang et la phase du front, et parfois un essor du commerce en Coexistence.",
   "Every year: gold depending on your rank and the front's phase, and sometimes a trade boom in Coexistence.")
-t("oumma_fatwa_needs_mufti_tt", "Vous avez nommé un grand mufti", "You have appointed a grand mufti")
-t("oumma_request_fatwa_decision_effect_tt", "Votre grand mufti rendra une fatwa de votre choix.", "Your grand mufti will issue a fatwa of your choice.")
+t("oumma_fatwa_needs_mufti_tt", "Vous avez nommé un mufti de cour", "You have appointed a mufti de cour")
+t("oumma_request_fatwa_decision_effect_tt", "Votre mufti de cour rendra une fatwa de votre choix.", "Your mufti de cour will issue a fatwa of your choice.")
 
 # Modificateurs
 M = {
@@ -314,12 +314,12 @@ M = {
 for k, (fr, en) in M.items():
     t(f"oumma_{k}_modifier", fr, en)
 
-t("oumma_cadi_court_position", "Cadi", "Qadi")
+t("oumma_cadi_court_position", "Cadi de cour", "Court Qadi")
 t("oumma_cadi_court_position_desc", "Le cadi rend la justice selon la charia dans votre domaine. Un bon cadi apaise les vassaux et renforce chaque année votre autorité, plus ou moins selon la phase du front.",
   "The qadi dispenses justice according to sharia in your domain. A good qadi calms vassals and strengthens your authority every year, more or less depending on the front's phase.")
-t("oumma_mufti_court_position", "Grand mufti", "Grand Mufti")
-t("oumma_mufti_court_position_desc", "Le grand mufti dirige les oulémas de votre cour. Il rapporte de la piété chaque année et peut rendre des fatwas.",
-  "The grand mufti leads the ulema of your court. He brings piety every year and can issue fatwas.")
+t("oumma_mufti_court_position", "Mufti de cour", "Court Mufti")
+t("oumma_mufti_court_position_desc", "Le mufti de cour dirige les oulémas de votre cour. Il rapporte de la piété chaque année et peut rendre des fatwas.",
+  "The mufti de cour leads the ulema of your court. He brings piety every year and can issue fatwas.")
 t("oumma_mamluks", "Mamelouks", "Mamluks")
 t("oumma_mamluks_flavor", "Esclaves-soldats achetés jeunes et formés à la cavalerie lourde. Redoutables, mais leur loyauté se paie.",
   "Slave-soldiers bought young and trained as heavy cavalry. Formidable, but their loyalty has a price.")
@@ -463,7 +463,7 @@ t("oumma_sit.0110.desc", "Notre renom dépasse nos frontières. Sur quel front �
   "Our renown reaches beyond our borders. Over which front shall we extend our protection?")
 
 # Événements des mécaniques
-t("oumma_mech.0101.t", "La fatwa du grand mufti", "The Grand Mufti's Fatwa")
+t("oumma_mech.0101.t", "La fatwa du mufti de cour", "The Court Mufti's Fatwa")
 t("oumma_mech.0101.desc", "[oumma_mufti.GetFirstName] s'incline et déroule ses notes. « Sur quelle question voulez-vous l'avis de la loi ? »",
   "[oumma_mufti.GetFirstName] bows and unrolls his notes. \"On which question do you seek the opinion of the law?\"")
 t("oumma_mech.0101.a", "Déclarez que notre guerre est juste.", "Declare that our war is just.")

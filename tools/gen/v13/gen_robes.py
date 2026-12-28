@@ -135,7 +135,7 @@ modifier = {
         ("oumma_robe_choose_tt", "Choisissez une robe", "Choose a robe"),
         ("oumma_robe_recent_tt", "N'a pas reçu de robe d'honneur ces cinq dernières années", "Has not received a robe of honor in the last five years"),
         ("oumma_robe_diploma_tt", "Le diplôme du calife renforce sa légitimité", "The caliph's diploma strengthens their legitimacy"),
-        ("oumma_robe_tiraz_bonus_tt", "Votre gardien du tiraz a choisi l'étoffe : l'effet est plus fort", "Your Keeper of the Tiraz chose the cloth: the effect is stronger"),
+        ("oumma_robe_tiraz_bonus_tt", "Votre gardien du tiraz a choisi l'étoffe : l'effet est plus fort", "Your Tiraz Superintendent chose the cloth: the effect is stronger"),
     )
 
 
@@ -228,21 +228,21 @@ oumma_robe_give_effect = {
 
 
 POSTS = (
-    ("oumma_tiraz_court_position", 234, "stewardship", "holding_scales", "bedchamber", "Gardien du tiraz", "Keeper of the Tiraz",
-     "Il dirige les ateliers où l'on tisse votre nom dans la soie, et il sait qui a reçu quoi. Les robes d'honneur que vous offrez plaisent davantage.",
-     "The Keeper runs the workshops where your name is woven into silk, and knows who was given what. The robes of honor you bestow are more welcome.",
+    ("oumma_tiraz_court_position", 234, "stewardship", "holding_scales", "bedchamber", "Intendant du tiraz", "Tiraz Superintendent",
+     "L’intendant dirige les ateliers de tiraz, où l’on tisse les étoffes inscrites destinées aux robes d’honneur. Il veille aussi à leur distribution.",
+     "The superintendent oversees the tiraz workshops that weave inscribed fabrics for robes of honor and keeps track of their recipients.",
      (("just", 5), ("diligent", 15), ("greedy", -10), ("lazy", -10)),
      ("monthly_prestige = 0.05", "monthly_prestige = 0.1", "monthly_prestige = 0.2 vassal_opinion = 1", "monthly_prestige = 0.3 vassal_opinion = 2", "monthly_prestige = 0.4 vassal_opinion = 4"),
      "monthly_stewardship_lifestyle_xp_gain_mult = 0.1"),
-    ("oumma_khazin_court_position", 235, "learning", "page_flipping", "study", "Gardien des livres", "Keeper of the Books",
-     "Il range, il prête, il réclame. Sans lui, l'éclat d'une maison des livres s'éteint deux fois plus vite.",
-     "The Keeper shelves, lends, and asks for things back. Without one, the brilliance of a house of books fades twice as fast.",
+    ("oumma_khazin_court_position", 235, "learning", "page_flipping", "study", "Bibliothécaire de cour", "Court Librarian",
+     "Le khazin entretient la bibliothèque du palais et organise le prêt de ses manuscrits.",
+     "The khazin maintains the palace library and oversees the lending of its manuscripts.",
      (("patient", 10), ("diligent", 10), ("shy", 5), ("impatient", -10)),
      ("monthly_learning_lifestyle_xp_gain_mult = 0.02", "monthly_learning_lifestyle_xp_gain_mult = 0.04", "monthly_learning_lifestyle_xp_gain_mult = 0.08", "monthly_learning_lifestyle_xp_gain_mult = 0.12 learning = 1", "monthly_learning_lifestyle_xp_gain_mult = 0.15 learning = 2"),
      "monthly_learning_lifestyle_xp_gain_mult = 0.1"),
-    ("oumma_nadim_court_position", 236, "diplomacy", "drink_goblet", "fp3_courtyard_night", "Nadim", "Boon Companion",
-     "Le compagnon des soirées : il sait se taire, raconter, perdre aux échecs, et oublier au matin ce qui s'est dit la nuit.",
-     "The companion of your evenings: one who knows how to keep silent, tell a story, lose at chess, and forget by morning what was said at night.",
+    ("oumma_nadim_court_position", 236, "diplomacy", "drink_goblet", "fp3_courtyard_night", "Nadim", "Nadim",
+     "Le nadim est un familier du souverain. Il anime ses soirées de récits, de poésie et de jeux.",
+     "The nadim is a companion of the ruler, whose evenings they enliven with stories, poetry, and games.",
      (("gregarious", 15), ("eccentric", 5), ("shy", -15), ("honest", -5)),
      ("stress_gain_mult = -0.02", "stress_gain_mult = -0.04", "stress_gain_mult = -0.07", "stress_gain_mult = -0.1 diplomacy = 1", "stress_gain_mult = -0.13 diplomacy = 2"),
      "monthly_diplomacy_lifestyle_xp_gain_mult = 0.1"),

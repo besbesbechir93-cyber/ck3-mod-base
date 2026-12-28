@@ -55,3 +55,13 @@ Les noms de réaction et de rébellion ont aussi été recensés. La Garde turqu
 - [Princeton Geniza Project, titulature fatimide de l’Amir al-Juyush](https://geniza.princeton.edu/en/documents/32721/)
 - [Encyclopaedia Iranica, Diwan](https://www.iranicaonline.org/articles/divan/divan-ii-government-office/)
 - [Encyclopaedia Iranica, Barid](https://www.iranicaonline.org/articles/barid-the-official-postal-and-intelligence-service-of-the-early-islamic-caliphate-and-its-successor-states/)
+
+
+### Charges de cour et offices locaux
+
+Les cinq postes de cour du mod sont le cadi de cour, le mufti de cour, l’intendant du tiraz, le bibliothécaire de cour et le nadim. Les libellés désignent un service du palais. Les descriptions expliquent les termes historiques comme tiraz, khazin et nadim. Le cadi régional détenant une charge territoriale et le grand cadi du Conseil ont leurs intitulés propres. L’amil reste un administrateur de rang comtal et le wali gouverne une wilaya. Le caïd commande les troupes de son ressort. Ces niveaux modélisent l’organisation du Dar dans CK3.
+
+Les noms de cour sont en français et en anglais. Ils ne changent ni le rang, ni le mode de nomination, ni les effets des postes. Leur affichage dans la fenêtre des postes de cour reste à vérifier après accord.
+
+- [The Metropolitan Museum of Art, les ateliers et étoffes de tiraz](https://www.metmuseum.org/exhibitions/listings/2012/byzantium-and-islam/blog/topical-essays/posts/inscribed-garments)
+- [Anwar G. Chejne, le nadim à la cour abbasside](https://medpopculture.voices.wooster.edu/wp-content/uploads/sites/140/2018/02/chejne_boon-companion-in-early-abbasid-times.pdf)
