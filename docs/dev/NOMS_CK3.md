@@ -43,3 +43,15 @@ Le comté de Kairouan reprend le nom de sa ville dans les deux langues. En fran�
 ### Vérification en jeu après autorisation
 
 Ouvrir une carte de chaque lieu en français et en anglais, puis afficher les noms sur les portraits et les infobulles des trois récits. Faire apparaître Buluggin via son événement et vérifier son appartenance ziride, l’affichage de son héritier et la réouverture de la sauvegarde.
+
+## Titres créés par le mod
+
+La localisation sépare les institutions, les titulaires et les ressorts. Le Commandement des armées du calife est la charge centrale dont le titulaire est l’Amir al-Juyush. Le Diwan al-Jund gère les registres et les commandements territoriaux. Le grand cadi siège à la Cour du grand cadi, et les cadis régionaux ont une juridiction nommée d’après leur ressort. Les formes adjectivales des commandements et juridictions reprennent l’adjectif du titre territorial fourni par CK3.
+
+Les administrations des provinces, des travaux et des waqfs utilisent des titres français et anglais explicites pour leurs intendants. Le barid, le jund et le kharaj conservent leurs appellations historiques. Les intitulés institutionnels du mod représentent sa propre organisation, et les offices historiquement attestés n’avaient pas une hiérarchie identique dans toutes les régions.
+
+Les noms de réaction et de rébellion ont aussi été recensés. La Garde turque, les Croisés d’outre-mer et les Compagnons de l’Homme à l’âne restent des titres temporaires de récit. Leur nom ne dépend pas de la possession d’un territoire civil. Il reste à vérifier en jeu le rendu de ces titres, des formes possessives, ainsi que des adjectifs dans les vues de succession et de nomination.
+
+- [Princeton Geniza Project, titulature fatimide de l’Amir al-Juyush](https://geniza.princeton.edu/en/documents/32721/)
+- [Encyclopaedia Iranica, Diwan](https://www.iranicaonline.org/articles/divan/divan-ii-government-office/)
+- [Encyclopaedia Iranica, Barid](https://www.iranicaonline.org/articles/barid-the-official-postal-and-intelligence-service-of-the-early-islamic-caliphate-and-its-successor-states/)
