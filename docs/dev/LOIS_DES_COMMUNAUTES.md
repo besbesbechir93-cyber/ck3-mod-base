@@ -29,4 +29,4 @@ Le bonus d’acceptation culturelle invalide a été remplacé par un effet à l
 
 ## Sélecteur des lois
 
-Les deux groupes utilisent la catégorie native affichée en cartes dans l’onglet Succession. L’onglet ouvre le sélecteur natif de lois du royaume. La dhimma et les cultures gardent des groupes séparés. Les six emblèmes prennent pour référence l’échelle et les motifs des piliers culturels. Les niveaux actuels sont provisoires et les règles n’ont pas été changées par cette passe d’interface.
+Les deux groupes utilisent les cartes et le sélecteur des lois successorales. Dans CK3 1.21.2, les cartes apparaissent sous Royaume → Lois, à côté de la loi de succession. L’onglet Succession lui-même présente les héritiers et les titres transmis. La dhimma et les cultures gardent des groupes séparés. Les six emblèmes prennent pour référence l’échelle et les motifs des piliers culturels. Les niveaux actuels sont provisoires et les règles n’ont pas été changées par cette passe d’interface.
