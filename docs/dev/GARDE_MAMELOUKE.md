@@ -27,3 +27,9 @@ Le chef de maison possessionné peut fonder la garde sous la loi Garde de la mai
 Un chef de maison musulman possessionné conserve le droit de lever la garde après la perte du trône, s’il dirige encore une guerre. La levée coûte 75 pièces d’or et crée une unité de mamelouks affectée à une de ses guerres via le paramètre natif de rattachement à une guerre. La maison doit attendre trois ans entre les levées et ne peut engager sa garde qu’une fois dans la même guerre. Les régiments existants et leur propriété ne sont pas convertis.
 
 À vérifier en jeu : fondation, cession du trône à une autre maison, nouveau chef de maison possessionné, impossibilité de mobiliser pour le nouveau roi, fin de la guerre, reprise après rechargement, coexistence avec des régiments ordinaires et contrôle du délai.
+
+## Essai de perte du trône dans Florin 1.21.2
+
+Sur la copie du 1er janvier 950, le sultan tulunide a fondé sa garde, puis son titre principal est passé par transfert natif à un dirigeant d’une autre maison. Le fondateur a gardé une terre et la direction de sa maison. Quatre assertions ont réussi : conditions initiales, charte inscrite sur la maison, conservation de la charte après le transfert et mobilisation après la perte du trône. Le nouveau titulaire ne pouvait pas lever la garde de l’ancienne maison.
+
+CK3 a reconnu la levée comme une unité d’événement. Les 75 pièces d’or ont été débitées, le régiment ordinaire de mamelouks présent dans le scénario est resté dans la liste ordinaire et aucun régiment de titre de ce type n’a été créé. Le scénario vérifie la séparation au moment de la levée, sans simuler une guerre prolongée. L’unique avertissement du scénario lui-même provenait de la tentative redondante de confirmer le chef de maison, déjà en poste.
