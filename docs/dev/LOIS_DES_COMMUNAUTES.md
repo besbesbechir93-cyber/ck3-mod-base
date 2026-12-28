@@ -8,11 +8,21 @@ Lot à la suite du Marché saisonnier (`de4eca6f`). Les groupes suivent le parco
 - Le cadi du mod, ou le grand cadi de CK3 lorsqu’il est en poste, juge la plainte pour 35 pièces d’or. Le comté perd les troubles et gagne 5 points de contrôle. Le souverain peut toujours indemniser la communauté pour 50 pièces d’or lors de l’événement ou rejeter sa plainte. La décision permet de réentendre une plainte encore ouverte, parmi les comtés du domaine. Les anciens pouvoirs sur la guerre, la légitimité et l’orthodoxie ne font plus partie de cette décision.
 - Les anciennes politiques sont lues en attendant le premier bilan annuel. Celui-ci installe la loi correspondante et retire la variable et le modificateur de personnage anciens, afin d’éviter un double effet. Un changement manuel de loi efface également l’ancien état.
 
-## Scénarios en attente d’autorisation
+## Scénarios de vérification
 
 1. Ouvrir les deux groupes de lois. Mélanger charte et primauté de la cour, puis changer uniquement la loi culturelle. Comparer affichage, délais et effets. Sauvegarder, recharger, vérifier la succession et une conversion religieuse.
 2. Reprendre une sauvegarde avec chacune des anciennes politiques. Comparer effets avant et après un bilan annuel et vérifier la disparition de l’ancien modificateur.
 3. Provoquer un trouble dans un comté majoritairement non musulman et dans un comté musulman à forte minorité. Tester le mufti, le cadi, le grand cadi, l’absence de titulaire, le manque de ressources et la cession du comté avant de choisir la réponse.
 4. Observer la fréquence des plaintes et l’adoption des six lois sur une campagne. Comparer la politique du détenteur avec celle de son suzerain et les coûts des solutions.
 
-Références consultées localement : `common/laws/_laws.info`, `common/law_groups/_law_groups.info`, `common/court_positions/types/00_court_positions.txt`, les traditions culturelles vanilla et les charges de cour du mod. Les essais CK3 et l’installation restent suspendus à l’accord du joueur.
+Références consultées localement : `common/laws/_laws.info`, `common/law_groups/_law_groups.info`, `common/court_positions/types/00_court_positions.txt`, les traditions culturelles vanilla et les charges de cour du mod.
+
+## Résultats dans CK3 1.21.2
+
+La révision installée 90433100 a passé huit assertions sur une copie de la partie de 950. La charte de protection et la reconnaissance des usages locaux ont coexisté sur deux souverains. La promulgation de la loi culturelle dans le menu Royaume a débité 150 prestige.
+
+Les deux anciennes politiques ont été observées après chargement. Au bilan annuel, des détenteurs de chacune des deux anciennes politiques ont reçu la loi correspondante et perdu la variable et le modificateur hérités.
+
+La décision native a déclenché les deux audiences dans l’essai instrumenté. Le mufti a retiré 40 points de piété, dissipé les troubles et appliqué son accord. Le cadi a retiré 35 pièces d’or, dissipé les troubles et ajouté 5 points de contrôle. La pondération d’IA a été fixée par le test pour exercer chaque réponse.
+
+Le bonus d’acceptation culturelle invalide a été remplacé par un effet à la promulgation. Les icônes et l’infobulle ont été corrigées après la visite du menu et leur rendu final n’a pas été revérifié graphiquement. Le moteur signale encore l’ancienne variable comme lue sans être créée par le nouveau code. Contrôle statique : 0 erreur et 512 avertissements.

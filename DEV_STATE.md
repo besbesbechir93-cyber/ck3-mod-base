@@ -1,6 +1,6 @@
 # État de développement — Le Destin de l’Oumma
 
-- **Lois des communautés (E-147).** Deux groupes de lois natifs, migration de la politique de dhimma et audience du mufti ou du cadi. Branche `codex/oumma-community-laws` après `de4eca6f`. Essais et installation soumis à accord. [Parcours](docs/dev/LOIS_DES_COMMUNAUTES.md).
+- **Lois des communautés (E-147).** Deux groupes de lois natifs, migration de la politique de dhimma et audience du mufti ou du cadi. Branche `codex/oumma-community-laws` après `de4eca6f`. Révision 90433100 installée, huit assertions vérifiées dans CK3 1.21.2 sur la copie de 950. [Parcours](docs/dev/LOIS_DES_COMMUNAUTES.md).
 
 - **Routes caravanières, branche issue du lot mamelouk `bd9205d5`.** Projet natif, choix du marché terminal, charte sur le titre du suzerain, relais et patrouille du Conseil. Essais en jeu en attente de l’accord de Bechir. Installation actuelle relevée avant l’arrêt des tests : Grand Bimaristan `2e15805c`. Les menus du lot mamelouk et son installation restent différés. [Parcours et essais](docs/dev/ROUTES_CARAVANIERES.md).
 
