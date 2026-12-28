@@ -4,6 +4,15 @@ oumma_caliphal_has_ministries_trigger = {
 	oumma_caliphal_separation_active_trigger = yes
 }
 
+# Office title scope. The Amir's native council slot can lag behind the reform
+# or a change of caliph. Its default task is present once the engine opens the slot.
+oumma_caliphal_appointment_seat_ready_trigger = {
+	trigger_if = {
+		limit = { var:oumma_caliphal_office_career ?= flag:amir }
+		exists = title:h_dar_al_islam.holder.council_task:oumma_minister_amir
+	}
+}
+
 # Character scope. A minister gives up land and any other office, as the celestial
 # ministers do; $TITLE$ is the ministry they may already hold.
 oumma_caliphal_minister_candidate_trigger = {
@@ -81,6 +90,7 @@ oumma_caliphal_council_seat_trigger = {
 # Officer scope: neither administrative yet, nor a cleric the engine keeps in a
 # theocratic government (E-122).
 oumma_caliphal_can_leave_government_trigger = {
+	is_clergy = no
 	NOR = {
 		government_has_mechanic = administrative
 		government_has_flag = government_is_theocracy

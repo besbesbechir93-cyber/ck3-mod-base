@@ -3585,11 +3585,11 @@ oumma_test.0002 = {
 		}
 		else = { error_log = "OUMMA|v=0.10.0|rulers_with_madhhab=0" }
 		if = {
-			limit = { any_ruler = { count >= 10 has_variable = oumma_waqf_count } }
+			limit = { any_ruler = { count >= 10 oumma_active_waqfs > 0 } }
 			error_log = "OUMMA|v=0.10.0|rulers_with_waqf=10+"
 		}
 		else_if = {
-			limit = { any_ruler = { count >= 1 has_variable = oumma_waqf_count } }
+			limit = { any_ruler = { count >= 1 oumma_active_waqfs > 0 } }
 			error_log = "OUMMA|v=0.10.0|rulers_with_waqf=1+"
 		}
 		else = { error_log = "OUMMA|v=0.10.0|rulers_with_waqf=0" }

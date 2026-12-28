@@ -220,7 +220,11 @@ oumma_mech.0401 = {
 				add_county_modifier = { modifier = oumma_dhimmi_unrest_modifier years = 5 }
 			}
 			oumma_county_catalyst_effect = { COUNTY = scope:oumma_unrest_county CATALYST = oumma_catalyst_dhimmi_unrest }
-			change_global_variable = { name = oumma_dhimmi_unrests add = 1 }
+			if = {
+				limit = { exists = global_var:oumma_dhimmi_unrests }
+				change_global_variable = { name = oumma_dhimmi_unrests add = 1 }
+			}
+			else = { set_global_variable = { name = oumma_dhimmi_unrests value = 1 } }
 			trigger_event = oumma_mech.0402
 		}
 	}

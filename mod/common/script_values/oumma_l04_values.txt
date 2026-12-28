@@ -193,12 +193,7 @@ oumma_l04_c_rel_cap = {
 		add = 0.3
 	}
 	if = {
-		limit = {
-			OR = {
-				holder = { has_variable = oumma_waqf_count }
-				holder.top_liege = { has_variable = oumma_waqf_count }
-			}
-		}
+		limit = { has_county_modifier = oumma_waqf_modifier }
 		add = 0.2
 	}
 	max = 1

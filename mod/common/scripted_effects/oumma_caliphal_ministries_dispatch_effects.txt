@@ -58,7 +58,6 @@ oumma_caliphal_seat_title_holder_effect = {
 
 # Portée : le titre d'une charge, d'un ministère ou d'un ressort. Attend scope:oumma_office_grantee.
 oumma_caliphal_grant_office_title_effect = {
-	save_scope_as = oumma_granted_office
 	if = {
 		limit = { var:oumma_caliphal_office_career = flag:vizier }
 		var:oumma_caliphal_territory = {
@@ -112,9 +111,5 @@ oumma_caliphal_grant_office_title_effect = {
 		var:oumma_caliphal_territory = {
 			oumma_caliphal_grant_office_effect = { OFFICE = works NOMINEE = scope:oumma_office_grantee REASON = flag:direct_choice AUTHORITY = title:h_dar_al_islam.holder TRACE = caliphal_office_granted }
 		}
-	}
-	if = {
-		limit = { scope:oumma_granted_office.var:oumma_caliphal_territory = title:h_dar_al_islam }
-		scope:oumma_granted_office = { oumma_caliphal_seat_title_holder_effect = yes }
 	}
 }

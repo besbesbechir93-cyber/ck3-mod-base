@@ -128,10 +128,6 @@ oumma_v07_confiscate_waqf_decision = {
 		custom_tooltip = oumma_v07_confiscate_waqf_decision_effect_tt
 		hidden_effect = {
 			if = {
-				limit = { has_variable = oumma_waqf_count var:oumma_waqf_count >= 1 }
-				change_variable = { name = oumma_waqf_count add = -1 }
-			}
-			if = {
 				limit = { has_global_variable = oumma_waqfs_total }
 				change_global_variable = { name = oumma_waqfs_total add = -1 }
 			}

@@ -1,7 +1,7 @@
 ﻿# A ministry is an office title of the Dar and a council seat, like the celestial
 # ministries. Whichever changes hands first, the other follows.
 
-# Character scope: the caliph. The seats are always open. The current councillor keeps
+# Character scope: the caliph. The current councillor keeps
 # the seat if eligible. The rules pick the first minister; afterwards only an AI caliph
 # has a vacancy filled here, a player grants the title or picks a councillor.
 oumma_caliphal_fill_ministry_effect = {
@@ -31,6 +31,7 @@ oumma_caliphal_fill_ministry_effect = {
 			save_scope_as = oumma_ministry
 			if = {
 				limit = {
+					oumma_caliphal_appointment_seat_ready_trigger = yes
 					trigger_if = {
 						limit = { exists = holder }
 						holder = { has_title = title:h_dar_al_islam }
@@ -38,7 +39,10 @@ oumma_caliphal_fill_ministry_effect = {
 				}
 				oumma_caliphal_choose_minister_effect = { OFFICE = $OFFICE$ POSITION = $POSITION$ SCORE = $SCORE$ }
 			}
-			set_variable = { name = oumma_caliphal_ministry_founded value = yes }
+			if = {
+				limit = { oumma_caliphal_appointment_seat_ready_trigger = yes }
+				set_variable = { name = oumma_caliphal_ministry_founded value = yes }
+			}
 		}
 		oumma_caliphal_keep_vacant_office_effect = { OFFICE = $OFFICE$ }
 		var:oumma_caliphal_$OFFICE$_title = {
@@ -114,22 +118,33 @@ oumma_caliphal_grant_ministry_effect = {
 
 # Ministry title scope: the council seat follows the title.
 oumma_caliphal_seat_minister_effect = {
-	holder ?= { save_scope_as = oumma_seat_holder }
+	save_temporary_scope_as = oumma_seat_title
+	holder ?= { save_temporary_scope_as = oumma_seat_holder }
 	title:h_dar_al_islam.holder ?= {
 		if = {
 			limit = {
 				oumma_caliphal_has_ministries_trigger = yes
 				exists = scope:oumma_seat_holder
+				scope:oumma_seat_title = { oumma_caliphal_appointment_seat_ready_trigger = yes }
 			}
 			if = {
 				limit = { this = scope:oumma_seat_holder }
 				if = {
-					limit = { exists = cp:$POSITION$ }
+					limit = {
+						cp:$POSITION$ ?= {
+							NOT = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_seat_title } }
+						}
+					}
 					always_fire_councillor = cp:$POSITION$
 				}
 			}
 			else_if = {
-				limit = { NOT = { cp:$POSITION$ ?= scope:oumma_seat_holder } }
+				limit = {
+					NOT = { cp:$POSITION$ ?= scope:oumma_seat_holder }
+					scope:oumma_seat_holder = {
+						oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_seat_title }
+					}
+				}
 				assign_councillor_type = {
 					type = $POSITION$
 					target = scope:oumma_seat_holder
@@ -138,7 +153,20 @@ oumma_caliphal_seat_minister_effect = {
 			}
 		}
 	}
+	if = {
+		limit = {
+			oumma_caliphal_appointment_seat_ready_trigger = yes
+			holder ?= { this = scope:oumma_seat_holder }
+			title:h_dar_al_islam.holder ?= {
+				oumma_caliphal_has_ministries_trigger = yes
+				this != scope:oumma_seat_holder
+				NOT = { cp:$POSITION$ ?= scope:oumma_seat_holder }
+			}
+		}
+		oumma_caliphal_reject_office_holder_effect = { REASON = flag:council_seat_refused }
+	}
 	clear_saved_scope = oumma_seat_holder
+	clear_saved_scope = oumma_seat_title
 }
 
 # on_get_position, character scope: the title follows the council seat.

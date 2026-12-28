@@ -133,7 +133,7 @@ oumma_sufi_host_trigger = {
                      "A mill, two shops and an olive grove, given to God so that poor men may eat. The qadi will draw up the deed. He enjoys drawing up deeds."),
                     ("Attacher des revenus à la maison, sous l'œil des juges", "Give the lodge an income, under the eyes of the judges"), ("Signer l'acte", "Sign the Deed"),
                     S.owns("var:phase >= 2\nNOT = { has_variable = endowed }"),
-                    S.find() + pay("medium") + T(20) + F(5) + county("oumma_sufi_endowed_modifier", 40) + "add_piety = major_piety_gain\n" + ulema(10) + flag("endowed"),
+                    S.find() + pay("medium") + T(20) + F(5) + county("oumma_sufi_endowed_modifier", 40) + "oumma_register_waqf_effect = { COUNTY = capital_county }\n" + "add_piety = major_piety_gain\n" + ulema(10) + flag("endowed"),
                     valid=can_pay("medium"), years=0, ai=60, ai_mods=poor("medium"), picture="decision_spend_money", sort=89)
     dec += decision(S, "oumma_sufi_defend_decision", ("Défendre le cercle devant les juristes", "Defend the Circle before the Jurists"),
                     ("Ils ont préparé des citations. J'ai préparé des sièges confortables, ce qui est peut-être une erreur.", "They have prepared quotations. I have prepared comfortable seats, which may be a mistake."),

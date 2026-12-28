@@ -109,6 +109,7 @@ oumma_sufi_endow_decision = {
 			}
 		}
 		capital_county ?= { add_county_modifier = { modifier = oumma_sufi_endowed_modifier years = 40 } }
+		oumma_register_waqf_effect = { COUNTY = capital_county }
 		add_piety = major_piety_gain
 		custom_tooltip = oumma_tale_ulema_p10_tt
 		hidden_effect = { oumma_v07_change_ulema_effect = { VALUE = 10 } }

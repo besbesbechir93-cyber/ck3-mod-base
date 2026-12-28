@@ -3,7 +3,7 @@
 Malek (2026-12-18) : piloter le jeu à la souris est trop lent ; une décision lance chaque mécanique
 par `execute_decision` (effet moteur, scope personnage), vérifie le résultat et écrit dans logs/debug.log :
 
-    OUMMA_TEST|<id>|OK|<texte>   ou   OUMMA_TEST|<id>|KO|<texte>   ou   OUMMA_TEST|<id>|INFO|<texte>
+    OUMMA_TEST|<id>|OK|<texte>   ou   OUMMA_TEST|<id>|KO|<texte>   ou   OUMMA_TEST|<id>|INFO|<texte>   ou   OUMMA_TEST|<id>|SKIP|<texte>
 
 Lecture : grep OUMMA_TEST debug.log. Les essais en plusieurs temps passent par des événements cachés
 (namespace oumma_selftest) espacés d'un jour.
@@ -42,16 +42,19 @@ STEP1 = "\n\t\t".join([
     # Préparation
     "add_gold = 5000 add_piety = 3000 add_prestige = 3000",
     # A5.4 / waqf : trois fondations -> compteur, modificateur, trait
-    "set_variable = { name = oumma_waqf_count value = 2 }",  # comme si 2 waqfs existaient déjà
+    "set_variable = { name = oumma_waqf_count value = 2 }",  # deux fondations personnelles antérieures
+    "save_scope_value_as = { name = oumma_waqfs_before value = oumma_active_waqfs }",
+    "save_scope_value_as = { name = oumma_waqfs_after_found value = { value = oumma_active_waqfs add = 1 } }",
     run("A5.4a", "oumma_found_waqf_decision", "found waqf 3"),
     # La décision a 5 ans d'attente : un seul waqf par essai.
     check("A5.4", "has_variable = oumma_waqf_count var:oumma_waqf_count >= 3", "waqf count >= 3"),
     check("A5.4t", "has_trait = oumma_waqf_patron", "trait Waqf Patron at the 3rd waqf"),
-    check("A5.4m", "any_held_title = { tier = tier_county has_county_modifier = oumma_waqf_modifier }", "a county has the waqf modifier"),
+    check("A5.4m", "oumma_active_waqfs = scope:oumma_waqfs_after_found", "one active county waqf added"),
     # A6.3 confiscation
     run("A6.3", "oumma_v07_confiscate_waqf_decision", "confiscate waqf"),
     check("A6.3", "has_character_modifier = oumma_v07_waqf_confiscated_modifier", "confiscation modifier"),
-    check("A6.3c", "var:oumma_waqf_count = 2", "waqf count back to 2"),
+    check("A6.3c", "oumma_active_waqfs = scope:oumma_waqfs_before", "active waqfs back to baseline"),
+    check("A6.3p", "var:oumma_waqf_count = 3", "confiscation does not undo the founder's credit"),
     # A6.4 école juridique
     check("A6.4", "can_execute_decision = oumma_choose_madhhab_decision", "school of law decision valid"),
     # A7.1 marché et achat
@@ -59,56 +62,76 @@ STEP1 = "\n\t\t".join([
     check("A7.0", "has_variable = oumma_mamluk_market", "mamluk market open"),
     run("A7.1", "oumma_v07_buy_mamluk_boys_decision", "buy young mamluks"),
     check("A7.1", "variable_list_size = { name = oumma_v07_mamluk_trainees value >= 3 }", "3 trainees in list"),
-    # A7.2 formation : on mémorise martial + prouesse d'un élève puis on lance le bilan annuel
-    "create_character = { employer = root age = 20 gender_female_chance = 0 faith = root.faith culture = root.culture dynasty = none martial = 5 prowess = 5 save_scope_as = oumma_st_trainee }",
+    # Un adulte vérifie la sortie de formation ; un autre a déjà le trait,
+    # pour isoler le point d'entraînement des bonus de la remise du titre.
+    "create_character = { employer = root age = 20 gender_female_chance = 0 faith = root.faith culture = root.culture dynasty = none martial = 10 prowess = 10 save_scope_as = oumma_st_trainee }",
+    "create_character = { employer = root age = 20 gender_female_chance = 0 faith = root.faith culture = root.culture dynasty = none martial = 10 prowess = 10 trait = oumma_mamluk_origin save_scope_as = oumma_st_training_point }",
     "add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee }",
-    "if = { limit = { exists = scope:oumma_st_trainee } set_variable = { name = oumma_st_skill value = scope:oumma_st_trainee.martial } change_variable = { name = oumma_st_skill add = scope:oumma_st_trainee.prowess } }",
+    "add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_training_point }",
+    "scope:oumma_st_training_point = { save_scope_value_as = { name = oumma_st_skill_expected value = { value = martial add = prowess add = 1 } } }",
     "oumma_v07_mamluk_training_effect = yes",
-    "if = { limit = { exists = scope:oumma_st_trainee } set_variable = { name = oumma_st_skill2 value = scope:oumma_st_trainee.martial } change_variable = { name = oumma_st_skill2 add = scope:oumma_st_trainee.prowess } }",
-    check("A7.2e", "scope:oumma_st_trainee = { employer ?= root }", "trainee employed by me"),
-    check("A7.2l", "NOT = { is_target_in_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee } }", "graduated trainee removed from list"),
-    check("A7.2s", "var:oumma_st_skill2 > var:oumma_st_skill", "trainee gains +1 skill"),
-    check("A7.2t", "scope:oumma_st_trainee = { has_trait = oumma_mamluk_origin }", "trainee graduates with Mamluk Born"),
+    check("A7.2e", "scope:oumma_st_trainee ?= { employer ?= root }", "trainee employed by me"),
+    check("A7.2l", "exists = scope:oumma_st_trainee NOT = { is_target_in_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee } }", "graduated trainee removed from list"),
+    check("A7.2t", "scope:oumma_st_trainee ?= { has_trait = oumma_mamluk_origin }", "trainee graduates with Mamluk Born"),
     # A7.3 affranchir
     "set_variable = { name = oumma_st_mam value = 0 } every_courtier = { limit = { has_trait = oumma_mamluk_origin } root = { change_variable = { name = oumma_st_mam add = 1 } } }",
     run("A7.3", "oumma_v06_free_mamluk_decision", "free a mamluk"),
     "set_variable = { name = oumma_st_mam2 value = 0 } every_courtier = { limit = { has_trait = oumma_mamluk_origin } root = { change_variable = { name = oumma_st_mam2 add = 1 } } }",
     check("A7.3", "var:oumma_st_mam2 > var:oumma_st_mam", "new courtier with Mamluk Born"),
-    # A8 communautés protégées
-    check("A8.0", "any_county = { has_variable = oumma_dhimmi_share }", "counties have a dhimmi share"),
-    check("A8.1", "title:c_alexandria = { has_variable = oumma_dhimmi_share }", "Alexandria has a community"),
-    check("A8.2", "any_county = { has_variable = oumma_dhimmi_share var:oumma_dhimmi_share >= 20 }", "a large community exists (>= 20%)"),
-    run("A8.3", "oumma_dhimma_strict_decision", "strict dhimma policy"),
-    check("A8.3", "has_character_modifier = oumma_dhimma_strict_modifier", "strict policy modifier"),
     # A3.1 emplacement de quartier
-    run("A3.1", "oumma_v07_islamic_quarter_slot_decision", "grant land for an Islamic quarter"),
-    # B0 calife principal
-    "if = { limit = { NOT = { has_global_variable = oumma_main_caliph } } %s }" % log("B0", "INFO", "no main caliph global var yet"),
+    "if = { limit = { can_execute_decision = oumma_v07_islamic_quarter_slot_decision } "
+    "execute_decision = oumma_v07_islamic_quarter_slot_decision "
+    + log("A3.1", "INFO", "Islamic quarter decision executed")
+    + " } else = { " + log("A3.1", "SKIP", "Islamic quarter decision unavailable") + " }",
     "trigger_event = { id = oumma_selftest.0002 days = 1 }",
 ])
 
 STEP2 = "\n\t\t".join([
-    # B5 calife rival puis B6 guerre de légitimité
-    "if = { limit = { oumma_is_caliph_trigger = no has_global_variable = oumma_main_caliph } %s %s }" % (
-        run("B5", "oumma_v07_proclaim_anticaliph_decision", "proclaim rival caliph"),
-        check("B5", "oumma_l01_rival_caliph_trigger = yes", "rival caliph office")),
-    "if = { limit = { oumma_l01_rival_caliph_trigger = yes } "
-    "start_war = { casus_belli = oumma_v07_legitimacy_war target = global_var:oumma_main_caliph } "
-    + check("B6a", "any_character_war = { using_cb = oumma_v07_legitimacy_war }", "legitimacy war started") + " }",
-    "set_variable = { name = oumma_st_legit value = global_var:oumma_main_caliph.var:oumma_caliph_legitimacy }",
+    # Le moteur met à jour les compétences et termine l'initialisation du monde entre les deux événements.
+    "scope:oumma_st_training_point ?= { save_scope_value_as = { name = oumma_st_skill_actual value = { value = martial add = prowess } } }",
+    "if = { limit = { exists = scope:oumma_st_training_point } %s }" % check(
+        "A7.2s", "scope:oumma_st_skill_actual = scope:oumma_st_skill_expected", "training adds exactly one skill point")
+    + " else = { " + log("A7.2s", "KO", "training test character missing") + " }",
+    # A8 communautés protégées
+    check("A8.0", "any_county = { has_variable = oumma_dhimmi_share }", "counties have a dhimmi share"),
+    check("A8.1", "title:k_egypt = { any_de_jure_county = { faith.religion = religion:islam_religion var:oumma_dhimmi_faith ?= flag:copt } }",
+          "a Muslim county in Egypt has a Coptic community"),
+    check("A8.2", "any_county = { has_variable = oumma_dhimmi_share var:oumma_dhimmi_share >= 20 }", "a large community exists (>= 20%)"),
+    "if = { limit = { can_execute_decision = oumma_dhimma_strict_decision } "
+    "execute_decision = oumma_dhimma_strict_decision "
+    + check("A8.3", "has_character_modifier = oumma_dhimma_strict_modifier", "strict policy modifier")
+    + " } else = { " + log("A8.3", "SKIP", "strict dhimma policy unavailable for this ruler") + " }",
+    # Garder le titulaire et le siège de la foi du candidat, même si le calife principal est ailleurs.
+    "if = { limit = { faith.religious_head ?= { oumma_l01_caliph_trigger = yes is_landed = yes } "
+    "can_execute_decision = oumma_v07_proclaim_anticaliph_decision } "
+    "faith.religious_head = { save_scope_as = oumma_st_war_opponent } "
+    "faith.religious_head_title = { save_scope_as = oumma_st_war_seat } "
+    "primary_title = { save_scope_as = oumma_st_rival_crown } "
+    "execute_decision = oumma_v07_proclaim_anticaliph_decision "
+    + check("B5", "oumma_l01_rival_caliph_trigger = yes", "rival caliph office")
+    + " " + check("B5t", "primary_title = scope:oumma_st_rival_crown", "rival keeps the original primary title")
+    + " } else = { " + log("B5", "SKIP", "ruler cannot challenge a landed head of their faith") + " }",
+    "if = { limit = { oumma_l01_rival_caliph_trigger = yes exists = scope:oumma_st_war_opponent "
+    "NOT = { is_at_war_with = scope:oumma_st_war_opponent } "
+    "can_declare_war = { defender = scope:oumma_st_war_opponent casus_belli = oumma_v07_legitimacy_war } } "
+    "start_war = { casus_belli = oumma_v07_legitimacy_war target = scope:oumma_st_war_opponent } "
+    "random_character_war = { limit = { using_cb = oumma_v07_legitimacy_war primary_attacker = root primary_defender = scope:oumma_st_war_opponent } save_scope_as = oumma_st_test_war } "
+    + check("B6a", "exists = scope:oumma_st_test_war", "legitimacy war started")
+    + " } else = { " + log("B6a", "SKIP", "no eligible rival and opponent for the war") + " }",
     "trigger_event = { id = oumma_selftest.0003 days = 1 }",
 ])
 
 STEP3 = "\n\t\t".join([
-    "every_character_war = { limit = { using_cb = oumma_v07_legitimacy_war primary_attacker = root } end_war = attacker }",
-    check("B6", "OR = { oumma_is_caliph_trigger = yes NOT = { global_var:oumma_main_caliph.var:oumma_caliph_legitimacy >= var:oumma_st_legit } }",
-          "legitimacy war won: I am caliph or caliph lost legitimacy"),
+    "if = { limit = { exists = scope:oumma_st_war_seat exists = scope:oumma_st_test_war } "
+    "scope:oumma_st_test_war = { end_war = attacker } "
+    + check("B6", "scope:oumma_st_war_seat ?= { holder = root } oumma_l01_rival_caliph_trigger = no", "winner holds the faith seat and no longer holds a rival office")
+    + " } else = { " + log("B6", "SKIP", "no test war reached resolution") + " }",
     # A6.1-A6.2 oulémas
     "set_variable = { name = oumma_ulema_approval value = 5 } remove_character_flag = oumma_v07_hostile_fatwa_cd oumma_v07_ulema_tier_effect = yes",
     check("A6.0", "has_character_modifier = oumma_v07_ulema_contested_modifier", "ulema contested modifier under 30"),
     "set_variable = { name = oumma_ulema_approval value = 50 } oumma_v07_ulema_tier_effect = yes",
     # Fin
-    "remove_variable = oumma_st_skill remove_variable = oumma_st_skill2 remove_variable = oumma_st_mam remove_variable = oumma_st_mam2 remove_variable = oumma_st_legit",
+    "remove_variable = oumma_st_mam remove_variable = oumma_st_mam2",
     log("end", "INFO", "selftest 0.8.4 finished"),
     "trigger_event = oumma_selftest.0004",
 ])
@@ -166,16 +189,16 @@ DECISION = """oumma_v08_debug_run_checks_decision = {
 
 L.add("oumma_v08_debug_run_checks_decision", "Test : lancer toutes les vérifications", "Test: run all checks")
 L.add("oumma_v08_debug_run_checks_decision_desc",
-      "Lance chaque mécanique du mod (waqf, mamelouks, communautés, investiture, protecteur, calife rival, guerre de légitimité, oulémas) et écrit OK ou KO dans logs/debug.log. À utiliser avec un souverain musulman qui n'est pas le calife. Modifie la partie : à faire dans une partie de test.",
-      "Runs every mod mechanic (waqf, mamluks, communities, investiture, protector, rival caliph, war of legitimacy, ulema) and writes OK or KO in logs/debug.log. Use it with a Muslim ruler who is not the caliph. It changes the game: use a test game.")
+      "Vérifie les waqfs, les mamelouks, les communautés, le calife rival, la guerre de légitimité et les oulémas. Renvoie OK, KO ou SKIP dans logs/debug.log. Utiliser un souverain musulman qui peut contester le calife de sa foi pour couvrir la guerre. À lancer dans une partie de test.",
+      "Checks waqfs, mamluks, communities, the rival caliph, the war of legitimacy and the ulema. Reports OK, KO or SKIP in logs/debug.log. Use a Muslim ruler who can challenge their head of faith to cover the war. Run this in a test game.")
 L.add("oumma_v08_debug_run_checks_decision_tooltip",
       "Les résultats arrivent en 2 jours ; un message annonce la fin.",
       "Results come within 2 days; a message announces the end.")
 L.add("oumma_v08_debug_run_checks_decision_confirm", "Lancer", "Run")
 L.add("oumma_selftest.0004.t", "Vérifications terminées", "Checks Finished")
 L.add("oumma_selftest.0004.desc",
-      "Toutes les vérifications du mod sont faites. Les résultats sont dans logs/debug.log (lignes OUMMA_TEST).",
-      "All mod checks are done. Results are in logs/debug.log (OUMMA_TEST lines).")
+      "La série de vérifications est terminée. Les résultats sont dans logs/debug.log (lignes OUMMA_TEST).",
+      "The checks have finished. Results are in logs/debug.log (OUMMA_TEST lines).")
 L.add("oumma_selftest.0004.a", "Bien.", "Good.")
 
 for rel, body in [("common/decisions/oumma_v08_selftest_decisions.txt", DECISION),

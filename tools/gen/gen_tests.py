@@ -134,7 +134,7 @@ def main():
         ("rulers_with_mufti", "employs_court_position = oumma_mufti_court_position"),
         ("rulers_with_mamluks", "has_variable = oumma_mamluk_market"),
         ("rulers_with_madhhab", "has_variable = oumma_madhhab"),
-        ("rulers_with_waqf", "has_variable = oumma_waqf_count"),
+        ("rulers_with_waqf", "oumma_active_waqfs > 0"),
         ("guardians", "has_character_modifier = oumma_guardian_modifier"),
         ("mv_legitimists", "var:oumma_movement ?= flag:legitimists"),
         ("mv_emirs", "var:oumma_movement ?= flag:emirs"),

@@ -540,10 +540,10 @@ grant_titles_interaction = {
 							CHAR = scope:puppet_or_actor
 							STATUS = involved
 						}
-						any_character_struggle = {
+						OR = { any_character_struggle = {
 							involvement = involved
 							has_struggle_phase_parameter = struggle_grant_titles_diff_faith_culture_to_leads_to_friendship
-						}
+						} AND = { oumma_sp_char_struggle_grant_titles_diff_faith_culture_to_leads_to_friendship = yes } }
 					}
 					progress_towards_friend_effect = {
 						REASON = friend_granted_title
@@ -1369,11 +1369,11 @@ grant_titles_interaction = {
 									CHAR = scope:recipient
 									STATUS = involved
 								}
-								any_character_struggle = {
+								OR = { any_character_struggle = {
 									involvement = involved
 									has_struggle_phase_parameter = struggle_grant_titles_diff_faith_culture_gives_prestige
 
-								}
+								} AND = { oumma_sp_char_struggle_grant_titles_diff_faith_culture_gives_prestige = yes } }
 							}
 							dynasty = {
 								add_dynasty_prestige = minor_dynasty_prestige_gain
@@ -2534,10 +2534,10 @@ grant_governorship_interaction = {
 									CHAR = scope:recipient
 									STATUS = involved
 								}
-								any_character_struggle = {
+								OR = { any_character_struggle = {
 									involvement = involved
 									has_struggle_phase_parameter = struggle_grant_titles_diff_faith_culture_gives_prestige
-								}
+								} AND = { oumma_sp_char_struggle_grant_titles_diff_faith_culture_gives_prestige = yes } }
 							}
 							dynasty = { add_dynasty_prestige = minor_dynasty_prestige_gain }
 						}

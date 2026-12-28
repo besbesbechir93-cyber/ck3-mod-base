@@ -7,10 +7,16 @@ passent donc par « Accorder une charge » (oumma_caliphal_office_interactions.t
 mise à jour du jeu.
 """
 
+from collections import Counter
 import os
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "v06"))
+from gen_struggle_bridge import DAR_GRANT_INTERACTIONS, GRANT_SOURCE, strip_comments, top_objects, transform
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-PATH = "common/character_interactions/00_grant_titles_interaction.txt"
+PATH = f"common/{GRANT_SOURCE}"
 MARK = "# Le Destin de l'Oumma"
 
 
@@ -38,6 +44,19 @@ def main():
         "\t\t\t}\n",
         2,
     )
+    masked = strip_comments(t, preserve_offsets=True)
+    found = set()
+    for name, start, end in reversed(top_objects(masked)):
+        if name in DAR_GRANT_INTERACTIONS:
+            report = {"used": Counter(), "skipped": []}
+            body = transform(masked[start:end], report, f"{GRANT_SOURCE}:{name}", source=t[start:end])
+            if body is None:
+                raise SystemExit(f"Le pont des luttes n'a trouvé aucun effet dans {name}")
+            t = t[:start] + body + t[end:]
+            found.add(name)
+    if found != DAR_GRANT_INTERACTIONS:
+        raise SystemExit(f"Interactions introuvables : {DAR_GRANT_INTERACTIONS - found}")
+
     out = os.path.join(ROOT, "mod", PATH)
     with open(out, "w", encoding="utf-8-sig", newline="\n") as f:
         f.write(t)

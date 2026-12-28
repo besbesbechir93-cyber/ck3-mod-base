@@ -29,6 +29,8 @@ import os
 GAME = pathlib.Path(os.environ.get("BRIDGE_GAME", ROOT / "base" / "game"))
 MOD = ROOT / "mod"
 HEAD = "# FICHIER GÉNÉRÉ par tools/gen/v06/gen_struggle_bridge.py : ne pas modifier à la main.\n"
+GRANT_SOURCE = "character_interactions/00_grant_titles_interaction.txt"
+DAR_GRANT_INTERACTIONS = {"grant_titles_interaction", "grant_governorship_interaction"}
 
 # Phase de l'Oumma -> phase de lutte vanilla dont elle hérite les effets
 PHASE_MAP = {
@@ -52,7 +54,7 @@ LOGIC = {"OR", "AND", "trigger_if", "trigger_else_if", "trigger_else", "custom_t
 NEGATIONS = {"NOT", "NOR", "NAND"}
 
 
-def strip_comments(s):
+def strip_comments(s, preserve_offsets=False):
     out = []
     for line in s.split("\n"):
         res, q = [], False
@@ -62,7 +64,7 @@ def strip_comments(s):
             if ch == "#" and not q:
                 break
             res.append(ch)
-        out.append("".join(res))
+        out.append("".join(res).ljust(len(line)) if preserve_offsets else "".join(res))
     return "\n".join(out)
 
 
@@ -164,7 +166,7 @@ def close_of(text, brace):
         j += 1
 
 
-def transform(obj_text, report, where):
+def transform(obj_text, report, where, source=None):
     """Renvoie le texte transformé, ou None si rien à faire."""
     blocks = {}  # brace index -> (kind, set(params))
     hits = [(m.start(), m.group(1)) for m in
@@ -197,10 +199,11 @@ def transform(obj_text, report, where):
         blocks.setdefault(brace, [kind, set()])[1].add(param)
     if not blocks:
         return None
-    out = obj_text
+    out = obj_text if source is None else source
     for brace in sorted(blocks, reverse=True):
         kind, params = blocks[brace]
-        s, e = opener_start(out, brace), close_of(out, brace)
+        parsed = out if source is None else strip_comments(out, preserve_offsets=True)
+        s, e = opener_start(parsed, brace), close_of(parsed, brace)
         ours = " ".join(f"oumma_sp_{kind}_{p} = yes" for p in sorted(params))
         out = out[:s] + "OR = { " + out[s:e] + " AND = { " + ours + " } }" + out[e:]
         for p in params:
@@ -286,7 +289,7 @@ def onaction_bridge(report):
             if pieces:
                 name = f"oumma_v06_bridge_{key}"
                 hooks.append(f"{key} = {{\n\ton_actions = {{ {name} }}\n}}\n")
-                bodies.append(f"# Depuis {f.relative_to(GAME)}\n{name} = {{\n\teffect = {{\n" +
+                bodies.append(f"# Depuis {f.relative_to(GAME).as_posix()}\n{name} = {{\n\teffect = {{\n" +
                               "\n".join(pieces) + "\n\t}\n}\n")
                 report["objects"].append(f"on_action : {key} (rejoué)")
     if hooks:
@@ -426,7 +429,7 @@ def main():
             continue
         if folder not in FOLDERS:
             if "has_struggle_phase_parameter" in text:
-                report["folders_skipped"][str(rel)] += text.count("has_struggle_phase_parameter")
+                report["folders_skipped"][rel.as_posix()] += text.count("has_struggle_phase_parameter")
             continue
         defines = file_defines(text)
         for key, s, e in top_objects(text):
@@ -437,16 +440,20 @@ def main():
             # les déclencheurs nommés (mariages entre fois, conversion culturelle) sont rechargés (0.6.4).
             if folder == "scripted_triggers" and key.startswith("is_struggle_parameter_active_") and "$PARAMETER$" in body:
                 continue
-            new = transform(body, report, f"{rel}:{key}")
+            new = transform(body, report, f"{rel.as_posix()}:{key}")
             if new is None:
                 continue
+            report["objects"].append(f"{rel.parent.as_posix()} : {key} ({rel.name})")
+            # gen_grant_titles emits these definitions with the Dar office picker guard.
+            # Still collect their parameters above so the bridge emits their scripted triggers.
+            if rel.as_posix() == GRANT_SOURCE and key in DAR_GRANT_INTERACTIONS:
+                continue
             used_defs = [f"{d} = {defines[d]}" for d in defines if re.search(re.escape(d) + r"\b", new)]
-            per_folder[str(rel.parent)].append((rel, key, new, used_defs))
-            report["objects"].append(f"{rel.parent} : {key} ({rel.name})")
+            per_folder[rel.parent.as_posix()].append((rel, key, new, used_defs))
     for e in (GAME / "events").rglob("*.txt"):
         t = e.read_text(encoding="utf-8-sig", errors="ignore")
         if "has_struggle_phase_parameter" in t:
-            report["folders_skipped"][str(e.relative_to(GAME))] += t.count("has_struggle_phase_parameter")
+            report["folders_skipped"][e.relative_to(GAME).as_posix()] += t.count("has_struggle_phase_parameter")
 
     onaction_bridge(report)
     caliph_protection()
@@ -461,7 +468,7 @@ def main():
                     seen_defs.add(d)
         out.append("\n")
         for rel, key, new, defs in items:
-            out.append(f"# Depuis {rel}\n{new}\n\n")
+            out.append(f"# Depuis {rel.as_posix()}\n{new}\n\n")
         path = MOD / "common" / folder / "zz_oumma_v06_bridge.txt"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("\ufeff" + guard_ended_struggles(dar_vassalization_limit(fix_border_raid("".join(out)))), encoding="utf-8")

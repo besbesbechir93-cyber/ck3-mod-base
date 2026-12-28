@@ -272,7 +272,6 @@ def dispatch():
         "",
         "# Portée : le titre d'une charge, d'un ministère ou d'un ressort. Attend scope:oumma_office_grantee.",
         "oumma_caliphal_grant_office_title_effect = {",
-        "\tsave_scope_as = oumma_granted_office",
     ]
     for i, (office, *_) in enumerate(MINISTRIES):
         out += [
@@ -284,12 +283,6 @@ def dispatch():
             "\t\t}",
             "\t}",
         ]
-    out += [
-        "\tif = {",
-        "\t\tlimit = { scope:oumma_granted_office.var:oumma_caliphal_territory = title:h_dar_al_islam }",
-        "\t\tscope:oumma_granted_office = { oumma_caliphal_seat_title_holder_effect = yes }",
-        "\t}",
-    ]
     out.append("}")
     write("common/scripted_effects/oumma_caliphal_ministries_dispatch_effects.txt", "\n".join(out) + "\n")
 
