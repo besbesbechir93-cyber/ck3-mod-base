@@ -21,3 +21,18 @@ oumma_migrate_legacy_dhimma_effect = {
 		oumma_clear_legacy_dhimma_effect = yes
 	}
 }
+
+# At enactment, one represented culture responds to the new law.
+oumma_apply_culture_law_effect = {
+	save_temporary_scope_as = oumma_culture_law_ruler
+	random_realm_county = {
+		limit = { NOT = { culture = scope:oumma_culture_law_ruler.culture } }
+		culture = {
+			change_cultural_acceptance = {
+				target = scope:oumma_culture_law_ruler.culture
+				value = $ACCEPTANCE$
+				desc = oumma_culture_law_acceptance
+			}
+		}
+	}
+}
