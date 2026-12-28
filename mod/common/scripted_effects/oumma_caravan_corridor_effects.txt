@@ -134,3 +134,17 @@ oumma_caravan_corridor_open_relay_effect = {
 		}
 	}
 }
+
+# County scope. The host gains the market, while the charter tracks its receipts.
+oumma_seasonal_market_host_effect = {
+ scope:oumma_market_start = {
+  add_county_modifier = { modifier = oumma_seasonal_market_charter_modifier years = 3 }
+ }
+ add_county_modifier = { modifier = oumma_seasonal_market_host_modifier years = 3 }
+ holder ?= {
+  if = {
+   limit = { this != root }
+   add_opinion = { target = root modifier = grateful_opinion opinion = 20 }
+  }
+ }
+}

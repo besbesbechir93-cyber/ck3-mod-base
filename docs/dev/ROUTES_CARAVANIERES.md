@@ -26,3 +26,8 @@ La planification coûte 150 pièces et les travaux en demandent 250, prélevées
 6. Dans le même profil, vérifier à la souris la loi mamelouke dans les lois du royaume et la tâche **Former les mamelouks** dans les deux sièges. Reporter l’installation du build jusqu’à l’accord du joueur.
 
 Sources locales. Schéma des Grands Projets et parcours républicain, projets du ministère, types et modificateurs routiers Florin, application d’un modificateur de route dans `10_dlc_tgp_silk_road_scripted_effects.txt` et tâches de comté Vanilla. `set_road_tier` est présent dans l’export moteur. Son exécution, la persistance du scope route et le parcours des menus restent à vérifier en partie.
+## Marché saisonnier
+
+La décision existante ouvre un choix entre les deux villes de la route patrouillée. Le choix coûte 60 pièces et dure trois ans. Le comté hôte gagne de l’opinion populaire et son gouverneur apprécie l’attribution. La route rapporte 15 pièces supplémentaires par an sous patrouille. Si elle perd sa patrouille ou devient inopérante, ce supplément s’arrête. Le financement se fait à la confirmation de la ville. La décision conserve son délai de cinq ans.
+
+À vérifier après accord avec les deux villes, une annulation, un trajet perdu avant confirmation et une patrouille retirée après le marché. Aucun essai CK3 pour ce lot.

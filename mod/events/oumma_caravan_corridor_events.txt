@@ -51,3 +51,37 @@ oumma_caravan_corridor.0002 = {
 	right_portrait = { character = scope:oumma_caravan_open_destination.county.holder }
 	option = { name = oumma_caravan_corridor.0002.a }
 }
+
+oumma_caravan_corridor.0003 = {
+ type = character_event
+ title = oumma_caravan_corridor.0003.t
+ desc = oumma_caravan_corridor.0003.desc
+ theme = realm
+ left_portrait = { character = scope:oumma_market_start.holder }
+ right_portrait = { character = scope:oumma_market_end.holder }
+
+ option = {
+  name = oumma_caravan_corridor.0003.a
+  trigger = { gold >= 60 scope:oumma_market_start ?= { oumma_caravan_corridor_operable_trigger = { SPONSOR = root } } }
+  remove_short_term_gold = 60
+  scope:oumma_market_start = { oumma_seasonal_market_host_effect = yes }
+  ai_chance = { base = 50 }
+ }
+ option = {
+  name = oumma_caravan_corridor.0003.b
+  trigger = {
+   gold >= 60
+   scope:oumma_market_start ?= {
+    oumma_caravan_corridor_operable_trigger = { SPONSOR = root }
+    var:oumma_caravan_corridor_destination.county ?= scope:oumma_market_end
+   }
+  }
+  remove_short_term_gold = 60
+  scope:oumma_market_end = { oumma_seasonal_market_host_effect = yes }
+  ai_chance = { base = 50 }
+ }
+ option = {
+  name = oumma_caravan_corridor.0003.c
+  ai_chance = { base = 0 }
+ }
+}

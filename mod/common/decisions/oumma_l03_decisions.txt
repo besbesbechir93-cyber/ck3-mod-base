@@ -192,50 +192,40 @@ oumma_l03_union_truce_decision = {
 }
 
 oumma_l03_hold_fair_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_realm.dds" }
-	decision_group_type = oumma
-	sort_order = 89
-	ai_check_interval = 36
-	cooldown = { years = 5 }
-	is_shown = {
-		oumma_muslim_ruler_trigger = yes
-		oumma_character_front_in_phase_trigger = { PHASE = oumma_phase_coexistence }
-	}
-	is_valid = {
-		gold >= oumma_l04_fair_gold_cost # L04-2 : selon le domaine économique de la région
-		custom_tooltip = {
-			text = oumma_l03_fair_community_tt
-			capital_county ?= { has_variable = oumma_dhimmi_share }
-		}
-	}
-	is_valid_showing_failures_only = {
-		is_imprisoned = no
-		is_capable_adult = yes
-	}
-	effect = {
-		custom_tooltip = oumma_l03_hold_fair_decision_effect_tt
-		hidden_effect = {
-			remove_short_term_gold = oumma_l04_fair_gold_cost
-			capital_county = {
-				change_variable = { name = oumma_dhimmi_share add = 5 }
-				clamp_variable = { name = oumma_dhimmi_share min = 0 max = 60 }
-				oumma_v07_dhimmi_refresh_effect = yes
-				add_county_modifier = { modifier = oumma_l03_fair_modifier years = 5 }
-				save_scope_as = oumma_l03_county
-			}
-			situation:oumma_situation ?= {
-				every_situation_participant = {
-					limit = { var:oumma_movement ?= flag:protected }
-					oumma_l03_mv_service_effect = { MV = protected }
-				}
-			}
-			oumma_l03_front_catalyst_effect = { CHAR = root CATALYST = oumma_catalyst_trade_flourish }
-		}
-	}
-	ai_potential = { highest_held_title_tier >= tier_duchy }
-	ai_will_do = {
-		base = 25
-		modifier = { add = 20 stewardship >= 12 }
-		modifier = { add = 15 has_trait = generous }
-	}
+ picture = { reference = "gfx/interface/illustrations/decisions/tgp_silk_road.dds" }
+ decision_group_type = oumma
+ sort_order = 89
+ ai_check_interval = 36
+ cooldown = { years = 5 }
+
+ is_shown = { oumma_caravan_corridor_sponsor_trigger = yes }
+ is_valid = {
+  custom_tooltip = {
+   text = oumma_seasonal_market_needs_patrol
+   oumma_caravan_corridor_has_active_patrol_trigger = yes
+  }
+ }
+ is_valid_showing_failures_only = { is_available_adult = yes gold >= 60 }
+
+ effect = {
+  custom_tooltip = oumma_seasonal_market_choice_tt
+  hidden_effect = {
+   if = {
+    limit = { oumma_caravan_corridor_has_active_patrol_trigger = yes }
+    if = {
+     limit = { exists = cp:oumma_minister_amir }
+     cp:oumma_minister_amir.councillor_task_target.county = { save_scope_as = oumma_market_start }
+    }
+    else = {
+     cp:councillor_marshal.councillor_task_target.county = { save_scope_as = oumma_market_start }
+    }
+    scope:oumma_market_start.var:oumma_caravan_corridor_destination.county = { save_scope_as = oumma_market_end }
+    trigger_event = oumma_caravan_corridor.0003
+   }
+  }
+ }
+ ai_will_do = {
+  base = 12
+  modifier = { factor = 0 gold < 300 }
+ }
 }

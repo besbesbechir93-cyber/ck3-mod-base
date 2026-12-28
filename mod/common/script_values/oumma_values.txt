@@ -309,6 +309,18 @@ oumma_trade_yearly_gold = {
 	if = {
 		limit = { oumma_caravan_corridor_has_active_patrol_trigger = yes }
 		value = 40
+		if = {
+			limit = {
+				trigger_if = {
+					limit = { exists = cp:oumma_minister_amir }
+					cp:oumma_minister_amir.councillor_task_target.county ?= { has_county_modifier = oumma_seasonal_market_charter_modifier }
+				}
+				trigger_else = {
+					cp:councillor_marshal.councillor_task_target.county ?= { has_county_modifier = oumma_seasonal_market_charter_modifier }
+				}
+			}
+			add = 15
+		}
 		multiply = oumma_link_trade_income_mult
 	}
 	else_if = {
