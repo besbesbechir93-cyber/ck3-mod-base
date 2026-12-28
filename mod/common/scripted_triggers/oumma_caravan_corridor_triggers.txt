@@ -1,0 +1,97 @@
+﻿# Character scope. The suzerain is responsible for the corridor across vassal lands.
+oumma_caravan_corridor_sponsor_trigger = {
+	oumma_l05_trader_trigger = yes
+	is_landed = yes
+}
+
+# Province scope. Ports can qualify as markets, but a pilot corridor runs on land.
+oumma_caravan_corridor_market_trigger = {
+	is_county_capital = yes
+	county ?= {
+		holder.top_liege ?= $SPONSOR$
+		oumma_l05_market_county_trigger = yes
+	}
+}
+
+# Road scope. Every province needs a county in the realm, which excludes sea legs.
+oumma_caravan_corridor_is_in_realm_trigger = {
+	any_road_province = {
+		count = all
+		county.holder.top_liege ?= $SPONSOR$
+	}
+}
+
+# Province scope. The existing map spline must lead to another county capital.
+oumma_caravan_corridor_site_trigger = {
+	save_temporary_scope_as = oumma_caravan_site
+	oumma_caravan_corridor_market_trigger = { SPONSOR = $SPONSOR$ }
+	county = { NOT = { has_variable = oumma_caravan_corridor_destination } }
+	any_road_in_province = {
+		NOT = { has_road_modifier = oumma_caravan_corridor_road_modifier }
+		oumma_caravan_corridor_is_in_realm_trigger = { SPONSOR = $SPONSOR$ }
+		any_road_province = {
+			county != scope:oumma_caravan_site.county
+			oumma_caravan_corridor_market_trigger = { SPONSOR = $SPONSOR$ }
+		}
+	}
+}
+
+# Project scope. The chartered road and both markets must still belong to the sponsor.
+oumma_caravan_corridor_plan_intact_trigger = {
+	var:oumma_caravan_corridor_authority.holder ?= $SPONSOR$
+	great_project_location ?= {
+		oumma_caravan_corridor_market_trigger = { SPONSOR = $SPONSOR$ }
+		county = { NOT = { has_variable = oumma_caravan_corridor_destination } }
+	}
+	var:oumma_caravan_corridor_destination ?= {
+		oumma_caravan_corridor_market_trigger = { SPONSOR = $SPONSOR$ }
+	}
+	var:oumma_caravan_corridor_road ?= {
+		NOT = { has_road_modifier = oumma_caravan_corridor_road_modifier }
+		oumma_caravan_corridor_is_in_realm_trigger = { SPONSOR = $SPONSOR$ }
+	}
+}
+
+# County scope. The road stays in place if conquered, but its old charter cannot collect tolls.
+oumma_caravan_corridor_operable_trigger = {
+	var:oumma_caravan_corridor_authority.holder ?= $SPONSOR$
+	holder.top_liege ?= $SPONSOR$
+	oumma_l05_market_county_trigger = yes
+	var:oumma_caravan_corridor_destination ?= {
+		oumma_caravan_corridor_market_trigger = { SPONSOR = $SPONSOR$ }
+	}
+	var:oumma_caravan_corridor_road ?= {
+		has_road_modifier = oumma_caravan_corridor_road_modifier
+		oumma_caravan_corridor_is_in_realm_trigger = { SPONSOR = $SPONSOR$ }
+	}
+}
+
+# Character scope. The charter follows the sponsor's title, even if it ceases to be primary.
+oumma_caravan_corridor_exists_for_ruler_trigger = {
+	save_temporary_scope_as = oumma_caravan_check_liege
+	any_held_title = {
+		var:oumma_caravan_corridor_origin ?= {
+			oumma_caravan_corridor_operable_trigger = { SPONSOR = scope:oumma_caravan_check_liege }
+		}
+	}
+}
+
+# Character scope. Only one active councillor can collect the patrol payout.
+oumma_caravan_corridor_has_active_patrol_trigger = {
+	save_temporary_scope_as = oumma_caravan_patrol_liege
+	trigger_if = {
+		limit = { exists = cp:oumma_minister_amir }
+		cp:oumma_minister_amir = { oumma_caravan_corridor_is_patrolled_trigger = { SPONSOR = scope:oumma_caravan_patrol_liege } }
+	}
+	trigger_else = {
+		cp:councillor_marshal ?= { oumma_caravan_corridor_is_patrolled_trigger = { SPONSOR = scope:oumma_caravan_patrol_liege } }
+	}
+}
+
+# Councillor scope. Read the selected destination from the native county task.
+oumma_caravan_corridor_is_patrolled_trigger = {
+	is_performing_council_task_or_clone = oumma_patrol_caravan_corridor_task
+	councillor_task_target.county ?= {
+		oumma_caravan_corridor_operable_trigger = { SPONSOR = $SPONSOR$ }
+	}
+}

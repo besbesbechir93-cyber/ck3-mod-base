@@ -307,6 +307,11 @@ oumma_invasion_yearly_chance = {
 oumma_trade_yearly_gold = {
 	value = 0
 	if = {
+		limit = { oumma_caravan_corridor_has_active_patrol_trigger = yes }
+		value = 40
+		multiply = oumma_link_trade_income_mult
+	}
+	else_if = {
 		limit = { has_character_modifier = oumma_caravan_protection_modifier }
 		value = 20
 		if = {

@@ -374,7 +374,10 @@ oumma_protect_caravans_decision = {
 	is_shown = {
 		oumma_muslim_ruler_trigger = yes
 		highest_held_title_tier >= tier_duchy
-		NOT = { has_character_modifier = oumma_caravan_protection_modifier }
+		NOR = {
+			has_character_modifier = oumma_caravan_protection_modifier
+			oumma_caravan_corridor_exists_for_ruler_trigger = yes
+		}
 	}
 	is_valid = { gold >= 100 }
 	cost = { gold = 100 }

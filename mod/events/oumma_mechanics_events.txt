@@ -34,7 +34,18 @@ oumma_mech.0001 = {
 				random = {
 					chance = 25
 					oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_trade_flourish }
-					capital_county = {
+					capital_county ?= { save_temporary_scope_as = oumma_trade_boom_county }
+					if = {
+						limit = { oumma_caravan_corridor_has_active_patrol_trigger = yes }
+						if = {
+							limit = { exists = cp:oumma_minister_amir }
+							cp:oumma_minister_amir.councillor_task_target.county ?= { save_temporary_scope_as = oumma_trade_boom_county }
+						}
+						else = {
+							cp:councillor_marshal.councillor_task_target.county ?= { save_temporary_scope_as = oumma_trade_boom_county }
+						}
+					}
+					scope:oumma_trade_boom_county ?= {
 						if = {
 							limit = { NOT = { has_county_modifier = oumma_trade_boom_modifier } }
 							add_county_modifier = { modifier = oumma_trade_boom_modifier years = 5 }

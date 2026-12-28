@@ -1,0 +1,52 @@
+﻿oumma_patrol_caravan_corridor_task = {
+	position = councillor_marshal
+	skill = martial
+	task_type = task_type_county
+	county_target = realm
+	ai_county_target = realm
+	task_progress = task_progress_infinite
+	highlight_own_realm = yes
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_increase_control.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	is_shown = {
+		scope:councillor_liege ?= {
+			oumma_caravan_corridor_exists_for_ruler_trigger = yes
+			trigger_if = {
+				limit = { exists = cp:oumma_minister_amir }
+				cp:oumma_minister_amir = root
+			}
+		}
+	}
+
+	potential_county = {
+		scope:county ?= {
+			oumma_caravan_corridor_operable_trigger = { SPONSOR = scope:councillor_liege }
+		}
+	}
+
+	effect_desc = oumma_patrol_caravan_corridor_task_effect_desc
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				scope:councillor_liege ?= {
+					is_at_war = no
+					oumma_caravan_corridor_exists_for_ruler_trigger = yes
+				}
+			}
+			add = 15
+		}
+	}
+}
+
+oumma_patrol_caravan_corridor_amir_task = {
+	position = oumma_minister_amir
+	clone = oumma_patrol_caravan_corridor_task
+}

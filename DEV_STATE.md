@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Routes caravanières, branche issue du lot mamelouk `bd9205d5`.** Projet natif, choix du marché terminal, charte sur le titre du suzerain, relais et patrouille du Conseil. Essais en jeu en attente de l’accord de Bechir. Installation actuelle relevée avant l’arrêt des tests : Grand Bimaristan `2e15805c`. Les menus du lot mamelouk et son installation restent différés. [Parcours et essais](docs/dev/ROUTES_CARAVANIERES.md).
+
 - **Première tranche de la garde mamelouke (E-145).** Branche issue du Grand Bimaristan `2e15805c`, installé séparément sur le PC. Les lois du royaume ouvrent le recrutement et fixent la capacité. Le Maréchal ou l’Amir ajoute un point au bilan et laisse un lien personnel sur la recrue. Douze assertions passent en jeu avec Florin 1.21.2, ainsi que les assertions V08 ciblées. Rendu graphique et carrière des capitaines à vérifier. [Parcours](docs/dev/GARDE_MAMELOUKE.md).
 
 - **Grand bimaristan (E-144), branche dédiée issue de `a9d6b7f3`.** Projet natif, deux clauses de mécénat, hôpital III et litige de succession sur le comté. Florin 1.21.2, 1066 en observateur : les deux offres, l’achèvement à durée normale, le rachat et la confirmation de la salle publique ont été observés. Annulation et régression des waqfs ordinaires vérifiées. Parcours graphique et équilibre de campagne restent à vérifier. [Contrat et essais](docs/dev/BIMARISTAN.md).

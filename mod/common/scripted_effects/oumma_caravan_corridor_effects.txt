@@ -1,0 +1,136 @@
+﻿# Project scope. Keep a valid default for a single itinerary and for AI planning.
+oumma_caravan_corridor_choose_itinerary_effect = {
+	scope:province ?= {
+		save_scope_as = oumma_caravan_origin_province
+		county ?= { save_scope_as = oumma_caravan_origin_county }
+		random_road_in_province = {
+			limit = {
+				NOT = { has_road_modifier = oumma_caravan_corridor_road_modifier }
+				oumma_caravan_corridor_is_in_realm_trigger = { SPONSOR = scope:founder }
+				any_road_province = {
+					county != scope:oumma_caravan_origin_county
+					oumma_caravan_corridor_market_trigger = { SPONSOR = scope:founder }
+				}
+			}
+			save_scope_as = oumma_caravan_primary_road
+			random_road_province = {
+				limit = {
+					county != scope:oumma_caravan_origin_county
+					oumma_caravan_corridor_market_trigger = { SPONSOR = scope:founder }
+				}
+				save_scope_as = oumma_caravan_primary_destination
+			}
+		}
+		if = {
+			limit = { exists = scope:oumma_caravan_primary_destination }
+			random_road_in_province = {
+				limit = {
+					NOR = {
+						this = scope:oumma_caravan_primary_road
+						has_road_modifier = oumma_caravan_corridor_road_modifier
+					}
+					oumma_caravan_corridor_is_in_realm_trigger = { SPONSOR = scope:founder }
+					any_road_province = {
+						NOR = {
+							county = scope:oumma_caravan_origin_county
+							county = scope:oumma_caravan_primary_destination.county
+						}
+						oumma_caravan_corridor_market_trigger = { SPONSOR = scope:founder }
+					}
+				}
+				save_scope_as = oumma_caravan_alternate_road
+				random_road_province = {
+					limit = {
+						NOR = {
+							county = scope:oumma_caravan_origin_county
+							county = scope:oumma_caravan_primary_destination.county
+						}
+						oumma_caravan_corridor_market_trigger = { SPONSOR = scope:founder }
+					}
+					save_scope_as = oumma_caravan_alternate_destination
+				}
+			}
+			scope:great_project ?= {
+				set_variable = { name = oumma_caravan_corridor_authority value = scope:founder.primary_title }
+				oumma_caravan_corridor_set_itinerary_effect = {
+					ROAD = scope:oumma_caravan_primary_road
+					DESTINATION = scope:oumma_caravan_primary_destination
+				}
+			}
+			if = {
+				limit = { exists = scope:oumma_caravan_alternate_destination }
+				scope:founder ?= { trigger_event = oumma_caravan_corridor.0001 }
+			}
+		}
+	}
+}
+
+oumma_caravan_corridor_set_itinerary_effect = {
+	set_variable = { name = oumma_caravan_corridor_road value = $ROAD$ }
+	set_variable = { name = oumma_caravan_corridor_destination value = $DESTINATION$ }
+}
+
+# Finalize against the same charter and road. No permanent state is written at planning or funding.
+oumma_caravan_corridor_open_effect = {
+	scope:great_project ?= {
+		if = {
+			limit = {
+				scope:owner ?= scope:founder
+				scope:founder ?= { is_alive = yes oumma_caravan_corridor_sponsor_trigger = yes }
+				var:oumma_caravan_corridor_authority ?= { NOT = { has_variable = oumma_caravan_corridor_origin } }
+				oumma_caravan_corridor_plan_intact_trigger = { SPONSOR = scope:founder }
+			}
+			great_project_location ?= { save_scope_as = oumma_caravan_open_origin }
+			var:oumma_caravan_corridor_destination = { save_scope_as = oumma_caravan_open_destination }
+			var:oumma_caravan_corridor_authority = { save_scope_as = oumma_caravan_open_authority }
+			var:oumma_caravan_corridor_road = {
+				save_scope_as = oumma_caravan_open_road
+				if = { limit = { road_tier < 2 } set_road_tier = 2 }
+				if = {
+					limit = { road_tier >= 2 }
+					add_road_modifier = oumma_caravan_corridor_road_modifier
+				}
+			}
+			if = {
+				limit = {
+					scope:oumma_caravan_open_road ?= {
+						road_tier >= 2
+						has_road_modifier = oumma_caravan_corridor_road_modifier
+					}
+				}
+				scope:oumma_caravan_open_origin.county = {
+					set_variable = { name = oumma_caravan_corridor_road value = scope:oumma_caravan_open_road }
+					set_variable = { name = oumma_caravan_corridor_destination value = scope:oumma_caravan_open_destination }
+					set_variable = { name = oumma_caravan_corridor_authority value = scope:oumma_caravan_open_authority }
+				}
+				scope:oumma_caravan_open_authority = {
+					set_variable = { name = oumma_caravan_corridor_origin value = scope:oumma_caravan_open_origin.county }
+				}
+				scope:oumma_caravan_open_origin = { oumma_caravan_corridor_open_relay_effect = yes }
+				scope:oumma_caravan_open_destination = { oumma_caravan_corridor_open_relay_effect = yes }
+				scope:oumma_caravan_open_destination.county.holder ?= {
+					if = {
+						limit = { this != scope:founder }
+						add_opinion = { target = scope:founder modifier = grateful_opinion opinion = 15 }
+					}
+				}
+				scope:founder ?= { trigger_event = oumma_caravan_corridor.0002 }
+			}
+		}
+	}
+}
+
+# Province scope. Outlet improvements remain on the map even if the charter later stops paying.
+oumma_caravan_corridor_open_relay_effect = {
+	if = {
+		limit = { NOT = { has_province_modifier = oumma_caravan_corridor_relay_modifier } }
+		add_province_modifier = { modifier = oumma_caravan_corridor_relay_modifier }
+	}
+	if = {
+		limit = { NOT = { has_building_or_higher = oumma_caravanserai_1 } }
+		random_built_regular_district = {
+			limit = { district_type = district_type:oumma_souk_district free_building_slots >= 1 }
+			add_building = oumma_caravanserai_1
+		}
+	}
+}

@@ -1,0 +1,53 @@
+﻿namespace = oumma_caravan_corridor
+
+oumma_caravan_corridor.0001 = {
+	type = character_event
+	title = oumma_caravan_corridor.0001.t
+	desc = oumma_caravan_corridor.0001.desc
+	theme = realm
+	left_portrait = { character = scope:oumma_caravan_primary_destination.county.holder }
+	right_portrait = { character = scope:oumma_caravan_alternate_destination.county.holder }
+
+	trigger = {
+		scope:great_project ?= {
+			great_project_founder = root
+			great_project_construction_phase_is = planned
+		}
+	}
+
+	option = {
+		name = oumma_caravan_corridor.0001.a
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = oumma_caravan_corridor.0001.b
+		trigger = {
+			scope:great_project ?= { great_project_construction_phase_is = planned }
+			scope:oumma_caravan_alternate_destination ?= {
+				oumma_caravan_corridor_market_trigger = { SPONSOR = root }
+			}
+			scope:oumma_caravan_alternate_road ?= {
+				NOT = { has_road_modifier = oumma_caravan_corridor_road_modifier }
+				oumma_caravan_corridor_is_in_realm_trigger = { SPONSOR = root }
+			}
+		}
+		scope:great_project = {
+			oumma_caravan_corridor_set_itinerary_effect = {
+				ROAD = scope:oumma_caravan_alternate_road
+				DESTINATION = scope:oumma_caravan_alternate_destination
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+oumma_caravan_corridor.0002 = {
+	type = character_event
+	title = oumma_caravan_corridor.0002.t
+	desc = oumma_caravan_corridor.0002.desc
+	theme = realm
+	left_portrait = { character = root }
+	right_portrait = { character = scope:oumma_caravan_open_destination.county.holder }
+	option = { name = oumma_caravan_corridor.0002.a }
+}

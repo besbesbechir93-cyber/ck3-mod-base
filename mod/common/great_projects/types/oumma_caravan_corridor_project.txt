@@ -1,0 +1,85 @@
+﻿oumma_caravan_corridor = {
+	icon = { reference = "gfx/interface/icons/great_projects/_default.dds" }
+	illustration = { reference = "gfx/interface/illustrations/decisions/tgp_silk_road.dds" }
+	name = { desc = great_project_type_oumma_caravan_corridor }
+
+	is_shown = { oumma_caravan_corridor_sponsor_trigger = yes }
+	province_filter = top_realm
+	owner = province_owner_top_liege
+	target_title_tier = county
+	can_cancel = { always = yes }
+
+	can_start_planning = {
+		is_available_adult = yes
+		NOT = { is_planning_great_project = oumma_caravan_corridor }
+		primary_title ?= { NOT = { has_variable = oumma_caravan_corridor_origin } }
+	}
+	is_location_valid = {
+		scope:province ?= {
+			custom_tooltip = {
+				text = oumma_caravan_corridor_site_tt
+				exists = county
+				oumma_caravan_corridor_site_trigger = { SPONSOR = root }
+			}
+			NOT = { any_great_project_in_province = { great_project_type = oumma_caravan_corridor } }
+		}
+	}
+	is_valid = {
+		scope:founder ?= { is_alive = yes oumma_caravan_corridor_sponsor_trigger = yes }
+		scope:owner ?= scope:founder
+		trigger_if = {
+			limit = { has_variable = oumma_caravan_corridor_destination }
+			var:oumma_caravan_corridor_authority ?= { NOT = { has_variable = oumma_caravan_corridor_origin } }
+			oumma_caravan_corridor_plan_intact_trigger = { SPONSOR = scope:founder }
+		}
+	}
+
+	cost = { treasury_or_gold = 150 }
+	construction_time = {
+		value = 720
+		if = {
+			limit = {
+				scope:founder ?= {
+					trigger_if = {
+						limit = { exists = cp:oumma_minister_works }
+						cp:oumma_minister_works = { stewardship >= 12 }
+					}
+					trigger_else = { cp:councillor_steward ?= { stewardship >= 12 } }
+				}
+			}
+			multiply = 0.85
+		}
+	}
+	contributor_cooldown = 0
+	allowed_contributor_filter = { owner = yes vassals = yes }
+
+	on_plan_build = { oumma_caravan_corridor_choose_itinerary_effect = yes }
+	on_complete = {
+		custom_tooltip = oumma_caravan_corridor_complete_tt
+		hidden_effect = { oumma_caravan_corridor_open_effect = yes }
+	}
+
+	project_contributions = {
+		roadworks = {
+			cost = { treasury_or_gold = 250 }
+			contributor_is_valid = {
+				exists = scope:great_project.var:oumma_caravan_corridor_destination
+				OR = {
+					this = scope:owner
+					scope:province.county.holder ?= this
+					scope:great_project.var:oumma_caravan_corridor_destination.county.holder ?= this
+				}
+			}
+			ai_check_interval = 1
+			ai_will_do = { value = 5 }
+		}
+	}
+
+	ai_province_filter = domain
+	ai_target_quick_trigger = { adult = yes rank = duchy }
+	ai_check_interval = 6
+	ai_will_do = {
+		value = 0
+		if = { limit = { gold >= 650 is_at_war = no } add = 12 }
+	}
+}
