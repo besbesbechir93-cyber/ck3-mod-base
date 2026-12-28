@@ -83,7 +83,7 @@ oumma_v07_ulema_target = {
 	if = { limit = { has_variable = oumma_madhhab } add = 5 }
 	if = { limit = { %s } add = 5 }
 	if = { limit = { has_trait = hajjaj } add = 10 }
-	if = { limit = { var:oumma_dhimma_policy ?= flag:strict } add = 10 }
+	if = { limit = { oumma_dhimma_policy_trigger = { POLICY = strict } } add = 10 }
 	add = { value = piety_level multiply = 3 }
 	if = { limit = { oumma_v07_muslim_war_trigger = yes } add = -15 }
 	if = { limit = { has_character_modifier = oumma_v07_waqf_confiscated_modifier } add = -25 }
@@ -1564,10 +1564,8 @@ oumma_v07_dhimmi_date_factor = {
 
 oumma_v07_dhimmi_decay = {
 	value = -1
-	if = { limit = { holder ?= { var:oumma_dhimma_policy ?= flag:charter } } value = -0.5 }
-	else_if = { limit = { holder ?= { var:oumma_dhimma_policy ?= flag:strict } } value = -3 }
-	else_if = { limit = { holder.top_liege ?= { var:oumma_dhimma_policy ?= flag:charter } } value = -0.5 }
-	else_if = { limit = { holder.top_liege ?= { var:oumma_dhimma_policy ?= flag:strict } } value = -3 }
+	if = { limit = { oumma_county_dhimma_policy_trigger = { POLICY = charter } } value = -0.5 }
+	else_if = { limit = { oumma_county_dhimma_policy_trigger = { POLICY = strict } } value = -3 }
 }
 """)
     removes = "".join("\tremove_county_modifier = oumma_v07_dhimmi_%s_%s_modifier\n" % (t[0], c[0]) for c in COMMUNITIES for t in TIERS)
@@ -1609,7 +1607,7 @@ oumma_v07_dhimmi_refresh_effect = {
 %s	if = {
 		limit = {
 			var:oumma_dhimmi_share >= 40
-			holder ?= { var:oumma_dhimma_policy ?= flag:strict }
+			oumma_county_dhimma_policy_trigger = { POLICY = strict }
 		}
 		add_county_modifier = { modifier = oumma_v07_dhimmi_strict_modifier }
 	}

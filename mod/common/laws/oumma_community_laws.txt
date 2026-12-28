@@ -1,0 +1,107 @@
+﻿oumma_dhimma_local_custom = {
+	law_group_type = oumma_dhimma_laws
+	index = 0
+	can_realm_have = { oumma_community_laws_ruler_trigger = yes }
+	can_keep = { oumma_community_laws_ruler_trigger = yes }
+	should_start_with = { always = yes }
+	can_pass = { oumma_community_laws_can_change_trigger = { GROUP = dhimma } }
+	pass_cost = { prestige = 100 }
+	on_pass = {
+		add_character_flag = { flag = oumma_dhimma_law_changed years = 5 }
+		oumma_clear_legacy_dhimma_effect = yes
+	}
+	ai_will_do = {
+		value = 0
+	}
+}
+
+oumma_dhimma_charter = {
+	law_group_type = oumma_dhimma_laws
+	index = 1
+	can_realm_have = { oumma_community_laws_ruler_trigger = yes }
+	can_keep = { oumma_community_laws_ruler_trigger = yes }
+	should_start_with = { always = no }
+	can_pass = { oumma_community_laws_can_change_trigger = { GROUP = dhimma } any_realm_county = { oumma_county_has_protected_community_trigger = yes } }
+	pass_cost = { prestige = 150 }
+	on_pass = {
+		add_character_flag = { flag = oumma_dhimma_law_changed years = 5 }
+		oumma_clear_legacy_dhimma_effect = yes
+		oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_dhimmi_charter }
+	}
+	modifier = { different_faith_opinion = 10 domain_tax_different_faith_mult = 0.1 }
+	ai_will_do = {
+		value = 0
+		if = { limit = { has_realm_law = oumma_dhimma_local_custom ai_compassion >= 25 } add = 20 }
+	}
+}
+
+oumma_dhimma_strict = {
+	law_group_type = oumma_dhimma_laws
+	index = 2
+	can_realm_have = { oumma_community_laws_ruler_trigger = yes }
+	can_keep = { oumma_community_laws_ruler_trigger = yes }
+	should_start_with = { always = no }
+	can_pass = { oumma_community_laws_can_change_trigger = { GROUP = dhimma } any_realm_county = { oumma_county_has_protected_community_trigger = yes } }
+	pass_cost = { piety = 150 }
+	on_pass = {
+		add_character_flag = { flag = oumma_dhimma_law_changed years = 5 }
+		oumma_clear_legacy_dhimma_effect = yes
+	}
+	modifier = { faith_conversion_piety_cost_mult = -0.2 different_faith_opinion = -15 }
+	ai_will_do = {
+		value = 0
+		if = { limit = { has_realm_law = oumma_dhimma_local_custom ai_zeal >= 50 } add = 20 }
+	}
+}
+
+oumma_realm_cultures_local_custom = {
+	law_group_type = oumma_realm_cultures_laws
+	index = 0
+	can_realm_have = { oumma_community_laws_ruler_trigger = yes }
+	can_keep = { oumma_community_laws_ruler_trigger = yes }
+	should_start_with = { always = yes }
+	can_pass = { oumma_community_laws_can_change_trigger = { GROUP = realm_cultures } }
+	pass_cost = { prestige = 100 }
+	on_pass = {
+		add_character_flag = { flag = oumma_realm_cultures_law_changed years = 5 }
+	}
+	ai_will_do = {
+		value = 0
+	}
+}
+
+oumma_realm_cultures_accommodation = {
+	law_group_type = oumma_realm_cultures_laws
+	index = 1
+	can_realm_have = { oumma_community_laws_ruler_trigger = yes }
+	can_keep = { oumma_community_laws_ruler_trigger = yes }
+	should_start_with = { always = no }
+	can_pass = { oumma_community_laws_can_change_trigger = { GROUP = realm_cultures } any_realm_county = { NOT = { culture = root.culture } } }
+	pass_cost = { prestige = 150 }
+	on_pass = {
+		add_character_flag = { flag = oumma_realm_cultures_law_changed years = 5 }
+	}
+	modifier = { different_culture_opinion = 10 cultural_acceptance_gain_mult = 0.2 }
+	ai_will_do = {
+		value = 0
+		if = { limit = { has_realm_law = oumma_realm_cultures_local_custom ai_compassion >= 25 } add = 20 }
+	}
+}
+
+oumma_realm_cultures_court_custom = {
+	law_group_type = oumma_realm_cultures_laws
+	index = 2
+	can_realm_have = { oumma_community_laws_ruler_trigger = yes }
+	can_keep = { oumma_community_laws_ruler_trigger = yes }
+	should_start_with = { always = no }
+	can_pass = { oumma_community_laws_can_change_trigger = { GROUP = realm_cultures } any_realm_county = { NOT = { culture = root.culture } } }
+	pass_cost = { prestige = 150 }
+	on_pass = {
+		add_character_flag = { flag = oumma_realm_cultures_law_changed years = 5 }
+	}
+	modifier = { same_culture_opinion = 10 different_culture_opinion = -10 cultural_acceptance_gain_mult = -0.2 }
+	ai_will_do = {
+		value = 0
+		if = { limit = { has_realm_law = oumma_realm_cultures_local_custom ai_boldness >= 25 } add = 20 }
+	}
+}

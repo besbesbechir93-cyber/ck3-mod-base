@@ -58,48 +58,6 @@ oumma_mech.0001 = {
 }
 
 #################################################
-# Fatwa (ULE-01)
-#################################################
-oumma_mech.0101 = {
-	type = character_event
-	title = oumma_mech.0101.t
-	desc = oumma_mech.0101.desc
-	theme = faith
-	left_portrait = { character = root animation = personality_zealous }
-	right_portrait = {
-		character = scope:oumma_mufti
-		animation = prayer
-	}
-	immediate = {
-		random_court_position_holder = {
-			type = oumma_mufti_court_position
-			save_scope_as = oumma_mufti
-		}
-	}
-	option = {
-		name = oumma_mech.0101.a
-		add_character_modifier = { modifier = oumma_fatwa_jihad_modifier years = 5 }
-		ai_chance = {
-			base = 10
-			modifier = { add = 40 is_at_war = yes }
-		}
-	}
-	option = {
-		name = oumma_mech.0101.b
-		add_character_modifier = { modifier = oumma_fatwa_legitimacy_modifier years = 5 }
-		ai_chance = { base = 20 }
-	}
-	option = {
-		name = oumma_mech.0101.c
-		add_character_modifier = { modifier = oumma_fatwa_orthodoxy_modifier years = 5 }
-		ai_chance = {
-			base = 10
-			modifier = { add = 20 ai_zeal >= 25 }
-		}
-	}
-}
-
-#################################################
 # Mamelouks : loyauté (MAM-01)
 #################################################
 oumma_mech.0201 = {
@@ -212,21 +170,27 @@ oumma_mech.0401 = {
 	trigger = {
 		any_held_title = {
 			tier = tier_county
-			NOT = { faith.religion = religion:islam_religion }
-			NOT = { has_county_modifier = oumma_dhimmi_unrest_modifier }
+			oumma_county_has_protected_community_trigger = yes
+			NOR = {
+				has_county_modifier = oumma_dhimmi_unrest_modifier
+				has_county_modifier = oumma_mufti_local_settlement_modifier
+			}
 		}
 	}
 	immediate = {
+		random_held_title = {
+			limit = {
+				tier = tier_county
+				oumma_county_has_protected_community_trigger = yes
+				NOR = {
+					has_county_modifier = oumma_dhimmi_unrest_modifier
+					has_county_modifier = oumma_mufti_local_settlement_modifier
+				}
+			}
+			save_scope_as = oumma_unrest_county
+		}
 		random = {
 			chance = oumma_dhimmi_tension_chance
-			random_held_title = {
-				limit = {
-					tier = tier_county
-					NOT = { faith.religion = religion:islam_religion }
-					NOT = { has_county_modifier = oumma_dhimmi_unrest_modifier }
-				}
-				save_scope_as = oumma_unrest_county
-			}
 			scope:oumma_unrest_county = {
 				add_county_modifier = { modifier = oumma_dhimmi_unrest_modifier years = 5 }
 			}
@@ -243,24 +207,99 @@ oumma_mech.0401 = {
 
 oumma_mech.0402 = {
 	type = character_event
+	trigger = { scope:oumma_unrest_county ?= { oumma_community_petition_county_trigger = yes } }
+	immediate = {
+		if = {
+			limit = { employs_court_position = oumma_mufti_court_position }
+			random_court_position_holder = {
+				type = oumma_mufti_court_position
+				save_scope_as = oumma_petition_mufti
+			}
+		}
+		if = {
+			limit = { employs_court_position = chief_qadi_court_position }
+			random_court_position_holder = {
+				type = chief_qadi_court_position
+				save_scope_as = oumma_petition_cadi
+			}
+		}
+		else_if = {
+			limit = { employs_court_position = oumma_cadi_court_position }
+			random_court_position_holder = {
+				type = oumma_cadi_court_position
+				save_scope_as = oumma_petition_cadi
+			}
+		}
+	}
 	title = oumma_mech.0402.t
 	desc = oumma_mech.0402.desc
 	theme = faith
 	left_portrait = { character = root animation = thinking }
+	right_portrait = {
+		character = scope:oumma_petition_mufti
+		trigger = { exists = scope:oumma_petition_mufti }
+		animation = thinking
+	}
+	lower_right_portrait = {
+		character = scope:oumma_petition_cadi
+		trigger = { exists = scope:oumma_petition_cadi }
+		animation = thinking
+	}
+	option = {
+		name = oumma_community_petition_mufti
+		trigger = {
+			exists = scope:oumma_petition_mufti
+			employs_court_position = oumma_mufti_court_position
+			piety >= 40
+			scope:oumma_unrest_county = {
+				NOT = { oumma_county_dhimma_policy_trigger = { POLICY = strict } }
+			}
+		}
+		if = {
+			limit = { scope:oumma_unrest_county ?= { holder = root oumma_community_petition_county_trigger = yes } }
+			add_piety = -40
+			scope:oumma_unrest_county = {
+				remove_county_modifier = oumma_dhimmi_unrest_modifier
+				add_county_modifier = { modifier = oumma_mufti_local_settlement_modifier years = 3 }
+			}
+		}
+		ai_chance = { base = 45 modifier = { add = 30 ai_compassion >= 25 } }
+	}
+	option = {
+		name = oumma_community_petition_cadi
+		trigger = {
+			exists = scope:oumma_petition_cadi
+			OR = {
+				employs_court_position = chief_qadi_court_position
+				employs_court_position = oumma_cadi_court_position
+			}
+			gold >= 35
+		}
+		if = {
+			limit = { scope:oumma_unrest_county ?= { holder = root oumma_community_petition_county_trigger = yes } }
+			remove_short_term_gold = 35
+			scope:oumma_unrest_county = {
+				remove_county_modifier = oumma_dhimmi_unrest_modifier
+				change_county_control = 5
+			}
+		}
+		ai_chance = { base = 45 modifier = { add = 20 ai_rationality >= 25 } }
+	}
 	option = {
 		name = oumma_mech.0402.a
 		trigger = { gold >= 50 }
-		remove_short_term_gold = 50
-		scope:oumma_unrest_county = { remove_county_modifier = oumma_dhimmi_unrest_modifier }
+		if = {
+			limit = { scope:oumma_unrest_county ?= { holder = root oumma_community_petition_county_trigger = yes } }
+			remove_short_term_gold = 50
+			scope:oumma_unrest_county = { remove_county_modifier = oumma_dhimmi_unrest_modifier }
+		}
 		ai_chance = {
 			base = 50
 			modifier = { add = 30 ai_compassion >= 25 }
 		}
 	}
 	option = {
-		name = oumma_mech.0402.b
-		add_dread = 5
-		add_piety = 20
+		name = oumma_community_petition_dismiss
 		ai_chance = {
 			base = 30
 			modifier = { add = 30 ai_zeal >= 25 }

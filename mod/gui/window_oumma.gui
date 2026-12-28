@@ -480,23 +480,12 @@ window = {
 											text_multi = { parentanchor = top|left position = { 12 26 } size = { 370 34 } max_width = 370 text = "OUMMA_C_CLOSED_oumma_l03_hold_fair_decision" using = Font_Size_Small align = left|nobaseline }
 										}
 									}
-									vbox = {
+									widget = {
 										layoutpolicy_horizontal = expanding
-										ignoreinvisible = yes
-										datacontext = "[GetDecisionWithKey( 'oumma_dhimma_charter_decision' )]"
-										button_decision_entry = {
-											visible = "[Decision.IsShownForPlayer]"
-											layoutpolicy_horizontal = expanding
-											onclick = "[OpenGameViewData( 'decision_detail', Decision.Self )]"
-										}
-										widget = {
-											visible = "[Not( Decision.IsShownForPlayer )]"
-											layoutpolicy_horizontal = expanding
-											size = { 0 62 }
-											background = { using = Background_Area }
-											text_single = { parentanchor = top|left position = { 12 6 } max_width = 360 text = "oumma_dhimma_charter_decision" default_format = "#high" align = left|nobaseline }
-											text_multi = { parentanchor = top|left position = { 12 26 } size = { 370 34 } max_width = 370 text = "OUMMA_C_CLOSED_oumma_dhimma_charter_decision" using = Font_Size_Small align = left|nobaseline }
-										}
+										size = { 0 62 }
+										background = { using = Background_Area }
+										text_single = { parentanchor = top|left position = { 12 6 } max_width = 360 text = "OUMMA_C_ACT_community_laws" default_format = "#high" align = left|nobaseline }
+										text_multi = { parentanchor = top|left position = { 12 26 } size = { 370 34 } max_width = 370 text = "OUMMA_C_ACT_community_laws_desc" using = Font_Size_Small align = left|nobaseline }
 									}
 									vbox = {
 										layoutpolicy_horizontal = expanding

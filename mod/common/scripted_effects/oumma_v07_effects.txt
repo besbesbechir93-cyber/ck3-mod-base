@@ -541,7 +541,7 @@ oumma_v07_dhimmi_refresh_effect = {
 	if = {
 		limit = {
 			var:oumma_dhimmi_share >= 40
-			holder ?= { var:oumma_dhimma_policy ?= flag:strict }
+			oumma_county_dhimma_policy_trigger = { POLICY = strict }
 		}
 		add_county_modifier = { modifier = oumma_v07_dhimmi_strict_modifier }
 	}

@@ -337,11 +337,11 @@ oumma_trade_yearly_gold = {
 oumma_dhimmi_tension_chance = {
 	value = 5
 	if = {
-		limit = { var:oumma_dhimma_policy ?= flag:strict }
+		limit = { scope:oumma_unrest_county ?= { oumma_county_dhimma_policy_trigger = { POLICY = strict } } }
 		value = 10
 	}
 	else_if = {
-		limit = { var:oumma_dhimma_policy ?= flag:charter }
+		limit = { scope:oumma_unrest_county ?= { oumma_county_dhimma_policy_trigger = { POLICY = charter } } }
 		value = 2
 	}
 	multiply = oumma_link_dhimmi_tension_mult

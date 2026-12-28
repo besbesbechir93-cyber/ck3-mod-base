@@ -275,68 +275,6 @@ oumma_invite_scholar_decision = {
 # Dhimmis (DHI-01)
 #################################################
 
-oumma_dhimma_charter_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_culture.dds" }
-	decision_group_type = oumma
-	sort_order = 40
-	ai_check_interval = 120
-	cooldown = { years = 10 }
-
-	is_shown = {
-		oumma_muslim_ruler_trigger = yes
-		NOT = { var:oumma_dhimma_policy ?= flag:charter }
-	}
-	is_valid = {
-		custom_tooltip = {
-			text = oumma_dhimma_needs_minorities_tt
-			any_realm_county = { NOT = { faith.religion = religion:islam_religion } }
-		}
-	}
-	cost = { prestige = 100 }
-	effect = {
-		set_variable = { name = oumma_dhimma_policy value = flag:charter }
-		remove_character_modifier = oumma_dhimma_strict_modifier
-		add_character_modifier = { modifier = oumma_dhimma_charter_modifier }
-		hidden_effect = { oumma_character_catalyst_effect = { CATALYST = oumma_catalyst_dhimmi_charter } }
-	}
-	ai_potential = { always = yes }
-	ai_will_do = {
-		base = 10
-		modifier = { add = 30 ai_compassion >= 25 }
-		modifier = { factor = 0 ai_zeal >= 50 }
-	}
-}
-
-oumma_dhimma_strict_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds" }
-	decision_group_type = oumma
-	sort_order = 39
-	ai_check_interval = 120
-	cooldown = { years = 10 }
-
-	is_shown = {
-		oumma_muslim_ruler_trigger = yes
-		NOT = { var:oumma_dhimma_policy ?= flag:strict }
-	}
-	is_valid = {
-		custom_tooltip = {
-			text = oumma_dhimma_needs_minorities_tt
-			any_realm_county = { NOT = { faith.religion = religion:islam_religion } }
-		}
-	}
-	cost = { piety = 100 }
-	effect = {
-		set_variable = { name = oumma_dhimma_policy value = flag:strict }
-		remove_character_modifier = oumma_dhimma_charter_modifier
-		add_character_modifier = { modifier = oumma_dhimma_strict_modifier }
-	}
-	ai_potential = { always = yes }
-	ai_will_do = {
-		base = 5
-		modifier = { add = 30 ai_zeal >= 50 }
-	}
-}
-
 #################################################
 # Écoles juridiques (ECO-01)
 #################################################
@@ -393,37 +331,30 @@ oumma_protect_caravans_decision = {
 	}
 }
 
-#################################################
-# Fatwa des oulémas (ULE-01)
-#################################################
-
-oumma_request_fatwa_decision = {
-	picture = { reference = "gfx/interface/illustrations/decisions/decision_personal_religious.dds" }
+oumma_hear_community_petition_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_erudition.dds" }
 	decision_group_type = oumma
 	sort_order = 10
 	ai_check_interval = 60
-	cooldown = { years = 5 }
+	cooldown = { years = 2 }
 
 	is_shown = { oumma_muslim_ruler_trigger = yes }
 	is_valid = {
-		piety >= oumma_fatwa_piety_cost
-		custom_tooltip = {
-			text = oumma_fatwa_needs_mufti_tt
-			employs_court_position = oumma_mufti_court_position
-		}
-		custom_tooltip = {
-			text = oumma_v07_fatwa_needs_ulema_tt
-			oumma_v07_ulema_approval >= 40
-		}
+		oumma_can_hear_community_petition_trigger = yes
+		any_held_title = { oumma_community_petition_county_trigger = yes }
 	}
-	cost = { piety = oumma_fatwa_piety_cost }
 	effect = {
-		custom_tooltip = oumma_request_fatwa_decision_effect_tt
-		oumma_v07_change_ulema_effect = { VALUE = -10 } # 0.7.0
-		trigger_event = oumma_mech.0101
+		custom_tooltip = oumma_community_petition_effect_tt
+		hidden_effect = {
+			random_held_title = {
+				limit = { oumma_community_petition_county_trigger = yes }
+				save_scope_as = oumma_unrest_county
+			}
+			trigger_event = oumma_mech.0402
+		}
 	}
 	ai_will_do = {
 		base = 10
-		modifier = { add = 20 is_at_war = yes }
+		modifier = { factor = 0 gold < 35 piety < 40 }
 	}
 }

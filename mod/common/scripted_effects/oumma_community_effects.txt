@@ -1,0 +1,23 @@
+﻿oumma_clear_legacy_dhimma_effect = {
+	remove_variable = oumma_dhimma_policy
+	remove_character_modifier = oumma_dhimma_charter_modifier
+	remove_character_modifier = oumma_dhimma_strict_modifier
+}
+
+oumma_migrate_legacy_dhimma_effect = {
+	if = {
+		limit = {
+			oumma_community_laws_ruler_trigger = yes
+			has_variable = oumma_dhimma_policy
+		}
+		if = {
+			limit = { var:oumma_dhimma_policy ?= flag:charter }
+			add_realm_law_skip_effects = oumma_dhimma_charter
+		}
+		else_if = {
+			limit = { var:oumma_dhimma_policy ?= flag:strict }
+			add_realm_law_skip_effects = oumma_dhimma_strict
+		}
+		oumma_clear_legacy_dhimma_effect = yes
+	}
+}

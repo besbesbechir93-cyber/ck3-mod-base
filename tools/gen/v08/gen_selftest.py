@@ -98,9 +98,9 @@ STEP2 = "\n\t\t".join([
     check("A8.1", "title:k_egypt = { any_de_jure_county = { faith.religion = religion:islam_religion var:oumma_dhimmi_faith ?= flag:copt } }",
           "a Muslim county in Egypt has a Coptic community"),
     check("A8.2", "any_county = { has_variable = oumma_dhimmi_share var:oumma_dhimmi_share >= 20 }", "a large community exists (>= 20%)"),
-    "if = { limit = { can_execute_decision = oumma_dhimma_strict_decision } "
-    "execute_decision = oumma_dhimma_strict_decision "
-    + check("A8.3", "has_character_modifier = oumma_dhimma_strict_modifier", "strict policy modifier")
+    "if = { limit = { oumma_community_laws_ruler_trigger = yes } "
+    "add_realm_law_skip_effects = oumma_dhimma_strict "
+    + check("A8.3", "has_realm_law = oumma_dhimma_strict", "strict dhimma realm law")
     + " } else = { " + log("A8.3", "SKIP", "strict dhimma policy unavailable for this ruler") + " }",
     # Garder le titulaire et le siège de la foi du candidat, même si le calife principal est ailleurs.
     "if = { limit = { faith.religious_head ?= { oumma_l01_caliph_trigger = yes is_landed = yes } "

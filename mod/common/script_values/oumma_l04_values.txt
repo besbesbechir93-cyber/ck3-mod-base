@@ -229,19 +229,13 @@ oumma_l04_c_soc_cap = {
 	# Protection effective des communautés (politique de dhimma du détenteur ou du suzerain suprême).
 	if = {
 		limit = {
-			OR = {
-				holder = { var:oumma_dhimma_policy ?= flag:charter }
-				holder.top_liege = { var:oumma_dhimma_policy ?= flag:charter }
-			}
+			oumma_county_dhimma_policy_trigger = { POLICY = charter }
 		}
 		add = oumma_l04_c_diversity
 	}
 	else_if = {
 		limit = {
-			OR = {
-				holder = { var:oumma_dhimma_policy ?= flag:strict }
-				holder.top_liege = { var:oumma_dhimma_policy ?= flag:strict }
-			}
+			oumma_county_dhimma_policy_trigger = { POLICY = strict }
 		}
 		add = { value = oumma_l04_c_diversity multiply = 0.3 }
 	}

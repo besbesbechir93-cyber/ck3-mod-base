@@ -3648,20 +3648,20 @@ oumma_test.0002 = {
 		}
 		else = { error_log = "OUMMA|v=0.10.0|mv_protected=0" }
 		if = {
-			limit = { any_ruler = { count >= 10 var:oumma_dhimma_policy ?= flag:charter } }
+			limit = { any_ruler = { count >= 10 oumma_dhimma_policy_trigger = { POLICY = charter } } }
 			error_log = "OUMMA|v=0.10.0|rulers_with_charter=10+"
 		}
 		else_if = {
-			limit = { any_ruler = { count >= 1 var:oumma_dhimma_policy ?= flag:charter } }
+			limit = { any_ruler = { count >= 1 oumma_dhimma_policy_trigger = { POLICY = charter } } }
 			error_log = "OUMMA|v=0.10.0|rulers_with_charter=1+"
 		}
 		else = { error_log = "OUMMA|v=0.10.0|rulers_with_charter=0" }
 		if = {
-			limit = { any_ruler = { count >= 10 var:oumma_dhimma_policy ?= flag:strict } }
+			limit = { any_ruler = { count >= 10 oumma_dhimma_policy_trigger = { POLICY = strict } } }
 			error_log = "OUMMA|v=0.10.0|rulers_strict_dhimma=10+"
 		}
 		else_if = {
-			limit = { any_ruler = { count >= 1 var:oumma_dhimma_policy ?= flag:strict } }
+			limit = { any_ruler = { count >= 1 oumma_dhimma_policy_trigger = { POLICY = strict } } }
 			error_log = "OUMMA|v=0.10.0|rulers_strict_dhimma=1+"
 		}
 		else = { error_log = "OUMMA|v=0.10.0|rulers_strict_dhimma=0" }

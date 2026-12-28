@@ -47,7 +47,7 @@ ACTIONS = {
     "crisis": [("decision", "oumma_l03_call_for_help_decision"), ("decision", "oumma_aid_front_decision"),
                ("info", "ally")],
     "renewal": [("info", "madrasa"), ("decision", "oumma_found_waqf_decision"), ("info", "qadis")],
-    "coexistence": [("decision", "oumma_l03_hold_fair_decision"), ("decision", "oumma_dhimma_charter_decision"),
+    "coexistence": [("decision", "oumma_l03_hold_fair_decision"), ("info", "community_laws"),
                     ("decision", "oumma_protect_caravans_decision")],
     "sultans": [("decision", "oumma_l03_call_jihad_decision"), ("info", "defend"), ("caliph", "mandate")],
     "caliphate": [("caliph", "support"), ("caliph", "investiture"),

@@ -141,8 +141,8 @@ def main():
         ("mv_ghazis", "var:oumma_movement ?= flag:ghazis"),
         ("mv_ulema", "var:oumma_movement ?= flag:ulema"),
         ("mv_protected", "var:oumma_movement ?= flag:protected"),
-        ("rulers_with_charter", "var:oumma_dhimma_policy ?= flag:charter"),
-        ("rulers_strict_dhimma", "var:oumma_dhimma_policy ?= flag:strict"),
+        ("rulers_with_charter", "oumma_dhimma_policy_trigger = { POLICY = charter }"),
+        ("rulers_strict_dhimma", "oumma_dhimma_policy_trigger = { POLICY = strict }"),
     ]:
         e.append(f"""		if = {{
 			limit = {{ any_ruler = {{ count >= 10 {cond} }} }}

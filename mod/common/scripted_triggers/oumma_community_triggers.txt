@@ -1,0 +1,54 @@
+﻿oumma_community_laws_ruler_trigger = {
+	oumma_muslim_ruler_trigger = yes
+	is_landed = yes
+	highest_held_title_tier >= tier_county
+}
+
+oumma_community_laws_can_change_trigger = {
+	is_at_war = no
+	is_available_adult = yes
+	NOT = { has_character_flag = oumma_$GROUP$_law_changed }
+}
+
+# Keep the previous policy effective until its first annual migration pass.
+oumma_dhimma_policy_trigger = {
+	oumma_muslim_ruler_trigger = yes
+	OR = {
+		has_realm_law = oumma_dhimma_$POLICY$
+		var:oumma_dhimma_policy ?= flag:$POLICY$
+	}
+}
+
+# County scope. The immediate holder's religious law takes precedence.
+oumma_county_dhimma_policy_trigger = {
+	trigger_if = {
+		limit = { holder ?= { oumma_community_laws_ruler_trigger = yes } }
+		holder = { oumma_dhimma_policy_trigger = { POLICY = $POLICY$ } }
+	}
+	trigger_else = {
+		holder.top_liege ?= { oumma_dhimma_policy_trigger = { POLICY = $POLICY$ } }
+	}
+}
+
+oumma_can_hear_community_petition_trigger = {
+	OR = {
+		employs_court_position = oumma_mufti_court_position
+		employs_court_position = chief_qadi_court_position
+		employs_court_position = oumma_cadi_court_position
+	}
+}
+
+# County scope. Recognize protected minorities even where the county's majority is Muslim.
+oumma_county_has_protected_community_trigger = {
+	OR = {
+		NOT = { faith.religion = religion:islam_religion }
+		AND = { has_variable = oumma_dhimmi_share var:oumma_dhimmi_share >= 20 }
+	}
+}
+
+# County scope. Petitions are heard for the ruler's own domain.
+oumma_community_petition_county_trigger = {
+	tier = tier_county
+	oumma_county_has_protected_community_trigger = yes
+	has_county_modifier = oumma_dhimmi_unrest_modifier
+}
