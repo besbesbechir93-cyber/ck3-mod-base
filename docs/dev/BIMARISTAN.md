@@ -25,3 +25,11 @@ L’héritier du comté reçoit la contestation. Le mécène ou son chef de mais
 - Vérifier l’achèvement après le délai normal, le bâtiment de niveau III, le waqf du comté et l’effet de la salle publique.
 - Après une succession réelle, relever la contestation et ses conséquences sur la charte, le comté et la relation avec le mécène.
 - Après annulation, laisser passer une mise à jour du moteur, puis vérifier l’absence de projet, de nouveau niveau et de droits enregistrés. Rejouer la fondation et la confiscation ordinaires.
+
+## Essais réalisés sur Florin 1.21.2
+
+Les scénarios isolés 1066 ont exécuté les deux financements natifs. L’hôpital égyptien est passé au niveau III après le délai normal et l’ouverture de sa salle publique est visible dans l’état du comté. Deux héritages réels ont déclenché les réclamations. Les journaux montrent l’administration confirmée, la salle maintenue et le rachat des droits.
+
+Le scénario d’annulation vérifié après une mise à jour du moteur a conservé le niveau II et écarté les droits. Le test existant a également confirmé la fondation du waqf ordinaire, sa confiscation et la conservation du crédit du fondateur. Pour le choix de confiscation par l’héritier, une surcharge de test a orienté uniquement les poids de l’IA. La dotation, la salle publique et les droits ont été retirés, tandis que le bâtiment III est resté présent.
+
+Le parcours graphique, le rechargement au milieu du chantier et l’équilibrage sur une campagne longue restent à vérifier.
