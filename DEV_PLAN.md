@@ -82,6 +82,8 @@ Sortie : crise ou ouverture de route affecte principalement les fronts liés ; p
 Statut : L05-1 IMPLEMENTE (branche `claude/project-thread-l1eno8`, [conception](docs/dev/L05_CONCEPTION.md)), statique fait, runtime NOT_RUN. Routes commerciales natives écartées (DLC Silk and Silver). Reste : carte/liste nommée des liaisons si bindings prouvés, réglage après R01–R13.
 
 ### L06 — Intégration complète et release (runs 14–15, ajustables)
+**0.16.0, suite de la PR 27.** Le retest court des mamelouks, communautés et califat rival est terminé en 1066 (E-142 et E-143). Restent la validation graphique et la campagne observateur longue pour mesurer les effets en partie normale.
+
 **Statut : statique fait, runtime NOT_RUN (essais différés à la demande de Bechir).** Candidat 0.9.0 et archive reproductible ; vérificateurs étendus, `check_regen.py`, journal observateur des couches L01–L05, contrôle de complétude des relevés et reprise d'un Dar préexistant testés en Python. [Rapport et campagne à jouer](docs/dev/L06_RELEASE.md). Reste : validation visuelle, campagne observateur avec et sans la règle, corrections et publication selon les critères du rapport.
 - Statique sur mod entier : syntaxe, scopes, symboles, références, localisation FR/EN, collisions, GUI, scripts compilés/générés, dépendances, packaging ; replay des régressions. 
 - Validation visuelle : démarrage/lobby, phases, carte, Dar, interactions acceptées/refusées, motifs désactivés, tooltip exact, droits/obligations, successions, save/reload.

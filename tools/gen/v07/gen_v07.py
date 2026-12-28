@@ -256,16 +256,17 @@ oumma_v07_change_legitimacy_effect = {
 	if = {
 		limit = {
 			has_global_variable = oumma_main_caliph
-			global_var:oumma_main_caliph ?= { is_alive = yes has_variable = oumma_caliph_legitimacy }
+			global_var:oumma_main_caliph ?= { is_alive = yes }
 		}
 		global_var:oumma_main_caliph = {
+			oumma_caliph_initialize_legitimacy_effect = yes
 			change_variable = { name = oumma_caliph_legitimacy add = $VALUE$ }
 			clamp_variable = { name = oumma_caliph_legitimacy min = 0 max = 100 }
 			set_global_variable = { name = oumma_caliph_legitimacy value = var:oumma_caliph_legitimacy }
 		}
 	}
 	else_if = {
-		limit = { has_global_variable = oumma_caliph_legitimacy }
+		limit = { exists = global_var:oumma_caliph_legitimacy }
 		change_global_variable = { name = oumma_caliph_legitimacy add = $VALUE$ }
 		clamp_global_variable = { name = oumma_caliph_legitimacy min = 0 max = 100 }
 	}

@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Suite de la PR 27 (E-142, E-143), après la base 8d8509d7.** Autotest 1066 rejoué dans CK3 avec scénario isolé. Recrue, +1 point exact, communautés coptes dans l’Égypte musulmane, politique stricte, proclamation, conservation du titre principal, guerre et transfert du siège religieux vérifiés. Le calife part de 50 si aucun score n’existe, puis la proclamation applique bien -15. Le premier trouble initialise le compteur mondial. Les scénarios inapplicables sont signalés SKIP. Le diagnostic natif de rang du titre rival demeure, sans perte de la couronne au test. Entrée graphique et campagne longue non rejouées.
+
 - **Corrections techniques après l’audit de la 0.16.0 (E-139 à E-141).** Dons et gouvernorats réunis, waqfs lus sur les comtés, nominations vérifiées jusqu’à la loi et au siège du conseil. Contrôles statiques et régénération. Essai moteur en attente, section 17 de la campagne.
 
 - **Récits corrigés après la partie 867-950 (E-138).** Base `49f2ab296`. Cordoue suit le souverain et non plus un seul titre, l'étendard du prétendant a une issue et une limite, les Fatimides peuvent marcher sur l'Égypte jusqu'en 975. Contrôles statiques seulement. **NOT_RUN en jeu.** Essai : section 16 de `tests/campagne-lots-0.9.1.md`.

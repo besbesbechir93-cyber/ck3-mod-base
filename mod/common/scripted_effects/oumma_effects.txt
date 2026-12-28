@@ -371,6 +371,23 @@ oumma_character_catalyst_effect = {
 ############################
 
 # Appelé une fois par an depuis yearly_global_pulse.
+# Character scope: preserve a saved score, even if the observer starts before lobby initialization.
+oumma_caliph_initialize_legitimacy_effect = {
+	if = {
+		limit = { NOT = { exists = var:oumma_caliph_legitimacy } }
+		set_variable = {
+			name = oumma_caliph_legitimacy
+			value = {
+				value = 50
+				if = {
+					limit = { exists = global_var:oumma_caliph_legitimacy }
+					value = global_var:oumma_caliph_legitimacy
+				}
+			}
+		}
+	}
+}
+
 oumma_caliph_yearly_effect = {
 	# L02 : le Dar politique ne fait pas de son hégémon un calife ; le fondateur l'est déjà.
 	if = {
@@ -394,10 +411,7 @@ oumma_caliph_yearly_effect = {
 	if = {
 		limit = { exists = scope:oumma_main_caliph }
 		scope:oumma_main_caliph = {
-			if = {
-				limit = { NOT = { has_variable = oumma_caliph_legitimacy } }
-				set_variable = { name = oumma_caliph_legitimacy value = global_var:oumma_caliph_legitimacy }
-			}
+			oumma_caliph_initialize_legitimacy_effect = yes
 			change_variable = { name = oumma_caliph_legitimacy add = oumma_caliph_legitimacy_yearly_change }
 			clamp_variable = { name = oumma_caliph_legitimacy min = 0 max = 100 }
 			if = {
