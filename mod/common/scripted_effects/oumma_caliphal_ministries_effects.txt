@@ -1,7 +1,7 @@
 ﻿# A ministry is an office title of the Dar and a council seat, like the celestial
 # ministries. Whichever changes hands first, the other follows.
 
-# Character scope: the caliph. The seats are always open. The current councillor keeps
+# Character scope: the caliph. The current councillor keeps
 # the seat if eligible. The rules pick the first minister; afterwards only an AI caliph
 # has a vacancy filled here, a player grants the title or picks a councillor.
 oumma_caliphal_fill_ministry_effect = {
@@ -31,6 +31,7 @@ oumma_caliphal_fill_ministry_effect = {
 			save_scope_as = oumma_ministry
 			if = {
 				limit = {
+					oumma_caliphal_appointment_seat_ready_trigger = yes
 					trigger_if = {
 						limit = { exists = holder }
 						holder = { has_title = title:h_dar_al_islam }
@@ -38,7 +39,10 @@ oumma_caliphal_fill_ministry_effect = {
 				}
 				oumma_caliphal_choose_minister_effect = { OFFICE = $OFFICE$ POSITION = $POSITION$ SCORE = $SCORE$ }
 			}
-			set_variable = { name = oumma_caliphal_ministry_founded value = yes }
+			if = {
+				limit = { oumma_caliphal_appointment_seat_ready_trigger = yes }
+				set_variable = { name = oumma_caliphal_ministry_founded value = yes }
+			}
 		}
 		oumma_caliphal_keep_vacant_office_effect = { OFFICE = $OFFICE$ }
 		var:oumma_caliphal_$OFFICE$_title = {
@@ -121,6 +125,7 @@ oumma_caliphal_seat_minister_effect = {
 			limit = {
 				oumma_caliphal_has_ministries_trigger = yes
 				exists = scope:oumma_seat_holder
+				scope:oumma_seat_title = { oumma_caliphal_appointment_seat_ready_trigger = yes }
 			}
 			if = {
 				limit = { this = scope:oumma_seat_holder }
@@ -150,6 +155,7 @@ oumma_caliphal_seat_minister_effect = {
 	}
 	if = {
 		limit = {
+			oumma_caliphal_appointment_seat_ready_trigger = yes
 			holder ?= { this = scope:oumma_seat_holder }
 			title:h_dar_al_islam.holder ?= {
 				oumma_caliphal_has_ministries_trigger = yes

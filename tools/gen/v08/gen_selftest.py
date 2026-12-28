@@ -44,11 +44,12 @@ STEP1 = "\n\t\t".join([
     # A5.4 / waqf : trois fondations -> compteur, modificateur, trait
     "set_variable = { name = oumma_waqf_count value = 2 }",  # deux fondations personnelles antérieures
     "save_scope_value_as = { name = oumma_waqfs_before value = oumma_active_waqfs }",
+    "save_scope_value_as = { name = oumma_waqfs_after_found value = { value = oumma_active_waqfs add = 1 } }",
     run("A5.4a", "oumma_found_waqf_decision", "found waqf 3"),
     # La décision a 5 ans d'attente : un seul waqf par essai.
     check("A5.4", "has_variable = oumma_waqf_count var:oumma_waqf_count >= 3", "waqf count >= 3"),
     check("A5.4t", "has_trait = oumma_waqf_patron", "trait Waqf Patron at the 3rd waqf"),
-    check("A5.4m", "oumma_active_waqfs = { value = scope:oumma_waqfs_before add = 1 }", "one active county waqf added"),
+    check("A5.4m", "oumma_active_waqfs = scope:oumma_waqfs_after_found", "one active county waqf added"),
     # A6.3 confiscation
     run("A6.3", "oumma_v07_confiscate_waqf_decision", "confiscate waqf"),
     check("A6.3", "has_character_modifier = oumma_v07_waqf_confiscated_modifier", "confiscation modifier"),

@@ -47,6 +47,7 @@ oumma_grant_office_interaction = {
 			scope:actor = {
 				any_held_title = {
 					has_variable = oumma_caliphal_territory
+					oumma_caliphal_appointment_seat_ready_trigger = yes
 					save_temporary_scope_as = oumma_vacant_office
 					scope:recipient = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:oumma_vacant_office } }
 				}
@@ -57,6 +58,7 @@ oumma_grant_office_interaction = {
 	can_be_picked_title = {
 		scope:target = {
 			has_variable = oumma_caliphal_territory
+			oumma_caliphal_appointment_seat_ready_trigger = yes
 			custom_tooltip = {
 				text = oumma_office_grant_not_eligible
 				scope:recipient = { oumma_caliphal_can_hold_office_title_trigger = { TITLE = scope:target } }

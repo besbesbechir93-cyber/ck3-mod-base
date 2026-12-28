@@ -357,6 +357,7 @@ oumma_caliphal_grant_office_effect = {
 	var:oumma_caliphal_$OFFICE$_title ?= {
 		if = {
 			limit = {
+				oumma_caliphal_appointment_seat_ready_trigger = yes
 				NOT = { holder ?= { this = scope:oumma_office_nominee } }
 				save_temporary_scope_as = oumma_office_to_grant
 				scope:oumma_office_nominee ?= {
