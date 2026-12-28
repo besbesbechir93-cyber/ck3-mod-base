@@ -355,7 +355,7 @@ oumma_almohad_traveler = {
 def events():
     ev = S.ev
     SHEIKH = person("sheikh", "Umar", 55, "education_martial_4", "stubborn")
-    PHILO = person("philosopher", "Muhammad", 42, "education_learning_4", "calm")
+    PHILO = person("philosopher", "oumma_person_ibn_rushd", 42, "education_learning_4", "calm")
     PUPIL = ref("pupil")
     A1 = GT + "scope:story = { var:phase = 1 }"
 

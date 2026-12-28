@@ -303,8 +303,8 @@ def person(role, name, age, faith, rite, culture, edu, trait):
 
 def events():
     ev = S.ev
-    CADI = person("cadi", "Mundhir", 48, "scope:host.faith", "scope:host.rite", "scope:host.culture", "education_learning_4", "just")
-    DOC = person("physician", "Hasdai", 32, "faith:rabbinic_faith", "rite:rabbinism", "scope:host.culture", "education_diplomacy_4", "gregarious")
+    CADI = person("cadi", "oumma_person_mundhir_al_balluti", 48, "scope:host.faith", "scope:host.rite", "scope:host.culture", "education_learning_4", "just")
+    DOC = person("physician", "oumma_person_hasdai_ibn_shaprut", 32, "faith:rabbinic_faith", "rite:rabbinism", "scope:host.culture", "education_diplomacy_4", "gregarious")
     CLERK = person("clerk", "Muhammad", 28, "scope:host.faith", "scope:host.rite", "scope:host.culture", "education_intrigue_4", "ambitious")
     REBEL = person("rebel", "Umar", 30, "scope:host.faith", "scope:host.rite", "scope:host.culture", "education_martial_3", "brave")
     # Il tient Bobastro : hors de la cour, au-dessus de Malaga.

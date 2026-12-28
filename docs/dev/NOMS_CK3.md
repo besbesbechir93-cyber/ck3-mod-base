@@ -20,3 +20,26 @@ Inventaire des 58 fichiers français et des 58 fichiers anglais, soit 8 611 entr
 - [Encyclopaedia Iranica, Caravansary](https://www.iranicaonline.org/articles/caravansary/)
 - [The Metropolitan Museum of Art, The Art of the Mamluk Period](https://www.metmuseum.org/pt/essays/the-art-of-the-mamluk-period-1250-1517)
 - [Speaking for Islam, autorité judiciaire et titulature fatimide](https://albert.ias.edu/server/api/core/bitstreams/21d965d7-9830-4ad1-978b-1371e17b6440/content)
+
+
+## Personnages, maisons et lieux
+
+Les personnages identifiables des récits fatimide, cordouan et almohade utilisent des clés de nom propres au mod. Le prêcheur des Kutama est Abu Abdallah al-Shi’i. Son frère est Abu al-Abbas Muhammad, qu’il soit repris de l’épisode de captivité ou créé à la cour. Le général fatimide se nomme Jawhar al-Siqilli. À Cordoue, le cadi et le médecin sont Mundhir al-Balluti et Hasdaï ibn Shaprut. Dans le récit de la rencontre avec Ibn Tufayl, le philosophe est Ibn Rushd. Les variantes anglaises gardent une translittération sans signes savants. Les figures de fiction conservent leurs prénoms et le mod ne réécrit pas les biographies Vanilla.
+
+Buluggin conserve sa clé de prénom Vanilla. La nouvelle instance créée par le récit de l’Ifriqiya reçoit la maison ziride issue du Buluggin historique de CK3 (personnage 20932, dynastie 595) lorsqu’elle est disponible. Les noms et les identifiants des dynasties fatimide, ziride, omeyyade et idriside proviennent du jeu de base. La localisation ne transforme pas rétroactivement les copies de personnages déjà enregistrées dans une sauvegarde.
+
+Le comté de Kairouan reprend le nom de sa ville dans les deux langues. En français, le royaume mésopotamien k_jazira s’affiche comme « Djézireh » et son adjectif territorial comme « de la Djézireh ». La ville andalouse d’Algésiras est un autre lieu. Les modifications portent sur des localisations de remplacement. Les titres, provinces, limites, blasons et identifiants restent identiques.
+
+### Sources
+
+- [Institute of Ismaili Studies, The Fatimids](https://prod-static-iis.s3.eu-west-2.amazonaws.com/s3fs-public/fatimids_and_their_traditions_of_learning_by_hamid_haji.pdf)
+- [Abu Abdallah al-Shi’i et Abu al-Abbas, notice de l’encyclopédie ismaélienne](https://ismaili.com/people/abu-abd-allah-al-shii)
+- [Archnet, Jawhar al-Siqilli](https://next.archnet.org/authorities/2976)
+- [University of Minnesota, Buluggin ibn Ziri et la succession ziride en Ifriqiya](https://conservancy.umn.edu/server/api/core/bitstreams/b1ec7931-1a7e-4f53-a2e8-3141805fb018/content#page=71)
+- [Stanford Encyclopedia of Philosophy, Ibn Rushd](https://plato.stanford.edu/entries/ibn-rushd/)
+- [Red de Juderías, Hasdai ibn Shaprut à Cordoue](https://redjuderias.org/wp-content/uploads/2020/07/Cordoba-270720.pdf#page=10)
+- [Assyria Living Archive, Djézireh mésopotamienne](https://www.assyrialivingarchive.org/articles/reference-upper-mesopotamia/) et [Ministère espagnol de la Culture, Algésiras](https://tesauros.cultura.gob.es/tesauros/tesauros/alfabetico/k?termino=https%3A%2F%2Ftesauros.cultura.gob.es%2Ftesauros%2Ftoponimiahistorica%2F1216523&tesauro=https%3A%2F%2Ftesauros.cultura.gob.es%2Ftesauros%2Ftoponimiahistorica)
+
+### Vérification en jeu après autorisation
+
+Ouvrir une carte de chaque lieu en français et en anglais, puis afficher les noms sur les portraits et les infobulles des trois récits. Faire apparaître Buluggin via son événement et vérifier son appartenance ziride, l’affichage de son héritier et la réouverture de la sauvegarde.

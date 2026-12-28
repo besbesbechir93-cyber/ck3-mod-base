@@ -5,7 +5,7 @@ oumma_dawa_create_brother_effect = {
 	if = {
 		limit = { NOT = { scope:story.var:brother ?= { is_alive = yes } } }
 		create_character = {
-			name = Muhammad
+			name = oumma_person_abu_al_abbas_muhammad
 			age = { 42 50 }
 			gender_female_chance = 0
 			faith = faith:shia

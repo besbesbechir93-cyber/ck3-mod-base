@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Noms historiques.** Personnages identifiés des récits fatimide, cordouan et almohade, rattachement ziride de Buluggin et corrections de Kairouan et de la Djézireh. Essais et installation en attente d’accord. [Sources et vérification](docs/dev/NOMS_CK3.md).
+
 - **Noms et terminologie historique.** Inventaire bilingue du corpus et harmonisation des libellés des projets, lois, gardes et charges récents. [Conventions de noms](docs/dev/NOMS_CK3.md).
 
 - **Missions des trois carrières califales.** Objectifs affichés, travaux propres à chaque filière et financement facultatif. Essai et installation en attente d’accord. [Contrat et scénarios](docs/dev/MISSIONS_CALIPHALES.md).

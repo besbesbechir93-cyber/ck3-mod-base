@@ -117,7 +117,7 @@ oumma_mahdi_create_jawhar_effect = {
 	if = {
 		limit = { NOT = { scope:story.var:jawhar ?= { is_alive = yes } } }
 		create_character = {
-			name = Jawhar
+			name = oumma_person_jawhar_al_siqilli
 			age = { 34 44 }
 			gender_female_chance = 0
 			faith = root.faith
@@ -164,7 +164,7 @@ oumma_mahdi_find_brother_effect = {
 	else_if = {
 		limit = { NOT = { scope:story.var:brother ?= { is_alive = yes } } }
 		create_character = {
-			name = Muhammad
+			name = oumma_person_abu_al_abbas_muhammad
 			age = { 48 56 }
 			gender_female_chance = 0
 			faith = root.faith
@@ -272,6 +272,11 @@ oumma_mahdi_leave_africa_effect = {
 		trait = ambitious
 		random_traits = yes
 		save_scope_as = viceroy
+	}
+	# Reuse the historical Zirid house from the base-game Buluggin.
+	character:20932.house ?= {
+		save_temporary_scope_as = oumma_zirid_house
+		scope:viceroy = { set_house = scope:oumma_zirid_house }
 	}
 	create_title_and_vassal_change = {
 		type = granted
