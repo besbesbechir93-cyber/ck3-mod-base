@@ -268,9 +268,16 @@ oumma_caliphal_has_lower_seat_trigger = {
 
 # County scope: this county can be the mission of $OFFICER$.
 oumma_caliphal_mission_office_target_trigger = {
-	save_temporary_scope_as = oumma_mission_county_seen
 	oumma_caliphal_mission_county_$OFFICE$_trigger = yes
+	oumma_caliphal_mission_office_jurisdiction_trigger = { OFFICE = $OFFICE$ OFFICER = $OFFICER$ }
+}
+
+# Reusable after assignment, when the county may already have reached its goal.
+oumma_caliphal_mission_office_jurisdiction_trigger = {
+	save_temporary_scope_as = oumma_mission_county_seen
+	holder ?= { oumma_caliphal_administrative_ruler_in_dar_trigger = yes }
 	$OFFICER$ = {
+		oumma_caliphal_serves_career_trigger = { OFFICE = $OFFICE$ }
 		any_held_title = {
 			has_variable = oumma_caliphal_territory
 			has_variable = oumma_caliphal_office_career
@@ -282,6 +289,10 @@ oumma_caliphal_mission_office_target_trigger = {
 
 oumma_caliphal_mission_civil_target_trigger = {
 	oumma_caliphal_mission_county_civil_trigger = yes
+	oumma_caliphal_mission_civil_jurisdiction_trigger = { OFFICER = $OFFICER$ }
+}
+
+oumma_caliphal_mission_civil_jurisdiction_trigger = {
 	holder ?= {
 		OR = {
 			this = $OFFICER$
@@ -289,6 +300,26 @@ oumma_caliphal_mission_civil_target_trigger = {
 		}
 	}
 	$OFFICER$ = { oumma_caliphal_is_governor_trigger = yes }
+}
+
+# Character scope. Separate the mandate from the original selection thresholds.
+oumma_caliphal_mission_has_jurisdiction_trigger = {
+	oumma_caliphal_separation_active_trigger = yes
+	save_temporary_scope_as = oumma_mission_incumbent
+	var:oumma_mission_county ?= {
+		trigger_if = {
+			limit = { scope:oumma_mission_incumbent.var:oumma_mission_type = flag:command }
+			oumma_caliphal_mission_office_jurisdiction_trigger = { OFFICE = command OFFICER = scope:oumma_mission_incumbent }
+		}
+		trigger_else_if = {
+			limit = { scope:oumma_mission_incumbent.var:oumma_mission_type = flag:justice }
+			oumma_caliphal_mission_office_jurisdiction_trigger = { OFFICE = justice OFFICER = scope:oumma_mission_incumbent }
+		}
+		trigger_else = {
+			scope:oumma_mission_incumbent.var:oumma_mission_type = flag:civil
+			oumma_caliphal_mission_civil_jurisdiction_trigger = { OFFICER = scope:oumma_mission_incumbent }
+		}
+	}
 }
 
 oumma_caliphal_mission_target_trigger = {

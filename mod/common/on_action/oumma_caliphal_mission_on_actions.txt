@@ -1,0 +1,12 @@
+﻿# The hegemon's review cannot reach officers who have left the realm.
+yearly_playable_pulse = {
+	on_actions = { oumma_caliphal_check_abandoned_mission }
+}
+
+oumma_caliphal_check_abandoned_mission = {
+	trigger = {
+		has_variable = oumma_mission_type
+		oumma_caliphal_mission_has_jurisdiction_trigger = no
+	}
+	effect = { oumma_caliphal_cancel_mission_effect = yes }
+}
