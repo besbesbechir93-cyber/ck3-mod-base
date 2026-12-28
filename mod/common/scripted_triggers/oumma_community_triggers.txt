@@ -42,7 +42,13 @@ oumma_can_hear_community_petition_trigger = {
 oumma_county_has_protected_community_trigger = {
 	OR = {
 		NOT = { faith.religion = religion:islam_religion }
-		AND = { has_variable = oumma_dhimmi_share var:oumma_dhimmi_share >= 20 }
+		AND = {
+			trigger_if = {
+				limit = { has_variable = oumma_dhimmi_share }
+				var:oumma_dhimmi_share >= 20
+			}
+			trigger_else = { always = no }
+		}
 	}
 }
 

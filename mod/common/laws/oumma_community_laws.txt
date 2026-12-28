@@ -21,7 +21,7 @@ oumma_dhimma_charter = {
 	can_realm_have = { oumma_community_laws_ruler_trigger = yes }
 	can_keep = { oumma_community_laws_ruler_trigger = yes }
 	should_start_with = { always = no }
-	can_pass = { oumma_community_laws_can_change_trigger = { GROUP = dhimma } any_realm_county = { oumma_county_has_protected_community_trigger = yes } }
+	can_pass = { oumma_community_laws_can_change_trigger = { GROUP = dhimma } custom_tooltip = { text = oumma_community_law_needs_community any_realm_county = { oumma_county_has_protected_community_trigger = yes } } }
 	pass_cost = { prestige = 150 }
 	on_pass = {
 		add_character_flag = { flag = oumma_dhimma_law_changed years = 5 }
@@ -41,7 +41,7 @@ oumma_dhimma_strict = {
 	can_realm_have = { oumma_community_laws_ruler_trigger = yes }
 	can_keep = { oumma_community_laws_ruler_trigger = yes }
 	should_start_with = { always = no }
-	can_pass = { oumma_community_laws_can_change_trigger = { GROUP = dhimma } any_realm_county = { oumma_county_has_protected_community_trigger = yes } }
+	can_pass = { oumma_community_laws_can_change_trigger = { GROUP = dhimma } custom_tooltip = { text = oumma_community_law_needs_community any_realm_county = { oumma_county_has_protected_community_trigger = yes } } }
 	pass_cost = { piety = 150 }
 	on_pass = {
 		add_character_flag = { flag = oumma_dhimma_law_changed years = 5 }
