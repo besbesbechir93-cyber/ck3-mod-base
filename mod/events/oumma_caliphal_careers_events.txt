@@ -3,13 +3,53 @@
 oumma_caliphal_careers.0001 = {
 	type = character_event
 	title = oumma_caliphal_careers.0001.t
-	desc = oumma_caliphal_careers.0001.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:oumma_mission_type ?= flag:command }
+				desc = oumma_caliphal_careers.0001.command
+			}
+			triggered_desc = {
+				trigger = { var:oumma_mission_type ?= flag:justice }
+				desc = oumma_caliphal_careers.0001.justice
+			}
+			desc = oumma_caliphal_careers.0001.civil
+		}
+	}
+	trigger = { oumma_caliphal_mission_has_jurisdiction_trigger = yes }
 	theme = realm
 	left_portrait = { character = root animation = thinking }
 	immediate = {
 		if = {
 			limit = { has_variable = oumma_mission_county }
 			var:oumma_mission_county = { save_scope_as = oumma_mission_place }
+		}
+	}
+	option = {
+		name = oumma_caliphal_careers.0001.fund_command
+		show_as_unavailable = { var:oumma_mission_type ?= flag:command }
+		trigger = { oumma_caliphal_can_fund_mission_trigger = { TYPE = command COUNTY = scope:oumma_mission_place COST = oumma_mission_command_funding_cost } }
+		oumma_caliphal_fund_mission_effect = {
+			TYPE = command COUNTY = scope:oumma_mission_place COST = oumma_mission_command_funding_cost
+			COUNTY_EFFECT = oumma_caliphal_fund_command_mission_effect
+		}
+	}
+	option = {
+		name = oumma_caliphal_careers.0001.fund_justice
+		show_as_unavailable = { var:oumma_mission_type ?= flag:justice }
+		trigger = { oumma_caliphal_can_fund_mission_trigger = { TYPE = justice COUNTY = scope:oumma_mission_place COST = oumma_mission_justice_funding_cost } }
+		oumma_caliphal_fund_mission_effect = {
+			TYPE = justice COUNTY = scope:oumma_mission_place COST = oumma_mission_justice_funding_cost
+			COUNTY_EFFECT = oumma_caliphal_fund_justice_mission_effect
+		}
+	}
+	option = {
+		name = oumma_caliphal_careers.0001.fund_civil
+		show_as_unavailable = { var:oumma_mission_type ?= flag:civil }
+		trigger = { oumma_caliphal_can_fund_mission_trigger = { TYPE = civil COUNTY = scope:oumma_mission_place COST = oumma_mission_civil_funding_cost } }
+		oumma_caliphal_fund_mission_effect = {
+			TYPE = civil COUNTY = scope:oumma_mission_place COST = oumma_mission_civil_funding_cost
+			COUNTY_EFFECT = oumma_caliphal_fund_civil_mission_effect
 		}
 	}
 	option = { name = oumma_caliphal_careers.0001.a }

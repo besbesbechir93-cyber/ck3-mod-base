@@ -367,3 +367,14 @@ oumma_office_wants_learned_diploma_trigger = {
 		}
 	}
 }
+
+# Character scope. Legacy missions keep their original unfunded terms.
+oumma_caliphal_can_fund_mission_trigger = {
+	var:oumma_mission_type ?= flag:$TYPE$
+	has_variable = oumma_mission_term
+	var:oumma_mission_county ?= $COUNTY$
+	NOT = { has_variable = oumma_mission_funded }
+	oumma_caliphal_mission_has_jurisdiction_trigger = yes
+	oumma_caliphal_mission_succeeded_trigger = no
+	gold >= $COST$
+}

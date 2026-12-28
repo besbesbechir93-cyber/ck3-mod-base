@@ -24,6 +24,10 @@ oumma_caliphal_clear_mission_effect = {
 		remove_variable = oumma_mission_county
 		remove_variable = oumma_mission_goal
 		remove_variable = oumma_mission_term
+		if = {
+			limit = { has_variable = oumma_mission_funded }
+			remove_variable = oumma_mission_funded
+		}
 	}
 }
 
@@ -125,10 +129,55 @@ oumma_caliphal_assign_mission_to_county_effect = {
 	oumma_caliphal_announce_mission_effect = yes
 }
 
+# Funding is charged to the serving office holder once per assignment.
+oumma_caliphal_fund_mission_effect = {
+	if = {
+		limit = { oumma_caliphal_can_fund_mission_trigger = { TYPE = $TYPE$ COUNTY = $COUNTY$ COST = $COST$ } }
+		remove_short_term_gold = $COST$
+		set_variable = oumma_mission_funded
+		$COUNTY$ = { $COUNTY_EFFECT$ = yes }
+	}
+}
+
+oumma_caliphal_fund_command_mission_effect = { change_county_control = 8 }
+oumma_caliphal_fund_justice_mission_effect = {
+	add_county_modifier = { modifier = oumma_caliphal_mission_judicial_register_modifier years = 4 }
+}
+oumma_caliphal_fund_civil_mission_effect = { change_prosperity_level = 4 }
+
+# Character scope. Choose the appropriate public works only if reserves allow it.
+oumma_caliphal_ai_fund_mission_effect = {
+	if = {
+		limit = { gold >= 250 var:oumma_mission_type ?= flag:command }
+		oumma_caliphal_fund_mission_effect = {
+			TYPE = command COUNTY = var:oumma_mission_county COST = oumma_mission_command_funding_cost
+			COUNTY_EFFECT = oumma_caliphal_fund_command_mission_effect
+		}
+	}
+	else_if = {
+		limit = { gold >= 200 var:oumma_mission_type ?= flag:justice }
+		oumma_caliphal_fund_mission_effect = {
+			TYPE = justice COUNTY = var:oumma_mission_county COST = oumma_mission_justice_funding_cost
+			COUNTY_EFFECT = oumma_caliphal_fund_justice_mission_effect
+		}
+	}
+	else_if = {
+		limit = { gold >= 300 var:oumma_mission_type ?= flag:civil }
+		oumma_caliphal_fund_mission_effect = {
+			TYPE = civil COUNTY = var:oumma_mission_county COST = oumma_mission_civil_funding_cost
+			COUNTY_EFFECT = oumma_caliphal_fund_civil_mission_effect
+		}
+	}
+}
+
 oumma_caliphal_announce_mission_effect = {
 	if = {
 		limit = { has_variable = oumma_mission_type is_ai = no }
 		trigger_event = oumma_caliphal_careers.0001
+	}
+	else_if = {
+		limit = { has_variable = oumma_mission_type is_ai = yes }
+		oumma_caliphal_ai_fund_mission_effect = yes
 	}
 	if = {
 		limit = { has_variable = oumma_mission_type oumma_test_log_on_trigger = yes }
@@ -152,9 +201,23 @@ oumma_caliphal_work_mission_effect = {
 				limit = { has_county_modifier = oumma_caliphal_mission_court_modifier }
 				remove_county_modifier = oumma_caliphal_mission_court_modifier
 			}
-			add_county_modifier = { modifier = oumma_caliphal_mission_court_modifier years = 1 }
+			if = {
+				limit = { has_county_modifier = oumma_caliphal_mission_experienced_court_modifier }
+				remove_county_modifier = oumma_caliphal_mission_experienced_court_modifier
+			}
+			if = {
+				limit = { scope:oumma_mission_officer.learning >= 12 }
+				add_county_modifier = { modifier = oumma_caliphal_mission_experienced_court_modifier years = 1 }
+			}
+			else = { add_county_modifier = { modifier = oumma_caliphal_mission_court_modifier years = 1 } }
 		}
-		else = { change_prosperity_level = 2 }
+		else = {
+			change_prosperity_level = 2
+			if = {
+				limit = { scope:oumma_mission_officer.stewardship >= 12 }
+				change_prosperity_level = 1
+			}
+		}
 	}
 }
 
@@ -163,6 +226,20 @@ oumma_caliphal_resolve_mission_effect = {
 		limit = { oumma_caliphal_mission_succeeded_trigger = yes }
 		oumma_caliphal_change_merit_effect = { ADD = oumma_merit_mission_success }
 		add_prestige = oumma_mission_prestige_reward
+		save_temporary_scope_as = oumma_mission_officer
+		var:oumma_mission_county = {
+			if = {
+				limit = { scope:oumma_mission_officer.var:oumma_mission_type = flag:command }
+				add_county_modifier = { modifier = oumma_caliphal_mission_secured_county_modifier years = 5 }
+			}
+			else_if = {
+				limit = { scope:oumma_mission_officer.var:oumma_mission_type = flag:justice }
+				add_county_modifier = { modifier = oumma_caliphal_mission_local_judgements_modifier years = 5 }
+			}
+			else = {
+				add_county_modifier = { modifier = oumma_caliphal_mission_restored_economy_modifier years = 5 }
+			}
+		}
 		if = {
 			limit = {
 				var:oumma_mission_type = flag:civil
