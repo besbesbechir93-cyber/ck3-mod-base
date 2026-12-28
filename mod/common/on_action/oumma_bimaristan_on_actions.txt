@@ -1,0 +1,15 @@
+﻿on_title_gain_inheritance = { on_actions = { oumma_bimaristan_on_inherit } }
+
+oumma_bimaristan_on_inherit = {
+	trigger = {
+		scope:title ?= {
+			tier = tier_county
+			has_county_modifier = oumma_waqf_modifier
+			has_variable = oumma_bimaristan_terms
+		}
+	}
+	effect = {
+		scope:title = { save_scope_as = oumma_bimaristan_county }
+		trigger_event = { id = oumma_bimaristan.0002 days = 2 }
+	}
+}

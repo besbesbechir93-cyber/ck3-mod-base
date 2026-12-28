@@ -1,0 +1,63 @@
+﻿oumma_grand_bimaristan = {
+	icon = { reference = "gfx/interface/icons/great_projects/_default.dds" }
+	illustration = { reference = "gfx/interface/illustrations/event_scenes/mosque.dds" }
+	name = { desc = great_project_type_oumma_grand_bimaristan }
+
+	is_shown = { oumma_muslim_ruler_trigger = yes }
+	province_filter = domain
+	owner = province_owner
+	target_title_tier = county
+
+	can_start_planning = {
+		is_available_adult = yes
+		NOT = { is_planning_great_project = oumma_grand_bimaristan }
+	}
+	is_location_valid = {
+		scope:province ?= {
+			barony_controller = root
+			custom_tooltip = {
+				text = oumma_bimaristan_project_site_tt
+				oumma_bimaristan_project_site_trigger = yes
+			}
+			NOT = { any_great_project_in_province = { great_project_type = oumma_grand_bimaristan } }
+		}
+	}
+	is_valid = {
+		scope:founder ?= { is_alive = yes oumma_muslim_ruler_trigger = yes }
+		scope:owner ?= scope:founder
+		scope:province ?= { oumma_bimaristan_project_site_trigger = yes }
+	}
+
+	cost = { gold = 100 }
+	construction_time = 540
+	contributor_cooldown = 0
+	allowed_contributor_filter = { owner = yes vassals = yes }
+
+	on_plan_build = { oumma_bimaristan_offer_patronage_effect = yes }
+	on_complete = { oumma_bimaristan_open_hospital_effect = yes }
+
+	project_contributions = {
+		hospital_endowment = {
+			cost = { gold = 150 }
+			contributor_is_valid = {
+				OR = {
+					this = scope:owner
+					scope:great_project.var:oumma_bimaristan_patron ?= this
+				}
+			}
+			ai_check_interval = 1
+			ai_will_do = { value = 1 }
+		}
+	}
+
+	ai_province_filter = domain
+	ai_target_quick_trigger = { adult = yes rank = duchy }
+	ai_check_interval = 5
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { gold >= 450 is_at_war = no }
+			add = 15
+		}
+	}
+}

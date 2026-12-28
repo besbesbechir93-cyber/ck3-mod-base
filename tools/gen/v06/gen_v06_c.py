@@ -192,7 +192,14 @@ def buildings():
                     o.append(f"\tnext_building = {bk}_{lv + 1}\n")
                 o.append(f"\tcost_gold = regular_building_cost_tier_{lv}\n"
                          f"\tconstruction_time = construction_time_{[6, 9, 12][lv - 1]}_months\n")
-                if lv > 1:
+                if bk == "oumma_bimaristan" and lv == 3:
+                    o.append("\tdistrict_level_requirement = 2\n"
+                             "\tcan_construct_showing_failures_only = {\n"
+                             "\t\tcustom_tooltip = {\n"
+                             "\t\t\ttext = oumma_bimaristan_requires_project_tt\n"
+                             "\t\t\thas_variable = oumma_bimaristan_finishing_project\n"
+                             "\t\t}\n\t}\n")
+                elif lv > 1:
                     o.append(f"\tdistrict_level_requirement = {lv}\n")
                 o.append(modblocks(b["mods"], lv))
                 ai_tail = "\t\tai_regular_new_building_modifier = yes\n" if lv == 1 else ""

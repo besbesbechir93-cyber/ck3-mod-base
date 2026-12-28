@@ -1,0 +1,163 @@
+﻿namespace = oumma_bimaristan
+
+oumma_bimaristan.0001 = {
+	type = character_event
+	title = oumma_bimaristan.0001.t
+	desc = oumma_bimaristan.0001.desc
+	theme = faith
+	left_portrait = { character = scope:oumma_bimaristan_manager }
+	right_portrait = { character = scope:oumma_bimaristan_guarantor }
+
+	trigger = {
+		scope:great_project ?= {
+			great_project_founder = root
+			any_contribution = { contribution_is_required = yes contribution_is_funded = no }
+		}
+	}
+
+	option = {
+		name = oumma_bimaristan.0001.a
+		trigger = {
+			scope:oumma_bimaristan_manager ?= {
+				liege = root
+				oumma_bimaristan_patron_candidate_trigger = { FOUNDER = root }
+			}
+		}
+		oumma_bimaristan_sign_charter_effect = { PATRON = scope:oumma_bimaristan_manager TERMS = administration }
+		ai_chance = {
+			base = 20
+			modifier = { add = 40 has_trait = greedy }
+			modifier = { factor = 0 has_trait = zealous }
+		}
+	}
+
+	option = {
+		name = oumma_bimaristan.0001.b
+		trigger = {
+			scope:oumma_bimaristan_guarantor ?= {
+				liege = root
+				oumma_bimaristan_patron_candidate_trigger = { FOUNDER = root }
+			}
+		}
+		oumma_bimaristan_sign_charter_effect = { PATRON = scope:oumma_bimaristan_guarantor TERMS = public_access }
+		ai_chance = {
+			base = 20
+			modifier = { add = 40 has_trait = zealous }
+		}
+	}
+
+	option = {
+		name = oumma_bimaristan.0001.c
+		ai_chance = { base = 5 }
+	}
+}
+
+oumma_bimaristan.0002 = {
+	type = character_event
+	title = oumma_bimaristan.0002.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:oumma_bimaristan_county = { var:oumma_bimaristan_terms = flag:administration } }
+				desc = oumma_bimaristan.0002.desc_administration
+			}
+			desc = oumma_bimaristan.0002.desc_public_access
+		}
+	}
+	theme = faith
+	left_portrait = { character = root }
+	right_portrait = { character = scope:oumma_bimaristan_claimant }
+
+	trigger = {
+		scope:oumma_bimaristan_county ?= {
+			holder = root
+			has_county_modifier = oumma_waqf_modifier
+			has_variable = oumma_bimaristan_terms
+			OR = {
+				var:oumma_bimaristan_patron ?= { is_alive = yes this != root }
+				var:oumma_bimaristan_patron_house.house_head ?= { is_alive = yes this != root }
+			}
+		}
+	}
+
+	immediate = {
+		scope:oumma_bimaristan_county = {
+			if = {
+				limit = { var:oumma_bimaristan_patron ?= { is_alive = yes this != root } }
+				var:oumma_bimaristan_patron = { save_scope_as = oumma_bimaristan_claimant }
+			}
+			else = {
+				var:oumma_bimaristan_patron_house.house_head = { save_scope_as = oumma_bimaristan_claimant }
+			}
+		}
+		debug_log = "OUMMA|event=bimaristan_charter_dispute"
+	}
+
+	option = {
+		name = oumma_bimaristan.0002.a
+		trigger = {
+			scope:oumma_bimaristan_county ?= {
+				holder = root
+				var:oumma_bimaristan_terms = flag:administration
+			}
+		}
+		scope:oumma_bimaristan_claimant ?= {
+			if = { limit = { is_alive = yes } add_hook = { type = favor_hook target = root } }
+		}
+		debug_log = "OUMMA|event=bimaristan_charter_honored|terms=administration"
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = oumma_bimaristan.0002.b
+		trigger = {
+			short_term_gold >= 50
+			scope:oumma_bimaristan_county ?= {
+				holder = root
+				var:oumma_bimaristan_terms = flag:public_access
+			}
+		}
+		remove_short_term_gold = 50
+		add_piety = 75
+		debug_log = "OUMMA|event=bimaristan_charter_honored|terms=public_access"
+		ai_chance = { base = 60 }
+	}
+
+	option = {
+		name = oumma_bimaristan.0002.c
+		trigger = {
+			short_term_gold >= 100
+			scope:oumma_bimaristan_claimant ?= { is_alive = yes }
+			scope:oumma_bimaristan_county ?= { holder = root }
+		}
+		remove_short_term_gold = 100
+		scope:oumma_bimaristan_claimant = { add_gold = 100 }
+		scope:oumma_bimaristan_county = { oumma_bimaristan_clear_charter_effect = yes }
+		debug_log = "OUMMA|event=bimaristan_charter_bought_out"
+		ai_chance = { base = 15 }
+	}
+
+	option = {
+		name = oumma_bimaristan.0002.d
+		trigger = { scope:oumma_bimaristan_county ?= { holder = root has_county_modifier = oumma_waqf_modifier } }
+		scope:oumma_bimaristan_county = { oumma_remove_county_waqf_effect = yes }
+		add_gold = oumma_v07_waqf_confiscation_gold
+		add_piety = -200
+		add_character_modifier = { modifier = oumma_v07_waqf_confiscated_modifier years = 10 }
+		oumma_v07_change_ulema_effect = { VALUE = -25 }
+		scope:oumma_bimaristan_claimant ?= {
+			add_opinion = { target = root modifier = oumma_bimaristan_broken_charter_opinion }
+		}
+		debug_log = "OUMMA|event=bimaristan_charter_seized"
+		ai_chance = {
+			base = 4
+			modifier = { add = 20 short_term_gold < 0 }
+		}
+	}
+
+	option = {
+		name = oumma_bimaristan.0002.e
+		trigger = { NOT = { scope:oumma_bimaristan_county ?= { holder = root has_county_modifier = oumma_waqf_modifier } } }
+		ai_chance = { base = 100 }
+	}
+}

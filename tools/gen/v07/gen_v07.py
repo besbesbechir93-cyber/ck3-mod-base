@@ -1666,17 +1666,13 @@ oumma_v07_madhhab_cost = {
 				save_scope_as = oumma_v07_waqf_county
 			}
 		}
-		scope:oumma_v07_waqf_county = { remove_county_modifier = oumma_waqf_modifier }
+		scope:oumma_v07_waqf_county = { oumma_remove_county_waqf_effect = yes }
 		add_gold = oumma_v07_waqf_confiscation_gold
 		add_piety = -200
 		add_character_modifier = { modifier = oumma_v07_waqf_confiscated_modifier years = 10 }
 		oumma_v07_change_ulema_effect = { VALUE = -25 }
 		custom_tooltip = oumma_v07_confiscate_waqf_decision_effect_tt
 		hidden_effect = {
-			if = {
-				limit = { has_global_variable = oumma_waqfs_total }
-				change_global_variable = { name = oumma_waqfs_total add = -1 }
-			}
 			%s
 		}
 	}

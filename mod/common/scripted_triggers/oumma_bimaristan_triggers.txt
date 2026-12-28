@@ -1,0 +1,17 @@
+﻿# Province scope. County capitals use the existing second-tier hospital as the starting point.
+oumma_bimaristan_project_site_trigger = {
+	is_county_capital = yes
+	province_size_level >= 4
+	has_building_or_higher = pb_oumma_waqf_02
+	any_built_regular_district = {
+		district_type = district_type:oumma_waqf_district
+		has_building = oumma_bimaristan_2
+	}
+}
+
+# Character scope: a direct vassal approached about the required contribution.
+oumma_bimaristan_patron_candidate_trigger = {
+	is_available_adult = yes
+	gold >= 150
+	opinion = { target = $FOUNDER$ value >= 0 }
+}

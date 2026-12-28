@@ -143,7 +143,7 @@ def main():
                    "common/buildings", "common/districts", "common/traits",
                    "common/lifestyles", "common/focuses", "common/lifestyle_perks", "common/secret_types",
                    "common/opinion_modifiers", "common/casus_belli_types", "common/schemes",
-                   "common/character_interactions", "common/scripted_relations"]:
+                   "common/character_interactions", "common/scripted_relations", "common/great_projects/types"]:
         mod_defs |= toplevel_names(files(folder))
     for p in files("common/lifestyle_perks"):
         mod_defs |= set(re.findall(r"tree = (\w+)", read(p)))
@@ -217,7 +217,11 @@ def main():
     define_groups = toplevel_names(files("common/defines", BASE))
     schema_fields = {os.path.normcase(p): government_fields for p in government_files}
     schema_fields.update({os.path.normcase(p): define_groups for p in files("common/defines")})
-    for folder, mod_files in [("common/laws", law_files), ("common/succession_appointment", appointment_files)]:
+    for folder, mod_files in [
+        ("common/laws", law_files),
+        ("common/succession_appointment", appointment_files),
+        ("common/great_projects/types", files("common/great_projects/types")),
+    ]:
         fields = {
             m.group(1) for p in files(folder, BASE)
             for m in assignment.finditer(strip_comments(read(p)))

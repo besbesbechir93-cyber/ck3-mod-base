@@ -1,0 +1,124 @@
+﻿# Native planning callback. Choose two distinct parties before opening the event.
+oumma_bimaristan_offer_patronage_effect = {
+	scope:founder ?= {
+		save_scope_as = oumma_bimaristan_founder
+		ordered_vassal = {
+			limit = { oumma_bimaristan_patron_candidate_trigger = { FOUNDER = scope:oumma_bimaristan_founder } }
+			order_by = stewardship
+			max = 1
+			save_scope_as = oumma_bimaristan_manager
+		}
+		ordered_vassal = {
+			limit = {
+				NOT = { scope:oumma_bimaristan_manager ?= this }
+				oumma_bimaristan_patron_candidate_trigger = { FOUNDER = scope:oumma_bimaristan_founder }
+			}
+			order_by = learning
+			max = 1
+			save_scope_as = oumma_bimaristan_guarantor
+		}
+		if = {
+			limit = {
+				OR = { exists = scope:oumma_bimaristan_manager exists = scope:oumma_bimaristan_guarantor }
+			}
+			trigger_event = oumma_bimaristan.0001
+		}
+	}
+}
+
+# Founder scope. Record the terms before funding so the engine can authorize this vassal.
+oumma_bimaristan_sign_charter_effect = {
+	scope:great_project ?= {
+		random_contribution = {
+			limit = { contribution_is_required = yes contribution_is_funded = no }
+			save_scope_as = oumma_bimaristan_endowment
+		}
+		if = {
+			limit = { exists = scope:oumma_bimaristan_endowment }
+			set_variable = { name = oumma_bimaristan_patron value = $PATRON$ }
+			set_variable = { name = oumma_bimaristan_terms value = flag:$TERMS$ }
+			$PATRON$ = {
+				if = {
+					limit = { can_fund_project_contribution = scope:oumma_bimaristan_endowment }
+					fund_great_project_contribution = { contribution = scope:oumma_bimaristan_endowment }
+				}
+			}
+			if = {
+				limit = { scope:oumma_bimaristan_endowment = { contribution_is_funded = no } }
+				remove_variable = oumma_bimaristan_patron
+				remove_variable = oumma_bimaristan_terms
+			}
+		}
+	}
+}
+
+# Native completion callback. The physical hospital and the county endowment survive the founder.
+oumma_bimaristan_open_hospital_effect = {
+	scope:province ?= {
+		set_variable = oumma_bimaristan_finishing_project
+		random_built_regular_district = {
+			limit = {
+				district_type = district_type:oumma_waqf_district
+				has_building = oumma_bimaristan_2
+			}
+			upgrade_building_effect = oumma_bimaristan_2
+		}
+		remove_variable = oumma_bimaristan_finishing_project
+		if = {
+			limit = { has_building_or_higher = oumma_bimaristan_3 }
+			county = {
+				save_scope_as = oumma_bimaristan_county
+				holder ?= {
+					oumma_register_waqf_effect = { COUNTY = scope:oumma_bimaristan_county }
+				}
+				if = {
+					limit = { exists = scope:great_project.var:oumma_bimaristan_patron }
+					set_variable = { name = oumma_bimaristan_patron value = scope:great_project.var:oumma_bimaristan_patron }
+					set_variable = { name = oumma_bimaristan_terms value = scope:great_project.var:oumma_bimaristan_terms }
+					if = {
+						limit = { exists = var:oumma_bimaristan_patron.house }
+						set_variable = { name = oumma_bimaristan_patron_house value = var:oumma_bimaristan_patron.house }
+					}
+					if = {
+						limit = { var:oumma_bimaristan_terms = flag:administration }
+						var:oumma_bimaristan_patron ?= {
+							if = {
+								limit = { is_alive = yes this != scope:owner }
+								add_hook = { type = favor_hook target = scope:owner }
+							}
+						}
+					}
+					else = {
+						add_county_modifier = { modifier = oumma_bimaristan_public_ward_modifier }
+						scope:owner ?= { add_piety = 75 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# County scope. Removing patronage rights leaves the physical hospital intact.
+oumma_bimaristan_clear_charter_effect = {
+	remove_county_modifier = oumma_bimaristan_public_ward_modifier
+	remove_variable = oumma_bimaristan_patron
+	remove_variable = oumma_bimaristan_patron_house
+	remove_variable = oumma_bimaristan_terms
+}
+
+# County scope. Both the normal confiscation and the heirs' dispute use the same removal.
+oumma_remove_county_waqf_effect = {
+	if = {
+		limit = { has_county_modifier = oumma_waqf_modifier }
+		remove_county_modifier = oumma_waqf_modifier
+		if = {
+			limit = { has_variable = oumma_bimaristan_terms }
+			oumma_bimaristan_clear_charter_effect = yes
+		}
+		if = {
+			limit = { exists = global_var:oumma_waqfs_total }
+			change_global_variable = { name = oumma_waqfs_total add = -1 }
+			clamp_global_variable = { name = oumma_waqfs_total min = 0 }
+		}
+	}
+}

@@ -596,7 +596,13 @@ oumma_bimaristan_2 = {
 oumma_bimaristan_3 = {
 	cost_gold = regular_building_cost_tier_3
 	construction_time = construction_time_12_months
-	district_level_requirement = 3
+	district_level_requirement = 2
+	can_construct_showing_failures_only = {
+		custom_tooltip = {
+			text = oumma_bimaristan_requires_project_tt
+			has_variable = oumma_bimaristan_finishing_project
+		}
+	}
 	county_modifier = {
 		epidemic_resistance = 7.5
 	}

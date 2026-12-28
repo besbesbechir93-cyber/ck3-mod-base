@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Grand bimaristan (E-144), branche dédiée issue de `a9d6b7f3`.** Projet natif, deux clauses de mécénat, hôpital III et litige de succession sur le comté. Florin 1.21.2, 1066 en observateur : les deux offres, l’achèvement à durée normale, le rachat et la confirmation de la salle publique ont été observés. Annulation et régression des waqfs ordinaires vérifiées. Parcours graphique et équilibre de campagne restent à vérifier. [Contrat et essais](docs/dev/BIMARISTAN.md).
+
 - **Suite de la PR 27 (E-142, E-143), après la base 8d8509d7.** Autotest 1066 rejoué dans CK3 avec scénario isolé. Recrue, +1 point exact, communautés coptes dans l’Égypte musulmane, politique stricte, proclamation, conservation du titre principal, guerre et transfert du siège religieux vérifiés. Le calife part de 50 si aucun score n’existe, puis la proclamation applique bien -15. Le premier trouble initialise le compteur mondial. Les scénarios inapplicables sont signalés SKIP. Le diagnostic natif de rang du titre rival demeure, sans perte de la couronne au test. Entrée graphique et campagne longue non rejouées.
 
 - **Corrections techniques après l’audit de la 0.16.0 (E-139 à E-141).** Dons et gouvernorats réunis, waqfs lus sur les comtés, nominations vérifiées jusqu’à la loi et au siège du conseil. Contrôles statiques et régénération. Essai moteur en attente, section 17 de la campagne.
