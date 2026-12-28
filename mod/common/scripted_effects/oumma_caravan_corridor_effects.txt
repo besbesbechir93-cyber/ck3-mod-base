@@ -174,10 +174,41 @@ oumma_close_caravan_charter_effect = {
 				limit = { has_county_modifier = oumma_seasonal_market_charter_modifier }
 				remove_county_modifier = oumma_seasonal_market_charter_modifier
 			}
+			if = {
+				limit = { has_variable = oumma_qg_patrol_office }
+				remove_variable = oumma_qg_patrol_office
+			}
 			remove_variable = oumma_caravan_corridor_road
 			remove_variable = oumma_caravan_corridor_destination
 			remove_variable = oumma_caravan_corridor_authority
 		}
 	}
 	remove_variable = oumma_caravan_corridor_origin
+}
+
+# Character scope. The Council has priority, so a route never pays twice.
+oumma_caravan_select_patrol_county_effect = {
+	if = {
+		limit = { oumma_caravan_corridor_has_council_patrol_trigger = yes }
+		if = {
+			limit = { exists = cp:oumma_minister_amir }
+			cp:oumma_minister_amir.councillor_task_target.county ?= { save_scope_as = $OUTPUT$ }
+		}
+		else = {
+			cp:councillor_marshal.councillor_task_target.county ?= { save_scope_as = $OUTPUT$ }
+		}
+	}
+	else = {
+		save_temporary_scope_as = oumma_qg_route_sponsor
+		ordered_held_title = {
+			order_by = tier
+			max = 1
+			limit = {
+				var:oumma_caravan_corridor_origin ?= {
+					oumma_command_qg_patrol_active_trigger = { SPONSOR = scope:oumma_qg_route_sponsor }
+				}
+			}
+			var:oumma_caravan_corridor_origin = { save_scope_as = $OUTPUT$ }
+		}
+	}
 }

@@ -1,0 +1,69 @@
+﻿# Scope: the military office title, rather than its civil territory.
+oumma_kingdom_command_office_trigger = {
+    tier = tier_kingdom
+    var:oumma_caliphal_office_career ?= flag:command
+    var:oumma_caliphal_territory ?= { tier = tier_kingdom }
+    oumma_caliphal_separation_active_trigger = yes
+    holder ?= { top_liege = title:h_dar_al_islam.holder }
+}
+
+oumma_command_qg_captain_eligible_trigger = {
+    is_available_adult = yes
+    is_landed = no
+    martial >= 8
+}
+
+# County scope. The patrol license is leased to the office for three years.
+oumma_command_qg_patrol_active_trigger = {
+    save_temporary_scope_as = oumma_qg_patrolled_county
+    var:oumma_qg_patrol_office ?= {
+        oumma_kingdom_command_office_trigger = yes
+        var:oumma_qg_patrol_county ?= scope:oumma_qg_patrolled_county
+        var:oumma_qg_captain ?= {
+            oumma_command_qg_captain_eligible_trigger = yes
+            top_liege = $SPONSOR$
+        }
+        var:oumma_caliphal_territory ?= {
+            is_de_jure_liege_or_above_target = scope:oumma_qg_patrolled_county
+        }
+        holder.top_liege ?= $SPONSOR$
+    }
+    oumma_caravan_corridor_operable_trigger = { SPONSOR = $SPONSOR$ }
+}
+
+# County scope, while the commander prepares an order.
+oumma_command_qg_patrol_candidate_trigger = {
+    save_temporary_scope_as = oumma_qg_route_candidate
+    scope:oumma_qg_office.var:oumma_caliphal_territory ?= {
+        is_de_jure_liege_or_above_target = scope:oumma_qg_route_candidate
+    }
+    oumma_caravan_corridor_operable_trigger = { SPONSOR = root.top_liege }
+    NOT = { oumma_command_qg_patrol_active_trigger = { SPONSOR = root.top_liege } }
+}
+
+# Character scope, with the office saved by the ledger event.
+oumma_command_qg_can_order_patrol_trigger = {
+    scope:oumma_qg_office ?= {
+        holder = root
+        oumma_kingdom_command_office_trigger = yes
+        has_variable = oumma_qg_upgraded
+        var:oumma_qg_gold >= 30
+        var:oumma_qg_captain ?= {
+            oumma_command_qg_captain_eligible_trigger = yes
+            top_liege = root.top_liege
+        }
+        trigger_if = {
+            limit = { exists = var:oumma_qg_patrol_county }
+            NOT = {
+                var:oumma_qg_patrol_county ?= {
+                    var:oumma_qg_patrol_office ?= scope:oumma_qg_office
+                }
+            }
+        }
+    }
+    top_liege ?= {
+        any_held_title = {
+            var:oumma_caravan_corridor_origin ?= { oumma_command_qg_patrol_candidate_trigger = yes }
+        }
+    }
+}

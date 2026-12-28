@@ -219,13 +219,7 @@ oumma_l03_hold_fair_decision = {
   hidden_effect = {
    if = {
     limit = { oumma_caravan_corridor_has_active_patrol_trigger = yes }
-    if = {
-     limit = { exists = cp:oumma_minister_amir }
-     cp:oumma_minister_amir.councillor_task_target.county = { save_scope_as = oumma_market_start }
-    }
-    else = {
-     cp:councillor_marshal.councillor_task_target.county = { save_scope_as = oumma_market_start }
-    }
+    oumma_caravan_select_patrol_county_effect = { OUTPUT = oumma_market_start }
     scope:oumma_market_start.var:oumma_caravan_corridor_destination.county = { save_scope_as = oumma_market_end }
     add_character_flag = { flag = oumma_seasonal_market_pending days = 30 }
     trigger_event = oumma_caravan_corridor.0003

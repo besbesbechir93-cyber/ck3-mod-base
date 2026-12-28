@@ -1,0 +1,110 @@
+namespace = oumma_command_qg
+oumma_command_qg.0001 = {
+    type = character_event
+    theme = martial
+    title = oumma_command_qg.0001.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:oumma_qg_office ?= { has_variable = oumma_qg_gold } }
+                desc = oumma_command_qg.0001.ledger
+            }
+            desc = oumma_command_qg.0001.unfounded
+        }
+        triggered_desc = {
+            trigger = { exists = scope:oumma_qg_seat }
+            desc = oumma_command_qg.0001.seat
+        }
+        triggered_desc = {
+            trigger = { scope:oumma_qg_office ?= { has_variable = oumma_qg_upgraded } }
+            desc = oumma_command_qg.0001.depot
+        }
+        triggered_desc = {
+            trigger = {
+                scope:oumma_qg_office.var:oumma_qg_patrol_county ?= {
+                    oumma_command_qg_patrol_active_trigger = { SPONSOR = root.top_liege }
+                }
+            }
+            desc = oumma_command_qg.0001.active_patrol
+        }
+    }
+    left_portrait = { character = root }
+    right_portrait = {
+        character = scope:oumma_qg_office.var:oumma_qg_captain
+        trigger = { exists = scope:oumma_qg_office.var:oumma_qg_captain }
+    }
+    trigger = { scope:oumma_qg_office ?= { holder = root oumma_kingdom_command_office_trigger = yes } }
+    immediate = {
+        scope:oumma_qg_office.title_capital_county ?= { save_scope_as = oumma_qg_seat }
+        scope:oumma_qg_office.var:oumma_qg_patrol_county ?= { save_scope_as = oumma_qg_display_route }
+    }
+
+    option = {
+        name = oumma_command_qg.0001.fund
+        trigger = {
+            gold >= 120
+            scope:oumma_qg_office ?= { holder = root oumma_kingdom_command_office_trigger = yes }
+        }
+        remove_short_term_gold = 120
+        scope:oumma_qg_office = {
+            if = {
+                limit = { has_variable = oumma_qg_gold }
+                change_variable = { name = oumma_qg_gold add = 120 }
+            }
+            else = { set_variable = { name = oumma_qg_gold value = 120 } }
+        }
+    }
+
+    option = {
+        name = oumma_command_qg.0001.upgrade
+        trigger = {
+            scope:oumma_qg_office ?= {
+                holder = root
+                oumma_kingdom_command_office_trigger = yes
+                has_variable = oumma_qg_gold
+                var:oumma_qg_gold >= 75
+                NOT = { has_variable = oumma_qg_upgraded }
+            }
+        }
+        scope:oumma_qg_office = {
+            change_variable = { name = oumma_qg_gold subtract = 75 }
+            set_variable = oumma_qg_upgraded
+        }
+    }
+
+    option = {
+        name = oumma_command_qg.0001.patrol
+        trigger = { oumma_command_qg_can_order_patrol_trigger = yes }
+        top_liege = {
+            ordered_held_title = {
+                order_by = tier
+                max = 1
+                limit = {
+                    var:oumma_caravan_corridor_origin ?= { oumma_command_qg_patrol_candidate_trigger = yes }
+                }
+                var:oumma_caravan_corridor_origin = { save_scope_as = oumma_qg_assigned_route }
+            }
+        }
+        if = {
+            limit = { exists = scope:oumma_qg_assigned_route }
+            scope:oumma_qg_office = {
+                change_variable = { name = oumma_qg_gold subtract = 30 }
+                set_variable = { name = oumma_qg_patrol_county value = scope:oumma_qg_assigned_route }
+            }
+            scope:oumma_qg_assigned_route = {
+                set_variable = { name = oumma_qg_patrol_office value = scope:oumma_qg_office years = 3 }
+            }
+            trigger_event = oumma_command_qg.0002
+        }
+    }
+    option = { name = oumma_command_qg.0001.close }
+}
+
+oumma_command_qg.0002 = {
+    type = character_event
+    theme = martial
+    title = oumma_command_qg.0002.t
+    desc = oumma_command_qg.0002.desc
+    left_portrait = { character = root }
+    option = { name = oumma_command_qg.0002.a }
+}

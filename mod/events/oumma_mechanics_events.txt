@@ -37,13 +37,7 @@ oumma_mech.0001 = {
 					capital_county ?= { save_temporary_scope_as = oumma_trade_boom_county }
 					if = {
 						limit = { oumma_caravan_corridor_has_active_patrol_trigger = yes }
-						if = {
-							limit = { exists = cp:oumma_minister_amir }
-							cp:oumma_minister_amir.councillor_task_target.county ?= { save_temporary_scope_as = oumma_trade_boom_county }
-						}
-						else = {
-							cp:councillor_marshal.councillor_task_target.county ?= { save_temporary_scope_as = oumma_trade_boom_county }
-						}
+						oumma_caravan_select_patrol_county_effect = { OUTPUT = oumma_trade_boom_county }
 					}
 					scope:oumma_trade_boom_county ?= {
 						if = {

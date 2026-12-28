@@ -312,11 +312,23 @@ oumma_trade_yearly_gold = {
 		if = {
 			limit = {
 				trigger_if = {
-					limit = { exists = cp:oumma_minister_amir }
-					cp:oumma_minister_amir.councillor_task_target.county ?= { has_county_modifier = oumma_seasonal_market_charter_modifier }
+					limit = { oumma_caravan_corridor_has_council_patrol_trigger = yes }
+					trigger_if = {
+						limit = { exists = cp:oumma_minister_amir }
+						cp:oumma_minister_amir.councillor_task_target.county ?= { has_county_modifier = oumma_seasonal_market_charter_modifier }
+					}
+					trigger_else = {
+						cp:councillor_marshal.councillor_task_target.county ?= { has_county_modifier = oumma_seasonal_market_charter_modifier }
+					}
 				}
 				trigger_else = {
-					cp:councillor_marshal.councillor_task_target.county ?= { has_county_modifier = oumma_seasonal_market_charter_modifier }
+					save_temporary_scope_as = oumma_qg_market_sponsor
+					any_held_title = {
+						var:oumma_caravan_corridor_origin ?= {
+							oumma_command_qg_patrol_active_trigger = { SPONSOR = scope:oumma_qg_market_sponsor }
+							has_county_modifier = oumma_seasonal_market_charter_modifier
+						}
+					}
 				}
 			}
 			add = 15

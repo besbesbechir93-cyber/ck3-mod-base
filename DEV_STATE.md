@@ -1,5 +1,7 @@
 # État de développement — Le Destin de l’Oumma
 
+- **Quartier général de royaume.** Base de consolidation f87701b1. Registre, caisse du titre, dépôt et capitaine reliés à la charte caravanière. Installation et validation moteur en attente d'accord. [Parcours et scénarios](docs/dev/QUARTIER_GENERAL_ROYAUME.md).
+
 - **Audit d’intégration.** Correctifs du marché saisonnier, des régimes par défaut et du bilan des mandats civils. [Résultats et scénarios](docs/dev/AUDIT_INTEGRATION_016.md).
 
 - **Noms historiques.** Personnages identifiés des récits fatimide, cordouan et almohade, rattachement ziride de Buluggin et corrections de Kairouan et de la Djézireh. Essais et installation en attente d’accord. [Sources et vérification](docs/dev/NOMS_CK3.md).
