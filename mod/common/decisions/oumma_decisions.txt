@@ -126,6 +126,10 @@ oumma_open_mamluk_market_decision = {
 		NOT = { has_variable = oumma_mamluk_market }
 	}
 	is_valid = {
+		custom_tooltip = {
+			text = oumma_mamluk_guard_requires_law_tt
+			oumma_mamluk_guard_authorized_trigger = yes
+		}
 		gold >= oumma_mamluk_regiment_cost
 	}
 	is_valid_showing_failures_only = {

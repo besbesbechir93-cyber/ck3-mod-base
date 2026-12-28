@@ -645,10 +645,27 @@ oumma_v07_create_mamluk_boy_effect = {
 	add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_v07_new_mamluk }
 }
 
-# Une fois par an, sur le maître : +1 prouesse ou martial, et à 16 ans le trait Mamelouk d'origine.
+# Une fois par an : un point normalement, deux sous la tâche du conseiller.
+oumma_v07_mamluk_train_one_point_effect = {
+	random_list = {
+		50 = { add_prowess_skill = 1 }
+		50 = { add_martial_skill = 1 }
+	}
+}
+
 oumma_v07_mamluk_training_effect = {
 	if = {
 		limit = { has_variable_list = oumma_v07_mamluk_trainees }
+		if = {
+			limit = { oumma_mamluk_guard_instructor_trigger = yes }
+			if = {
+				limit = { exists = cp:oumma_minister_amir }
+				cp:oumma_minister_amir = { save_temporary_scope_as = oumma_mamluk_current_instructor }
+			}
+			else = {
+				cp:councillor_marshal = { save_temporary_scope_as = oumma_mamluk_current_instructor }
+			}
+		}
 		every_in_list = {
 			variable = oumma_v07_mamluk_trainees
 			if = {
@@ -661,9 +678,10 @@ oumma_v07_mamluk_training_effect = {
 				add_to_temporary_list = oumma_v07_mam_done
 			}
 			else = {
-				random_list = {
-					50 = { add_prowess_skill = 1 }
-					50 = { add_martial_skill = 1 }
+				oumma_v07_mamluk_train_one_point_effect = yes
+				if = {
+					limit = { exists = scope:oumma_mamluk_current_instructor }
+					oumma_v07_mamluk_train_one_point_effect = yes
 				}
 				if = {
 					limit = { age >= 16 }
@@ -673,6 +691,11 @@ oumma_v07_mamluk_training_effect = {
 					}
 					remove_character_flag = oumma_v07_mamluk_trainee
 					add_opinion = { target = root modifier = oumma_v07_mamluk_bond_opinion }
+					if = {
+						limit = { exists = scope:oumma_mamluk_current_instructor }
+						set_variable = { name = oumma_mamluk_instructor value = scope:oumma_mamluk_current_instructor }
+						add_opinion = { target = scope:oumma_mamluk_current_instructor modifier = grateful_opinion opinion = 15 }
+					}
 					add_to_temporary_list = oumma_v07_mam_done
 				}
 			}
@@ -841,9 +864,18 @@ oumma_v07_mamluk_purge_opinion = {
 	is_shown = {
 		oumma_muslim_ruler_trigger = yes
 		highest_held_title_tier >= tier_duchy
-		has_variable = oumma_mamluk_market
 	}
-	is_valid = { gold >= oumma_v07_mamluk_boys_cost }
+	is_valid = {
+		gold >= oumma_v07_mamluk_boys_cost
+		custom_tooltip = {
+			text = oumma_mamluk_guard_requires_law_tt
+			oumma_mamluk_guard_authorized_trigger = yes
+		}
+		custom_tooltip = {
+			text = oumma_mamluk_guard_cohort_capacity_tt
+			oumma_mamluk_guard_can_take_cohort_trigger = yes
+		}
+	}
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_capable_adult = yes

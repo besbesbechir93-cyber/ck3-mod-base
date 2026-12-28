@@ -57,7 +57,8 @@ STEP1 = "\n\t\t".join([
     check("A6.3p", "var:oumma_waqf_count = 3", "confiscation does not undo the founder's credit"),
     # A6.4 école juridique
     check("A6.4", "can_execute_decision = oumma_choose_madhhab_decision", "school of law decision valid"),
-    # A7.1 marché et achat
+    # A7.1 marché et achat dans un royaume qui autorise la garde.
+    "if = { limit = { NOT = { oumma_mamluk_guard_authorized_trigger = yes } } add_realm_law_skip_effects = oumma_mamluk_guard_household }",
     "if = { limit = { NOT = { has_variable = oumma_mamluk_market } } %s }" % run("A7.0", "oumma_open_mamluk_market_decision", "open mamluk market"),
     check("A7.0", "has_variable = oumma_mamluk_market", "mamluk market open"),
     run("A7.1", "oumma_v07_buy_mamluk_boys_decision", "buy young mamluks"),
@@ -68,7 +69,7 @@ STEP1 = "\n\t\t".join([
     "create_character = { employer = root age = 20 gender_female_chance = 0 faith = root.faith culture = root.culture dynasty = none martial = 10 prowess = 10 trait = oumma_mamluk_origin save_scope_as = oumma_st_training_point }",
     "add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee }",
     "add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_training_point }",
-    "scope:oumma_st_training_point = { save_scope_value_as = { name = oumma_st_skill_expected value = { value = martial add = prowess add = 1 } } }",
+    "scope:oumma_st_training_point = { save_scope_value_as = { name = oumma_st_skill_expected value = { value = martial add = prowess add = 1 if = { limit = { root = { oumma_mamluk_guard_instructor_trigger = yes } } add = 1 } } } }",
     "oumma_v07_mamluk_training_effect = yes",
     check("A7.2e", "scope:oumma_st_trainee ?= { employer ?= root }", "trainee employed by me"),
     check("A7.2l", "exists = scope:oumma_st_trainee NOT = { is_target_in_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee } }", "graduated trainee removed from list"),
@@ -90,7 +91,7 @@ STEP2 = "\n\t\t".join([
     # Le moteur met à jour les compétences et termine l'initialisation du monde entre les deux événements.
     "scope:oumma_st_training_point ?= { save_scope_value_as = { name = oumma_st_skill_actual value = { value = martial add = prowess } } }",
     "if = { limit = { exists = scope:oumma_st_training_point } %s }" % check(
-        "A7.2s", "scope:oumma_st_skill_actual = scope:oumma_st_skill_expected", "training adds exactly one skill point")
+        "A7.2s", "scope:oumma_st_skill_actual = scope:oumma_st_skill_expected", "training adds exactly the expected skill points")
     + " else = { " + log("A7.2s", "KO", "training test character missing") + " }",
     # A8 communautés protégées
     check("A8.0", "any_county = { has_variable = oumma_dhimmi_share }", "counties have a dhimmi share"),

@@ -67,6 +67,8 @@ Dépendances L01/L02. Modifier la définition de situation, producteurs de catal
 Sortie : changement politique observé après modification du pouvoir, pas après fatigue ; aucune récompense automatique sans résultat.
 
 ### L04 — Couche civilisationnelle (runs 9–11)
+**Garde mamelouke.** Lois, plafonds de formation et tâches du Maréchal et de l’Amir validés dans Florin 1.21.2. Restent la présentation en jeu et le rôle politique des capitaines. [Parcours et essais](docs/dev/GARDE_MAMELOUKE.md).
+
 **Grand bimaristan.** Première chaîne jouable via Grands projets, avec financement natif, charte de mécène et succession. [Parcours et essais Florin 1.21.2](docs/dev/BIMARISTAN.md).
 
 **Statut : L04-1 (six domaines, état civilisationnel, liaison Crise/Renouveau/Coexistence, interface) et L04-2 (coûts, risques, prérogatives, garde de fondation du Dar, vue des besoins, seuils révisés à la lecture) implémentés, essais différés.** [Conception](docs/dev/L04_CONCEPTION.md). Reste : réglage des seuils et montants après campagnes C01–C16.

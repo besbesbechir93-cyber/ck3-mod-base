@@ -68,9 +68,18 @@ oumma_v07_buy_mamluk_boys_decision = {
 	is_shown = {
 		oumma_muslim_ruler_trigger = yes
 		highest_held_title_tier >= tier_duchy
-		has_variable = oumma_mamluk_market
 	}
-	is_valid = { gold >= oumma_v07_mamluk_boys_cost }
+	is_valid = {
+		gold >= oumma_v07_mamluk_boys_cost
+		custom_tooltip = {
+			text = oumma_mamluk_guard_requires_law_tt
+			oumma_mamluk_guard_authorized_trigger = yes
+		}
+		custom_tooltip = {
+			text = oumma_mamluk_guard_cohort_capacity_tt
+			oumma_mamluk_guard_can_take_cohort_trigger = yes
+		}
+	}
 	is_valid_showing_failures_only = {
 		is_imprisoned = no
 		is_capable_adult = yes

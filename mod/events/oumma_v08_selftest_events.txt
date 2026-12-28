@@ -20,6 +20,7 @@ oumma_selftest.0001 = {
 		if = { limit = { oumma_active_waqfs = scope:oumma_waqfs_before } debug_log = "OUMMA_TEST|A6.3c|OK|active waqfs back to baseline" } else = { debug_log = "OUMMA_TEST|A6.3c|KO|active waqfs back to baseline" }
 		if = { limit = { var:oumma_waqf_count = 3 } debug_log = "OUMMA_TEST|A6.3p|OK|confiscation does not undo the founder's credit" } else = { debug_log = "OUMMA_TEST|A6.3p|KO|confiscation does not undo the founder's credit" }
 		if = { limit = { can_execute_decision = oumma_choose_madhhab_decision } debug_log = "OUMMA_TEST|A6.4|OK|school of law decision valid" } else = { debug_log = "OUMMA_TEST|A6.4|KO|school of law decision valid" }
+		if = { limit = { NOT = { oumma_mamluk_guard_authorized_trigger = yes } } add_realm_law_skip_effects = oumma_mamluk_guard_household }
 		if = { limit = { NOT = { has_variable = oumma_mamluk_market } } if = { limit = { can_execute_decision = oumma_open_mamluk_market_decision } debug_log = "OUMMA_TEST|A7.0|INFO|valid open mamluk market" } else = { debug_log = "OUMMA_TEST|A7.0|INFO|NOT valid (forced) open mamluk market" }
 		execute_decision = oumma_open_mamluk_market_decision }
 		if = { limit = { has_variable = oumma_mamluk_market } debug_log = "OUMMA_TEST|A7.0|OK|mamluk market open" } else = { debug_log = "OUMMA_TEST|A7.0|KO|mamluk market open" }
@@ -30,7 +31,7 @@ oumma_selftest.0001 = {
 		create_character = { employer = root age = 20 gender_female_chance = 0 faith = root.faith culture = root.culture dynasty = none martial = 10 prowess = 10 trait = oumma_mamluk_origin save_scope_as = oumma_st_training_point }
 		add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee }
 		add_to_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_training_point }
-		scope:oumma_st_training_point = { save_scope_value_as = { name = oumma_st_skill_expected value = { value = martial add = prowess add = 1 } } }
+		scope:oumma_st_training_point = { save_scope_value_as = { name = oumma_st_skill_expected value = { value = martial add = prowess add = 1 if = { limit = { root = { oumma_mamluk_guard_instructor_trigger = yes } } add = 1 } } } }
 		oumma_v07_mamluk_training_effect = yes
 		if = { limit = { scope:oumma_st_trainee ?= { employer ?= root } } debug_log = "OUMMA_TEST|A7.2e|OK|trainee employed by me" } else = { debug_log = "OUMMA_TEST|A7.2e|KO|trainee employed by me" }
 		if = { limit = { exists = scope:oumma_st_trainee NOT = { is_target_in_variable_list = { name = oumma_v07_mamluk_trainees target = scope:oumma_st_trainee } } } debug_log = "OUMMA_TEST|A7.2l|OK|graduated trainee removed from list" } else = { debug_log = "OUMMA_TEST|A7.2l|KO|graduated trainee removed from list" }
@@ -49,7 +50,7 @@ oumma_selftest.0002 = {
 	hidden = yes
 	immediate = {
 		scope:oumma_st_training_point ?= { save_scope_value_as = { name = oumma_st_skill_actual value = { value = martial add = prowess } } }
-		if = { limit = { exists = scope:oumma_st_training_point } if = { limit = { scope:oumma_st_skill_actual = scope:oumma_st_skill_expected } debug_log = "OUMMA_TEST|A7.2s|OK|training adds exactly one skill point" } else = { debug_log = "OUMMA_TEST|A7.2s|KO|training adds exactly one skill point" } } else = { debug_log = "OUMMA_TEST|A7.2s|KO|training test character missing" }
+		if = { limit = { exists = scope:oumma_st_training_point } if = { limit = { scope:oumma_st_skill_actual = scope:oumma_st_skill_expected } debug_log = "OUMMA_TEST|A7.2s|OK|training adds exactly the expected skill points" } else = { debug_log = "OUMMA_TEST|A7.2s|KO|training adds exactly the expected skill points" } } else = { debug_log = "OUMMA_TEST|A7.2s|KO|training test character missing" }
 		if = { limit = { any_county = { has_variable = oumma_dhimmi_share } } debug_log = "OUMMA_TEST|A8.0|OK|counties have a dhimmi share" } else = { debug_log = "OUMMA_TEST|A8.0|KO|counties have a dhimmi share" }
 		if = { limit = { title:k_egypt = { any_de_jure_county = { faith.religion = religion:islam_religion var:oumma_dhimmi_faith ?= flag:copt } } } debug_log = "OUMMA_TEST|A8.1|OK|a Muslim county in Egypt has a Coptic community" } else = { debug_log = "OUMMA_TEST|A8.1|KO|a Muslim county in Egypt has a Coptic community" }
 		if = { limit = { any_county = { has_variable = oumma_dhimmi_share var:oumma_dhimmi_share >= 20 } } debug_log = "OUMMA_TEST|A8.2|OK|a large community exists (>= 20%)" } else = { debug_log = "OUMMA_TEST|A8.2|KO|a large community exists (>= 20%)" }

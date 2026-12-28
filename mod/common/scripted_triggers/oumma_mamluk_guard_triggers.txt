@@ -1,0 +1,56 @@
+﻿oumma_mamluk_guard_ruler_trigger = {
+	oumma_muslim_ruler_trigger = yes
+	is_landed = yes
+	highest_held_title_tier >= tier_duchy
+}
+
+oumma_mamluk_legacy_guard_trigger = {
+	OR = {
+		has_variable = oumma_mamluk_market
+		number_maa_regiments_of_type = { target = oumma_mamluks value > 0 }
+	}
+}
+
+oumma_mamluk_guard_can_change_trigger = {
+	is_at_war = no
+	is_available_adult = yes
+	NOT = { has_character_flag = oumma_mamluk_guard_law_changed }
+}
+
+oumma_mamluk_guard_authorized_trigger = {
+	oumma_mamluk_guard_ruler_trigger = yes
+	OR = {
+		has_realm_law = oumma_mamluk_guard_household
+		has_realm_law = oumma_mamluk_guard_permanent
+		AND = {
+			# A realm loaded from an older save may have a guard before its law is initialized.
+			NOT = { has_realm_law = oumma_mamluk_guard_unregulated }
+			oumma_mamluk_legacy_guard_trigger = yes
+		}
+	}
+}
+
+oumma_mamluk_guard_can_take_cohort_trigger = {
+	trigger_if = {
+		limit = { has_variable_list = oumma_v07_mamluk_trainees }
+		trigger_if = {
+			limit = { has_realm_law = oumma_mamluk_guard_permanent }
+			variable_list_size = { name = oumma_v07_mamluk_trainees value <= 9 }
+		}
+		trigger_else = {
+			variable_list_size = { name = oumma_v07_mamluk_trainees value <= 3 }
+		}
+	}
+}
+
+# An occupied Amir seat takes priority. A Dar with a vacant seat can still use its marshal.
+oumma_mamluk_guard_instructor_trigger = {
+	oumma_mamluk_guard_authorized_trigger = yes
+	trigger_if = {
+		limit = { exists = cp:oumma_minister_amir }
+		cp:oumma_minister_amir = { is_performing_council_task_or_clone = oumma_train_mamluk_guard_task }
+	}
+	trigger_else = {
+		cp:councillor_marshal ?= { is_performing_council_task_or_clone = oumma_train_mamluk_guard_task }
+	}
+}

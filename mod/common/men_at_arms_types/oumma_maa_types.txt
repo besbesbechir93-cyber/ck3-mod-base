@@ -1,5 +1,5 @@
 ﻿# Le Destin de l'Oumma : régiment de mamelouks (fiche MAM-01).
-# Recrutable seulement après avoir ouvert le marché des mamelouks (décision).
+# Une loi de garde et l'ouverture du marché permettent de recruter de nouveaux régiments.
 
 oumma_mamluks = {
 	type = heavy_cavalry
@@ -33,7 +33,7 @@ oumma_mamluks = {
 
 	can_recruit = {
 		has_variable = oumma_mamluk_market
-		oumma_is_muslim_trigger = yes
+		oumma_mamluk_guard_authorized_trigger = yes
 	}
 
 	should_show_when_unavailable = {

@@ -1,0 +1,63 @@
+﻿oumma_mamluk_guard_unregulated = {
+	law_group_type = oumma_mamluk_guard_laws
+	index = 0
+	can_realm_have = { oumma_mamluk_guard_ruler_trigger = yes }
+	can_keep = { oumma_mamluk_guard_ruler_trigger = yes }
+	should_start_with = { NOT = { oumma_mamluk_legacy_guard_trigger = yes } }
+	can_pass = { oumma_mamluk_guard_can_change_trigger = yes }
+	on_pass = {
+		add_character_flag = { flag = oumma_mamluk_guard_law_changed years = 5 }
+		cp:councillor_marshal ?= {
+			if = {
+				limit = { is_performing_council_task_or_clone = oumma_train_mamluk_guard_task }
+				set_council_task = { task_type = task_organize_levies }
+			}
+		}
+		cp:oumma_minister_amir ?= {
+			if = {
+				limit = { is_performing_council_task_or_clone = oumma_train_mamluk_guard_task }
+				set_council_task = { task_type = oumma_task_amir }
+			}
+		}
+	}
+	ai_will_do = { value = 0 }
+}
+
+oumma_mamluk_guard_household = {
+	law_group_type = oumma_mamluk_guard_laws
+	index = 1
+	can_realm_have = { oumma_mamluk_guard_ruler_trigger = yes }
+	can_keep = { oumma_mamluk_guard_ruler_trigger = yes }
+	should_start_with = { oumma_mamluk_legacy_guard_trigger = yes }
+	can_pass = { oumma_mamluk_guard_can_change_trigger = yes }
+	pass_cost = { prestige = 150 }
+	on_pass = { add_character_flag = { flag = oumma_mamluk_guard_law_changed years = 5 } }
+	ai_will_do = {
+		value = 0
+		if = { limit = { gold >= 300 } add = 25 }
+	}
+}
+
+oumma_mamluk_guard_permanent = {
+	law_group_type = oumma_mamluk_guard_laws
+	index = 2
+	can_realm_have = { oumma_mamluk_guard_ruler_trigger = yes }
+	can_have = { highest_held_title_tier >= tier_kingdom }
+	can_keep = { oumma_mamluk_guard_ruler_trigger = yes highest_held_title_tier >= tier_kingdom }
+	should_start_with = { always = no }
+	can_pass = { oumma_mamluk_guard_can_change_trigger = yes }
+	pass_cost = { prestige = 300 }
+	on_pass = { add_character_flag = { flag = oumma_mamluk_guard_law_changed years = 5 } }
+	modifier = { men_at_arms_maintenance = 0.05 }
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				gold >= 600
+				has_realm_law = oumma_mamluk_guard_household
+				number_maa_regiments_of_type = { target = oumma_mamluks value > 0 }
+			}
+			add = 15
+		}
+	}
+}

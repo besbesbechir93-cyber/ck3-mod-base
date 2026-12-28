@@ -1,0 +1,52 @@
+﻿oumma_train_mamluk_guard_task = {
+	position = councillor_marshal
+	skill = martial
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_lead_troops.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	is_shown = {
+		scope:councillor_liege ?= {
+			oumma_mamluk_guard_authorized_trigger = yes
+			trigger_if = {
+				limit = { exists = cp:oumma_minister_amir }
+				cp:oumma_minister_amir = root
+			}
+		}
+	}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = oumma_mamluk_guard_needs_recruits_tt
+			scope:councillor_liege ?= {
+				has_variable_list = oumma_v07_mamluk_trainees
+				variable_list_size = { name = oumma_v07_mamluk_trainees value > 0 }
+			}
+		}
+	}
+	effect_desc = oumma_train_mamluk_guard_task_effect_desc
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				scope:councillor_liege ?= {
+					is_at_war = no
+					has_variable_list = oumma_v07_mamluk_trainees
+					variable_list_size = { name = oumma_v07_mamluk_trainees value >= 3 }
+				}
+			}
+			add = 35
+		}
+	}
+}
+
+oumma_train_mamluk_guard_amir_task = {
+	position = oumma_minister_amir
+	clone = oumma_train_mamluk_guard_task
+}
